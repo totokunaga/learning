@@ -1,0 +1,11 @@
+.cell-status { margin: 12px 0 0; min-height: 4.8em; max-width: 70ch; }
+
+.cell-phases { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cell-phase { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 11px; border-radius: 99px; cursor: pointer; font-size: .85rem; transition: background .2s, color .2s, border-color .2s; }
+.cell-phase:hover { border-color: var(--accent-2); color: var(--text); }
+.cell-phase.done { color: var(--text); }
+.cell-phase.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.cell-phase-num { font-family: var(--mono); opacity: .6; }
+
+.cell-store { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; color: var(--muted); }
+.cell-store .btn { min-width: 44px; font-family: var(--mono); }

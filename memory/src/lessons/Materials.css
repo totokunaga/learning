@@ -1,0 +1,18 @@
+.materials-pills,
+.materials-levels { display: flex; flex-wrap: wrap; gap: 6px; }
+.materials-levels { margin-top: 12px; }
+.materials-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.materials-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.materials-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.materials-pill-num { font-family: var(--mono); opacity: .6; }
+
+.materials-info,
+.materials-level-card { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); min-height: 7.5em; }
+.materials-info p,
+.materials-level-card p { margin: 6px 0 0; max-width: 70ch; }
+.materials-info-key { display: block; color: var(--accent); font-weight: 700; font-size: .85rem; }
+.materials-info-empty { color: var(--muted); }
+
+.materials-level-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.materials-size { font-family: var(--mono); color: var(--warn); font-weight: 700; }
+.materials-level-fact { color: var(--muted); }

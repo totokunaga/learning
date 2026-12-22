@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "ddr5-stick",
+    "src": "photos/ddr5-stick.jpg",
+    "width": 960,
+    "height": 537,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "ITEagle Europe - Sebastiaan Broekhoven",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"
+  },
+  {
+    "id": "gold-contacts",
+    "src": "photos/gold-contacts.jpg",
+    "width": 960,
+    "height": 770,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "J.smith",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:RAM_-_closeup_of_connector.jpg"
+  },
+  {
+    "id": "dram-package-inside",
+    "src": "photos/dram-package-inside.jpg",
+    "width": 960,
+    "height": 668,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Fritzchens Fritz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SAMSUNG@QDDR3-SDRAM@256MBit@K5J55323QF-GC16_Stack-DSC01340-DSC01367_-_ZS-retouched.jpg"
+  },
+  {
+    "id": "dram-die",
+    "src": "photos/dram-die.jpg",
+    "width": 960,
+    "height": 652,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Fritzchens Fritz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SAMSUNG@DDR-SDRAM@64MBit@K4D62323HA-QC60_Stack-DSC03539-DSC03556_-_ZS-DMap.jpg"
+  },
+  {
+    "id": "dram-wafer",
+    "src": "photos/dram-wafer.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Fabio Alessandro Locati",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fale_-_Monaco_-_76.jpg"
+  },
+  {
+    "id": "dram-die-early",
+    "src": "photos/dram-die-early.jpg",
+    "width": 960,
+    "height": 598,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Mister rf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:TMS4116_die_02.jpg"
+  },
+  {
+    "id": "dram-die-1mbit",
+    "src": "photos/dram-die-1mbit.jpg",
+    "width": 960,
+    "height": 466,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "ZeptoBars",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MT4C1024-HD.jpg"
+  },
+  {
+    "id": "cpu-die-cache",
+    "src": "photos/cpu-die-cache.jpg",
+    "width": 960,
+    "height": 620,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "FritzchensFritz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSCx14_CCD_poly@5xBF.jpg"
+  },
+  {
+    "id": "sram-probes",
+    "src": "photos/sram-probes.jpg",
+    "width": 960,
+    "height": 641,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Crcatala",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eight_nanoprobes_in_a_vacuum-based_SEM_nanoprober_tool.jpg"
+  }
+]
