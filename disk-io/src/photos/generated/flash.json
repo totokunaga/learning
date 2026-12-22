@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "id": "ssd-board-nand",
+    "src": "photos/ssd-board-nand.jpg",
+    "width": 960,
+    "height": 734,
+    "license": "CC BY 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+    "author": "Michael Bemmerl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samsung_SSD_860_Pro_internal_top.jpg"
+  },
+  {
+    "id": "ssd-board-packages",
+    "src": "photos/ssd-board-packages.jpg",
+    "width": 960,
+    "height": 678,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Phiarc",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Intel_SSD_330_Series_NAND_flash_PCB.jpg"
+  },
+  {
+    "id": "ssd-board-controller",
+    "src": "photos/ssd-board-controller.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 3.0 de",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/de/deed.en",
+    "author": "Michael Bemmerl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samsung_SSD_860_Pro_internal_bottom.jpg"
+  }
+]

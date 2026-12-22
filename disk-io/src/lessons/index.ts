@@ -125,8 +125,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "A page can only be written after it is erased, and the chip erases a whole block of hundreds of pages at once. Erasing a block for every small change would be slow and would wear the cells out. So the SSD writes the new version somewhere empty and erases blocks later.",
-        ja: "ページは、消去したあとでなければ書き込めません。そしてチップは、数百ページが集まったブロックを丸ごと一度に消去します。小さな変更のたびにブロックを消去すると、遅いうえにセルがすり減ります。そこでSSDは、新しい内容を空いている場所に書き、ブロックの消去はあとでまとめて行います。",
+        en: "A page can only be written after it is erased, and the chip erases a whole block of hundreds or thousands of pages at once. Erasing a block for every small change would be slow and would wear the cells out. So the SSD writes the new version somewhere empty and erases blocks later.",
+        ja: "ページは、消去したあとでなければ書き込めません。そしてチップは、数百から数千のページが集まったブロックを丸ごと一度に消去します。小さな変更のたびにブロックを消去すると、遅いうえにセルがすり減ります。そこでSSDは、新しい内容を空いている場所に書き、ブロックの消去はあとでまとめて行います。",
       },
     },
   },
@@ -149,8 +149,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 0,
       explanation: {
-        en: "Every erase wears the oxide around the cells a little. A TLC block lasts a few thousand program and erase cycles. If one file were rewritten in the same block every time, that block would wear out while the others stayed new. Wear leveling evens out the count.",
-        ja: "消去のたびに、セルのまわりの酸化膜は少しずつ傷みます。TLCのブロックがもつのは、書き込みと消去を数千回くり返すくらいです。同じファイルをいつも同じブロックに書き直すと、そのブロックだけがすり減り、ほかのブロックは新品のままになります。ウェアレベリングは、この回数をならします。",
+        en: "Every erase wears the oxide around the cells a little. A TLC block lasts about 1,000 to 3,000 program and erase cycles. If one file were rewritten in the same block every time, that block would wear out while the others stayed new. Wear leveling evens out the count.",
+        ja: "消去のたびに、セルのまわりの酸化膜は少しずつ傷みます。TLCのブロックがもつのは、書き込みと消去を1,000〜3,000回くり返すくらいです。同じファイルをいつも同じブロックに書き直すと、そのブロックだけがすり減り、ほかのブロックは新品のままになります。ウェアレベリングは、この回数をならします。",
       },
     },
   },

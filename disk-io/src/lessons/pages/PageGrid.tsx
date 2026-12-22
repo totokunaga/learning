@@ -1,0 +1,130 @@
+import { useState } from "react";
+import { motion } from "motion/react";
+import { T, useT, type Bi } from "../../i18n";
+import { count, freeBlock, type Block } from "./block";
+import { apply, type Note, type NoteEvent, type Op } from "./notes";
+
+const PAGES = 12;
+
+const label = (n: Note) => `${n.name}${n.version}`;
+const names = (notes: readonly Note[]) => notes.map(label).join(", ");
+
+function caption(event: NoteEvent | null): Bi {
+  switch (event?.kind) {
+    case undefined:
+      return {
+        en: "A freshly erased block. Every page is free. Press Write new data.",
+        ja: "消去したばかりのブロックです。どのページも空いています。「新しいデータを書く」を押してみましょう。",
+      };
+    case "wrote":
+      return {
+        en: `Wrote ${label(event.note)} into page ${event.page}, the next free page. Now click a page to edit its data.`,
+        ja: `${label(event.note)} を、次の空きページであるページ ${event.page} に書きました。ページをクリックして、データを書き換えてみましょう。`,
+      };
+    case "moved":
+      return {
+        en: `Flash can't change page ${event.from} in place. ${label(event.note)} went to page ${event.to}, the next free page, and page ${event.from} turned invalid. Its old bytes are still on the chip, but nothing will read them.`,
+        ja: `フラッシュは、ページ ${event.from} をその場で書き換えられません。${label(event.note)} は次の空きページであるページ ${event.to} に書かれ、ページ ${event.from} は無効になりました。古いバイトはチップに残っていますが、もうだれも読みません。`,
+      };
+    case "full":
+      return {
+        en: "No free pages are left. Nothing more can be written until the whole block is erased.",
+        ja: "空きページがもうありません。ブロック全体を消去するまで、これ以上は何も書けません。",
+      };
+    case "stale":
+      return {
+        en: `Page ${event.page} is invalid. It holds an old version that waits for the block to be erased.`,
+        ja: `ページ ${event.page} は無効です。古い版のデータが、ブロックが消去されるのを待っています。`,
+      };
+    case "erased":
+      return event.lost.length > 0
+        ? {
+            en: `Erased. Every page is free again, but the valid data ${names(event.lost)} was destroyed with it. A real SSD copies valid pages to another block before it erases. The next lesson shows how.`,
+            ja: `消去しました。すべてのページがまた空きになりましたが、有効だったデータ ${names(event.lost)} もいっしょに消えてしまいました。本物のSSDは、消去する前に有効なページを別のブロックへ写します。そのしくみは次のレッスンで見ます。`,
+          }
+        : { en: "Erased. Every page is free again.", ja: "消去しました。すべてのページがまた空きになりました。" };
+  }
+}
+
+const KIND_TEXT: Record<"free" | "valid" | "invalid", Bi> = {
+  free: { en: "free", ja: "空き" },
+  valid: { en: "valid", ja: "有効" },
+  invalid: { en: "invalid", ja: "無効" },
+};
+
+export function PageGrid() {
+  const t = useT();
+  const [state, setState] = useState<{ block: Block<Note>; event: NoteEvent | null; erases: number }>({
+    block: freeBlock<Note>(PAGES),
+    event: null,
+    erases: 0,
+  });
+  const { block, event, erases } = state;
+  const act = (op: Op) =>
+    setState((s) => {
+      const { next, event } = apply(s.block, op);
+      return { block: next, event, erases: s.erases + (event.kind === "erased" ? 1 : 0) };
+    });
+
+  return (
+    <>
+      <div className="pg-block" data-testid="pg-block">
+        <div className="pg-block-title">
+          <T
+            en={`One block of ${PAGES} pages. A real block has hundreds or thousands.`}
+            ja={`${PAGES} ページのブロック。本物のブロックには、数百から数千のページがあります。`}
+          />
+        </div>
+        <motion.div
+          className="pg-grid"
+          key={erases}
+          initial={erases > 0 ? { opacity: 0.15 } : false}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6 }}
+        >
+          {block.map((p, i) => (
+            <button
+              key={i}
+              type="button"
+              className={`pg-page ${p.kind}`}
+              data-kind={p.kind}
+              disabled={p.kind === "free"}
+              onClick={() => act({ kind: "edit", page: i })}
+              aria-label={t({
+                en: `Page ${i}, ${KIND_TEXT[p.kind].en}${p.kind === "free" ? "" : `, ${label(p.data)}`}`,
+                ja: `ページ ${i}、${KIND_TEXT[p.kind].ja}${p.kind === "free" ? "" : `、${label(p.data)}`}`,
+              })}
+            >
+              <span className="pg-num">{i}</span>
+              {p.kind === "valid" && (
+                <motion.span className="pg-chip" layoutId={`pg-${p.data.name}`} transition={{ type: "spring", stiffness: 260, damping: 26 }}>
+                  {label(p.data)}
+                </motion.span>
+              )}
+              {p.kind === "invalid" && <span className="pg-chip stale">{label(p.data)}</span>}
+              <span className="pg-kind">{t(KIND_TEXT[p.kind])}</span>
+            </button>
+          ))}
+        </motion.div>
+      </div>
+      <div className="controls">
+        <button type="button" className="btn primary" onClick={() => act({ kind: "new" })}>
+          <T en="Write new data" ja="新しいデータを書く" />
+        </button>
+        <button type="button" className="btn" onClick={() => act({ kind: "erase" })}>
+          <T en="Erase the block" ja="ブロックを消去する" />
+        </button>
+        <span className="pg-counts">
+          {(["free", "valid", "invalid"] as const).map((k) => (
+            <span key={k} className={`pg-count ${k}`}>
+              {t(KIND_TEXT[k])} <b>{count(block, k)}</b>
+            </span>
+          ))}
+        </span>
+      </div>
+      <p className="pg-caption" aria-live="polite">
+        {t(caption(event))}
+      </p>
+    </>
+  );
+}

@@ -1,0 +1,45 @@
+.ftl-cell { stroke-width: 2; transition: fill .3s, stroke .3s; }
+.ftl-cell.free { fill: var(--panel); stroke: var(--line); stroke-dasharray: 5 4; }
+.ftl-cell.valid { fill: color-mix(in srgb, var(--accent-2) 22%, var(--panel)); stroke: var(--accent-2); }
+.ftl-cell.invalid { fill: color-mix(in srgb, var(--bad) 14%, var(--panel)); stroke: color-mix(in srgb, var(--bad) 55%, var(--line)); }
+.ftl-cell.active.free { stroke: var(--accent); }
+.ftl-cell-text.valid { fill: var(--text); }
+.ftl-cell-text.invalid { fill: var(--bad); text-decoration: line-through; opacity: .8; }
+.ftl-row { fill: var(--panel-2); stroke: var(--line); transition: fill .3s; }
+.ftl-row.hot { fill: color-mix(in srgb, var(--accent) 22%, var(--panel-2)); stroke: var(--accent); }
+.ftl-label { color: var(--muted); font-size: .88rem; }
+.ftl-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+
+.ftl-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: .8rem; color: var(--muted); }
+.ftl-key { display: inline-flex; align-items: center; gap: 6px; }
+.ftl-key::before { content: ""; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--line); background: var(--panel); }
+.ftl-key.valid::before { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 22%, var(--panel)); }
+.ftl-key.invalid::before { border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); background: color-mix(in srgb, var(--bad) 14%, var(--panel)); }
+.ftl-key.free::before { border-style: dashed; }
+.ftl-key.active::before { border-color: var(--accent); background: transparent; }
+
+.ftl-gc { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.ftl-gc-block { display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel-2); transition: border-color .25s, box-shadow .25s; }
+.ftl-gc-block.active { border-color: var(--accent); }
+.ftl-gc-block.victim { border-color: var(--warn); box-shadow: 0 0 14px color-mix(in srgb, var(--warn) 45%, transparent); }
+.ftl-gc-head, .ftl-gc-foot { text-align: center; font-family: var(--mono); font-size: .75rem; color: var(--muted); }
+.ftl-gc-page { height: 28px; display: grid; place-items: center; border-radius: 6px; font-family: var(--mono); font-size: .85rem; font-weight: 700; border: 2px solid var(--line); transition: background .25s, border-color .25s, color .25s; }
+.ftl-gc-page.free { border-style: dashed; background: var(--panel); }
+.ftl-gc-page.valid { border-color: var(--accent-2); background: color-mix(in srgb, var(--accent-2) 22%, var(--panel)); }
+.ftl-gc-page.invalid { border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); background: color-mix(in srgb, var(--bad) 14%, var(--panel)); color: var(--bad); text-decoration: line-through; }
+.ftl-meters { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 12px; }
+.ftl-meters > div { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+.ftl-meters span { color: var(--muted); font-size: .78rem; }
+.ftl-meters b { font-family: var(--mono); font-size: 1.15rem; }
+.ftl-meters .wa b { color: var(--warn); }
+
+.ftl-heat-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.ftl-heat { padding: 10px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); }
+.ftl-heat-title { font-weight: 700; margin-bottom: 8px; }
+.ftl-heat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.ftl-heat-cell { aspect-ratio: 1; display: grid; place-items: center; border-radius: 8px; border: 1px solid var(--line); font-family: var(--mono); font-size: .85rem; font-weight: 700; transition: background .2s; }
+.ftl-heat-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 0; }
+.ftl-heat-stats dt { color: var(--muted); font-size: .72rem; }
+.ftl-heat-stats dd { margin: 0; font-family: var(--mono); font-weight: 700; }
+.ftl-progress { height: 6px; border-radius: 99px; background: var(--line); margin-top: 12px; overflow: hidden; }
+.ftl-progress > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .1s linear; }
