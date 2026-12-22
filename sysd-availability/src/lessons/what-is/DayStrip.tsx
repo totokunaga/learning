@@ -50,7 +50,7 @@ function caption(day: Day, turnedAway: number): Bi {
   if (down === 0)
     return {
       en: "The site is up all day, so every shopper is served. Click an hour to break the site for that hour.",
-      ja: "サイトは1日中動いているので、すべての買い物客がお店を使えます。どこかの1時間をクリックして、その時間だけサイトを止めてみましょう。",
+      ja: "サイトは1日中動いているので、買い物客は全員買い物できます。どれか1時間をクリックして、その時間だけサイトを止めてみましょう。",
     };
   if (down === HOURS)
     return {
@@ -58,8 +58,8 @@ function caption(day: Day, turnedAway: number): Bi {
       ja: "サイトは1日中止まっています。だれも買い物できないので、どちらの数字も0%です。",
     };
   return {
-    en: `The site is down for ${down} ${down === 1 ? "hour" : "hours"}, so it is up ${pct(uptime(day))} of the day. ${down === 1 ? "That hour" : "Those hours"} turned away ${turnedAway} of ${SHOPPERS.length} shoppers.`,
-    ja: `サイトは${down}時間止まっているので、1日のうち${pct(uptime(day))}の時間は動いています。止まっていた時間に、${SHOPPERS.length}人のうち${turnedAway}人の買い物客が使えずに帰りました。`,
+    en: `The site is down for ${down} ${down === 1 ? "hour" : "hours"}, so it is up ${pct(uptime(day))} of the day. It turned away ${turnedAway} of ${SHOPPERS.length} shoppers.`,
+    ja: `サイトが${down}時間止まったので、稼働していたのは1日の${pct(uptime(day))}です。${SHOPPERS.length}人の買い物客のうち、${turnedAway}人が買い物できずに帰りました。`,
   };
 }
 
@@ -85,13 +85,13 @@ export function DayStrip() {
   const meters: readonly { key: string; label: Bi; detail: Bi; value: number }[] = [
     {
       key: "time",
-      label: { en: "Time up", ja: "動いていた時間" },
+      label: { en: "Uptime", ja: "稼働時間" },
       detail: { en: `${upHours(day)} of ${HOURS} hours`, ja: `${HOURS}時間のうち${upHours(day)}時間` },
       value: uptime(day),
     },
     {
       key: "served",
-      label: { en: "Shoppers served", ja: "使えた買い物客" },
+      label: { en: "Shoppers served", ja: "買い物できた客" },
       detail: {
         en: `${SHOPPERS.length - turnedAway} of ${SHOPPERS.length} shoppers`,
         ja: `${SHOPPERS.length}人のうち${SHOPPERS.length - turnedAway}人`,
@@ -106,7 +106,7 @@ export function DayStrip() {
         viewBox={`-8 0 ${g.perRow * g.cell + 16} ${rows * g.rowH}`}
         className={rows > 1 ? "wi-day narrow" : "wi-day"}
         role="group"
-        aria-label={t({ en: "One day of the shop website, hour by hour", ja: "お店のサイトの1日。1時間ごと" })}
+        aria-label={t({ en: "One day of the shop website, hour by hour", ja: "お店のサイトの1日（1時間ごと）" })}
       >
         {Array.from({ length: rows }, (_, r) =>
           g.ticks.map((tick) => (
@@ -130,7 +130,7 @@ export function DayStrip() {
               tabIndex={0}
               aria-pressed={s === "down"}
               aria-label={t({
-                en: `${hourName(h).en}, ${s === "up" ? "up" : "down"}, ${VISITS_PER_HOUR[h]} shoppers`,
+                en: `${hourName(h).en}, ${s === "up" ? "up" : "down"}, ${VISITS_PER_HOUR[h]} ${VISITS_PER_HOUR[h] === 1 ? "shopper" : "shoppers"}`,
                 ja: `${hourName(h).ja}、${s === "up" ? "動いている" : "止まっている"}、買い物客${VISITS_PER_HOUR[h]}人`,
               })}
               className={`wi-hour ${s}`}
@@ -164,16 +164,16 @@ export function DayStrip() {
       </svg>
       <div className="wi-legend">
         <span>
-          <i className="wi-swatch traffic" /> <T en="shoppers per hour" ja="1時間あたりの買い物客の数" />
+          <i className="wi-swatch traffic" /> <T en="shoppers per hour" ja="1時間あたりの買い物客数" />
         </span>
         <span>
           <i className="wi-swatch arriving" /> <T en="shopper arriving" ja="やって来る買い物客" />
         </span>
         <span>
-          <i className="wi-swatch served" /> <T en="served" ja="使えた" />
+          <i className="wi-swatch served" /> <T en="served" ja="買い物できた" />
         </span>
         <span>
-          <i className="wi-swatch refused" /> <T en="turned away" ja="使えずに帰った" />
+          <i className="wi-swatch refused" /> <T en="turned away" ja="買い物できずに帰った" />
         </span>
       </div>
 
@@ -196,10 +196,10 @@ export function DayStrip() {
 
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => setRunning((r) => !r)}>
-          {running ? <T en="Pause" ja="一時停止" /> : <T en="Play the day" ja="1日を再生する" />}
+          {running ? <T en="Pause" ja="一時停止" /> : <T en="Play the day" ja="1日を再生" />}
         </button>
         <button type="button" className="btn" onClick={() => setDay(START)}>
-          <T en="Reset to one hour down at 3:00" ja="3時の1時間だけ止まった状態にもどす" />
+          <T en="Reset to one hour down at 3:00" ja="3時台だけ止まった状態にもどす" />
         </button>
         <span className="wi-clock mono" aria-hidden>
           🕒 {clockText(clock)}
@@ -207,7 +207,7 @@ export function DayStrip() {
         <span className="wi-sofar">
           <T
             en={`So far today: ${soFar.filter((o) => o.served).length} served, ${soFar.filter((o) => !o.served).length} turned away`}
-            ja={`今日ここまで: 使えた ${soFar.filter((o) => o.served).length}人、帰った ${soFar.filter((o) => !o.served).length}人`}
+            ja={`今日ここまでに買い物できた人は${soFar.filter((o) => o.served).length}人、帰った人は${soFar.filter((o) => !o.served).length}人`}
           />
         </span>
       </div>

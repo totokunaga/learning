@@ -15,22 +15,22 @@ export default function NinesLesson() {
           en={
             <>
               Engineers often describe availability by counting its nines. 99.9% is <strong>three nines</strong>, and
-              99.999% is <strong>five nines</strong>. The numbers look almost the same, but each extra nine leaves only a
-              tenth of the downtime the one before it allowed.
+              99.999% is <strong>five nines</strong>. The numbers look almost the same, but each extra nine cuts the
+              allowed downtime to a tenth.
             </>
           }
           ja={
             <>
               エンジニアは、可用性を「9」の数で表すことがよくあります。99.9%は<strong>スリーナイン</strong>、99.999%は
               <strong>ファイブナイン</strong>
-              です。数字はほとんど同じに見えますが、9が1つ増えるたびに、止まってよい時間は前の10分の1になります。
+              と呼ばれます。数字はほとんど同じに見えますが、9が1つ増えるたびに、止まってよい時間は前の10分の1になります。
             </>
           }
         />
       </p>
 
       <h2>
-        <T en="Each nine cuts the downtime by 10" ja="9が1つ増えると、停止時間は10分の1" />
+        <T en="Each nine divides the downtime by 10" ja="9が1つ増えると、停止時間は10分の1" />
       </h2>
       <p>
         <T
@@ -43,7 +43,7 @@ export default function NinesLesson() {
           }
           ja={
             <>
-              365日の1年は525,600分です。99.9%を約束するサービスは、その0.1%、つまり約526分（8.8時間）まで止まってよいことになります。99.99%を約束するなら、止まってよいのは0.01%だけで、約53分です。1か月でも1週間でも1日でも、同じように計算できます。
+              1年を365日とすると、1年は525,600分です。99.9%を約束するサービスは、その0.1%、つまり約526分（8.8時間）まで止まってよいことになります。99.99%を約束するなら、止まってよいのは0.01%だけで、約53分です。1か月でも1週間でも1日でも、同じように計算できます。
             </>
           }
         />
@@ -52,7 +52,7 @@ export default function NinesLesson() {
         title={{ en: "The nines ladder", ja: "「9」のはしご" }}
         hint={{
           en: "Switch between per year and per day, then click a rung to read all four numbers for it.",
-          ja: "「1年あたり」と「1日あたり」を切りかえてから、段をクリックして4つの期間の数字を読んでみましょう。",
+          ja: "「1年あたり」と「1日あたり」を切りかえてみましょう。段をクリックすると、その段の4つの期間すべての数字が出ます。",
         }}
       >
         <NinesLadder />
@@ -65,14 +65,14 @@ export default function NinesLesson() {
         <T
           en={
             <>
-              Draw a year as 365 squares, one for each day. Then take all of the year's allowed downtime, add it up, and
-              paint it at the very start of January 1. At 99%, the paint covers more than three whole days. At 99.999%,
+              Draw a year as 365 squares, one for each day. Then add up all of the year's allowed downtime and paint it
+              at the very start of January 1. At 99%, the paint covers more than three whole days. At 99.999%,
               it is a sliver of one square, too thin to see until you zoom in.
             </>
           }
           ja={
             <>
-              1年を、1日に1マスずつ、365個のマスで描いてみます。その年に止まってよい時間をすべて足して、1月1日のいちばん最初からぬっていきます。99%なら、まる3日より多くがぬられます。99.999%なら、ぬられるのは1マスのほんの少しだけで、拡大しないと見えません。
+              1日を1マスとして、1年を365個のマスで表してみましょう。その年に止まってよい時間をすべて足し合わせ、1月1日のいちばん最初からまとめてぬっていきます。99%なら、ぬられる部分はまる3日分を超えます。99.999%なら、ぬられるのは1マスのほんのわずかで、拡大しないと見えません。
             </>
           }
         />
@@ -88,7 +88,7 @@ export default function NinesLesson() {
       </Stage>
 
       <h2>
-        <T en="Feel one day of downtime" ja="1日の停止時間を体で感じる" />
+        <T en="Feel one day's allowed downtime" ja="1日に止まってよい時間を体感する" />
       </h2>
       <p>
         <T
@@ -101,7 +101,7 @@ export default function NinesLesson() {
           }
           ja={
             <>
-              それぞれの約束を、毎日チェックするとしてみましょう。ワンナインのサービスは、1日に2.4時間まで止まってもかまいません。ファイブナインのサービスが止まってよいのは、1日に1秒もありません。下のボタンを押したままにしてサービスを止め、どの約束から先にやぶれるかを見てみましょう。
+              それぞれの約束を、毎日チェックするとしましょう。ワンナインのサービスなら、1日に2.4時間まで止まってもかまいません。ファイブナインのサービスが止まってよいのは、1日に1秒もありません。下のボタンを長押ししてサービスを止め、どの約束から守れなくなるかを見てみましょう。
             </>
           }
         />
@@ -110,7 +110,7 @@ export default function NinesLesson() {
         title={{ en: "How long can you be down today?", ja: "今日はどれだけ止まってよい？" }}
         hint={{
           en: "Hold the button for about one second, and five nines breaks. Then start a new day and try to keep four nines.",
-          ja: "ボタンを1秒ほど押すと、ファイブナインはやぶれます。次に新しい1日を始めて、フォーナインを守れるか試してみましょう。",
+          ja: "ボタンを1秒ほど押し続けると、ファイブナインの約束は守れなくなります。次に新しい1日を始めて、フォーナインを守れるか試してみましょう。",
         }}
       >
         <HoldDown />
@@ -129,7 +129,7 @@ export default function NinesLesson() {
             ja={
               <>
                 Googleの本『Site Reliability
-                Engineering』は、「信頼性を一段上げるには、その前の一段の100倍の費用がかかることもある」と注意しています。さらに、99%の時間しか動かないスマートフォンを使っている人には、99.99%のサービスと99.999%のサービスの区別がつかない、とも書いています。だからチームは、書ける中でいちばん大きな数ではなく、ユーザーに必要な数を選びます。
+                Engineering』は、「信頼性を一段上げるには、その前の一段の100倍の費用がかかることもある」と書いています。さらに、99%の時間しか動かないスマートフォンを使っている人には、99.99%のサービスと99.999%のサービスの区別がつかない、とも指摘しています。だからチームは、できるだけ大きな数ではなく、ユーザーが必要とする数を目標に選びます。
               </>
             }
           />
@@ -145,7 +145,7 @@ export default function NinesLesson() {
           }
           ja={
             <>
-              9を増やすには、それだけ多くの予備の設備が必要です。停電のあいだも止まってはいけないデータセンターは、部屋いっぱいの電池と、自前のディーゼル発電機を備えています。
+              9を増やすほど、予備の設備がたくさん必要になります。停電のあいだも止まってはいけないデータセンターは、電池をずらりと並べた部屋と、自前のディーゼル発電機を備えています。
             </>
           }
         />

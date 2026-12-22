@@ -74,7 +74,7 @@ export function NinesLadder() {
                   />
                   {share < 0.005 && (
                     <span className="nn-rung-tiny">
-                      <T en="too short to see at this scale" ja="短すぎて、この目盛りでは見えません" />
+                      <T en="too short to see at this scale" ja="短すぎて、この縮尺では見えません" />
                     </span>
                   )}
                 </span>

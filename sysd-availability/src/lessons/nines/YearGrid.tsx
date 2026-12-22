@@ -15,17 +15,17 @@ const ZOOM_TEXT: Record<Zoom, { button: Bi; cell: Bi; whole: Bi }> = {
   year: {
     button: { en: "The whole year", ja: "1年全体" },
     cell: { en: "day", ja: "日" },
-    whole: { en: "Each square is one day.", ja: "1つのマスが1日です。" },
+    whole: { en: "Each square is one day.", ja: "1マスが1日です。" },
   },
   day: {
-    button: { en: "Zoom in: January 1", ja: "拡大: 1月1日" },
+    button: { en: "Zoom in: January 1", ja: "拡大：1月1日" },
     cell: { en: "hour", ja: "時間" },
-    whole: { en: "Each square is one hour of January 1.", ja: "1つのマスが、1月1日の1時間です。" },
+    whole: { en: "Each square is one hour of January 1.", ja: "1マスが、1月1日の1時間です。" },
   },
   hour: {
-    button: { en: "Zoom in: its first hour", ja: "拡大: 最初の1時間" },
+    button: { en: "Zoom in: its first hour", ja: "拡大：最初の1時間" },
     cell: { en: "minute", ja: "分" },
-    whole: { en: "Each square is one minute of the first hour of the year.", ja: "1つのマスが、1年の最初の1時間のうちの1分です。" },
+    whole: { en: "Each square is one minute of the first hour of the year.", ja: "1マスが、1年の最初の1時間のうちの1分です。" },
   },
 };
 
@@ -58,7 +58,7 @@ function caption(a: number, zoom: Zoom): Bi {
   const cells = ZOOMS[zoom].cells;
   const cell = ZOOM_TEXT[zoom].cell;
   const total = durationText(downtimeSeconds(a, "year"));
-  const amount = n >= 10 ? n.toFixed(0) : n >= 1 ? n.toFixed(2) : n.toFixed(n >= 0.01 ? 2 : 4);
+  const amount = n >= 10 ? n.toFixed(0) : n >= 1 ? n.toFixed(1) : n.toFixed(n >= 0.01 ? 2 : 4);
   const better = zoomToSee(a);
   const lead: Bi = {
     en: `At ${percentText(a)}, the year's downtime adds up to ${total.en}.`,
@@ -67,14 +67,14 @@ function caption(a: number, zoom: Zoom): Bi {
   const body: Bi =
     n > cells
       ? {
-          en: `It fills all ${cells} squares here and runs on past them.`,
-          ja: `ここにある${cells}マスをすべてうめて、さらにその先まで続きます。`,
+          en: `It fills all ${cells} squares here and keeps going past them.`,
+          ja: `ここにある${cells}マスをすべてぬりつぶし、さらにその先まで続きます。`,
         }
       : n >= 1
-        ? { en: `That fills ${amount} ${cell.en} squares.`, ja: `これは${amount}マス分（${amount}${cell.ja}）です。` }
+        ? { en: `That fills ${amount} ${cell.en} squares.`, ja: `ぬられるのは${amount}マス分（${amount}${cell.ja}）です。` }
         : {
-            en: `That is ${amount} of one ${cell.en} square, a sliver you can hardly see.${ZOOM_ORDER.indexOf(better) > ZOOM_ORDER.indexOf(zoom) ? " Zoom in." : ""}`,
-            ja: `これは1マスの${amount}倍しかなく、ほとんど見えません。${ZOOM_ORDER.indexOf(better) > ZOOM_ORDER.indexOf(zoom) ? "拡大してみましょう。" : ""}`,
+            en: `That covers ${amount} of one ${cell.en} square, a sliver you can hardly see.${ZOOM_ORDER.indexOf(better) > ZOOM_ORDER.indexOf(zoom) ? " Zoom in." : ""}`,
+            ja: `ぬられるのは1マスの${amount}倍だけで、ほとんど見えません。${ZOOM_ORDER.indexOf(better) > ZOOM_ORDER.indexOf(zoom) ? "拡大してみましょう。" : ""}`,
           };
   return { en: `${lead.en} ${body.en}`, ja: `${lead.ja}${body.ja}` };
 }

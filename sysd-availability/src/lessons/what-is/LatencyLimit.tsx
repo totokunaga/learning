@@ -26,7 +26,7 @@ const limitText = (ms: number): Bi =>
 
 const VERDICT_TEXT: Record<Verdict, Bi> = {
   good: { en: "good", ja: "成功" },
-  slow: { en: "too slow", ja: "遅すぎる" },
+  slow: { en: "too slow", ja: "時間切れ" },
   error: { en: "error", ja: "エラー" },
 };
 
@@ -45,7 +45,7 @@ export function LatencyLimit() {
 
   return (
     <>
-      <svg viewBox={`0 0 ${W} 236`} className="wi-latency" role="img" aria-label={t({ en: `40 responses. ${counts.good} good, ${counts.slow} too slow, ${counts.error} errors.`, ja: `40個のレスポンス。成功${counts.good}個、遅すぎる${counts.slow}個、エラー${counts.error}個。` })}>
+      <svg viewBox={`0 0 ${W} 236`} className="wi-latency" role="img" aria-label={t({ en: `40 responses. ${counts.good} good, ${counts.slow} too slow, ${counts.error} errors.`, ja: `40件のレスポンス。成功${counts.good}件、時間切れ${counts.slow}件、エラー${counts.error}件。` })}>
         {GRID.map((g) => (
           <g key={g.ms}>
             <line x1={LEFT} x2={W - 4} y1={yOf(g.ms)} y2={yOf(g.ms)} className="wi-grid" />
@@ -78,12 +78,12 @@ export function LatencyLimit() {
         })}
         <line x1={LEFT} x2={W - 4} y1={PLOT_BOTTOM} y2={PLOT_BOTTOM} className="wi-base" />
         <text x={4} y={230} className="wi-axis">
-          {t({ en: "40 requests in one minute, in the order they came", ja: "1分間の40個のリクエスト（来た順）" })}
+          {t({ en: "40 requests in one minute, in order of arrival", ja: "1分間のリクエスト40件（届いた順）" })}
         </text>
         <motion.g initial={false} animate={{ y: lineY, opacity: limit === Infinity ? 0 : 1 }} transition={{ type: "spring", stiffness: 220, damping: 26 }}>
           <line x1={LEFT} x2={W - 4} y1={0} y2={0} className="wi-limit" />
           <text x={W - 6} y={-5} textAnchor="end" className="wi-limit-label">
-            {t({ en: `limit ${limitText(limit).en}`, ja: `制限 ${limitText(limit).ja}` })}
+            {t({ en: `limit ${limitText(limit).en}`, ja: `制限時間 ${limitText(limit).ja}` })}
           </text>
         </motion.g>
       </svg>
@@ -95,7 +95,7 @@ export function LatencyLimit() {
           ) : (
             <T
               en={<>A request counts as good if its answer comes back within <b className="mono">{limitText(limit).en}</b>.</>}
-              ja={<>答えが <b className="mono">{limitText(limit).ja}</b> 以内に返ってきたリクエストを、成功とみなします。</>}
+              ja={<>答えが<b className="mono">{limitText(limit).ja}</b>以内に返ってきたリクエストを、成功とみなします。</>}
             />
           )}
         </span>
@@ -117,18 +117,18 @@ export function LatencyLimit() {
           </span>
         ))}
         <span className="wi-share">
-          <T en="Counts as up:" ja="動いていたとみなす割合:" /> <b data-testid="wi-share">{pct(share)}</b>
+          <T en="Counts as up:" ja="稼働とみなす割合：" /> <b data-testid="wi-share">{pct(share)}</b>
         </span>
       </div>
       <p className="wi-caption" aria-live="polite">
         {limit === Infinity
           ? t({
               en: `With no time limit, only the 2 errors count as failures, so this minute is ${pct(share)} available. Now drag the slider to the left.`,
-              ja: `時間の制限がなければ、失敗になるのはエラーの2個だけです。この1分間の可用性は${pct(share)}です。スライダーを左に動かしてみましょう。`,
+              ja: `制限時間がなければ、失敗はエラーの2件だけなので、この1分間の可用性は${pct(share)}です。スライダーを左に動かしてみましょう。`,
             })
           : t({
               en: `With a ${limitText(limit).en} limit, ${counts.good} of 40 requests count as good, so the same minute is ${pct(share)} available.`,
-              ja: `制限を${limitText(limit).ja}にすると、40個のうち成功とみなされるのは${counts.good}個です。同じ1分間なのに、可用性は${pct(share)}になります。`,
+              ja: `制限時間を${limitText(limit).ja}にすると、40件のうち成功とみなされるのは${counts.good}件です。同じ1分間なのに、可用性は${pct(share)}になります。`,
             })}
       </p>
     </>

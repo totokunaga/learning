@@ -85,6 +85,8 @@ export function RepairTimeline() {
         {rows.map((r) => {
           const segs = timeline(r.mtbf, r.mttr);
           const down = stateAt(segs, clock) === "down";
+          const failures = failuresBy(segs, SPAN_HOURS);
+          const downHours = hours(Number(num(hoursIn(segs, "down", SPAN_HOURS))));
           return (
             <div key={r.key} className={`ms-row ${r.key}`}>
               <div className="ms-row-head">
@@ -100,8 +102,8 @@ export function RepairTimeline() {
               <Strip mtbf={r.mtbf} mttr={r.mttr} clock={clock} />
               <div className="ms-row-foot">
                 <T
-                  en={`${failuresBy(segs, SPAN_HOURS)} failures in 60 days, ${num(hoursIn(segs, "down", SPAN_HOURS))} hours down in total`}
-                  ja={`60日で${failuresBy(segs, SPAN_HOURS)}回故障、止まっていた時間は合計${num(hoursIn(segs, "down", SPAN_HOURS))}時間`}
+                  en={`${failures} ${failures === 1 ? "failure" : "failures"} in 60 days, ${downHours.en} down in total`}
+                  ja={`60日間で故障${failures}回、停止時間は合計${downHours.ja}`}
                 />
               </div>
             </div>
@@ -116,13 +118,13 @@ export function RepairTimeline() {
 
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => setRunning((r) => !r)}>
-          {running ? <T en="Pause" ja="一時停止" /> : <T en="Play the 60 days" ja="60日間を再生する" />}
+          {running ? <T en="Pause" ja="一時停止" /> : <T en="Play the 60 days" ja="60日間を再生" />}
         </button>
       </div>
       <p className="ms-caption">
         <T
-          en={`Repairing twice as fast and failing half as often both give ${pct(better)}. The first keeps every failure and makes each one shorter. The second keeps each repair as long and has about half as many failures.`}
-          ja={`修理を2倍速くしても、故障を半分に減らしても、可用性はどちらも${pct(better)}です。前者は故障の回数はそのままで、1回ごとの停止が短くなります。後者は1回の修理の長さはそのままで、故障の回数が約半分になります。`}
+          en={`Repairing twice as fast and failing half as often both give ${pct(better)}. Faster repair keeps the same number of failures, each one shorter. Rarer failures keep each repair just as long, but there are about half as many.`}
+          ja={`修理を2倍速くしても、故障を半分に減らしても、可用性はどちらも${pct(better)}です。修理を速くすると、故障の回数はそのままで、1回ごとの停止が短くなります。故障を減らすと、1回の修理の長さはそのままで、故障の回数が約半分になります。`}
         />
       </p>
     </>

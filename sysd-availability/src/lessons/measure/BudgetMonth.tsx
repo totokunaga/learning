@@ -33,6 +33,11 @@ function minutes(m: number): Bi {
   if (m < 60) return { en: `${n(m)} ${m === 1 ? "minute" : "minutes"}`, ja: `${n(m)}分` };
   return { en: `${n(m / 60)} ${m === 60 ? "hour" : "hours"}`, ja: `${n(m / 60)}時間` };
 }
+/** The same amount in the short form that fits inside one day cell: "5 min", "8 h". */
+function shortMinutes(m: number): Bi {
+  const n = (v: number) => String(Math.round(v * 10) / 10);
+  return m < 60 ? { en: `${n(m)} min`, ja: `${n(m)}分` } : { en: `${n(m / 60)} h`, ja: `${n(m / 60)}時間` };
+}
 const pct2 = (a: number) => `${(Math.floor(a * 10000) / 100).toFixed(2)}%`;
 
 /** The burn-down line: flat across each day, dropping in the middle of a day with an incident. */
@@ -66,12 +71,12 @@ export function BudgetMonth() {
 
   const sloText: Bi =
     sli >= plan.slo
-      ? { en: `SLO ${percentText(plan.slo)}: met`, ja: `SLO ${percentText(plan.slo)}: 達成` }
-      : { en: `SLO ${percentText(plan.slo)}: missed`, ja: `SLO ${percentText(plan.slo)}: 未達成` };
+      ? { en: `SLO ${percentText(plan.slo)}: met`, ja: `SLO ${percentText(plan.slo)}：達成` }
+      : { en: `SLO ${percentText(plan.slo)}: missed`, ja: `SLO ${percentText(plan.slo)}：未達成` };
   const slaText: Bi =
     back === 0
-      ? { en: `SLA ${percentText(SLA)}: met, no credit owed`, ja: `SLA ${percentText(SLA)}: 達成。クレジットなし` }
-      : { en: `SLA ${percentText(SLA)}: missed, customers get a ${back}% credit`, ja: `SLA ${percentText(SLA)}: 未達成。お客さんに料金の${back}%分のクレジット` };
+      ? { en: `SLA ${percentText(SLA)}: met, no credit owed`, ja: `SLA ${percentText(SLA)}：達成（クレジットなし）` }
+      : { en: `SLA ${percentText(SLA)}: missed, customers get a ${back}% credit`, ja: `SLA ${percentText(SLA)}：未達成（クレジットは料金の${back}%）` };
 
   return (
     <>
@@ -112,7 +117,7 @@ export function BudgetMonth() {
         </div>
       </div>
 
-      <svg viewBox={`0 0 ${W} 196`} className="ms-burn" role="img" aria-label={t({ en: "Error budget left on each day of the month", ja: "月の各日に残っているエラーバジェット" })}>
+      <svg viewBox={`0 0 ${W} 196`} className="ms-burn" role="img" aria-label={t({ en: "Error budget left on each day of the month", ja: "その月の毎日のエラーバジェットの残り" })}>
         {frozen !== null && (
           <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} key={`freeze-${frozen}`}>
             <rect x={LEFT + frozen * DAY_W} y={TOP - 18} width={(MONTH_DAYS - frozen) * DAY_W} height={FLOOR - TOP + 18} className="ms-freeze" />
@@ -143,16 +148,16 @@ export function BudgetMonth() {
       </svg>
       <div className="ms-burn-legend">
         <span>
-          <b className="ms-key shipped">▲</b> <T en="release shipped" ja="リリースした" />
+          <b className="ms-key shipped">▲</b> <T en="release shipped" ja="リリース済み" />
         </span>
         <span>
-          <b className="ms-key halted">✕</b> <T en="release halted" ja="リリースを止めた" />
+          <b className="ms-key halted">✕</b> <T en="release halted" ja="リリース中止" />
         </span>
         <span>
           <i className="ms-key-dot" /> <T en="incident" ja="インシデント" />
         </span>
         <span>
-          <i className="ms-key-line full" /> <T en={`full budget, ${minutes(budget).en}`} ja={`バジェット満タン（${minutes(budget).ja}）`} />
+          <i className="ms-key-line full" /> <T en={`full budget, ${minutes(budget).en}`} ja={`バジェット全体（${minutes(budget).ja}）`} />
         </span>
         <span>
           <i className="ms-key-line empty" /> <T en="budget used up" ja="バジェットを使い切った" />
@@ -173,13 +178,13 @@ export function BudgetMonth() {
               whileTap={{ scale: 0.9 }}
               aria-label={t(
                 incident
-                  ? { en: `Day ${day}, incident of ${minutes(incident.minutes).en}. Click to remove it.`, ja: `${day}日目、${minutes(incident.minutes).ja}のインシデント。クリックで取り消す` }
-                  : { en: `Day ${day}. Click to add an incident.`, ja: `${day}日目。クリックでインシデントを起こす` },
+                  ? { en: `Day ${day}, incident of ${minutes(incident.minutes).en}. Click to remove it.`, ja: `${day}日目、${minutes(incident.minutes).ja}のインシデント。クリックで取り消します` }
+                  : { en: `Day ${day}. Click to add an incident.`, ja: `${day}日目。クリックでインシデントを起こします` },
               )}
             >
               <span className="ms-day-num">{day}</span>
               {release && <span className={release.shipped ? "ms-day-rel shipped" : "ms-day-rel halted"}>{release.shipped ? "▲" : "✕"}</span>}
-              {incident && <span className="ms-day-hit mono">{t(minutes(incident.minutes))}</span>}
+              {incident && <span className="ms-day-hit mono">{t(shortMinutes(incident.minutes))}</span>}
             </motion.button>
           );
         })}
@@ -200,12 +205,12 @@ export function BudgetMonth() {
       <p className="ms-caption" aria-live="polite">
         {frozen === null
           ? t({
-              en: `${minutes(downMinutes(plan)).en} of downtime so far uses ${Math.round((downMinutes(plan) / budget) * 100)}% of the budget. Every planned release ships. Click a day to add an incident.`,
-              ja: `ここまでの停止時間は${minutes(downMinutes(plan)).ja}で、バジェットの${Math.round((downMinutes(plan) / budget) * 100)}%を使いました。予定のリリースはすべて出せます。日付をクリックして、インシデントを起こしてみましょう。`,
+              en: `So far, ${minutes(downMinutes(plan)).en} of downtime has used ${Math.round((downMinutes(plan) / budget) * 100)}% of the budget. Every planned release ships. Click a day to add an incident.`,
+              ja: `ここまでの停止時間は${minutes(downMinutes(plan)).ja}で、バジェットの${Math.round((downMinutes(plan) / budget) * 100)}%を使いました。予定していたリリースは、すべて出せます。日付をクリックして、インシデントを起こしてみましょう。`,
             })
           : t({
-              en: `The budget ran out on day ${frozen}. ${ships.filter((r) => !r.shipped).length} planned releases are halted for the rest of the month, and the team works on reliability instead.`,
-              ja: `${frozen}日目にバジェットを使い切りました。その月の残りの予定のリリース${ships.filter((r) => !r.shipped).length}回は止まり、チームは代わりに信頼性を上げる作業をします。`,
+              en: `The budget ran out on day ${frozen}. The team halts ${ships.filter((r) => !r.shipped).length} planned ${ships.filter((r) => !r.shipped).length === 1 ? "release" : "releases"} for the rest of the month and works on reliability instead.`,
+              ja: `${frozen}日目にバジェットを使い切りました。チームは月末までに予定していたリリース${ships.filter((r) => !r.shipped).length}回を止め、代わりに信頼性を上げる作業をします。`,
             })}
       </p>
     </>

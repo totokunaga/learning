@@ -64,7 +64,7 @@
 .ms-day-rel { position: absolute; top: 2px; right: 4px; font-size: .62rem; }
 .ms-day-rel.shipped { color: var(--electron); }
 .ms-day-rel.halted { color: var(--muted); }
-.ms-day-hit { font-size: .62rem; color: var(--text); line-height: 1.1; text-align: center; overflow-wrap: anywhere; }
+.ms-day-hit { font-size: .62rem; color: var(--text); line-height: 1.1; text-align: center; word-break: keep-all; }
 
 .ms-status { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; margin-top: 12px; }
 .ms-sli b { font-size: 1.3rem; color: var(--accent); margin-left: 4px; }

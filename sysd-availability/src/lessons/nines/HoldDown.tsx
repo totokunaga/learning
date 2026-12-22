@@ -12,22 +12,22 @@ function caption(held: number): Bi {
   if (held === 0)
     return {
       en: "Nothing has gone wrong today yet. Press and hold the red button to take the service down.",
-      ja: "今日はまだ何も起きていません。赤いボタンを押したままにして、サービスを止めてみましょう。",
+      ja: "今日はまだ一度も止まっていません。赤いボタンを長押しして、サービスを止めてみましょう。",
     };
   const broken = RUNGS.filter((a) => dayBudgetUsed(a, held) >= 1);
   const next = RUNGS.filter((a) => dayBudgetUsed(a, held) < 1).at(-1);
-  const lead: Bi = { en: `The service has been down for ${heldText(held)} today.`, ja: `今日、サービスは${held.toFixed(1)}秒止まりました。` };
+  const lead: Bi = { en: `The service has been down for ${heldText(held)} today.`, ja: `今日の停止時間は合計${held.toFixed(1)}秒です。` };
   const brokenText: Bi =
     broken.length === 0
       ? { en: "Every promise still holds.", ja: "まだどの約束も守れています。" }
       : {
-          en: `That breaks the ${broken.map(percentText).join(" and ")} ${broken.length === 1 ? "promise" : "promises"} for the whole day.`,
-          ja: `これで、この日の${broken.map(percentText).join("と")}の約束はやぶれました。`,
+          en: `That breaks the ${broken.map(percentText).join(", ").replace(/, ([^,]*)$/, " and $1")} ${broken.length === 1 ? "promise" : "promises"} for the whole day.`,
+          ja: `この日はもう、${broken.map(percentText).join("、")}の約束を守れません。`,
         };
   const nextText: Bi = next
     ? {
-        en: ` It has used ${Math.round(dayBudgetUsed(next, held) * 100)}% of the ${percentText(next)} day.`,
-        ja: `${percentText(next)}の1日分は、${Math.round(dayBudgetUsed(next, held) * 100)}%を使いました。`,
+        en: ` It has used ${Math.round(dayBudgetUsed(next, held) * 100)}% of the ${durationText(downtimeSeconds(next, "day")).en} a day that ${percentText(next)} allows.`,
+        ja: `${percentText(next)}なら1日に止まってよい${durationText(downtimeSeconds(next, "day")).ja}のうち、${Math.round(dayBudgetUsed(next, held) * 100)}%を使いました。`,
       }
     : { en: "", ja: "" };
   return { en: `${lead.en} ${brokenText.en}${nextText.en}`, ja: `${lead.ja}${brokenText.ja}${nextText.ja}` };
@@ -76,7 +76,7 @@ export function HoldDown() {
           <span className="nn-hold-icon" aria-hidden>
             ⏻
           </span>
-          {pressedAt !== null ? <T en="Down… let go to fix it" ja="停止中… 指をはなすと直ります" /> : <T en="Hold to take the service down" ja="押している間、サービスが止まる" />}
+          {pressedAt !== null ? <T en="Down… let go to fix it" ja="停止中…はなすと直ります" /> : <T en="Hold to take the service down" ja="長押しでサービスを止める" />}
         </motion.button>
         <div className="nn-hold-clock">
           <span className="mono" data-testid="nn-held">
@@ -110,7 +110,7 @@ export function HoldDown() {
                 animate={{ scale: 1, rotate: 0 }}
                 transition={{ type: "spring", stiffness: 500, damping: 14 }}
               >
-                {broken ? <T en="broken" ja="やぶれた" /> : `${Math.round(used * 100)}%`}
+                {broken ? <T en="broken" ja="超過" /> : `${Math.round(used * 100)}%`}
               </motion.span>
             </li>
           );
