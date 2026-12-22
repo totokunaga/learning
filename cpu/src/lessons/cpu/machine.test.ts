@@ -71,7 +71,7 @@ describe("preset programs", () => {
 
   it("keeps program data out of the code area", () => {
     for (const p of PROGRAMS) expect(() => assemble(p)).not.toThrow();
-    const clash: Program = { ...program("add"), data: [{ addr: 1, value: 9, label: "oops" }] };
+    const clash: Program = { ...program("add"), data: [{ addr: 1, value: 9, label: { en: "oops", ja: "oops" } }] };
     expect(() => assemble(clash)).toThrow();
   });
 });
@@ -123,13 +123,13 @@ describe("the fetch-decode-execute cycle", () => {
   it("wraps subtraction below zero and raises the carry flag", () => {
     const m = assemble({
       id: "t",
-      title: "",
+      title: { en: "", ja: "" },
       icon: "",
-      blurb: "",
+      blurb: { en: "", ja: "" },
       code: [{ op: "LOAD", addr: 14 }, { op: "SUB", addr: 15 }, { op: "HALT" }],
       data: [
-        { addr: 14, value: 2, label: "a" },
-        { addr: 15, value: 3, label: "b" },
+        { addr: 14, value: 2, label: { en: "a", ja: "a" } },
+        { addr: 15, value: 3, label: { en: "b", ja: "b" } },
       ],
     });
     const s = runToHalt(boot(m));
@@ -140,9 +140,9 @@ describe("the fetch-decode-execute cycle", () => {
   it("JZ jumps only when the last result was zero", () => {
     const m = assemble({
       id: "t",
-      title: "",
+      title: { en: "", ja: "" },
       icon: "",
-      blurb: "",
+      blurb: { en: "", ja: "" },
       code: [
         { op: "LOAD", addr: 15 },
         { op: "SUB", addr: 15 },
@@ -152,8 +152,8 @@ describe("the fetch-decode-execute cycle", () => {
         { op: "HALT" },
       ],
       data: [
-        { addr: 14, value: 99, label: "untouched" },
-        { addr: 15, value: 4, label: "n" },
+        { addr: 14, value: 99, label: { en: "untouched", ja: "untouched" } },
+        { addr: 15, value: 4, label: { en: "n", ja: "n" } },
       ],
     });
     const { final, events } = trace(m);

@@ -73,7 +73,7 @@ describe("round-robin scheduler", () => {
   });
 
   it("charges a context switch only when the core changes process", () => {
-    const solo: Process[] = [{ id: "solo", name: "Solo", icon: "", color: "", work: 5 }];
+    const solo: Process[] = [{ id: "solo", work: 5 }];
     const events = simulate(solo, { slice: 1, switchCost: 1, cores: 1 });
     expect(events.filter((e) => e.kind === "switch")).toHaveLength(1);
     expect(summarize(events, solo).end).toBe(6);

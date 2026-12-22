@@ -2,38 +2,72 @@ import { useEffect, useState, type ReactNode } from "react";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import { BitSwitch, Callout, Stage, useTicker } from "../components/ui";
 import { RealPhotos } from "../components/RealPhotos";
+import { T, useT, type Bi } from "../i18n";
 import { bits, decode, encode, MEM_SIZE, mnemonic, OPCODES, type Instruction, type Op } from "./cpu/isa";
 import { boot, current, PHASE_OF, step, upcoming, type CpuEvent, type CpuState, type Phase } from "./cpu/machine";
 import { assemble, PROGRAMS, type Program } from "./cpu/programs";
 
 const OPS = Object.keys(OPCODES) as Op[];
 
-const SAYS: Record<Op, (a: number) => string> = {
-  LOAD: (a) => `Copy the number stored at address ${a} into register A.`,
-  ADD: (a) => `Add the number stored at address ${a} to register A.`,
-  SUB: (a) => `Subtract the number stored at address ${a} from register A.`,
-  STORE: (a) => `Copy register A into RAM at address ${a}.`,
-  JMP: (a) => `Jump: put ${a} into the PC, so the next instruction comes from address ${a}.`,
-  JZ: (a) => `If the last result was zero, jump to address ${a}. Otherwise go on to the next instruction.`,
-  JNZ: (a) => `If the last result was NOT zero, jump to address ${a}. Otherwise go on to the next instruction.`,
-  HALT: () => "Stop. The program is finished. The CPU ignores the operand bits.",
+/** Notation that reads the same in every language. */
+const same = (s: string): Bi => ({ en: s, ja: s });
+
+const SAYS: Record<Op, (a: number) => Bi> = {
+  LOAD: (a) => ({
+    en: `Copy the number stored at address ${a} into register A.`,
+    ja: `アドレス${a}に入っている数を、レジスタAにコピーします。`,
+  }),
+  ADD: (a) => ({
+    en: `Add the number stored at address ${a} to register A.`,
+    ja: `アドレス${a}に入っている数を、レジスタAに足します。`,
+  }),
+  SUB: (a) => ({
+    en: `Subtract the number stored at address ${a} from register A.`,
+    ja: `レジスタAから、アドレス${a}に入っている数を引きます。`,
+  }),
+  STORE: (a) => ({
+    en: `Copy register A into RAM at address ${a}.`,
+    ja: `レジスタAの値を、RAMのアドレス${a}にコピーします。`,
+  }),
+  JMP: (a) => ({
+    en: `Jump: put ${a} into the PC, so the next instruction comes from address ${a}.`,
+    ja: `ジャンプします。PCに${a}を入れるので、次の命令はアドレス${a}から取ってきます。`,
+  }),
+  JZ: (a) => ({
+    en: `If the last result was zero, jump to address ${a}. Otherwise go on to the next instruction.`,
+    ja: `直前の結果が0なら、アドレス${a}へジャンプします。0でなければ、そのまま次の命令へ進みます。`,
+  }),
+  JNZ: (a) => ({
+    en: `If the last result was NOT zero, jump to address ${a}. Otherwise go on to the next instruction.`,
+    ja: `直前の結果が0で「なければ」、アドレス${a}へジャンプします。0なら、そのまま次の命令へ進みます。`,
+  }),
+  HALT: () => ({
+    en: "Stop. The program is finished. The CPU ignores the operand bits.",
+    ja: "停止します。プログラムはここで終わりです。オペランドのビットは無視されます。",
+  }),
 };
 
-const DOES: Record<Op, (a: number | string) => string> = {
-  LOAD: (a) => `A ← RAM[${a}]`,
-  ADD: (a) => `A ← A + RAM[${a}]`,
-  SUB: (a) => `A ← A − RAM[${a}]`,
-  STORE: (a) => `RAM[${a}] ← A`,
-  JMP: (a) => `PC ← ${a}`,
-  JZ: (a) => `if Z: PC ← ${a}`,
-  JNZ: (a) => `if not Z: PC ← ${a}`,
-  HALT: () => "stop",
+const DOES: Record<Op, (a: number | string) => Bi> = {
+  LOAD: (a) => same(`A ← RAM[${a}]`),
+  ADD: (a) => same(`A ← A + RAM[${a}]`),
+  SUB: (a) => same(`A ← A − RAM[${a}]`),
+  STORE: (a) => same(`RAM[${a}] ← A`),
+  JMP: (a) => same(`PC ← ${a}`),
+  JZ: (a) => ({ en: `if Z: PC ← ${a}`, ja: `Z=1 なら PC ← ${a}` }),
+  JNZ: (a) => ({ en: `if not Z: PC ← ${a}`, ja: `Z=0 なら PC ← ${a}` }),
+  HALT: () => ({ en: "stop", ja: "停止" }),
 };
 
 const PHASE_COLOR: Record<Phase, string> = {
   fetch: "var(--electron)",
   decode: "var(--accent-2)",
   execute: "var(--accent)",
+};
+
+const PHASE_NAME: Record<Phase, Bi> = {
+  fetch: { en: "fetch", ja: "フェッチ" },
+  decode: { en: "decode", ja: "デコード" },
+  execute: { en: "execute", ja: "実行" },
 };
 
 const nibbles = (byte: number) => `${bits(byte >> 4, 4)} ${bits(byte, 4)}`;
@@ -43,84 +77,207 @@ export default function CpuCycleLesson() {
   return (
     <MotionConfig reducedMotion="user">
       <p>
-        This lesson puts together everything so far: transistors, gates, adders, and memory. A CPU runs a program by
-        repeating one tiny routine billions of times a second:
+        <T
+          en="This lesson puts together everything so far: transistors, gates, adders, and memory. A CPU runs a program by repeating one tiny routine billions of times a second:"
+          ja="このレッスンでは、ここまでに学んだトランジスタ、ゲート、加算器、メモリをすべて組み合わせます。CPUは、たった1つの小さな手順を1秒間に何十億回もくり返して、プログラムを実行します。その手順は次の3つです。"
+        />
       </p>
       <ol>
         <li>
-          <b style={{ color: PHASE_COLOR.fetch }}>Fetch</b>: get the next instruction from memory.
+          <T
+            en={<><b style={{ color: PHASE_COLOR.fetch }}>Fetch</b>: get the next instruction from memory.</>}
+            ja={<><b style={{ color: PHASE_COLOR.fetch }}>フェッチ</b>：メモリから次の命令を取ってきます。</>}
+          />
         </li>
         <li>
-          <b style={{ color: PHASE_COLOR.decode }}>Decode</b>: work out what it means.
+          <T
+            en={<><b style={{ color: PHASE_COLOR.decode }}>Decode</b>: work out what it means.</>}
+            ja={<><b style={{ color: PHASE_COLOR.decode }}>デコード</b>：その命令が何を意味するのかを読み解きます。</>}
+          />
         </li>
         <li>
-          <b style={{ color: PHASE_COLOR.execute }}>Execute</b>: do it.
+          <T
+            en={<><b style={{ color: PHASE_COLOR.execute }}>Execute</b>: do it.</>}
+            ja={<><b style={{ color: PHASE_COLOR.execute }}>実行</b>：命令のとおりに動きます。</>}
+          />
         </li>
       </ol>
-      <p>That is all a CPU does. Every app you have ever used runs on this same three-step loop.</p>
-
-      <h2>Instructions are just numbers</h2>
       <p>
-        A program is a list of instructions stored in RAM as plain binary numbers. Our toy CPU uses 8-bit instructions.
-        The first 4 bits, the <b>opcode</b>, say <i>what to do</i>. The last 4 bits, the <b>operand</b>, say{" "}
-        <i>which memory address</i> to use. Flip the bits and see what you've written.
+        <T
+          en="That is all a CPU does. Every app you have ever used runs on this same three-step loop."
+          ja="CPUがしていることは、これだけです。あなたがこれまでに使ったどのアプリも、この同じ3ステップのくり返しで動いています。"
+        />
+      </p>
+
+      <h2>
+        <T en="Instructions are just numbers" ja="命令はただの数" />
+      </h2>
+      <p>
+        <T
+          en={
+            <>
+              A program is a list of instructions stored in RAM as plain binary numbers. Our toy CPU uses 8-bit
+              instructions. The first 4 bits, the <b>opcode</b>, say <i>what to do</i>. The last 4 bits, the{" "}
+              <b>operand</b>, say <i>which memory address</i> to use. Flip the bits and see what you've written.
+            </>
+          }
+          ja={
+            <>
+              プログラムとは命令を並べたもので、RAMの中にただの2進数として入っています。私たちのおもちゃのCPUは、8ビットの命令を使います。前半の4ビットは<b>オペコード</b>で、「何をするか」を表します。後半の4ビットは<b>オペランド</b>で、「どのメモリアドレスを使うか」を表します。ビットを切り替えて、どんな命令になるか見てみましょう。
+            </>
+          }
+        />
       </p>
       <InstructionEncoder />
 
-      <h2>Meet the parts</h2>
+      <h2>
+        <T en="Meet the parts" ja="CPUの部品を知ろう" />
+      </h2>
       <ul>
         <li>
-          <b>PC (program counter)</b>: holds the <i>address</i> of the next instruction to fetch.
+          <T
+            en={<><b>PC (program counter)</b>: holds the <i>address</i> of the next instruction to fetch.</>}
+            ja={<><b>PC（プログラムカウンタ）</b>：次にフェッチする命令のアドレスを持っています。</>}
+          />
         </li>
         <li>
-          <b>IR (instruction register)</b>: holds the instruction being worked on right now.
+          <T
+            en={<><b>IR (instruction register)</b>: holds the instruction being worked on right now.</>}
+            ja={<><b>IR（命令レジスタ）</b>：いま処理している命令を持っています。</>}
+          />
         </li>
         <li>
-          <b>Control unit</b>: decodes the instruction and tells every other part what to do.
+          <T
+            en={<><b>Control unit</b>: decodes the instruction and tells every other part what to do.</>}
+            ja={<><b>制御装置</b>：命令をデコードして、ほかのすべての部品に何をするかを指示します。</>}
+          />
         </li>
         <li>
-          <b>Registers A and B</b>: small, fast storage slots inside the CPU. A is called the "accumulator". It keeps
-          the running result.
+          <T
+            en={
+              <>
+                <b>Registers A and B</b>: small, fast storage slots inside the CPU. A is called the "accumulator". It
+                keeps the running result.
+              </>
+            }
+            ja={
+              <>
+                <b>レジスタAとB</b>：CPUの中にある、小さくて速い記憶場所です。Aは「アキュムレータ」と呼ばれ、計算の途中の結果を持ち続けます。
+              </>
+            }
+          />
         </li>
         <li>
-          <b>ALU (arithmetic logic unit)</b>: does the math. It is built from adders like the one you made.
+          <T
+            en={<><b>ALU (arithmetic logic unit)</b>: does the math. It is built from adders like the one you made.</>}
+            ja={<><b>ALU（算術論理演算装置）</b>：計算をする部分です。あなたが作ったような加算器でできています。</>}
+          />
         </li>
         <li>
-          <b>Flags</b>: 1-bit values that describe the last ALU result. Z means "the result was zero". C means "the
-          result didn't fit in 8 bits", which happens on a carry, or on a borrow when subtracting.
+          <T
+            en={
+              <>
+                <b>Flags</b>: 1-bit values that describe the last ALU result. Z means "the result was zero". C means
+                "the result didn't fit in 8 bits", which happens on a carry, or on a borrow when subtracting.
+              </>
+            }
+            ja={
+              <>
+                <b>フラグ</b>：直前のALUの結果について教えてくれる、1ビットの値です。Zは「結果が0だった」という意味です。Cは「結果が8ビットに収まらなかった」という意味で、足し算で繰り上がったときや、引き算で上の桁から借りてきたときに1になります。
+              </>
+            }
+          />
         </li>
         <li>
-          <b>Buses</b>: bundles of wires. The <span style={{ color: "var(--warn)" }}>address bus</span> says which RAM
-          box we want. The <span style={{ color: "var(--electron)" }}>data bus</span> carries the number itself.
+          <T
+            en={
+              <>
+                <b>Buses</b>: bundles of wires. The <span style={{ color: "var(--warn)" }}>address bus</span> says
+                which RAM box we want. The <span style={{ color: "var(--electron)" }}>data bus</span> carries the
+                number itself.
+              </>
+            }
+            ja={
+              <>
+                <b>バス</b>：配線の束です。<span style={{ color: "var(--warn)" }}>アドレスバス</span>は、RAMのどの箱を使いたいかを伝えます。<span style={{ color: "var(--electron)" }}>データバス</span>は、数そのものを運びます。
+              </>
+            }
+          />
         </li>
       </ul>
       <p>
-        You'll see short notes like <code>A ← RAM[14]</code>. Read the arrow as "gets a copy of": register A gets a copy
-        of what's in RAM box 14.
+        <T
+          en={
+            <>
+              You'll see short notes like <code>A ← RAM[14]</code>. Read the arrow as "gets a copy of": register A
+              gets a copy of what's in RAM box 14.
+            </>
+          }
+          ja={
+            <>
+              このあと <code>A ← RAM[14]</code> のような短い書き方が出てきます。矢印は「〜のコピーを受け取る」と読みます。この例では、レジスタAが、RAMの14番の箱に入っている値のコピーを受け取ります。
+            </>
+          }
+        />
       </p>
 
-      <h2>Run a program</h2>
+      <h2>
+        <T en="Run a program" ja="プログラムを動かそう" />
+      </h2>
       <ToyCpu />
       <RealPhotos ids={["core-i7-6700k-top", "core-i7-6700k-bottom", "mos-6502-die", "intel-4004-chip"]} />
 
       <Callout kind="idea">
         <p>
-          <b>Jumps are how loops and if-statements work.</b> A jump writes a new address into the PC, and that's all.
-          The CPU has no concept of a loop. It fetches from whatever address the PC holds next.
+          <T
+            en={
+              <>
+                <b>Jumps are how loops and if-statements work.</b> A jump writes a new address into the PC, and that's
+                all. The CPU has no concept of a loop. It fetches from whatever address the PC holds next.
+              </>
+            }
+            ja={
+              <>
+                <b>ループやif文は、ジャンプで作られています。</b>ジャンプ命令がするのは、PCに新しいアドレスを書き込むことだけです。CPUは「ループ」というものを知りません。次にPCが指しているアドレスから、ただフェッチするだけです。
+              </>
+            }
+          />
         </p>
       </Callout>
       <Callout kind="fact">
         <p>
-          Instructions and data sit side by side in the same RAM, and the CPU can't tell them apart. The byte{" "}
-          <code>0000 0111</code> is the number 7 only because the PC never points at it. This design is called the{" "}
-          <b>von Neumann architecture</b>, and almost every computer since the 1940s uses it.
+          <T
+            en={
+              <>
+                Instructions and data sit side by side in the same RAM, and the CPU can't tell them apart. The byte{" "}
+                <code>0000 0111</code> is the number 7 only because the PC never points at it. This design is called
+                the <b>von Neumann architecture</b>, and almost every computer since the 1940s uses it.
+              </>
+            }
+            ja={
+              <>
+                命令とデータは同じRAMに並んで入っていて、CPUには両者の区別がつきません。<code>0000 0111</code>というバイトが数の7として扱われるのは、PCがそこを一度も指さないからにすぎません。このしくみは<b>フォン・ノイマン型アーキテクチャ</b>と呼ばれ、1940年代から今まで、ほとんどすべてのコンピュータがこの形をとっています。
+              </>
+            }
+          />
         </p>
       </Callout>
       <Callout kind="analogy">
         <p>
-          Our toy CPU needs 5 to 8 steps per instruction. A real core ticks billions of times per second and finishes
-          several instructions on each tick. It does this by overlapping the steps of different instructions. This is
-          called <b>pipelining</b>, and it's the next lesson.
+          <T
+            en={
+              <>
+                Our toy CPU needs 5 to 8 steps per instruction. A real core ticks billions of times per second and
+                finishes several instructions on each tick. It does this by overlapping the steps of different
+                instructions. This is called <b>pipelining</b>, and it's the next lesson.
+              </>
+            }
+            ja={
+              <>
+                私たちのおもちゃのCPUは、1つの命令に5〜8ステップかかります。本物のコアは1秒間に何十億回もティックし、1回のティックでいくつもの命令を完了させます。そのために、別々の命令のステップを重ねて同時に進めています。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。
+              </>
+            }
+          />
         </p>
       </Callout>
     </MotionConfig>
@@ -128,6 +285,7 @@ export default function CpuCycleLesson() {
 }
 
 function InstructionEncoder() {
+  const t = useT();
   const [byte, setByte] = useState(encode({ op: "ADD", addr: 15 }));
   const ins = decode(byte);
   const setOpcode = (op: Op) => setByte((b) => (OPCODES[op] << 4) | (b & 0xf));
@@ -142,12 +300,18 @@ function InstructionEncoder() {
     ));
 
   return (
-    <Stage title={{ en: "Build an instruction", ja: "Build an instruction" }} hint={{ en: "Flip bits, or click one of the opcode buttons below.", ja: "Flip bits, or click one of the opcode buttons below." }}>
+    <Stage
+      title={{ en: "Build an instruction", ja: "命令を作ってみよう" }}
+      hint={{
+        en: "Flip bits, or click one of the opcode buttons below.",
+        ja: "ビットを切り替えるか、下のオペコードのボタンを押してみましょう。",
+      }}
+    >
       <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-end" }}>
-        <BitGroup label="opcode: what to do" color="var(--accent-2)">
+        <BitGroup label={t({ en: "opcode: what to do", ja: "オペコード：何をするか" })} color="var(--accent-2)">
           {bitRow(4)}
         </BitGroup>
-        <BitGroup label="operand: which address" color="var(--electron)">
+        <BitGroup label={t({ en: "operand: which address", ja: "オペランド：どのアドレスか" })} color="var(--electron)">
           {bitRow(0)}
         </BitGroup>
       </div>
@@ -181,9 +345,14 @@ function InstructionEncoder() {
           {ins ? mnemonic(ins) : "???"}
         </span>
         <span style={{ flexBasis: "100%", color: "var(--muted)" }}>
-          {ins
-            ? SAYS[ins.op](addrOf(ins))
-            : `${bits(byte >> 4, 4)} isn't an opcode our toy CPU knows. If the CPU tried to run it, it would stop.`}
+          {t(
+            ins
+              ? SAYS[ins.op](addrOf(ins))
+              : {
+                  en: `${bits(byte >> 4, 4)} isn't an opcode our toy CPU knows. If the CPU tried to run it, it would stop.`,
+                  ja: `${bits(byte >> 4, 4)} は、おもちゃのCPUが知らないオペコードです。CPUがこれを実行しようとすると、止まってしまいます。`,
+                },
+          )}
         </span>
       </motion.div>
 
@@ -211,7 +380,7 @@ function InstructionEncoder() {
               </span>{" "}
               <b className="mono">{op}</b>
               <span className="mono" style={{ display: "block", color: "var(--muted)", fontSize: ".85rem" }}>
-                {DOES[op]("a")}
+                {t(DOES[op]("a"))}
               </span>
             </button>
           );
@@ -232,11 +401,11 @@ function BitGroup({ label, color, children }: { label: string; color: string; ch
   );
 }
 
-const SPEEDS = [
-  { id: "slow", label: "🐢 Slow", ms: 1900 },
-  { id: "normal", label: "🚶 Normal", ms: 1150 },
-  { id: "fast", label: "🐇 Fast", ms: 520 },
-] as const;
+const SPEEDS: readonly { id: string; label: Bi; ms: number }[] = [
+  { id: "slow", label: { en: "🐢 Slow", ja: "🐢 ゆっくり" }, ms: 1900 },
+  { id: "normal", label: { en: "🚶 Normal", ja: "🚶 ふつう" }, ms: 1150 },
+  { id: "fast", label: { en: "🐇 Fast", ja: "🐇 速い" }, ms: 520 },
+];
 
 type Run = { cpu: CpuState; prev: CpuState; event: CpuEvent | null; n: number };
 
@@ -246,10 +415,11 @@ function fresh(program: Program, n: number): Run {
 }
 
 function ToyCpu() {
+  const t = useT();
   const [program, setProgram] = useState<Program>(PROGRAMS[0]!);
   const [run, setRun] = useState<Run>(() => fresh(PROGRAMS[0]!, 0));
   const [playing, setPlaying] = useState(false);
-  const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(SPEEDS[1]);
+  const [speed, setSpeed] = useState(SPEEDS[1]!);
   const reduce = useReducedMotion();
   const travelMs = reduce ? 0 : Math.round(speed.ms * 0.62);
 
@@ -280,10 +450,10 @@ function ToyCpu() {
 
   return (
     <Stage
-      title={{ en: "A toy CPU", ja: "A toy CPU" }}
+      title={{ en: "A toy CPU", ja: "おもちゃのCPU" }}
       hint={{
         en: 'Each press of Step runs one small step. Try "Count down" and watch the PC when JNZ runs.',
-        ja: 'Each press of Step runs one small step. Try "Count down" and watch the PC when JNZ runs.',
+        ja: "「ステップ」を1回押すごとに、小さなステップが1つ進みます。「カウントダウン」を選んで、JNZが動くときのPCに注目しましょう。",
       }}
     >
       <div className="controls" style={{ marginTop: 0 }}>
@@ -294,11 +464,11 @@ function ToyCpu() {
             className={p.id === program.id ? "btn primary" : "btn"}
             onClick={() => reset(p)}
           >
-            {p.icon} {p.title}
+            {p.icon} {t(p.title)}
           </button>
         ))}
       </div>
-      <p style={{ color: "var(--muted)", margin: "8px 0 12px" }}>{program.blurb}</p>
+      <p style={{ color: "var(--muted)", margin: "8px 0 12px" }}>{t(program.blurb)}</p>
 
       <PhaseStrip phase={run.cpu.halted ? null : phase} />
       <CpuDiagram cpu={shown} event={run.event} n={run.n} program={program} travel={travelMs / 1000} />
@@ -324,24 +494,27 @@ function ToyCpu() {
                 letterSpacing: ".06em",
               }}
             >
-              {run.event.kind === "halt" ? "halt" : phase}
+              {t(run.event.kind === "halt" ? { en: "halt", ja: "停止" } : PHASE_NAME[PHASE_OF[run.event.kind]])}
             </b>{" "}
-            {narrate(run.event)}
+            {t(narrate(run.event))}
           </>
         ) : (
-          <>Press Step to begin. The PC starts at 0, so the first instruction comes from address 0.</>
+          <T
+            en="Press Step to begin. The PC starts at 0, so the first instruction comes from address 0."
+            ja="「ステップ」を押して始めましょう。PCは0から始まるので、最初の命令はアドレス0から取ってきます。"
+          />
         )}
       </div>
 
       <div className="controls">
         <button type="button" className="btn primary" onClick={advance} disabled={run.cpu.halted || playing}>
-          Step ›
+          <T en="Step ›" ja="ステップ ›" />
         </button>
         <button type="button" className="btn" onClick={() => setPlaying((p) => !p)} disabled={run.cpu.halted}>
-          {playing ? "❚❚ Pause" : "▶ Play"}
+          {playing ? <T en="❚❚ Pause" ja="❚❚ 一時停止" /> : <T en="▶ Play" ja="▶ 再生" />}
         </button>
         <button type="button" className="btn" onClick={() => reset(program)}>
-          ↺ Reset
+          <T en="↺ Reset" ja="↺ リセット" />
         </button>
         <span style={{ display: "inline-flex", gap: 4, marginLeft: 6 }}>
           {SPEEDS.map((s) => (
@@ -353,13 +526,16 @@ function ToyCpu() {
               onClick={() => setSpeed(s)}
               style={{ padding: "6px 10px", borderColor: s.id === speed.id ? "var(--accent)" : undefined }}
             >
-              {s.label}
+              {t(s.label)}
             </button>
           ))}
         </span>
         <span className="mono" style={{ marginLeft: "auto", color: "var(--muted)", fontSize: ".9rem" }}>
-          clock ticks {run.cpu.ticks} · instructions done {run.cpu.retired}
-          {run.cpu.halted && " · halted ✓"}
+          {t({
+            en: `clock ticks ${run.cpu.ticks} · instructions done ${run.cpu.retired}`,
+            ja: `ティック ${run.cpu.ticks} · 完了した命令 ${run.cpu.retired}`,
+          })}
+          {run.cpu.halted && t({ en: " · halted ✓", ja: " · 停止 ✓" })}
         </span>
       </div>
     </Stage>
@@ -367,6 +543,7 @@ function ToyCpu() {
 }
 
 function PhaseStrip({ phase }: { phase: Phase | null }) {
+  const t = useT();
   const phases: Phase[] = ["fetch", "decode", "execute"];
   return (
     <div style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 10, flexWrap: "wrap" }}>
@@ -388,13 +565,15 @@ function PhaseStrip({ phase }: { phase: Phase | null }) {
                 background: on ? PHASE_COLOR[p] : "transparent",
               }}
             >
-              {i + 1} {p}
+              {i + 1} {t(PHASE_NAME[p])}
             </motion.span>
             {i < phases.length - 1 && <span style={{ color: "var(--muted)" }}>→</span>}
           </div>
         );
       })}
-      <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>↻ repeat</span>
+      <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>
+        <T en="↻ repeat" ja="↻ くり返す" />
+      </span>
     </div>
   );
 }
@@ -437,7 +616,7 @@ const ROUTE = {
   ] as Pt[],
 };
 
-function scene(e: CpuEvent | null): Scene {
+function scene(e: CpuEvent | null, t: ReturnType<typeof useT>): Scene {
   const s = (
     active: Unit[],
     packets: PacketSpec[] = [],
@@ -453,7 +632,7 @@ function scene(e: CpuEvent | null): Scene {
   });
   const addr = (a: number, route: Pt[]): PacketSpec => ({
     route,
-    main: `addr ${a}`,
+    main: t({ en: `addr ${a}`, ja: `アドレス ${a}` }),
     sub: bits(a, 4),
     color: "var(--warn)",
   });
@@ -483,7 +662,7 @@ function scene(e: CpuEvent | null): Scene {
               [268, 126],
             ],
             main: bits(e.byte >> 4, 4),
-            sub: "opcode",
+            sub: t({ en: "opcode", ja: "オペコード" }),
             color: "var(--accent-2)",
           },
           {
@@ -492,7 +671,7 @@ function scene(e: CpuEvent | null): Scene {
               [388, 126],
             ],
             main: bits(e.byte, 4),
-            sub: "operand",
+            sub: t({ en: "operand", ja: "オペランド" }),
             color: "var(--accent-2)",
           },
         ],
@@ -539,42 +718,100 @@ function scene(e: CpuEvent | null): Scene {
   }
 }
 
-function narrate(e: CpuEvent): string {
+function narrate(e: CpuEvent): Bi {
   switch (e.kind) {
     case "fetch-addr":
-      return `The PC holds ${e.addr}, so address ${e.addr} (${bits(e.addr, 4)}) travels along the address bus to RAM.`;
+      return {
+        en: `The PC holds ${e.addr}, so address ${e.addr} (${bits(e.addr, 4)}) travels along the address bus to RAM.`,
+        ja: `PCは${e.addr}なので、アドレス${e.addr}（${bits(e.addr, 4)}）がアドレスバスを通ってRAMへ送られます。`,
+      };
     case "fetch-read": {
       const ins = decode(e.byte);
-      return `RAM sends back the byte at address ${e.addr}: ${nibbles(e.byte)}${ins ? ` (${mnemonic(ins)})` : ""}. The IR now holds it.`;
+      return {
+        en: `RAM sends back the byte at address ${e.addr}: ${nibbles(e.byte)}${ins ? ` (${mnemonic(ins)})` : ""}. The IR now holds it.`,
+        ja: `RAMがアドレス${e.addr}のバイト ${nibbles(e.byte)}${ins ? `（${mnemonic(ins)}）` : ""} を送り返します。IRがそれを受け取りました。`,
+      };
     }
     case "pc-inc":
-      return `The PC adds 1 (${e.from} → ${e.to}), so it already points at the next instruction.`;
-    case "decode":
-      return e.ins
-        ? `The control unit splits ${nibbles(e.byte)}: opcode ${bits(e.byte >> 4, 4)} means ${e.ins.op}, operand ${bits(e.byte, 4)} means ${addrOf(e.ins)}. Plan: ${DOES[e.ins.op](addrOf(e.ins))}.`
-        : `The control unit doesn't recognise opcode ${bits(e.byte >> 4, 4)}, so the CPU will stop.`;
+      return {
+        en: `The PC adds 1 (${e.from} → ${e.to}), so it already points at the next instruction.`,
+        ja: `PCに1を足します（${e.from} → ${e.to}）。これでPCは、もう次の命令を指しています。`,
+      };
+    case "decode": {
+      const op = bits(e.byte >> 4, 4);
+      if (!e.ins) {
+        return {
+          en: `The control unit doesn't recognise opcode ${op}, so the CPU will stop.`,
+          ja: `制御装置はオペコード ${op} を知らないので、CPUは止まります。`,
+        };
+      }
+      const plan = DOES[e.ins.op](addrOf(e.ins));
+      return {
+        en: `The control unit splits ${nibbles(e.byte)}: opcode ${op} means ${e.ins.op}, operand ${bits(e.byte, 4)} means ${addrOf(e.ins)}. Plan: ${plan.en}.`,
+        ja: `制御装置が ${nibbles(e.byte)} を2つに分けます。オペコード ${op} は ${e.ins.op}、オペランド ${bits(e.byte, 4)} は ${addrOf(e.ins)} という意味です。これからすること：${plan.ja}。`,
+      };
+    }
     case "operand-addr":
-      return `The instruction needs RAM box ${e.addr}, so the control unit puts address ${e.addr} on the address bus.`;
+      return {
+        en: `The instruction needs RAM box ${e.addr}, so the control unit puts address ${e.addr} on the address bus.`,
+        ja: `この命令はRAMの${e.addr}番の箱を使うので、制御装置がアドレス${e.addr}をアドレスバスに乗せます。`,
+      };
     case "read":
       return e.into === "a"
-        ? `RAM sends ${e.value} back on the data bus, into register A.`
-        : `RAM sends ${e.value} back on the data bus, into register B, ready for the ALU.`;
-    case "alu":
-      return `The ALU ${e.op === "ADD" ? "adds" : "subtracts"}: ${e.x} ${e.op === "ADD" ? "+" : "−"} ${e.y} = ${e.result}.`;
+        ? {
+            en: `RAM sends ${e.value} back on the data bus, into register A.`,
+            ja: `RAMが${e.value}をデータバスで送り返し、レジスタAに入れます。`,
+          }
+        : {
+            en: `RAM sends ${e.value} back on the data bus, into register B, ready for the ALU.`,
+            ja: `RAMが${e.value}をデータバスで送り返し、レジスタBに入れます。これでALUの準備ができました。`,
+          };
+    case "alu": {
+      const add = e.op === "ADD";
+      const sum = `${e.x} ${add ? "+" : "−"} ${e.y} = ${e.result}`;
+      return {
+        en: `The ALU ${add ? "adds" : "subtracts"}: ${sum}.`,
+        ja: `ALUが${add ? "足し算" : "引き算"}をします。${sum}。`,
+      };
+    }
     case "write-back":
-      return `The result ${e.value} goes back into A. Flags: Z = ${e.flags.z ? "1 (it's zero)" : "0 (not zero)"}, C = ${e.flags.c ? "1 (it didn't fit)" : "0"}.`;
+      return {
+        en: `The result ${e.value} goes back into A. Flags: Z = ${e.flags.z ? "1 (it's zero)" : "0 (not zero)"}, C = ${e.flags.c ? "1 (it didn't fit)" : "0"}.`,
+        ja: `結果の${e.value}がAに戻ります。フラグは Z = ${e.flags.z ? "1（0になった）" : "0（0ではない）"}、C = ${e.flags.c ? "1（8ビットに収まらなかった）" : "0"} です。`,
+      };
     case "store":
-      return `The value in A, ${e.value}, travels on the data bus, and RAM stores it in box ${e.addr}.`;
-    case "jump":
-      if (e.op === "JMP") return `JMP writes ${e.target} into the PC. The next fetch comes from address ${e.target}.`;
-      if (e.taken) {
-        return `Z is ${e.flags.z ? 1 : 0}, so ${e.op} jumps and the PC becomes ${e.target}. The next fetch comes from address ${e.target}, so the loop runs again.`;
+      return {
+        en: `The value in A, ${e.value}, travels on the data bus, and RAM stores it in box ${e.addr}.`,
+        ja: `Aの値 ${e.value} がデータバスを通り、RAMがそれを${e.addr}番の箱にしまいます。`,
+      };
+    case "jump": {
+      const z = e.flags.z ? 1 : 0;
+      if (e.op === "JMP") {
+        return {
+          en: `JMP writes ${e.target} into the PC. The next fetch comes from address ${e.target}.`,
+          ja: `JMPがPCに${e.target}を書き込みます。次のフェッチはアドレス${e.target}からです。`,
+        };
       }
-      return `Z is ${e.flags.z ? 1 : 0}, so ${e.op} does nothing. The PC keeps pointing at the next instruction and the loop ends.`;
+      return e.taken
+        ? {
+            en: `Z is ${z}, so ${e.op} jumps and the PC becomes ${e.target}. The next fetch comes from address ${e.target}, so the loop runs again.`,
+            ja: `Zが${z}なので、${e.op}はジャンプし、PCは${e.target}になります。次のフェッチはアドレス${e.target}からなので、ループがもう一度回ります。`,
+          }
+        : {
+            en: `Z is ${z}, so ${e.op} does nothing. The PC keeps pointing at the next instruction and the loop ends.`,
+            ja: `Zが${z}なので、${e.op}は何もしません。PCは次の命令を指したままなので、ループはここで終わります。`,
+          };
+    }
     case "halt":
       return e.ins
-        ? "The program is finished, so the CPU stops. Look in RAM for the answer!"
-        : "That byte isn't an instruction, so the CPU stops.";
+        ? {
+            en: "The program is finished, so the CPU stops. Look in RAM for the answer!",
+            ja: "プログラムが終わったので、CPUは止まります。RAMの中にある答えを見てみましょう！",
+          }
+        : {
+            en: "That byte isn't an instruction, so the CPU stops.",
+            ja: "そのバイトは命令ではないので、CPUは止まります。",
+          };
   }
 }
 
@@ -591,7 +828,8 @@ function CpuDiagram({
   program: Program;
   travel: number;
 }) {
-  const sc = scene(event);
+  const t = useT();
+  const sc = scene(event, t);
   const on = (u: Unit) => sc.active.has(u);
   const decoded = current(cpu);
   const finished = PHASE_OF[upcoming(cpu) ?? "halt"] === "fetch";
@@ -604,7 +842,10 @@ function CpuDiagram({
       <svg
         viewBox="0 0 900 560"
         role="img"
-        aria-label="Toy CPU diagram with control unit, registers, ALU, buses and RAM"
+        aria-label={t({
+          en: "Toy CPU diagram with control unit, registers, ALU, buses and RAM",
+          ja: "おもちゃのCPUの図。制御装置、レジスタ、ALU、バス、RAMがあります",
+        })}
         style={{ minWidth: 640 }}
       >
         <defs>
@@ -635,7 +876,7 @@ function CpuDiagram({
           RAM
         </text>
         <text x={884} y={34} fill="var(--muted)" fontSize={11} textAnchor="end">
-          ▶ = where PC points
+          {t({ en: "▶ = where PC points", ja: "▶ = PCが指している場所" })}
         </text>
 
         <Wire d={`M98 228 V${ADDR_Y} H388`} color="var(--warn)" lit={sc.addr === "pc-ram" || sc.addr === "ir-pc"} />
@@ -657,49 +898,51 @@ function CpuDiagram({
           lit={false}
         />
         <text x={470} y={ADDR_Y - 8} fill="var(--warn)" fontSize={11} fontWeight={700} letterSpacing=".08em">
-          ADDRESS BUS
+          {t({ en: "ADDRESS BUS", ja: "アドレスバス" })}
         </text>
         <text x={448} y={DATA_Y + 20} fill="var(--electron)" fontSize={11} fontWeight={700} letterSpacing=".08em">
-          DATA BUS
+          {t({ en: "DATA BUS", ja: "データバス" })}
         </text>
 
         <Box x={28} y={44} w={572} h={96} lit={on("cu")} glow={glow}>
           <text x={44} y={66} fill="var(--text)" fontSize={13} fontWeight={800} letterSpacing=".08em">
-            CONTROL UNIT
+            {t({ en: "CONTROL UNIT", ja: "制御装置" })}
           </text>
           <text x={584} y={66} fill="var(--muted)" fontSize={12} textAnchor="end">
-            {cpu.halted
-              ? "stopped"
-              : !decoded
-                ? "waiting for an instruction…"
-                : finished
-                  ? "finished ✓, fetching the next one"
-                  : "decoded ✓"}
+            {t(
+              cpu.halted
+                ? { en: "stopped", ja: "停止中" }
+                : !decoded
+                  ? { en: "waiting for an instruction…", ja: "命令を待っています…" }
+                  : finished
+                    ? { en: "finished ✓, fetching the next one", ja: "完了 ✓ 次の命令をフェッチします" }
+                    : { en: "decoded ✓", ja: "デコード完了 ✓" },
+            )}
           </text>
           <DecodeCell
             x={44}
-            label="opcode"
+            label={t({ en: "opcode", ja: "オペコード" })}
             big={decoded ? decoded.op : "—"}
             small={decoded ? bits(OPCODES[decoded.op], 4) : ""}
           />
           <DecodeCell
             x={226}
-            label="operand"
+            label={t({ en: "operand", ja: "オペランド" })}
             big={decoded && decoded.op !== "HALT" ? String(decoded.addr) : "—"}
             small={decoded ? bits(cpu.ir, 4) : ""}
           />
           <DecodeCell
             x={408}
             w={176}
-            label="does"
-            big={decoded ? DOES[decoded.op](addrOf(decoded)) : "—"}
+            label={t({ en: "does", ja: "すること" })}
+            big={decoded ? t(DOES[decoded.op](addrOf(decoded))) : "—"}
             small=""
             mono
           />
         </Box>
 
         <Box x={28} y={164} w={140} h={64} lit={on("pc")} glow={glow}>
-          <RegTitle x={40} y={182} title="PC" sub="program counter" />
+          <RegTitle x={40} y={182} title="PC" sub={t({ en: "program counter", ja: "プログラムカウンタ" })} />
           <Value x={98} y={212} value={cpu.pc} width={4} />
           {event?.kind === "pc-inc" && (
             <motion.text
@@ -719,18 +962,18 @@ function CpuDiagram({
         </Box>
 
         <Box x={208} y={164} w={240} h={64} lit={on("ir")} glow={glow}>
-          <RegTitle x={220} y={182} title="IR" sub="instruction register" />
+          <RegTitle x={220} y={182} title="IR" sub={t({ en: "instruction register", ja: "命令レジスタ" })} />
           <line x1={328} y1={186} x2={328} y2={222} stroke="var(--line)" />
           <ValueText key={`op${cpu.ir}`} x={268} y={214} text={bits(cpu.ir >> 4, 4)} color="var(--accent-2)" />
           <ValueText key={`arg${cpu.ir}`} x={388} y={214} text={bits(cpu.ir, 4)} color="var(--electron)" />
         </Box>
 
         <Box x={28} y={290} w={140} h={64} lit={on("a")} glow={glow}>
-          <RegTitle x={40} y={308} title="A" sub="accumulator" />
+          <RegTitle x={40} y={308} title="A" sub={t({ en: "accumulator", ja: "アキュムレータ" })} />
           <Value x={98} y={338} value={cpu.a} width={8} />
         </Box>
         <Box x={208} y={290} w={140} h={64} lit={on("b")} glow={glow}>
-          <RegTitle x={220} y={308} title="B" sub="ALU helper" />
+          <RegTitle x={220} y={308} title="B" sub={t({ en: "ALU helper", ja: "ALUの補助" })} />
           <Value x={278} y={338} value={cpu.b} width={8} />
         </Box>
 
@@ -779,7 +1022,7 @@ function CpuDiagram({
             textAnchor="middle"
             letterSpacing=".1em"
           >
-            FLAGS
+            {t({ en: "FLAGS", ja: "フラグ" })}
           </text>
           <Flag x={332} label="Z" value={cpu.flags.z} />
           <Flag x={370} label="C" value={cpu.flags.c} />
@@ -790,7 +1033,7 @@ function CpuDiagram({
           const isCode = r < program.code.length;
           const label = labels.get(r);
           const ins = decode(byte);
-          const meaning = isCode && ins ? mnemonic(ins) : label ? `${label} = ${byte}` : "·";
+          const meaning = isCode && ins ? mnemonic(ins) : label ? `${t(label)} = ${byte}` : "·";
           const selected = sc.row === r;
           return (
             <g key={r}>

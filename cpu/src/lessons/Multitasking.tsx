@@ -2,14 +2,15 @@ import { useMemo, useState, type ReactNode } from "react";
 import { LayoutGroup, motion, MotionConfig } from "motion/react";
 import { Callout, Stage, useTicker } from "../components/ui";
 import { RealPhotos } from "../components/RealPhotos";
-import { APPS, withGameThreads } from "./multitasking/apps";
+import { T, useT, type Bi } from "../i18n";
+import { APPS, withGameThreads, type App } from "./multitasking/apps";
 import {
   simulate,
   snapshot,
   summarize,
   type CoreNow,
+  type IoWait,
   type ProcNow,
-  type Process,
   type TimelineEvent,
 } from "./multitasking/scheduler";
 
@@ -19,60 +20,144 @@ const TICK_MS = 50;
 const UNITS_PER_TICK = 0.125;
 const SWITCH_SLOWDOWN = 0.5;
 
+const DEVICE: Record<IoWait["on"], Bi> = {
+  disk: { en: "disk", ja: "ディスク" },
+  network: { en: "network", ja: "ネットワーク" },
+};
+/** Fits the 100px label column of the timeline. */
+const DEVICE_SHORT: Record<IoWait["on"], Bi> = { ...DEVICE, network: { en: "network", ja: "ネット" } };
+
+const coresLabel = (c: number): Bi => ({ en: `${c} core${c > 1 ? "s" : ""}`, ja: `${c}コア` });
+
 export default function MultitaskingLesson() {
   return (
     <MotionConfig reducedMotion="user">
       <p>
-        Right now your computer is running hundreds of programs: music, a browser, chat, background updates. But one CPU
-        core can only follow one stream of instructions at a time. So how does everything seem to run at once?
+        <T
+          en="Right now your computer is running hundreds of programs: music, a browser, chat, background updates. But one CPU core can only follow one stream of instructions at a time. So how does everything seem to run at once?"
+          ja="いまこの瞬間も、あなたのコンピュータでは何百ものプログラムが動いています。音楽、ブラウザ、チャット、裏で動くアップデートなどです。でも、1つのCPUコアが一度にたどれる命令の流れは1本だけです。では、どうしてすべてが同時に動いているように見えるのでしょう？"
+        />
       </p>
       <p>
-        The <b>operating system</b> (OS) is a program whose job is to share the CPU between programs. Its{" "}
-        <b>scheduler</b> gives each program a short turn, called a <b>time slice</b>, then moves on to the next one in
-        line. The turns are so short that all the programs seem to run at once. Taking turns in a circle like this is
-        called <b>round-robin</b> scheduling.
+        <T
+          en={
+            <>
+              The <b>operating system</b> (OS) is a program whose job is to share the CPU between programs. Its{" "}
+              <b>scheduler</b> gives each program a short turn, called a <b>time slice</b>, then moves on to the next
+              one in line. The turns are so short that all the programs seem to run at once. Taking turns in a circle
+              like this is called <b>round-robin</b> scheduling.
+            </>
+          }
+          ja={
+            <>
+              <b>オペレーティングシステム</b>（OS）は、CPUを複数のプログラムで分け合うことが仕事のプログラムです。OSの中の<b>スケジューラ</b>は、各プログラムに<b>タイムスライス</b>と呼ばれる短い持ち時間を与え、それが終わると列の次のプログラムに移ります。持ち時間がとても短いので、すべてのプログラムが同時に動いているように見えるのです。このように輪になって順番に回すやり方を、<b>ラウンドロビン</b>方式のスケジューリングと呼びます。
+            </>
+          }
+        />
       </p>
 
       <SingleCoreStage />
 
-      <h2>The context switch</h2>
+      <h2>
+        <T en="The context switch" ja="コンテキストスイッチ" />
+      </h2>
       <p>
-        Every program has its own register values: its own PC, its own A and B. To pause a program, the OS <b>saves</b>{" "}
-        those registers into that program's box in memory. To resume another program, it <b>loads</b> that program's
-        saved registers back into the core. The program continues from exactly where it stopped, and it cannot tell that
-        it was paused. That swap is a <b>context switch</b>. Watch the little register tag move between the core and the
-        cards above. No program does any work while the tag moves. Those moments are the grey striped blocks on the
-        timeline.
+        <T
+          en={
+            <>
+              Every program has its own register values: its own PC, its own A and B. To pause a program, the OS{" "}
+              <b>saves</b> those registers into that program's box in memory. To resume another program, it{" "}
+              <b>loads</b> that program's saved registers back into the core. The program continues from exactly where
+              it stopped, and it cannot tell that it was paused. That swap is a <b>context switch</b>. Watch the little
+              register tag move between the core and the cards above. No program does any work while the tag moves.
+              Those moments are the grey striped blocks on the timeline.
+            </>
+          }
+          ja={
+            <>
+              どのプログラムも、自分専用のレジスタの値を持っています。自分のPC、自分のA、自分のBです。プログラムを一時停止するとき、OSはそのレジスタの値を、メモリの中にあるそのプログラム用の箱に<b>保存</b>します。別のプログラムを再開するときは、そのプログラムの保存しておいたレジスタの値を、コアに<b>読み込み</b>ます。プログラムは止まったところからそのまま続きを始めるので、自分が止められていたことに気づきません。この入れ替えが<b>コンテキストスイッチ</b>です。上のカードとコアの間を、小さなレジスタの札が行き来するのを見てみましょう。札が動いている間は、どのプログラムも仕事をしていません。タイムラインの灰色のしま模様のブロックが、その時間です。
+            </>
+          }
+        />
       </p>
       <p>
-        The time slice slider controls a trade-off. Tiny slices mean lots of switches, so a big share of the core's time
-        goes to switching. Huge slices mean few switches. But while 🎮 Game has the core for a long turn, 🎵 Music and
-        💬 Chat have to wait, and the computer feels laggy. Real systems pick slices of a few milliseconds.
+        <T
+          en="The time slice slider controls a trade-off. Tiny slices mean lots of switches, so a big share of the core's time goes to switching. Huge slices mean few switches. But while 🎮 Game has the core for a long turn, 🎵 Music and 💬 Chat have to wait, and the computer feels laggy. Real systems pick slices of a few milliseconds."
+          ja="タイムスライスのスライダーで調整するのは、トレードオフ（一方をよくすると、もう一方が悪くなる関係）です。スライスがとても短いと切り替えが増え、コアの時間の大部分が切り替えに使われてしまいます。スライスがとても長いと、切り替えは減ります。でも🎮 ゲームが長い順番でコアを使っている間、🎵 音楽と💬 チャットは待たされるので、コンピュータの動きがもたついて感じられます。実際のシステムは、数ミリ秒のスライスを選んでいます。"
+        />
       </p>
 
-      <h2>Who decides when to switch? Interrupts</h2>
+      <h2>
+        <T en="Who decides when to switch? Interrupts" ja="いつ切り替えるのか？ 割り込みのしくみ" />
+      </h2>
       <p>
-        A program never has to give up the CPU on its own. A small <b>timer</b> chip sends the core an <b>interrupt</b>{" "}
-        when the time slice is up. An interrupt is a signal that makes the CPU stop the current program and jump into
-        the OS. The OS then picks which program runs next. The core shows ⏰ when this happens. Devices send interrupts
-        too. When the disk or the network delivers data, it sends an interrupt, and the waiting program goes back in
-        line. Its card shows 📨.
+        <T
+          en={
+            <>
+              A program never has to give up the CPU on its own. A small <b>timer</b> chip sends the core an{" "}
+              <b>interrupt</b> when the time slice is up. An interrupt is a signal that makes the CPU stop the current
+              program and jump into the OS. The OS then picks which program runs next. The core shows ⏰ when this
+              happens. Devices send interrupts too. When the disk or the network delivers data, it sends an interrupt,
+              and the waiting program goes back in line. Its card shows 📨.
+            </>
+          }
+          ja={
+            <>
+              プログラムが自分からCPUを手放す必要はありません。タイムスライスが終わると、小さな<b>タイマー</b>のチップがコアに<b>割り込み</b>を送ります。割り込みとは、CPUにいまのプログラムを止めさせ、OSへジャンプさせる信号です。そのあとOSが、次にどのプログラムを動かすかを選びます。このとき、コアには⏰が表示されます。割り込みは周辺の装置からも届きます。ディスクやネットワークがデータを届けると割り込みを送り、待っていたプログラムが順番待ちの列に戻ります。そのカードには📨が表示されます。
+            </>
+          }
+        />
       </p>
       <p>
-        Disks and networks are thousands to millions of times slower than the CPU. A program that's waiting for them is{" "}
-        <b>blocked</b>. The scheduler skips it and gives the core to a program that is ready to run. In the timeline,
-        look at the 💤 rows for 🎵 Music and 🌐 Browser.
+        <T
+          en={
+            <>
+              Disks and networks are thousands to millions of times slower than the CPU. A program that's waiting for
+              them is <b>blocked</b>. The scheduler skips it and gives the core to a program that is ready to run. In
+              the timeline, look at the 💤 rows for 🎵 Music and 🌐 Browser.
+            </>
+          }
+          ja={
+            <>
+              ディスクやネットワークは、CPUより数千倍から数百万倍も遅いです。それらを待っているプログラムは<b>ブロック</b>された状態、つまりI/O待ちになります。スケジューラはそのプログラムを飛ばして、すぐに動けるプログラムにコアを渡します。タイムラインで、🎵 音楽と🌐 ブラウザの💤の行を見てみましょう。
+            </>
+          }
+        />
       </p>
 
-      <h2>More cores: real parallelism</h2>
+      <h2>
+        <T en="More cores: real parallelism" ja="コアを増やす：本当の並列処理" />
+      </h2>
       <p>
-        A <b>multi-core</b> chip puts several complete cores on one piece of silicon. Each has its own registers, ALU
-        and fetch-decode-execute loop, so different programs run at the same instant. The scheduler now hands out turns
-        on every core.
+        <T
+          en={
+            <>
+              A <b>multi-core</b> chip puts several complete cores on one piece of silicon. Each has its own registers,
+              ALU and fetch-decode-execute loop, so different programs run at the same instant. The scheduler now
+              hands out turns on every core.
+            </>
+          }
+          ja={
+            <>
+              <b>マルチコア</b>のチップは、1枚のシリコンの上に、完全なコアをいくつも載せています。コアごとに自分のレジスタ、ALU、フェッチ・デコード・実行のくり返しを持っているので、別々のプログラムがまったく同じ瞬間に動けます。スケジューラは、すべてのコアに順番を割り当てます。
+            </>
+          }
+        />
       </p>
       <p>
-        One program can also split its work into <b>threads</b>: separate streams of instructions that share the
-        program's memory. With spare cores, a two-thread game can run on two cores at once.
+        <T
+          en={
+            <>
+              One program can also split its work into <b>threads</b>: separate streams of instructions that share the
+              program's memory. With spare cores, a two-thread game can run on two cores at once.
+            </>
+          }
+          ja={
+            <>
+              1つのプログラムが、自分の仕事を<b>スレッド</b>に分けることもできます。スレッドとは、同じプログラムのメモリを共有する、別々の命令の流れです。空いているコアがあれば、2つのスレッドを持つゲームは、2つのコアで同時に動けます。
+            </>
+          }
+        />
       </p>
 
       <MultiCoreStage />
@@ -80,16 +165,18 @@ export default function MultitaskingLesson() {
 
       <Callout kind="idea">
         <p>
-          More cores only help when there is enough work to share. Give 4 cores to a single one-thread program and three
-          of them sit idle. That's why programs that need speed, like games, video editors, and browsers, are written to
-          use many threads.
+          <T
+            en="More cores only help when there is enough work to share. Give 4 cores to a single one-thread program and three of them sit idle. That's why programs that need speed, like games, video editors, and browsers, are written to use many threads."
+            ja="コアを増やして速くなるのは、分け合えるだけの仕事があるときだけです。スレッドが1つしかないプログラムに4つのコアを与えても、3つは何もせずに待つだけです。だから、ゲームや動画編集ソフト、ブラウザのように速さが必要なプログラムは、たくさんのスレッドを使うように作られています。"
+          />
         </p>
       </Callout>
       <Callout kind="fact">
         <p>
-          A phone today has around 6 to 8 cores, and a laptop often has 8 to 16 or more. Your OS manages thousands of
-          threads and switches each core hundreds or thousands of times every second. The demos here run much slower so
-          you can watch.
+          <T
+            en="A phone today has around 6 to 8 cores, and a laptop often has 8 to 16 or more. Your OS manages thousands of threads and switches each core hundreds or thousands of times every second. The demos here run much slower so you can watch."
+            ja="いまのスマートフォンにはおよそ6〜8個のコアがあり、ノートパソコンでは8〜16個以上あることもよくあります。OSは何千ものスレッドを管理し、各コアを1秒間に何百回から何千回も切り替えています。ここのデモは、目で追えるようにずっとゆっくり動かしています。"
+          />
         </p>
       </Callout>
     </MotionConfig>
@@ -97,6 +184,7 @@ export default function MultitaskingLesson() {
 }
 
 function SingleCoreStage() {
+  const t = useT();
   const [slice, setSlice] = useState(3);
   const events = useMemo(() => simulate(APPS, { slice, switchCost: SWITCH_COST, cores: 1 }), [slice]);
   const stats = useMemo(() => summarize(events, APPS), [events]);
@@ -111,24 +199,45 @@ function SingleCoreStage() {
     stats.switchShare > 0.35
       ? {
           icon: "😵",
-          text: "Mostly switching! A big share of the core's time goes to saving and loading registers.",
+          text: {
+            en: "Mostly switching! A big share of the core's time goes to saving and loading registers.",
+            ja: "ほとんど切り替えばかり！ コアの時間の大部分が、レジスタの保存と読み込みに使われています。",
+          },
           color: "var(--bad)",
         }
       : stats.longestWait > 15
-        ? { icon: "🐌", text: "Laggy! Long turns make other programs freeze while they wait.", color: "var(--warn)" }
+        ? {
+            icon: "🐌",
+            text: {
+              en: "Laggy! Long turns make other programs freeze while they wait.",
+              ja: "もたついています！ 1回の順番が長いので、待っているほかのプログラムが固まってしまいます。",
+            },
+            color: "var(--warn)",
+          }
         : {
             icon: "👍",
-            text: "A good balance. Little time goes to switching, and no program waits too long.",
+            text: {
+              en: "A good balance. Little time goes to switching, and no program waits too long.",
+              ja: "ちょうどよいバランスです。切り替えに使う時間は少なく、待たされすぎるプログラムもありません。",
+            },
             color: "var(--good)",
           };
 
   return (
-    <Stage title={{ en: "One core, four programs", ja: "One core, four programs" }} hint={{ en: "Press Play, then drag the time slice slider and compare the numbers.", ja: "Press Play, then drag the time slice slider and compare the numbers." }}>
+    <Stage
+      title={{ en: "One core, four programs", ja: "1つのコアに4つのプログラム" }}
+      hint={{
+        en: "Press Play, then drag the time slice slider and compare the numbers.",
+        ja: "「再生」を押してから、タイムスライスのスライダーを動かして、数字を比べてみましょう。",
+      }}
+    >
       <SchedulerView group="one" processes={APPS} events={events} cores={1} axisEnd={axisEnd} />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", marginTop: 16 }}>
         <label style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700 }}>
-          Time slice
+          <span style={{ wordBreak: "keep-all" }}>
+            <T en="Time slice" ja={<>タイム<wbr />スライス</>} />
+          </span>
           <input
             type="range"
             min={1}
@@ -141,20 +250,25 @@ function SingleCoreStage() {
             {slice} ms
           </span>
         </label>
-        <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>Each context switch costs {SWITCH_COST} ms.</span>
+        <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>
+          {t({
+            en: `Each context switch costs ${SWITCH_COST} ms.`,
+            ja: `コンテキストスイッチ1回に${SWITCH_COST} msかかります。`,
+          })}
+        </span>
       </div>
       <div
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10, marginTop: 12 }}
       >
-        <Stat label="everything finished at" value={`${stats.end} ms`} />
+        <Stat label={t({ en: "everything finished at", ja: "すべて終わった時刻" })} value={`${stats.end} ms`} />
         <Stat
-          label="time lost to switching"
+          label={t({ en: "time lost to switching", ja: "切り替えに使われた時間" })}
           value={`${Math.round(stats.switchShare * 100)}%`}
           meter={stats.switchShare / 0.5}
           bad={stats.switchShare > 0.35}
         />
         <Stat
-          label="longest a program waited for a turn"
+          label={t({ en: "longest a program waited for a turn", ja: "1つのプログラムが順番を待った最長の時間" })}
           value={`${stats.longestWait} ms`}
           meter={stats.longestWait / 22}
           bad={stats.longestWait > 15}
@@ -166,13 +280,14 @@ function SingleCoreStage() {
         animate={{ opacity: 1, y: 0 }}
         style={{ margin: "12px 0 0", color: verdict.color, fontWeight: 600 }}
       >
-        {verdict.icon} {verdict.text}
+        {verdict.icon} {t(verdict.text)}
       </motion.p>
     </Stage>
   );
 }
 
 function MultiCoreStage() {
+  const t = useT();
   const [cores, setCores] = useState(1);
   const [threads, setThreads] = useState(false);
   const processes = useMemo(() => (threads ? withGameThreads(APPS) : [...APPS]), [threads]);
@@ -201,8 +316,11 @@ function MultiCoreStage() {
 
   return (
     <Stage
-      title={{ en: "Add more cores", ja: "Add more cores" }}
-      hint={{ en: "Switch between 1, 2 and 4 cores. Then split the game into 2 threads and try 4 cores again.", ja: "Switch between 1, 2 and 4 cores. Then split the game into 2 threads and try 4 cores again." }}
+      title={{ en: "Add more cores", ja: "コアを増やそう" }}
+      hint={{
+        en: "Switch between 1, 2 and 4 cores. Then split the game into 2 threads and try 4 cores again.",
+        ja: "1、2、4コアを切り替えてみましょう。次にゲームを2つのスレッドに分けて、もう一度4コアで試してみましょう。",
+      }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }}>
         {[1, 2, 4].map((c) => (
@@ -213,7 +331,7 @@ function MultiCoreStage() {
             aria-pressed={c === cores}
             onClick={() => setCores(c)}
           >
-            {c} core{c > 1 ? "s" : ""}
+            {t(coresLabel(c))}
           </button>
         ))}
         <label style={{ display: "inline-flex", alignItems: "center", gap: 8, marginLeft: 12, cursor: "pointer" }}>
@@ -223,7 +341,7 @@ function MultiCoreStage() {
             onChange={(e) => setThreads(e.target.checked)}
             style={{ accentColor: "var(--accent)", width: 18, height: 18 }}
           />
-          Split 🎮 Game into 2 threads
+          <T en="Split 🎮 Game into 2 threads" ja="🎮 ゲームを2つのスレッドに分ける" />
         </label>
       </div>
 
@@ -244,7 +362,7 @@ function MultiCoreStage() {
               }}
             >
               <span style={{ fontWeight: on ? 700 : 400, fontSize: ".9rem" }}>
-                {e.cores} core{e.cores > 1 ? "s" : ""}
+                {t(coresLabel(e.cores))}
               </span>
               <div style={{ height: 22, background: "var(--panel-2)", borderRadius: 6, overflow: "hidden" }}>
                 <motion.div
@@ -264,7 +382,7 @@ function MultiCoreStage() {
                     background: on ? "linear-gradient(90deg, var(--accent), var(--accent-2))" : "var(--muted)",
                   }}
                 >
-                  all done at {e.end} ms
+                  {t({ en: `all done at ${e.end} ms`, ja: `完了まで ${e.end} ms` })}
                 </motion.div>
               </div>
             </div>
@@ -317,20 +435,25 @@ function loading(c: Extract<CoreNow, { kind: "switch" }>): boolean {
   return c.from === null || c.progress >= 0.5;
 }
 
-function registers(processes: readonly Process[], pid: string, work: number): { pc: number; a: number } {
+function registers(processes: readonly App[], pid: string, work: number): { pc: number; a: number } {
   const i = processes.findIndex((p) => p.id === pid);
   const done = Math.floor(work);
   return { pc: 100 * (i + 1) + done * 4, a: (37 * (i + 3) * (done + 1)) % 256 };
 }
 
-function switchReason(events: readonly TimelineEvent[], core: number, at: number, byId: Map<string, Process>): string {
+function switchReason(events: readonly TimelineEvent[], core: number, at: number, byId: Map<string, App>): Bi {
   const before = events.find((e) => e.kind === "run" && e.core === core && e.end === at);
-  if (!before || before.kind !== "run") return "🚀 Starting up";
+  if (!before || before.kind !== "run") return { en: "🚀 Starting up", ja: "🚀 起動中" };
   const p = byId.get(before.pid);
-  const who = p ? `${p.icon} ${p.name}` : before.pid;
-  if (before.until === "slice") return `⏰ Timer interrupt! Time's up for ${who}`;
-  if (before.until === "io") return `💤 ${who} must wait for the ${p?.io?.on ?? "device"}`;
-  return `✓ ${who} finished`;
+  const who = (lang: "en" | "ja") => (p ? `${p.icon} ${p.name[lang]}` : before.pid);
+  if (before.until === "slice") {
+    return { en: `⏰ Timer interrupt! Time's up for ${who("en")}`, ja: `⏰ タイマー割り込み！ ${who("ja")}の持ち時間が終わりました` };
+  }
+  if (before.until === "io") {
+    const device = p?.io ? DEVICE[p.io.on] : { en: "device", ja: "装置" };
+    return { en: `💤 ${who("en")} must wait for the ${device.en}`, ja: `💤 ${who("ja")}は${device.ja}を待ちます` };
+  }
+  return { en: `✓ ${who("en")} finished`, ja: `✓ ${who("ja")}が終わりました` };
 }
 
 function SchedulerView({
@@ -341,11 +464,12 @@ function SchedulerView({
   axisEnd,
 }: {
   group: string;
-  processes: readonly Process[];
+  processes: readonly App[];
   events: readonly TimelineEvent[];
   cores: number;
   axisEnd: number;
 }) {
+  const tr = useT();
   const end = useMemo(() => summarize(events, processes).end, [events, processes]);
   const [rawT, setT] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -412,7 +536,7 @@ function SchedulerView({
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: `repeat(${Math.min(cores, 4)}, minmax(0, 1fr))`,
+          gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
           gap: 8,
           marginTop: 12,
         }}
@@ -441,7 +565,13 @@ function SchedulerView({
             setPlaying((p) => (finished ? true : !p));
           }}
         >
-          {playing && !finished ? "❚❚ Pause" : finished ? "↺ Replay" : "▶ Play"}
+          {tr(
+            playing && !finished
+              ? { en: "❚❚ Pause", ja: "❚❚ 一時停止" }
+              : finished
+                ? { en: "↺ Replay", ja: "↺ もう一度" }
+                : { en: "▶ Play", ja: "▶ 再生" },
+          )}
         </button>
         <button
           type="button"
@@ -451,11 +581,11 @@ function SchedulerView({
             setPlaying(false);
           }}
         >
-          ↺ Restart
+          <T en="↺ Restart" ja="↺ 最初から" />
         </button>
         <input
           type="range"
-          aria-label="Scrub through time"
+          aria-label={tr({ en: "Scrub through time", ja: "時間を前後に動かす" })}
           min={0}
           max={end}
           step={0.25}
@@ -474,12 +604,21 @@ function SchedulerView({
   );
 }
 
-const STATUS: Record<ProcNow["status"], { text: (now: ProcNow) => string; color: string }> = {
-  running: { text: (now) => `▶ running on core ${(now.core ?? 0) + 1}`, color: "var(--accent)" },
-  switching: { text: () => "⇄ registers loading…", color: "var(--accent-2)" },
-  ready: { text: () => "⏳ waiting for a turn", color: "var(--muted)" },
-  blocked: { text: (now) => `💤 waiting for ${now.on ?? "I/O"}`, color: "var(--warn)" },
-  done: { text: () => "✓ done", color: "var(--good)" },
+const STATUS: Record<ProcNow["status"], { text: (now: ProcNow) => Bi; color: string }> = {
+  running: {
+    text: (now) => ({ en: `▶ running on core ${(now.core ?? 0) + 1}`, ja: `▶ コア${(now.core ?? 0) + 1}で実行中` }),
+    color: "var(--accent)",
+  },
+  switching: { text: () => ({ en: "⇄ registers loading…", ja: "⇄ レジスタ読込中…" }), color: "var(--accent-2)" },
+  ready: { text: () => ({ en: "⏳ waiting for a turn", ja: "⏳ 順番待ち" }), color: "var(--muted)" },
+  blocked: {
+    text: (now) =>
+      now.on
+        ? { en: `💤 waiting for ${DEVICE[now.on].en}`, ja: `💤 ${DEVICE[now.on].ja}待ち` }
+        : { en: "💤 waiting for I/O", ja: "💤 I/O待ち" },
+    color: "var(--warn)",
+  },
+  done: { text: () => ({ en: "✓ done", ja: "✓ 完了" }), color: "var(--good)" },
 };
 
 function ProcessCard({
@@ -489,12 +628,13 @@ function ProcessCard({
   events,
   regs,
 }: {
-  process: Process;
+  process: App;
   now: ProcNow;
   t: number;
   events: readonly TimelineEvent[];
   regs: ReactNode;
 }) {
+  const tr = useT();
   const status = STATUS[now.status];
   const woke =
     now.status !== "blocked" &&
@@ -518,14 +658,23 @@ function ProcessCard({
         <span aria-hidden style={{ fontSize: "1.2rem" }}>
           {p.icon}
         </span>
-        <span style={{ fontSize: ".92rem" }}>{p.name}</span>
+        <span style={{ fontSize: ".92rem", wordBreak: "keep-all" }}>{tr(p.name)}</span>
       </div>
       <div style={{ fontSize: ".78rem", color: woke ? "var(--electron)" : status.color, fontWeight: 600 }}>
-        {woke ? `📨 ${p.io?.on ?? "data"} done! Back in line` : status.text(now)}
+        {tr(
+          !woke
+            ? status.text(now)
+            : p.io
+              ? { en: `📨 ${DEVICE[p.io.on].en} done! Back in line`, ja: `📨 ${DEVICE[p.io.on].ja}から届きました！ 列に戻ります` }
+              : { en: "📨 data done! Back in line", ja: "📨 データが届きました！ 列に戻ります" },
+        )}
       </div>
       <div
         style={{ height: 6, borderRadius: 99, background: "var(--line)", overflow: "hidden" }}
-        aria-label={`${Math.floor(now.work)} of ${p.work} done`}
+        aria-label={tr({
+          en: `${Math.floor(now.work)} of ${p.work} done`,
+          ja: `${p.work}のうち${Math.floor(now.work)}完了`,
+        })}
       >
         <div style={{ height: "100%", width: `${(now.work / p.work) * 100}%`, background: p.color }} />
       </div>
@@ -540,7 +689,11 @@ function ProcessCard({
           justifyContent: "center",
         }}
       >
-        {regs ?? <span style={{ fontSize: ".7rem", color: "var(--muted)" }}>registers on the core</span>}
+        {regs ?? (
+          <span style={{ fontSize: ".7rem", color: "var(--muted)" }}>
+            <T en="registers on the core" ja="レジスタはコアの中" />
+          </span>
+        )}
       </div>
     </motion.div>
   );
@@ -555,10 +708,11 @@ function CoreBox({
 }: {
   index: number;
   core: CoreNow;
-  byId: Map<string, Process>;
-  reason: string | null;
+  byId: Map<string, App>;
+  reason: Bi | null;
   children: ReactNode;
 }) {
+  const t = useT();
   const p = core.kind === "run" ? byId.get(core.pid) : core.kind === "switch" ? byId.get(core.to) : undefined;
   const from = core.kind === "switch" && core.from ? byId.get(core.from) : undefined;
   const color = core.kind === "run" && p ? p.color : core.kind === "switch" ? "var(--muted)" : "var(--line)";
@@ -574,9 +728,11 @@ function CoreBox({
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6 }}>
-        <b style={{ fontSize: ".8rem", letterSpacing: ".08em", color: "var(--muted)" }}>CORE {index + 1}</b>
+        <b style={{ fontSize: ".8rem", letterSpacing: ".08em", color: "var(--muted)", wordBreak: "keep-all" }}>{t({ en: `CORE ${index + 1}`, ja: `コア ${index + 1}` })}</b>
         <span style={{ fontSize: ".8rem", fontWeight: 700, color: core.kind === "run" ? p?.color : "var(--muted)" }}>
-          {core.kind === "run" && p ? `${p.icon} ${p.name}` : core.kind === "switch" ? "context switch" : "idle"}
+          {core.kind === "run" && p
+            ? `${p.icon} ${t(p.name)}`
+            : t(core.kind === "switch" ? { en: "context switch", ja: "切り替え中" } : { en: "idle", ja: "アイドル" })}
         </span>
       </div>
       <div
@@ -599,16 +755,21 @@ function CoreBox({
       >
         {core.kind === "switch" ? (
           <>
-            {reason}
+            {reason && t(reason)}
             <br />
-            {loading(core) || !from
-              ? `loading ${p?.icon ?? "the next program"}'s registers…`
-              : `saving ${from.icon}'s registers…`}
+            {t(
+              loading(core) || !from
+                ? {
+                    en: `loading ${p?.icon ?? "the next program"}'s registers…`,
+                    ja: `${p?.icon ?? "次のプログラム"}のレジスタを読込中…`,
+                  }
+                : { en: `saving ${from.icon}'s registers…`, ja: `${from.icon}のレジスタを保存中…` },
+            )}
           </>
         ) : core.kind === "run" ? (
-          "fetch → decode → execute…"
+          <T en="fetch → decode → execute…" ja="フェッチ → デコード → 実行…" />
         ) : (
-          "nothing to do"
+          <T en="nothing to do" ja="やることなし" />
         )}
       </div>
     </motion.div>
@@ -622,12 +783,13 @@ function Gantt({
   axisEnd,
   t,
 }: {
-  processes: readonly Process[];
+  processes: readonly App[];
   events: readonly TimelineEvent[];
   cores: number;
   axisEnd: number;
   t: number;
 }) {
+  const tr = useT();
   const ioProcs = processes.filter((p) => p.io);
   const labelW = 100;
   const width = 820;
@@ -650,7 +812,10 @@ function Gantt({
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label={`Timeline of ${lanes} lanes: which program ran on each core, and which programs waited for I/O`}
+        aria-label={tr({
+          en: `Timeline of ${lanes} lanes: which program ran on each core, and which programs waited for I/O`,
+          ja: `${lanes}本のレーンのタイムライン。各コアでどのプログラムが動いたか、どのプログラムがI/O待ちだったかを示します`,
+        })}
         style={{ minWidth: 560 }}
       >
         <defs>
@@ -662,7 +827,7 @@ function Gantt({
         {Array.from({ length: cores }, (_, k) => (
           <g key={k}>
             <text x={4} y={top + k * (laneH + gap) + laneH / 2 + 4} fontSize={12} fontWeight={700} fill="var(--muted)">
-              Core {k + 1}
+              {tr({ en: `Core ${k + 1}`, ja: `コア ${k + 1}` })}
             </text>
             <rect
               x={labelW}
@@ -677,7 +842,7 @@ function Gantt({
         {ioProcs.map((p, i) => (
           <g key={p.id}>
             <text x={4} y={ioTop + i * (laneH + gap) + laneH / 2 + 4} fontSize={11} fill="var(--muted)">
-              💤 {p.icon} {p.io!.on}
+              💤 {p.icon} {tr(DEVICE_SHORT[p.io!.on])}
             </text>
             <rect
               x={labelW}
@@ -736,7 +901,7 @@ function Gantt({
           </text>
         ))}
         <text x={4} y={height - 4} fontSize={10} fill="var(--muted)">
-          time (ms)
+          {tr({ en: "time (ms)", ja: "時間 (ms)" })}
         </text>
       </svg>
     </div>

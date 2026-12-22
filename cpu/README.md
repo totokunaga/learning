@@ -1,6 +1,6 @@
 # Inside the CPU
 
-Nine animated lessons that teach CS 101 students how a CPU works. The first lesson covers what a chip is made of, and the last covers how one chip runs many programs. Each lesson ends with a quiz question.
+Nine animated lessons that teach CS 101 students how a CPU works. The first lesson covers what a chip is made of, and the last covers how one chip runs many programs. Each lesson ends with a quiz question. Every lesson is in English and Japanese, and the switch at the top of the sidebar changes the language.
 
 1. From sand to silicon: fabrication, the crystal lattice, doping
 2. The transistor: a MOSFET you can switch on with a gate voltage
@@ -17,7 +17,7 @@ Nine animated lessons that teach CS 101 students how a CPU works. The first less
 ```sh
 bun install
 bun run dev      # http://localhost:5173
-bun run test     # logic tests (adder, gates, latch, cache, CPU, pipeline, scheduler)
+bun run test     # logic tests, then the check that every string has Japanese
 bun run build
 ```
 
@@ -33,3 +33,7 @@ bun scripts/photos.ts search "quartz sand"    # find candidate files and their l
 ```
 
 `bun run test` fails if a manifest entry was not downloaded or an image in `public/photos/` has no manifest entry.
+
+## Languages
+
+Text lives next to the code that shows it, as `{ en, ja }` pairs. `I18N.md` explains how to write a pair and lists the Japanese terms the lessons use. `bun run lint:i18n` lists any student-facing English that has no Japanese version.

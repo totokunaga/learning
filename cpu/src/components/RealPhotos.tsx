@@ -6,17 +6,21 @@ import { T, useT, type Bi } from "../i18n";
 
 const url = (p: Photo) => `${import.meta.env.BASE_URL}${p.src}`;
 
+const licenseName = (license: string): Bi =>
+  license === "Public domain" ? { en: license, ja: "パブリックドメイン" } : { en: license, ja: license };
+
 function Credit({ photo }: { photo: Photo }) {
+  const t = useT();
   return (
     <span className="photo-credit">
       <T en="Photo: " ja="写真: " />
       {photo.author},{" "}
       {photo.licenseUrl ? (
         <a href={photo.licenseUrl} target="_blank" rel="noreferrer">
-          {photo.license}
+          {t(licenseName(photo.license))}
         </a>
       ) : (
-        photo.license
+        t(licenseName(photo.license))
       )}
       <T en=", via " ja=" / 出典: " />
       <a href={photo.sourceUrl} target="_blank" rel="noreferrer">

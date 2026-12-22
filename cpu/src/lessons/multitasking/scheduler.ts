@@ -2,9 +2,6 @@ export type IoWait = { after: number; wait: number; on: "disk" | "network" };
 
 export type Process = {
   id: string;
-  name: string;
-  icon: string;
-  color: string;
   work: number;
   io?: IoWait;
 };

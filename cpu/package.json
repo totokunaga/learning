@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "test": "vitest run",
+    "test": "vitest run && bun scripts/i18n-lint.ts",
     "preview": "vite preview",
     "photos": "bun scripts/photos.ts fetch materials && bun scripts/photos.ts fetch logic && bun scripts/photos.ts fetch cpu",
     "lint:i18n": "bun scripts/i18n-lint.ts"

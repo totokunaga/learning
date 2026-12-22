@@ -1,12 +1,13 @@
+import type { Bi } from "../../i18n";
 import { encode, MEM_SIZE, type Instruction } from "./isa";
 
-export type DataCell = { addr: number; value: number; label: string };
+export type DataCell = { addr: number; value: number; label: Bi };
 
 export type Program = {
   id: string;
-  title: string;
+  title: Bi;
   icon: string;
-  blurb: string;
+  blurb: Bi;
   code: readonly Instruction[];
   data: readonly DataCell[];
 };
@@ -19,7 +20,7 @@ export function assemble(program: Program): number[] {
   });
   for (const cell of program.data) {
     if (cell.addr < program.code.length || cell.addr >= MEM_SIZE) {
-      throw new Error(`${program.id}: data "${cell.label}" at ${cell.addr} overlaps code or is out of RAM`);
+      throw new Error(`${program.id}: data "${cell.label.en}" at ${cell.addr} overlaps code or is out of RAM`);
     }
     mem[cell.addr] = cell.value & 0xff;
   }
@@ -29,21 +30,27 @@ export function assemble(program: Program): number[] {
 export const PROGRAMS: readonly Program[] = [
   {
     id: "add",
-    title: "Add two numbers",
+    title: { en: "Add two numbers", ja: "2つの数を足す" },
     icon: "➕",
-    blurb: "Load x into A, add y, and store the answer back in RAM.",
+    blurb: {
+      en: "Load x into A, add y, and store the answer back in RAM.",
+      ja: "xをAに読み込み、yを足して、答えをRAMに書き戻します。",
+    },
     code: [{ op: "LOAD", addr: 14 }, { op: "ADD", addr: 15 }, { op: "STORE", addr: 13 }, { op: "HALT" }],
     data: [
-      { addr: 13, value: 0, label: "sum" },
-      { addr: 14, value: 7, label: "x" },
-      { addr: 15, value: 5, label: "y" },
+      { addr: 13, value: 0, label: { en: "sum", ja: "和" } },
+      { addr: 14, value: 7, label: { en: "x", ja: "x" } },
+      { addr: 15, value: 5, label: { en: "y", ja: "y" } },
     ],
   },
   {
     id: "countdown",
-    title: "Count down",
+    title: { en: "Count down", ja: "カウントダウン" },
     icon: "⏬",
-    blurb: "Subtract 1 again and again. JNZ jumps back to address 1 until the count reaches 0.",
+    blurb: {
+      en: "Subtract 1 again and again. JNZ jumps back to address 1 until the count reaches 0.",
+      ja: "1を何度も引いていきます。カウントが0になるまで、JNZがアドレス1へジャンプして戻ります。",
+    },
     code: [
       { op: "LOAD", addr: 15 },
       { op: "SUB", addr: 14 },
@@ -52,15 +59,18 @@ export const PROGRAMS: readonly Program[] = [
       { op: "HALT" },
     ],
     data: [
-      { addr: 14, value: 1, label: "one" },
-      { addr: 15, value: 3, label: "count" },
+      { addr: 14, value: 1, label: { en: "one", ja: "定数1" } },
+      { addr: 15, value: 3, label: { en: "count", ja: "カウント" } },
     ],
   },
   {
     id: "multiply",
-    title: "Multiply 6 × 3",
+    title: { en: "Multiply 6 × 3", ja: "6 × 3 を計算する" },
     icon: "✖️",
-    blurb: "Our CPU has no multiply instruction, so add 6 three times and count down after each one.",
+    blurb: {
+      en: "Our CPU has no multiply instruction, so add 6 three times and count down after each one.",
+      ja: "このCPUには掛け算の命令がありません。そこで6を3回足し、足すたびに残り回数を1減らします。",
+    },
     code: [
       { op: "LOAD", addr: 13 },
       { op: "ADD", addr: 14 },
@@ -72,10 +82,10 @@ export const PROGRAMS: readonly Program[] = [
       { op: "HALT" },
     ],
     data: [
-      { addr: 12, value: 1, label: "one" },
-      { addr: 13, value: 0, label: "total" },
-      { addr: 14, value: 6, label: "x" },
-      { addr: 15, value: 3, label: "times" },
+      { addr: 12, value: 1, label: { en: "one", ja: "定数1" } },
+      { addr: 13, value: 0, label: { en: "total", ja: "合計" } },
+      { addr: 14, value: 6, label: { en: "x", ja: "x" } },
+      { addr: 15, value: 3, label: { en: "times", ja: "残り回数" } },
     ],
   },
 ];
