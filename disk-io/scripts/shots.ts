@@ -30,9 +30,17 @@ for (const id of ids)
       await page.addInitScript((l) => localStorage.setItem("lang", l), lang);
       await page.goto(`${base}/#${id}`, { waitUntil: "networkidle" });
       await page.waitForTimeout(800);
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight / 2) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+        window.scrollTo(0, 0);
+      });
       const report = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - window.innerWidth,
-        broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src),
+        broken: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src),
       }));
       const file = join(out, `${id}-${lang}-${width}.png`);
       await page.screenshot({ path: file, fullPage: true });
