@@ -22,13 +22,13 @@ const BAR = { inset: 4, top: 14 };
 function describe(sim: Sim, refreshOn: boolean, wrong: number): Bi {
   if (sim.ticks === 0)
     return {
-      en: "Every cell holds the bit that was written. The dashed line is half charge. Press Play and watch the charge leak.",
+      en: "Every cell holds the bit that was written. The dashed line marks half charge. Press Play and watch the charge leak.",
       ja: "どのセルにも、書き込んだとおりのビットが入っています。点線は電荷が半分の位置です。「再生」を押して、電荷が漏れていく様子を見ましょう。",
     };
   if (refreshOn && wrong === 0)
     return {
-      en: "The sweep rewrites one row per tick. Every cell is topped up before it drops below the line, so every bit is still right.",
-      ja: "リフレッシュが1ティックに1行ずつ書き戻しています。どのセルも点線より下がる前に満タンに戻されるので、ビットはすべて正しいままです。",
+      en: "Refresh rewrites one row per tick. Each cell gets back to full charge before it drops below the line. Every bit is still right.",
+      ja: "リフレッシュが1ティックに1行ずつ書き戻しています。どのセルも、点線より下がる前に満タンに戻ります。ビットはすべて正しいままです。",
     };
   if (refreshOn)
     return {
@@ -37,8 +37,8 @@ function describe(sim: Sim, refreshOn: boolean, wrong: number): Bi {
     };
   if (wrong === 0)
     return {
-      en: "Refresh is off. The charge keeps leaking, and nothing tops it up.",
-      ja: "リフレッシュはOFFです。電荷は漏れ続け、誰も満タンに戻してくれません。",
+      en: "Refresh is off. The charge keeps leaking, and nothing restores it.",
+      ja: "リフレッシュはOFFです。電荷は漏れ続け、満タンには戻りません。",
     };
   return {
     en: `${wrong} cells have dropped below the line. They now read as 0, but a 1 was written there. Turn refresh on and see if it helps.`,
@@ -95,8 +95,8 @@ export function FadingBits() {
     <Stage
       title={{ en: "Watch the bits fade", ja: "ビットが消えていく様子を見よう" }}
       hint={{
-        en: "Press Play with refresh on, then turn refresh off and count the wrong bits. Turn it back on. Do the wrong bits come back?",
-        ja: "リフレッシュONのまま「再生」を押し、次にリフレッシュをOFFにして、まちがったビットを数えましょう。もう一度ONにすると、まちがったビットは元に戻るでしょうか？",
+        en: "Press Play with refresh on. Then turn refresh off and count the wrong bits. Turn refresh back on. Do the wrong bits become right again?",
+        ja: "リフレッシュONのまま「再生」を押しましょう。次にリフレッシュをOFFにして、まちがったビットを数えましょう。もう一度ONにすると、まちがったビットは元に戻るでしょうか？",
       }}
     >
       <svg

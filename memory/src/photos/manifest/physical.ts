@@ -21,8 +21,8 @@ export const photos = [
       ja: "緑色の基板のふちを大きく写した写真。金色の細長い端子が並び、U字形の切り欠きと、8本の足がある小さな黒いチップが見える",
     },
     caption: {
-      en: "The edge of an older DDR2 stick up close. Each gold strip is one contact, and the gap is the notch. The small chip with eight legs is most likely the SPD chip.",
-      ja: "少し古いDDR2スティックのふちを近くから見たところです。金色の細長い部分1本1本が端子で、すき間が切り欠きです。8本の足がある小さなチップは、おそらくSPDチップです。",
+      en: "The edge of an older DDR2 stick up close. Each gold strip is one contact, and the gap is the notch. The small chip with eight legs may be the SPD chip.",
+      ja: "少し古いDDR2スティックのふちを近くから見たところです。金色の細長い部分1本1本が端子で、すき間が切り欠きです。8本の足がある小さなチップは、SPDチップかもしれません。",
     },
   },
   {
@@ -33,7 +33,7 @@ export const photos = [
       ja: "上の部分を取り除いた黒い正方形のチップを上から見た写真。中には、虹色に光るシリコンのダイがあり、長方形が格子状に並んでいる。",
     },
     caption: {
-      en: "A Samsung graphics memory chip with the plastic on top taken off. The silicon die fills most of the package. The grid of blocks on the die is its cell arrays.",
+      en: "A Samsung graphics memory chip with the plastic on top taken off. The silicon die fills most of the package. The blocks in a grid on the die are its cell arrays.",
       ja: "サムスンのグラフィックス用メモリチップから、上のプラスチックを取り除いたところです。シリコンのダイが、パッケージの大部分をしめています。ダイの上に格子状に並ぶブロックが、セルの並んだ区画です。",
     },
   },
@@ -45,7 +45,7 @@ export const photos = [
       ja: "長方形のシリコンのダイ。細かい格子におおわれた4つの大きな区画があり、真ん中を細かい回路の帯が横切っている",
     },
     caption: {
-      en: "The die of a Samsung DDR memory chip that holds 64 Mbit. The four large grids are cell arrays. The strip across the middle holds the circuits that connect them to the outside, like the die in the zoom.",
+      en: "The die of a Samsung DDR memory chip that holds 64 Mbit. The four large grids are cell arrays. The strip across the middle holds the circuits that connect them to the outside. The die in the zoom above has the same layout.",
       ja: "64 Mbitを記憶するサムスンのDDRメモリチップのダイです。4つの大きな格子がセルの並んだ区画です。真ん中を横切る帯には、それらを外部とつなぐ回路があります。ズームで見たダイと同じつくりです。",
     },
   },
@@ -81,7 +81,7 @@ export const photos = [
       ja: "細長い長方形のシリコンのダイ。暗い色の長方形のブロックが何列も並び、真ん中を明るい回路の帯が横切り、両端にパッドが並んでいる",
     },
     caption: {
-      en: "A 1 Mbit DRAM die made by Micron around 1989, about 8.7 mm by 4 mm. Each dark block is a grid of cells. As long as the chip was on, it had to keep refreshing every row in them.",
+      en: "A 1 Mbit DRAM die made by Micron around 1989, about 8.7 mm by 4 mm. Each dark block is a grid of cells. While the chip had power, it had to refresh every row in them again and again.",
       ja: "1989年ごろにマイクロンが作った1 MbitのDRAMのダイで、大きさは約8.7 mm × 4 mmです。暗いブロックの1つ1つが、セルの格子です。電源が入っている間、このチップはすべての行をリフレッシュし続けなければなりませんでした。",
     },
   },

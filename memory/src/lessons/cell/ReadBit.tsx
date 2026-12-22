@@ -25,22 +25,22 @@ const PHASE_TEXT: Record<ReadPhaseId, PhaseText> = {
   share: {
     name: { en: "Open the cell", ja: "セルを開く" },
     body: {
-      en: "The word line turns on, and the charge spreads over the capacitor and the bit line. The bit line holds about ten times more charge, so it moves only a little. The capacitor no longer holds its full bit.",
-      ja: "ワード線がONになり、電荷がコンデンサとビット線に広がります。ビット線はセルの約10倍の電荷をためられるので、電圧は少ししか動きません。コンデンサは、もう元のビットを満タンには持っていません。",
+      en: "The word line turns on. The charge spreads over the capacitor and the bit line. The bit line holds about ten times more charge, so its voltage changes only a little. The capacitor's charge is now close to half, so it no longer holds a clear bit.",
+      ja: "ワード線がONになり、電荷がコンデンサとビット線に広がります。ビット線はセルの約10倍の電荷をためられるので、電圧は少ししか変わりません。コンデンサの電荷も半分近くになり、はっきりしたビットではなくなりました。",
     },
   },
   sense: {
     name: { en: "Sense", ja: "検出" },
     body: {
-      en: "The sense amplifier compares the bit line with half. It pushes a voltage above half all the way up to 1, and one below half all the way down to 0. Now the chip knows the bit.",
-      ja: "センスアンプが、ビット線の電圧を半分と比べます。半分より上なら1まで、下なら0まで一気に押しやります。これでチップはビットがわかりました。",
+      en: "The sense amplifier compares the bit line voltage with half. It drives a voltage above half up to 1, and a voltage below half down to 0. The chip has now read the bit.",
+      ja: "センスアンプが、ビット線の電圧を半分と比べます。半分より上なら1まで引き上げ、下なら0まで引き下げます。これでチップはビットを読み取りました。",
     },
   },
   restore: {
     name: { en: "Write back", ja: "書き戻し" },
     body: {
-      en: "The word line is still on, so the bit line refills the capacitor to full strength. The read drained the cell, so this step is needed every time.",
-      ja: "ワード線はまだONなので、ビット線がコンデンサを満タンの状態に戻します。読み出しでセルの電荷が減ってしまったので、この手順は毎回必要です。",
+      en: "The word line is still on, so the bit line writes the bit back into the capacitor at full strength. The read changed the charge in the cell, so every read needs this step.",
+      ja: "ワード線はまだONなので、ビット線がコンデンサに、元の強さでビットを書き戻します。読み出しでセルの電荷が変わってしまったので、読み出しのたびにこの手順が必要です。",
     },
   },
   close: {
@@ -121,8 +121,8 @@ export function ReadBit() {
     <Stage
       title={{ en: "Read a bit", ja: "ビットを読み出そう" }}
       hint={{
-        en: "Press “Next step” to walk through one read. Watch the capacitor in step 3, then try it again with a 0 stored.",
-        ja: "「次へ」を押して、読み出しを1段ずつ進めましょう。3番目でコンデンサがどうなるかに注目です。そのあと、0を記憶させてもう一度試しましょう。",
+        en: 'Press "Next step" to go through one read step by step. Watch the capacitor in step 3. Then store a 0 and try again.',
+        ja: "「次へ」を押して、読み出しを1段ずつ進めましょう。3番目の手順で、コンデンサがどうなるかを見てください。そのあと、0を記憶させてもう一度試しましょう。",
       }}
     >
       <svg

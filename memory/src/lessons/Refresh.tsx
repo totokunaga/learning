@@ -13,15 +13,15 @@ export default function RefreshLesson() {
         <T
           en={
             <>
-              In the last lesson, a cell kept its charge while the word line was off. That is not the whole story. Even
-              with the transistor off, a little charge slowly <strong>leaks</strong> out of the capacitor, because the
-              transistor never shuts off completely and no insulator is perfect. Leave a 1 alone long enough and its
+              In the last lesson, a cell kept its charge while the word line was off. But even with the transistor off,
+              charge <strong>leaks</strong> out of the capacitor a little at a time. It leaks because the transistor never
+              shuts off completely and no insulator is perfect. Leave a 1 alone long enough and its
               charge drops below half. Then the sense amplifier reads it as 0.
             </>
           }
           ja={
             <>
-              前のレッスンでは、ワード線がOFFの間、セルは電荷を保っていました。でも、話はそれだけではありません。トランジスタがOFFでも、電荷は少しずつコンデンサから
+              前のレッスンでは、ワード線がOFFの間、セルは電荷を保っていました。ところが、トランジスタがOFFのときでも、電荷は少しずつコンデンサから
               <strong>漏れ</strong>
               ていきます。トランジスタは完全には電流を止められず、電気を通さないはずの絶縁体も完ぺきではないからです。1をそのまま長く放っておくと、電荷が半分より下がります。するとセンスアンプは、それを0と読んでしまいます。
             </>
@@ -36,15 +36,16 @@ export default function RefreshLesson() {
         <T
           en={
             <>
-              The fix is called <strong>refresh</strong>. The memory controller keeps telling each chip to refresh its
-              rows, a few at a time. Refreshing a row works like the read in the last lesson. The chip opens the row, the
-              sense amplifiers find each bit, and they write it back at full charge. No data leaves the chip.
+              The fix is called <strong>refresh</strong>. The memory controller sends each chip refresh commands again and
+              again. Each command refreshes a few rows. Refreshing a row works like the read in the last lesson. The chip
+              opens the row, the sense amplifiers detect each bit, and they write it back at full charge. No data leaves
+              the chip.
             </>
           }
           ja={
             <>
               この問題を解決するのが<strong>リフレッシュ</strong>
-              です。メモリコントローラは、各チップに「行をリフレッシュせよ」と、何行かずつくり返し命令します。行のリフレッシュは、前のレッスンの読み出しと同じしくみです。チップが行を開き、センスアンプが各ビットを見分け、満タンの電荷で書き戻します。データはチップの外に出ません。
+              です。メモリコントローラは、各チップにリフレッシュの命令をくり返し送ります。1回の命令で、何行かをリフレッシュします。行のリフレッシュは、前のレッスンの読み出しと同じしくみです。チップが行を開き、センスアンプが各ビットを検出し、満タンの電荷で書き戻します。データはチップの外に出ません。
             </>
           }
         />
@@ -55,19 +56,19 @@ export default function RefreshLesson() {
         <T
           en={
             <>
-              Refresh only helps if it comes in time. Once a cell falls below half, refresh reads the wrong bit and writes
-              the wrong bit back at full charge. Most cells hold their charge far longer than they need to, but a few weak
-              ones do not, and the rule has to protect every cell. So the DDR4 standard says every row must be refreshed
-              at least once every 64 ms, and DDR5 cuts that to 32 ms. Charge leaks faster in a hot chip, so above 85 °C
-              both cut the time in half again. This constant refreshing is why DRAM is called <em>dynamic</em> RAM.
+              Refresh only helps if it happens in time. Once a cell's charge falls below half, refresh reads the wrong bit
+              and writes the wrong bit back at full charge. Most cells hold their charge far longer than they need to. A
+              few weak cells do not, and the refresh rule has to protect every cell. So the DDR4 standard requires a
+              refresh of every row at least once every 64 ms. DDR5 cuts that to 32 ms. Charge leaks faster in a hot chip,
+              so above 85 °C both standards cut the time in half again. This constant refreshing is why DRAM is called <em>dynamic</em> RAM.
             </>
           }
           ja={
             <>
-              リフレッシュは、間に合わなければ役に立ちません。セルが半分より下がってしまうと、リフレッシュはまちがったビットを読み、まちがったビットを満タンで書き戻します。ほとんどのセルは必要よりずっと長く電荷を保てますが、少数の弱いセルはそうではありません。ルールは、すべてのセルを守らなければなりません。そこでDDR4の規格では、すべての行を少なくとも64
+              リフレッシュは、間に合わなければ役に立ちません。セルの電荷が半分より下がってしまうと、リフレッシュはまちがったビットを読み、まちがったビットを満タンで書き戻します。ほとんどのセルは必要よりずっと長く電荷を保てますが、少数の弱いセルはそうではありません。リフレッシュのルールは、すべてのセルを守らなければなりません。そこでDDR4の規格では、すべての行を少なくとも64
               msに1回リフレッシュすると決められています。DDR5では32
-              msに縮まりました。熱いチップでは電荷が速く漏れるので、85 °Cを超えると、どちらもさらに半分の時間になります。このように絶えずリフレッシュし続けることから、DRAMは
-              <em>ダイナミック</em>（動的な）RAMと呼ばれます。
+              msに縮まりました。熱いチップでは電荷が速く漏れるので、85 °Cを超えると、どちらの規格でもさらに半分の時間になります。このように絶えずリフレッシュし続けることから、DRAMは
+              <em>ダイナミック</em>RAM、つまり「動的な」RAMと呼ばれます。
             </>
           }
         />
@@ -77,14 +78,15 @@ export default function RefreshLesson() {
           <T
             en={
               <>
-                Leaking is slow, not instant. In 2008, researchers showed that RAM keeps much of its data for seconds to
-                minutes after the power goes off, and even longer when the chips are chilled. They used this to recover
-                disk encryption keys from a computer's memory. The trick is called a <strong>cold boot attack</strong>.
+                Leaking is slow, not instant. In 2008, a team at Princeton University showed that RAM keeps much of its
+                data for seconds to minutes after the power goes off. Chilled chips keep it even longer. The team used this
+                to recover disk encryption keys from a computer's memory. This attack is called a{" "}
+                <strong>cold boot attack</strong>.
               </>
             }
             ja={
               <>
-                電荷の漏れはゆっくりで、一瞬で消えるわけではありません。2008年に研究者たちは、電源を切ってもRAMのデータの多くが数秒から数分は残り、チップを冷やせばもっと長く残ることを示しました。彼らはこれを使って、コンピュータのメモリからディスク暗号化の鍵を取り出しました。この方法を
+                電荷の漏れはゆっくりで、一瞬で消えるわけではありません。2008年に、プリンストン大学の研究チームが、電源を切ってもRAMのデータの多くが数秒から数分は残ることを示しました。チップを冷やせば、もっと長く残ります。研究チームはこれを使って、コンピュータのメモリからディスク暗号化の鍵を取り出しました。この方法を
                 <strong>コールドブート攻撃</strong>と呼びます。
               </>
             }
@@ -100,18 +102,19 @@ export default function RefreshLesson() {
           en={
             <>
               The caches inside a CPU use a different kind of memory called <strong>SRAM</strong>, short for static RAM.
-              An SRAM cell has no capacitor. It is two <strong>inverters</strong>, which are NOT gates, wired in a loop.
-              Each inverter's output feeds the other's input. If one side is 1, the other is forced to 0, and that 0 keeps
-              the first side at 1. The loop holds itself, so the bit does not fade while the power is on. Two more
+              An SRAM cell has no capacitor. It is two <strong>inverters</strong> wired in a loop. An inverter is a NOT
+              gate. Each inverter's output connects to the other's input. If one side is 1, the other side becomes 0. That
+              0 keeps the first side at 1. The loop keeps its state with no refresh, so the bit stays while the power is
+              on. Two more
               transistors connect the loop to the bit lines, for six transistors in all.
             </>
           }
           ja={
             <>
               CPUの中のキャッシュには、<strong>SRAM</strong>
-              （スタティックRAM）という別の種類のメモリが使われています。SRAMのセルにはコンデンサがありません。NOTゲートである
+              （スタティックRAM）という別の種類のメモリが使われています。SRAMのセルにはコンデンサがありません。
               <strong>インバータ</strong>
-              2個を、ループの形につないだものです。片方のインバータの出力が、もう片方の入力になっています。片側が1なら反対側は0になり、その0が最初の側を1に保ちます。ループが自分で自分を保つので、電源が入っている間、ビットは消えません。さらに2個のトランジスタがループをビット線につなぐので、全部で6個のトランジスタを使います。
+              2個を、ループの形につないだものです。インバータはNOTゲートのことです。片方のインバータの出力が、もう片方の入力になっています。片側が1なら反対側は0になり、その0が最初の側を1に保ちます。このループはリフレッシュなしで状態を保つので、電源が入っている間、ビットは消えません。さらに2個のトランジスタがループをビット線につなぐので、全部で6個のトランジスタを使います。
             </>
           }
         />
@@ -141,13 +144,13 @@ export default function RefreshLesson() {
           <T
             en={
               <>
-                Refresh is not free. While a bank is refreshing its rows, it cannot answer the CPU. Memory controllers try
-                to schedule refresh for moments when the CPU is not waiting.
+                Refresh costs time. While a bank refreshes its rows, the CPU cannot read or write that bank. Memory
+                controllers try to schedule refresh for moments when the CPU is not waiting.
               </>
             }
             ja={
               <>
-                リフレッシュはただではありません。バンクが行をリフレッシュしている間、そのバンクはCPUに返事ができません。メモリコントローラは、CPUが待っていないときにリフレッシュを入れるよう工夫しています。
+                リフレッシュには時間がかかります。バンクが行をリフレッシュしている間、CPUはそのバンクを読み書きできません。メモリコントローラは、CPUが待っていないときにリフレッシュを入れるよう工夫しています。
               </>
             }
           />

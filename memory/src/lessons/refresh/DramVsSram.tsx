@@ -136,8 +136,8 @@ const COMPARE: readonly Row[] = [
   },
   {
     label: { en: "Holds the bit as", ja: "ビットの持ち方" },
-    dram: { en: "charge, which leaks", ja: "電荷（漏れていく）" },
-    sram: { en: "a loop that drives itself", ja: "自分で自分を保つループ" },
+    dram: { en: "charge, which leaks", ja: "漏れていく電荷" },
+    sram: { en: "a loop of two inverters", ja: "2個のインバータのループ" },
   },
   {
     label: { en: "Needs refresh", ja: "リフレッシュ" },
@@ -171,7 +171,7 @@ const COMMA: Bi = { en: ", ", ja: "、" };
 function verdict(pair: Pair, kind: "dram" | "sram"): Bi {
   const bit = kind === "dram" ? readBit(pair.dram) : pair.sram.q;
   if (bit === pair.written) return { en: `reads ${bit} ✓`, ja: `読むと ${bit} ✓` };
-  return { en: `reads ${bit} ✕ (wrote ${pair.written})`, ja: `読むと ${bit} ✕（書いたのは ${pair.written}）` };
+  return { en: `reads ${bit}, not ${pair.written} ✕`, ja: `${pair.written}を書いたのに、読むと ${bit} ✕` };
 }
 
 export function DramVsSram() {
@@ -189,10 +189,10 @@ export function DramVsSram() {
 
   return (
     <Stage
-      title={{ en: "DRAM vs SRAM", ja: "DRAMとSRAMを比べよう" }}
+      title={{ en: "Compare DRAM and SRAM", ja: "DRAMとSRAMを比べよう" }}
       hint={{
-        en: "Write a 1 into both cells, then let time pass with no refresh. Which one forgets?",
-        ja: "両方のセルに1を書き込み、リフレッシュなしで時間を進めましょう。忘れてしまうのはどちらでしょう？",
+        en: "Write a 1 into both cells, then let time pass with no refresh. Which one loses its bit?",
+        ja: "両方のセルに1を書き込み、リフレッシュなしで時間を進めましょう。ビットを失うのはどちらでしょう？",
       }}
     >
       <div className="refresh-pair">
@@ -228,7 +228,7 @@ export function DramVsSram() {
           <T en="Write 0" ja="0を書く" />
         </button>
         <button type="button" className="btn" onClick={() => setWaiting((w) => !w)} disabled={done} aria-pressed={waiting}>
-          {waiting && !done ? <T en="Pause" ja="一時停止" /> : <T en="Let time pass ⏩" ja="時間を進める ⏩" />}
+          {waiting && !done ? <T en="Pause" ja="一時停止" /> : <T en="Let time pass" ja="時間を進める" />}
         </button>
         <span className="refresh-time">
           <T en="Time passed" ja="経過時間" /> <strong className="mono">{pair.ticks}</strong>

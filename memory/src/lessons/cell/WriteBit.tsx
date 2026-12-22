@@ -18,8 +18,8 @@ function describe(charge: number, inputs: WriteInputs): Bi {
       ? { en: "The transistor is on. Charge flows from the bit line into the capacitor.", ja: "トランジスタがONです。ビット線からコンデンサへ電荷が流れこんでいます。" }
       : { en: "The transistor is on. Charge flows out of the capacitor into the bit line.", ja: "トランジスタがONです。コンデンサからビット線へ電荷が流れ出ています。" };
   return inputs.bitLine
-    ? { en: "The capacitor is full, so the cell stores 1. Turn the word line off to lock it in.", ja: "コンデンサが満タンなので、セルには1が記憶されています。ワード線をOFFにすると、そのまま閉じこめられます。" }
-    : { en: "The capacitor is empty, so the cell stores 0. Turn the word line off to lock it in.", ja: "コンデンサが空なので、セルには0が記憶されています。ワード線をOFFにすると、そのまま閉じこめられます。" };
+    ? { en: "The capacitor is full, so the cell stores 1. Turn the word line off to keep the charge in the capacitor.", ja: "コンデンサが満タンなので、セルには1が記憶されています。ワード線をOFFにすると、電荷がコンデンサの中に残ります。" }
+    : { en: "The capacitor is empty, so the cell stores 0. Turn the word line off to keep the capacitor empty.", ja: "コンデンサが空なので、セルには0が記憶されています。ワード線をOFFにすると、コンデンサは空のままです。" };
 }
 
 export function WriteBit() {
@@ -36,7 +36,7 @@ export function WriteBit() {
     <Stage
       title={{ en: "Write a bit", ja: "ビットを書き込もう" }}
       hint={{
-        en: "Set the bit line to 1, then turn the word line on. Turn it off, flip the bit line to 0, and see that nothing changes until the word line is on again.",
+        en: "Set the bit line to 1, then turn the word line on. Next, turn the word line off and flip the bit line to 0. Nothing changes until the word line is on again.",
         ja: "ビット線を1にしてから、ワード線をONにしましょう。次にワード線をOFFにして、ビット線を0に変えてみましょう。ワード線をもう一度ONにするまで、何も変わりません。",
       }}
     >

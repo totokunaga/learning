@@ -13,16 +13,16 @@ export default function MaterialsLesson() {
         <T
           en={
             <>
-              While a program runs, its code and data sit in <strong>RAM</strong>. In a desktop PC, RAM comes on{" "}
-              <strong>sticks</strong>. A stick is a narrow circuit board that plugs into a slot on the motherboard, and it
-              holds billions of bits. In this lesson we take one apart and zoom in until we reach a single bit.
+              While a program runs, the computer keeps its code and data in <strong>RAM</strong>. In a desktop PC, RAM
+              comes on <strong>sticks</strong>. A stick is a narrow circuit board that plugs into a slot on the
+              motherboard. It holds billions of bits. In this lesson we take one apart and zoom in until we reach a single bit.
             </>
           }
           ja={
             <>
-              プログラムが動いている間、そのコードとデータは<strong>RAM</strong>に置かれています。デスクトップPCでは、RAMは
+              プログラムが動いている間、コンピュータはそのコードとデータを<strong>RAM</strong>に置きます。デスクトップPCでは、RAMは
               <strong>RAMスティック</strong>
-              という形で入っています。RAMスティックは、マザーボードのスロットに差し込む細長い基板で、何十億ものビットを記憶します。このレッスンでは、スティックを分解して、1ビットが見えるところまでズームしていきます。
+              という形で入っています。RAMスティックは、マザーボードのスロットに差し込む細長い基板です。何十億ものビットを記憶します。このレッスンでは、スティックを分解して、1ビットが見えるところまでズームしていきます。
             </>
           }
         />
@@ -37,8 +37,8 @@ export default function MaterialsLesson() {
             <>
               A RAM stick has four kinds of parts. The <strong>circuit board</strong> holds everything together. The black{" "}
               <strong>DRAM chips</strong> store the bits. The <strong>gold contacts</strong> along the bottom edge connect
-              the stick to the motherboard. A small chip called the <strong>SPD</strong> tells the computer what kind of
-              stick it is.
+              the stick to the motherboard. A small chip called the <strong>SPD</strong> holds a record of what kind of
+              stick it is, and the computer reads that record.
             </>
           }
           ja={
@@ -46,7 +46,7 @@ export default function MaterialsLesson() {
               RAMスティックの部品は4種類です。<strong>基板</strong>がすべてを支えています。黒い
               <strong>DRAMチップ</strong>がビットを記憶します。下のふちに並ぶ<strong>金の端子</strong>
               が、スティックとマザーボードをつなぎます。<strong>SPD</strong>
-              という小さなチップは、これがどんな種類のスティックなのかをコンピュータに伝えます。
+              という小さなチップには、これがどんな種類のスティックなのかが記録されていて、コンピュータがそれを読み取ります。
             </>
           }
         />
@@ -62,14 +62,14 @@ export default function MaterialsLesson() {
           en={
             <>
               Most of the metal in a stick is copper. Copper conducts electricity well and costs little. But copper reacts
-              with the oxygen in air. Over time it grows a thin, dull layer of oxide, and the oxide blocks current. Gold
+              with the oxygen in air. Over time a thin, dull layer of oxide forms on its surface. The oxide blocks current. Gold
               does not react with air, so a gold surface stays clean for years. That is why makers coat the copper contacts
               with nickel and then a thin layer of gold. The nickel stops copper atoms from moving into the gold.
             </>
           }
           ja={
             <>
-              スティックに使われている金属のほとんどは銅です。銅は電気をよく通し、値段も安い金属です。でも銅は、空気中の酸素と反応します。時間がたつと表面にくすんだ薄い酸化物の層ができ、この層が電流をさえぎってしまいます。金は空気と反応しないので、表面が何年たってもきれいなままです。そこでメーカーは、銅の端子にニッケルをめっきし、その上に薄い金の層をめっきします。ニッケルは、銅の原子が金の層に入りこむのを防いでいます。
+              スティックに使われている金属のほとんどは銅です。銅は電気をよく通し、値段も安い金属です。でも銅は、空気中の酸素と反応します。時間がたつと、表面にくすんだ薄い酸化物の層ができます。この層は電流をさえぎります。金は空気と反応しないので、表面が何年たってもきれいなままです。そこでメーカーは、銅の端子にニッケルをめっきし、その上に薄い金の層をめっきします。ニッケルは、銅の原子が金の層に入りこむのを防いでいます。
             </>
           }
         />
@@ -103,8 +103,8 @@ export default function MaterialsLesson() {
               Under the black plastic of each chip is a thin slab of silicon called a <strong>die</strong>. Factories make
               about a thousand dies at once on a round silicon <strong>wafer</strong> 300 mm across, then cut the wafer
               apart.
-              On each die, billions of tiny <strong>cells</strong> sit in grids, and each cell stores one bit. Zoom in step
-              by step to see how small they are.
+              Each die holds billions of tiny <strong>cells</strong> in grids. Each cell stores one bit. Zoom in step by
+              step to see how small they are.
             </>
           }
           ja={
@@ -113,7 +113,7 @@ export default function MaterialsLesson() {
               と呼ばれる薄いシリコンの板があります。工場では、直径300 mmの丸いシリコンの<strong>ウェハ</strong>
               の上に約1000個のダイをまとめて作り、あとでウェハを切り分けます。ダイの上には、何十億個もの小さな
               <strong>セル</strong>
-              が格子の形に並んでいて、セル1個が1ビットを記憶します。1段ずつズームして、どれほど小さいのか見てみましょう。
+              が格子の形に並んでいます。セル1個が1ビットを記憶します。1段ずつズームして、どれほど小さいのか見てみましょう。
             </>
           }
         />

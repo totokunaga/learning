@@ -42,7 +42,7 @@ const LEVEL_TEXT: Record<ZoomLevelId, LevelText> = {
   cell: {
     name: { en: "One cell", ja: "セル1個" },
     what: {
-      en: "One transistor and one capacitor. The capacitor holds one bit as electric charge.",
+      en: "A cell is one transistor and one capacitor. The capacitor holds one bit as electric charge.",
       ja: "トランジスタ1個とコンデンサ1個でできています。コンデンサが、1ビットを電荷としてためています。",
     },
     fact: {
@@ -314,8 +314,8 @@ export function ZoomIn() {
     <Stage
       title={{ en: "Zoom in", ja: "ズームしてみよう" }}
       hint={{
-        en: "Press “Zoom in” to dive into the yellow box. Go all the way down to one cell.",
-        ja: "「ズームイン」を押すと、黄色い枠の中にもぐります。セル1個まで進んでみましょう。",
+        en: 'Press "Zoom in" to enlarge the yellow box. Keep zooming until you reach one cell.',
+        ja: "「ズームイン」を押すと、黄色い枠の中が拡大されます。セル1個まで進んでみましょう。",
       }}
     >
       <svg

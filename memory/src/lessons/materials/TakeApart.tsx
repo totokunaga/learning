@@ -47,7 +47,7 @@ const PART_TEXT: Record<PartId, PartText> = {
       ja: "プラスチックのパッケージに入った小さなシリコンのチップで、DRAMチップよりずっと小さいものです。",
     },
     job: {
-      en: "A small memory that describes the stick, such as how big it is and how fast it can run. The computer reads it when it starts up. On DDR5 sticks, this chip also measures the temperature.",
+      en: "It is a small memory that records the stick's size and how fast it can run. The computer reads it when it starts up. On DDR5 sticks, this chip also measures the temperature.",
       ja: "スティックの説明を記録した小さなメモリです。容量や、どれだけ速く動けるかが書かれています。コンピュータは起動するときにこれを読みます。DDR5のスティックでは、このチップが温度も測ります。",
     },
   },
@@ -180,7 +180,7 @@ export function TakeApart() {
     <Stage
       title={{ en: "Take apart a RAM stick", ja: "RAMスティックを分解しよう" }}
       hint={{
-        en: "Press “Take it apart”, then click any part to see what it is made of and what it does.",
+        en: 'Press "Take it apart", then click any part to see what it is made of and what it does.',
         ja: "「分解する」を押してから、好きな部品をクリックしましょう。何でできていて、どんな役目なのかがわかります。",
       }}
     >
