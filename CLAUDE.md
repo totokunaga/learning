@@ -1,13 +1,15 @@
-# CS teaching apps
+# Interactive courses
 
-Each folder is one course for CS 101 students, built as a TypeScript React app with Vite, Bun, and `motion`. `cpu/` is the reference course. Copy its shell to start a new one.
+Each folder is one course on any subject: science, history, culture, languages, or anything else. A course is a TypeScript React app built with Vite, Bun, and `motion`. `cpu/` is the reference implementation, so copy its shell to start a new course. Do not copy its subject matter or its computer science assumptions.
+
+Write for an introductory student of the subject unless the user names another audience.
 
 ## Course requirements
 
 - A lesson deck with a sidebar, a progress bar, previous and next buttons, and one URL hash per lesson.
-- Lessons ordered from the simplest or physical layer up to the full system.
+- Lessons ordered so that each one builds on the ones before it, such as by time, by scale, or from simple to complex.
 - Each lesson has 2 to 4 short prose sections, 2 or 3 interactive `Stage`s, one or two `Callout`s, and one quiz question.
-- Real-life photos next to animations of physical things.
+- Real images of what the lesson is about: objects, specimens, places, artworks, maps, documents, or people.
 - English and Japanese for every string a student sees, switched from the sidebar.
 - No horizontal page scroll at 1280px or 420px.
 - Prose follows the `unslop` rules.
@@ -37,25 +39,39 @@ When a third course copies this shell, move the shared files into one package.
 
 ## Design a lesson
 
-- Name the data shape before writing JSX. Put each demo's logic in a pure function in `src/lessons/<topic>/*.ts`, such as `step(state) → { next, event }`. Views only render state.
+- Pick an interaction that lets the student do something with the idea. Some examples follow.
+	- Science: a simulator with sliders, such as a reaction rate that changes with temperature.
+	- History: a timeline the student scrubs, a map whose borders change by year, or a chain of causes and effects to step through.
+	- Culture: a side-by-side comparison of practices, or an artifact to explore by clicking its parts.
+	- Languages: a sentence builder, a conjugation table, or a sound and script matcher.
+	- Computing: a step-by-step machine, such as the toy CPU in `cpu/`.
+- Name the data shape before writing JSX. Put each demo's logic in a pure function or typed table in `src/lessons/<topic>/*.ts`, such as `simulate(input) → Frame[]` or `readonly Event[]` sorted by date. Views only render state.
 - Drive sequences from typed tables (`readonly Step[]`, `Record<Kind, Info>`) and one index or value.
 - Test the logic with vitest next to it. Assert what a student sees, such as final results and invariants.
 - Animate with SVG and `motion`. Wrap each lesson in `<MotionConfig reducedMotion="user">`.
 - Prefix lesson CSS classes and keep them in `src/lessons/<Lesson>.css`.
-- Use `Stage`, `Callout`, `BitSwitch`, `useTicker`, and `RealPhotos` from `src/components/`.
+- Use `Stage`, `Callout`, `useTicker`, and `RealPhotos` from `src/components/`. `BitSwitch` is specific to computing.
+
+## Get the facts right
+
+- Check every date, number, name, and quotation against a source you can name. Report the sources to the lead, who checks a sample before committing.
+- For history and culture, say where accounts or interpretations differ instead of picking one silently. Describe peoples and practices in the terms their own scholars use, and avoid stereotypes.
+- For science, use standard textbook values and units, and say when a demo simplifies the real behavior.
 
 ## Write in two languages
 
 Follow `I18N.md`. Store each string as `{ en, ja }` next to the code that shows it. `Stage`, `RealPhotos`, the quiz, and the registry accept only these pairs, so an English-only string fails the type check. Keep logic modules free of language. `bun run test` fails while `bun run lint:i18n` finds untranslated text.
 
+In a course that teaches a language, the examples in that language are content, so do not translate them. Keep them in a dedicated table field, such as `sample`, and add that field name to the exempt list in `scripts/i18n-lint.ts`. Translate the explanations around them as usual.
+
 ## Add photos
 
-Use only freely licensed Wikimedia Commons files.
+Use only freely licensed Wikimedia Commons files. Commons also holds public-domain artworks, historical maps, manuscripts, and portraits.
 
 1. Find files with `bun scripts/photos.ts search "<query>"` or `bun scripts/photos.ts category "<name>"`.
 2. Add `id`, `file`, `alt`, and `caption` to the group manifest. Write `alt` and `caption` in both languages.
 3. Run `bun scripts/photos.ts fetch <group>`.
-4. Open every downloaded image. Reject it if the caption claims more than the image shows, or if it has a watermark, is a diagram, or is under 600px wide.
+4. Open every downloaded image. Reject it if the caption claims more than the image shows, or if it has a watermark or is under 600px wide. Reject diagrams when a real image of the subject exists. Historical maps and scientific illustrations are fine when the caption says what they are.
 5. Place it with `<RealPhotos ids={["<id>"]} />` after its stage.
 
 Edit captions in the manifest without fetching again. When search returns HTTP 429, browse categories instead.
