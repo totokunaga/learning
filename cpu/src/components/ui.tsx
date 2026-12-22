@@ -1,12 +1,14 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { motion } from "motion/react";
+import { useT, type Bi } from "../i18n";
 
-export function Stage({ title, children, hint }: { title: string; children: ReactNode; hint?: string }) {
+export function Stage({ title, children, hint }: { title: Bi; children: ReactNode; hint?: Bi }) {
+  const t = useT();
   return (
     <section className="stage">
-      <div className="stage-title">{title}</div>
+      <div className="stage-title">{t(title)}</div>
       {children}
-      {hint && <p className="stage-hint">👆 {hint}</p>}
+      {hint && <p className="stage-hint">👆 {t(hint)}</p>}
     </section>
   );
 }

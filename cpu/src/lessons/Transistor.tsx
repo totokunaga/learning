@@ -41,7 +41,7 @@ export default function TransistorLesson() {
         in a thin layer just underneath. That layer is the <strong>channel</strong>, a path of electrons that connects
         the source to the drain. Take the voltage away and the channel disappears.
       </p>
-      <Stage title="A MOSFET, sliced open" hint="Drag the gate voltage up past the threshold, or press the button to flip the switch.">
+      <Stage title={{ en: "A MOSFET, sliced open", ja: "A MOSFET, sliced open" }} hint={{ en: "Drag the gate voltage up past the threshold, or press the button to flip the switch.", ja: "Drag the gate voltage up past the threshold, or press the button to flip the switch." }}>
         <CrossSection />
       </Stage>
       <Callout kind="analogy">
@@ -59,7 +59,7 @@ export default function TransistorLesson() {
         a plain switch that the gate opens and closes. Each view below hides more detail, but the behavior stays the
         same. Gate 1 lets current through, and gate 0 blocks it.
       </p>
-      <Stage title="Three ways to see one transistor" hint="Flip the gate bit, then simplify the picture. The behavior never changes.">
+      <Stage title={{ en: "Three ways to see one transistor", ja: "Three ways to see one transistor" }} hint={{ en: "Flip the gate bit, then simplify the picture. The behavior never changes.", ja: "Flip the gate bit, then simplify the picture. The behavior never changes." }}>
         <Abstraction />
       </Stage>
       <Callout kind="idea">

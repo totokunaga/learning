@@ -142,7 +142,7 @@ function InstructionEncoder() {
     ));
 
   return (
-    <Stage title="Build an instruction" hint="Flip bits, or click one of the opcode buttons below.">
+    <Stage title={{ en: "Build an instruction", ja: "Build an instruction" }} hint={{ en: "Flip bits, or click one of the opcode buttons below.", ja: "Flip bits, or click one of the opcode buttons below." }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-end" }}>
         <BitGroup label="opcode: what to do" color="var(--accent-2)">
           {bitRow(4)}
@@ -280,8 +280,11 @@ function ToyCpu() {
 
   return (
     <Stage
-      title="A toy CPU"
-      hint={'Each press of Step runs one small step. Try "Count down" and watch the PC when JNZ runs.'}
+      title={{ en: "A toy CPU", ja: "A toy CPU" }}
+      hint={{
+        en: 'Each press of Step runs one small step. Try "Count down" and watch the PC when JNZ runs.',
+        ja: 'Each press of Step runs one small step. Try "Count down" and watch the PC when JNZ runs.',
+      }}
     >
       <div className="controls" style={{ marginTop: 0 }}>
         {PROGRAMS.map((p) => (

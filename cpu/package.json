@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "preview": "vite preview",
-    "photos": "bun scripts/photos.ts fetch materials && bun scripts/photos.ts fetch logic && bun scripts/photos.ts fetch cpu"
+    "photos": "bun scripts/photos.ts fetch materials && bun scripts/photos.ts fetch logic && bun scripts/photos.ts fetch cpu",
+    "lint:i18n": "bun scripts/i18n-lint.ts"
   },
   "dependencies": {
     "motion": "^12.0.0",

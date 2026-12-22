@@ -29,7 +29,7 @@ export function GatePlayground() {
   };
 
   return (
-    <Stage title="Gate playground" hint="Pick a gate, flip the inputs, or click a row of the truth table.">
+    <Stage title={{ en: "Gate playground", ja: "Gate playground" }} hint={{ en: "Pick a gate, flip the inputs, or click a row of the truth table.", ja: "Pick a gate, flip the inputs, or click a row of the truth table." }}>
       <div className="controls" style={{ marginTop: 0, marginBottom: 14 }} role="tablist">
         {GATE_KINDS.map((k) => (
           <button key={k} role="tab" aria-selected={k === kind} className={k === kind ? "btn primary" : "btn"} onClick={() => setKind(k)}>

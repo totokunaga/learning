@@ -42,7 +42,7 @@ export function HalfAdder() {
   const total = Number(a) + Number(b);
 
   return (
-    <Stage title="Half adder: one XOR + one AND" hint="Flip A and B. Each input goes to both gates.">
+    <Stage title={{ en: "Half adder: one XOR + one AND", ja: "Half adder: one XOR + one AND" }} hint={{ en: "Flip A and B. Each input goes to both gates.", ja: "Flip A and B. Each input goes to both gates." }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 28 }}>
         <WiredInputs
           width={440}

@@ -17,8 +17,6 @@ describe("photos", () => {
       expect(existsSync(join(publicDir, meta!.src)), `${meta!.src} not on disk`).toBe(true);
       expect(meta!.author.length).toBeGreaterThan(0);
       expect(meta!.license.length).toBeGreaterThan(0);
-      expect(meta!.caption).toBe(spec.caption);
-      expect(meta!.alt).toBe(spec.alt);
     }
   });
 

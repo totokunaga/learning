@@ -120,8 +120,6 @@ async function fetchGroup(group: string) {
       id: p.id,
       src: `photos/${name}`,
       ...size,
-      alt: p.alt,
-      caption: p.caption,
       ...lic,
       sourceUrl: ii.descriptionurl,
     });

@@ -234,7 +234,7 @@ export function SwitchCircuits() {
       : `${inputs.a ? 1 : 0} ${circuit.gate} ${inputs.b ? 1 : 0}`;
 
   return (
-    <Stage title="Transistors as switches" hint="Flip A and B. Watch where the current can flow.">
+    <Stage title={{ en: "Transistors as switches", ja: "Transistors as switches" }} hint={{ en: "Flip A and B. Watch where the current can flow.", ja: "Flip A and B. Watch where the current can flow." }}>
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }} role="tablist">
         {CIRCUITS.map((c, i) => (
           <button

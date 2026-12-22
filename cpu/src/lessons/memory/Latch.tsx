@@ -78,7 +78,7 @@ export function Latch() {
   else if (wires.q) status = "Q = 1, and it stays 1 even though S is back to 0. The loop is storing it.";
 
   return (
-    <Stage title="A latch: a loop that remembers one bit" hint="Press Set, then wait until the button turns off. Q stays on. Press Reset to clear it.">
+    <Stage title={{ en: "A latch: a loop that remembers one bit", ja: "A latch: a loop that remembers one bit" }} hint={{ en: "Press Set, then wait until the button turns off. Q stays on. Press Reset to clear it.", ja: "Press Set, then wait until the button turns off. Q stays on. Press Reset to clear it." }}>
       <svg viewBox="0 0 620 260" width={620} role="img" aria-label={`Latch storing Q = ${Number(wires.q)}`}>
         <Wire d={WIRES.set} on={inputs.set} />
         <Wire d={WIRES.reset} on={inputs.reset} />

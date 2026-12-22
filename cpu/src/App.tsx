@@ -2,6 +2,32 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { lessons } from "./lessons";
 import { QuizCard } from "./components/QuizCard";
+import { LANGS, T, useLang, useSetLang, useT, type Lang } from "./i18n";
+
+const LANG_LABEL: Record<Lang, string> = { en: "English", ja: "日本語" };
+
+function LangSwitch() {
+  const lang = useLang();
+  const setLang = useSetLang();
+  return (
+    <div className="lang-switch" role="radiogroup" aria-label="Language / 言語">
+      {LANGS.map((l) => (
+        <button
+          key={l}
+          type="button"
+          role="radio"
+          aria-checked={l === lang}
+          lang={l}
+          className={l === lang ? "lang-option active" : "lang-option"}
+          onClick={() => setLang(l)}
+        >
+          {l === lang && <motion.span layoutId="lang-pill" className="lang-pill" />}
+          <span className="lang-label">{LANG_LABEL[l]}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 function indexFromHash(): number {
   const id = window.location.hash.slice(1);
@@ -12,6 +38,13 @@ function indexFromHash(): number {
 export default function App() {
   const [index, setIndex] = useState(indexFromHash);
   const lesson = lessons[index]!;
+  const t = useT();
+  const lang = useLang();
+  const next = lessons[index + 1];
+
+  useEffect(() => {
+    document.title = { en: "Inside the CPU", ja: "CPUのしくみ" }[lang];
+  }, [lang]);
 
   useEffect(() => {
     const onHash = () => setIndex(indexFromHash());
@@ -28,13 +61,14 @@ export default function App() {
 
   return (
     <div className="app">
-      <nav className="rail" aria-label="Lessons">
+      <nav className="rail" aria-label={t({ en: "Lessons", ja: "レッスン一覧" })}>
         <div className="brand">
           <span className="brand-chip" aria-hidden>
             ▦
           </span>
-          Inside the CPU
+          <T en="Inside the CPU" ja="CPUのしくみ" />
         </div>
+        <LangSwitch />
         <ol>
           {lessons.map((l, i) => (
             <li key={l.id}>
@@ -47,7 +81,7 @@ export default function App() {
                 <span className="rail-icon" aria-hidden>
                   {l.icon}
                 </span>
-                <span className="rail-title">{l.title}</span>
+                <span className="rail-title">{t(l.title)}</span>
               </button>
             </li>
           ))}
@@ -71,12 +105,12 @@ export default function App() {
           >
             <header className="lesson-header">
               <div className="lesson-kicker">
-                Lesson {index + 1} of {lessons.length}
+                <T en={`Lesson ${index + 1} of ${lessons.length}`} ja={`レッスン ${index + 1} / ${lessons.length}`} />
               </div>
               <h1>
-                <span aria-hidden>{lesson.icon}</span> {lesson.title}
+                <span aria-hidden>{lesson.icon}</span> {t(lesson.title)}
               </h1>
-              <p className="lesson-tagline">{lesson.tagline}</p>
+              <p className="lesson-tagline">{t(lesson.tagline)}</p>
             </header>
             <lesson.Body />
             <QuizCard key={lesson.id} quiz={lesson.quiz} />
@@ -85,14 +119,16 @@ export default function App() {
 
         <footer className="pager">
           <button className="btn" onClick={() => go(index - 1)} disabled={index === 0}>
-            ← Previous
+            <T en="← Previous" ja="← 前へ" />
           </button>
           <button
             className="btn primary"
             onClick={() => go(index + 1)}
             disabled={index === lessons.length - 1}
           >
-            {lessons[index + 1] ? `Next: ${lessons[index + 1]!.title} →` : "That was the last lesson"}
+            {next
+              ? t({ en: `Next: ${next.title.en} →`, ja: `次へ: ${next.title.ja} →` })
+              : t({ en: "That was the last lesson", ja: "これで全レッスン終了です" })}
           </button>
         </footer>
       </main>

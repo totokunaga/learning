@@ -173,8 +173,8 @@ function LaundryStage() {
 
   return (
     <Stage
-      title="Laundry day"
-      hint="Switch between the two modes and press Play. Both use the same machines and the same loads. Only the order changes."
+      title={{ en: "Laundry day", ja: "Laundry day" }}
+      hint={{ en: "Switch between the two modes and press Play. Both use the same machines and the same loads. Only the order changes.", ja: "Switch between the two modes and press Play. Both use the same machines and the same loads. Only the order changes." }}
     >
       <div className="controls" style={{ marginTop: 0 }}>
         <ModeButton
@@ -236,7 +236,7 @@ function InstructionStage() {
   const ideal = jobs.length + CPU_STAGES.length - 1;
 
   return (
-    <Stage title="A 4-stage pipeline" hint="Try each program in both modes. In Data hazard, look for the ⏸ cells.">
+    <Stage title={{ en: "A 4-stage pipeline", ja: "A 4-stage pipeline" }} hint={{ en: "Try each program in both modes. In Data hazard, look for the ⏸ cells.", ja: "Try each program in both modes. In Data hazard, look for the ⏸ cells." }}>
       <div className="controls" style={{ marginTop: 0 }}>
         <ModeButton
           on={!pipelined}

@@ -26,7 +26,7 @@ export default function SignalsLesson() {
         the chip never asks for an exact value. Anything above a high threshold reads as 1, anything below a low
         threshold reads as 0, and circuits are designed to stay out of the band in between.
       </p>
-      <Stage title="Sending 8 bits over a noisy wire" hint="Flip the bits, then turn up the noise. The wave gets distorted long before any bit reads wrong.">
+      <Stage title={{ en: "Sending 8 bits over a noisy wire", ja: "Sending 8 bits over a noisy wire" }} hint={{ en: "Flip the bits, then turn up the noise. The wave gets distorted long before any bit reads wrong.", ja: "Flip the bits, then turn up the noise. The wave gets distorted long before any bit reads wrong." }}>
         <NoisyBits />
       </Stage>
       <Callout kind="idea">
@@ -42,7 +42,7 @@ export default function SignalsLesson() {
         When one end of a wire switches from 0 to 1, the far end doesn't change at the same instant. The change travels
         down the wire as a wave. It moves at a good fraction of the speed of light, which is fast but not instant.
       </p>
-      <Stage title="A pulse traveling down a wire" hint="Flip the sender, or send a quick pulse. This is slowed down billions of times.">
+      <Stage title={{ en: "A pulse traveling down a wire", ja: "A pulse traveling down a wire" }} hint={{ en: "Flip the sender, or send a quick pulse. This is slowed down billions of times.", ja: "Flip the sender, or send a quick pulse. This is slowed down billions of times." }}>
         <WireDemo />
       </Stage>
 
@@ -58,7 +58,7 @@ export default function SignalsLesson() {
         saves its input at the same moment. Between ticks, signals have time to travel and settle. Everything in the
         chip moves in step.
       </p>
-      <Stage title="The clock ticking" hint="Change the clock speed, or pause and step one tick at a time. The boxes only move on a tick.">
+      <Stage title={{ en: "The clock ticking", ja: "The clock ticking" }} hint={{ en: "Change the clock speed, or pause and step one tick at a time. The boxes only move on a tick.", ja: "Change the clock speed, or pause and step one tick at a time. The boxes only move on a tick." }}>
         <Clock />
       </Stage>
       <p>

@@ -15,7 +15,7 @@ export function BinaryCounter() {
   const terms = PLACES.map((p, i) => (bits[i] ? p : 0));
 
   return (
-    <Stage title="Counting in binary" hint="Click a bit to flip it, or press Count and watch the bits roll over like an odometer.">
+    <Stage title={{ en: "Counting in binary", ja: "Counting in binary" }} hint={{ en: "Click a bit to flip it, or press Count and watch the bits roll over like an odometer.", ja: "Click a bit to flip it, or press Count and watch the bits roll over like an odometer." }}>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 28 }}>
         <div style={{ display: "grid", gridTemplateColumns: `repeat(${PLACES.length}, ${COL}px)`, rowGap: 8, justifyItems: "center" }}>
           {PLACES.map((p) => (

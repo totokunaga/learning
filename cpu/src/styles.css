@@ -13,7 +13,7 @@
   --electron: #38bdf8; /* electrons / n-type */
   --off: #334155;      /* "0" / OFF */
   --radius: 14px;
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   color-scheme: dark;
 }
@@ -100,3 +100,12 @@ article p { max-width: 70ch; }
 .lightbox img { display: block; width: 100%; max-height: 75vh; object-fit: contain; background: #000; }
 .lightbox figcaption { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
 .lightbox-close { margin: 0 16px 14px; }
+
+.lang-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.lang-option { position: relative; border: 0; background: transparent; padding: 6px 8px; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: .85rem; transition: color .2s; }
+.lang-option.active { color: var(--bg); font-weight: 700; }
+.lang-pill { position: absolute; inset: 0; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.lang-label { position: relative; }
+:lang(ja) article p { max-width: 42em; line-height: 1.85; }
+:lang(ja) .lesson-kicker { letter-spacing: .04em; }
+:lang(ja) :is(h1, h2, h3, .rail-title, .stage-title, .lesson-tagline, .photos-title, figcaption, .callout) { word-break: auto-phrase; }

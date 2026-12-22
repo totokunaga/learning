@@ -129,7 +129,7 @@ export function RippleAdder() {
     );
 
   return (
-    <Stage title="4-bit ripple-carry adder" hint="Click bits to pick two numbers, then press Add. Try 9 + 8 to see overflow.">
+    <Stage title={{ en: "4-bit ripple-carry adder", ja: "4-bit ripple-carry adder" }} hint={{ en: "Click bits to pick two numbers, then press Add. Try 9 + 8 to see overflow.", ja: "Click bits to pick two numbers, then press Add. Try 9 + 8 to see overflow." }}>
       <div style={{ overflowX: "auto", contain: "inline-size" }}>
         <div
           style={{

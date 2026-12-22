@@ -123,7 +123,7 @@ function SingleCoreStage() {
           };
 
   return (
-    <Stage title="One core, four programs" hint="Press Play, then drag the time slice slider and compare the numbers.">
+    <Stage title={{ en: "One core, four programs", ja: "One core, four programs" }} hint={{ en: "Press Play, then drag the time slice slider and compare the numbers.", ja: "Press Play, then drag the time slice slider and compare the numbers." }}>
       <SchedulerView group="one" processes={APPS} events={events} cores={1} axisEnd={axisEnd} />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", marginTop: 16 }}>
@@ -201,8 +201,8 @@ function MultiCoreStage() {
 
   return (
     <Stage
-      title="Add more cores"
-      hint="Switch between 1, 2 and 4 cores. Then split the game into 2 threads and try 4 cores again."
+      title={{ en: "Add more cores", ja: "Add more cores" }}
+      hint={{ en: "Switch between 1, 2 and 4 cores. Then split the game into 2 threads and try 4 cores again.", ja: "Switch between 1, 2 and 4 cores. Then split the game into 2 threads and try 4 cores again." }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }}>
         {[1, 2, 4].map((c) => (

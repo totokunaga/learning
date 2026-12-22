@@ -114,7 +114,7 @@ export function CacheDemo() {
   const cached = new Set(cache.lines.flatMap((l) => (l ? [l.address] : [])));
 
   return (
-    <Stage title="Cache hit vs. cache miss" hint="Click any RAM cell to load it. Click the same one again and watch it come from the cache.">
+    <Stage title={{ en: "Cache hit vs. cache miss", ja: "Cache hit vs. cache miss" }} hint={{ en: "Click any RAM cell to load it. Click the same one again and watch it come from the cache.", ja: "Click any RAM cell to load it. Click the same one again and watch it come from the cache." }}>
       <svg ref={scope} viewBox="0 0 720 250" width={720} role="group" aria-label="CPU, L1 cache with 4 slots, and RAM with 16 addresses">
         <path d={`M112 ${CPU.y} H190`} strokeWidth={4} style={{ stroke: "var(--line)" }} />
         <path d={`M360 ${CPU.y} H440`} strokeWidth={4} style={{ stroke: "var(--line)" }} />

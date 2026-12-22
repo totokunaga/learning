@@ -17,7 +17,7 @@ export default function SiliconLesson() {
 
       <h2>The journey of a chip</h2>
       <p>Here are the big steps. Each picture is much simpler than the real machines, but the order is right.</p>
-      <Stage title="From beach to chip in 7 steps" hint="Click a step, or press Next to walk through the factory.">
+      <Stage title={{ en: "From beach to chip in 7 steps", ja: "From beach to chip in 7 steps" }} hint={{ en: "Click a step, or press Next to walk through the factory.", ja: "Click a step, or press Next to walk through the factory." }}>
         <Fabrication />
       </Stage>
       <Callout kind="fact">
@@ -50,7 +50,7 @@ export default function SiliconLesson() {
           Neighboring electrons hop into the hole, which makes the hole move the opposite way.
         </li>
       </ul>
-      <Stage title="Silicon's crystal, up close" hint="Pick a material, then connect the battery and watch what moves.">
+      <Stage title={{ en: "Silicon's crystal, up close", ja: "Silicon's crystal, up close" }} hint={{ en: "Pick a material, then connect the battery and watch what moves.", ja: "Pick a material, then connect the battery and watch what moves." }}>
         <Doping />
       </Stage>
       <Callout kind="analogy">
@@ -71,11 +71,11 @@ export default function SiliconLesson() {
         meter, and a few nanometers is only a couple dozen silicon atoms across. That is hard to picture, so zoom in and
         compare.
       </p>
-      <Stage title="Zoom into a hair" hint="Drag the slider, or press Dive in.">
+      <Stage title={{ en: "Zoom into a hair", ja: "Zoom into a hair" }} hint={{ en: "Drag the slider, or press Dive in.", ja: "Drag the slider, or press Dive in." }}>
         <ScaleZoom />
       </Stage>
       <div className="si-scale-photos">
-        <RealPhotos ids={["hair-sem", "red-blood-cells", "e-coli", "coronavirus"]} title="Under the microscope" />
+        <RealPhotos ids={["hair-sem", "red-blood-cells", "e-coli", "coronavirus"]} title={{ en: "Under the microscope", ja: "Under the microscope" }} />
       </div>
       <Callout kind="fact">
         <p>

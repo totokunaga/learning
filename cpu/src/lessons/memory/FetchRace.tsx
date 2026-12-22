@@ -32,7 +32,7 @@ export function FetchRace() {
   const ssd = MEMORY.ssd;
 
   return (
-    <Stage title="The fetch race" hint="Press the button. The CPU asks every level for a value at the same moment.">
+    <Stage title={{ en: "The fetch race", ja: "The fetch race" }} hint={{ en: "Press the button. The CPU asks every level for a value at the same moment.", ja: "Press the button. The CPU asks every level for a value at the same moment." }}>
       <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 12 }}>
         <span style={{ color: "var(--muted)" }}>Cycles waited:</span>
         <span style={{ fontFamily: "var(--mono)", fontSize: "1.8rem", fontWeight: 800, color: "var(--accent)", minWidth: "4ch" }}>

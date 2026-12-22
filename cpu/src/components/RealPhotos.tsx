@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PHOTOS, type PhotoId } from "../photos";
-import type { PhotoMeta } from "../photos/types";
+import type { Photo } from "../photos/types";
+import { T, useT, type Bi } from "../i18n";
 
-const url = (p: PhotoMeta) => `${import.meta.env.BASE_URL}${p.src}`;
+const url = (p: Photo) => `${import.meta.env.BASE_URL}${p.src}`;
 
-function Credit({ photo }: { photo: PhotoMeta }) {
+function Credit({ photo }: { photo: Photo }) {
   return (
     <span className="photo-credit">
-      Photo: {photo.author},{" "}
+      <T en="Photo: " ja="写真: " />
+      {photo.author},{" "}
       {photo.licenseUrl ? (
         <a href={photo.licenseUrl} target="_blank" rel="noreferrer">
           {photo.license}
@@ -16,7 +18,7 @@ function Credit({ photo }: { photo: PhotoMeta }) {
       ) : (
         photo.license
       )}
-      , via{" "}
+      <T en=", via " ja=" / 出典: " />
       <a href={photo.sourceUrl} target="_blank" rel="noreferrer">
         Wikimedia Commons
       </a>
@@ -24,8 +26,11 @@ function Credit({ photo }: { photo: PhotoMeta }) {
   );
 }
 
-export function RealPhotos({ ids, title = "In real life" }: { ids: readonly PhotoId[]; title?: string }) {
-  const [open, setOpen] = useState<PhotoMeta | null>(null);
+const IN_REAL_LIFE: Bi = { en: "In real life", ja: "本物を見てみよう" };
+
+export function RealPhotos({ ids, title = IN_REAL_LIFE }: { ids: readonly PhotoId[]; title?: Bi }) {
+  const t = useT();
+  const [open, setOpen] = useState<Photo | null>(null);
   const photos = ids.map((id) => {
     const p = PHOTOS.get(id);
     if (!p) throw new Error(`Photo "${id}" is in a manifest but was not fetched. Run: bun run photos`);
@@ -40,8 +45,8 @@ export function RealPhotos({ ids, title = "In real life" }: { ids: readonly Phot
   }, [open]);
 
   return (
-    <section className="photos" aria-label={title}>
-      <div className="photos-title">📷 {title}</div>
+    <section className="photos" aria-label={t(title)}>
+      <div className="photos-title">📷 {t(title)}</div>
       <div className={photos.length === 1 ? "photos-grid single" : "photos-grid"}>
         {photos.map((p) => (
           <figure key={p.id} className="photo">
@@ -50,12 +55,12 @@ export function RealPhotos({ ids, title = "In real life" }: { ids: readonly Phot
               className="photo-frame"
               onClick={() => setOpen(p)}
               whileHover={{ scale: 1.02 }}
-              aria-label={`Enlarge photo: ${p.alt}`}
+              aria-label={t({ en: `Enlarge photo: ${p.alt.en}`, ja: `写真を拡大: ${p.alt.ja}` })}
             >
-              <img src={url(p)} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+              <img src={url(p)} alt={t(p.alt)} width={p.width} height={p.height} loading="lazy" decoding="async" />
             </motion.button>
             <figcaption>
-              {p.caption}
+              {t(p.caption)}
               <Credit photo={p} />
             </figcaption>
           </figure>
@@ -67,7 +72,7 @@ export function RealPhotos({ ids, title = "In real life" }: { ids: readonly Phot
             className="lightbox"
             role="dialog"
             aria-modal="true"
-            aria-label={open.alt}
+            aria-label={t(open.alt)}
             onClick={() => setOpen(null)}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -79,13 +84,13 @@ export function RealPhotos({ ids, title = "In real life" }: { ids: readonly Phot
               exit={{ scale: 0.9 }}
               onClick={(e) => e.stopPropagation()}
             >
-              <img src={url(open)} alt={open.alt} />
+              <img src={url(open)} alt={t(open.alt)} />
               <figcaption>
-                {open.caption}
+                {t(open.caption)}
                 <Credit photo={open} />
               </figcaption>
               <button type="button" className="btn lightbox-close" onClick={() => setOpen(null)}>
-                Close
+                <T en="Close" ja="閉じる" />
               </button>
             </motion.figure>
           </motion.div>

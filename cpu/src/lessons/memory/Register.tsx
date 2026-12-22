@@ -22,7 +22,7 @@ export function Register() {
   };
 
   return (
-    <Stage title="A register: a row of flip-flops" hint="Flip some input bits. The register ignores them until you press the clock button.">
+    <Stage title={{ en: "A register: a row of flip-flops", ja: "A register: a row of flip-flops" }} hint={{ en: "Flip some input bits. The register ignores them until you press the clock button.", ja: "Flip some input bits. The register ignores them until you press the clock button." }}>
       <div style={{ overflowX: "auto", contain: "inline-size" }}>
         <div
           style={{

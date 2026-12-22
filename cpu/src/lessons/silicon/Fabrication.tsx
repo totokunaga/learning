@@ -605,7 +605,7 @@ export function Fabrication() {
           transition={{ duration: 0.2 }}
         >
           <p className="si-caption">{step.text}</p>
-          <RealPhotos ids={[step.photo]} title={`Step ${index + 1} in real life`} />
+          <RealPhotos ids={[step.photo]} title={{ en: `Step ${index + 1} in real life`, ja: `Step ${index + 1} in real life` }} />
         </motion.div>
       </AnimatePresence>
     </>
