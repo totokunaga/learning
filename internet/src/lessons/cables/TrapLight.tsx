@@ -9,6 +9,8 @@ const MID = 130;
 const HALF = 30;
 const CLAD = 72;
 const LIMIT = maxAxisAngleDeg();
+const TRIP_S = 2.6;
+const GAP_S = 0.4;
 
 export function TrapLight() {
   const t = useT();
@@ -71,14 +73,20 @@ export function TrapLight() {
           {seg.map((s, k) => (
             <line key={k} x1={s.from.x} y1={s.from.y} x2={s.to.x} y2={s.to.y} className="fb-ray" style={{ opacity: Math.max(0.06, s.power) }} />
           ))}
-          <motion.circle
+          <motion.g
             key={angle}
-            r={7}
-            className="fb-pulse"
-            initial={{ cx: START, cy: MID }}
-            animate={{ cx: pts.map((p) => p.x), cy: pts.map((p) => p.y), opacity: pts.map((p) => Math.max(0.05, p.left)) }}
-            transition={{ duration: 2.6, times, ease: "linear", repeat: Infinity, repeatDelay: 0.4 }}
-          />
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 1, 0] }}
+            transition={{ duration: TRIP_S, times: [0, 0.08, 0.92, 1], repeat: Infinity, repeatDelay: GAP_S }}
+          >
+            <motion.circle
+              r={7}
+              className="fb-pulse"
+              initial={{ cx: START, cy: MID }}
+              animate={{ cx: pts.map((p) => p.x), cy: pts.map((p) => p.y), opacity: pts.map((p) => Math.max(0.05, p.left)) }}
+              transition={{ duration: TRIP_S, times, ease: "linear", repeat: Infinity, repeatDelay: GAP_S }}
+            />
+          </motion.g>
         </g>
         {bounces
           .filter((b) => b.lost > 0.002)

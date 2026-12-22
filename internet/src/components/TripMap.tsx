@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { useT, type Bi } from "../i18n";
 import type { Place } from "../lessons/shared/trip";
 
@@ -22,11 +22,14 @@ const LINKS: readonly { from: keyof typeof SPOTS; to: keyof typeof SPOTS; place?
 ];
 
 const R = 22;
+const RING_S = 2.4;
+const DOT_S = 1.6;
 
 /** The whole trip in one strip. The places this lesson covers light up. */
 export function TripMap({ where, onPick }: { where: readonly Place[]; onPick: (p: Place) => void }) {
   const t = useT();
   const lit = new Set(where);
+  const still = useReducedMotion();
   return (
     <svg className="trip-map" viewBox="0 0 640 168" role="group" aria-label={t({ en: "Where this lesson happens", ja: "このレッスンの場所" })}>
       {LINKS.map(({ from, to, place, label }) => {
@@ -43,13 +46,16 @@ export function TripMap({ where, onPick }: { where: readonly Place[]; onPick: (p
               y2={vertical ? b.y - R : b.y}
               strokeDasharray={place === "radio" ? "4 6" : undefined}
             />
-            {on && (
+            {on && !still && (
               <motion.circle
                 r={4}
                 cy={a.y}
-                initial={{ cx: a.x + R }}
-                animate={{ cx: [a.x + R, b.x - R] }}
-                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
+                initial={{ cx: a.x + R, opacity: 0 }}
+                animate={{ cx: [a.x + R, b.x - R], opacity: [0, 1, 1, 0] }}
+                transition={{
+                  cx: { duration: DOT_S, repeat: Infinity, repeatDelay: 0.3, ease: "easeInOut" },
+                  opacity: { duration: DOT_S, repeat: Infinity, repeatDelay: 0.3, times: [0, 0.15, 0.85, 1] },
+                }}
               />
             )}
             {label && (
@@ -71,17 +77,25 @@ export function TripMap({ where, onPick }: { where: readonly Place[]; onPick: (p
             aria-label={t(s.label)}
             aria-pressed={on}
           >
-            {on && (
-              <motion.circle
-                cx={s.x}
-                cy={s.y}
-                r={R}
-                className="trip-pulse"
-                style={{ transformBox: "fill-box", transformOrigin: "center" }}
-                animate={{ scale: [1, 1.4], opacity: [0.6, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
-              />
-            )}
+            {on &&
+              !still &&
+              [0, RING_S / 2].map((delay) => (
+                <motion.circle
+                  key={delay}
+                  cx={s.x}
+                  cy={s.y}
+                  r={R}
+                  className="trip-pulse"
+                  vectorEffect="non-scaling-stroke"
+                  style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                  initial={{ scale: 1, opacity: 0 }}
+                  animate={{ scale: [1, 1.6], opacity: [0, 0.55, 0] }}
+                  transition={{
+                    scale: { duration: RING_S, delay, repeat: Infinity, ease: "easeOut" },
+                    opacity: { duration: RING_S, delay, repeat: Infinity, times: [0, 0.15, 1], ease: "easeOut" },
+                  }}
+                />
+              ))}
             <circle cx={s.x} cy={s.y} r={R} className="trip-disc" />
             <text x={s.x} y={s.y + 7} textAnchor="middle" fontSize={20} aria-hidden>
               {s.icon}
