@@ -11,6 +11,13 @@ function LangSwitch() {
   const setLang = useSetLang();
   return (
     <div className="lang-switch" role="radiogroup" aria-label="Language / 言語">
+      <motion.span
+        className="lang-pill"
+        aria-hidden
+        initial={false}
+        animate={{ x: `calc(${LANGS.indexOf(lang)} * (100% + 2px))` }}
+        transition={{ type: "spring", stiffness: 500, damping: 38 }}
+      />
       {LANGS.map((l) => (
         <button
           key={l}
@@ -21,7 +28,6 @@ function LangSwitch() {
           className={l === lang ? "lang-option active" : "lang-option"}
           onClick={() => setLang(l)}
         >
-          {l === lang && <motion.span layoutId="lang-pill" className="lang-pill" />}
           <span className="lang-label">{LANG_LABEL[l]}</span>
         </button>
       ))}
