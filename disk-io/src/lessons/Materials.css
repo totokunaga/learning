@@ -1,0 +1,29 @@
+.mat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
+.mat-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.mat-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.mat-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+
+.mat-svg .mat-part { cursor: pointer; outline: none; filter: brightness(.55) saturate(.6); transition: filter .25s; }
+.mat-svg .mat-part:hover { filter: brightness(.8) saturate(.8); }
+.mat-svg .mat-part.selected { filter: drop-shadow(0 0 3px var(--accent)) drop-shadow(0 0 8px var(--accent)); }
+.mat-svg .mat-part:focus-visible:not(.selected) { filter: brightness(.8) drop-shadow(0 0 4px var(--accent-2)); }
+
+.mat-card { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); min-height: 9.5em; }
+.mat-card-name { font-weight: 800; font-size: 1.05rem; color: var(--accent); }
+.mat-facts { display: grid; gap: 6px; margin: 8px 0 0; }
+.mat-facts div { display: grid; grid-template-columns: 6em 1fr; gap: 2px 12px; }
+.mat-facts dt { color: var(--muted); font-size: .88rem; padding-top: .1em; }
+.mat-facts dd { margin: 0; }
+@media (max-width: 520px) { .mat-facts div { grid-template-columns: 1fr; } }
+
+.mat-note { margin: 4px 0 0; color: var(--muted); font-size: .88rem; text-align: center; }
+
+.mat-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 600px) { .mat-note { margin: 4px 0 0; color: var(--muted); font-size: .88rem; text-align: center; }
+
+.mat-compare { grid-template-columns: 1fr; } }
+.mat-side { margin: 0; padding: 10px 12px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); display: flex; flex-direction: column; gap: 6px; }
+.mat-side svg { display: block; }
+.mat-side-name { font-family: var(--mono); font-weight: 800; color: var(--accent-2); }
+.mat-side-headline { font-weight: 700; color: var(--accent); }
+.mat-side-detail { margin: 0; font-size: .92rem; }

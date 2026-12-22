@@ -1,0 +1,37 @@
+.mech-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; align-items: center; }
+.mech-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; font-family: inherit; transition: background .2s, color .2s, border-color .2s; }
+.mech-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.mech-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.mech-pill-num { font-family: var(--mono); opacity: .7; font-size: .8rem; }
+
+.mech-sector { cursor: pointer; transition: fill .2s; }
+.mech-sector:hover { fill: #eef2f8; }
+.mech-sector.target { fill: var(--warn); }
+.mech-sector.done { fill: var(--accent); }
+
+.mech-note { margin: 2px 0 0; color: var(--muted); font-size: .85rem; text-align: right; }
+.mech-chart-title { margin: 14px 0 0; color: var(--muted); font-size: .9rem; }
+.mech-timer { margin-top: 10px; }
+.mech-bar { display: flex; height: 14px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.mech-bar span { display: block; height: 100%; }
+.mech-readouts { display: flex; flex-wrap: wrap; gap: 8px 26px; margin: 10px 0 0; }
+.mech-readouts div { display: flex; flex-direction: column; }
+.mech-readouts dt { color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: 6px; }
+.mech-readouts dt i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.mech-readouts dd { margin: 0; font-family: var(--mono); font-size: 1.25rem; font-weight: 800; }
+.mech-total dd { color: var(--accent); }
+.mech-status { margin: 10px 0 0; min-height: 3.2em; }
+
+.mech-rpm { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.mech-rpm-disk { width: min(280px, 100%); height: auto; flex: 0 0 auto; }
+.mech-rpm-side { flex: 1 1 260px; min-width: 0; }
+.mech-big { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; }
+.mech-big div { display: flex; flex-direction: column; }
+.mech-big dt { color: var(--muted); font-size: .88rem; }
+.mech-big dd { margin: 0; font-family: var(--mono); font-size: 1.6rem; font-weight: 800; }
+.mech-big dd.accent { color: var(--accent); }
+.mech-legend { display: flex; flex-wrap: wrap; gap: 6px 20px; color: var(--muted); font-size: .85rem; margin-top: 4px; }
+.mech-legend i { display: inline-block; width: 18px; height: 0; vertical-align: middle; margin-right: 4px; }
+.mech-legend i.dash { border-top: 2px dashed var(--accent); }
+.mech-legend i.solid { border-top: 3px solid var(--text); }
+.mech-legend i.box { height: 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 3px; }

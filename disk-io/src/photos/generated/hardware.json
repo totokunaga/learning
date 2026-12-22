@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "hdd-opened",
+    "src": "photos/hdd-opened.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Raimond Spekking",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hewlett-Packard_MB2000FAMYV_-_case_opened-0234.jpg"
+  },
+  {
+    "id": "ssd-m2-bare",
+    "src": "photos/ssd-m2-bare.jpg",
+    "width": 960,
+    "height": 1440,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Bretwa",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SSD_Samsung_960_PRO_512GB_-_front_and_back_-_2018-05-27.jpg"
+  },
+  {
+    "id": "ssd-mx500-revisions",
+    "src": "photos/ssd-mx500-revisions.jpg",
+    "width": 960,
+    "height": 676,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Phiarc",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Micron_CT2000MX500SSD1_different_revisions.jpg"
+  },
+  {
+    "id": "hdd-slider",
+    "src": "photos/hdd-slider.jpg",
+    "width": 960,
+    "height": 1809,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Mister rf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seagate_Cheetah_10K.7_Disk_Read_Write_Head_details_01.jpg"
+  },
+  {
+    "id": "hdd-head-over-platter",
+    "src": "photos/hdd-head-over-platter.jpg",
+    "width": 960,
+    "height": 643,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Jd92",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cabezal_Lector_de_Disco_Duro.JPG"
+  },
+  {
+    "id": "hdd-actuator-arm",
+    "src": "photos/hdd-actuator-arm.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Mk2010",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Actuator_arm_assembly_of_a_hard_disk_drive.jpg"
+  },
+  {
+    "id": "hdd-side-view",
+    "src": "photos/hdd-side-view.jpg",
+    "width": 960,
+    "height": 552,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Gunnar Wolf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:3.5_inch_hard_disk_drive,_side_view.jpg"
+  },
+  {
+    "id": "hdd-head-crash",
+    "src": "photos/hdd-head-crash.jpg",
+    "width": 960,
+    "height": 672,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Jeepika",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_crash.JPG"
+  }
+]
