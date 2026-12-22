@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { Stage } from "../../components/ui";
+import { T, useT } from "../../i18n";
 import { HIERARCHY, MEMORY, humanTime } from "./logic";
 
 const MS_PER_CYCLE = 30;
@@ -24,21 +25,37 @@ function useRaceClock(startedAt: number | null): number {
 const head: CSSProperties = { color: "var(--muted)", fontSize: ".78rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".05em" };
 
 export function FetchRace() {
+  const t = useT();
   const [startedAt, setStartedAt] = useState<number | null>(null);
   const elapsed = useRaceClock(startedAt);
   const cycles = elapsed / MS_PER_CYCLE;
   const running = startedAt !== null && elapsed < RACE_MS;
   const over = startedAt !== null && elapsed >= RACE_MS;
   const ssd = MEMORY.ssd;
+  const ssdShare = ((RACE_MS / MS_PER_CYCLE / ssd.cycles) * 100).toFixed(2);
+  const ssdEta = humanTime((ssd.cycles * MS_PER_CYCLE) / 1000);
 
   return (
-    <Stage title={{ en: "The fetch race", ja: "The fetch race" }} hint={{ en: "Press the button. The CPU asks every level for a value at the same moment.", ja: "Press the button. The CPU asks every level for a value at the same moment." }}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 12 }}>
-        <span style={{ color: "var(--muted)" }}>Cycles waited:</span>
+    <Stage
+      title={{ en: "The fetch race", ja: "フェッチ競争" }}
+      hint={{
+        en: "Press the button. The CPU asks every level for a value at the same moment.",
+        ja: "ボタンを押すと、CPUがすべての階層へ同時に値を取りに行きます。このように値を取ってくることをフェッチといいます。",
+      }}
+    >
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", marginBottom: 12 }}>
+        <span style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>
+          <T en="Cycles waited:" ja="待ったサイクル数：" />
+        </span>
         <span style={{ fontFamily: "var(--mono)", fontSize: "1.8rem", fontWeight: 800, color: "var(--accent)", minWidth: "4ch" }}>
           {Math.floor(cycles)}
         </span>
-        <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>This race is slowed down. One cycle here is {MS_PER_CYCLE} ms, and a real one is ⅓ of a nanosecond.</span>
+        <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>
+          <T
+            en={`This race is slowed down. One cycle here is ${MS_PER_CYCLE} ms, and a real one is ⅓ of a nanosecond.`}
+            ja={`このレースはスロー再生です。ここでの1サイクルは${MS_PER_CYCLE}\u00a0msですが、本物は⅓ナノ秒です。`}
+          />
+        </span>
       </div>
       <div style={{ overflowX: "auto", contain: "inline-size" }}>
         <div
@@ -51,10 +68,18 @@ export function FetchRace() {
             minWidth: 680,
           }}
         >
-          <span style={head}>Level</span>
-          <span style={head}>CPU → data</span>
-          <span style={head}>Cycles</span>
-          <span style={head}>If 1 cycle were 1 second</span>
+          <span style={head}>
+            <T en="Level" ja="階層" />
+          </span>
+          <span style={head}>
+            <T en="CPU → data" ja="CPU → データ" />
+          </span>
+          <span style={head}>
+            <T en="Cycles" ja="サイクル数" />
+          </span>
+          <span style={head}>
+            <T en="If 1 cycle were 1 second" ja="1サイクルが1秒だとしたら" />
+          </span>
           {HIERARCHY.map((id) => {
             const level = MEMORY[id];
             const progress = Math.min(1, cycles / level.cycles);
@@ -63,7 +88,7 @@ export function FetchRace() {
             return (
               <div key={id} style={{ display: "contents" }}>
                 <div style={{ lineHeight: 1.2 }}>
-                  <div style={{ fontWeight: 700 }}>{level.name}</div>
+                  <div style={{ fontWeight: 700 }}>{t(level.name)}</div>
                   <div style={{ fontSize: ".78rem", color: "var(--muted)" }}>{level.size}</div>
                 </div>
                 <div style={{ position: "relative", height: 14, borderRadius: 99, background: "var(--off)" }}>
@@ -97,8 +122,8 @@ export function FetchRace() {
                   {level.atLeast ? "+" : ""}
                 </div>
                 <div style={{ fontSize: ".9rem" }}>
-                  <span aria-hidden>{level.icon}</span> {level.place}
-                  <div style={{ color: "var(--muted)", fontSize: ".8rem" }}>{humanTime(level.cycles)}</div>
+                  <span aria-hidden>{level.icon}</span> {t(level.place)}
+                  <div style={{ color: "var(--muted)", fontSize: ".8rem" }}>{t(humanTime(level.cycles))}</div>
                 </div>
               </div>
             );
@@ -107,12 +132,14 @@ export function FetchRace() {
       </div>
       <div className="controls">
         <button className="btn primary" onClick={() => setStartedAt(performance.now())} disabled={running}>
-          🏁 {over ? "Race again" : "Fetch a value!"}
+          🏁 {over ? t({ en: "Race again", ja: "もう一度" }) : t({ en: "Fetch a value!", ja: "値をフェッチ！" })}
         </button>
         {over && (
           <span style={{ color: "var(--warn)" }}>
-            The SSD value has traveled only {((RACE_MS / MS_PER_CYCLE / ssd.cycles) * 100).toFixed(2)}% of the way. At this
-            speed it would arrive in {humanTime((ssd.cycles * MS_PER_CYCLE) / 1000)}.
+            <T
+              en={`The SSD value has traveled only ${ssdShare}% of the way. At this speed it would arrive in ${ssdEta.en}.`}
+              ja={`SSDの値は、まだ道のりの${ssdShare}%しか進んでいません。この速さだと、届くまでに${ssdEta.ja}かかります。`}
+            />
           </span>
         )}
       </div>

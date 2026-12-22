@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BitSwitch, Stage } from "../../components/ui";
+import { useT, type Bi } from "../../i18n";
 import { GATES, type GateKind } from "./logic";
 import { Dot, type Point } from "./svg";
 
@@ -10,9 +11,10 @@ type Segment = { d: string; live: (i: Inputs) => boolean };
 type SwitchSpec = { input: InputName; pivot: Point; contact: Point; live: (i: Inputs) => boolean };
 
 type Circuit = {
-  tab: string;
+  /** How the switches are wired. The tab reads "<wiring> → <gate>". */
+  wiring: Bi;
   gate: GateKind;
-  explain: string;
+  explain: Bi;
   segments: readonly Segment[];
   switches: readonly SwitchSpec[];
   junctions: readonly Point[];
@@ -27,10 +29,12 @@ const FROM_LAMP = `M${LAMP.x} ${LAMP.y + LAMP_R}`;
 
 const CIRCUITS: readonly Circuit[] = [
   {
-    tab: "Series → AND",
+    wiring: { en: "Series", ja: "直列" },
     gate: "AND",
-    explain:
-      "The two switches are in a row. The current has only one path, through A and then through B, so the lamp lights only when A and B are both on.",
+    explain: {
+      en: "The two switches are in a row. The current has only one path, through A and then through B, so the lamp lights only when A and B are both on.",
+      ja: "2つのスイッチが一列に並んでいます。電流の通り道はAを通ってからBを通る1本だけです。なので、AとBが両方ONのときだけランプがつきます。",
+    },
     segments: [
       { d: "M50 100 V40 H170", live: (i) => i.a && i.b },
       { d: "M230 40 H330", live: (i) => i.a && i.b },
@@ -44,10 +48,12 @@ const CIRCUITS: readonly Circuit[] = [
     junctions: [],
   },
   {
-    tab: "Parallel → OR",
+    wiring: { en: "Parallel", ja: "並列" },
     gate: "OR",
-    explain:
-      "The two switches are side by side. The current can take either path, so the lamp lights when A is on, B is on, or both are on.",
+    explain: {
+      en: "The two switches are side by side. The current can take either path, so the lamp lights when A is on, B is on, or both are on.",
+      ja: "2つのスイッチが横に並んでいます。電流はどちらの道を通ってもかまいません。なので、AがONでも、BがONでも、両方ONでもランプがつきます。",
+    },
     segments: [
       { d: "M50 100 V40 H150", live: (i) => i.a || i.b },
       { d: "M150 40 H220", live: (i) => i.a },
@@ -67,10 +73,12 @@ const CIRCUITS: readonly Circuit[] = [
     ],
   },
   {
-    tab: "Shortcut → NOT",
+    wiring: { en: "Shortcut", ja: "近道" },
     gate: "NOT",
-    explain:
-      "Here the switch is a shortcut around the lamp. Turn A on and the current flows through the switch instead of the lamp. When the input is on, the lamp is off. That is NOT.",
+    explain: {
+      en: "Here the switch is a shortcut around the lamp. Turn A on and the current flows through the switch instead of the lamp. When the input is on, the lamp is off. That is NOT.",
+      ja: "ここではスイッチがランプを迂回する近道になっています。AをONにすると、電流はランプではなくスイッチのほうを流れます。入力がONだとランプは消えます。これがNOTです。",
+    },
     segments: [
       { d: "M50 100 V40 H120", live: always },
       { d: "M200 40 H300", live: always },
@@ -173,6 +181,7 @@ function Battery() {
 }
 
 function Lamp({ on }: { on: boolean }) {
+  const t = useT();
   const rays = Array.from({ length: 8 }, (_, i) => (i * Math.PI) / 4);
   return (
     <g>
@@ -215,13 +224,14 @@ function Lamp({ on }: { on: boolean }) {
         style={{ stroke: on ? "var(--bg)" : "var(--muted)" }}
       />
       <text x={LAMP.x + LAMP_R + 20} y={LAMP.y + 5} fontSize={13} fontWeight={700} style={{ fill: on ? "var(--warn)" : "var(--muted)" }}>
-        lamp
+        {t({ en: "lamp", ja: "ランプ" })}
       </text>
     </g>
   );
 }
 
 export function SwitchCircuits() {
+  const t = useT();
   const [index, setIndex] = useState(0);
   const [inputs, setInputs] = useState<Inputs>({ a: true, b: false });
   const circuit = CIRCUITS[index]!;
@@ -234,21 +244,27 @@ export function SwitchCircuits() {
       : `${inputs.a ? 1 : 0} ${circuit.gate} ${inputs.b ? 1 : 0}`;
 
   return (
-    <Stage title={{ en: "Transistors as switches", ja: "Transistors as switches" }} hint={{ en: "Flip A and B. Watch where the current can flow.", ja: "Flip A and B. Watch where the current can flow." }}>
+    <Stage
+      title={{ en: "Transistors as switches", ja: "スイッチとしてのトランジスタ" }}
+      hint={{ en: "Flip A and B. Watch where the current can flow.", ja: "AとBを切り替えて、電流がどこを流れられるか見てみましょう。" }}
+    >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }} role="tablist">
         {CIRCUITS.map((c, i) => (
           <button
-            key={c.tab}
+            key={c.gate}
             role="tab"
             aria-selected={i === index}
             className={i === index ? "btn primary" : "btn"}
             onClick={() => setIndex(i)}
           >
-            {c.tab}
+            {t(c.wiring)} → {c.gate}
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 600 240" width={600} role="img" aria-label={`${circuit.tab.split(" → ")[0]} switches make the ${circuit.gate} gate. Lamp is ${lit ? "on" : "off"}.`}>
+      <svg viewBox="0 0 600 240" width={600} role="img" aria-label={t({
+          en: `${circuit.wiring.en} switches make the ${circuit.gate} gate. Lamp is ${lit ? "on" : "off"}.`,
+          ja: `${circuit.wiring.ja}のスイッチで${circuit.gate}ゲートができます。ランプは${lit ? "点灯" : "消灯"}しています。`,
+        })}>
         {circuit.segments.map((s) => (
           <CurrentWire key={s.d} d={s.d} live={s.live(inputs)} />
         ))}
@@ -256,7 +272,7 @@ export function SwitchCircuits() {
           <g>
             <CurrentWire d={circuit.resistor.d} live={circuit.resistor.live(inputs)} />
             <text x={160} y={72} textAnchor="middle" fontSize={12} style={{ fill: "var(--muted)" }}>
-              resistor
+              {t({ en: "resistor", ja: "抵抗" })}
             </text>
           </g>
         )}
@@ -279,10 +295,10 @@ export function SwitchCircuits() {
           />
         ))}
         <div style={{ fontFamily: "var(--mono)", fontSize: "1.05rem" }}>
-          {expr} = <strong style={{ color: lit ? "var(--warn)" : "var(--muted)" }}>{lit ? "1 (lamp on)" : "0 (lamp off)"}</strong>
+          {expr} = <strong style={{ color: lit ? "var(--warn)" : "var(--muted)" }}>{lit ? t({ en: "1 (lamp on)", ja: "1（ランプ点灯）" }) : t({ en: "0 (lamp off)", ja: "0（ランプ消灯）" })}</strong>
         </div>
       </div>
-      <p style={{ margin: "12px 0 0", maxWidth: "70ch" }}>{circuit.explain}</p>
+      <p style={{ margin: "12px 0 0", maxWidth: "70ch" }}>{t(circuit.explain)}</p>
     </Stage>
   );
 }

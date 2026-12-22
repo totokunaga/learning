@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
 import { Stage } from "../../components/ui";
+import { T, useT, type Bi } from "../../i18n";
 import type { Point } from "../gates/svg";
 import { MEMORY, emptyCache, ramValue, readCache, type Cache, type CacheAccess } from "./logic";
 
@@ -20,13 +21,25 @@ const NO_STATS: Stats = { hits: 0, misses: 0, cycles: 0 };
 
 const SLOT_TINT: Record<Flash["kind"], string> = { hit: "var(--good)", miss: "var(--bad)", ram: "var(--bad)" };
 
-function describe({ address, access }: Report): string {
-  if (access.hit) return `Address ${address}: HIT! L1 had a copy, so the load took ${access.cycles} cycles.`;
-  const replaced = access.evicted === null ? "" : ` The copy replaced address ${access.evicted}, which was used longest ago.`;
-  return `Address ${address}: MISS. It wasn't in L1, so the CPU waited ${access.cycles} cycles for RAM. A copy is now in the cache.${replaced}`;
+function describe({ address, access }: Report): Bi {
+  if (access.hit)
+    return {
+      en: `Address ${address}: HIT! L1 had a copy, so the load took ${access.cycles} cycles.`,
+      ja: `アドレス ${address}：ヒット！ L1にコピーがあったので、${access.cycles}サイクルで読み込めました。`,
+    };
+  const { evicted } = access;
+  return {
+    en: `Address ${address}: MISS. It wasn't in L1, so the CPU waited ${access.cycles} cycles for RAM. A copy is now in the cache.${
+      evicted === null ? "" : ` The copy replaced address ${evicted}, which was used longest ago.`
+    }`,
+    ja: `アドレス ${address}：ミス。L1になかったので、CPUはRAMを${access.cycles}サイクル待ちました。いまはキャッシュにコピーがあります。${
+      evicted === null ? "" : `このコピーは、いちばん長く使われていなかったアドレス ${evicted} と入れ替わりました。`
+    }`,
+  };
 }
 
 export function CacheDemo() {
+  const t = useT();
   const [scope, animate] = useAnimate<SVGSVGElement>();
   const packet = useRef<SVGGElement>(null);
   const reduce = useReducedMotion();
@@ -114,15 +127,30 @@ export function CacheDemo() {
   const cached = new Set(cache.lines.flatMap((l) => (l ? [l.address] : [])));
 
   return (
-    <Stage title={{ en: "Cache hit vs. cache miss", ja: "Cache hit vs. cache miss" }} hint={{ en: "Click any RAM cell to load it. Click the same one again and watch it come from the cache.", ja: "Click any RAM cell to load it. Click the same one again and watch it come from the cache." }}>
-      <svg ref={scope} viewBox="0 0 720 250" width={720} role="group" aria-label="CPU, L1 cache with 4 slots, and RAM with 16 addresses">
+    <Stage
+      title={{ en: "Cache hit vs. cache miss", ja: "キャッシュヒットとキャッシュミス" }}
+      hint={{
+        en: "Click any RAM cell to load it. Click the same one again and watch it come from the cache.",
+        ja: "RAMのマスをクリックすると、その値を読み込みます。同じマスをもう一度クリックすると、今度はキャッシュから届くようすが見られます。",
+      }}
+    >
+      <svg
+        ref={scope}
+        viewBox="0 0 720 250"
+        width={720}
+        role="group"
+        aria-label={t({
+          en: "CPU, L1 cache with 4 slots, and RAM with 16 addresses",
+          ja: "CPU、4つの枠があるL1キャッシュ、16個のアドレスがあるRAM",
+        })}
+      >
         <path d={`M112 ${CPU.y} H190`} strokeWidth={4} style={{ stroke: "var(--line)" }} />
         <path d={`M360 ${CPU.y} H440`} strokeWidth={4} style={{ stroke: "var(--line)" }} />
         <text x={151} y={CPU.y - 10} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-          {MEMORY.l1.cycles} cycles
+          {t({ en: `${MEMORY.l1.cycles} cycles`, ja: `${MEMORY.l1.cycles}サイクル` })}
         </text>
         <text x={400} y={CPU.y - 10} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-          +{MEMORY.ram.cycles} cycles
+          {t({ en: `+${MEMORY.ram.cycles} cycles`, ja: `+${MEMORY.ram.cycles}サイクル` })}
         </text>
 
         <rect x={16} y={85} width={96} height={80} rx={12} strokeWidth={3} style={{ fill: "var(--panel-2)", stroke: "var(--accent-2)" }} />
@@ -130,12 +158,12 @@ export function CacheDemo() {
           CPU
         </text>
         <text x={CPU.x} y={145} textAnchor="middle" fontSize={13} style={{ fill: "var(--accent)", fontFamily: "var(--mono)" }}>
-          {got === null ? "waiting" : `got ${got}`}
+          {got === null ? t({ en: "waiting", ja: "待機中" }) : t({ en: `got ${got}`, ja: `${got} を取得` })}
         </text>
 
         <rect x={190} y={20} width={170} height={215} rx={12} strokeWidth={2} style={{ fill: "var(--panel-2)", stroke: "var(--line)" }} />
         <text x={275} y={42} textAnchor="middle" fontSize={14} fontWeight={800} style={{ fill: "var(--accent-2)" }}>
-          L1 cache
+          {t({ en: "L1 cache", ja: "L1キャッシュ" })}
         </text>
         {cache.lines.map((line, i) => {
           const b = slotBox(i);
@@ -167,7 +195,7 @@ export function CacheDemo() {
                   exit={{ opacity: 0 }}
                   style={{ fill: line ? "var(--text)" : "var(--muted)", fontFamily: "var(--mono)" }}
                 >
-                  {line ? `#${line.address} → ${ramValue(line.address)}` : "empty"}
+                  {line ? `#${line.address} → ${ramValue(line.address)}` : t({ en: "empty", ja: "空き" })}
                 </motion.text>
               </AnimatePresence>
             </g>
@@ -182,7 +210,7 @@ export function CacheDemo() {
             fontWeight={800}
             style={{ fill: flash.kind === "hit" ? "var(--good)" : "var(--bad)" }}
           >
-            {flash.kind === "hit" ? "HIT ✓" : "MISS ✗"}
+            {flash.kind === "hit" ? t({ en: "HIT ✓", ja: "ヒット ✓" }) : t({ en: "MISS ✗", ja: "ミス ✗" })}
           </text>
         )}
 
@@ -198,7 +226,7 @@ export function CacheDemo() {
               key={a}
               role="button"
               tabIndex={busy ? -1 : 0}
-              aria-label={`Load address ${a}`}
+              aria-label={t({ en: `Load address ${a}`, ja: `アドレス ${a} を読み込む` })}
               aria-disabled={busy}
               onClick={() => void run([a])}
               onKeyDown={onKey(a)}
@@ -235,20 +263,40 @@ export function CacheDemo() {
         </g>
       </svg>
       <p aria-live="polite" style={{ minHeight: "3.2em", margin: "10px 0 0" }}>
-        {report ? describe(report) : "The cache starts empty. Pick an address in RAM for the CPU to load."}
+        {t(
+          report
+            ? describe(report)
+            : {
+                en: "The cache starts empty. Pick an address in RAM for the CPU to load.",
+                ja: "最初、キャッシュは空っぽです。CPUに読み込ませたいアドレスをRAMから選びましょう。",
+              },
+        )}
       </p>
       <div className="controls">
         <button className="btn primary" onClick={() => void run(LOOP)} disabled={busy}>
-          🔁 Run a loop: load #4–#7 twice
+          {t({ en: "🔁 Run a loop: load #4–#7 twice", ja: "🔁 ループを実行：#4〜#7 を2回読み込む" })}
         </button>
         <button className="btn" onClick={reset} disabled={busy}>
-          Empty the cache
+          {t({ en: "Empty the cache", ja: "キャッシュを空にする" })}
         </button>
         {loads > 0 && (
           <span style={{ fontFamily: "var(--mono)", fontSize: ".92rem" }}>
-            <span style={{ color: "var(--good)" }}>{stats.hits} hits</span> ·{" "}
-            <span style={{ color: "var(--bad)" }}>{stats.misses} misses</span> · {stats.cycles} cycles{" "}
-            <span style={{ color: "var(--muted)" }}>(no cache: {loads * MEMORY.ram.cycles})</span>
+            <T
+              en={
+                <>
+                  <span style={{ color: "var(--good)" }}>{stats.hits} hits</span> ·{" "}
+                  <span style={{ color: "var(--bad)" }}>{stats.misses} misses</span> · {stats.cycles} cycles{" "}
+                  <span style={{ color: "var(--muted)" }}>(no cache: {loads * MEMORY.ram.cycles})</span>
+                </>
+              }
+              ja={
+                <>
+                  <span style={{ color: "var(--good)" }}>ヒット {stats.hits}</span> ·{" "}
+                  <span style={{ color: "var(--bad)" }}>ミス {stats.misses}</span> · {stats.cycles}サイクル
+                  <span style={{ color: "var(--muted)" }}>（キャッシュなしなら {loads * MEMORY.ram.cycles}）</span>
+                </>
+              }
+            />
           </span>
         )}
       </div>

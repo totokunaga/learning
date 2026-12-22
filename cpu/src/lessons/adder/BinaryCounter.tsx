@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BitSwitch, Stage, useTicker } from "../../components/ui";
+import { useT } from "../../i18n";
 import { MAX, PLACES, toBits } from "./logic";
 
 const COL = 70;
 
 export function BinaryCounter() {
+  const t = useT();
   const [n, setN] = useState(5);
   const [counting, setCounting] = useState(false);
   const bits = toBits(n);
@@ -15,12 +17,18 @@ export function BinaryCounter() {
   const terms = PLACES.map((p, i) => (bits[i] ? p : 0));
 
   return (
-    <Stage title={{ en: "Counting in binary", ja: "Counting in binary" }} hint={{ en: "Click a bit to flip it, or press Count and watch the bits roll over like an odometer.", ja: "Click a bit to flip it, or press Count and watch the bits roll over like an odometer." }}>
+    <Stage
+      title={{ en: "Counting in binary", ja: "2進数で数えてみよう" }}
+      hint={{
+        en: "Click a bit to flip it, or press Count and watch the bits roll over like an odometer.",
+        ja: "ビットをクリックすると0と1が切り替わります。「数える」を押すと、車の走行距離計のようにビットが繰り上がっていくようすが見られます。",
+      }}
+    >
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 28 }}>
         <div style={{ display: "grid", gridTemplateColumns: `repeat(${PLACES.length}, ${COL}px)`, rowGap: 8, justifyItems: "center" }}>
           {PLACES.map((p) => (
             <div key={`place-${p}`} style={{ color: "var(--accent-2)", fontWeight: 700, fontFamily: "var(--mono)" }}>
-              {p}s
+              {t({ en: `${p}s`, ja: `${p}の位` })}
             </div>
           ))}
           {bits.map((bit, i) => (
@@ -81,15 +89,18 @@ export function BinaryCounter() {
       </div>
       <div className="controls">
         <button className="btn primary" onClick={() => setCounting((c) => !c)}>
-          {counting ? "⏸ Pause" : "▶ Count"}
+          {counting ? t({ en: "⏸ Pause", ja: "⏸ 一時停止" }) : t({ en: "▶ Count", ja: "▶ 数える" })}
         </button>
         <button className="btn" onClick={() => setN(0)}>
-          Reset to 0
+          {t({ en: "Reset to 0", ja: "0に戻す" })}
         </button>
         <span style={{ color: "var(--muted)" }}>
           {n === MAX
-            ? "1111 = 15, the biggest number 4 bits can hold. One more and every bit rolls back to 0."
-            : "Each column is worth double the one to its right."}
+            ? t({
+                en: "1111 = 15, the biggest number 4 bits can hold. One more and every bit rolls back to 0.",
+                ja: "1111 = 15 は、4ビットで表せるいちばん大きな数です。あと1つ増やすと、すべてのビットが0に戻ります。",
+              })
+            : t({ en: "Each column is worth double the one to its right.", ja: "どの桁も、位の値は右隣の桁の2倍です。" })}
         </span>
       </div>
     </Stage>

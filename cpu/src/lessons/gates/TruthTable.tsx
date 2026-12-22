@@ -1,5 +1,6 @@
 import { useId, type CSSProperties } from "react";
 import { motion } from "motion/react";
+import { useT } from "../../i18n";
 
 const cell: CSSProperties = { padding: "5px 14px", textAlign: "center", fontFamily: "var(--mono)", fontWeight: 700 };
 
@@ -16,10 +17,11 @@ export function TruthTable({
   active: number;
   onPick?: (row: number) => void;
 }) {
+  const t = useT();
   const marker = useId();
   const firstOutput = columns.length - outputs;
   return (
-    <table style={{ borderCollapse: "collapse", fontSize: "1rem" }} aria-label="Truth table">
+    <table style={{ borderCollapse: "collapse", fontSize: "1rem" }} aria-label={t({ en: "Truth table", ja: "真理値表" })}>
       <thead>
         <tr>
           <th aria-hidden style={{ width: 18 }} />

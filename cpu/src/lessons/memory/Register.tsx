@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from "react";
 import { motion } from "motion/react";
 import { BitSwitch, Stage } from "../../components/ui";
+import { T, useT } from "../../i18n";
 import { fromBits } from "../adder/logic";
 
 const BITS = 8;
@@ -11,6 +12,7 @@ const label: CSSProperties = { fontWeight: 700, textAlign: "right", paddingRight
 const value: CSSProperties = { fontFamily: "var(--mono)", fontSize: "1.2rem", paddingLeft: 14 };
 
 export function Register() {
+  const t = useT();
   const [data, setData] = useState(start);
   const [stored, setStored] = useState(start);
   const [ticks, setTicks] = useState(0);
@@ -22,7 +24,13 @@ export function Register() {
   };
 
   return (
-    <Stage title={{ en: "A register: a row of flip-flops", ja: "A register: a row of flip-flops" }} hint={{ en: "Flip some input bits. The register ignores them until you press the clock button.", ja: "Flip some input bits. The register ignores them until you press the clock button." }}>
+    <Stage
+      title={{ en: "A register: a row of flip-flops", ja: "レジスタ：フリップフロップを並べたもの" }}
+      hint={{
+        en: "Flip some input bits. The register ignores them until you press the clock button.",
+        ja: "入力のビットをいくつか切り替えてみましょう。クロックのボタンを押すまで、レジスタはそれを無視します。",
+      }}
+    >
       <div style={{ overflowX: "auto", contain: "inline-size" }}>
         <div
           style={{
@@ -35,8 +43,10 @@ export function Register() {
           }}
         >
           <div style={{ ...label, justifySelf: "end" }}>
-            Data in
-            <div style={{ fontSize: ".75rem", color: "var(--muted)", fontWeight: 400 }}>wires (D)</div>
+            <T en="Data in" ja="入力データ" />
+            <div style={{ fontSize: ".75rem", color: "var(--muted)", fontWeight: 400 }}>
+              <T en="wires (D)" ja="配線（D）" />
+            </div>
           </div>
           {data.map((bit, i) => (
             <BitSwitch key={i} value={bit} onToggle={() => setData(data.map((d, j) => (j === i ? !d : d)))} />
@@ -59,8 +69,10 @@ export function Register() {
           <div />
 
           <div style={{ ...label, justifySelf: "end" }}>
-            Register
-            <div style={{ fontSize: ".75rem", color: "var(--muted)", fontWeight: 400 }}>8 flip-flops</div>
+            <T en="Register" ja="レジスタ" />
+            <div style={{ fontSize: ".75rem", color: "var(--muted)", fontWeight: 400 }}>
+              <T en="8 flip-flops" ja="フリップフロップ8個" />
+            </div>
           </div>
           {stored.map((bit, i) => (
             <motion.div
@@ -77,12 +89,15 @@ export function Register() {
       </div>
       <div className="controls">
         <motion.button className="btn primary" onClick={tick} whileTap={{ scale: 0.94 }}>
-          ⏱ Clock tick: store
+          {t({ en: "⏱ Clock tick: store", ja: "⏱ クロックを刻んで記憶する" })}
         </motion.button>
         <span style={{ color: changed ? "var(--warn)" : "var(--muted)" }}>
           {changed
-            ? `The inputs changed, but the register still holds ${fromBits(stored)} until the next tick.`
-            : "The register matches its inputs."}
+            ? t({
+                en: `The inputs changed, but the register still holds ${fromBits(stored)} until the next tick.`,
+                ja: `入力は変わりましたが、次のティックまでレジスタは ${fromBits(stored)} のままです。`,
+              })
+            : t({ en: "The register matches its inputs.", ja: "レジスタの値は入力と同じです。" })}
         </span>
       </div>
     </Stage>

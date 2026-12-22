@@ -55,10 +55,19 @@ describe("memory hierarchy", () => {
   });
 
   it("describes latencies on a human scale", () => {
-    expect(humanTime(1)).toBe("1 second");
-    expect(humanTime(40)).toBe("40 seconds");
-    expect(humanTime(100)).toBe("about 2 minutes");
-    expect(humanTime(100_000)).toBe("about 28 hours");
+    expect(humanTime(1).en).toBe("1 second");
+    expect(humanTime(40).en).toBe("40 seconds");
+    expect(humanTime(100).en).toBe("about 2 minutes");
+    expect(humanTime(100_000).en).toBe("about 28 hours");
+    expect(humanTime(3_000_000).en).toBe("about 35 days");
+  });
+
+  it("describes the same latencies in Japanese", () => {
+    expect(humanTime(1).ja).toBe("1秒");
+    expect(humanTime(40).ja).toBe("40秒");
+    expect(humanTime(100).ja).toBe("約2分");
+    expect(humanTime(100_000).ja).toBe("約28時間");
+    expect(humanTime(3_000_000).ja).toBe("約35日");
   });
 });
 

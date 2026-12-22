@@ -1,3 +1,4 @@
+import type { Bi } from "../../i18n";
 import { GATES } from "../gates/logic";
 
 export type LatchInputs = { set: boolean; reset: boolean };
@@ -20,31 +21,72 @@ export function isSettled(w: LatchWires, inputs: LatchInputs): boolean {
 export type MemoryLevelId = "registers" | "l1" | "l2" | "l3" | "ram" | "ssd";
 
 export type MemoryLevel = {
-  name: string;
+  name: Bi;
   size: string;
   cycles: number;
   atLeast?: boolean;
   icon: string;
-  place: string;
+  /** Where this level sits in the homework analogy. */
+  place: Bi;
 };
 
 export const MEMORY: Record<MemoryLevelId, MemoryLevel> = {
-  registers: { name: "Registers", size: "≈1 KB", cycles: 1, icon: "📝", place: "a note on your desk" },
-  l1: { name: "L1 cache", size: "64 KB", cycles: 4, icon: "🗄️", place: "your desk drawer" },
-  l2: { name: "L2 cache", size: "1 MB", cycles: 12, icon: "📚", place: "the bookshelf" },
-  l3: { name: "L3 cache", size: "32 MB", cycles: 40, icon: "🚪", place: "the storeroom down the hall" },
-  ram: { name: "RAM", size: "16 GB", cycles: 100, atLeast: true, icon: "🏛️", place: "the library across town" },
-  ssd: { name: "SSD", size: "1 TB", cycles: 100_000, icon: "✈️", place: "a library in another city" },
+  registers: {
+    name: { en: "Registers", ja: "レジスタ" },
+    size: "≈1 KB",
+    cycles: 1,
+    icon: "📝",
+    place: { en: "a note on your desk", ja: "机の上のメモ" },
+  },
+  l1: {
+    name: { en: "L1 cache", ja: "L1キャッシュ" },
+    size: "64 KB",
+    cycles: 4,
+    icon: "🗄️",
+    place: { en: "your desk drawer", ja: "机の引き出し" },
+  },
+  l2: {
+    name: { en: "L2 cache", ja: "L2キャッシュ" },
+    size: "1 MB",
+    cycles: 12,
+    icon: "📚",
+    place: { en: "the bookshelf", ja: "本棚" },
+  },
+  l3: {
+    name: { en: "L3 cache", ja: "L3キャッシュ" },
+    size: "32 MB",
+    cycles: 40,
+    icon: "🚪",
+    place: { en: "the storeroom down the hall", ja: "廊下の先の物置" },
+  },
+  ram: {
+    name: { en: "RAM", ja: "RAM" },
+    size: "16 GB",
+    cycles: 100,
+    atLeast: true,
+    icon: "🏛️",
+    place: { en: "the library across town", ja: "町の反対側の図書館" },
+  },
+  ssd: {
+    name: { en: "SSD", ja: "SSD" },
+    size: "1 TB",
+    cycles: 100_000,
+    icon: "✈️",
+    place: { en: "a library in another city", ja: "別の町の図書館" },
+  },
 };
 
 export const HIERARCHY: readonly MemoryLevelId[] = ["registers", "l1", "l2", "l3", "ram", "ssd"];
 
-export function humanTime(seconds: number): string {
-  const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
-  if (seconds < 90) return plural(Math.round(seconds), "second");
-  if (seconds < 90 * 60) return `about ${plural(Math.round(seconds / 60), "minute")}`;
-  if (seconds < 48 * 3600) return `about ${plural(Math.round(seconds / 3600), "hour")}`;
-  return `about ${plural(Math.round(seconds / 86400), "day")}`;
+export function humanTime(seconds: number): Bi {
+  const say = (n: number, en: string, ja: string): Bi => ({ en: `about ${n} ${en}${n === 1 ? "" : "s"}`, ja: `約${n}${ja}` });
+  if (seconds < 90) {
+    const n = Math.round(seconds);
+    return { en: `${n} second${n === 1 ? "" : "s"}`, ja: `${n}秒` };
+  }
+  if (seconds < 90 * 60) return say(Math.round(seconds / 60), "minute", "分");
+  if (seconds < 48 * 3600) return say(Math.round(seconds / 3600), "hour", "時間");
+  return say(Math.round(seconds / 86400), "day", "日");
 }
 
 export type CacheLine = { address: number; lastUsed: number };

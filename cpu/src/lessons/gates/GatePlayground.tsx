@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Stage } from "../../components/ui";
+import { T, useT } from "../../i18n";
 import { GATES, GATE_KINDS, rowIndex, truthTable, type GateKind } from "./logic";
 import { GateSymbol, Led, Wire, gatePorts, type Box } from "./svg";
 import { TruthTable } from "./TruthTable";
@@ -13,6 +14,7 @@ const BEND_X = 100;
 const LED_X = 340;
 
 export function GatePlayground() {
+  const t = useT();
   const [kind, setKind] = useState<GateKind>("AND");
   const [bits, setBits] = useState<[boolean, boolean]>([true, false]);
   const gate = GATES[kind];
@@ -29,7 +31,13 @@ export function GatePlayground() {
   };
 
   return (
-    <Stage title={{ en: "Gate playground", ja: "Gate playground" }} hint={{ en: "Pick a gate, flip the inputs, or click a row of the truth table.", ja: "Pick a gate, flip the inputs, or click a row of the truth table." }}>
+    <Stage
+      title={{ en: "Gate playground", ja: "ゲートで遊んでみよう" }}
+      hint={{
+        en: "Pick a gate, flip the inputs, or click a row of the truth table.",
+        ja: "ゲートを選んで入力を切り替えてみましょう。真理値表の行をクリックしてもかまいません。",
+      }}
+    >
       <div className="controls" style={{ marginTop: 0, marginBottom: 14 }} role="tablist">
         {GATE_KINDS.map((k) => (
           <button key={k} role="tab" aria-selected={k === kind} className={k === kind ? "btn primary" : "btn"} onClick={() => setKind(k)}>
@@ -41,7 +49,7 @@ export function GatePlayground() {
         <WiredInputs
           width={380}
           height={HEIGHT}
-          label={`${kind} gate, output ${out ? 1 : 0}`}
+          label={t({ en: `${kind} gate, output ${Number(out)}`, ja: `${kind}ゲート、出力は${Number(out)}` })}
           inputs={ys.map((y, i) => ({ name: i === 0 ? "A" : "B", y, value: bits[i]!, onToggle: () => toggle(i) }))}
         >
           {ports.inputs.map((p, i) => (
@@ -70,7 +78,10 @@ export function GatePlayground() {
         />
       </div>
       <p style={{ margin: "14px 0 0" }}>
-        <strong style={{ color: "var(--accent)" }}>{kind}</strong> {gate.rule}
+        <T
+          en={<><strong style={{ color: "var(--accent)" }}>{kind}</strong> {gate.rule.en}</>}
+          ja={<><strong style={{ color: "var(--accent)" }}>{kind}</strong>{gate.rule.ja}</>}
+        />
       </p>
     </Stage>
   );

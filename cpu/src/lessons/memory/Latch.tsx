@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Stage, useTicker } from "../../components/ui";
+import { useT, type Bi } from "../../i18n";
 import { Dot, GateSymbol, Led, Wire, gatePorts, type Box, type Point } from "../gates/svg";
 import { LATCH_START, isSettled, latchTick, type LatchInputs } from "./logic";
 
@@ -60,6 +61,7 @@ function InputLabel({ y, label, on }: { y: number; label: string; on: boolean })
 }
 
 export function Latch() {
+  const t = useT();
   const [held, setHeld] = useState<Button | null>(null);
   const [wires, setWires] = useState(LATCH_START);
   const inputs: LatchInputs = { set: held === "set", reset: held === "reset" };
@@ -72,14 +74,37 @@ export function Latch() {
     return () => window.clearTimeout(id);
   }, [held]);
 
-  let status = "Q = 0. Press Set to store a 1.";
-  if (held === "set") status = "S = 1. The OR lights up, then the AND, then Q, and Q flows back into the OR.";
-  else if (held === "reset") status = "R = 1. The NOT outputs 0, the AND switches off, and the loop breaks.";
-  else if (wires.q) status = "Q = 1, and it stays 1 even though S is back to 0. The loop is storing it.";
+  let status: Bi = { en: "Q = 0. Press Set to store a 1.", ja: "Q = 0 です。「セット」を押して1を記憶させましょう。" };
+  if (held === "set")
+    status = {
+      en: "S = 1. The OR lights up, then the AND, then Q, and Q flows back into the OR.",
+      ja: "S = 1。まずORが光り、次にAND、そしてQが光ります。QはORへ戻っていきます。",
+    };
+  else if (held === "reset")
+    status = {
+      en: "R = 1. The NOT outputs 0, the AND switches off, and the loop breaks.",
+      ja: "R = 1。NOTが0を出力してANDがOFFになり、ループが切れます。",
+    };
+  else if (wires.q)
+    status = {
+      en: "Q = 1, and it stays 1 even though S is back to 0. The loop is storing it.",
+      ja: "Q = 1。Sが0に戻っても、Qは1のままです。ループが記憶しているのです。",
+    };
 
   return (
-    <Stage title={{ en: "A latch: a loop that remembers one bit", ja: "A latch: a loop that remembers one bit" }} hint={{ en: "Press Set, then wait until the button turns off. Q stays on. Press Reset to clear it.", ja: "Press Set, then wait until the button turns off. Q stays on. Press Reset to clear it." }}>
-      <svg viewBox="0 0 620 260" width={620} role="img" aria-label={`Latch storing Q = ${Number(wires.q)}`}>
+    <Stage
+      title={{ en: "A latch: a loop that remembers one bit", ja: "ラッチ：1ビットを覚えるループ" }}
+      hint={{
+        en: "Press Set, then wait until the button turns off. Q stays on. Press Reset to clear it.",
+        ja: "「セット」を押して、ボタンの色が元に戻るまで待ちましょう。Qは1のままです。「リセット」を押すと0に戻ります。",
+      }}
+    >
+      <svg
+        viewBox="0 0 620 260"
+        width={620}
+        role="img"
+        aria-label={t({ en: `Latch storing Q = ${Number(wires.q)}`, ja: `Q = ${Number(wires.q)} を記憶しているラッチ` })}
+      >
         <Wire d={WIRES.set} on={inputs.set} />
         <Wire d={WIRES.reset} on={inputs.reset} />
         <Wire d={WIRES.orOut} on={wires.orOut} />
@@ -88,8 +113,8 @@ export function Latch() {
         <Wire d={WIRES.loop} on={wires.q} />
         <LoopFlow on={wires.q} />
         <Dot at={{ x: LOOP_X, y: and.output.y }} on={wires.q} />
-        <InputLabel y={orSet.y} label="S (set)" on={inputs.set} />
-        <InputLabel y={notIn.y} label="R (reset)" on={inputs.reset} />
+        <InputLabel y={orSet.y} label={t({ en: "S (set)", ja: "S（セット）" })} on={inputs.set} />
+        <InputLabel y={notIn.y} label={t({ en: "R (reset)", ja: "R（リセット）" })} on={inputs.reset} />
         <text
           x={(LOOP_X + LOOP_LEFT) / 2}
           y={LOOP_TOP - 12}
@@ -98,23 +123,23 @@ export function Latch() {
           fontWeight={700}
           style={{ fill: wires.q ? "var(--accent)" : "var(--muted)", transition: "fill .3s" }}
         >
-          ↺ feedback loop: Q feeds back into the OR
+          {t({ en: "↺ feedback loop: Q feeds back into the OR", ja: "↺ フィードバックループ：QがORの入力に戻る" })}
         </text>
         <GateSymbol kind="OR" box={OR_BOX} on={wires.orOut} />
         <GateSymbol kind="NOT" box={NOT_BOX} on={wires.notReset} />
         <GateSymbol kind="AND" box={AND_BOX} on={wires.q} />
-        <Led at={Q_LED} on={wires.q} label="Q (stored)" r={20} />
+        <Led at={Q_LED} on={wires.q} label={t({ en: "Q (stored)", ja: "Q（記憶中）" })} r={20} />
       </svg>
       <div className="controls">
         <button className={held === "set" ? "btn primary" : "btn"} onClick={() => setHeld("set")} aria-pressed={held === "set"}>
-          Set (S)
+          {t({ en: "Set (S)", ja: "セット（S）" })}
         </button>
         <button className={held === "reset" ? "btn primary" : "btn"} onClick={() => setHeld("reset")} aria-pressed={held === "reset"}>
-          Reset (R)
+          {t({ en: "Reset (R)", ja: "リセット（R）" })}
         </button>
       </div>
       <p aria-live="polite" style={{ margin: "12px 0 0", minHeight: "1.6em" }}>
-        {status}
+        {t(status)}
       </p>
     </Stage>
   );
