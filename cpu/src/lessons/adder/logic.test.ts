@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { fromBits, fullAdd, halfAdd, rippleAdd, toBits } from "./logic";
+import { fromBits, fullAdd, halfAdd, rippleAdd, rippleTrace, settleTime, toBits } from "./logic";
 
 const all4Bit = Array.from({ length: 16 }, (_, n) => n);
 
@@ -76,5 +76,24 @@ describe("4-bit ripple-carry adder", () => {
 
   it("overflows 9 + 8 = 17 down to 1", () => {
     expect(rippleAdd(9, 8)).toMatchObject({ sum: 1, overflow: true });
+  });
+});
+
+describe("ripple adder at the gate level", () => {
+  it("gives the same sum and overflow as the column view", () => {
+    for (let a = 0; a <= 15; a++)
+      for (let b = 0; b <= 15; b++) {
+        const trace = rippleTrace(a, b);
+        const sum = trace.reduce((n, c, i) => n + (c.sum.value ? 2 ** i : 0), 0);
+        expect(sum).toBe(rippleAdd(a, b).sum);
+        expect(trace.at(-1)!.carryOut.value).toBe(rippleAdd(a, b).overflow);
+      }
+  });
+
+  it("makes each column wait for the carry from its right", () => {
+    const trace = rippleTrace(5, 6);
+    expect(trace.map((c) => c.sum.t)).toEqual([2, 4, 6, 8]);
+    expect(trace.map((c) => c.carryOut.t)).toEqual([3, 5, 7, 9]);
+    expect(settleTime(trace)).toBe(9);
   });
 });

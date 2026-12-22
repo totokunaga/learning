@@ -1,8 +1,9 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
 import { LayoutGroup, motion, MotionConfig } from "motion/react";
 import { Callout, Stage, useTicker } from "../components/ui";
 import { RealPhotos } from "../components/RealPhotos";
 import { T, useT, type Bi } from "../i18n";
+import "./Multitasking.css";
 import { APPS, withGameThreads, type App } from "./multitasking/apps";
 import {
   simulate,
@@ -13,6 +14,8 @@ import {
   type ProcNow,
   type TimelineEvent,
 } from "./multitasking/scheduler";
+
+const ChipModelStage = lazy(() => import("./multitasking/ChipModel"));
 
 const SWITCH_COST = 1;
 const MULTI_SLICE = 3;
@@ -171,6 +174,28 @@ export default function MultitaskingLesson() {
           />
         </p>
       </Callout>
+      <p>
+        <T
+          en={
+            <>
+              Where do those cores live? In a desktop CPU like AMD's Ryzen 7000 series, from 2022, they sit on two small
+              silicon <b>dies</b> of 8 cores each. A third die handles memory and the connections to the rest of the
+              computer. All three are sealed inside one <b>package</b> about 40 mm square, the part you hold in your
+              hand.
+            </>
+          }
+          ja={
+            <>
+              そのコアはどこにあるのでしょう？ 2022年に出たAMD Ryzen 7000シリーズのようなデスクトップ用CPUでは、8コアずつをのせた2枚の小さなシリコンの<b>ダイ</b>にあります。3枚目のダイは、メモリとコンピュータのほかの部分とのつながりを受け持ちます。3枚とも、手に持てる40mm四方ほどの1つの<b>パッケージ</b>に閉じこめられています。
+            </>
+          }
+        />
+      </p>
+
+      <Suspense fallback={<div className="cm-scene" />}>
+        <ChipModelStage />
+      </Suspense>
+
       <Callout kind="fact">
         <p>
           <T

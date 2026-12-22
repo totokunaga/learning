@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BitSwitch, Stage, useTicker } from "../../components/ui";
 import { T, useT, type Bi } from "../../i18n";
+import { GateRipple } from "./GateRipple";
 import { MAX, WIDTH, fromBits, rippleAdd, toBits, type ColumnStep } from "./logic";
 
 const CELL = 62;
@@ -11,6 +12,12 @@ const ROW = { header: 1, carry: 2, a: 3, b: 4, adder: 5, sum: 6 } as const;
 /** Grid column for a column index counted from the right (0 = ones). Index WIDTH is the overflow slot. */
 const colOf = (c: number) => 2 + WIDTH - c;
 const columns = Array.from({ length: WIDTH }, (_, i) => WIDTH - 1 - i);
+
+type View = "columns" | "gates";
+const VIEWS: readonly { view: View; label: Bi }[] = [
+  { view: "columns", label: { en: "Columns", ja: "桁ごと" } },
+  { view: "gates", label: { en: "Inside: the gates", ja: "中身：ゲート" } },
+];
 
 const bin = (n: number) => toBits(n).map(Number).join("");
 
@@ -98,6 +105,7 @@ export function RippleAdder() {
   const [b, setB] = useState(6);
   const [revealed, setRevealed] = useState(0);
   const [running, setRunning] = useState(false);
+  const [view, setView] = useState<View>("columns");
   const { steps, sum, overflow } = useMemo(() => rippleAdd(a, b), [a, b]);
 
   useTicker(running, STEP_MS, () => {
@@ -167,155 +175,168 @@ export function RippleAdder() {
     <Stage
       title={{ en: "4-bit ripple-carry adder", ja: "4ビットのリップルキャリー加算器" }}
       hint={{
-        en: "Click bits to pick two numbers, then press Add. Try 9 + 8 to see overflow.",
-        ja: "ビットをクリックして2つの数を決めたら、「足し算する」を押しましょう。9 + 8 を試すと、オーバーフローが見られます。",
+        en: "Click bits to pick two numbers, then press Add. Try 9 + 8 to see overflow. Then open the gates and add again.",
+        ja: "ビットをクリックして2つの数を決めたら、「足し算する」を押しましょう。9 + 8 を試すと、オーバーフローが見られます。次にゲートの中身を開いて、もう一度足してみましょう。",
       }}
     >
-      <div style={{ overflowX: "auto", contain: "inline-size" }}>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: `minmax(64px, max-content) repeat(${WIDTH + 1}, ${CELL}px) minmax(90px, auto)`,
-            gridTemplateRows: "24px 40px 60px 60px 36px 60px",
-            width: "max-content",
-          }}
-        >
-          {active !== null && (
-            <motion.div
-              layout
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      <div className="controls" style={{ marginTop: 0, marginBottom: 12 }} role="tablist">
+        {VIEWS.map((v) => (
+          <button key={v.view} role="tab" aria-selected={v.view === view} className={v.view === view ? "btn primary" : "btn"} onClick={() => setView(v.view)}>
+            {t(v.label)}
+          </button>
+        ))}
+      </div>
+      {view === "gates" ? (
+        <GateRipple a={a} b={b} onA={edit(setA)} onB={edit(setB)} />
+      ) : (
+        <>
+          <div style={{ overflowX: "auto", contain: "inline-size" }}>
+            <div
               style={{
-                gridRow: `${ROW.carry} / ${ROW.sum + 1}`,
-                gridColumn: colOf(active),
-                margin: "0 3px",
-                borderRadius: 12,
-                background: "color-mix(in srgb, var(--accent-2) 18%, transparent)",
-                border: "1px solid color-mix(in srgb, var(--accent-2) 50%, transparent)",
+                display: "grid",
+                gridTemplateColumns: `minmax(64px, max-content) repeat(${WIDTH + 1}, ${CELL}px) minmax(90px, auto)`,
+                gridTemplateRows: "24px 40px 60px 60px 36px 60px",
+                width: "max-content",
               }}
-            />
-          )}
-
-          {columns.map((c) => (
-            <Cell key={c} row={ROW.header} col={colOf(c)} style={{ color: "var(--accent-2)", fontWeight: 700, fontFamily: "var(--mono)" }}>
-              {t({ en: `${2 ** c}s`, ja: `${2 ** c}の位` })}
-            </Cell>
-          ))}
-          <Cell row={ROW.header} col={colOf(WIDTH)} style={{ color: "var(--muted)", fontSize: ".8rem", opacity: 0.6 }}>
-            {t({ en: "no room", ja: "はみ出し" })}
-          </Cell>
-          <Cell row={ROW.carry} col={1} style={{ justifyItems: "end", paddingRight: 10, color: "var(--muted)", fontSize: ".85rem" }}>
-            {t({ en: "carry", ja: "繰り上がり" })}
-          </Cell>
-          {steps.map(
-            (s, c) =>
-              s.carryOut &&
-              shown(c) && (
-                <Cell key={`carry-${c}`} row={ROW.carry} col={colOf(c + 1)}>
-                  <CarryChip lost={c + 1 === WIDTH} />
-                </Cell>
-              ),
-          )}
-
-          <NumberRow row={ROW.a} label="A" value={a} onChange={edit(setA)} />
-          <NumberRow row={ROW.b} label="+ B" value={b} onChange={edit(setB)} />
-
-          {columns.map((c) => {
-            const on = active === c;
-            return (
-              <Cell key={`adder-${c}`} row={ROW.adder} col={colOf(c)}>
-                <span
+            >
+              {active !== null && (
+                <motion.div
+                  layout
+                  transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   style={{
-                    padding: "2px 8px",
-                    borderRadius: 8,
-                    fontSize: ".72rem",
-                    fontWeight: 700,
-                    letterSpacing: ".04em",
-                    border: `2px solid ${on ? "var(--accent-2)" : "var(--line)"}`,
-                    color: on ? "var(--accent-2)" : "var(--muted)",
-                    boxShadow: on ? "0 0 12px var(--accent-2)" : "none",
-                    transition: "all .25s",
+                    gridRow: `${ROW.carry} / ${ROW.sum + 1}`,
+                    gridColumn: colOf(active),
+                    margin: "0 3px",
+                    borderRadius: 12,
+                    background: "color-mix(in srgb, var(--accent-2) 18%, transparent)",
+                    border: "1px solid color-mix(in srgb, var(--accent-2) 50%, transparent)",
                   }}
-                >
-                  {t({ en: "ADDER", ja: "加算器" })}
-                </span>
-              </Cell>
-            );
-          })}
-          <div style={{ gridRow: ROW.adder, gridColumn: `1 / ${WIDTH + 4}`, alignSelf: "end", borderBottom: "2px solid var(--line)" }} />
+                />
+              )}
 
-          <Cell row={ROW.sum} col={1} style={{ justifyItems: "end", paddingRight: 10, fontWeight: 800, fontSize: "1.2rem" }}>
-            {t({ en: "Sum", ja: "和" })}
-          </Cell>
-          <Cell row={ROW.sum} col={colOf(WIDTH)}>
-            {done && overflow && (
-              <motion.span
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                style={{ color: "var(--bad)", fontFamily: "var(--mono)", fontWeight: 800, textAlign: "center", lineHeight: 1.1 }}
-              >
-                <s>1</s>
-                <br />
-                <span style={{ fontSize: ".7rem", fontFamily: "var(--font)" }}>{t({ en: "lost", ja: "消えた" })}</span>
-              </motion.span>
-            )}
-          </Cell>
-          {columns.map((c) => (
-            <Cell key={`sum-${c}`} row={ROW.sum} col={colOf(c)}>
-              <AnimatePresence mode="wait" initial={false}>
-                {shown(c) ? (
-                  <motion.div
-                    key="bit"
-                    initial={{ scale: 0, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    transition={{ type: "spring", stiffness: 500, damping: 22, delay: 0.1 }}
+              {columns.map((c) => (
+                <Cell key={c} row={ROW.header} col={colOf(c)} style={{ color: "var(--accent-2)", fontWeight: 700, fontFamily: "var(--mono)" }}>
+                  {t({ en: `${2 ** c}s`, ja: `${2 ** c}の位` })}
+                </Cell>
+              ))}
+              <Cell row={ROW.header} col={colOf(WIDTH)} style={{ color: "var(--muted)", fontSize: ".8rem", opacity: 0.6 }}>
+                {t({ en: "no room", ja: "はみ出し" })}
+              </Cell>
+              <Cell row={ROW.carry} col={1} style={{ justifyItems: "end", paddingRight: 10, color: "var(--muted)", fontSize: ".85rem" }}>
+                {t({ en: "carry", ja: "繰り上がり" })}
+              </Cell>
+              {steps.map(
+                (s, c) =>
+                  s.carryOut &&
+                  shown(c) && (
+                    <Cell key={`carry-${c}`} row={ROW.carry} col={colOf(c + 1)}>
+                      <CarryChip lost={c + 1 === WIDTH} />
+                    </Cell>
+                  ),
+              )}
+
+              <NumberRow row={ROW.a} label="A" value={a} onChange={edit(setA)} />
+              <NumberRow row={ROW.b} label="+ B" value={b} onChange={edit(setB)} />
+
+              {columns.map((c) => {
+                const on = active === c;
+                return (
+                  <Cell key={`adder-${c}`} row={ROW.adder} col={colOf(c)}>
+                    <span
+                      style={{
+                        padding: "2px 8px",
+                        borderRadius: 8,
+                        fontSize: ".72rem",
+                        fontWeight: 700,
+                        letterSpacing: ".04em",
+                        border: `2px solid ${on ? "var(--accent-2)" : "var(--line)"}`,
+                        color: on ? "var(--accent-2)" : "var(--muted)",
+                        boxShadow: on ? "0 0 12px var(--accent-2)" : "none",
+                        transition: "all .25s",
+                      }}
+                    >
+                      {t({ en: "ADDER", ja: "加算器" })}
+                    </span>
+                  </Cell>
+                );
+              })}
+              <div style={{ gridRow: ROW.adder, gridColumn: `1 / ${WIDTH + 4}`, alignSelf: "end", borderBottom: "2px solid var(--line)" }} />
+
+              <Cell row={ROW.sum} col={1} style={{ justifyItems: "end", paddingRight: 10, fontWeight: 800, fontSize: "1.2rem" }}>
+                {t({ en: "Sum", ja: "和" })}
+              </Cell>
+              <Cell row={ROW.sum} col={colOf(WIDTH)}>
+                {done && overflow && (
+                  <motion.span
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    style={{ color: "var(--bad)", fontFamily: "var(--mono)", fontWeight: 800, textAlign: "center", lineHeight: 1.1 }}
                   >
-                    <BitSwitch value={steps[c]!.sum} />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="unknown"
-                    exit={{ scale: 0.6, opacity: 0, transition: { duration: 0.12 } }}
-                    style={{
-                      width: 54,
-                      height: 54,
-                      borderRadius: 12,
-                      border: "2px dashed var(--line)",
-                      display: "grid",
-                      placeItems: "center",
-                      color: "var(--muted)",
-                      fontFamily: "var(--mono)",
-                      fontSize: "1.3rem",
-                    }}
-                  >
-                    ?
-                  </motion.div>
+                    <s>1</s>
+                    <br />
+                    <span style={{ fontSize: ".7rem", fontFamily: "var(--font)" }}>{t({ en: "lost", ja: "消えた" })}</span>
+                  </motion.span>
                 )}
-              </AnimatePresence>
-            </Cell>
-          ))}
-          <Cell
-            row={ROW.sum}
-            col={WIDTH + 3}
-            style={{
-              justifyItems: "start",
-              paddingLeft: 12,
-              fontFamily: "var(--mono)",
-              fontSize: "1.2rem",
-              color: done ? (overflow ? "var(--bad)" : "var(--good)") : "var(--muted)",
-            }}
-          >
-            = {done ? sum : "?"}
-          </Cell>
-        </div>
-      </div>
-      <p aria-live="polite" style={{ minHeight: "3.2em", margin: "14px 0 0" }}>
-        {caption}
-      </p>
-      <div className="controls">
-        <button className="btn primary" onClick={start} disabled={running}>
-          {t({ en: "Add", ja: "足し算する" })}
-        </button>
-      </div>
+              </Cell>
+              {columns.map((c) => (
+                <Cell key={`sum-${c}`} row={ROW.sum} col={colOf(c)}>
+                  <AnimatePresence mode="wait" initial={false}>
+                    {shown(c) ? (
+                      <motion.div
+                        key="bit"
+                        initial={{ scale: 0, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        transition={{ type: "spring", stiffness: 500, damping: 22, delay: 0.1 }}
+                      >
+                        <BitSwitch value={steps[c]!.sum} />
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="unknown"
+                        exit={{ scale: 0.6, opacity: 0, transition: { duration: 0.12 } }}
+                        style={{
+                          width: 54,
+                          height: 54,
+                          borderRadius: 12,
+                          border: "2px dashed var(--line)",
+                          display: "grid",
+                          placeItems: "center",
+                          color: "var(--muted)",
+                          fontFamily: "var(--mono)",
+                          fontSize: "1.3rem",
+                        }}
+                      >
+                        ?
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </Cell>
+              ))}
+              <Cell
+                row={ROW.sum}
+                col={WIDTH + 3}
+                style={{
+                  justifyItems: "start",
+                  paddingLeft: 12,
+                  fontFamily: "var(--mono)",
+                  fontSize: "1.2rem",
+                  color: done ? (overflow ? "var(--bad)" : "var(--good)") : "var(--muted)",
+                }}
+              >
+                = {done ? sum : "?"}
+              </Cell>
+            </div>
+          </div>
+          <p aria-live="polite" style={{ minHeight: "3.2em", margin: "14px 0 0" }}>
+            {caption}
+          </p>
+          <div className="controls">
+            <button className="btn primary" onClick={start} disabled={running}>
+              {t({ en: "Add", ja: "足し算する" })}
+            </button>
+          </div>
+        </>
+      )}
     </Stage>
   );
 }

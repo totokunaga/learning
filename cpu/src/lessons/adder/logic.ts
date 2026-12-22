@@ -55,3 +55,45 @@ export function rippleAdd(a: number, b: number): RippleResult {
   const sum = steps.reduce((n, s) => n + (s.sum ? s.place : 0), 0);
   return { steps, sum, overflow: carry };
 }
+
+/** A wire's final value and the gate delay at which it settles. Inputs settle at 0. */
+export type Signal = { value: boolean; t: number };
+
+export type FullAdderTrace = {
+  a: Signal;
+  b: Signal;
+  carryIn: Signal;
+  /** XOR of a and b, from the first half adder. */
+  partial: Signal;
+  /** AND of a and b, from the first half adder. */
+  carryAB: Signal;
+  sum: Signal;
+  /** AND of partial and carry in, from the second half adder. */
+  carryPartial: Signal;
+  carryOut: Signal;
+};
+
+const gate = (fn: (x: boolean, y: boolean) => boolean, x: Signal, y: Signal): Signal => ({
+  value: fn(x.value, y.value),
+  t: Math.max(x.t, y.t) + 1,
+});
+
+/** Gate-level view of rippleAdd, ones column first. Every gate takes one step once its slowest input settles. */
+export function rippleTrace(a: number, b: number): FullAdderTrace[] {
+  const out: FullAdderTrace[] = [];
+  let carryIn: Signal = { value: false, t: 0 };
+  for (let i = 0; i < WIDTH; i++) {
+    const bitA: Signal = { value: (a & (2 ** i)) !== 0, t: 0 };
+    const bitB: Signal = { value: (b & (2 ** i)) !== 0, t: 0 };
+    const partial = gate(GATES.XOR.fn, bitA, bitB);
+    const carryAB = gate(GATES.AND.fn, bitA, bitB);
+    const sum = gate(GATES.XOR.fn, partial, carryIn);
+    const carryPartial = gate(GATES.AND.fn, partial, carryIn);
+    const carryOut = gate(GATES.OR.fn, carryAB, carryPartial);
+    out.push({ a: bitA, b: bitB, carryIn, partial, carryAB, sum, carryPartial, carryOut });
+    carryIn = carryOut;
+  }
+  return out;
+}
+
+export const settleTime = (trace: readonly FullAdderTrace[]) => Math.max(...trace.flatMap((c) => [c.sum.t, c.carryOut.t]));
