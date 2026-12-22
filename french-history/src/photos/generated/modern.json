@@ -1,1 +1,362 @@
-[]
+[
+  {
+    "id": "rn-francis-i",
+    "src": "photos/rn-francis-i.jpg",
+    "width": 960,
+    "height": 1241,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean Clouet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Ier_Louvre.jpg"
+  },
+  {
+    "id": "rn-leonardo",
+    "src": "photos/rn-leonardo.png",
+    "width": 960,
+    "height": 1375,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Attributed to Francesco Melzi",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo.png"
+  },
+  {
+    "id": "rn-mona-lisa",
+    "src": "photos/rn-mona-lisa.jpg",
+    "width": 960,
+    "height": 1431,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Leonardo da Vinci",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg"
+  },
+  {
+    "id": "rn-chambord",
+    "src": "photos/rn-chambord.jpg",
+    "width": 960,
+    "height": 385,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Benh LIEU SONG",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chambord_Castle_Northwest_facade.jpg"
+  },
+  {
+    "id": "rn-chambord-stairs",
+    "src": "photos/rn-chambord-stairs.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Abujoy",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chambord_Escalier.JPG"
+  },
+  {
+    "id": "rn-chambord-core",
+    "src": "photos/rn-chambord-core.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "No machine-readable author provided. Daabomb101 assumed (based on copyright claims).",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_Chambord_double-helix_staircase.jpg"
+  },
+  {
+    "id": "rn-calvin",
+    "src": "photos/rn-calvin.png",
+    "width": 960,
+    "height": 1333,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Anonymous (France)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:John_Calvin_Museum_Catharijneconvent_RMCC_s84_cropped.png"
+  },
+  {
+    "id": "rn-catherine",
+    "src": "photos/rn-catherine.jpg",
+    "width": 960,
+    "height": 1182,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Workshop of François Clouet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Catherine_de_M%C3%A9dicis_-_atelier_de_Fran%C3%A7ois_Clouet.jpg"
+  },
+  {
+    "id": "rn-wassy",
+    "src": "photos/rn-wassy.jpg",
+    "width": 960,
+    "height": 647,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Hogenberg_end_of_16th_century",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Massacre_de_Vassy_1562_print_by_Hogenberg_end_of_16th_century.jpg"
+  },
+  {
+    "id": "rn-bartholomew",
+    "src": "photos/rn-bartholomew.jpg",
+    "width": 960,
+    "height": 583,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François Dubois 1529-1584",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_masacre_de_San_Bartolom%C3%A9,_por_Fran%C3%A7ois_Dubois.jpg"
+  },
+  {
+    "id": "rn-henry-iv",
+    "src": "photos/rn-henry-iv.jpg",
+    "width": 960,
+    "height": 1185,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Frans Pourbus the Younger",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frans_Pourbus_the_Younger_(Antwerp_1569_-_Paris_1622)_-_Henri_IV,_King_of_France_(1553-1610)_-_RCIN_402972_-_Royal_Collection.jpg"
+  },
+  {
+    "id": "rn-edict",
+    "src": "photos/rn-edict.jpg",
+    "width": 960,
+    "height": 1084,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Henri IV",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edit_de_Nantes_Avril_1598.jpg"
+  },
+  {
+    "id": "lx-louis-xiv",
+    "src": "photos/lx-louis-xiv.jpg",
+    "width": 960,
+    "height": 1364,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Hyacinthe Rigaud",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_XIV_of_France.jpg"
+  },
+  {
+    "id": "lx-richelieu",
+    "src": "photos/lx-richelieu.jpg",
+    "width": 960,
+    "height": 1226,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Philippe de Champaigne",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardinal_de_Richelieu_mg_0053.jpg"
+  },
+  {
+    "id": "lx-mazarin",
+    "src": "photos/lx-mazarin.jpg",
+    "width": 960,
+    "height": 1130,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre Mignard I",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cardinal_Mazarin_by_Pierre_Mignard_(Mus%C3%A9e_Cond%C3%A9).jpg"
+  },
+  {
+    "id": "lx-louis-1648",
+    "src": "photos/lx-louis-1648.jpg",
+    "width": 960,
+    "height": 1282,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Henri Testelin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_XIV_1648_Henri_Testelin.jpg"
+  },
+  {
+    "id": "lx-fronde",
+    "src": "photos/lx-fronde.jpg",
+    "width": 960,
+    "height": 776,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Anonymous",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Combat_de_deux_cavaliers_lors_de_la_Fronde,_faubourg_Saint-Antoine,_sous_les_murs_de_la_Bastille.jpg"
+  },
+  {
+    "id": "lx-colbert",
+    "src": "photos/lx-colbert.jpg",
+    "width": 960,
+    "height": 1226,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Philippe de Champaigne",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colbert1666.jpg"
+  },
+  {
+    "id": "lx-versailles-1668",
+    "src": "photos/lx-versailles-1668.jpg",
+    "width": 960,
+    "height": 697,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre Patel",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_de_Versailles_1668_Pierre_Patel.jpg"
+  },
+  {
+    "id": "lx-versailles-aerial",
+    "src": "photos/lx-versailles-aerial.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "ToucanWings",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vue_a%C3%A9rienne_du_domaine_de_Versailles_par_ToucanWings_-_Creative_Commons_By_Sa_3.0_-_073.jpg"
+  },
+  {
+    "id": "lx-hall-of-mirrors",
+    "src": "photos/lx-hall-of-mirrors.jpg",
+    "width": 960,
+    "height": 637,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Myrabella",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chateau_Versailles_Galerie_des_Glaces.jpg"
+  },
+  {
+    "id": "lx-dragoon",
+    "src": "photos/lx-dragoon.jpg",
+    "width": 960,
+    "height": 822,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Gottfried (Godefroy) Engelmann",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Dragon_missionnaire.jpg"
+  },
+  {
+    "id": "rv-voltaire",
+    "src": "photos/rv-voltaire.jpg",
+    "width": 960,
+    "height": 1203,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Nicolas de Largillière",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_de_Largilli%C3%A8re,_Fran%C3%A7ois-Marie_Arouet_dit_Voltaire_(vers_1724-1725)_-001.jpg"
+  },
+  {
+    "id": "rv-montesquieu",
+    "src": "photos/rv-montesquieu.png",
+    "width": 960,
+    "height": 1180,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "After Jacques-Antoine Dassier",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesquieu_1.png"
+  },
+  {
+    "id": "rv-rousseau",
+    "src": "photos/rv-rousseau.jpg",
+    "width": 960,
+    "height": 1217,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Maurice Quentin de La Tour (Life time: 1788)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maurice_Quentin_de_La_Tour_-_Portrait_of_Jean-Jacques_Rousseau_-_adjusted.jpg"
+  },
+  {
+    "id": "rv-encyclopedie",
+    "src": "photos/rv-encyclopedie.jpg",
+    "width": 960,
+    "height": 1569,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Long List of Contributors to the Encyclopédie",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Encyclopedie_de_D%27Alembert_et_Diderot_-_Premiere_Page_-_ENC_1-NA5.jpg"
+  },
+  {
+    "id": "rv-louis-xvi",
+    "src": "photos/rv-louis-xvi.jpg",
+    "width": 960,
+    "height": 1353,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Antoine-François Callet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine-Fran%C3%A7ois_Callet_-_Louis_XVI,_roi_de_France_et_de_Navarre_(1754-1793),_rev%C3%AAtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg"
+  },
+  {
+    "id": "rv-marie-antoinette",
+    "src": "photos/rv-marie-antoinette.jpg",
+    "width": 960,
+    "height": 1166,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Élisabeth Louise Vigée Le Brun",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vig%C3%A9e-Lebrun_-_Marie-Antoinette_dit_%C2%AB_%C3%A0_la_Rose_%C2%BB_-_Google_Art_Project.jpg"
+  },
+  {
+    "id": "rv-estates-general",
+    "src": "photos/rv-estates-general.jpg",
+    "width": 960,
+    "height": 532,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Auguste Couder",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couder_Stati_generali.jpg"
+  },
+  {
+    "id": "rv-tennis-court",
+    "src": "photos/rv-tennis-court.jpg",
+    "width": 960,
+    "height": 627,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jacques-Louis David",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Serment_du_Jeu_de_paume.jpg"
+  },
+  {
+    "id": "rv-bastille",
+    "src": "photos/rv-bastille.jpg",
+    "width": 960,
+    "height": 730,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Pierre Houël",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille.jpg"
+  },
+  {
+    "id": "rv-declaration",
+    "src": "photos/rv-declaration.jpg",
+    "width": 960,
+    "height": 1317,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Jacques-François Le Barbier",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Barbier_Dichiarazione_dei_diritti_dell%27uomo.jpg"
+  },
+  {
+    "id": "rv-gouges",
+    "src": "photos/rv-gouges.jpg",
+    "width": 960,
+    "height": 1289,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olympe_de_Gouges.jpg"
+  },
+  {
+    "id": "rv-robespierre",
+    "src": "photos/rv-robespierre.jpg",
+    "width": 960,
+    "height": 1187,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Unidentified painter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robespierre.jpg"
+  },
+  {
+    "id": "rv-execution",
+    "src": "photos/rv-execution.jpg",
+    "width": 960,
+    "height": 574,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Isidore Stanislas Helman / After Charles Monnet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Execution_of_Louis_XVI.jpg"
+  },
+  {
+    "id": "rv-brumaire",
+    "src": "photos/rv-brumaire.jpg",
+    "width": 960,
+    "height": 1023,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François Bouchot",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bouchot_-_Le_general_Bonaparte_au_Conseil_des_Cinq-Cents.jpg"
+  }
+]
