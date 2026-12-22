@@ -30,6 +30,8 @@ for (const id of ids)
       await page.addInitScript((l) => localStorage.setItem("lang", l), lang);
       await page.goto(`${base}/#${id}`, { waitUntil: "networkidle" });
       await page.waitForTimeout(800);
+      const title = await page.title();
+      if (!["Inside RAM", "RAMのしくみ"].includes(title)) throw new Error(`${base} serves "${title}", not this course`);
       const report = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src),
