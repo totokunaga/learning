@@ -23,7 +23,7 @@ export const lessons: readonly Lesson[] = [
       },
       choices: [
         { en: "Gold stores bits better than silicon", ja: "金はシリコンよりビットをうまく記憶できるから" },
-        { en: "Gold does not rust, so the contact stays clean and conducts well", ja: "金はさびないので、接点がきれいなまま電気をよく通すから" },
+        { en: "Gold does not oxidize, so the contact stays clean and conducts well", ja: "金は酸化しないので、接点がきれいなまま電気をよく通すから" },
         { en: "Gold makes the stick heavier and harder to pull out", ja: "金でスティックが重くなり、抜けにくくなるから" },
         { en: "Gold keeps the chips cool", ja: "金がチップを冷やすから" },
       ],
@@ -48,7 +48,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "A tiny magnet that points up or down", ja: "上か下を向く小さな磁石" },
         { en: "Electric charge stored in a tiny capacitor", ja: "小さなコンデンサにためた電荷" },
-        { en: "A loop of gates that feeds itself", ja: "自分に信号を戻し続けるゲートのループ" },
+        { en: "A loop of gates whose output goes back into its input", ja: "出力を入力に戻すゲートのループ" },
         { en: "A hole burned into the silicon", ja: "シリコンに焼きつけた穴" },
       ],
       answer: 1,
@@ -61,7 +61,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "refresh",
     title: { en: "Leaks and refresh", ja: "漏れとリフレッシュ" },
-    tagline: { en: "Why DRAM forgets, and how SRAM differs", ja: "DRAMが忘れてしまうわけと、SRAMとの違い" },
+    tagline: { en: "Why DRAM loses its bits, and how SRAM differs", ja: "DRAMのビットが消えてしまうわけと、SRAMとの違い" },
     icon: "💧",
     Body: RefreshLesson,
     quiz: {
@@ -85,7 +85,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "addressing",
     title: { en: "Rows, columns, and the bus", ja: "行、列、そしてバス" },
-    tagline: { en: "How an address finds one cell among billions", ja: "アドレスが何十億ものセルから1つを探し出すしくみ" },
+    tagline: { en: "How a chip uses an address to pick one cell among billions", ja: "チップがアドレスを使って、何十億ものセルから1つを選ぶしくみ" },
     icon: "🗺️",
     Body: AddressingLesson,
     quiz: {
@@ -109,7 +109,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "bytes",
     title: { en: "Bytes and addresses", ja: "バイトとアドレス" },
-    tagline: { en: "How numbers, letters, and text sit in memory", ja: "数、文字、文章がメモリに並ぶしくみ" },
+    tagline: { en: "How numbers and text are stored as bytes", ja: "数や文字がバイトとして記憶されるしくみ" },
     icon: "🔢",
     Body: BytesLesson,
     quiz: {
@@ -149,7 +149,7 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 2,
       explanation: {
-        en: "0x4000 is a virtual address. The operating system gives each program its own page table, and the CPU uses it to turn the virtual address into a physical one. The two writes land in different places in RAM.",
+        en: "0x4000 is a virtual address. The operating system gives each program its own page table, and the CPU uses it to turn the virtual address into a physical one. The two writes go to different places in RAM.",
         ja: "0x4000 は仮想アドレスです。OSはプログラムごとに専用のページテーブルを用意し、CPUはそれを使って仮想アドレスを物理アドレスに変換します。2つの書き込みは、RAMの別々の場所に入ります。",
       },
     },
