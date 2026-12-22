@@ -108,7 +108,7 @@ const VIEWS: readonly View[] = [
     label: { en: "3. Just a switch", ja: "3. ただのスイッチ" },
     caption: {
       en: "This is what it does. Gate 1 closes the switch and current flows. Gate 0 opens it and current stops.",
-      ja: "トランジスタがしていることは、これだけです。ゲートが1ならスイッチが閉じて電流が流れ、ゲートが0ならスイッチが開いて電流が止まります。",
+      ja: "これがトランジスタのしていることです。ゲートが1ならスイッチが閉じて、電流が流れます。ゲートが0ならスイッチが開いて、電流が止まります。",
     },
     Device: SwitchDevice,
   },

@@ -27,15 +27,15 @@ export const MATERIALS: { readonly [K in MaterialId]: K extends SemiconductorId 
       {
         tone: "con",
         text: {
-          en: "Always conducts. The switch cannot stop the current, so copper cannot be a switch.",
+          en: "Copper always conducts. The switch cannot stop the current, so copper cannot be a switch.",
           ja: "いつも電気を通します。スイッチでは電流を止められないので、銅はスイッチになれません。",
         },
       },
       {
         tone: "pro",
         text: {
-          en: "One of the best conductors, so chips use it for their wires.",
-          ja: "電気をとてもよく通すので、チップでは配線に使われます。",
+          en: "Copper is one of the best conductors, so chips use it for their wires.",
+          ja: "電気を最もよく通す材料の一つなので、チップでは配線に使われます。",
         },
       },
     ],
@@ -50,7 +50,7 @@ export const MATERIALS: { readonly [K in MaterialId]: K extends SemiconductorId 
       {
         tone: "con",
         text: {
-          en: "Never conducts. The switch cannot start a current, so glass cannot be a switch.",
+          en: "Glass never conducts. The switch cannot start a current, so glass cannot be a switch.",
           ja: "電気をまったく通しません。スイッチで電流を流せないので、ガラスはスイッチになれません。",
         },
       },
@@ -74,14 +74,14 @@ export const MATERIALS: { readonly [K in MaterialId]: K extends SemiconductorId 
       {
         tone: "pro",
         text: {
-          en: "A semiconductor. The first transistor, built in 1947, was made of germanium.",
-          ja: "半導体です。1947年に作られた最初のトランジスタは、ゲルマニウムでできていました。",
+          en: "Germanium is a semiconductor. The first transistor, built in 1947, was made of germanium.",
+          ja: "ゲルマニウムは半導体です。1947年に作られた最初のトランジスタは、ゲルマニウムでできていました。",
         },
       },
       {
         tone: "con",
         text: {
-          en: "Small band gap, so heat frees many electrons. Hot germanium leaks current even when the switch is OFF.",
+          en: "Its band gap is small, so heat frees many electrons. Hot germanium leaks current even when the switch is OFF.",
           ja: "バンドギャップが小さいので、熱で多くの電子が自由になります。熱くなったゲルマニウムは、スイッチがOFFでも電流が漏れます。",
         },
       },
@@ -105,20 +105,20 @@ export const MATERIALS: { readonly [K in MaterialId]: K extends SemiconductorId 
       {
         tone: "pro",
         text: {
-          en: "Big band gap, so it stays OFF even when hot.",
+          en: "Its band gap is big, so it stays OFF even when hot.",
           ja: "バンドギャップが大きいので、熱くなってもOFFのままです。",
         },
       },
       {
         tone: "con",
         text: {
-          en: "Costs far more than silicon. Its wafers are at most 150 mm across, half the width of silicon's.",
+          en: "It costs far more than silicon. Its wafers are at most 150 mm across, half the width of silicon's.",
           ja: "シリコンよりずっと高価です。ウェハの直径も最大150 mmで、シリコンの半分しかありません。",
         },
       },
       {
         tone: "con",
-        text: { en: "Brittle, so its wafers break easily.", ja: "もろいので、ウェハが割れやすいです。" },
+        text: { en: "It is brittle, so its wafers break easily.", ja: "もろいので、ウェハが割れやすいです。" },
       },
       {
         tone: "con",
@@ -129,12 +129,12 @@ export const MATERIALS: { readonly [K in MaterialId]: K extends SemiconductorId 
       },
       {
         tone: "con",
-        text: { en: "Contains arsenic, which is toxic.", ja: "毒性のあるヒ素を含んでいます。" },
+        text: { en: "It contains arsenic, which is toxic.", ja: "毒性のあるヒ素を含んでいます。" },
       },
       {
         tone: "pro",
         text: {
-          en: "Used today in phone radio chips, infrared LEDs, and solar panels on satellites.",
+          en: "Today it is used in phone radio chips, infrared LEDs, and solar panels on satellites.",
           ja: "今では、スマートフォンの無線用チップ、赤外線LED、人工衛星の太陽電池に使われています。",
         },
       },
@@ -151,28 +151,28 @@ export const MATERIALS: { readonly [K in MaterialId]: K extends SemiconductorId 
       {
         tone: "pro",
         text: {
-          en: "Band gap big enough that it stays OFF even when hot.",
+          en: "Its band gap is big enough that it stays OFF even when hot.",
           ja: "バンドギャップが十分に大きいので、熱くなってもOFFのままです。",
         },
       },
       {
         tone: "pro",
         text: {
-          en: "Heating it in oxygen grows silicon dioxide, an excellent insulator, right on its surface.",
-          ja: "酸素の中で熱すると、表面にそのまま二酸化ケイ素ができます。これはとてもよい絶縁体です。",
+          en: "Heating it in oxygen grows silicon dioxide right on its surface. Silicon dioxide is an excellent insulator.",
+          ja: "酸素の中で熱すると、表面にそのまま二酸化ケイ素ができます。二酸化ケイ素は、すぐれた絶縁体です。",
         },
       },
       {
         tone: "pro",
         text: {
-          en: "Cheap and plentiful. It makes up about 28% of Earth's crust, and it comes from sand.",
+          en: "It is cheap and plentiful. It makes up about 28% of Earth's crust, and it comes from sand.",
           ja: "安くてたくさんあります。地殻の重さの約28%をしめ、砂から取り出せます。",
         },
       },
       {
         tone: "pro",
         text: {
-          en: "Grows into huge, nearly perfect single crystals 30 cm across.",
+          en: "It grows into huge, nearly perfect single crystals 30 cm across.",
           ja: "直径30 cmもある、ほぼ完璧な巨大な単結晶に育てられます。",
         },
       },

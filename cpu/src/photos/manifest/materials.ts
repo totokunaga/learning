@@ -23,7 +23,7 @@ export const photos = [
     id: "blank-wafers",
     file: "File:Siliziumwafer.JPG",
     alt: { en: "Two round, blank silicon wafers of different sizes on a marbled surface, the larger one reflecting the room", ja: "大理石模様の台に置かれた、大きさの違う2枚の何も描かれていない丸いシリコンウェハ。大きいほうに部屋が映っている" },
-    caption: { en: "This is the real version of step 4, two polished wafers with nothing printed on them yet. The larger one is so smooth that it reflects the room like a dark mirror.", ja: "ステップ4の本物、まだ何も焼き付けられていない、磨いた2枚のウェハです。大きいほうはとてもなめらかなので、黒い鏡のように部屋が映っています。" },
+    caption: { en: "This is the real version of step 4, two polished wafers with nothing printed on them yet. The larger one is so smooth that it reflects the room like a dark mirror.", ja: "ステップ4の本物、まだ何も焼き付けられていない、磨いた2枚のウェハです。大きいほうは表面がなめらかなので、黒い鏡のように部屋が映っています。" },
   },
   {
     id: "photomask",
@@ -95,7 +95,7 @@ export const photos = [
     id: "first-transistor",
     file: "File:The First Transistor ever made, built in 1947 - Bell Labs.jpg",
     alt: { en: "A small device of clear plastic, gold foil and wires on a lit display stand", ja: "照明つきの展示台に置かれた、透明なプラスチック、金箔、配線でできた小さな装置" },
-    caption: { en: "This is the first transistor, built by hand at Bell Labs in 1947. It was made of germanium instead of silicon, but a small signal still controlled a bigger current.", ja: "1947年にベル研究所で手作りされた、世界で最初のトランジスタです。シリコンではなくゲルマニウムでできていましたが、小さな信号で大きな電流を操るしくみは同じです。" },
+    caption: { en: "This is the first transistor, built by hand at Bell Labs in 1947. It was made of germanium instead of silicon, but a small signal still controlled a bigger current.", ja: "1947年にベル研究所で手作りされた、世界で最初のトランジスタです。シリコンではなくゲルマニウムでできていましたが、それでも小さな信号で大きな電流を制御できました。" },
   },
   {
     id: "discrete-transistors",
@@ -113,7 +113,7 @@ export const photos = [
     id: "oscilloscope-square-wave",
     file: "File:TDS1002.JPG",
     alt: { en: "A Tektronix oscilloscope whose screen shows a square wave, a line that jumps between a low level and a high level", ja: "画面に方形波が映っているTektronixのオシロスコープ。方形波は、低いレベルと高いレベルの間を行き来する線" },
-    caption: { en: "An oscilloscope draws a voltage as it changes over time, like the wave in the drawing above. This one shows a square wave, a voltage that jumps between a low level and a high level.", ja: "オシロスコープは、時間とともに変わる電圧を、上の図の波のように描き出す装置です。この画面に映っているのは方形波で、低いレベルと高いレベルの間を飛び移る電圧です。" },
+    caption: { en: "An oscilloscope draws a voltage as it changes over time, like the wave in the drawing above. This one shows a square wave, a voltage that jumps between a low level and a high level.", ja: "オシロスコープは、時間とともに変わる電圧を、上の図の波のように描き出す装置です。この画面に映っているのは方形波で、低いレベルと高いレベルの間で切りかわる電圧です。" },
   },
   {
     id: "crystal-oscillator",
@@ -131,7 +131,7 @@ export const photos = [
     id: "gaas-wafer",
     file: 'File:Gallium Arsenide (GaAs) 2" wafer.jpg',
     alt: { en: "A round, mirror-polished gallium arsenide wafer on light gray cloth, with dark purple folds of fabric reflected in its surface", ja: "明るい灰色の布の上に置かれた、鏡のように磨かれた丸いガリウムヒ素のウェハ。表面に暗い紫色の布のしわが映っている" },
-    caption: { en: "This is a gallium arsenide wafer 2 inches, about 5 cm, across. Its surface is polished like a mirror, so the dark purple folds are a reflection of fabric, not a stain. Silicon wafers in chip factories are 30 cm across.", ja: "直径2インチ（約5 cm）のガリウムヒ素のウェハです。表面が鏡のように磨かれているので、暗い紫色のしわは布が映ったもので、汚れではありません。チップ工場のシリコンウェハは直径30 cmです。" },
+    caption: { en: "This gallium arsenide wafer is 2 inches, or about 5 cm, across. Its surface is polished like a mirror, so the dark purple folds are a reflection of fabric, not a stain. Silicon wafers in chip factories are 30 cm across.", ja: "直径2インチ（約5 cm）のガリウムヒ素のウェハです。表面が鏡のように磨かれているので、暗い紫色のしわは布が映ったもので、汚れではありません。チップ工場のシリコンウェハは直径30 cmです。" },
   },
   {
     id: "germanium-transistors",
@@ -143,12 +143,12 @@ export const photos = [
     id: "die-wiring",
     file: "File:M68HC05P1 Metal Layer 2 (50350458963).jpg",
     alt: { en: "Microscope close-up of a chip, with raised light gold wires running sideways over darker orange-brown lines on a lower level", ja: "チップを顕微鏡で拡大した写真。盛り上がった明るい金色の配線が横に走り、その下の層には暗いオレンジ茶色の線がある" },
-    caption: { en: "This is a microscope close-up of an older Motorola microcontroller chip. The raised metal wires on top run over a lower level of lines, and each small round dot is where a wire connects down to the level below. A modern CPU stacks more than ten levels of wires like these.", ja: "古いモトローラ製マイコンのチップを、顕微鏡で拡大した写真です。上の盛り上がった金属の配線が、下の層の線の上を通っています。小さな丸い点は、配線が下の層とつながっている場所です。最新のCPUでは、このような配線が10層以上も積み重なっています。" },
+    caption: { en: "This is a microscope close-up of an older Motorola microcontroller chip. The raised metal wires on top run over a lower level of lines. Each small round dot is where a wire connects down to the level below. A modern CPU stacks more than ten levels of wires like these.", ja: "古いモトローラ製マイコンのチップを、顕微鏡で拡大した写真です。上の盛り上がった金属の配線が、下の層の線の上を通っています。小さな丸い点は、配線が下の層とつながっている場所です。最新のCPUでは、このような配線が10層以上も積み重なっています。" },
   },
   {
     id: "copper-cable",
     file: "File:Kupferlitze.jpg",
     alt: { en: "A red plastic-covered cable with its end stripped, showing a fan of thin, shiny copper strands", ja: "先の被覆をはがした赤いビニールの電線。細く光る銅の線が扇のように広がっている" },
-    caption: { en: "This is an ordinary copper cable with its end stripped. Plastic insulation wraps the copper strands so the current stays inside. A chip does the same job on a tiny scale, with silicon dioxide around its copper wires.", ja: "先の被覆をはがした、ふつうの銅の電線です。プラスチックの絶縁体が銅の線を包んでいるので、電流は中にとどまります。チップも、銅の配線のまわりを二酸化ケイ素で包んで、とても小さなスケールで同じことをしています。" },
+    caption: { en: "This is an ordinary copper cable with its end stripped. Plastic insulation wraps the copper strands so the current stays inside. A chip does the same job on a tiny scale, with silicon dioxide around its copper wires.", ja: "先の被覆をはがした、ふつうの銅の電線です。プラスチックの絶縁体が銅の線を包んでいるので、電流は中にとどまります。チップも、銅の配線のまわりを二酸化ケイ素で包んで、同じことをずっと小さな規模で行っています。" },
   },
 ] as const satisfies readonly PhotoSpec[];

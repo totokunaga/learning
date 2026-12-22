@@ -2,7 +2,7 @@
 
 Nine animated lessons that teach CS 101 students how a CPU works. The first lesson covers what a chip is made of, and the last covers how one chip runs many programs. Each lesson ends with a quiz question. Every lesson is in English and Japanese, and the switch at the top of the sidebar changes the language.
 
-1. From sand to silicon: fabrication, the crystal lattice, doping
+1. From sand to silicon: why chips use silicon, fabrication, doping, and the three parts of a chip (transistors, insulation, copper wiring)
 2. The transistor: a MOSFET you can switch on with a gate voltage
 3. Electric signals and the clock: noise margins, a pulse on a wire, the clock
 4. Logic gates: switches in series and parallel, a gate playground

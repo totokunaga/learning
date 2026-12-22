@@ -91,7 +91,7 @@ export default function SiliconLesson() {
         <MaterialPicker />
       </Stage>
       <p>
-        <T en="Silicon wins for four reasons." ja="シリコンが選ばれる理由は4つあります。" />
+        <T en="CPUs use silicon for four reasons." ja="CPUにシリコンが使われる理由は4つあります。" />
       </p>
       <ol>
         <li>
@@ -119,14 +119,14 @@ export default function SiliconLesson() {
             en={
               <>
                 <strong>It grows its own insulator.</strong> Heating silicon in oxygen grows a layer of silicon dioxide
-                right on its surface, and silicon dioxide is an excellent insulator. Germanium's oxide dissolves in
-                water, so it cannot do the same job.
+                right on its surface. Silicon dioxide is an excellent insulator. Germanium's oxide dissolves in water,
+                so it cannot do the same job.
               </>
             }
             ja={
               <>
                 <strong>自分で絶縁体を作れる。</strong>
-                シリコンを酸素の中で熱すると、表面にそのまま二酸化ケイ素の層ができます。二酸化ケイ素は、とてもよい絶縁体です。ゲルマニウムの酸化物は水に溶けてしまうので、同じ役目を果たせません。
+                シリコンを酸素の中で熱すると、表面にそのまま二酸化ケイ素の層ができます。二酸化ケイ素は、すぐれた絶縁体です。ゲルマニウムの酸化物は水に溶けてしまうので、同じ役目を果たせません。
               </>
             }
           />
@@ -135,13 +135,13 @@ export default function SiliconLesson() {
           <T
             en={
               <>
-                <strong>It is everywhere.</strong> Silicon makes up about 28% of Earth's crust by mass, and we get it
+                <strong>It is plentiful.</strong> Silicon makes up about 28% of Earth's crust by mass, and we get it
                 from ordinary sand.
               </>
             }
             ja={
               <>
-                <strong>どこにでもある。</strong>
+                <strong>たくさんある。</strong>
                 シリコンは地殻の重さの約28%をしめていて、ふつうの砂から取り出せます。
               </>
             }
@@ -177,7 +177,7 @@ export default function SiliconLesson() {
             }
             ja={
               <>
-                最初のトランジスタは1947年にベル研究所で作られ、ゲルマニウムでできていました。ゲルマニウムは1950年代の終わりまで、トランジスタの主な材料でした。1960年代に入ると、シリコンが取って代わりました。ゲルマニウムのトランジスタは熱くなるとうまく動かなくなりますが、シリコンは自分を守る酸化膜を作れるからです。
+                最初のトランジスタは1947年にベル研究所で作られ、ゲルマニウムでできていました。ゲルマニウムは1950年代の終わりまで、トランジスタの主な材料でした。1960年代に入ると、シリコンが取って代わりました。ゲルマニウムのトランジスタは、熱くなるとうまく動かなくなるからです。また、シリコンは自分を守る酸化膜を作れます。
               </>
             }
           />
@@ -237,7 +237,7 @@ export default function SiliconLesson() {
           }
           ja={
             <>
-              ウェハをうんと拡大すると、原子が規則正しいマス目のようにくり返し並んでいます。これを結晶格子と呼びます。シリコン原子は、いちばん外側に4個の電子を持っています。これを価電子と呼び、原子が隣の原子とつながるために使う電子です。シリコン原子はそれぞれ隣の4個の原子と電子を共有するので、すべての電子が結合の中に閉じこめられます。
+              ウェハをうんと拡大すると、原子が規則正しいマス目のようにくり返し並んでいます。これを結晶格子と呼びます。シリコン原子は、いちばん外側に4個の電子を持っています。これを価電子と呼びます。価電子は、原子が隣の原子とつながるために使う電子です。シリコン原子はそれぞれ隣の4個の原子と電子を共有するので、すべての電子が結合の中に閉じこめられます。
             </>
           }
         />
@@ -355,8 +355,8 @@ export default function SiliconLesson() {
           <T
             en={
               <>
-                <strong>Transistors.</strong> The switches, made of doped silicon at the very bottom. A modern CPU has
-                billions of them. <a href="#transistor">Lesson 2</a> shows how one works.
+                <strong>Transistors.</strong> These are the switches, made of doped silicon in the bottom layer. A modern
+                CPU has billions of them. <a href="#transistor">Lesson 2</a> shows how one works.
               </>
             }
             ja={
@@ -373,14 +373,14 @@ export default function SiliconLesson() {
             en={
               <>
                 <strong>Insulation.</strong> Silicon dioxide and newer "low-k" materials fill the space between all the
-                other parts. Insulation keeps neighboring wires and transistors apart, and a very thin insulating layer
-                sits under each transistor's gate.
+                other parts. Insulation keeps neighboring wires and transistors apart. A thin insulating layer also sits
+                under each transistor's gate.
               </>
             }
             ja={
               <>
                 <strong>絶縁膜。</strong>
-                二酸化ケイ素や、新しい「low-k材料」が、ほかの部品のすきまをうめています。絶縁膜は、隣り合う配線やトランジスタどうしを離しておきます。また、それぞれのトランジスタのゲートの下にも、とても薄い絶縁膜があります。
+                二酸化ケイ素や、新しい「low-k材料」が、ほかの部品のすきまをうめています。絶縁膜は、隣り合う配線やトランジスタどうしを離しておきます。また、それぞれのトランジスタのゲートの下にも、薄い絶縁膜があります。
               </>
             }
           />

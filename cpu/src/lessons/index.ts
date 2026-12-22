@@ -198,7 +198,7 @@ export const lessons: readonly Lesson[] = [
       answer: 1,
       explanation: {
         en: "Each instruction still takes 4 cycles. Once the pipeline is full, one instruction finishes every cycle, the same way a laundry line finishes one load per step.",
-        ja: "1つの命令にかかるのは変わらず4サイクルです。でもパイプラインが埋まると、洗濯の流れ作業が1ステップごとに1回分仕上がるのと同じように、毎サイクル1つの命令が完了します。",
+        ja: "1つの命令にかかるのは変わらず4サイクルです。でもパイプラインが埋まると、毎サイクル1つの命令が完了します。洗濯の流れ作業で、1ステップごとに1回分が仕上がるのと同じです。",
       },
     },
   },

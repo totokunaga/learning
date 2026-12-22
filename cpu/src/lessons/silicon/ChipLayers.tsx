@@ -16,8 +16,8 @@ const LAYERS: readonly Layer[] = [
     kind: "transistors",
     name: { en: "Transistors", ja: "トランジスタ" },
     material: {
-      en: "Doped silicon. Each gate sits on a very thin insulating layer.",
-      ja: "ドーピングしたシリコンです。それぞれのゲートは、とても薄い絶縁膜の上にのっています。",
+      en: "Doped silicon. Each gate sits on a thin insulating layer.",
+      ja: "ドーピングしたシリコンです。それぞれのゲートは、薄い絶縁膜の上にのっています。",
     },
     why: {
       en: "These are the switches. Every logic gate, adder, and register later in this course is built from them. Lesson 2 shows how one switches.",
@@ -29,16 +29,16 @@ const LAYERS: readonly Layer[] = [
     name: { en: "Contacts", ja: "コンタクト" },
     material: { en: "Tungsten", ja: "タングステン" },
     why: {
-      en: "Short vertical plugs that connect each transistor to the first layer of wires. Tungsten fills very narrow holes well, and it keeps copper away from the silicon. Copper atoms that reach the silicon would ruin the transistors.",
-      ja: "トランジスタと1層目の配線をつなぐ、短い縦の柱です。タングステンは、とても細い穴をきれいにうめられます。また、銅をシリコンから遠ざけておけます。銅の原子がシリコンに入りこむと、トランジスタがだめになってしまうからです。",
+      en: "These short vertical plugs connect each transistor to the first layer of wires. Tungsten fills narrow holes without leaving gaps, and it keeps copper away from the silicon. Copper atoms that reach the silicon would ruin the transistors.",
+      ja: "トランジスタと1層目の配線をつなぐ、短い縦の柱です。タングステンは、細い穴をすきまなくうめられます。また、銅をシリコンから遠ざけておけます。銅の原子がシリコンに入りこむと、トランジスタがだめになってしまうからです。",
     },
   },
   {
     kind: "wires",
     name: { en: "Thin bottom wires", ja: "下の層の細い配線" },
     material: {
-      en: "Copper, wrapped in a thin barrier that keeps copper atoms from escaping",
-      ja: "銅です。銅の原子が外へ逃げ出さないように、薄いバリア膜で包まれています。",
+      en: "Copper, wrapped in a thin barrier that keeps copper atoms from leaving the wire",
+      ja: "銅です。銅の原子が配線の外へ出ていかないように、薄いバリア膜で包まれています。",
     },
     why: {
       en: "These connect neighboring transistors into logic gates. They are the narrowest wires on the chip. On the newest chips they are less than 20 nanometers wide.",
@@ -55,7 +55,7 @@ const LAYERS: readonly Layer[] = [
     name: { en: "Middle wires", ja: "中間の層の配線" },
     material: { en: "Copper", ja: "銅" },
     why: {
-      en: "Wider wires that connect circuits in one region of the chip, such as an adder to a register. Small copper posts called vias link each layer to the next.",
+      en: "These wider wires connect circuits in one region of the chip, such as an adder to a register. Small copper posts called vias link each layer to the next.",
       ja: "もう少し太い配線で、加算器とレジスタのように、チップの一部の区域にある回路どうしをつなぎます。ビアと呼ばれる小さな銅の柱が、上下の層をつないでいます。",
     },
     levels: [
@@ -71,7 +71,7 @@ const LAYERS: readonly Layer[] = [
       ja: "銅です。下の層の配線よりずっと太く、厚くなっています。",
     },
     why: {
-      en: "Long wires that carry power, the clock signal, and data across the whole chip. A thicker wire has less resistance, so a signal can travel far without slowing down much.",
+      en: "These long wires carry power, the clock signal, and data across the whole chip. A thicker wire has less resistance, so a signal can travel far without slowing down much.",
       ja: "電源、クロック信号、データを、チップ全体に運ぶ長い配線です。太い配線ほど抵抗が小さいので、信号は遠くまで、あまり遅くならずに届きます。",
     },
     levels: [
