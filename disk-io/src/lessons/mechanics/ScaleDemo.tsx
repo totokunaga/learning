@@ -14,12 +14,12 @@ const roughly = (x: number) => Number(x.toPrecision(2)).toLocaleString("en-US");
 
 const STEP_TEXT: Record<ScaleId, Bi> = {
   hair: {
-    en: `A human hair is about 70 µm thick, ${roughly(timesGap(70_000))} times the gap under the head. At this zoom the gap is far too thin to draw, so the head seems to sit right on the platter.`,
-    ja: `人の髪の毛の太さは約 70 µm で、ヘッドの下のすき間の${roughly(timesGap(70_000))}倍です。この倍率では、すき間は細すぎて描けません。ヘッドがプラッタの上に乗っているように見えます。`,
+    en: `A human hair is about 70 µm thick, ${roughly(timesGap(70_000))} times the gap under the head. At this zoom the gap is thinner than one pixel, so the head seems to sit on the platter.`,
+    ja: `人の髪の毛の太さは約 70 µm で、ヘッドの下のすき間の${roughly(timesGap(70_000))}倍です。この倍率では、すき間は1ピクセルより細いので、ヘッドがプラッタの上に乗っているように見えます。`,
   },
   bloodCell: {
-    en: `A red blood cell is about 7 µm across, ${roughly(timesGap(7_000))} times the gap. The hair is now a wall off to the left.`,
-    ja: `赤血球の直径は約 7 µm で、すき間の${roughly(timesGap(7_000))}倍です。髪の毛は、左側の大きな壁になりました。`,
+    en: `A red blood cell is about 7 µm across, ${roughly(timesGap(7_000))} times the gap. The hair is now too big to fit, so only its edge shows at the top left.`,
+    ja: `赤血球の直径は約 7 µm で、すき間の${roughly(timesGap(7_000))}倍です。髪の毛は大きすぎて入りきらず、左上にふちだけが見えています。`,
   },
   smoke: {
     en: `A smoke particle can be about 250 nm across, ${roughly(timesGap(250))} times the gap. The gap finally shows up as a thin dark line under the head.`,

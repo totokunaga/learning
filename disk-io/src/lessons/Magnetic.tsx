@@ -20,13 +20,13 @@ export default function MagneticLesson() {
           en={
             <>
               The cobalt alloy film on a platter is a magnet that can be set one small region at a time. A write head sets
-              each region to point one of two ways. Later, a read head senses which way the regions point. This lesson
-              follows one byte onto a track and back.
+              each region to point one of two ways. Later, a read head senses which way the regions point. In this lesson
+              you write one byte onto a track and read it back.
             </>
           }
           ja={
             <>
-              プラッタの表面のコバルト合金の膜は、小さな領域ごとに向きを決められる磁石です。書き込みヘッドが、それぞれの領域を2つの向きのどちらかにそろえます。あとで読み出しヘッドが、どの領域がどちらを向いているかを感じとります。このレッスンでは、1バイトのデータがトラックに書かれ、読み出されるまでを追いかけます。
+              プラッタの表面のコバルト合金の膜は、小さな領域ごとに向きを決められる磁石です。書き込みヘッドが、それぞれの領域を2つの向きのどちらかにそろえます。あとで読み出しヘッドが、どの領域がどちらを向いているかを感じとります。このレッスンでは、1バイトのデータをトラックに書き込んで、読み出します。
             </>
           }
         />
@@ -125,12 +125,12 @@ export default function MagneticLesson() {
             <>
               The read head is a separate sensor on the same slider, right next to the write head. Its electrical
               resistance changes with the magnetic field under it. Where the regions flip direction, the field changes
-              sharply, and the drive's read circuit turns each sharp change into a <strong>pulse</strong>.
+              sharply. The drive's read circuit turns each sharp change into a <strong>pulse</strong>.
             </>
           }
           ja={
             <>
-              読み出しヘッドは、書き込みヘッドのすぐとなり、同じスライダの上にある別のセンサーです。その電気抵抗は、真下の磁界によって変わります。領域の向きが反転するところでは磁界が急に変わるので、ドライブの読み出し回路は、その急な変化を
+              読み出しヘッドは、書き込みヘッドのすぐとなり、同じスライダの上にある別のセンサーです。その電気抵抗は、真下の磁界によって変わります。領域の向きが反転するところでは、磁界が急に変わります。ドライブの読み出し回路は、その急な変化を
               <strong>パルス</strong>（一瞬だけの信号）に変えます。
             </>
           }

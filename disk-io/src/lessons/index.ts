@@ -23,13 +23,13 @@ export const lessons: readonly Lesson[] = [
       },
       choices: [
         { en: "Inside the aluminum or glass itself", ja: "アルミニウムやガラスそのものの中" },
-        { en: "In a thin magnetic coating on the surface", ja: "表面をおおう、薄い磁性の膜の中" },
+        { en: "In a thin magnetic film on the surface", ja: "表面をおおう、薄い磁性の膜の中" },
         { en: "In tiny holes punched through the disk", ja: "円盤にあけた小さな穴" },
         { en: "In a flash chip glued to the center", ja: "中心に貼りつけたフラッシュチップ" },
       ],
       answer: 1,
       explanation: {
-        en: "The aluminum or glass gives the platter a flat, stiff base. The bits live in a cobalt alloy coating only tens of nanometers thick, sputtered onto each side and covered with a carbon layer that protects it.",
+        en: "The aluminum or glass gives the platter a flat, stiff base. The bits sit in a cobalt alloy magnetic film only tens of nanometers thick, sputtered onto each side and covered with a carbon layer that protects it.",
         ja: "アルミニウムやガラスは、平らで曲がらない土台です。ビットがあるのは、両面に吹きつけたコバルト合金の膜の中です。厚さは数十ナノメートルしかなく、上を炭素の保護膜がおおっています。",
       },
     },
@@ -53,7 +53,7 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "The write head flips the magnetic direction of small regions of the coating. Once flipped, a region stays that way until a strong field flips it again. Nothing has to hold it in place, so the bits survive without power.",
+        en: "The write head flips the magnetic direction of small regions of the magnetic film. Once flipped, a region stays that way until a strong field flips it again. Nothing has to hold it in place, so the bits survive without power.",
         ja: "書き込みヘッドは、膜の小さな領域の磁化の向きを反転させます。一度反転した領域は、強い磁界でまた反転させるまで、その向きのままです。押さえておくものが何もいらないので、電源がなくてもビットは残ります。",
       },
     },
@@ -125,7 +125,7 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "A page can only be written after it is erased, and the chip erases a whole block of hundreds or thousands of pages at once. Erasing a block for every small change would be slow and would wear the cells out. So the SSD writes the new version somewhere empty and erases blocks later.",
+        en: "A page can only be written after it is erased. The chip erases a whole block of hundreds or thousands of pages at once. Erasing a block for every small change would be slow and would wear the cells out. So the SSD writes the new version somewhere empty and erases blocks later.",
         ja: "ページは、消去したあとでなければ書き込めません。そしてチップは、数百から数千のページが集まったブロックを丸ごと一度に消去します。小さな変更のたびにブロックを消去すると、遅いうえにセルがすり減ります。そこでSSDは、新しい内容を空いている場所に書き、ブロックの消去はあとでまとめて行います。",
       },
     },
@@ -205,7 +205,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "speed",
     title: { en: "Fast and slow", ja: "速いドライブ、遅いドライブ" },
-    tagline: { en: "Random and sequential reads on an HDD and an SSD", ja: "HDDとSSDでのランダム読み出しとシーケンシャル読み出し" },
+    tagline: { en: "Scattered and in-order reads on an HDD and an SSD", ja: "HDDとSSDで、ばらばらに読むときと順番に読むとき" },
     icon: "🏁",
     Body: SpeedLesson,
     quiz: {
@@ -221,8 +221,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "Each scattered read costs an HDD a seek and half a turn on average, often more than 10 ms. An SSD finds any page electronically in tens of microseconds and reads many chips at once. For one long file read in order, the gap is much smaller.",
-        ja: "散らばった読み出しのたびに、HDDはシークと平均半回転を待つので、10 ms 以上かかることもよくあります。SSDはどのページでも電気的に数十マイクロ秒で見つけ、何枚ものチップを同時に読みます。1つの長いファイルを順番に読むときは、その差はずっと小さくなります。",
+        en: "Each scattered read costs an HDD a seek and half a turn on average, often more than 10 ms. An SSD finds any page electronically in tens of microseconds and reads many chips at once. For one long file read in order, the gap shrinks to tens of times.",
+        ja: "散らばった読み出しのたびに、HDDはシークと平均半回転を待つので、10 ms 以上かかることもよくあります。SSDはどのページでも電気的に数十マイクロ秒で見つけ、何枚ものチップを同時に読みます。1つの長いファイルを順番に読むときは、その差は数十倍にまで縮まります。",
       },
     },
   },

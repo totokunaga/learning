@@ -28,7 +28,7 @@ type Read = { readonly req: Request; readonly access: Access; readonly startMs: 
 const PHASE_TEXT: Record<Phase, (track: number) => Bi> = {
   seek: (track) => ({ en: `Seeking. The arm swings to track ${track + 1}.`, ja: `シーク中です。アームがトラック${track + 1}へ振れています。` }),
   rotate: () => ({ en: "Waiting. The head is on the track, and the sector is still coming around.", ja: "回転待ちです。ヘッドはトラックの上にあり、セクタが回ってくるのを待っています。" }),
-  transfer: () => ({ en: "Reading the 4 KB block as it passes under the head.", ja: "ヘッドの下を通る 4 KB のブロックを読んでいます。" }),
+  transfer: () => ({ en: "Reading the 4 KB sector as it passes under the head.", ja: "ヘッドの下を通る 4 KB のセクタを読んでいます。" }),
   done: () => ({ en: "Done. Pick another sector.", ja: "読み終わりました。別のセクタを選んでみましょう。" }),
 };
 

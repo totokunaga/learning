@@ -37,7 +37,7 @@ export function WriteDemo({ written, onWrite, initialDraft }: { written: readonl
   const field = headX === null ? undefined : after[Math.min(after.length - 1, Math.floor(headX))];
   const status =
     headX !== null
-      ? { en: "Writing. The head sets each region to the direction of its current.", ja: "書き込み中です。ヘッドは、それぞれの領域を電流の向きに合わせて磁化します。" }
+      ? { en: "Writing. The head magnetizes each region in the direction of the current in its coil.", ja: "書き込み中です。ヘッドは、コイルに流れる電流の向きに合わせて、それぞれの領域を磁化します。" }
       : same
         ? { en: "The track holds these bits. Each 1 is a flip in direction, and each 0 is no flip.", ja: "トラックにはこのビットが記録されています。1は向きの反転、0は反転なしです。" }
         : { en: "Your bits differ from the track. Press Write to record them.", ja: "選んだビットはトラックとちがいます。「書き込む」を押して記録しましょう。" };

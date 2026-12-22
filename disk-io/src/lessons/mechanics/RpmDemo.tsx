@@ -95,7 +95,7 @@ export function RpmDemo() {
               <T en="Read a random sector" ja="ランダムなセクタを読む" />
             </button>
             <button type="button" className="btn" onClick={readMany}>
-              <T en="Read 50 more at once" ja="一度に50個読む" />
+              <T en="Read 50 more at once" ja="さらに50個を一度に読む" />
             </button>
           </div>
           <p className="mech-status" aria-live="polite">

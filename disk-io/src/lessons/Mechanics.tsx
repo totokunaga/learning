@@ -15,8 +15,8 @@ export default function MechanicsLesson() {
           en={
             <>
               An HDD can only read the bits that are under its head. To reach any other spot, it has to move the head and
-              then wait for the platter to turn. This lesson times those two waits and shows how close the head flies to
-              the spinning platter.
+              then wait for the platter to turn. In this lesson you time those two waits and see how close the head flies
+              to the spinning platter.
             </>
           }
           ja={
@@ -55,7 +55,7 @@ export default function MechanicsLesson() {
             <>
               Reading one sector takes three steps. First the arm swings the head to the right track. This is the{" "}
               <strong>seek</strong>. Then the head waits for the sector to come around under it. This is the{" "}
-              <strong>rotational latency</strong>. Last, the data passes under the head and is read. This is the{" "}
+              <strong>rotational latency</strong>. Last, the head reads the data as it passes underneath. This is the{" "}
               <strong>transfer time</strong>.
             </>
           }
@@ -83,14 +83,14 @@ export default function MechanicsLesson() {
           en={
             <>
               The timer uses numbers from a typical desktop drive. A seek to the next track takes under 1 ms, and an
-              average seek takes about 9 ms. Reading 4 KB takes only a few hundredths of a millisecond. Almost all of the
-              time goes to moving and waiting, not to reading.
+              average seek takes about 9 ms. Reading 4 KB takes about 0.03 ms. In an average read, more than 99% of the
+              time goes to moving and waiting.
             </>
           }
           ja={
             <>
               タイマーは、ふつうのデスクトップ用ドライブの数値を使っています。となりのトラックへのシークは 1 ms
-              未満、平均的なシークは約 9 ms です。4 KB を読むのにかかるのは、100分の数ミリ秒だけです。時間のほとんどは、読むことではなく、動くことと待つことに使われています。
+              未満、平均的なシークは約 9 ms です。4 KB を読むのにかかるのは、約 0.03 ms です。平均的な読み出しでは、時間の99%以上が、動くことと待つことに使われます。
             </>
           }
         />
@@ -112,8 +112,8 @@ export default function MechanicsLesson() {
         <T
           en={
             <>
-              Once the head is on the track, the sector could be anywhere around it. Sometimes it arrives right away, and
-              sometimes it has just gone past and the head waits almost a full turn. On average the head waits half a
+              Once the head is on the track, the sector could be anywhere around it. Sometimes it arrives right away.
+              Sometimes it has just gone past, and the head waits almost a full turn. On average the head waits half a
               turn. Most PC drives spin at 5400 or 7200 RPM, and fast server drives spin at up to 15000 RPM.
             </>
           }

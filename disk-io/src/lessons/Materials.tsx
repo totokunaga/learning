@@ -16,8 +16,8 @@ export default function MaterialsLesson() {
             <>
               A disk drive keeps your files while the computer is off. Most computers today use one of two kinds. A{" "}
               <strong>hard disk drive</strong> (HDD) stores bits as tiny magnets on spinning disks. A{" "}
-              <strong>solid-state drive</strong> (SSD) stores them as electrons trapped in silicon chips. This lesson
-              opens both and looks at what each part is made of.
+              <strong>solid-state drive</strong> (SSD) stores them as electrons trapped in silicon chips. In this lesson
+              you open both and see what each part is made of.
             </>
           }
           ja={
@@ -59,15 +59,15 @@ export default function MaterialsLesson() {
         <T
           en={
             <>
-              The aluminum or glass of the platter only gives it a flat, stiff base. The bits live in a cobalt alloy film
-              10 to 20 nm thick on each side, under a carbon layer that protects it. That film is thousands of times
-              thinner than a sheet of paper.
+              The aluminum or glass of the platter only gives it a flat, stiff base. The bits are in a cobalt alloy film
+              10 to 20 nm thick on each side, under a carbon layer that protects it. A sheet of paper is about 0.1 mm
+              thick, which is 5,000 to 10,000 times as thick as the film.
             </>
           }
           ja={
             <>
               プラッタのアルミニウムやガラスは、平らで曲がらない土台になるだけです。ビットがあるのは、両面にある厚さ10〜20
-              nmのコバルト合金の膜の中で、その上を炭素の保護膜がおおっています。この膜は、紙1枚より何千倍も薄いのです。
+              nmのコバルト合金の膜の中で、その上を炭素の保護膜がおおっています。紙1枚の厚さは約 0.1 mm で、この膜の5,000〜10,000倍です。
             </>
           }
         />
@@ -86,13 +86,13 @@ export default function MaterialsLesson() {
           <T
             en={
               <>
-                The head and the platter are not supposed to touch while the drive runs. The spinning platter drags a
+                The head does not touch the platter while the drive runs. The spinning platter drags a
                 thin layer of air along with it, and the slider rides on that air. Lesson 3 shows how thin the gap is.
               </>
             }
             ja={
               <>
-                ドライブが動いている間、ヘッドとプラッタはふれないようにできています。回るプラッタは表面の空気を引きずって動かし、スライダはその空気の上に乗っているのです。そのすき間がどれほどせまいかは、レッスン3で見ます。
+                ドライブが動いている間、ヘッドはプラッタにふれません。回るプラッタは表面の空気を引きずって動かし、スライダはその空気の上に乗っているのです。そのすき間がどれほどせまいかは、レッスン3で見ます。
               </>
             }
           />
@@ -107,10 +107,10 @@ export default function MaterialsLesson() {
         <T
           en={
             <>
-              Open an SSD and you find no moving parts at all, only a circuit board covered in chips. A common shape
-              today is <strong>M.2</strong>, a bare board 22 mm wide that plugs straight into the motherboard. Most of the
-              board is <strong>NAND flash</strong> packages, which hold the bits. A <strong>controller</strong> chip runs
-              the whole drive, and many SSDs add a DRAM chip that helps it remember where each piece of data is.
+              Open an SSD and you find no moving parts, only a circuit board covered in chips. A common shape today is{" "}
+              <strong>M.2</strong>, a bare board 22 mm wide that plugs straight into the motherboard. Most of the board
+              is <strong>NAND flash</strong> packages, which hold the bits. A <strong>controller</strong> chip runs the
+              whole drive. Many SSDs also have a DRAM chip that holds a mapping table of where each piece of data is.
             </>
           }
           ja={
@@ -119,7 +119,7 @@ export default function MaterialsLesson() {
               <strong>M.2</strong>
               で、幅22 mmのむき出しの基板を、マザーボードに直接差しこみます。基板の大部分をしめるのが、ビットを持つ
               <strong>NANDフラッシュ</strong>のパッケージです。<strong>コントローラ</strong>
-              のチップがドライブ全体を動かし、多くのSSDには、どのデータがどこにあるかを覚えておくためのDRAMのチップもついています。
+              のチップがドライブ全体を動かします。多くのSSDには、どのデータがどこにあるかをまとめた対応表を置く、DRAMのチップもついています。
             </>
           }
         />
@@ -144,12 +144,13 @@ export default function MaterialsLesson() {
             <>
               Both drives keep data with the power off, but for different physical reasons. An HDD uses magnetism, so it
               needs moving parts to bring a head to the right spot on the platter. An SSD uses electric charge, so it can
-              reach any cell through wires. That one difference explains most of the ways the two drives behave.
+              reach any cell through wires. The moving parts make an HDD slower than an SSD and easier to damage with a
+              bump.
             </>
           }
           ja={
             <>
-              どちらのドライブも電源なしでデータを持ち続けますが、その物理的なしくみはちがいます。HDDは磁気を使うので、プラッタの目的の場所までヘッドを運ぶ、動く部品が必要です。SSDは電気の電荷を使うので、配線を通してどのセルにも届きます。この1つのちがいで、2つのドライブのふるまいのちがいのほとんどが説明できます。
+              どちらのドライブも電源なしでデータを持ち続けますが、その物理的なしくみはちがいます。HDDは磁気を使うので、プラッタの目的の場所までヘッドを運ぶ、動く部品が必要です。SSDは電気の電荷を使うので、配線を通してどのセルにも届きます。動く部品があるので、HDDはSSDより遅く、衝撃でこわれやすいのです。
             </>
           }
         />

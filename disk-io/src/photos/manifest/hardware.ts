@@ -21,7 +21,7 @@ export const photos = [
       ja: "Samsung 960 PRO というM.2 SSDの表と裏。表はラベルをはがしてチップが見えている",
     },
     caption: {
-      en: "A Samsung 960 PRO M.2 SSD. On top, the label is peeled off. The four matching chips in a row are NAND flash packages. On the bottom is the back, with its label still on.",
+      en: "A Samsung 960 PRO M.2 SSD. The top photo shows the front with its label peeled off. The four matching chips in a row are NAND flash packages. The bottom photo shows the back, with its label still on.",
       ja: "Samsung 960 PRO というM.2 SSDです。上の写真はラベルをはがしたもので、横に並んだ同じ形の4つのチップがNANDフラッシュのパッケージです。下の写真は裏側で、ラベルがついたままです。",
     },
   },
@@ -57,7 +57,7 @@ export const photos = [
       ja: "鏡のように光る黒いプラッタの上にある、ハードディスクのアームの先。横にスピンドルがある",
     },
     caption: {
-      en: "The arm of an opened hard disk, resting over a platter next to the spindle. The platter is polished like a mirror, so the arm shows a reflection.",
+      en: "The arm of an opened hard disk, resting over a platter next to the spindle. The platter is polished like a mirror, so it reflects the arm.",
       ja: "開けたハードディスクのアームが、スピンドルの横でプラッタの上にあります。プラッタは鏡のようにみがかれているので、アームが映りこんでいます。",
     },
   },
@@ -93,8 +93,8 @@ export const photos = [
       ja: "ヘッドの近くに輪のような傷がついたハードディスクのプラッタ",
     },
     caption: {
-      en: "A platter after a head crash. The rings are scratches that the head cut into the coating while the drive was running. The data in those rings is gone.",
-      ja: "ヘッドクラッシュを起こしたプラッタです。輪のような線は、ドライブが動いている間にヘッドが膜を削った傷です。その輪にあったデータはもう読めません。",
+      en: "A platter after a head crash. The rings are scratches that the head cut into the magnetic film while the drive was running. The data in those rings is gone.",
+      ja: "ヘッドクラッシュを起こしたプラッタです。輪のような線は、ドライブが動いている間にヘッドが磁性の膜を削った傷です。その輪にあったデータはもう読めません。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];
