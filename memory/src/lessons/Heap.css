@@ -1,0 +1,17 @@
+.stage svg.heap-strip { margin: 0 auto; }
+.heap-readout { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 28px; margin-top: 8px; color: var(--muted); font-size: .92rem; }
+.heap-readout b { font-family: var(--mono); color: var(--text); }
+.heap-say { min-height: 4.8em; margin: 12px 0 0; }
+.heap-say.bad { color: var(--warn); }
+.heap-panel { display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: flex-start; }
+.heap-buttons { flex: 1 1 300px; min-width: 0; }
+.heap-buttons .controls { margin-top: 10px; }
+.heap-log { flex: 1 1 260px; min-width: 0; list-style: none; margin: 10px 0 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; font-family: var(--mono); font-size: .8rem; line-height: 1.7; min-height: 9.2em; overflow-x: auto; white-space: nowrap; }
+.heap-log-result { color: var(--good); }
+.heap-log-result.bad { color: var(--bad); }
+.heap-log-empty { color: var(--muted); }
+
+.heap-split { display: flex; flex-wrap: wrap; gap: 18px 32px; align-items: center; justify-content: center; }
+.heap-code { flex: 1 1 220px; min-width: 0; max-width: 280px; }
+.stage svg.heap-leaks { flex: 0 1 440px; }
+.heap-readout-inline { font-family: var(--mono); color: var(--muted); }

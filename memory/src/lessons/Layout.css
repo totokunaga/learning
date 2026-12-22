@@ -1,0 +1,24 @@
+.layout-code { margin: 0; padding: 10px 0; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; font-family: var(--mono); font-size: .84rem; line-height: 1.65; overflow-x: auto; }
+.layout-code code { display: block; min-width: max-content; }
+.layout-code-line { position: relative; display: flex; padding-right: 14px; white-space: pre; }
+.layout-code-num { position: relative; flex: none; width: 2.6em; padding-right: .9em; text-align: right; color: var(--muted); opacity: .55; user-select: none; }
+.layout-code-text { position: relative; }
+.layout-code-hl { position: absolute; inset: 0; background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.layout-code-line.struck .layout-code-text { text-decoration: line-through; opacity: .4; }
+
+.layout-token { font: inherit; padding: 0 2px; margin: 0 -2px; border: 0; border-radius: 4px; background: transparent; color: var(--text); cursor: pointer; text-decoration: underline dashed var(--accent-2); text-underline-offset: 4px; transition: background .2s; }
+.layout-token:hover { background: color-mix(in srgb, var(--accent-2) 22%, transparent); }
+.layout-token.placed { text-decoration: underline solid var(--muted); }
+.layout-token.current { background: color-mix(in srgb, var(--accent) 30%, transparent); text-decoration: none; }
+
+.layout-where { position: relative; display: flex; flex-wrap: wrap; gap: 18px 48px; align-items: flex-start; justify-content: center; }
+.layout-where-code { flex: 1 1 280px; min-width: 0; max-width: 360px; }
+.layout-where-map { flex: 0 1 288px; }
+.stage svg.layout-arrow { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.layout-why { min-height: 5em; margin: 14px 0 0; }
+.layout-seg-tag { margin-right: .6em; text-transform: uppercase; font-size: .8rem; letter-spacing: .05em; }
+.layout-count { font-family: var(--mono); color: var(--muted); }
+
+.stage svg.layout-loader { margin: 0 auto; }
+.layout-step-text { min-height: 5em; margin: 12px 0 0; }
+.layout-step-num { font-family: var(--mono); color: var(--muted); margin-right: .7em; }

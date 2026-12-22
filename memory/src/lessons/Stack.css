@@ -1,0 +1,12 @@
+.stack-split { display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start; justify-content: center; }
+.stack-code { flex: 1 1 260px; min-width: 0; max-width: 340px; display: flex; flex-direction: column; gap: 12px; }
+.stage svg.stack-view { flex: 0 1 340px; }
+.stack-say { min-height: 5em; margin: 14px 0 0; }
+.stack-say.bad { color: var(--bad); font-weight: 600; }
+.stack-step { font-family: var(--mono); color: var(--muted); margin-right: .7em; font-weight: 400; }
+.stack-knobs { display: flex; flex-direction: column; gap: 10px; }
+.stack-slider { display: flex; align-items: center; gap: 12px; }
+.stack-slider .mono { min-width: 4.5em; }
+.stack-slider input { flex: 1; min-width: 0; accent-color: var(--warn); }
+.stack-check { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.stack-check input { accent-color: var(--bad); width: 18px; height: 18px; }

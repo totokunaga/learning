@@ -1,1 +1,22 @@
-[]
+[
+  {
+    "id": "dinner-plate-stack",
+    "src": "photos/dinner-plate-stack.jpg",
+    "width": 960,
+    "height": 714,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Santeri Viinamäki",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stack_of_dinner_plates.jpg"
+  },
+  {
+    "id": "sushi-plate-stack",
+    "src": "photos/sushi-plate-stack.jpg",
+    "width": 960,
+    "height": 1440,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Mk2010",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A_stack_of_empty_sushi_plates_at_a_conveyor_belt_sushi_restaurant_in_Taiwan.jpg"
+  }
+]

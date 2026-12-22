@@ -162,8 +162,8 @@ export const lessons: readonly Lesson[] = [
     Body: LayoutLesson,
     quiz: {
       question: {
-        en: "In C, where does the global variable `int count = 5;` live while the program runs?",
-        ja: "C言語で、グローバル変数 `int count = 5;` は、プログラムの実行中どこに置かれるでしょう？",
+        en: "In C, where does the global variable int count = 5; live while the program runs?",
+        ja: "C言語で、グローバル変数 int count = 5; は、プログラムの実行中どこに置かれるでしょう？",
       },
       choices: [
         { en: "The stack", ja: "スタック" },
