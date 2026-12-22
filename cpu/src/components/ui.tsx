@@ -1,7 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { motion } from "motion/react";
 
-/** A framed area that holds one interactive animation. */
 export function Stage({ title, children, hint }: { title: string; children: ReactNode; hint?: string }) {
   return (
     <section className="stage">
@@ -12,7 +11,6 @@ export function Stage({ title, children, hint }: { title: string; children: Reac
   );
 }
 
-/** A highlighted aside: analogy, fun fact, or key idea. */
 export function Callout({ kind = "idea", children }: { kind?: "idea" | "fact" | "analogy"; children: ReactNode }) {
   const icon = { idea: "💡", fact: "🤯", analogy: "🔍" }[kind];
   return (
@@ -25,7 +23,6 @@ export function Callout({ kind = "idea", children }: { kind?: "idea" | "fact" | 
   );
 }
 
-/** A clickable bit: glows when 1. */
 export function BitSwitch({ value, onToggle, label }: { value: boolean; onToggle?: () => void; label?: string }) {
   return (
     <motion.button

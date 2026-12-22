@@ -223,8 +223,9 @@ export function CrossSection() {
         </motion.text>
 
         <rect x={232} y={146} width={176} height={12} fill="#e2e8f0" opacity={0.55} />
-        <text x={414} y={155} fontSize={11} fill="var(--muted)">
-          ◂ oxide (insulator)
+        <text x={414} y={141} fontSize={11} fill="var(--muted)">
+          <tspan x={414}>◂ oxide</tspan>
+          <tspan x={426} dy={13}>(insulator)</tspan>
         </text>
         <rect x={246} y={116} width={148} height={30} rx={4} fill="#64748b" />
         <rect x={246} y={116} width={148} height={30} rx={4} fill="var(--accent)" opacity={volts * 0.85} />
