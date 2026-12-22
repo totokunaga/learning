@@ -37,7 +37,7 @@ const ALL_CELLS = Array.from({ length: N }, (_, i) => cell(i)).join("");
 function Grid({ order, done, color }: { order: readonly number[]; done: number; color: string }) {
   return (
     <svg viewBox={`0 0 ${SIDE * 6} ${SIDE * 6}`} className="sp-grid" aria-hidden>
-      <path d={ALL_CELLS} fill="#1e293b" />
+      <path d={ALL_CELLS} fill="var(--panel-2)" />
       <path d={order.slice(0, done).map(cell).join("")} fill={color} />
     </svg>
   );

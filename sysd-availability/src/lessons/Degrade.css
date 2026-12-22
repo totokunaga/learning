@@ -3,7 +3,7 @@
 .dg-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 14px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
 .dg-pill:hover { border-color: var(--accent-2); color: var(--text); }
 .dg-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
-.dg-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+.dg-caption { min-height: 4.8em; margin: 12px 0 0; }
 
 .dg-chart { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; }
 .dg-grid { stroke: var(--line); stroke-width: 1; }

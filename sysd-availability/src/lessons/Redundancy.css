@@ -28,7 +28,7 @@
 .rd-score { display: flex; gap: 14px; margin-top: 10px; font-family: var(--mono); font-weight: 700; }
 .rd-score-ok { color: var(--good); }
 .rd-score-fail { color: var(--bad); }
-.rd-caption { min-height: 4.8em; margin: 8px 0 0; max-width: 70ch; }
+.rd-caption { min-height: 4.8em; margin: 8px 0 0; }
 
 /* Spares and their down hours */
 .rd-controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-bottom: 14px; }
@@ -52,6 +52,6 @@
 .rd-strip.lb .rd-strip-down { fill: var(--accent-2); }
 .rd-strip.service .rd-strip-down { fill: var(--bad); }
 .rd-band { fill: color-mix(in srgb, var(--bad) 22%, transparent); }
-.rd-strip-note { color: var(--muted); font-size: .85rem; margin: 8px 0 0; max-width: 70ch; }
+.rd-strip-note { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }
 .rd-seg-btn { white-space: nowrap; }
 @media (max-width: 620px) { .rd-seg { width: 100%; } .rd-seg-btn { flex: 1; padding: 8px 6px; font-size: .8rem; } }

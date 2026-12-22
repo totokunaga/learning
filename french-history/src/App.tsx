@@ -1,30 +1,47 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { lessons } from "./lessons";
 import { QuizCard } from "./components/QuizCard";
 import { EraRibbon } from "./components/EraRibbon";
 import { formatEra } from "./lessons/era";
-import { LANGS, T, useLang, useSetLang, useT, type Lang } from "./i18n";
+import { LANGS, T, useLang, useSetLang, useT, type Bi, type Lang } from "./i18n";
+import { THEMES, useTheme, type Theme } from "./theme";
 
 const LANG_LABEL: Record<Lang, string> = { en: "English", ja: "日本語" };
+const THEME_LABEL: Record<Theme, Bi> = { dark: { en: "☾ Dark", ja: "☾ ダーク" }, light: { en: "☀ Light", ja: "☀ ライト" } };
 
-function LangSwitch() {
-  const lang = useLang();
-  const setLang = useSetLang();
+function Segmented<V extends string>({
+  options,
+  value,
+  onChange,
+  label,
+  render,
+}: {
+  options: readonly V[];
+  value: V;
+  onChange: (v: V) => void;
+  label: string;
+  render: (v: V) => ReactNode;
+}) {
   return (
-    <div className="lang-switch" role="radiogroup" aria-label="Language / 言語">
-      {LANGS.map((l) => (
+    <div className="seg" role="radiogroup" aria-label={label}>
+      <motion.span
+        className="seg-pill"
+        aria-hidden
+        initial={false}
+        animate={{ x: `calc(${options.indexOf(value)} * (100% + 2px))` }}
+        transition={{ type: "spring", stiffness: 500, damping: 38 }}
+      />
+      {options.map((o) => (
         <button
-          key={l}
+          key={o}
           type="button"
           role="radio"
-          aria-checked={l === lang}
-          lang={l}
-          className={l === lang ? "lang-option active" : "lang-option"}
-          onClick={() => setLang(l)}
+          aria-checked={o === value}
+          className={o === value ? "seg-option active" : "seg-option"}
+          onClick={() => onChange(o)}
         >
-          {l === lang && <motion.span layoutId="lang-pill" className="lang-pill" />}
-          <span className="lang-label">{LANG_LABEL[l]}</span>
+          {render(o)}
         </button>
       ))}
     </div>
@@ -42,6 +59,8 @@ export default function App() {
   const lesson = lessons[index]!;
   const t = useT();
   const lang = useLang();
+  const setLang = useSetLang();
+  const [theme, setTheme] = useTheme();
   const next = lessons[index + 1];
 
   useEffect(() => {
@@ -70,7 +89,6 @@ export default function App() {
           </span>
           <T en="France, from Gaul to the Revolution" ja="フランスの歴史 ガリアから革命まで" />
         </div>
-        <LangSwitch />
         <ol>
           {lessons.map((l, i) => (
             <li key={l.id}>
@@ -88,6 +106,26 @@ export default function App() {
             </li>
           ))}
         </ol>
+        <div className="rail-settings">
+          <Segmented
+            options={LANGS}
+            value={lang}
+            onChange={setLang}
+            label="Language / 言語"
+            render={(l) => (
+              <span className="seg-label" lang={l}>
+                {LANG_LABEL[l]}
+              </span>
+            )}
+          />
+          <Segmented
+            options={THEMES}
+            value={theme}
+            onChange={setTheme}
+            label={t({ en: "Color theme", ja: "配色" })}
+            render={(th) => <span className="seg-label">{t(THEME_LABEL[th])}</span>}
+          />
+        </div>
         <div className="progress" aria-hidden>
           <motion.div
             className="progress-fill"

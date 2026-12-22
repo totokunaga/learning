@@ -2,7 +2,7 @@
   --lx-crown: #e9c46a; --lx-nobles: #c084fc; --lx-parlement: #7aa2ff; --lx-huguenots: #4ade80;
   --lx-household: #e9c46a; --lx-family: #f472b6; --lx-officers: #7aa2ff; --lx-ministers: #4ade80;
   --lx-experts: #2dd4bf; --lx-courtiers: #c4b5fd; --lx-ladies: #fb923c; --lx-candle: #fde68a;
-  --lx-fresh: #4ade80;
+  --lx-fresh: var(--good);
   min-width: 0;
 }
 

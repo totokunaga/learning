@@ -20,10 +20,10 @@ function DramCell({ charge }: { charge: number }) {
     <svg viewBox={`0 0 ${PW} ${PH}`} width={PW} role="img" aria-label={t({ en: `DRAM cell, ${Math.round(charge * 100)}% charge`, ja: `DRAMのセル、電荷${Math.round(charge * 100)}%` })}>
       <path d="M20 30 H280" stroke="var(--accent-2)" strokeOpacity={0.5} strokeWidth={4} />
       <path d="M50 14 V196" stroke="var(--electron)" strokeOpacity={0.6} strokeWidth={4} />
-      <path d="M50 92 H100 M140 92 H194 V70" stroke="#9aa6cf" strokeWidth={3} fill="none" />
+      <path d="M50 92 H100 M140 92 H194 V70" stroke="var(--muted)" strokeWidth={3} fill="none" />
       <path d="M120 30 V78" stroke="var(--accent-2)" strokeOpacity={0.5} strokeWidth={3} />
-      <rect x={100} y={80} width={40} height={24} rx={5} fill="var(--panel-2)" stroke="#9aa6cf" strokeWidth={2} />
-      <rect x={cap.x} y={cap.y} width={cap.w} height={cap.h} rx={10} fill="var(--bg)" stroke="#9aa6cf" strokeWidth={2} />
+      <rect x={100} y={80} width={40} height={24} rx={5} fill="var(--panel-2)" stroke="var(--muted)" strokeWidth={2} />
+      <rect x={cap.x} y={cap.y} width={cap.w} height={cap.h} rx={10} fill="var(--bg)" stroke="var(--muted)" strokeWidth={2} />
       <rect
         x={inner.x}
         y={inner.y}
@@ -65,7 +65,7 @@ function Inverter({ x, y, dir }: { x: number; y: number; dir: 1 | -1 }) {
   const w = 36;
   const tip = x + dir * w;
   return (
-    <g fill="var(--panel-2)" stroke="#9aa6cf" strokeWidth={2}>
+    <g fill="var(--panel-2)" stroke="var(--muted)" strokeWidth={2}>
       <path d={`M${x} ${y - 16} L${tip} ${y} L${x} ${y + 16} Z`} />
       <circle cx={tip + dir * 5} cy={y} r={5} />
     </g>
@@ -81,9 +81,9 @@ function SramCell({ q, qBar }: { q: Bit; qBar: Bit }) {
       <path d="M20 30 H280" stroke="var(--accent-2)" strokeOpacity={0.5} strokeWidth={4} />
       <path d="M20 14 V196 M280 14 V196" stroke="var(--electron)" strokeOpacity={0.6} strokeWidth={4} />
       <path d="M45 30 V100 M255 30 V100" stroke="var(--accent-2)" strokeOpacity={0.5} strokeWidth={3} />
-      <path d="M20 110 H34 M56 110 H90 M210 110 H244 M266 110 H280" stroke="#9aa6cf" strokeWidth={3} />
-      <rect x={34} y={100} width={22} height={20} rx={4} fill="var(--panel-2)" stroke="#9aa6cf" strokeWidth={2} />
-      <rect x={244} y={100} width={22} height={20} rx={4} fill="var(--panel-2)" stroke="#9aa6cf" strokeWidth={2} />
+      <path d="M20 110 H34 M56 110 H90 M210 110 H244 M266 110 H280" stroke="var(--muted)" strokeWidth={3} />
+      <rect x={34} y={100} width={22} height={20} rx={4} fill="var(--panel-2)" stroke="var(--muted)" strokeWidth={2} />
+      <rect x={244} y={100} width={22} height={20} rx={4} fill="var(--panel-2)" stroke="var(--muted)" strokeWidth={2} />
 
       <path d="M90 70 H122 M90 70 V150 H132" fill="none" strokeWidth={4} style={{ stroke: on(qBar), transition: "stroke .3s" }} />
       <path d="M168 70 H210 V150 H178" fill="none" strokeWidth={4} style={{ stroke: on(q), transition: "stroke .3s" }} />

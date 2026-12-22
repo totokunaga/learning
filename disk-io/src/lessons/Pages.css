@@ -7,7 +7,7 @@
 .pg-page.valid:hover { border-color: var(--accent); }
 .pg-page.invalid { border-style: solid; border-color: color-mix(in srgb, var(--bad) 60%, var(--line)); background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--bad) 14%, var(--panel)) 0 8px, var(--panel) 8px 16px); }
 .pg-num { position: absolute; top: 3px; left: 7px; font-family: var(--mono); font-size: .7rem; color: var(--muted); }
-.pg-chip { font-family: var(--mono); font-weight: 800; font-size: 1.05rem; padding: 1px 8px; border-radius: 6px; background: var(--accent-2); color: var(--bg); }
+.pg-chip { font-family: var(--mono); font-weight: 800; font-size: 1.05rem; padding: 1px 8px; border-radius: 6px; background: var(--accent-2); color: var(--on-accent); }
 .pg-chip.stale { background: transparent; color: var(--bad); text-decoration: line-through; }
 .pg-kind { font-size: .7rem; color: var(--muted); }
 .pg-counts { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; }
@@ -15,7 +15,7 @@
 .pg-count b { color: var(--text); font-family: var(--mono); margin-left: 2px; }
 .pg-count.valid b { color: var(--accent-2); }
 .pg-count.invalid b { color: var(--bad); }
-.pg-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+.pg-caption { min-height: 4.8em; margin: 12px 0 0; }
 .pg-note { color: var(--muted); font-size: .85rem; flex: 1 1 240px; }
 
 .pg-ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }

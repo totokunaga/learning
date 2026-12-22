@@ -9,7 +9,7 @@
 .materials-info,
 .materials-level-card { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); min-height: 7.5em; }
 .materials-info p,
-.materials-level-card p { margin: 6px 0 0; max-width: 70ch; }
+.materials-level-card p { margin: 6px 0 0; }
 .materials-info-key { display: block; color: var(--accent); font-weight: 700; font-size: .85rem; }
 .materials-info-empty { color: var(--muted); }
 

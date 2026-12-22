@@ -3,7 +3,7 @@
 .si-pill:hover { border-color: var(--accent-2); color: var(--text); }
 .si-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
 .si-pill-num { font-family: var(--mono); opacity: .6; }
-.si-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+.si-caption { min-height: 4.8em; margin: 12px 0 0; }
 .si-legend { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: .85rem; margin-top: 8px; }
 .si-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--electron); opacity: .6; vertical-align: middle; margin-right: 4px; }
 .si-dot.free { opacity: 1; box-shadow: 0 0 8px var(--electron); }

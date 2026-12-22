@@ -67,7 +67,7 @@ export function ScaleDemo() {
           <T en="Zoom in" ja="拡大する" />
         </button>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} width="100%" role="img" aria-label={t({ en: `View ${formatNm(viewNm)} wide`, ja: `幅 ${formatNm(viewNm)} の範囲` })}>
+      <svg viewBox={`0 0 ${width} ${height}`} width="100%" data-theme="dark" role="img" aria-label={t({ en: `View ${formatNm(viewNm)} wide`, ja: `幅 ${formatNm(viewNm)} の範囲` })}>
         <defs>
           <clipPath id="mech-scale-clip">
             <rect width={width} height={height} />

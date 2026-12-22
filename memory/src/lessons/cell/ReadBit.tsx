@@ -70,7 +70,7 @@ function Meter({ value }: { value: number }) {
       <text x={METER.x - 20} y={METER.y - 22} fontSize={12} fontWeight={700} fill="var(--muted)">
         {t({ en: "bit line voltage", ja: "ビット線の電圧" })}
       </text>
-      <rect x={METER.x} y={METER.y} width={METER.w} height={METER.h} rx={6} fill="var(--bg)" stroke="#9aa6cf" strokeWidth={1.5} />
+      <rect x={METER.x} y={METER.y} width={METER.w} height={METER.h} rx={6} fill="var(--bg)" stroke="var(--muted)" strokeWidth={1.5} />
       <g style={{ fill: level(value), transition: "fill .6s" }}>
         <motion.rect
           x={METER.x + 3}
@@ -145,7 +145,7 @@ export function ReadBit() {
           strokeWidth={2}
           style={{
             fill: s.senseAmp ? "color-mix(in srgb, var(--warn) 30%, var(--panel))" : "var(--panel-2)",
-            stroke: s.senseAmp ? "var(--warn)" : "#9aa6cf",
+            stroke: s.senseAmp ? "var(--warn)" : "var(--muted)",
             transition: "fill .3s, stroke .3s",
           }}
         />

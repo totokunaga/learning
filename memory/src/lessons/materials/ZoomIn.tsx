@@ -64,7 +64,7 @@ const FILL = { stick: "#1d6b45", chip: "#1c1c22", die: "#5d6d96", bank: "#8193bf
 function Frame({ children }: { children: ReactNode }) {
   return (
     <>
-      <rect width={W} height={H} fill="#0e1426" />
+      <rect width={W} height={H} fill="var(--bg)" />
       {children}
     </>
   );
@@ -191,13 +191,13 @@ function ArrayLevel() {
       {BIT_XS.flatMap((x, i) =>
         WORD_YS.map((y, j) => (
           <g key={`${i}-${j}`}>
-            <rect x={x + 4} y={y - 5} width={13} height={10} rx={2} fill="#9aa6cf" />
-            <path d={`M${x + 17} ${y} H${x + 21}`} stroke="#9aa6cf" strokeWidth={2} />
-            <circle cx={x + 32} cy={y} r={11} fill={charged(i, j) ? "var(--accent)" : "var(--off)"} stroke="#0e1426" strokeWidth={2} />
+            <rect x={x + 4} y={y - 5} width={13} height={10} rx={2} fill="var(--muted)" />
+            <path d={`M${x + 17} ${y} H${x + 21}`} stroke="var(--muted)" strokeWidth={2} />
+            <circle cx={x + 32} cy={y} r={11} fill={charged(i, j) ? "var(--accent)" : "var(--off)"} stroke="var(--bg)" strokeWidth={2} />
           </g>
         )),
       )}
-      <rect x={20} y={268} width={528} height={22} rx={4} fill="#2a3558" />
+      <rect x={20} y={268} width={528} height={22} rx={4} fill="var(--line)" />
       <text x={284} y={283} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">
         {t({ en: "sense amplifiers", ja: "センスアンプ" })}
       </text>
@@ -219,11 +219,11 @@ function CellLevel() {
       <path d="M150 36 V290" stroke="var(--electron)" strokeWidth={5} />
       <path d="M225 70 V138" stroke="var(--accent-2)" strokeWidth={4} />
       <rect x={196} y={138} width={58} height={10} rx={2} fill="var(--accent-2)" />
-      <path d="M150 172 H196 M254 172 H330" stroke="#9aa6cf" strokeWidth={4} />
-      <rect x={190} y={156} width={70} height={30} rx={6} fill="#2a3558" stroke="#9aa6cf" strokeWidth={2} />
-      <rect x={330} y={96} width={64} height={178} rx={12} fill="var(--off)" stroke="#9aa6cf" strokeWidth={2} />
+      <path d="M150 172 H196 M254 172 H330" stroke="var(--muted)" strokeWidth={4} />
+      <rect x={190} y={156} width={70} height={30} rx={6} fill="var(--line)" stroke="var(--muted)" strokeWidth={2} />
+      <rect x={330} y={96} width={64} height={178} rx={12} fill="var(--off)" stroke="var(--muted)" strokeWidth={2} />
       <rect x={336} y={130} width={52} height={138} rx={8} fill="var(--accent)" opacity={0.85} />
-      <g fill="#0b1020" fontSize={18} fontWeight={800} textAnchor="middle">
+      <g fill="var(--bg)" fontSize={18} fontWeight={800} textAnchor="middle">
         {[160, 200, 240].map((y) => (
           <text key={y} x={362} y={y}>
             +

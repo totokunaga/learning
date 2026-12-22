@@ -33,7 +33,7 @@
 .wi-meter-detail { color: var(--muted); font-size: .85rem; }
 .wi-clock { color: var(--warn); font-weight: 700; }
 .wi-sofar { color: var(--muted); font-size: .85rem; flex: 1 1 220px; }
-.wi-caption { min-height: 3.2em; margin: 12px 0 0; max-width: 70ch; }
+.wi-caption { min-height: 3.2em; margin: 12px 0 0; }
 
 .wi-grid { stroke: var(--line); stroke-dasharray: 3 4; }
 .wi-base { stroke: var(--muted); }

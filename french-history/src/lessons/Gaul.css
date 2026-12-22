@@ -20,6 +20,7 @@
 .ga-greek { fill: var(--accent-2); stroke: var(--text); stroke-width: 1.5; }
 .ga-map-label { font-size: 13px; font-weight: 700; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 .ga-river-label { font-size: 11px; font-style: italic; fill: #8fb5ee; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+:root[data-theme="light"] .ga-river-label { fill: #2a5aa0; }
 .ga-part-label { font-size: 15px; font-weight: 800; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
 .ga-people { cursor: pointer; outline: none; }
 .ga-hit { fill: transparent; }
@@ -77,7 +78,7 @@
 .ga-swatch.camp { width: 12px; height: 10px; border: 1.2px solid var(--text); background: var(--bad); }
 .ga-swatch.gaul { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--accent); }
 .ga-step-text { margin-top: 12px; min-height: 7.5em; }
-.ga-step-text p { margin: 6px 0 0; max-width: 70ch; }
+.ga-step-text p { margin: 6px 0 0; }
 @media (max-width: 560px) {
   .ga-siege-label { font-size: 26px; stroke-width: 4px; }
   .ga-siege-label.strong { font-size: 28px; }

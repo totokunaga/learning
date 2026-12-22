@@ -3,7 +3,7 @@
 .nn-pill.num { font-family: var(--mono); }
 .nn-pill:hover { border-color: var(--accent-2); color: var(--text); }
 .nn-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
-.nn-caption { min-height: 3.2em; margin: 12px 0 0; max-width: 70ch; }
+.nn-caption { min-height: 3.2em; margin: 12px 0 0; }
 
 .nn-ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .nn-rung { position: relative; width: 100%; display: grid; grid-template-columns: minmax(7.5em, max-content) minmax(0, 1fr) minmax(6.5em, max-content); gap: 12px; align-items: center; text-align: left; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; }

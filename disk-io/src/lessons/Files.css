@@ -1,5 +1,5 @@
 .fs-buttons { margin-top: 0; margin-bottom: 12px; }
-.fs-caption { min-height: 3em; margin: 12px 0 0; max-width: 70ch; }
+.fs-caption { min-height: 3em; margin: 12px 0 0; }
 
 .fs-steps { margin: 0 0 12px; padding-left: 1.4em; display: grid; gap: 2px; font-size: .92rem; color: var(--muted); }
 .fs-steps li { padding: 2px 6px; border-radius: 6px; transition: background .2s, color .2s; }

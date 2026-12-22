@@ -12,4 +12,4 @@
 .tr-badge.on { background: color-mix(in srgb, var(--accent) 22%, var(--panel)); color: var(--accent); }
 .tr-note { color: var(--muted); font-size: .85rem; }
 .tr-faucet { flex: none; }
-.tr-caption { min-height: 3.4em; margin: 12px 0 0; max-width: 70ch; }
+.tr-caption { min-height: 3.4em; margin: 12px 0 0; }

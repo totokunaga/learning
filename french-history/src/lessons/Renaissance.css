@@ -43,6 +43,7 @@
 .rn-info h3 { margin: 0 0 6px; font-size: 1.05rem; }
 .rn-info p { margin: 8px 0 0; }
 .rn-tag { display: inline-block; font-size: .75rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; color: var(--bg); }
+:root[data-theme="light"] .rn-tag { color: var(--text); }
 .rn-tag.rn-tint-italian { background: var(--rn-italian); }
 .rn-tag.rn-tint-french { background: var(--rn-french); }
 .rn-tag.rn-tint-both { background: var(--rn-both); }
@@ -54,10 +55,12 @@
 .rn-helix .rn-flight.back { opacity: .35; }
 .rn-core { fill: #c9c2b0; }
 .rn-walker { stroke: var(--bg); stroke-width: 2; }
+:root[data-theme="light"] .rn-walker { stroke: var(--text); }
 .rn-walker.up { fill: #fde68a; }
 .rn-walker.down { fill: #bfdbfe; }
 .rn-helix-key { list-style: none; padding: 0; margin: 0; font-size: .8rem; color: var(--muted); }
 .rn-dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; vertical-align: middle; }
+:root[data-theme="light"] .rn-dot { box-shadow: 0 0 0 2px var(--text); }
 .rn-dot.up { background: #fde68a; }
 .rn-dot.down { background: #bfdbfe; }
 .rn-plan-wall { fill: #d9d2c0; stroke: #8d8573; }

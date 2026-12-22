@@ -8,7 +8,7 @@
 .ftl-row { fill: var(--panel-2); stroke: var(--line); transition: fill .3s; }
 .ftl-row.hot { fill: color-mix(in srgb, var(--accent) 22%, var(--panel-2)); stroke: var(--accent); }
 .ftl-label { color: var(--muted); font-size: .88rem; }
-.ftl-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+.ftl-caption { min-height: 4.8em; margin: 12px 0 0; }
 
 .ftl-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: .8rem; color: var(--muted); }
 .ftl-key { display: inline-flex; align-items: center; gap: 6px; }

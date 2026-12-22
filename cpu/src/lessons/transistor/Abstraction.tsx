@@ -17,7 +17,7 @@ function PhysicalDevice({ on }: DeviceProps) {
       <rect x={190} y={136} width={80} height={44} rx={6} fill="var(--electron)" fillOpacity={0.3} />
       <rect x={370} y={136} width={80} height={44} rx={6} fill="var(--electron)" fillOpacity={0.3} />
       <motion.rect x={270} y={137} width={100} height={10} fill="var(--electron)" initial={false} animate={{ opacity: on ? 0.85 : 0 }} />
-      <rect x={270} y={126} width={100} height={10} fill="#e2e8f0" opacity={0.55} />
+      <rect x={270} y={126} width={100} height={10} fill="var(--oxide)" />
       <rect x={270} y={100} width={100} height={26} rx={3} fill={on ? "var(--accent)" : "#64748b"} style={{ transition: "fill .3s" }} />
       <text x={230} y={172} textAnchor="middle" fontSize={13} fill="var(--electron)">
         n

@@ -3,6 +3,7 @@
   --rv-rights: #4ade80; --rv-law: #7aa2ff; --rv-justice: #f4a261; --rv-thought: #c084fc; --rv-taxes: #2dd4bf; --rv-gouges: #f472b6;
   min-width: 0;
 }
+:root[data-theme="light"] :is(.rv-vote, .rv-decl, .rv-regimes) { --rv-gouges: #b3245f; }
 
 .rv-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
 .rv-legend li { display: flex; align-items: center; gap: 6px; }
@@ -52,6 +53,7 @@
 .rv-share-label { font-size: .85rem; color: var(--muted); }
 .rv-share-bar { display: flex; height: 20px; border-radius: 6px; overflow: hidden; background: var(--panel-2); }
 .rv-share-part { display: flex; align-items: center; justify-content: center; min-width: 3px; font-size: .75rem; font-weight: 700; color: var(--bg); background: var(--rv-color); white-space: nowrap; overflow: hidden; }
+:root[data-theme="light"] .rv-share-part { color: var(--text); }
 .rv-share-part.clergy { --rv-color: var(--rv-clergy); }
 .rv-share-part.nobles { --rv-color: var(--rv-nobles); }
 .rv-share-part.third { --rv-color: var(--rv-third); }

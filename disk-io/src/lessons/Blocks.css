@@ -17,7 +17,7 @@
 .bk-map td { text-align: center; padding: 2px 4px; border-top: 1px solid var(--line); }
 .bk-map tr.on td { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--text); font-weight: 700; }
 
-.bk-caption { min-height: 3em; margin: 12px 0 0; max-width: 70ch; }
+.bk-caption { min-height: 3em; margin: 12px 0 0; }
 
 .bk-pickers { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 6px; }
 .bk-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
@@ -44,7 +44,7 @@
 .bk-rulers { margin-top: 8px; }
 .stage .bk-ruler { width: 100%; height: 16px; }
 .bk-ruler-label { font-size: .82rem; }
-.bk-bytes-bar { background: var(--accent); color: var(--bg); font-weight: 700; font-family: var(--mono); font-size: .82rem; text-align: center; border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; }
+.bk-bytes-bar { background: var(--accent); color: var(--on-accent); font-weight: 700; font-family: var(--mono); font-size: .82rem; text-align: center; border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; }
 
 .stage .bk-lanes { width: 100%; max-width: 560px; margin: 4px auto 0; }
 .bk-iface { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .9rem; }

@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { Callout } from "../components/ui";
 import { RealPhotos } from "../components/RealPhotos";
 import { T } from "../i18n";
+import { CmosGates } from "./gates/CmosGates";
 import { GatePlayground } from "./gates/GatePlayground";
 import { SwitchCircuits } from "./gates/SwitchCircuits";
 
@@ -69,6 +70,69 @@ export default function GatesLesson() {
         </p>
       </Callout>
       <RealPhotos ids={["zuse-z3-relays"]} />
+
+      <h2>
+        <T en="Inside a real gate" ja="本物のゲートの中身" />
+      </h2>
+      <p>
+        <T
+          en={
+            <>
+              The lamp circuits above are a model. In a chip, a gate's output is a wire that feeds the gates of the next
+              transistors, and that wire must sit at either 1 volt or 0 volts. Picking the line takes a second kind of
+              transistor. The <strong>nMOS</strong> transistor from lesson 2 turns on when its gate is 1. A{" "}
+              <strong>pMOS</strong> transistor is its mirror image and turns on when its gate is 0.
+            </>
+          }
+          ja={
+            <>
+              上のランプの回路は、わかりやすくした模型です。チップの中では、ゲートの出力は次のトランジスタのゲートにつながる配線で、その配線は1ボルトか0ボルトのどちらかになっていなければなりません。どちらの線につなぐかを選ぶには、もう1種類のトランジスタが必要です。レッスン2の
+              <strong>nMOS</strong>
+              トランジスタは、ゲートが1のときにONになります。
+              <strong>pMOS</strong>
+              トランジスタはその逆で、ゲートが0のときにONになります。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Put a pMOS between the power line and the output, put an nMOS between the output and ground, and wire both
+              gates to the same input. Input 1 turns on the nMOS, so the output connects to ground and reads 0. Input 0
+              turns on the pMOS, so the output connects to the power line and reads 1. That pair is a NOT gate. This
+              design is called <strong>CMOS</strong>, short for complementary MOS, and almost every digital chip made
+              today uses it.
+            </>
+          }
+          ja={
+            <>
+              電源線と出力の間にpMOSを、出力とグラウンドの間にnMOSを置き、2つのゲートを同じ入力につなぎます。入力が1ならnMOSがONになり、出力はグラウンドにつながって0になります。入力が0ならpMOSがONになり、出力は電源線につながって1になります。この組がNOTゲートです。このつくりを
+              <strong>CMOS</strong>
+              （相補型MOS）と呼び、今作られているデジタルチップのほとんどがこの方式です。
+            </>
+          }
+        />
+      </p>
+      <CmosGates />
+      <p>
+        <T
+          en={
+            <>
+              Bigger gates follow the same plan. In a NAND, the two nMOS transistors sit in a row, like the AND circuit
+              above, so the output reaches ground only when A and B are both 1. The two pMOS transistors sit side by
+              side, so an input at 0 connects the output to the power line. Once the inputs settle, there is no path
+              from the power line straight to ground, so a gate that holds still uses almost no current.
+            </>
+          }
+          ja={
+            <>
+              もっと大きなゲートも、同じ考え方でできています。NANDでは、2つのnMOSが上のANDの回路と同じように直列に並んでいるので、出力がグラウンドにつながるのはAとBが両方1のときだけです。2つのpMOSは並列に並んでいるので、どちらかの入力が0なら出力は電源線につながります。入力が落ち着けば、電源線からグラウンドへまっすぐ通じる道はないので、じっとしているゲートは電流をほとんど使いません。
+            </>
+          }
+        />
+      </p>
 
       <h2>
         <T en="The gate family" ja="ゲートの仲間たち" />

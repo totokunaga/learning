@@ -1,5 +1,5 @@
 .ms-big-formula { display: inline-block; padding: 8px 16px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); color: var(--accent); font-weight: 700; }
-.ms-caption { min-height: 3.2em; margin: 12px 0 0; max-width: 70ch; }
+.ms-caption { min-height: 3.2em; margin: 12px 0 0; }
 
 .ms-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 24px; }
 .ms-slider { display: flex; flex-direction: column; gap: 6px; }

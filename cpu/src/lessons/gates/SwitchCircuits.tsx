@@ -298,7 +298,7 @@ export function SwitchCircuits() {
           {expr} = <strong style={{ color: lit ? "var(--warn)" : "var(--muted)" }}>{lit ? t({ en: "1 (lamp on)", ja: "1（ランプ点灯）" }) : t({ en: "0 (lamp off)", ja: "0（ランプ消灯）" })}</strong>
         </div>
       </div>
-      <p style={{ margin: "12px 0 0", maxWidth: "70ch" }}>{t(circuit.explain)}</p>
+      <p style={{ margin: "12px 0 0" }}>{t(circuit.explain)}</p>
     </Stage>
   );
 }

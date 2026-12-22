@@ -59,6 +59,7 @@
 .rg-bin-btn:active:not(:disabled) { transform: scale(.97); }
 .rg-bin-btn:disabled { cursor: default; opacity: .7; }
 .rg-bin.latin .rg-bin-name { color: #b98cf0; }
+:root[data-theme="light"] .rg-bin.latin .rg-bin-name { color: #7340c2; }
 .rg-bin.gaulish .rg-bin-name { color: var(--accent); }
 .rg-bin.frankish .rg-bin-name { color: var(--accent-2); }
 .rg-bin-name { font-weight: 800; }
@@ -68,6 +69,6 @@
 .rg-bin-words li.right { border-color: var(--good); color: var(--good); }
 .rg-bin-words li.wrong { border-color: var(--warn); color: var(--warn); border-style: dashed; }
 .rg-reveal { min-height: 4.6em; }
-.rg-reveal p { margin: 0; max-width: 70ch; }
+.rg-reveal p { margin: 0; }
 .rg-ok { color: var(--good); }
 .rg-no { color: var(--warn); }

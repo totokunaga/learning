@@ -69,8 +69,8 @@ export function CellCircuit({ charge, wordLine, bitLine, bitBottom, flow, fillSe
         {t({ en: "bit line", ja: "ビット線" })}
       </text>
 
-      <path d={`M${CELL.bitX} ${CELL.wireY} H${CELL.body.x}`} stroke="#9aa6cf" strokeWidth={4} />
-      <path d={`M${CELL.body.x + CELL.body.w} ${CELL.wireY} H${capX} V${CELL.cap.y}`} stroke="#9aa6cf" strokeWidth={4} fill="none" />
+      <path d={`M${CELL.bitX} ${CELL.wireY} H${CELL.body.x}`} stroke="var(--muted)" strokeWidth={4} />
+      <path d={`M${CELL.body.x + CELL.body.w} ${CELL.wireY} H${capX} V${CELL.cap.y}`} stroke="var(--muted)" strokeWidth={4} fill="none" />
       <rect
         x={CELL.body.x}
         y={CELL.body.y}
@@ -78,7 +78,7 @@ export function CellCircuit({ charge, wordLine, bitLine, bitBottom, flow, fillSe
         height={CELL.body.h}
         rx={6}
         strokeWidth={2}
-        style={{ fill: wordLine ? "color-mix(in srgb, var(--accent-2) 35%, var(--panel))" : "var(--panel-2)", stroke: "#9aa6cf", transition: "fill .3s" }}
+        style={{ fill: wordLine ? "color-mix(in srgb, var(--accent-2) 35%, var(--panel))" : "var(--panel-2)", stroke: "var(--muted)", transition: "fill .3s" }}
       />
       <text x={CELL.gateX} y={CELL.body.y + 19} textAnchor="middle" fontSize={11} fontWeight={800} style={{ fill: wordLine ? "var(--text)" : "var(--muted)" }}>
         {t(wordLine ? { en: "ON", ja: "ON" } : { en: "OFF", ja: "OFF" })}
@@ -102,7 +102,7 @@ export function CellCircuit({ charge, wordLine, bitLine, bitBottom, flow, fillSe
         </g>
       )}
 
-      <rect x={CELL.cap.x} y={CELL.cap.y} width={CELL.cap.w} height={CELL.cap.h} rx={14} fill="var(--bg)" stroke="#9aa6cf" strokeWidth={2} />
+      <rect x={CELL.cap.x} y={CELL.cap.y} width={CELL.cap.w} height={CELL.cap.h} rx={14} fill="var(--bg)" stroke="var(--muted)" strokeWidth={2} />
       <g fill="var(--accent)">
         <motion.rect
           x={inner.x}

@@ -36,7 +36,7 @@
 .rp-write.failed { border-color: var(--muted); color: var(--muted); }
 .rp-write.lost { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 16%, var(--panel)); text-decoration: line-through; }
 .rp-danger:not(:disabled) { border-color: color-mix(in srgb, var(--bad) 60%, var(--line)); }
-.rp-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+.rp-caption { min-height: 4.8em; margin: 12px 0 0; }
 
 .rp-panels { display: flex; flex-direction: column; gap: 10px; }
 .rp-panel { display: grid; grid-template-columns: 170px minmax(0, 420px); align-items: center; gap: 8px 16px; background: var(--panel-2); border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; transition: border-color .3s; }
@@ -52,10 +52,10 @@
 .rp-region.struck { fill: color-mix(in srgb, var(--bad) 20%, var(--panel)); stroke: var(--bad); }
 .rp-region-label { fill: var(--muted); font-size: 10px; font-weight: 700; }
 .rp-zone { fill: var(--panel-2); stroke: var(--line); transition: fill .3s; }
-.rp-zone.dark { fill: #111827; stroke: var(--bad); }
+.rp-zone.dark { fill: var(--unlit, #111827); stroke: var(--bad); }
 .rp-zone-label { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
 .rp-dot circle { fill: var(--good); }
 .rp-dot.dead circle { fill: var(--off); }
 .rp-dot-x { stroke: var(--bad); stroke-width: 2; stroke-linecap: round; }
 .rp-panel-foot { flex-basis: 100%; color: var(--muted); font-size: .82rem; }
-.rp-formula { font-size: .92rem; margin: 12px 0 0; max-width: 70ch; }
+.rp-formula { font-size: .92rem; margin: 12px 0 0; }

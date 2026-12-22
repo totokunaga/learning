@@ -127,7 +127,7 @@ export function BusBurst() {
           <rect key={i} x={CONTACTS_X} y={28 + i * 10} width={14} height={6} rx={1} style={{ fill: "var(--warn)" }} />
         ))}
         {Array.from({ length: CHIPS }, (_, i) => (
-          <g key={i} style={{ fill: beat >= 0 ? chipColor(i) : "#1c1f26" }}>
+          <g key={i} style={{ fill: beat >= 0 ? chipColor(i) : "var(--off)" }}>
             <motion.rect
               x={CHIP_X}
               y={chipY(i)}

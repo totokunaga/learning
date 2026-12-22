@@ -1,6 +1,6 @@
 .fc-badge { font-family: var(--mono); font-size: .85rem; padding: 4px 12px; border-radius: 99px; background: var(--off); color: var(--muted); }
 .fc-badge b { color: var(--accent); font-size: 1rem; margin-left: 4px; }
-.fc-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+.fc-caption { min-height: 4.8em; margin: 12px 0 0; }
 .fc-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .fc-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
 .fc-pill:hover { border-color: var(--accent-2); color: var(--text); }

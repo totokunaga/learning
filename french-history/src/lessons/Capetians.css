@@ -31,7 +31,7 @@
 .cp-pill:hover { border-color: var(--accent-2); color: var(--text); }
 .cp-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
 .cp-pill-num { font-family: var(--mono); opacity: .6; }
-.cp-caption { min-height: 3.4em; margin: 8px 0 0; max-width: 70ch; }
+.cp-caption { min-height: 3.4em; margin: 8px 0 0; }
 
 .cp-floor { fill: color-mix(in srgb, var(--muted) 14%, var(--panel)); }
 .cp-throne { fill: #6b4f2c; }
@@ -42,6 +42,7 @@
 .cp-skin { fill: #e8c39e; }
 .cp-crown { fill: var(--cp-gold); }
 .cp-sword { stroke: #cbd5e1; stroke-width: 4; stroke-linecap: round; }
+:root[data-theme="light"] .cp-sword { stroke: #6b7587; }
 .cp-lord-hands { fill: none; stroke: #e8c39e; stroke-width: 6; stroke-linecap: round; }
 .cp-stand { fill: #6b4f2c; }
 .cp-reliquary { fill: var(--cp-gold); stroke: #a17d2c; stroke-width: 2; }

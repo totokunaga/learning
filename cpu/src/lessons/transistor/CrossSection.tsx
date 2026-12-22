@@ -10,11 +10,8 @@ import {
   type MotionValue,
 } from "motion/react";
 import { T, useT, type Bi } from "../../i18n";
+import { V_MAX, V_TH, channelOf, clamp01 } from "./gateCharge";
 
-const V_MAX = 1;
-const V_TH = 0.35;
-const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
-const channelOf = (v: number) => clamp01((v - V_TH) / (V_MAX - V_TH));
 const gatherOf = (v: number) => clamp01(v / V_TH);
 
 type Phase = "off" | "gathering" | "on";
@@ -189,6 +186,9 @@ export function CrossSection() {
           <T en="bulb" ja="電球" />
         </text>
 
+        <text x={24} y={148} fontSize={12} fontWeight={800} fill="var(--text)">
+          <T en="nMOS transistor" ja="nMOSトランジスタ" />
+        </text>
         <rect x={30} y={158} width={580} height={162} rx={10} fill="var(--warn)" fillOpacity={0.1} stroke="var(--warn)" strokeOpacity={0.35} />
         {SUBSTRATE_HOLES.map(([x, y]) => (
           <motion.circle
@@ -238,7 +238,7 @@ export function CrossSection() {
           <T en="channel" ja="チャネル" />
         </motion.text>
 
-        <rect x={232} y={146} width={176} height={12} fill="#e2e8f0" opacity={0.55} />
+        <rect x={232} y={146} width={176} height={12} fill="var(--oxide)" />
         <text x={414} y={141} fontSize={11} fill="var(--muted)">
           <tspan x={414}>
             <T en="◂ oxide" ja="◂ 酸化膜" />

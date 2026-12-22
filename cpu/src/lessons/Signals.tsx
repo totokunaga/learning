@@ -2,7 +2,7 @@ import { MotionConfig } from "motion/react";
 import { Callout, Stage } from "../components/ui";
 import { NoisyBits } from "./signals/NoisyBits";
 import { WireDemo } from "./signals/Wire";
-import { Clock } from "./signals/Clock";
+import { ClockRace } from "./signals/ClockRace";
 import { RealPhotos } from "../components/RealPhotos";
 import { T } from "../i18n";
 import "./Signals.css";
@@ -127,17 +127,43 @@ export default function SignalsLesson() {
         <T
           en={
             <>
-              A chip has billions of transistors, and their signals arrive at slightly different times. If every part
-              acted the moment its inputs changed, some parts would read a bit that was still on its way. The fix is
-              a <strong>clock</strong>, one signal that flips between 0 and 1 at a steady rate and reaches every part
-              of the chip.
+              A number travels on several wires at once, one per bit, and those wires rarely have the same length. Below,
+              a sender counts 0, 1, 2, 3 on two wires. The 2s bit takes a long path and the 1s bit takes a short one.
+              First, watch what happens if the receiver acts the moment anything changes.
             </>
           }
           ja={
             <>
-              チップには何十億個ものトランジスタがあり、それぞれの信号が届くタイミングは少しずつずれています。もしどの部分も入力が変わった瞬間に動いたら、まだ届く途中のビットを読んでしまう部分が出てきます。そこで使うのが
-              <strong>クロック</strong>
-              です。クロックは、一定のリズムで0と1を行き来する1本の信号で、チップのすみずみまで届きます。
+              数は、ビットごとに1本ずつ、何本かの配線で同時に送られます。その配線の長さがそろうことはめったにありません。下の図では、送信側が2本の配線で0、1、2、3と数えます。2の位のビットは長い経路を、1の位のビットは短い経路を通ります。まずは、受信側が何かが変わった瞬間に読み取ると、どうなるかを見てみましょう。
+            </>
+          }
+        />
+      </p>
+      <Stage
+        title={{ en: "Why a chip needs a clock", ja: "チップにクロックが必要なわけ" }}
+        hint={{
+          en: "Watch the receiver with no clock, then switch on the clock. Shorten the tick until the readings go wrong.",
+          ja: "まずクロックなしで受信側を見てから、クロックありに切りかえましょう。1ティックを短くしていくと、どこで読み間違えるでしょうか。",
+        }}
+      >
+        <ClockRace />
+      </Stage>
+      <p>
+        <T
+          en={
+            <>
+              The fix is a <strong>clock</strong>, one signal that flips between 0 and 1 at a steady rate and reaches
+              every part of the chip. Each rise from 0 to 1 is a <strong>tick</strong>. Parts change their outputs on a
+              tick and read their inputs only on the next tick, so every signal gets a whole tick to arrive and settle.
+              A tick must last longer than the slowest path, and that sets how fast a chip can run.
+            </>
+          }
+          ja={
+            <>
+              そこで使うのが<strong>クロック</strong>
+              です。クロックは、一定のリズムで0と1を行き来する1本の信号で、チップのすみずみまで届きます。クロックが0から1に上がる瞬間を
+              <strong>ティック</strong>
+              と呼びます。各部分はティックで出力を変え、入力は次のティックでだけ読み取ります。こうすれば、どの信号にも届いて落ち着くまでに1ティック分の時間があります。1ティックはいちばん遅い経路より長くなければならず、それがチップの速さの上限を決めます。
             </>
           }
         />
@@ -146,28 +172,18 @@ export default function SignalsLesson() {
         <T
           en={
             <>
-              Each time the clock rises from 0 to 1 is a <strong>tick</strong>. On every tick, every storage box in the
-              chip saves its input at the same moment. Between ticks, signals have time to travel and settle.
-              Everything in the chip moves in step.
+              Not every computer has used a clock. The IAS machine at Princeton, fully working in 1952, had none. Each
+              part signaled the next one when its work was done. That design works, but it is harder to get right, so
+              almost every CPU today uses a clock.
             </>
           }
           ja={
             <>
-              クロックが0から1に上がる瞬間を<strong>ティック</strong>
-              と呼びます。ティックのたびに、チップの中にある記憶用の箱がすべて、同じ瞬間に入力を保存します。ティックとティックの間に、信号は伝わって落ち着く時間があります。こうして、チップの中のすべてが同じタイミングで動きます。
+              すべてのコンピュータがクロックを使ってきたわけではありません。プリンストンで作られ、1952年に本格的に動き出したIASマシンには、クロックがありませんでした。各部分は、自分の仕事が終わると次の部分に知らせていました。この方式でも動きますが、正しく設計するのが難しいので、今のCPUはほとんどすべてクロックを使っています。
             </>
           }
         />
       </p>
-      <Stage
-        title={{ en: "The clock ticking", ja: "時を刻むクロック" }}
-        hint={{
-          en: "Change the clock speed, or pause and step one tick at a time. The boxes only move on a tick.",
-          ja: "クロックの速さを変えたり、一時停止して1ティックずつ進めたりしてみましょう。箱が動くのはティックのときだけです。",
-        }}
-      >
-        <Clock />
-      </Stage>
       <p>
         <T
           en={

@@ -36,7 +36,7 @@ function Strip({ fs, lit, head }: { fs: Fs; lit: ReadonlySet<number>; head: numb
   return (
     <svg viewBox={`0 0 ${BLOCKS * CELL} 46`} className="fs-strip" aria-hidden>
       {fs.bitmap.map((_, b) => (
-        <rect key={b} x={b * CELL + 1} y={14} width={CELL - 2} height={30} rx={3} fill="#0f172a" stroke="#334155" />
+        <rect key={b} x={b * CELL + 1} y={14} width={CELL - 2} height={30} rx={3} fill="var(--panel-2)" stroke="var(--line)" />
       ))}
       {fs.dir.flatMap(({ name, inode }) =>
         fs.inodes[inode]!.blocks.map((b, part) => (

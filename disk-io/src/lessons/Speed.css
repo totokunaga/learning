@@ -4,7 +4,7 @@
 .sp-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
 .sp-pill:hover { border-color: var(--accent-2); color: var(--text); }
 .sp-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
-.sp-caption { min-height: 3em; margin: 12px 0 0; max-width: 70ch; }
+.sp-caption { min-height: 3em; margin: 12px 0 0; }
 .sp-note { color: var(--muted); font-size: .85rem; flex: 1 1 220px; }
 
 .sp-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px; margin-top: 6px; }

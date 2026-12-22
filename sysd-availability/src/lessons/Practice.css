@@ -3,7 +3,7 @@
 .pr-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 14px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
 .pr-pill:hover { border-color: var(--accent-2); color: var(--text); }
 .pr-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
-.pr-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+.pr-caption { min-height: 4.8em; margin: 12px 0 0; }
 
 .pr-waves { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; font-family: var(--mono); font-size: .85rem; }
 .pr-wave { padding: 2px 10px; border-radius: 99px; border: 1px dashed var(--line); color: var(--muted); transition: background .3s, color .3s, border-color .3s; }
@@ -55,5 +55,5 @@
 .pr-spares-label { color: var(--muted); font-size: .85rem; }
 .pr-spare { font-size: .85rem; padding: 6px 12px; }
 
-.pr-takeaways { display: flex; flex-direction: column; gap: 8px; max-width: 70ch; padding-left: 1.2em; }
+.pr-takeaways { display: flex; flex-direction: column; gap: 8px; padding-left: 1.2em; }
 .pr-takeaways li::marker { color: var(--accent); }

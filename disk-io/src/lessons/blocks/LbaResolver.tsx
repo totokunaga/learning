@@ -127,7 +127,7 @@ function HddView({ lba, request }: { lba: number; request: number }) {
               return (
                 <g key={`${track}-${s}`}>
                   <path d={wedge(r0, r1, a - half, a + half)} fill={fill} stroke={me ? "var(--warn)" : "none"} strokeWidth={me ? 2 : 0} />
-                  <motion.text x={lx} y={ly + 3} textAnchor="middle" fontSize={8.5} fill={me && phase === "here" ? "#0b1020" : "#cbd5e1"} fontFamily="var(--mono)" style={{ rotate: upright }}>
+                  <motion.text x={lx} y={ly + 3} textAnchor="middle" fontSize={8.5} fill={me && phase === "here" ? "var(--on-accent)" : "#cbd5e1"} fontFamily="var(--mono)" style={{ rotate: upright }}>
                     {label}
                   </motion.text>
                 </g>
@@ -244,7 +244,7 @@ function SsdView({ lba, ssd, moved }: { lba: number; ssd: typeof START_SSD; move
             <g key={slot}>
               <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={3} fill={fill} stroke={p.kind === "free" ? "#334155" : "none"} strokeDasharray={p.kind === "free" ? "3 2" : undefined} />
               {p.kind !== "free" && (
-                <text x={b.x + b.w / 2} y={b.y + 15} textAnchor="middle" fontSize={10} fontFamily="var(--mono)" fill={me ? "#0b1020" : p.kind === "invalid" ? "#71717a" : "#cbd5e1"} textDecoration={p.kind === "invalid" ? "line-through" : undefined}>
+                <text x={b.x + b.w / 2} y={b.y + 15} textAnchor="middle" fontSize={10} fontFamily="var(--mono)" fill={me ? "var(--on-accent)" : p.kind === "invalid" ? "#71717a" : "#cbd5e1"} textDecoration={p.kind === "invalid" ? "line-through" : undefined}>
                   {p.lba}
                 </text>
               )}

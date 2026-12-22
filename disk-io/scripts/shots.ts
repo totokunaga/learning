@@ -15,6 +15,7 @@ const build = readdirSync(cache).filter((d) => d.startsWith("chromium_headless_s
 if (!build) throw new Error(`no chromium_headless_shell build in ${cache}`);
 const executablePath = join(cache, build, "chrome-headless-shell-mac-arm64/chrome-headless-shell");
 
+const theme = process.env.THEME ?? "dark";
 const out = new URL("../shots/", import.meta.url).pathname;
 mkdirSync(out, { recursive: true });
 
@@ -27,7 +28,13 @@ for (const id of ids)
       const errors: string[] = [];
       page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
       page.on("pageerror", (e) => errors.push(e.message));
-      await page.addInitScript((l) => localStorage.setItem("lang", l), lang);
+      await page.addInitScript(
+        ([l, th]) => {
+          localStorage.setItem("lang", l);
+          localStorage.setItem("theme", th);
+        },
+        [lang, theme] as const,
+      );
       await page.goto(`${base}/#${id}`, { waitUntil: "networkidle" });
       await page.waitForTimeout(800);
       await page.evaluate(async () => {
@@ -42,12 +49,12 @@ for (const id of ids)
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         broken: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src),
       }));
-      const file = join(out, `${id}-${lang}-${width}.png`);
+      const file = join(out, `${id}-${lang}-${width}-${theme}.png`);
       await page.screenshot({ path: file, fullPage: true });
       const bad = report.overflow > 0 || report.broken.length > 0 || errors.length > 0;
       if (bad) failures++;
       console.log(
-        `${bad ? "FAIL" : "ok  "} ${id} ${lang} ${width}px` +
+        `${bad ? "FAIL" : "ok  "} ${id} ${lang} ${width}px ${theme}` +
           (report.overflow > 0 ? ` overflow=${report.overflow}px` : "") +
           (report.broken.length ? ` broken=${report.broken.join(",")}` : "") +
           (errors.length ? ` errors=${JSON.stringify(errors)}` : "") +

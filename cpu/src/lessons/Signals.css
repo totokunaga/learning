@@ -8,3 +8,7 @@
 .sg-readouts > div { display: flex; flex-direction: column; }
 .sg-big { font-family: var(--mono); font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
 .sg-unit { color: var(--muted); font-size: .85rem; }
+.sg-race-slider { display: flex; align-items: center; gap: 10px; color: var(--muted); flex: 1; min-width: 260px; }
+.sg-race-slider input { flex: 1; accent-color: var(--accent-2); }
+.sg-race-slider .mono { color: var(--text); white-space: nowrap; }
+.sg-race-caption { min-height: 5.2em; margin: 12px 0 0; }
