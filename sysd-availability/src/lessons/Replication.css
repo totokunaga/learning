@@ -1,0 +1,61 @@
+.rp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.rp-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 14px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.rp-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.rp-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+
+.stage svg.rp-svg { max-width: 680px; margin: 0 auto; }
+.rp-svg { width: 100%; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; }
+.rp-links line { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 5; }
+.rp-link-label { fill: var(--muted); font-size: 12px; }
+.rp-client-link { fill: none; stroke: var(--accent-2); stroke-width: 2; }
+.rp-client { fill: var(--panel); stroke: var(--accent-2); stroke-width: 2; }
+.rp-client-label { fill: var(--text); font-size: 11px; font-weight: 700; }
+
+.rp-server-box { fill: var(--panel); stroke: var(--line); stroke-width: 2; transition: stroke .3s, fill .3s; }
+.rp-server.primary .rp-server-box { stroke: var(--warn); fill: color-mix(in srgb, var(--warn) 10%, var(--panel)); }
+.rp-server.down .rp-server-box { stroke: var(--bad); fill: var(--off); }
+.rp-server-name { fill: var(--text); font-size: 13px; font-weight: 700; }
+.rp-role { font-size: 11px; font-weight: 700; fill: var(--muted); }
+.rp-role.primary { fill: var(--warn); }
+.rp-role.down { fill: var(--bad); }
+.rp-slot { fill: none; stroke: var(--line); stroke-dasharray: 3 3; }
+.rp-slot.full { fill: var(--accent); stroke: none; }
+.rp-slot-num { fill: var(--bg); font-family: var(--mono); font-size: 10px; font-weight: 800; }
+.rp-cross { stroke: var(--bad); stroke-width: 5; stroke-linecap: round; }
+
+.rp-packet.copy circle { fill: var(--accent); }
+.rp-packet.ack circle { fill: var(--good); }
+.rp-packet text { fill: var(--bg); font-family: var(--mono); font-size: 10px; font-weight: 800; }
+
+.rp-writes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; min-height: 30px; font-size: .85rem; }
+.rp-writes-label { color: var(--muted); }
+.rp-writes-empty { color: var(--muted); font-style: italic; }
+.rp-write { font-family: var(--mono); padding: 2px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel-2); white-space: nowrap; }
+.rp-write.saved { border-color: var(--good); color: var(--good); }
+.rp-write.waiting { border-color: var(--warn); color: var(--warn); }
+.rp-write.failed { border-color: var(--muted); color: var(--muted); }
+.rp-write.lost { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 16%, var(--panel)); text-decoration: line-through; }
+.rp-danger:not(:disabled) { border-color: color-mix(in srgb, var(--bad) 60%, var(--line)); }
+.rp-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+
+.rp-panels { display: flex; flex-direction: column; gap: 10px; }
+.rp-panel { display: grid; grid-template-columns: 170px minmax(0, 420px); align-items: center; gap: 8px 16px; background: var(--panel-2); border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px; transition: border-color .3s; }
+@media (max-width: 640px) { .rp-panel { grid-template-columns: minmax(0, 1fr); } }
+.rp-panel.up { border-color: color-mix(in srgb, var(--good) 55%, var(--line)); }
+.rp-panel.down { border-color: var(--bad); }
+.rp-panel-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.rp-badge { font-size: .78rem; font-weight: 800; padding: 2px 10px; border-radius: 99px; }
+.rp-badge.up { background: color-mix(in srgb, var(--good) 22%, var(--panel)); color: var(--good); }
+.rp-badge.down { background: color-mix(in srgb, var(--bad) 22%, var(--panel)); color: var(--bad); }
+.rp-map { width: 100%; }
+.rp-region { fill: var(--panel); stroke: var(--line); transition: fill .3s, stroke .3s; }
+.rp-region.struck { fill: color-mix(in srgb, var(--bad) 20%, var(--panel)); stroke: var(--bad); }
+.rp-region-label { fill: var(--muted); font-size: 10px; font-weight: 700; }
+.rp-zone { fill: var(--panel-2); stroke: var(--line); transition: fill .3s; }
+.rp-zone.dark { fill: #111827; stroke: var(--bad); }
+.rp-zone-label { fill: var(--muted); font-family: var(--mono); font-size: 10px; }
+.rp-dot circle { fill: var(--good); }
+.rp-dot.dead circle { fill: var(--off); }
+.rp-dot-x { stroke: var(--bad); stroke-width: 2; stroke-linecap: round; }
+.rp-panel-foot { flex-basis: 100%; color: var(--muted); font-size: .82rem; }
+.rp-formula { font-size: .92rem; margin: 12px 0 0; max-width: 70ch; }

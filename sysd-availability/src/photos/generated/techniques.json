@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "aws-ashburn",
+    "src": "photos/aws-ashburn.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Vahurzpu",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AWS_servers_in_Ashburn,_group_1,_2020-10-09_1.jpg"
+  },
+  {
+    "id": "google-the-dalles",
+    "src": "photos/google-the-dalles.jpg",
+    "width": 960,
+    "height": 609,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Tony Webster from Minneapolis, Minnesota, United States",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Google_Datacenter_-_The_Dalles,_Oregon_(17832143871).jpg"
+  },
+  {
+    "id": "breaker-box",
+    "src": "photos/breaker-box.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Douglas Paul Perkins",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circuit_Breaker.jpg"
+  },
+  {
+    "id": "canary-coal-mine",
+    "src": "photos/canary-coal-mine.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "George McCaa, U.S. Bureau of Mines",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canary_coal_mine.jpg"
+  },
+  {
+    "id": "canary-bird",
+    "src": "photos/canary-bird.jpg",
+    "width": 960,
+    "height": 916,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Bidgee",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Canary_(Serinus_canaria).jpg"
+  },
+  {
+    "id": "noc-iupui",
+    "src": "photos/noc-iupui.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Alan Levine from United States",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NOC-IUPUI.jpg"
+  }
+]
