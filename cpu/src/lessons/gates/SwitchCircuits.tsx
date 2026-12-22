@@ -33,7 +33,7 @@ const CIRCUITS: readonly Circuit[] = [
     gate: "AND",
     explain: {
       en: "The two switches are in a row. The current has only one path, through A and then through B, so the lamp lights only when A and B are both on.",
-      ja: "2つのスイッチが一列に並んでいます。電流の通り道はAを通ってからBを通る1本だけです。なので、AとBが両方ONのときだけランプがつきます。",
+      ja: "2つのスイッチが一列に並んでいます。電流の通り道はAを通ってからBを通る1本だけです。そのため、AとBが両方ONのときだけランプがつきます。",
     },
     segments: [
       { d: "M50 100 V40 H170", live: (i) => i.a && i.b },
@@ -52,7 +52,7 @@ const CIRCUITS: readonly Circuit[] = [
     gate: "OR",
     explain: {
       en: "The two switches are side by side. The current can take either path, so the lamp lights when A is on, B is on, or both are on.",
-      ja: "2つのスイッチが横に並んでいます。電流はどちらの道を通ってもかまいません。なので、AがONでも、BがONでも、両方ONでもランプがつきます。",
+      ja: "2つのスイッチが横に並んでいます。電流はどちらの道を通ってもかまいません。そのため、AがONでも、BがONでも、両方ONでもランプがつきます。",
     },
     segments: [
       { d: "M50 100 V40 H150", live: (i) => i.a || i.b },

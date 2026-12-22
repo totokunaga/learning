@@ -156,7 +156,7 @@ export function RippleAdder() {
         ja={
           <>
             <strong style={{ color: "var(--bad)" }}>オーバーフロー！</strong> {a} + {b} = {a + b}{" "}
-            ですが、4ビットで表せるのは{MAX}までです。最後の繰り上がりは行き場がないので、加算器には {bin(sum)} = {sum}{" "}
+            ですが、4ビットで表せるのは{MAX}までです。最後の繰り上がりを入れる桁がないので、加算器には {bin(sum)} = {sum}{" "}
             と表示されます。
           </>
         }

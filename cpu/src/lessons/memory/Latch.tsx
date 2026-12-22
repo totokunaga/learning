@@ -88,7 +88,7 @@ export function Latch() {
   else if (wires.q)
     status = {
       en: "Q = 1, and it stays 1 even though S is back to 0. The loop is storing it.",
-      ja: "Q = 1。Sが0に戻っても、Qは1のままです。ループが記憶しているのです。",
+      ja: "Q = 1。Sが0に戻っても、Qは1のままです。ループがこの1を記憶しています。",
     };
 
   return (

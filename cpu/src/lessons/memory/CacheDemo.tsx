@@ -268,7 +268,7 @@ export function CacheDemo() {
             ? describe(report)
             : {
                 en: "The cache starts empty. Pick an address in RAM for the CPU to load.",
-                ja: "最初、キャッシュは空っぽです。CPUに読み込ませたいアドレスをRAMから選びましょう。",
+                ja: "最初、キャッシュは空です。CPUに読み込ませたいアドレスをRAMから選びましょう。",
               },
         )}
       </p>

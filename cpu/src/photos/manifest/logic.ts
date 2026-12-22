@@ -10,7 +10,7 @@ export const photos = [
       ja: "小さな青いリレーと配線がぎっしり並んだ、背の高い金属のラック。復元されたコンピュータZuse Z3の一部",
     },
     caption: {
-      en: "Part of a rebuilt Zuse Z3, a computer from 1941, before transistors existed. The blue boxes are relays, switches that an electromagnet flips, and they do the job of the transistors above.",
+      en: "Part of a rebuilt Zuse Z3, a computer from 1941, before transistors existed. The blue boxes are relays, switches that an electromagnet flips. They do the job of the transistors above.",
       ja: "復元されたZuse Z3の一部です。Z3は、トランジスタがまだなかった1941年のコンピュータです。青い箱はリレーと呼ばれる、電磁石で切り替えるスイッチです。上の回路のトランジスタと同じ役目をしています。",
     },
   },
@@ -23,7 +23,7 @@ export const photos = [
     },
     caption: {
       en: "A 7400 chip made by Texas Instruments in 1973. Its 14 pins connect to four NAND gates like the one in the playground, plus power and ground.",
-      ja: "テキサス・インスツルメンツが1973年に作った7400チップです。上で試したのと同じNANDゲートが4個入っていて、14本のピンはそれらのゲートと電源、グラウンドにつながっています。",
+      ja: "テキサス・インスツルメンツが1973年に作った7400チップです。上で試したのと同じNANDゲートが4個入っています。14本のピンは、それらのゲートと電源、グラウンドにつながっています。",
     },
   },
   {
@@ -34,8 +34,8 @@ export const photos = [
       ja: "小さな正方形のシリコンダイの顕微鏡写真。青と金色の回路パターンがあり、縁には黒っぽいボンディングワイヤが見える",
     },
     caption: {
-      en: "A microscope view of the silicon inside a 54LS00, a close relative of the 7400 that also holds four NAND gates. The die is less than 1 mm wide, and the dark threads at its edges are wires to the pins.",
-      ja: "54LS00の中にあるシリコンを顕微鏡で見たところです。54LS00は7400の仲間で、同じくNANDゲートを4個持っています。ダイの幅は1 mm足らずで、縁にある黒っぽい糸はピンへつながる配線です。",
+      en: "A microscope view of the silicon inside a 54LS00, a variant of the 7400 that also holds four NAND gates. The die is less than 1 mm wide. The thin dark lines at its edges are wires to the pins.",
+      ja: "54LS00の中にあるシリコンを顕微鏡で見たところです。54LS00は7400の派生版で、同じくNANDゲートを4個持っています。ダイの幅は1 mm足らずです。縁にある黒っぽい細い線は、ピンへつながる配線です。",
     },
   },
 
@@ -60,7 +60,7 @@ export const photos = [
       ja: "FLH 241と7483の文字がある黒いチップ。黄色い回路基板にはんだ付けされている",
     },
     caption: {
-      en: "A 7483 chip from 1973 adds two 4-bit numbers, the same job as the adder above. Two of them chained by their carry pins add 8-bit numbers.",
+      en: "A 7483 chip from 1973 adds two 4-bit numbers, the same job as the adder above. Two of them, connected through their carry pins, add 8-bit numbers.",
       ja: "1973年の7483チップです。上の加算器と同じように、4ビットの数を2つ足します。2個を繰り上がりのピンでつなげば、8ビットの数を足せます。",
     },
   },
@@ -75,7 +75,7 @@ export const photos = [
     },
     caption: {
       en: "A core memory plane that stores 1,024 bits, one in each tiny magnetic ring. Unlike the latch, a ring keeps its bit when the power goes off.",
-      ja: "1,024ビットを記憶するコアメモリの板です。小さな磁石のリング1つに1ビットずつ記憶します。ラッチと違って、リングは電源が切れてもビットを覚えています。",
+      ja: "1,024ビットを記憶するコアメモリの板です。小さな磁石のリング1つに1ビットずつ記憶します。ラッチと違って、リングは電源が切れてもビットを保ちます。",
     },
   },
   {
@@ -87,7 +87,7 @@ export const photos = [
     },
     caption: {
       en: "A 74LS273 chip holds eight flip-flops that share one clock pin. That makes it an 8-bit register in a single chip, like the one in the demo.",
-      ja: "74LS273チップには、1本のクロックピンを共有するフリップフロップが8個入っています。つまり、デモと同じ8ビットのレジスタが1つのチップになっているのです。",
+      ja: "74LS273チップには、1本のクロックピンを共有するフリップフロップが8個入っています。つまり、このチップ1つがデモと同じ8ビットのレジスタです。",
     },
   },
   {
@@ -111,14 +111,14 @@ export const photos = [
     },
     caption: {
       en: "An SSD, the slowest level in the race. The two large black chips are flash memory, which keeps your files when the power is off.",
-      ja: "競争でいちばん遅かったSSDです。大きな黒いチップ2個はフラッシュメモリで、電源を切ってもファイルを覚えています。",
+      ja: "競争でいちばん遅かったSSDです。大きな黒いチップ2個はフラッシュメモリで、電源を切ってもファイルが消えません。",
     },
   },
   {
     id: "zen4-die-cache",
     file: "File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen 5 7600@100-000001015 BQ 2246SUY 9LS4795W20142 DSCx14 CCD poly@5xBF.jpg",
     alt: {
-      en: "Microscope photo of a rectangular blue silicon die with busy circuit blocks at the left and right edges and even stripes in the middle",
+      en: "Microscope photo of a rectangular blue silicon die with dense circuit blocks at the left and right edges and even stripes in the middle",
       ja: "長方形の青いシリコンダイの顕微鏡写真。左右の端には細かい回路のブロックがあり、真ん中には均一なしま模様が並んでいる",
     },
     caption: {

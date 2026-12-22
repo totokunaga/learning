@@ -13,7 +13,7 @@ export const GATES: Record<GateKind, Gate> = {
   NOT: {
     arity: 1,
     fn: (a) => !a,
-    rule: { en: "flips its input: 1 becomes 0 and 0 becomes 1.", ja: "は入力を反転させます。1は0に、0は1になります。" },
+    rule: { en: "flips its input, so 1 becomes 0 and 0 becomes 1.", ja: "は入力を反転させます。1は0に、0は1になります。" },
   },
   AND: {
     arity: 2,
