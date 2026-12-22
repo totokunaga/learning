@@ -1,0 +1,118 @@
+.connection-frame { max-width: 600px; margin: 0 auto; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line); padding: 8px; }
+.stage svg.connection-seq, .stage svg.connection-line { width: 100%; }
+
+.connection-host { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; }
+.connection-host.phone { stroke: var(--electron); }
+.connection-host.server { stroke: var(--accent-2); }
+.connection-host-name { fill: var(--text); font-size: 16px; font-weight: 700; }
+.connection-host-ip { fill: var(--muted); font-size: 12px; font-family: var(--mono); }
+.connection-life { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 6; }
+.connection-state { fill: var(--warn); font-size: 12px; font-family: var(--mono); font-weight: 700; }
+.connection-state.open { fill: var(--good); }
+
+.connection-msg.phone { color: var(--electron); }
+.connection-msg.server { color: var(--accent-2); }
+.connection-msg line { stroke: currentColor; stroke-width: 2.5; }
+.connection-msg circle { fill: currentColor; }
+.connection-head.phone { fill: var(--electron); }
+.connection-head.server { fill: var(--accent-2); }
+.connection-flag { fill: currentColor; font-size: 16px; font-weight: 800; font-family: var(--mono); }
+.connection-flag.small { font-size: 12px; }
+.connection-nums { fill: var(--text); font-size: 13px; font-family: var(--mono); }
+.connection-hint-text { fill: var(--muted); font-size: 15px; }
+.connection-unknown { fill: var(--warn); font-size: 15px; font-family: var(--mono); font-weight: 700; }
+
+.connection-caption { min-height: 3.2em; margin: 12px 0 0; }
+.connection-caption.warn { color: var(--warn); }
+.connection-guess { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.connection-choice { font-family: var(--mono); padding: 6px 14px; border-radius: 10px; border: 1px solid var(--warn); background: color-mix(in srgb, var(--warn) 12%, var(--panel)); cursor: pointer; }
+.connection-choice:hover { background: color-mix(in srgb, var(--warn) 24%, var(--panel)); }
+.connection-choice.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--panel)); }
+.connection-miss { flex-basis: 100%; color: var(--muted); font-size: .9rem; }
+
+.connection-small { fill: var(--muted); font-size: 12px; }
+.connection-slot rect, .connection-chip rect { stroke-width: 1.5; }
+.connection-slot text, .connection-chip text { font-size: 13px; font-family: var(--mono); }
+.connection-slot.missing rect { fill: none; stroke: var(--line); stroke-dasharray: 4 4; }
+.connection-slot.missing text { fill: var(--muted); }
+.connection-slot.held rect { fill: color-mix(in srgb, var(--warn) 14%, var(--panel)); stroke: var(--warn); stroke-dasharray: 4 3; }
+.connection-slot.held text { fill: var(--warn); }
+.connection-slot.delivered rect { fill: color-mix(in srgb, var(--good) 22%, var(--panel)); stroke: var(--good); }
+.connection-slot.delivered text { fill: var(--text); }
+.connection-chip.waiting rect { fill: var(--panel-2); stroke: var(--line); }
+.connection-chip.waiting text { fill: var(--muted); }
+.connection-chip.unacked rect { fill: color-mix(in srgb, var(--accent-2) 18%, var(--panel)); stroke: var(--accent-2); }
+.connection-chip.unacked text { fill: var(--text); }
+.connection-chip.acked rect { fill: color-mix(in srgb, var(--good) 22%, var(--panel)); stroke: var(--good); }
+.connection-chip.acked text { fill: var(--text); }
+.connection-lane { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
+.connection-timer-track { fill: var(--line); }
+.connection-timer-fill { fill: var(--warn); }
+.connection-piece { cursor: pointer; }
+.connection-piece rect { fill: color-mix(in srgb, var(--accent-2) 35%, var(--panel)); stroke: var(--accent-2); stroke-width: 2; }
+.connection-piece.resend rect { fill: color-mix(in srgb, var(--warn) 30%, var(--panel)); stroke: var(--warn); }
+.connection-piece:hover rect { stroke: var(--bad); stroke-width: 3; }
+.connection-piece text { fill: var(--text); font-size: 14px; font-family: var(--mono); font-weight: 700; pointer-events: none; }
+.connection-ack rect { fill: color-mix(in srgb, var(--electron) 25%, var(--panel)); stroke: var(--electron); stroke-width: 1.5; }
+.connection-ack text { fill: var(--text); font-size: 12px; font-family: var(--mono); }
+.connection-burst { color: var(--bad); }
+.connection-burst circle { fill: none; stroke: currentColor; stroke-width: 3; }
+.connection-burst text { fill: currentColor; font-size: 24px; font-weight: 800; }
+
+.connection-page { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-family: var(--mono); font-size: .82rem; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.connection-text.delivered { color: var(--text); }
+.connection-text.held { color: var(--warn); opacity: .75; }
+.connection-gap { display: block; margin: 2px 0; padding: 2px 8px; border: 1px dashed var(--line); border-radius: 6px; color: var(--muted); font-family: var(--font); white-space: normal; }
+.connection-gap.hole { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); }
+
+.connection-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.connection-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; }
+.connection-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.connection-pill.on { background: color-mix(in srgb, var(--good) 22%, var(--panel)); border-color: var(--good); color: var(--text); }
+.connection-pill.on.bad { background: color-mix(in srgb, var(--bad) 22%, var(--panel)); border-color: var(--bad); }
+
+.connection-lockline line { stroke: var(--good); stroke-width: 1.5; stroke-dasharray: 8 5; }
+.connection-lockline text { fill: var(--good); font-size: 11px; }
+.connection-check rect { fill: color-mix(in srgb, var(--good) 20%, var(--panel)); stroke: var(--good); stroke-width: 1.5; }
+.connection-check text { fill: var(--good); font-size: 13px; font-weight: 700; }
+
+.connection-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.connection-key-col { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); font-size: .9rem; min-width: 0; }
+.connection-key-col.phone { border-color: var(--electron); }
+.connection-key-col.server { border-color: var(--accent-2); }
+.connection-key-col.spy { border-style: dashed; color: var(--muted); }
+.connection-key-col code { font-size: .85rem; overflow-wrap: anywhere; }
+.connection-key { color: var(--good); font-family: var(--mono); font-size: 1.15rem; }
+.connection-slider { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.connection-slider input { flex: 1; width: 0; min-width: 0; accent-color: var(--electron); }
+@media (max-width: 700px) { .connection-keys { grid-template-columns: 1fr; } }
+
+.connection-spy { margin-top: 18px; display: flex; flex-direction: column; gap: 12px; }
+.connection-msg-input { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: .88rem; }
+.connection-msg-input textarea { font: inherit; font-family: var(--mono); font-size: .85rem; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; resize: vertical; width: 100%; }
+.connection-capture { border-radius: 10px; border: 1px solid var(--good); background: color-mix(in srgb, var(--good) 6%, var(--panel)); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.connection-capture.open { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--panel)); }
+.connection-capture-title { font-weight: 700; }
+.connection-capture-addr { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.connection-capture-note { font-size: .88rem; color: var(--muted); }
+.connection-capture-note.bad { color: var(--bad); font-weight: 600; }
+.connection-hex { display: flex; flex-wrap: wrap; gap: 3px 6px; font-size: .82rem; color: var(--good); }
+.connection-plain { margin: 0; font-size: .85rem; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .connection-host-name { font-size: 20px; }
+  .connection-host-ip { font-size: 14px; }
+  .connection-state { font-size: 15px; }
+  .connection-flag { font-size: 20px; }
+  .connection-flag.small { font-size: 14px; }
+  .connection-nums { font-size: 16px; }
+  .connection-small { font-size: 15px; }
+  .connection-slot text, .connection-chip text { font-size: 16px; }
+  .connection-piece text { font-size: 17px; }
+  .connection-ack text { font-size: 15px; }
+  .connection-check text { font-size: 15px; }
+  .connection-lockline text { font-size: 14px; }
+  .connection-hint-text { fill: var(--muted); font-size: 15px; }
+.connection-unknown { font-size: 18px; }
+  .connection-hint-text { font-size: 18px; }
+}

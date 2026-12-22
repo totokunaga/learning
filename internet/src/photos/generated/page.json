@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "tcp-inventors",
+    "src": "photos/tcp-inventors.jpg",
+    "width": 960,
+    "height": 1440,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Duncan.Hull",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dr_Vint_Cerf_ForMemRS.jpg"
+  },
+  {
+    "id": "data-center",
+    "src": "photos/data-center.jpg",
+    "width": 960,
+    "height": 638,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "BalticServers.com",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg"
+  },
+  {
+    "id": "first-web-server",
+    "src": "photos/first-web-server.jpg",
+    "width": 960,
+    "height": 634,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Geni",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NeXTcube_first_webserver.JPG"
+  },
+  {
+    "id": "berners-lee",
+    "src": "photos/berners-lee.jpg",
+    "width": 960,
+    "height": 1324,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Enrique Dans from Madrid, Spain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_April_2009.jpg"
+  },
+  {
+    "id": "oled-subpixels",
+    "src": "photos/oled-subpixels.jpg",
+    "width": 960,
+    "height": 703,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Грибков михаил",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%82%D1%80%D0%B8%D1%86%D0%B0_%D1%81%D0%BC%D0%B0%D1%80%D1%82%D1%84%D0%BE%D0%BD%D0%B0_(_Super_amoled).jpg"
+  },
+  {
+    "id": "lcd-subpixels",
+    "src": "photos/lcd-subpixels.jpg",
+    "width": 960,
+    "height": 768,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Saurabh R. Patil",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Screen_of_iPod_touch_at_400X.jpg"
+  }
+]
