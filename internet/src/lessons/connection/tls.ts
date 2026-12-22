@@ -1,7 +1,7 @@
 import type { Side } from "./handshake";
 
 /** A simplified TLS 1.3 handshake (RFC 8446, section 2), one message or check per step. */
-export type TlsStepId = "client-hello" | "server-hello" | "check" | "finished" | "data";
+export type TlsStepId = "client-hello" | "server-hello" | "server-proof" | "check" | "finished" | "data";
 
 export type TlsStep = {
   readonly id: TlsStepId;
@@ -15,7 +15,8 @@ export type TlsStep = {
 
 export const TLS_STEPS: readonly TlsStep[] = [
   { id: "client-hello", from: "phone", messages: ["ClientHello"], encrypted: false },
-  { id: "server-hello", from: "server", messages: ["ServerHello", "Certificate", "Finished"], encrypted: false },
+  { id: "server-hello", from: "server", messages: ["ServerHello"], encrypted: false },
+  { id: "server-proof", from: "server", messages: ["Certificate", "Finished"], encrypted: true },
   { id: "check", from: null, messages: [], encrypted: true },
   { id: "finished", from: "phone", messages: ["Finished"], encrypted: true },
   { id: "data", from: "phone", messages: ["Application Data"], encrypted: true },

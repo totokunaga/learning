@@ -15,15 +15,15 @@ function meaning(res: Response, req: Request): Bi {
       return req.method === "HEAD"
         ? {
             en: `OK, but HEAD asks for the headers only, so the body is empty. Content-Length still says the page is ${header(res, "Content-Length")} bytes.`,
-            ja: `OK。でもHEADはヘッダーだけをたのむので、本文は空です。Content-Length は、ページが${header(res, "Content-Length")}バイトだと伝えています。`,
+            ja: `OK。ただし、HEADはヘッダーだけをたのむので本文は空です。それでも Content-Length は、ページが${header(res, "Content-Length")}バイトあることを伝えています。`,
           }
         : {
             en: `OK. Here is the file. The body holds all ${header(res, "Content-Length")} bytes of the page.`,
-            ja: `OK。ファイルをどうぞ、という意味です。本文にページの${header(res, "Content-Length")}バイトがすべて入っています。`,
+            ja: `OK。「ファイルをどうぞ」という意味です。本文には、ページの${header(res, "Content-Length")}バイトがすべて入っています。`,
           };
     case 301:
       return {
-        en: "Moved Permanently. The page now lives at the address in Location. A browser follows it by itself and sends a new request.",
+        en: "Moved Permanently. The page has moved for good to the address in Location. A browser sends a new request there on its own.",
         ja: "Moved Permanently（引っこしました）。ページは Location に書かれた場所に移りました。ブラウザは自動でそこへ新しいリクエストを送ります。",
       };
     case 304:
@@ -87,7 +87,7 @@ export function RequestBuilder() {
         </div>
         <label className="http-check">
           <input type="checkbox" checked={hasCopy} onChange={(e) => change(() => setHasCopy(e.target.checked))} />
-          <T en={<>The phone already has a copy with ETag <code>{ETAG}</code></>} ja={<>スマホはETagが <code>{ETAG}</code> のコピーをもっている</>} />
+          <T en={<>The phone already has a copy with ETag <code>{ETAG}</code></>} ja={<>スマホは ETag が <code>{ETAG}</code> のコピーをすでにもっている</>} />
         </label>
       </div>
 
@@ -160,7 +160,7 @@ export function RequestBuilder() {
             {round > 0 && fileRow < 0 && (
               <li className="http-file miss">
                 <code>{path}</code>
-                <span>{t({ en: "no such file", ja: "そんなファイルはない" })}</span>
+                <span>{t({ en: "no such file", ja: "このファイルはない" })}</span>
               </li>
             )}
           </ul>

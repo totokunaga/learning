@@ -132,7 +132,7 @@ export function PixelMixer() {
             <div className="pixels-swatch-wrap">
               <div className="pixels-swatch" style={{ background: cssColor(rgb) }} />
               <span>
-                <T en="Your color" ja="あなたの色" />
+                <T en="Your color" ja="つくった色" />
               </span>
             </div>
             <div className="pixels-swatch-wrap">

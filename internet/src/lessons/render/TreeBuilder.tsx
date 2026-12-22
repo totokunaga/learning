@@ -18,7 +18,7 @@ function explain(step: ParseStep): Bi {
   const tok = step.token;
   const parent = step.nodes[step.open.at(-1)!]!;
   const inside = nameIn(parent);
-  if (!tok) return { en: "The tree starts with one node, the document. Every other node will hang below it.", ja: "木は「ドキュメント」という1つのノードから始まります。ほかのノードはすべて、この下にぶら下がります。" };
+  if (!tok) return { en: "The tree starts with one node, the document. Every other node goes below it.", ja: "木は「ドキュメント」という1つのノードから始まります。ほかのノードはすべて、この下につながります。" };
   switch (tok.kind) {
     case "doctype":
       return { en: "The doctype tells the browser to follow today's standard rules for this page.", ja: "doctype は、このページを今の標準のルールで読むようにブラウザに伝えます。" };
@@ -27,18 +27,18 @@ function explain(step: ParseStep): Bi {
       const where = nameIn(step.nodes[added.parent!]!);
       return {
         en: `<${tok.tag}> makes a new ${tok.tag} element inside ${where.en}. It stays open, so the next nodes go inside it.`,
-        ja: `<${tok.tag}> で、${where.ja} の中に新しい ${tok.tag} 要素ができます。この要素は開いたままなので、次のノードはこの中に入ります。`,
+        ja: `<${tok.tag}> で、${where.ja}の中に新しい ${tok.tag} 要素ができます。この要素は開いたままなので、次のノードはこの中に入ります。`,
       };
     }
     case "end":
       return {
         en: `</${tok.tag}> closes the ${tok.tag} element. New nodes now go inside ${inside.en}.`,
-        ja: `</${tok.tag}> で ${tok.tag} 要素が閉じます。これからのノードは ${inside.ja} の中に入ります。`,
+        ja: `</${tok.tag}> で ${tok.tag} 要素が閉じます。このあとのノードは${inside.ja}の中に入ります。`,
       };
     case "text":
       return {
         en: `The text "${tok.text}" becomes a text node inside ${inside.en}.`,
-        ja: `文字「${tok.text}」が、${inside.ja} の中の文字のノードになります。`,
+        ja: `文字「${tok.text}」が、${inside.ja}の中の文字のノードになります。`,
       };
   }
 }

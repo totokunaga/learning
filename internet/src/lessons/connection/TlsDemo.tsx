@@ -5,15 +5,17 @@ import { TRIP } from "../shared/trip";
 import { agree, DH, hex, TLS_STEPS, toyCipher, type KeyAgreement, type TlsStepId } from "./tls";
 
 const X = { phone: 90, server: 390 } as const;
-const rowY = (i: number) => 100 + i * 60 + (i >= 2 ? 30 : 0);
-const LOCK_Y = 214;
+const rowY = (i: number) => 100 + i * 60 + (i >= 2 ? 34 : 0);
+const LOCK_Y = 212;
 
 function detail(id: TlsStepId, k: KeyAgreement): Bi {
   switch (id) {
     case "client-hello":
       return { en: `key share ${k.phonePublic}, name ${TRIP.host}`, ja: `鍵のもと ${k.phonePublic}、名前 ${TRIP.host}` };
     case "server-hello":
-      return { en: `key share ${k.serverPublic}, certificate`, ja: `鍵のもと ${k.serverPublic}、証明書` };
+      return { en: `key share ${k.serverPublic}`, ja: `鍵のもと ${k.serverPublic}` };
+    case "server-proof":
+      return { en: `certificate for ${TRIP.host}`, ja: `${TRIP.host} の証明書` };
     case "check":
       return { en: "certificate checked", ja: "証明書を確認" };
     case "finished":
@@ -26,16 +28,21 @@ function detail(id: TlsStepId, k: KeyAgreement): Bi {
 function caption(id: TlsStepId | null, k: KeyAgreement): Bi {
   switch (id) {
     case null:
-      return { en: "The TCP connection is open. Nothing on it is secret yet.", ja: "TCPの通り道は開きました。でも、まだ何も秘密になっていません。" };
+      return { en: "The TCP connection is open. Nothing on it is secret yet.", ja: "TCPの通り道が開きました。ただし、流れるものはまだ何も秘密になっていません。" };
     case "client-hello":
       return {
         en: `ClientHello. The phone lists the ciphers it knows, sends its public key share ${k.phonePublic}, and names the site it wants.`,
-        ja: `ClientHello。スマホは使える暗号の一覧と、公開してよい鍵のもと ${k.phonePublic} と、行きたいサイトの名前を送ります。`,
+        ja: `ClientHello。スマホは、使える暗号の一覧、公開してよい鍵のもと ${k.phonePublic}、つなぎたいサイトの名前を送ります。`,
       };
     case "server-hello":
       return {
-        en: `ServerHello. The server picks a cipher and sends its own key share ${k.serverPublic}. From here on, both sides can compute the same key, so the certificate already travels encrypted.`,
-        ja: `ServerHello。サーバーは暗号を1つ選び、自分の鍵のもと ${k.serverPublic} を送ります。ここから先は両方が同じ鍵を計算できるので、証明書はもう暗号化されて届きます。`,
+        en: `ServerHello. The server picks a cipher and sends its own key share ${k.serverPublic}. Now both sides can compute the same key.`,
+        ja: `ServerHello。サーバーは暗号を1つ選び、自分の鍵のもと ${k.serverPublic} を送ります。これで、両方が同じ鍵を計算できるようになります。`,
+      };
+    case "server-proof":
+      return {
+        en: `Certificate and Finished. The server sends them right after ServerHello, already encrypted with the new key. The certificate says which public key belongs to ${TRIP.host}. Finished is a short check over every message so far.`,
+        ja: `Certificate と Finished。サーバーは ServerHello のすぐあとに、この2つを新しい鍵で暗号化して送ります。証明書には、どの公開鍵が ${TRIP.host} のものかが書かれています。Finished は、ここまでのやりとり全体からつくる短い確認の値です。`,
       };
     case "check":
       return {
@@ -44,13 +51,13 @@ function caption(id: TlsStepId | null, k: KeyAgreement): Bi {
       };
     case "finished":
       return {
-        en: "Finished. The phone sends a short check made with the key, as the server already did. If anyone changed a message on the way, the checks would not match.",
-        ja: "Finished。サーバーと同じように、スマホも鍵を使ってつくった短い確認を送ります。途中でだれかがメッセージを書きかえていたら、確認が合いません。",
+        en: "Finished. The phone sends a short check made with the key, as the server already did. If anyone had changed a message on the way, the checks would not match.",
+        ja: "Finished。サーバーと同じように、スマホも鍵でつくった短い確認の値を送ります。途中でだれかがメッセージを書きかえていたら、この値が合いません。",
       };
     case "data":
       return {
-        en: "Application data. The HTTP request now travels encrypted. One extra round trip after TCP's handshake was enough.",
-        ja: "アプリケーションデータ。HTTPリクエストが暗号化されて送られます。TCPのあいさつのあと、もう1往復だけで準備ができました。",
+        en: "Application data. The HTTP request now travels encrypted. TLS needed only one more round trip after the TCP handshake.",
+        ja: "アプリケーションデータ。HTTPリクエストが暗号化されて送られます。TCPのあいさつのあと、TLSの準備はたった1往復で終わりました。",
       };
   }
 }
@@ -76,7 +83,7 @@ function TlsSteps({ phoneSecret, setPhoneSecret }: { phoneSecret: number; setPho
   return (
     <>
       <div className="connection-frame">
-        <svg viewBox="0 0 480 430" className="connection-seq" role="img" aria-label={t({ en: "TLS handshake diagram", ja: "TLSのあいさつの図" })}>
+        <svg viewBox="0 0 480 490" className="connection-seq" role="img" aria-label={t({ en: "TLS handshake diagram", ja: "TLSのあいさつの図" })}>
           {(["phone", "server"] as const).map((side) => (
             <g key={side}>
               <rect x={X[side] - 78} y={8} width={156} height={54} rx={10} className={`connection-host ${side}`} />
@@ -86,7 +93,7 @@ function TlsSteps({ phoneSecret, setPhoneSecret }: { phoneSecret: number; setPho
               <text x={X[side]} y={52} textAnchor="middle" className="connection-host-ip">
                 {side === "phone" ? TRIP.phoneIp : `${TRIP.serverIp}:${TRIP.serverPort}`}
               </text>
-              <line x1={X[side]} x2={X[side]} y1={70} y2={422} className="connection-life" />
+              <line x1={X[side]} x2={X[side]} y1={70} y2={482} className="connection-life" />
             </g>
           ))}
           <g className={locked ? "connection-lockline on" : "connection-lockline"}>
@@ -250,8 +257,8 @@ function Eavesdropper({ phoneSecret }: { phoneSecret: number }) {
           <>
             <div className="connection-capture-note">
               <T
-                en={`Still visible: the addresses, the port, the name ${TRIP.host} from ClientHello, and the size. Each byte below went through a toy cipher made for this demo, using key ${key}.`}
-                ja={`見えたまま：アドレス、ポート、ClientHello にある名前 ${TRIP.host}、大きさ。下のバイトは、この説明用につくったおもちゃの暗号で、鍵 ${key} を使って変換しています。`}
+                en={`Still visible: the addresses, the port, the name ${TRIP.host} from ClientHello, and the size of the data. Each byte below went through a toy cipher made for this demo, with key ${key}.`}
+                ja={`暗号化しても見えるもの：アドレス、ポート、ClientHello にある名前 ${TRIP.host}、データの大きさ。下のバイトは、この図のためにつくったおもちゃの暗号に、鍵 ${key} を使って通したものです。`}
               />
             </div>
             <div className="connection-hex mono">

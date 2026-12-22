@@ -53,7 +53,7 @@ function stage(boxW: number): Bi {
     return { en: `The whole toy screen, ${SCREEN.w} × ${SCREEN.h} pixels.`, ja: `おもちゃの画面全体です。${SCREEN.w} × ${SCREEN.h} 画素あります。` };
   if (boxW > 14) return { en: "Each square is one pixel, and each pixel shows one color.", ja: "1つのマスが1つの画素です。どの画素も1つの色を表示しています。" };
   return {
-    en: "Each pixel is three subpixels: red, green, and blue. How bright each one glows sets the pixel's color.",
+    en: "Each pixel is made of three subpixels: red, green, and blue. How brightly each one glows sets the pixel's color.",
     ja: "1つの画素は、赤・緑・青の3つのサブピクセルでできています。それぞれの光の強さで、画素の色が決まります。",
   };
 }
@@ -136,7 +136,7 @@ export function PixelZoom() {
             </button>
           ))}
           <button type="button" className="btn" onClick={() => setZoom(0)} disabled={zoom === 0}>
-            <T en="Zoom out" ja="元にもどす" />
+            <T en="Zoom out" ja="全体にもどす" />
           </button>
         </div>
         <div className="pixels-readout">

@@ -22,8 +22,8 @@ export const photos = [
       ja: "金属の棚に黒いサーバーがずらりと並び、棚のふちに青い光の帯が走っている",
     },
     caption: {
-      en: "A server room at BalticServers, with server computers stacked on metal shelves. A web server is a computer like these that waits for requests and sends back files.",
-      ja: "BalticServersのサーバールームです。金属の棚にサーバーが積み重なっています。ウェブサーバーは、こうしたコンピューターの1台で、リクエストを待ってファイルを送り返します。",
+      en: "A server room at BalticServers, with server computers stacked on metal shelves. Web server programs run on computers like these. They wait for requests and send back files.",
+      ja: "BalticServersのサーバールームです。金属の棚にサーバーのコンピューターが積み重なっています。ウェブサーバーは、こうしたコンピューターで動くプログラムで、リクエストを待ってファイルを送り返します。",
     },
   },
   {
@@ -35,7 +35,7 @@ export const photos = [
     },
     caption: {
       en: "The NeXT computer that Tim Berners-Lee used at CERN as the first web server, on show at the Science Museum in London. The label on the cube says \"This machine is a server. DO NOT POWER IT DOWN!!\"",
-      ja: "ティム・バーナーズ＝リーがCERNで最初のウェブサーバーとして使ったNeXTのコンピューターです。ロンドンの科学博物館で展示されています。本体のラベルには、英語で「これはサーバーです。電源を切らないで！！」と書かれています。",
+      ja: "ティム・バーナーズ＝リーがCERNで最初のウェブサーバーとして使ったNeXT社のコンピューターです。ロンドンの科学博物館に展示されています。本体のラベルには、英語で「これはサーバーです。電源を切らないで！！」と書かれています。",
     },
   },
   {
@@ -48,7 +48,7 @@ export const photos = [
     },
     caption: {
       en: "Tim Berners-Lee in 2009. At CERN in 1990 he wrote the first web server and the first web browser.",
-      ja: "2009年のティム・バーナーズ＝リーです。1990年、CERNで最初のウェブサーバーと最初のウェブブラウザを作りました。",
+      ja: "2009年のティム・バーナーズ＝リーです。1990年、CERNで最初のウェブサーバーと最初のウェブブラウザのプログラムを書きました。",
     },
   },
   {
@@ -60,8 +60,8 @@ export const photos = [
       ja: "黒い背景に、小さな赤い四角、緑の棒、大きめの青い長方形がななめの列に並んでいる",
     },
     caption: {
-      en: "A Super AMOLED phone screen under a microscope, in a photo with its colors and edges strongly enhanced. The subpixels are not three equal stripes. Each one makes its own light, and the blue ones are the largest.",
-      ja: "顕微鏡で見たスマホの有機EL（Super AMOLED）画面です。色とふちを強く強調した写真です。サブピクセルは同じ形の3本のすじではありません。1つ1つが自分で光り、青がいちばん大きくなっています。",
+      en: "A Super AMOLED phone screen under a microscope. The colors and edges in this photo have been strongly enhanced. The subpixels are not three equal stripes. Each one makes its own light, and the blue ones are the largest.",
+      ja: "顕微鏡で見たスマホの有機EL（Super AMOLED）画面です。この写真は色とふちを強調しています。サブピクセルは同じ大きさの3本のすじではありません。1つ1つが自分で光り、青がいちばん大きくなっています。",
     },
   },
   {
@@ -72,7 +72,7 @@ export const photos = [
       ja: "赤・緑・青の細い縦のすじが、黒い線で区切られてぎっしり並んでいる",
     },
     caption: {
-      en: "The LCD screen of an iPod touch under a microscope at 400 times. Each pixel is a red, a green, and a blue stripe, and a backlight shines through them from behind. All three are lit here, so from a normal distance this patch looks white.",
+      en: "The LCD screen of an iPod touch under a microscope at 400 times magnification. Each pixel is a red, a green, and a blue stripe, and a backlight shines through them from behind. All three are lit here, so from a normal distance this patch looks white.",
       ja: "iPod touchの液晶（LCD）画面を、顕微鏡で400倍にして見たものです。1つの画素は赤・緑・青の細いすじでできていて、うしろからバックライトの光が通ります。ここでは3色とも光っているので、ふつうの距離から見ると白に見えます。",
     },
   },

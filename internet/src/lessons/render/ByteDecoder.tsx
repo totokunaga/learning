@@ -18,13 +18,13 @@ function explain(s: DecodeStep): Bi {
   if (s.bytes.length === 1) {
     const name = s.char === "\n" ? { en: "a line break", ja: "改行" } : s.char === " " ? { en: "a space", ja: "空白" } : { en: s.char, ja: s.char };
     return {
-      en: `${lead} is ${s.bytes[0]}. It starts with a 0 bit, so it is one whole character, the same as in ASCII: ${name.en}.`,
-      ja: `${lead} は ${s.bytes[0]} です。最初のビットが0なので、これだけで1文字です。ASCIIと同じで、${name.ja} を表します。`,
+      en: `${lead} is ${s.bytes[0]}. Its first bit is 0, so this byte is a whole character by itself. As in ASCII, it stands for ${name.en}.`,
+      ja: `${lead} は ${s.bytes[0]} です。最初のビットが0なので、このバイトだけで1文字です。ASCIIと同じく、「${name.ja}」を表します。`,
     };
   }
   return {
-    en: `${lead} starts with ${"1".repeat(s.bytes.length)}0, so this character takes ${s.bytes.length} bytes. Each later byte starts with 10. The remaining bits join into ${codePointLabel(s.codePoint)}, the number for ${s.char}.`,
-    ja: `${lead} は ${"1".repeat(s.bytes.length)}0 で始まるので、この文字は${s.bytes.length}バイトを使います。後ろのバイトは10で始まります。残りのビットをつなげると ${codePointLabel(s.codePoint)} になり、これが「${s.char}」の番号です。`,
+    en: `${lead} starts with the bits ${"1".repeat(s.bytes.length)}0, so this character takes ${s.bytes.length} bytes. Each later byte starts with 10. The remaining bits join into ${codePointLabel(s.codePoint)}, the number for ${s.char}.`,
+    ja: `${lead} は ${"1".repeat(s.bytes.length)}0 というビットで始まるので、この文字は${s.bytes.length}バイトを使います。2つ目からのバイトは10で始まります。残りのビットをつなげると ${codePointLabel(s.codePoint)} になり、これが「${s.char}」の番号です。`,
   };
 }
 

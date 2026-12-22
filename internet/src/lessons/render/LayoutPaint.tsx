@@ -11,7 +11,7 @@ const H1 = textInside(TOKENS, "h1");
 
 const MODES = [
   { id: "boxes", name: { en: "Layout: boxes", ja: "レイアウト：箱" } },
-  { id: "paint", name: { en: "Paint: pixels", ja: "描画：色をぬる" } },
+  { id: "paint", name: { en: "Paint: pixels", ja: "描画：画素" } },
 ] as const;
 type Mode = (typeof MODES)[number]["id"];
 

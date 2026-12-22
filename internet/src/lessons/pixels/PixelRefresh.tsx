@@ -39,7 +39,7 @@ function Screen({ hz, t }: { hz: number; t: number }) {
       <figcaption>
         <b className="mono">{hz} Hz</b>
         <span>
-          <T en={`a new picture every ${frameMs(hz).toFixed(1)} ms`} ja={`${frameMs(hz).toFixed(1)}msごとに新しい絵`} />
+          <T en={`a new frame every ${frameMs(hz).toFixed(1)} ms`} ja={`${frameMs(hz).toFixed(1)}msごとに新しい絵`} />
         </span>
         <span className="mono">
           <T en={`frame ${frame + 1}`} ja={`${frame + 1}枚目`} />
@@ -65,13 +65,13 @@ export function PixelRefresh() {
       </div>
       <p className="pixels-refresh-clock">
         <span className="mono">
-          <T en={`Screen time: ${time.toFixed(1)} ms`} ja={`画面の時間：${time.toFixed(1)}ms`} />
+          <T en={`Time passed: ${time.toFixed(1)} ms`} ja={`経過時間：${time.toFixed(1)}ms`} />
         </span>
         <span className="pixels-legend new">
           <T en="rows already redrawn" ja="描き直した行" />
         </span>
         <span className="pixels-legend">
-          <T en="rows still showing the last picture" ja="まだ前の絵の行" />
+          <T en="rows still showing the last frame" ja="まだ前の絵のままの行" />
         </span>
       </p>
       <div className="controls">

@@ -20,29 +20,31 @@ const laneX = (progress: number) => LANE.from + (LANE.to - LANE.from) * progress
 const slotY = (i: number) => 72 + i * 36;
 
 function status(s: Snapshot, t: number): Bi {
-  if (t === 0) return { en: "Press Play. Then click a piece while it flies to lose it.", ja: "「再生」を押してから、飛んでいるピースをクリックして失わせてみましょう。" };
+  if (t === 0) return { en: "Press Play. Then click a segment on its way to the phone to lose it.", ja: "「再生」を押してから、スマホへ向かうセグメントをクリックして失わせてみましょう。" };
   if (s.done) {
-    const extra = s.resent === 0 ? { en: "", ja: "" } : { en: `, including ${s.resent} resent`, ja: `、そのうち${s.resent}回が再送` };
+    const resends = s.resent === 0 ? { en: "", ja: "" } : { en: `, including ${s.resent} ${s.resent === 1 ? "resend" : "resends"}`, ja: `そのうち${s.resent}回は再送です。` };
     return {
-      en: `All ${TOTAL} bytes arrived in order. The server sent ${s.sent} segments${extra.en}.`,
-      ja: `${TOTAL}バイトすべてが正しい順番で届きました。サーバーがセグメントを送った回数は${s.sent}回${extra.ja}です。`,
+      en: `All ${TOTAL} bytes arrived in order. The server sent ${s.sent} segments${resends.en}.`,
+      ja: `${TOTAL}バイトすべてが正しい順番で届きました。サーバーはセグメントを${s.sent}回送りました。${resends.ja}`,
     };
   }
   if (s.timedOut !== null) {
     const p = PIECES[s.timedOut]!;
     return {
-      en: `Timeout. No ACK covered byte ${p.seq}, so the server sends piece seq ${p.seq} again.`,
-      ja: `時間切れ。${p.seq}バイト目を受け取ったという返事が来ないので、サーバーは seq ${p.seq} のピースを再送します。`,
+      en: `Time is up. No ACK has confirmed byte ${p.seq}, so the server sends segment seq ${p.seq} again.`,
+      ja: `時間切れです。${p.seq}番のバイトが届いたというACKが来ないので、サーバーは seq ${p.seq} のセグメントを再送します。`,
     };
   }
   if (s.phone.includes("held"))
     return {
-      en: `The phone holds the later pieces aside. Every ACK it sends still asks for byte ${s.rcvNext}.`,
-      ja: `スマホは後ろのピースを取っておきます。返すACKは、どれも${s.rcvNext}バイト目を求めたままです。`,
+      en: `The phone keeps the later segments aside. Every ACK it sends still asks for byte ${s.rcvNext}.`,
+      ja: `スマホは後ろのセグメントを取っておきます。返すACKは、どれも${s.rcvNext}番のバイトを求めたままです。`,
     };
+  if (s.rcvNext === 0)
+    return { en: "The segments are on their way. The phone has not received any yet.", ja: "セグメントがスマホへ向かっています。スマホにはまだ1つも届いていません。" };
   return {
     en: `The phone has every byte before ${s.rcvNext}, so its ACKs ask for byte ${s.rcvNext} next.`,
-    ja: `スマホは${s.rcvNext}バイト目の手前までそろったので、ACKで次の${s.rcvNext}バイト目を求めます。`,
+    ja: `スマホは${s.rcvNext}番より前のバイトがすべてそろったので、ACKで次の${s.rcvNext}番を求めます。`,
   };
 }
 
@@ -74,7 +76,7 @@ export function LossyLine() {
   return (
     <>
       <div className="connection-frame">
-        <svg viewBox="0 0 520 250" className="connection-line" role="img" aria-label={t({ en: "Pieces of the page crossing a line that can lose them", ja: "ページのピースが、失われることもある線をわたる図" })}>
+        <svg viewBox="0 0 520 250" className="connection-line" role="img" aria-label={t({ en: "Segments of the page crossing a network that can lose them", ja: "ページのセグメントが、途中で失われることもある道を通る図" })}>
           <rect x={6} y={10} width={124} height={232} rx={12} className="connection-host phone" />
           <rect x={390} y={10} width={124} height={232} rx={12} className="connection-host server" />
           <text x={68} y={34} textAnchor="middle" className="connection-host-name">
@@ -124,7 +126,7 @@ export function LossyLine() {
             {snap.timerLeft !== null && <rect x={400} y={214} width={104 * snap.timerLeft} height={4} rx={2} className="connection-timer-fill" />}
           </g>
           <text x={68} y={226} textAnchor="middle" className="connection-small">
-            {t({ en: `wants byte ${snap.rcvNext}`, ja: `次は${snap.rcvNext}バイト目` })}
+            {t({ en: `wants byte ${snap.rcvNext}`, ja: `次は${snap.rcvNext}番` })}
           </text>
 
           {snap.acks.map((a) => (
@@ -140,7 +142,7 @@ export function LossyLine() {
               transform={`translate(${laneX(f.progress)} 96)`}
               onClick={() => lose(f.tx)}
               role="button"
-              aria-label={t({ en: `Lose piece seq ${PIECES[f.piece]!.seq}`, ja: `seq ${PIECES[f.piece]!.seq} のピースを失わせる` })}
+              aria-label={t({ en: `Lose segment seq ${PIECES[f.piece]!.seq}`, ja: `seq ${PIECES[f.piece]!.seq} のセグメントを失わせる` })}
             >
               <rect x={-36} y={-17} width={72} height={34} rx={8} />
               <text y={5} textAnchor="middle">{`seq ${PIECES[f.piece]!.seq}`}</text>
@@ -171,7 +173,7 @@ export function LossyLine() {
           return (
             <span key={i} className={`connection-text ${state}`}>
               {state === "missing" ? (
-                <span className={hole ? "connection-gap hole" : "connection-gap"}>{t({ en: `bytes ${p.seq} to ${p.seq + p.len - 1} not here yet`, ja: `${p.seq}〜${p.seq + p.len - 1}バイト目はまだ来ていません` })}</span>
+                <span className={hole ? "connection-gap hole" : "connection-gap"}>{t({ en: `bytes ${p.seq} to ${p.seq + p.len - 1} have not arrived yet`, ja: `${p.seq}〜${p.seq + p.len - 1}番のバイトはまだ届いていません` })}</span>
               ) : (
                 showLine(text)
               )}

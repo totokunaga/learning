@@ -25,7 +25,7 @@ function caption(step: HandshakeStep, i: number, steps: readonly HandshakeStep[]
     case 2:
       return {
         en: `SYN-ACK. The server picks its own starting number, ${synAck.seq}. Its ACK, ${synAck.ack}, means "the next number I expect from you is ${synAck.ack}."`,
-        ja: `SYN-ACK。サーバーも自分の最初の番号 ${synAck.seq} を決めます。ACKの ${synAck.ack} は「次はあなたの ${synAck.ack} 番を待っています」という意味です。`,
+        ja: `SYN-ACK。サーバーも自分の最初の番号 ${synAck.seq} を決めます。ACKの ${synAck.ack} は「次は ${synAck.ack} 番を待っています」という意味です。`,
       };
     default:
       return {
@@ -127,7 +127,7 @@ export function Handshake() {
           })}
           {at === 0 && (
             <text x={240} y={200} textAnchor="middle" className="connection-hint-text">
-              {t({ en: "Press Next step to send the first segment", ja: "「次へ」で最初のセグメントを送ります" })}
+              {t({ en: "Press Next step to send the first message", ja: "「次へ」で最初のメッセージを送ります" })}
             </text>
           )}
           {upcoming && choices && (
@@ -153,8 +153,8 @@ export function Handshake() {
         <div className="connection-guess">
           <span>
             {upcoming.segment!.from === "server"
-              ? t({ en: "Guess the server's ACK:", ja: "サーバーのACKを予想しよう：" })
-              : t({ en: "Guess the phone's ACK:", ja: "スマホのACKを予想しよう：" })}
+              ? t({ en: "Guess the server's ACK:", ja: "サーバーのACKはどれ？" })
+              : t({ en: "Guess the phone's ACK:", ja: "スマホのACKはどれ？" })}
           </span>
           {choices.map((n) => (
             <motion.button
@@ -171,8 +171,8 @@ export function Handshake() {
           {miss !== null && (
             <span className="connection-miss">
               <T
-                en="Not quite. The ACK names the next number expected: the other side's starting number plus one."
-                ja="ちがいます。ACKは、次に待っている番号です。相手の最初の番号に1を足します。"
+                en="Not quite. The ACK names the next number it expects, which is the other side's starting number plus one."
+                ja="ちがいます。ACKは次に待っている番号なので、相手の最初の番号に1を足した数になります。"
               />
             </span>
           )}
