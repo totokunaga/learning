@@ -1,1 +1,342 @@
-[]
+[
+  {
+    "id": "ch-statuette",
+    "src": "photos/ch-statuette.jpg",
+    "width": 960,
+    "height": 1542,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Shonagon",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Statuette_%C3%A9questre_dite_de_Charlemagne_-_Mus%C3%A9e_du_Louvre_Objets_d%27Art_OA_8260.jpg"
+  },
+  {
+    "id": "ch-coronation",
+    "src": "photos/ch-coronation.jpg",
+    "width": 960,
+    "height": 886,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean Fouquet, Tours",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacre_de_Charlemagne.jpg"
+  },
+  {
+    "id": "ch-denier",
+    "src": "photos/ch-denier.jpg",
+    "width": 960,
+    "height": 960,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Charlemagne. Autorité émettrice de monnaie indéterminé. Atelier monétaire. Émetteur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charlemagne_denier_Mayence_812_814.jpg"
+  },
+  {
+    "id": "ch-chapel",
+    "src": "photos/ch-chapel.jpg",
+    "width": 960,
+    "height": 1311,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Velvet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aix_dom_int_vue_cote.jpg"
+  },
+  {
+    "id": "ch-minuscule",
+    "src": "photos/ch-minuscule.jpg",
+    "width": 960,
+    "height": 1257,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "http://www.bl.uk/catalogues/illuminatedmanuscripts/record.asp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minuscule_caroline.jpg"
+  },
+  {
+    "id": "ch-hugh",
+    "src": "photos/ch-hugh.jpg",
+    "width": 960,
+    "height": 949,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coronation_of_Hugues_Capet_2.jpg"
+  },
+  {
+    "id": "ch-oaths",
+    "src": "photos/ch-oaths.jpg",
+    "width": 960,
+    "height": 1228,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Ji-Elle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Serments_de_Strasbourg_(2).jpg"
+  },
+  {
+    "id": "ch-oseberg",
+    "src": "photos/ch-oseberg.jpg",
+    "width": 960,
+    "height": 1445,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Jean-Pierre Dalbéra from Paris, France",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Osebergskipet.jpg"
+  },
+  {
+    "id": "cp-hugh-capet",
+    "src": "photos/cp-hugh-capet.jpg",
+    "width": 960,
+    "height": 583,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "This file was provided to Wikimedia Commons by the Archives Nationales as part of a cooperation project with Wikimédia France.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Donation_par_Hugues_Capet_1_-_Archives_Nationales_-_AE-II-84.jpg"
+  },
+  {
+    "id": "cp-homage",
+    "src": "photos/cp-homage.jpg",
+    "width": 873,
+    "height": 600,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Archives Départementales de Pyrénées-Orientales 1B31",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hommage_au_Moyen_Age_-_miniature.jpg"
+  },
+  {
+    "id": "cp-peasants",
+    "src": "photos/cp-peasants.jpg",
+    "width": 960,
+    "height": 1550,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Limbourg brothers / Barthélemy d'Eyck",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Tr%C3%A8s_Riches_Heures_du_duc_de_Berry_mars.jpg"
+  },
+  {
+    "id": "cp-philip-ii",
+    "src": "photos/cp-philip-ii.jpg",
+    "width": 960,
+    "height": 848,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacre_de_Philippe_Auguste.jpg"
+  },
+  {
+    "id": "cp-gaillard",
+    "src": "photos/cp-gaillard.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Michel Chéron",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_Gaillard_dominant_la_vall%C3%A9e_de_la_Seine.jpg"
+  },
+  {
+    "id": "cp-bouvines",
+    "src": "photos/cp-bouvines.jpg",
+    "width": 957,
+    "height": 924,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bataille_de_Bouvines.jpg"
+  },
+  {
+    "id": "cp-eleanor",
+    "src": "photos/cp-eleanor.jpg",
+    "width": 960,
+    "height": 540,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Adam Bishop",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Church_of_Fontevraud_Abbey_Eleanor_of_Aquitaine_effigy.jpg"
+  },
+  {
+    "id": "cp-louis-ix",
+    "src": "photos/cp-louis-ix.jpg",
+    "width": 960,
+    "height": 697,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Anonymous",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blanche_of_Castile_and_King_Louis_IX_of_France.jpg"
+  },
+  {
+    "id": "cp-philip-iv",
+    "src": "photos/cp-philip-iv.jpg",
+    "width": 960,
+    "height": 619,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Philip_iv_and_family._2.jpg"
+  },
+  {
+    "id": "cp-suger",
+    "src": "photos/cp-suger.jpg",
+    "width": 960,
+    "height": 1280,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Jacques MOSSOT",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basilique_Saint-Denis_-_Verri%C3%A8re_de_l%27Arbre_de_Jess%C3%A9_-_Suger.JPG"
+  },
+  {
+    "id": "cp-notre-dame",
+    "src": "photos/cp-notre-dame.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Julian Fong",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Flying_buttresses_of_Notre_Dame,_Paris_13_September_2010.jpg"
+  },
+  {
+    "id": "cp-chartres-rose",
+    "src": "photos/cp-chartres-rose.jpg",
+    "width": 960,
+    "height": 1609,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "PtrQs",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chartres_RosetteNord_121_DSC08241.jpg"
+  },
+  {
+    "id": "cp-sainte-chapelle",
+    "src": "photos/cp-sainte-chapelle.jpg",
+    "width": 960,
+    "height": 1903,
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "author": "Didier B (Sam67fr)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sainte_Chapelle_-_Upper_level_1.jpg"
+  },
+  {
+    "id": "hy-edward-iii",
+    "src": "photos/hy-edward-iii.jpg",
+    "width": 960,
+    "height": 480,
+    "license": "CC BY-SA 3.0 nl",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+    "author": "Numisantica",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:King_Edward_III_half_groat_York_mint.jpg"
+  },
+  {
+    "id": "hy-philip-vi",
+    "src": "photos/hy-philip-vi.jpg",
+    "width": 960,
+    "height": 1037,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown medieval artist",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sacre_philippe_VI.jpg"
+  },
+  {
+    "id": "hy-crecy",
+    "src": "photos/hy-crecy.jpg",
+    "width": 960,
+    "height": 957,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cr%C3%A9cy_-_Grandes_Chroniques_de_France.jpg"
+  },
+  {
+    "id": "hy-tournai",
+    "src": "photos/hy-tournai.jpg",
+    "width": 801,
+    "height": 482,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierart dou Tielt (fl. 1340-1360)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Doutielt3.jpg"
+  },
+  {
+    "id": "hy-black-prince-tomb",
+    "src": "photos/hy-black-prince-tomb.jpg",
+    "width": 800,
+    "height": 894,
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "author": "Josep Renalias",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:TombaPrincepNegre_(cropped).JPG"
+  },
+  {
+    "id": "hy-agincourt",
+    "src": "photos/hy-agincourt.jpg",
+    "width": 960,
+    "height": 799,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown - Ms 6 f.243 Battle of Agincourt, 1415, English with Flemish illuminations, from the 'St. Alban's Chronicle' by Thomas Walsingham (vellum), English School, (15th century)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Battle_of_Agincourt,_St._Alban%27s_Chronicle_by_Thomas_Walsingham.jpg"
+  },
+  {
+    "id": "hy-henry-v",
+    "src": "photos/hy-henry-v.png",
+    "width": 960,
+    "height": 1964,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean Galopes",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henry_V_Corpus_Christi_MS_213.png"
+  },
+  {
+    "id": "hy-chinon",
+    "src": "photos/hy-chinon.jpg",
+    "width": 960,
+    "height": 480,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Benjamin Smith",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinon_-_Ch%C3%A2teau_vu_depuis_la_plage.jpg"
+  },
+  {
+    "id": "hy-orleans",
+    "src": "photos/hy-orleans.jpg",
+    "width": 960,
+    "height": 671,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Anonymous",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siege_orleans.jpg"
+  },
+  {
+    "id": "hy-coronation",
+    "src": "photos/hy-coronation.jpg",
+    "width": 960,
+    "height": 1028,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BNF_NAF_4811,_folio_55_verso_-_couronnement_de_Charles_VII.jpg"
+  },
+  {
+    "id": "hy-charles-vii",
+    "src": "photos/hy-charles-vii.jpg",
+    "width": 960,
+    "height": 1168,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Swedish Wikipedia, uploaded there by user Lamré on 2005-01-25, 04:39",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KarlVII.jpg"
+  },
+  {
+    "id": "hy-joan-sketch",
+    "src": "photos/hy-joan-sketch.jpg",
+    "width": 683,
+    "height": 914,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Clément de Fauquembergue",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joan_parliament_of_paris.jpg"
+  },
+  {
+    "id": "hy-joan-champion",
+    "src": "photos/hy-joan-champion.jpg",
+    "width": 960,
+    "height": 973,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Anonymous",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jeanne_d%27Arc_-_Martin_le_Franc_-_le_champion_des_dames.jpg"
+  }
+]

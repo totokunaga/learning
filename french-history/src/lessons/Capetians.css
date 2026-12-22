@@ -1,0 +1,113 @@
+.cp-lesson { --cp-king: #6d8cf0; --cp-england: #e0645c; --cp-lord: #4f5a7c; --cp-gold: #e9c46a; }
+
+.cp-web, .cp-ceremony, .cp-section { width: 100%; max-width: 640px; margin-inline: auto; }
+.cp-bond { stroke: var(--line); stroke-width: 3; transition: stroke .3s, stroke-width .3s; }
+.cp-bond.peasants { stroke-dasharray: 7 6; }
+.cp-bond.lit { stroke: var(--accent-2); stroke-width: 5; }
+.cp-bond.peasants.lit { stroke: #b08d57; }
+.cp-token.up { fill: var(--cp-gold); }
+.cp-token.down { fill: var(--accent-2); }
+.cp-person { cursor: pointer; outline: none; }
+.cp-person circle { fill: var(--panel-2); stroke: var(--line); stroke-width: 2; transition: stroke .2s, fill .2s; }
+.cp-person:hover circle, .cp-person:focus-visible circle { stroke: var(--accent-2); }
+.cp-person.on circle { fill: color-mix(in srgb, var(--accent-2) 28%, var(--panel)); stroke: var(--accent); stroke-width: 3; }
+.cp-person-name { fill: var(--text); font-size: 15px; font-weight: 600; paint-order: stroke; stroke: var(--panel); stroke-width: 8px; stroke-linejoin: round; }
+
+.cp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .85rem; margin: 6px 0 4px; }
+.cp-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 4px; }
+.cp-dot.up { background: var(--cp-gold); }
+.cp-dot.down { background: var(--accent-2); }
+.cp-line-key { display: inline-block; width: 22px; border-top: 3px solid var(--accent-2); vertical-align: middle; margin-right: 4px; }
+.cp-line-key.peasants { border-top: 3px dashed #b08d57; }
+
+.cp-card { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+.cp-card p { margin: 6px 0 0; }
+.cp-card-head { font-weight: 700; }
+.cp-duties { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+
+.cp-subhead { margin: 22px 0 10px; font-size: 1rem; color: var(--accent-2); }
+.cp-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cp-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.cp-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.cp-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.cp-pill-num { font-family: var(--mono); opacity: .6; }
+.cp-caption { min-height: 3.4em; margin: 8px 0 0; max-width: 70ch; }
+
+.cp-floor { fill: color-mix(in srgb, var(--muted) 14%, var(--panel)); }
+.cp-throne { fill: #6b4f2c; }
+.cp-robe.lord { fill: var(--accent-2); }
+.cp-robe.vassal { fill: #7c8aa8; }
+.cp-arm { stroke: #7c8aa8; stroke-width: 10; stroke-linecap: round; }
+.cp-arm.lord { stroke: var(--accent-2); }
+.cp-skin { fill: #e8c39e; }
+.cp-crown { fill: var(--cp-gold); }
+.cp-sword { stroke: #cbd5e1; stroke-width: 4; stroke-linecap: round; }
+.cp-lord-hands { fill: none; stroke: #e8c39e; stroke-width: 6; stroke-linecap: round; }
+.cp-stand { fill: #6b4f2c; }
+.cp-reliquary { fill: var(--cp-gold); stroke: #a17d2c; stroke-width: 2; }
+.cp-glow { fill: var(--cp-gold); }
+.cp-staff { stroke: #a17d2c; stroke-width: 5; stroke-linecap: round; }
+.cp-banner { fill: var(--cp-england); }
+.cp-ceremony-label { fill: var(--muted); font-size: 14px; }
+
+.cp-domain { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px 20px; align-items: start; }
+.cp-domain-controls { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: center; }
+.cp-domain-controls input { width: 100%; accent-color: var(--accent); }
+.cp-ticks { grid-column: 2; display: flex; justify-content: space-between; gap: 2px; }
+.cp-tick { border: 0; background: none; color: var(--muted); font-family: var(--mono); font-size: .78rem; cursor: pointer; padding: 2px 3px; border-radius: 6px; }
+.cp-tick.active { color: var(--bg); background: var(--accent); font-weight: 700; }
+@media (max-width: 720px) { .cp-domain { grid-template-columns: minmax(0, 1fr); } }
+.cp-region-note { color: var(--muted); font-size: .88rem; margin: 6px 0 0; text-align: center; min-height: 1.6em; }
+.cp-year-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 14px; }
+.cp-year { font-family: var(--serif); font-size: 2.2rem; font-weight: 700; color: var(--accent); display: inline-block; }
+.cp-king-name { color: var(--text); font-weight: 600; }
+.cp-step-title { font-weight: 700; margin-top: 4px; }
+.cp-step-text { margin: 6px 0 12px; min-height: 9em; }
+.cp-share { display: flex; height: 16px; border-radius: 99px; overflow: hidden; background: var(--line); }
+.cp-share-seg.king { background: var(--cp-king); }
+.cp-share-seg.england { background: var(--cp-england); }
+.cp-share-seg.lord { background: var(--cp-lord); }
+.cp-share-legend { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: .9rem; }
+.cp-share-legend li { display: flex; align-items: center; gap: 8px; }
+.cp-swatch { width: 14px; height: 14px; border-radius: 4px; flex: none; }
+.cp-swatch.king { background: var(--cp-king); }
+.cp-swatch.england { background: var(--cp-england); }
+.cp-swatch.lord { background: var(--cp-lord); }
+.cp-pct { margin-left: auto; font-family: var(--mono); color: var(--muted); }
+.cp-paris circle { fill: var(--text); }
+.cp-paris text { fill: var(--text); font-size: 10px; font-weight: 700; paint-order: stroke; stroke: var(--bg); stroke-width: 2.5px; }
+.cp-mark-label { fill: var(--text); font-size: 9.5px; font-weight: 600; paint-order: stroke; stroke: var(--bg); stroke-width: 2.5px; }
+
+.cp-stone { fill: #b9ab8f; stroke: #7d7058; stroke-width: 1.5; }
+.cp-part { cursor: pointer; }
+.cp-part.selected, .cp-part.selected .cp-stone, .cp-stone.selected { stroke: var(--accent); stroke-width: 3; }
+.cp-glass { fill: #5b8def; stroke: #1e2a4a; stroke-width: 1; cursor: pointer; filter: drop-shadow(0 0 4px #7aa2ff); }
+.cp-glass.selected { stroke: var(--accent); stroke-width: 3; }
+.cp-roof { fill: none; stroke: #6b4f2c; stroke-width: 4; stroke-linejoin: round; opacity: .7; }
+.cp-aisle-roof { stroke: #6b4f2c; stroke-width: 5; stroke-linecap: round; }
+.cp-vault { fill: none; stroke: #b9ab8f; stroke-width: 11; stroke-linecap: round; cursor: pointer; }
+.cp-vault.selected { stroke: var(--accent); }
+.cp-crack { fill: none; stroke: var(--bad); stroke-width: 2.5; }
+.cp-light polygon { fill: #ffd98a; opacity: .5; mix-blend-mode: screen; }
+.cp-push line, .cp-carry line { stroke-width: 4; }
+.cp-push line { stroke: var(--warn); }
+.cp-push path { fill: var(--warn); }
+.cp-carry line { stroke: var(--good); }
+.cp-carry path { fill: var(--good); }
+.cp-verdict { font-size: 15px; font-weight: 700; }
+.cp-verdict.good { fill: var(--good); }
+.cp-verdict.bad { fill: var(--bad); }
+.cp-gothic-controls { justify-content: space-between; }
+.cp-slider { display: flex; align-items: center; gap: 10px; flex: 1 1 260px; color: var(--muted); }
+.cp-slider input { flex: 1; accent-color: var(--accent); }
+.cp-value { font-family: var(--mono); color: var(--text); min-width: 3em; text-align: right; }
+.cp-part-pills { margin-top: 12px; }
+
+/* SVGs shrink to about half size on phones, so their labels grow to stay readable. */
+@media (max-width: 560px) {
+  .cp-person-name { font-size: 20px; stroke-width: 9px; }
+  .cp-ceremony-label { font-size: 21px; }
+  .cp-verdict { font-size: 25px; }
+  .cp-mark-label { font-size: 12px; }
+  .cp-paris text { font-size: 12.5px; }
+}

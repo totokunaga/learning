@@ -1,0 +1,70 @@
+.hy-rules { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.hy-rule { flex: 1 1 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; transition: border-color .2s, background .2s; }
+.hy-rule span { color: var(--muted); font-size: .85rem; }
+.hy-rule:hover { border-color: var(--accent-2); }
+.hy-rule.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
+
+.hy-tree svg { width: 100%; }
+.hy-edge { fill: none; stroke: var(--line); stroke-width: 2; }
+.hy-claim path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.hy-person rect { fill: var(--panel-2); stroke: var(--line); stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+.hy-person text { fill: var(--text); }
+.hy-person-name { font-size: 13px; font-weight: 700; }
+.hy-person-years { font-size: 11px; fill: var(--muted) !important; }
+.hy-person-status { font-size: 10px; fill: var(--muted) !important; }
+.hy-person.dead rect, .hy-person.last-king rect { fill: color-mix(in srgb, var(--off) 50%, var(--panel)); }
+.hy-person.woman rect { stroke: var(--warn); stroke-dasharray: 4 3; }
+.hy-person.woman .hy-person-status, .hy-person.through-woman .hy-person-status { fill: var(--warn) !important; }
+.hy-person.through-woman rect, .hy-person.farther rect { stroke: var(--warn); }
+.hy-person.on-path rect { stroke: var(--accent); stroke-width: 2.5; }
+.hy-person.heir rect { fill: color-mix(in srgb, var(--accent) 28%, var(--panel)); stroke: var(--accent); stroke-width: 3; }
+.hy-person.heir .hy-person-status { fill: var(--accent) !important; font-weight: 700; }
+.hy-crown { fill: var(--accent); stroke: #7a5a12; stroke-width: 1.5; stroke-linejoin: round; }
+.hy-tree-result { margin: 12px 0 0; min-height: 3.2em; }
+
+.hy-war, .hy-journey { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+.hy-war-map, .hy-journey-map { flex: 1 1 340px; min-width: 0; }
+.hy-war-side, .hy-journey-side { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.hy-england { fill: color-mix(in srgb, #c8463f 45%, transparent); stroke: none; pointer-events: none; }
+.hy-england-label { font-size: 11px; font-weight: 700; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; pointer-events: none; }
+.hy-battle { cursor: pointer; }
+.hy-swords circle { fill: var(--bg); stroke: currentColor; stroke-width: 2.5; }
+.hy-swords path { stroke: var(--text); stroke-width: 2; stroke-linecap: round; }
+.hy-battle.active .hy-swords circle { fill: currentColor; stroke: var(--text); }
+.hy-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 0; margin: 10px 0 0; font-size: .85rem; color: var(--muted); }
+.hy-legend li { display: flex; align-items: center; gap: 6px; }
+.hy-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 4px; }
+.hy-swatch.faded { opacity: .65; }
+.hy-region-note { margin: 8px 0 0; font-size: .9rem; }
+.hy-steps input { width: 100%; accent-color: var(--accent); }
+.hy-step-years { display: flex; justify-content: space-between; gap: 4px; }
+.hy-step-years button { border: 0; background: none; padding: 2px 4px; color: var(--muted); font-family: var(--mono); font-size: .8rem; cursor: pointer; }
+.hy-step-years button.active { color: var(--accent); font-weight: 700; }
+.hy-snapshot h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.hy-snapshot p { margin: 0; }
+.hy-battle-card, .hy-stop-card { padding: 12px 14px; border: 1px solid var(--line); border-left-width: 4px; border-radius: 12px; background: var(--panel-2); }
+.hy-stop-card { border-left-color: var(--accent); }
+.hy-battle-card p, .hy-stop-card p { margin: 8px 0 0; }
+.hy-battle-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; align-items: baseline; }
+.hy-battle-head span { color: var(--muted); font-size: .85rem; }
+.hy-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.hy-chip { font-size: .78rem; font-weight: 700; padding: 2px 10px; border-radius: 99px; border: 1px solid currentColor; color: var(--muted); }
+.hy-leaders { color: var(--muted); font-size: .9rem; }
+.hy-muted { color: var(--muted); margin: 0; }
+.hy-battle-list, .hy-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.hy-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 11px; border-radius: 99px; cursor: pointer; font-size: .85rem; transition: background .2s, color .2s, border-color .2s; }
+.hy-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.hy-pill.done { color: var(--text); }
+.hy-pill.active { background: color-mix(in srgb, var(--accent) 22%, var(--panel)); border-color: var(--accent); color: var(--text); }
+.hy-pill-num { font-family: var(--mono); opacity: .6; }
+.hy-war .controls, .hy-journey .controls { margin-top: 0; }
+
+.hy-route path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 0; }
+.hy-stop { fill: var(--bg); stroke: var(--text); stroke-width: 1.5; cursor: pointer; transition: r .3s; }
+.hy-stop.visited { fill: var(--accent); stroke: var(--bg); }
+.hy-joan circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2.5; filter: drop-shadow(0 0 6px var(--accent)); }
+.hy-stop-label { font-size: 12px; font-weight: 700; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; pointer-events: none; }
+.hy-km { color: var(--muted); font-size: .88rem; }
+.hy-tree svg.narrow .hy-person-name { font-size: 14px; }
+.hy-tree svg.narrow .hy-person-years { font-size: 12px; font-weight: 400; }
+.hy-tree svg.narrow .hy-person-status { font-size: 12px; }
