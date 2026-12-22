@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "touch-panel",
+    "src": "photos/touch-panel.jpg",
+    "width": 960,
+    "height": 638,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Medvedev",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Capacitive_touchscreen.jpg"
+  },
+  {
+    "id": "cern-touchscreens",
+    "src": "photos/cern-touchscreens.jpg",
+    "width": 960,
+    "height": 662,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Maximilien Brice",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CERN-Stumpe_Capacitance_Touchscreen.jpg"
+  },
+  {
+    "id": "phone-board-flash",
+    "src": "photos/phone-board-flash.jpg",
+    "width": 960,
+    "height": 540,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Raimond Spekking",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IPhone_4,_model_A1332_-_mainboard-7794.jpg"
+  },
+  {
+    "id": "phone-board-a4",
+    "src": "photos/phone-board-a4.jpg",
+    "width": 960,
+    "height": 540,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Raimond Spekking",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IPhone_4,_model_A1332_-_mainboard-7795.jpg"
+  },
+  {
+    "id": "root-server",
+    "src": "photos/root-server.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Unknown",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ams-ix.k.root-servers.net.jpg"
+  },
+  {
+    "id": "mockapetris",
+    "src": "photos/mockapetris.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Jordiipa",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paul_Mockapetris.JPG"
+  }
+]
