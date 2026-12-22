@@ -40,15 +40,15 @@ const firstAsked = (steps: readonly StepId[]) =>
 
 const SUMMARY: Record<ReturnType<typeof firstAsked>, Bi> = {
   cache: {
-    en: "The resolver answered from its cache, and nothing else left it.",
+    en: "The resolver answered from its cache and sent nothing to any other server.",
     ja: "リゾルバーはキャッシュから答え、ほかには何も送りませんでした。",
   },
   root: {
-    en: "The resolver had nothing saved, so it walked the whole tree from the root.",
-    ja: "リゾルバーには何も保存されていなかったので、ルートから木をすべてたどりました。",
+    en: "The resolver had no valid answer or referral saved, so it walked the whole tree from the root.",
+    ja: "リゾルバーには使える答えも紹介も残っていなかったので、ルートから木をすべてたどりました。",
   },
   tld: {
-    en: "The resolver still knew the .com servers, so it skipped the root.",
+    en: "The resolver still knew where the .com servers were, so it skipped the root.",
     ja: "リゾルバーは .com のサーバーの場所を覚えていたので、ルートを飛ばしました。",
   },
   auth: {
@@ -144,7 +144,7 @@ export function AskAgain() {
           )}
         </button>
         <button type="button" className="btn" onClick={() => setNow((x) => x + 2 * DAY)} disabled={flight !== null}>
-          <T en="Skip 2 days" ja="2日すすめる" />
+          <T en="Skip 2 days" ja="2日進める" />
         </button>
         <button type="button" className="btn" onClick={reset} disabled={now === 0 && log.length === 0}>
           <T en="Reset" ja="リセット" />
@@ -162,7 +162,7 @@ export function AskAgain() {
         ) : (
           <T
             en="Nothing is saved yet. Each lookup here comes from a different phone that uses the same resolver, so only the resolver's cache matters."
-            ja="まだ何も保存されていません。ここでの問い合わせは、どれも同じリゾルバーを使う別々のスマホから来るので、効くのはリゾルバーのキャッシュだけです。"
+            ja="まだ何も保存されていません。ここでは、問い合わせのたびに、同じリゾルバーを使う別のスマホがたずねます。そのため、関係するのはリゾルバーのキャッシュだけです。"
           />
         )}
       </p>

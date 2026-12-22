@@ -38,18 +38,18 @@ function verdict(v: Visit, d: Directive, age: number): Bi {
   switch (v.kind) {
     case "use-copy":
       return {
-        en: `The copy is ${ageText(age).en} old, younger than max-age. It is fresh, so the browser shows it at once and sends nothing.`,
-        ja: `コピーは保存から${ageText(age).ja}で、max-age より短い時間です。新しいので、ブラウザはすぐに表示し、何も送りません。`,
+        en: `The copy is ${ageText(age).en} old, less than max-age. It is fresh, so the browser shows it right away and sends nothing.`,
+        ja: `保存してからの時間は${ageText(age).ja}で、max-age より短いです。コピーは新しいので、ブラウザはすぐに表示し、何も送りません。`,
       };
     case "revalidate":
       if (d.kind === "no-cache")
         return {
-          en: "no-cache does not mean do not save. The browser keeps the copy, but it must ask the server before every use.",
+          en: 'no-cache does not mean "do not save." The browser keeps the copy, but it must ask the server before every use.',
           ja: "no-cache は「保存しない」という意味ではありません。ブラウザはコピーを残しますが、使う前に毎回サーバーにたずねます。",
         };
       return v.status === 304
         ? {
-            en: "The copy is stale, so the browser asks whether the page changed. It has not, so the server answers 304 with no page at all, and the copy counts as fresh again.",
+            en: "The copy is stale, so the browser asks whether the page has changed. It has not, so the server answers 304 with no page attached, and the copy counts as fresh again.",
             ja: "コピーが古いので、ブラウザはページが変わったかをたずねます。変わっていないので、サーバーはページをつけずに304と答え、コピーはまた新しいものとしてあつかわれます。",
           }
         : {
@@ -59,7 +59,7 @@ function verdict(v: Visit, d: Directive, age: number): Bi {
     case "download":
       return {
         en: "no-store tells the browser to keep no copy at all, so every visit downloads the whole page. It is meant for private information that should not stay on the phone.",
-        ja: "no-store は、コピーをまったく残さないように伝えます。そのため、毎回ページをまるごとダウンロードします。スマホに残ってはいけない、個人の情報のためのものです。",
+        ja: "no-store は、ブラウザにコピーをまったく残さないように伝えます。そのため、開くたびにページをまるごとダウンロードします。スマホに残すべきでない個人情報などのページに使います。",
       };
   }
 }
@@ -125,7 +125,7 @@ export function FreshnessClock() {
         </svg>
         <label className="cache-slider">
           <span>
-            <T en="Age of the copy" ja="コピーの古さ" />
+            <T en="Age of the copy" ja="保存してからの時間" />
           </span>
           <input
             type="range"
@@ -135,7 +135,7 @@ export function FreshnessClock() {
             value={ageIndex}
             onChange={(e) => setAgeIndex(Number(e.target.value))}
           />
-          <span className="cache-slider-value">{t({ en: `${ageText(age).en} old`, ja: `保存から${ageText(age).ja}` })}</span>
+          <span className="cache-slider-value">{t({ en: `${ageText(age).en} old`, ja: ageText(age).ja })}</span>
         </label>
       </div>
       <label className="cache-check">
@@ -184,7 +184,7 @@ export function FreshnessClock() {
                     {m.dir === "to-phone" && (
                       <span className="cache-msg-body">
                         {m.bodyBytes === 0
-                          ? t({ en: "no page attached, 0 bytes", ja: "ページはなし、0バイト" })
+                          ? t({ en: "no page attached, 0 bytes", ja: "ページなし、0バイト" })
                           : t({ en: `the whole page, ${m.bodyBytes} bytes`, ja: `ページまるごと、${m.bodyBytes}バイト` })}
                       </span>
                     )}

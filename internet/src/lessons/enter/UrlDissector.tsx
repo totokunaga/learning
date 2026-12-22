@@ -39,11 +39,11 @@ function about(kind: PartKind, p: UrlParts): Bi {
         p.scheme === "https"
           ? {
               en: "https is HTTP sent through an encrypted connection, so the devices in between cannot read it.",
-              ja: "https は、暗号化した通り道で HTTP を送るという意味です。途中の機器には中身が読めません。",
+              ja: "https は、HTTP を暗号化した通り道で送る方式です。そのため、途中の機器には中身が読めません。",
             }
           : {
               en: "Plain http sends everything as readable text, so any device in between could read it.",
-              ja: "http はすべてを読める文字のまま送るので、途中のどの機器でも中身を読めてしまいます。",
+              ja: "http では、すべてを読める文字のまま送るので、途中のどの機器からも中身が読めてしまいます。",
             };
       const fill: Bi = filled(p, "scheme")
         ? {
@@ -53,29 +53,29 @@ function about(kind: PartKind, p: UrlParts): Bi {
         : { en: "", ja: "" };
       return {
         en: `The scheme says how to talk to the host. ${how.en}${fill.en}`,
-        ja: `スキームは、相手との話し方を表します。${how.ja}${fill.ja}`,
+        ja: `スキームは、相手との通信のしかたを表します。${how.ja}${fill.ja}`,
       };
     }
     case "host":
       return {
-        en: `The host name names the computer to reach. Packets cannot travel to a name, so the phone will look up the IP address of ${p.host} with DNS in lesson 3.`,
-        ja: `ホスト名は、通信する相手のコンピューターの名前です。パケットは名前あてには送れないので、スマホはレッスン3のDNSで ${p.host} のIPアドレスを調べます。`,
+        en: `The host name says which computer to reach. Packets cannot travel to a name, so in lesson 3 the phone uses DNS to look up the IP address of ${p.host}.`,
+        ja: `ホスト名は、通信する相手のコンピューターの名前です。パケットは名前あてには送れません。そこでスマホは、レッスン3で学ぶDNSを使って ${p.host} のIPアドレスを調べます。`,
       };
     case "port":
       return filled(p, "port")
         ? {
             en: `The port number picks one program on that computer. You did not type one, so the browser uses ${p.port}, the standard port for ${p.scheme}. The standard port is 443 for https and 80 for http.`,
-            ja: `ポート番号は、相手のコンピューターの中の、どのプログラムと話すかを決めます。入力しなかったので、ブラウザは ${p.scheme} の決まりの番号 ${p.port} を使います。決まりの番号は https なら443、http なら80です。`,
+            ja: `ポート番号は、相手のコンピューターの中の、どのプログラムと話すかを決めます。ここでは入力していないので、ブラウザは ${p.scheme} の決まった番号 ${p.port} を使います。決まった番号は、https なら443、http なら80です。`,
           }
         : {
             en: `The port number picks one program on that computer. You typed ${p.port}, so the browser connects to port ${p.port} instead of the standard one.`,
-            ja: `ポート番号は、相手のコンピューターの中の、どのプログラムと話すかを決めます。${p.port} と入力したので、ブラウザは決まりの番号ではなく ${p.port} 番につなぎます。`,
+            ja: `ポート番号は、相手のコンピューターの中の、どのプログラムと話すかを決めます。${p.port} と入力したので、ブラウザは決まった番号ではなく、${p.port} 番につなぎます。`,
           };
     case "path":
       return filled(p, "path")
         ? {
             en: "The path says which file to ask the host for. You did not type one, so the browser asks for /, the site's front page.",
-            ja: "パスは、相手にどのファイルをたのむかを表します。入力しなかったので、ブラウザはサイトの入り口のページ / をたのみます。",
+            ja: "パスは、相手にどのファイルをたのむかを表します。ここでは入力していないので、ブラウザはサイトのトップページ / をたのみます。",
           }
         : {
             en: `The path says which file to ask the host for. Here the browser will ask for ${p.path}.`,
@@ -84,12 +84,12 @@ function about(kind: PartKind, p: UrlParts): Bi {
     case "query":
       return {
         en: "The query comes after the ? and carries extra details for the server, such as words to search for or a language to use.",
-        ja: "クエリは ? のあとに続き、検索することばや使う言語など、サーバーへの追加の情報を運びます。",
+        ja: "クエリは ? のあとに続く部分で、検索することばや使う言語など、サーバーへの追加の情報を伝えます。",
       };
     case "fragment":
       return {
         en: "The fragment comes after the # and points at a spot inside the page. The browser keeps it and never sends it to the server.",
-        ja: "フラグメントは # のあとに続き、ページの中の場所を指します。ブラウザが自分で使うだけで、サーバーには送りません。",
+        ja: "フラグメントは # のあとに続く部分で、ページの中の場所を指します。ブラウザが自分で使うだけで、サーバーには送りません。",
       };
   }
 }
@@ -123,7 +123,7 @@ export function UrlDissector({ value, onChange }: { value: string; onChange: (te
           autoCapitalize="off"
           autoCorrect="off"
           inputMode="url"
-          placeholder={t({ en: "Search or type a web address", ja: "検索またはWebサイト名を入力" })}
+          placeholder={t({ en: "Search or type a web address", ja: "検索またはURLを入力" })}
         />
       </label>
       <div className="enter-presets" role="group" aria-label={t({ en: "Examples to try", ja: "試せる例" })}>
@@ -149,7 +149,7 @@ export function UrlDissector({ value, onChange }: { value: string; onChange: (te
             <span className="enter-badge url">URL</span>
             <T
               en="The browser reads this as a web address. Click a part to see what it does."
-              ja="ブラウザはこれをWebのアドレスとして読みます。部分をクリックすると、その役目がわかります。"
+              ja="ブラウザはこれをWebのアドレスとして読みます。それぞれの部分をクリックすると、役目がわかります。"
             />
           </p>
           <LayoutGroup>
@@ -173,7 +173,7 @@ export function UrlDissector({ value, onChange }: { value: string; onChange: (te
                   </span>
                   <span className="enter-part-name">
                     {t(NAME[c.kind])}
-                    {c.filled && t({ en: " (added)", ja: "（補った）" })}
+                    {c.filled && t({ en: " (added)", ja: "（自動で追加）" })}
                   </span>
                 </motion.button>
               ))}
@@ -236,14 +236,14 @@ export function UrlDissector({ value, onChange }: { value: string; onChange: (te
             <T
               en={
                 <>
-                  The browser puts your words into the search engine's URL, and the trip starts from there. <code>search.example</code>{" "}
+                  The browser puts your words into the search engine's URL, and the trip starts from that URL. <code>search.example</code>{" "}
                   stands in for a real search engine.
                 </>
               }
               ja={
                 <>
-                  ブラウザはことばを検索エンジンのURLに入れ、そこから旅が始まります。<code>search.example</code>{" "}
-                  は、本物の検索エンジンの代わりの名前です。
+                  ブラウザは入力したことばを検索エンジンのURLに入れ、そのURLから旅が始まります。<code>search.example</code>{" "}
+                  は、実際の検索エンジンの代わりに使っている名前です。
                 </>
               }
             />

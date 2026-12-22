@@ -10,14 +10,14 @@ import { resolve, STEPS, TTL, type StepId } from "./resolve";
 export const SAYS: Readonly<Record<StepId, Bi>> = {
   "phone-asks": {
     en: `The phone checks its own cache and finds nothing. It asks its resolver at ${TRIP.resolverIp} for the A record of ${TRIP.host}, the record that holds an IPv4 address. The phone learned the resolver's address from the router when it joined the Wi-Fi.`,
-    ja: `スマホは自分のキャッシュを調べますが、何もありません。そこで ${TRIP.resolverIp} にあるリゾルバーに、${TRIP.host} の A レコード（IPv4アドレスを入れる記録）をたずねます。リゾルバーのアドレスは、Wi-Fiにつないだときにルーターから教わったものです。`,
+    ja: `スマホは自分のキャッシュを調べますが、何もありません。そこで ${TRIP.resolverIp} にあるリゾルバーに、${TRIP.host} の A レコード（IPv4アドレスが書かれたレコード）をたずねます。リゾルバーのアドレスは、Wi-Fiにつないだときにルーターから教わったものです。`,
   },
   "ask-root": {
     en: "The resolver has nothing saved for this name either, so it starts at the top of the tree and asks a root server.",
     ja: "リゾルバーにも、この名前について保存したものがありません。そこで木のいちばん上から始めて、ルートサーバーにたずねます。",
   },
   "root-refers": {
-    en: "The root server does not know the address. It knows which servers run .com, so it sends a referral that says to ask the .com servers, such as a.gtld-servers.net.",
+    en: "The root server does not know the address. It does know which servers run .com, so it sends back a referral that says to ask the .com servers, such as a.gtld-servers.net.",
     ja: "ルートサーバーはアドレスを知りません。知っているのは .com を受けもつサーバーなので、「.com のサーバー（a.gtld-servers.net など）に聞いて」という紹介を返します。",
   },
   "ask-tld": {
@@ -26,14 +26,14 @@ export const SAYS: Readonly<Record<StepId, Bi>> = {
   },
   "tld-refers": {
     en: "The .com server does not know the address either. It knows which servers hold the records for example.com, and refers the resolver to them.",
-    ja: ".com のサーバーもアドレスを知りません。知っているのは example.com の記録をもつサーバーなので、そこを紹介します。",
+    ja: ".com のサーバーもアドレスを知りません。知っているのは example.com のレコードをもつサーバーなので、そこを紹介します。",
   },
   "ask-auth": {
     en: "The resolver asks example.com's authoritative server, the server that holds the records for example.com.",
-    ja: "リゾルバーは、example.com の記録をもつ権威サーバーにたずねます。",
+    ja: "リゾルバーは、example.com のレコードをもつ権威サーバーにたずねます。",
   },
   "auth-answers": {
-    en: `The authoritative server has the answer, ${TRIP.serverIp}. It adds a TTL of ${TTL.answer}, so anyone may save this answer for ${TTL.answer} seconds.`,
+    en: `The authoritative server has the answer, ${TRIP.serverIp}. It adds a TTL of ${TTL.answer}, so a resolver or a phone may save this answer for ${TTL.answer} seconds.`,
     ja: `権威サーバーは答え ${TRIP.serverIp} をもっています。TTL ${TTL.answer} をつけるので、この答えは${TTL.answer}秒のあいだ保存してかまいません。`,
   },
   "resolver-answers": {
@@ -109,7 +109,7 @@ export function WalkTheTree() {
             ) : (
               <T
                 en={`The phone needs the IP address of ${TRIP.host}. Press Play or Step to follow the question.`}
-                ja={`スマホは ${TRIP.host} のIPアドレスを知りたがっています。再生かステップを押して、質問のゆくえを追ってみましょう。`}
+                ja={`スマホには ${TRIP.host} のIPアドレスが必要です。再生かステップを押して、質問のゆくえを追ってみましょう。`}
               />
             )}
           </motion.p>

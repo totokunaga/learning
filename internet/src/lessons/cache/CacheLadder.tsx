@@ -38,24 +38,24 @@ const SOURCE_NAME: Record<Source, Bi> = {
 function caption(last: Load | null): Bi {
   if (!last)
     return {
-      en: "Nothing is saved yet. Press Load the page and watch where the browser looks.",
+      en: 'Nothing is saved yet. Press "Load the page" and watch where the browser looks.',
       ja: "まだ何も保存されていません。「ページを読みこむ」を押して、ブラウザがどこを探すかを見てみましょう。",
     };
   switch (last.source) {
     case "network":
       return {
-        en: "Memory and disk had no copy, so the request left the phone. On the way back, the browser saved a copy in both caches.",
-        ja: "メモリにもディスクにもコピーがなかったので、リクエストはスマホの外に出ました。帰りに、ブラウザは両方のキャッシュにコピーを保存しました。",
+        en: "Neither cache had a copy, so the request left the phone. When the page came back, the browser saved a copy in both caches.",
+        ja: "メモリにもディスクにもコピーがなかったので、リクエストはスマホの外に出ました。ページが届くと、ブラウザは両方のキャッシュにコピーを保存しました。",
       };
     case "disk":
       return {
-        en: "Memory was empty, but the disk cache had a copy. The browser also put it back in memory for next time.",
-        ja: "メモリは空でしたが、ディスクキャッシュにコピーがありました。ブラウザは次のために、それをメモリにももどしました。",
+        en: "The memory cache was empty, but the disk cache had a copy. The browser also copied it into the memory cache for next time.",
+        ja: "メモリキャッシュは空でしたが、ディスクキャッシュにコピーがありました。ブラウザは次回にそなえて、メモリキャッシュにもコピーを入れました。",
       };
     case "memory":
       return {
-        en: "The copy was already in memory, so the browser never looked any further.",
-        ja: "コピーがすでにメモリにあったので、ブラウザはそれ以上どこも探しませんでした。",
+        en: "The copy was already in the memory cache, so the browser did not look any further.",
+        ja: "コピーがすでにメモリキャッシュにあったので、ブラウザはそれより先を探しませんでした。",
       };
   }
 }
@@ -112,7 +112,7 @@ export function CacheLadder() {
         <g className="cache-browser">
           <rect x={26} y={36} width={308} height={30} rx={8} />
           <text x={78} y={56}>
-            {t({ en: "Browser wants", ja: "ブラウザがほしいもの" })} <tspan className="mono">{TRIP.path}</tspan>
+            {t({ en: "Browser wants", ja: "ブラウザが探すページ" })} <tspan className="mono">{TRIP.path}</tspan>
           </text>
         </g>
 
@@ -174,7 +174,7 @@ export function CacheLadder() {
 
         <div className="cache-history">
           <div className="cache-history-title">
-            <T en="Load times, drawn to scale" ja="読みこみ時間（同じ目盛り）" />
+            <T en="Load times, drawn to scale" ja="読みこみ時間（実際の比率で表示）" />
           </div>
           {history.length === 0 && (
             <p className="cache-history-empty">

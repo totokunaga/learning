@@ -32,7 +32,7 @@ const DEMO_TEXT = TRIP.host;
 /** The keys that are not letters: what is printed on them, and what the pipeline calls them. */
 const WIDE: Record<"space" | "backspace" | "enter", { readonly label: Bi; readonly name: Bi }> = {
   space: { label: { en: "space", ja: "空白" }, name: { en: "space", ja: "空白" } },
-  backspace: { label: { en: "⌫", ja: "⌫" }, name: { en: "backspace", ja: "1文字消す" } },
+  backspace: { label: { en: "⌫", ja: "⌫" }, name: { en: "backspace", ja: "削除" } },
   enter: { label: { en: "Enter", ja: "エンター" }, name: { en: "Enter", ja: "エンター" } },
 };
 
@@ -41,8 +41,8 @@ const COLS = Array.from({ length: GRID.cols }, (_, c) => c);
 
 function keyName(k: Key | null): Bi {
   if (!k) return { en: "no key there", ja: "キーなし" };
-  if (k.action.kind === "char") return { en: `key "${k.action.char}"`, ja: `「${k.action.char}」のキー` };
-  return { en: `key ${WIDE[k.action.kind].name.en}`, ja: `${WIDE[k.action.kind].name.ja}のキー` };
+  if (k.action.kind === "char") return { en: `"${k.action.char}" key`, ja: `「${k.action.char}」キー` };
+  return { en: `${WIDE[k.action.kind].name.en} key`, ja: `${WIDE[k.action.kind].name.ja}キー` };
 }
 
 export function TouchKeyboard({ onEnter }: { onEnter: (text: string) => void }) {
@@ -109,7 +109,7 @@ export function TouchKeyboard({ onEnter }: { onEnter: (text: string) => void }) 
           🔍
         </span>
         {text === "" ? (
-          <span className="enter-bar-placeholder">{t({ en: "Search or type a web address", ja: "検索またはWebサイト名を入力" })}</span>
+          <span className="enter-bar-placeholder">{t({ en: "Search or type a web address", ja: "検索またはURLを入力" })}</span>
         ) : (
           <span className="enter-bar-text mono">
             {text.slice(0, -1)}
@@ -232,11 +232,11 @@ export function TouchKeyboard({ onEnter }: { onEnter: (text: string) => void }) 
         {[
           {
             label: { en: "Finger", ja: "指" },
-            value: tap ? { en: "touches the glass", ja: "ガラスにふれた" } : { en: "waiting", ja: "待っています" },
+            value: tap ? { en: "touches the glass", ja: "ガラスにふれた" } : { en: "waiting", ja: "待機中" },
           },
           {
             label: { en: "Sensor grid", ja: "センサーの格子" },
-            value: tap ? { en: `${changed} crossings changed`, ja: `${changed}か所の交点が変化` } : { en: "no change", ja: "変化なし" },
+            value: tap ? { en: `${changed} ${changed === 1 ? "crossing" : "crossings"} changed`, ja: `${changed}か所の交点が変化` } : { en: "no change", ja: "変化なし" },
           },
           {
             label: { en: "Touch controller", ja: "タッチコントローラー" },
@@ -289,13 +289,13 @@ export function TouchKeyboard({ onEnter }: { onEnter: (text: string) => void }) 
           <T
             en={
               <>
-                Enter. The keyboard hands <code>{sent}</code> to the browser. The next stage shows how the browser reads it.
+                You pressed Enter, so the keyboard handed <code>{sent}</code> to the browser. The next stage shows how the browser reads it.
               </>
             }
             ja={
               <>
-                エンター。キーボードが <code>{sent}</code>{" "}
-                をブラウザにわたしました。ブラウザがそれをどう読むかは、次のステージで見られます。
+                エンターを押したので、キーボードが <code>{sent}</code>{" "}
+                をブラウザにわたしました。ブラウザがこれをどう読むかは、次のステージで見られます。
               </>
             }
           />
@@ -303,12 +303,12 @@ export function TouchKeyboard({ onEnter }: { onEnter: (text: string) => void }) 
           tap.key ? (
             <T
               en="The glass never felt which key you meant. It only felt where your finger was, and the keyboard map turned that point into a key."
-              ja="ガラスは、どのキーをねらったかを感じてはいません。感じたのは指の位置だけで、キーの配置表がその点をキーに変えました。"
+              ja="ガラスが感じたのは、どのキーをねらったかではなく、指の位置だけです。その点を、キーの配置表がキーに変えました。"
             />
           ) : (
             <T
-              en="The controller found a point, but no key sits there, so nothing was typed."
-              ja="コントローラーは点を見つけましたが、そこにキーがないので、何も入力されませんでした。"
+              en="The controller found a point, but no key is drawn there, so nothing was typed."
+              ja="コントローラーは点を見つけましたが、そこにキーがなかったので、何も入力されませんでした。"
             />
           )
         ) : (
