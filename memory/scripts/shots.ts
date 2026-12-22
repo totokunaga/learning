@@ -29,12 +29,20 @@ for (const id of ids)
       page.on("pageerror", (e) => errors.push(e.message));
       await page.addInitScript((l) => localStorage.setItem("lang", l), lang);
       await page.goto(`${base}/#${id}`, { waitUntil: "networkidle" });
+      await page.evaluate(async () => {
+        for (let y = 0; y < document.body.scrollHeight; y += 600) {
+          window.scrollTo(0, y);
+          await new Promise((r) => setTimeout(r, 50));
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForLoadState("networkidle");
       await page.waitForTimeout(800);
       const title = await page.title();
       if (!["Inside RAM", "RAMのしくみ"].includes(title)) throw new Error(`${base} serves "${title}", not this course`);
       const report = await page.evaluate(() => ({
         overflow: document.documentElement.scrollWidth - window.innerWidth,
-        broken: [...document.images].filter((i) => i.complete && i.naturalWidth === 0).map((i) => i.src),
+        broken: [...document.images].filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.src),
       }));
       const file = join(out, `${id}-${lang}-${width}.png`);
       await page.screenshot({ path: file, fullPage: true });
