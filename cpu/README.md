@@ -15,10 +15,10 @@ An interactive, animated lesson deck for CS 101 students. Nine lessons go from s
 ## Run
 
 ```sh
-npm install
-npm run dev      # http://localhost:5173
-npm test         # logic tests (adder, gates, latch, cache, CPU, pipeline, scheduler)
-npm run build
+bun install
+bun run dev      # http://localhost:5173
+bun run test     # logic tests (adder, gates, latch, cache, CPU, pipeline, scheduler)
+bun run build
 ```
 
 Lessons are registered in `src/lessons/index.ts`. Each lesson's pure logic lives in its folder under `src/lessons/`, next to its tests.
