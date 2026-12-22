@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "imp-panel",
+    "src": "photos/imp-panel.jpg",
+    "width": 960,
+    "height": 643,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "FastLizard4",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Interface_Message_Processor_Front_Panel.jpg"
+  },
+  {
+    "id": "home-router",
+    "src": "photos/home-router.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Syced",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ELECOM_WRC-300FEBK_WPS_WiFi_router.jpg"
+  },
+  {
+    "id": "ap-board",
+    "src": "photos/ap-board.jpg",
+    "width": 960,
+    "height": 540,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Uhernandez",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Circuito_cAP_Lite.jpg"
+  },
+  {
+    "id": "cat6-section",
+    "src": "photos/cat6-section.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "TubeTimeUS",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cross_section_of_a_Cat6_patch_cable.jpg"
+  },
+  {
+    "id": "fiber-cable-section",
+    "src": "photos/fiber-cable-section.jpg",
+    "width": 960,
+    "height": 1068,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Asurnipal",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Optical_fiber_cable-06ASD.jpg"
+  },
+  {
+    "id": "laser-fiber",
+    "src": "photos/laser-fiber.jpg",
+    "width": 960,
+    "height": 1707,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Sunmosk",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Optical_patchcord.jpg"
+  },
+  {
+    "id": "cisco-ags",
+    "src": "photos/cisco-ags.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Michael Hicks from Saint Paul, MN, USA",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cisco_Advanced_Gateway_Server_(AGS)_router_(1986)_-_Computer_History_Museum.jpg"
+  },
+  {
+    "id": "carrier-router",
+    "src": "photos/carrier-router.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "The original uploader was Redfox hq at Romanian Wikipedia.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ASR9006.jpg"
+  }
+]
