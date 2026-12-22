@@ -198,5 +198,55 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "author": "Marcin Andrzejewski",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Crystal_oscillator_internals.JPG"
+  },
+  {
+    "id": "germanium",
+    "src": "photos/germanium.jpg",
+    "width": 960,
+    "height": 960,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Jurii",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polycrystalline-germanium.jpg"
+  },
+  {
+    "id": "gaas-wafer",
+    "src": "photos/gaas-wafer.jpg",
+    "width": 900,
+    "height": 772,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "La2O3",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gallium_Arsenide_(GaAs)_2%22_wafer.jpg"
+  },
+  {
+    "id": "germanium-transistors",
+    "src": "photos/germanium-transistors.jpg",
+    "width": 960,
+    "height": 644,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Engradio",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1950%27s_GE_PNP_Germanium_Alloy_Junction_Transistors.jpg"
+  },
+  {
+    "id": "die-wiring",
+    "src": "photos/die-wiring.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Cole L",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:M68HC05P1_Metal_Layer_2_(50350458963).jpg"
+  },
+  {
+    "id": "copper-cable",
+    "src": "photos/copper-cable.jpg",
+    "width": 960,
+    "height": 1324,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Stefan Riepl (Quark48)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kupferlitze.jpg"
   }
 ]

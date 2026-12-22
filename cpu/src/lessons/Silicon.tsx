@@ -1,11 +1,28 @@
+import type { ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { Callout, Stage } from "../components/ui";
 import { Fabrication } from "./silicon/Fabrication";
 import { Doping } from "./silicon/Doping";
 import { ScaleZoom } from "./silicon/Scale";
+import { MaterialPicker } from "./silicon/MaterialPicker";
+import { ChipLayers } from "./silicon/ChipLayers";
 import { RealPhotos } from "../components/RealPhotos";
 import { T } from "../i18n";
 import "./Silicon.css";
+
+function JumpTo({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <a
+      href={`#${id}`}
+      onClick={(e) => {
+        e.preventDefault();
+        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+      }}
+    >
+      {children}
+    </a>
+  );
+}
 
 export default function SiliconLesson() {
   return (
@@ -26,6 +43,147 @@ export default function SiliconLesson() {
           }
         />
       </p>
+
+      <h2>
+        <T en="Why silicon?" ja="なぜシリコンなの？" />
+      </h2>
+      <p>
+        <T
+          en={
+            <>
+              A chip is billions of switches, so it needs a material whose current can be turned on and off. Metals
+              such as copper always conduct. Insulators such as glass never do. Semiconductors are in between, and we
+              can control whether they conduct. Silicon is one of several semiconductors, so why does every CPU use it?
+            </>
+          }
+          ja={
+            <>
+              チップは何十億個ものスイッチでできています。そのため、電流を流したり止めたりできる材料が必要です。銅のような金属は、いつも電気を通します。ガラスのような絶縁体は、まったく通しません。半導体はその中間で、電気を通すかどうかを切りかえられます。半導体はシリコンのほかにもいくつかあります。では、なぜどのCPUもシリコンを使うのでしょうか。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Heat matters too. Heat gives some electrons enough energy to break free of their bonds, and a free
+              electron can carry current even when the switch is OFF. The <strong>band gap</strong> is the energy an
+              electron needs to break free. A material with a small band gap leaks current when it gets hot.
+            </>
+          }
+          ja={
+            <>
+              熱も関係します。熱をもらった電子の一部は、結合から抜け出して自由になります。自由になった電子は、スイッチがOFFでも電流を運んでしまいます。電子が結合から抜け出すのに必要なエネルギーを
+              <strong>バンドギャップ</strong>
+              と呼びます。バンドギャップが小さい材料は、熱くなると電流が漏れます。
+            </>
+          }
+        />
+      </p>
+      <Stage
+        title={{ en: "Which material makes a good switch?", ja: "スイッチに向いている材料はどれ？" }}
+        hint={{
+          en: "Pick a material and flip the switch. Then drag the temperature up. A busy CPU can reach about 100 °C.",
+          ja: "材料を選んでスイッチを切りかえてから、温度を上げてみましょう。フル稼働しているCPUは、約100 °Cになることがあります。",
+        }}
+      >
+        <MaterialPicker />
+      </Stage>
+      <p>
+        <T en="Silicon wins for four reasons." ja="シリコンが選ばれる理由は4つあります。" />
+      </p>
+      <ol>
+        <li>
+          <T
+            en={
+              <>
+                <strong>It switches, and it stays OFF when hot.</strong> Silicon is a semiconductor, so{" "}
+                <JumpTo id="si-crystal">doping</JumpTo> and a voltage can turn it on and off.{" "}
+                <a href="#transistor">Lesson 2</a> shows how. Its band gap of 1.12 eV is wide enough that a hot CPU
+                still switches off.
+              </>
+            }
+            ja={
+              <>
+                <strong>切りかえができて、熱くてもOFFのままでいられる。</strong>
+                シリコンは半導体なので、<JumpTo id="si-crystal">ドーピング</JumpTo>
+                と電圧でONとOFFを切りかえられます。そのしくみは<a href="#transistor">レッスン2</a>
+                で学びます。バンドギャップは1.12 eVと十分に大きいので、CPUが熱くなってもOFFにできます。
+              </>
+            }
+          />
+        </li>
+        <li>
+          <T
+            en={
+              <>
+                <strong>It grows its own insulator.</strong> Heating silicon in oxygen grows a layer of silicon dioxide
+                right on its surface, and silicon dioxide is an excellent insulator. Germanium's oxide dissolves in
+                water, so it cannot do the same job.
+              </>
+            }
+            ja={
+              <>
+                <strong>自分で絶縁体を作れる。</strong>
+                シリコンを酸素の中で熱すると、表面にそのまま二酸化ケイ素の層ができます。二酸化ケイ素は、とてもよい絶縁体です。ゲルマニウムの酸化物は水に溶けてしまうので、同じ役目を果たせません。
+              </>
+            }
+          />
+        </li>
+        <li>
+          <T
+            en={
+              <>
+                <strong>It is everywhere.</strong> Silicon makes up about 28% of Earth's crust by mass, and we get it
+                from ordinary sand.
+              </>
+            }
+            ja={
+              <>
+                <strong>どこにでもある。</strong>
+                シリコンは地殻の重さの約28%をしめていて、ふつうの砂から取り出せます。
+              </>
+            }
+          />
+        </li>
+        <li>
+          <T
+            en={
+              <>
+                <strong>It grows into huge, nearly perfect crystals.</strong> Factories grow single crystals of silicon
+                30 cm across, with the atoms lined up in one pattern all the way through. Step 3 of the journey below
+                shows how.
+              </>
+            }
+            ja={
+              <>
+                <strong>巨大で、ほぼ完璧な結晶に育つ。</strong>
+                工場では、直径30 cmのシリコンの単結晶を育てます。端から端まで、原子が同じ並び方で並んでいます。育て方は、このあとの「チップができるまで」のステップ3で見てみましょう。
+              </>
+            }
+          />
+        </li>
+      </ol>
+      <Callout kind="fact">
+        <p>
+          <T
+            en={
+              <>
+                The first transistor, built at Bell Labs in 1947, was made of germanium. Germanium stayed the main
+                transistor material until the late 1950s. Silicon took over during the 1960s, because germanium
+                transistors stop working well when they get hot, and silicon grows its own protective oxide.
+              </>
+            }
+            ja={
+              <>
+                最初のトランジスタは1947年にベル研究所で作られ、ゲルマニウムでできていました。ゲルマニウムは1950年代の終わりまで、トランジスタの主な材料でした。1960年代に入ると、シリコンが取って代わりました。ゲルマニウムのトランジスタは熱くなるとうまく動かなくなりますが、シリコンは自分を守る酸化膜を作れるからです。
+              </>
+            }
+          />
+        </p>
+      </Callout>
+      <RealPhotos ids={["germanium", "gaas-wafer", "germanium-transistors"]} />
 
       <h2>
         <T en="The journey of a chip" ja="チップができるまで" />
@@ -64,7 +222,7 @@ export default function SiliconLesson() {
       </Callout>
       <RealPhotos ids={["cleanroom"]} />
 
-      <h2>
+      <h2 id="si-crystal">
         <T en="Inside the crystal" ja="結晶の中をのぞく" />
       </h2>
       <p>
@@ -170,6 +328,111 @@ export default function SiliconLesson() {
           ja="次のレッスンで学ぶスイッチ、トランジスタは、n型とp型の領域をぴったり隣り合わせに並べて作ります。"
         />
       </p>
+
+      <h2>
+        <T
+          en="Three ingredients: transistors, insulation, and copper wiring"
+          ja="3つの材料：トランジスタ、絶縁膜、銅の配線"
+        />
+      </h2>
+      <p>
+        <T
+          en={
+            <>
+              A finished chip is built in layers from three ingredients. They are the same three that the masks print
+              in step 5 of the journey above.
+            </>
+          }
+          ja={
+            <>
+              完成したチップは、3つの材料を層のように積み重ねてできています。上の「チップができるまで」のステップ5で、マスクを使って焼き付けていたのと同じ3つです。
+            </>
+          }
+        />
+      </p>
+      <ul>
+        <li>
+          <T
+            en={
+              <>
+                <strong>Transistors.</strong> The switches, made of doped silicon at the very bottom. A modern CPU has
+                billions of them. <a href="#transistor">Lesson 2</a> shows how one works.
+              </>
+            }
+            ja={
+              <>
+                <strong>トランジスタ。</strong>
+                いちばん下にある、ドーピングしたシリコンでできたスイッチです。最新のCPUには何十億個もあります。しくみは
+                <a href="#transistor">レッスン2</a>で学びます。
+              </>
+            }
+          />
+        </li>
+        <li>
+          <T
+            en={
+              <>
+                <strong>Insulation.</strong> Silicon dioxide and newer "low-k" materials fill the space between all the
+                other parts. Insulation keeps neighboring wires and transistors apart, and a very thin insulating layer
+                sits under each transistor's gate.
+              </>
+            }
+            ja={
+              <>
+                <strong>絶縁膜。</strong>
+                二酸化ケイ素や、新しい「low-k材料」が、ほかの部品のすきまをうめています。絶縁膜は、隣り合う配線やトランジスタどうしを離しておきます。また、それぞれのトランジスタのゲートの下にも、とても薄い絶縁膜があります。
+              </>
+            }
+          />
+        </li>
+        <li>
+          <T
+            en={
+              <>
+                <strong>Copper wiring.</strong> More than ten layers of copper wires stack above the transistors and
+                connect them into circuits. On the newest chips, the thinnest wires are less than 20 nanometers wide.
+                Chips were wired with aluminum until IBM introduced copper wiring in 1997. Copper has about 37% less
+                resistance than aluminum, so signals travel faster and the wires heat up less.
+              </>
+            }
+            ja={
+              <>
+                <strong>銅の配線。</strong>
+                トランジスタの上には10層以上の銅の配線が重なっていて、トランジスタどうしをつないで回路を作ります。最新のチップでは、いちばん細い配線の幅は20 nmもありません。1997年にIBMが銅の配線を使い始めるまで、チップの配線はアルミニウムでした。銅はアルミニウムより抵抗が約37%小さいので、信号が速く伝わり、配線もあまり熱くなりません。
+              </>
+            }
+          />
+        </li>
+      </ul>
+      <Stage
+        title={{ en: "A slice through a chip", ja: "チップを切った断面" }}
+        hint={{
+          en: "Click a layer to see what it is made of. This drawing has 7 wire layers, and real chips have more than 10.",
+          ja: "層をクリックすると、何でできているかがわかります。この図の配線は7層ですが、本物のチップには10層以上あります。",
+        }}
+      >
+        <ChipLayers />
+      </Stage>
+      <Callout kind="analogy">
+        <p>
+          <T
+            en={
+              <>
+                A chip is like a city built in layers. The transistors are traffic lights at street level, switching
+                the flow on and off. The copper wires are the roads, stacked in more than ten levels above the street,
+                with narrow lanes at the bottom and wide highways on top. The insulation is the concrete between the
+                roads, so traffic never jumps from one road to another.
+              </>
+            }
+            ja={
+              <>
+                チップは、何層にも積み重なった街のようなものです。トランジスタは地上にある信号機で、流れを止めたり通したりします。銅の配線は道路で、地上の上に10層以上も積み重なっています。下の層は細い路地、上の層は広い高速道路です。絶縁膜は道路と道路の間をうめるコンクリートで、車がとなりの道路へ飛び移らないようにしています。
+              </>
+            }
+          />
+        </p>
+      </Callout>
+      <RealPhotos ids={["die-wiring", "copper-cable"]} />
 
       <h2>
         <T en="How small is small?" ja="どれくらい小さいの？" />

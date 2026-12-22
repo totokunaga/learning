@@ -121,4 +121,34 @@ export const photos = [
     alt: { en: "An opened metal crystal oscillator on graph paper, showing a thin round quartz disc and a few tiny components on a small board", ja: "方眼紙の上に置かれた、ふたを開けた金属製の水晶発振器。薄くて丸い水晶の円盤と、小さな基板に載ったいくつかの小さな部品が見える" },
     caption: { en: "This is the inside of a crystal oscillator, the part that keeps a computer's clock steady. The thin round disc is quartz, the same mineral as the sand in lesson 1.", ja: "水晶発振器の中身です。コンピュータのクロックを一定のリズムに保つ部品です。薄くて丸い円盤は水晶で、レッスン1の砂と同じ鉱物（石英）です。" },
   },
+  {
+    id: "germanium",
+    file: "File:Polycrystalline-germanium.jpg",
+    alt: { en: "A shiny, silver-gray lump of germanium with flat, mirror-like faces on a white background", ja: "白い背景に置かれた、鏡のように平らな面をもつ、銀灰色に光るゲルマニウムのかたまり" },
+    caption: { en: "This is a lump of germanium. Like silicon, it looks like a metal but is a semiconductor. Its small band gap is why hot germanium leaks current.", ja: "ゲルマニウムのかたまりです。シリコンと同じように、金属のように見えますが半導体です。バンドギャップが小さいので、熱くなると電流が漏れます。" },
+  },
+  {
+    id: "gaas-wafer",
+    file: 'File:Gallium Arsenide (GaAs) 2" wafer.jpg',
+    alt: { en: "A round, mirror-polished gallium arsenide wafer on light gray cloth, with dark purple folds of fabric reflected in its surface", ja: "明るい灰色の布の上に置かれた、鏡のように磨かれた丸いガリウムヒ素のウェハ。表面に暗い紫色の布のしわが映っている" },
+    caption: { en: "This is a gallium arsenide wafer 2 inches, about 5 cm, across. Its surface is polished like a mirror, so the dark purple folds are a reflection of fabric, not a stain. Silicon wafers in chip factories are 30 cm across.", ja: "直径2インチ（約5 cm）のガリウムヒ素のウェハです。表面が鏡のように磨かれているので、暗い紫色のしわは布が映ったもので、汚れではありません。チップ工場のシリコンウェハは直径30 cmです。" },
+  },
+  {
+    id: "germanium-transistors",
+    file: "File:1950's GE PNP Germanium Alloy Junction Transistors.jpg",
+    alt: { en: "Eight small transistors in metal cans with thin wire legs, one gold and seven black, standing on white foam", ja: "白いスポンジに立てられた、細い針金の足をもつ金属ケース入りの小さなトランジスタ8個。1個は金色で、7個は黒" },
+    caption: { en: "These germanium transistors were made by General Electric in the 1950s, before silicon took over. Each metal can holds one transistor.", ja: "1950年代にゼネラル・エレクトリック（GE）が作った、ゲルマニウムのトランジスタです。シリコンに取って代わられる前のものです。金属のケース1個に、トランジスタが1個入っています。" },
+  },
+  {
+    id: "die-wiring",
+    file: "File:M68HC05P1 Metal Layer 2 (50350458963).jpg",
+    alt: { en: "Microscope close-up of a chip, with raised light gold wires running sideways over darker orange-brown lines on a lower level", ja: "チップを顕微鏡で拡大した写真。盛り上がった明るい金色の配線が横に走り、その下の層には暗いオレンジ茶色の線がある" },
+    caption: { en: "This is a microscope close-up of an older Motorola microcontroller chip. The raised metal wires on top run over a lower level of lines, and each small round dot is where a wire connects down to the level below. A modern CPU stacks more than ten levels of wires like these.", ja: "古いモトローラ製マイコンのチップを、顕微鏡で拡大した写真です。上の盛り上がった金属の配線が、下の層の線の上を通っています。小さな丸い点は、配線が下の層とつながっている場所です。最新のCPUでは、このような配線が10層以上も積み重なっています。" },
+  },
+  {
+    id: "copper-cable",
+    file: "File:Kupferlitze.jpg",
+    alt: { en: "A red plastic-covered cable with its end stripped, showing a fan of thin, shiny copper strands", ja: "先の被覆をはがした赤いビニールの電線。細く光る銅の線が扇のように広がっている" },
+    caption: { en: "This is an ordinary copper cable with its end stripped. Plastic insulation wraps the copper strands so the current stays inside. A chip does the same job on a tiny scale, with silicon dioxide around its copper wires.", ja: "先の被覆をはがした、ふつうの銅の電線です。プラスチックの絶縁体が銅の線を包んでいるので、電流は中にとどまります。チップも、銅の配線のまわりを二酸化ケイ素で包んで、とても小さなスケールで同じことをしています。" },
+  },
 ] as const satisfies readonly PhotoSpec[];
