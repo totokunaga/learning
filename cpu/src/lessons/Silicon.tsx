@@ -3,6 +3,7 @@ import { Callout, Stage } from "../components/ui";
 import { Fabrication } from "./silicon/Fabrication";
 import { Doping } from "./silicon/Doping";
 import { ScaleZoom } from "./silicon/Scale";
+import { RealPhotos } from "../components/RealPhotos";
 import "./Silicon.css";
 
 export default function SiliconLesson() {
@@ -19,6 +20,7 @@ export default function SiliconLesson() {
       <Stage title="From beach to chip in 7 steps" hint="Click a step, or press Next to walk through the factory.">
         <Fabrication />
       </Stage>
+      <RealPhotos ids={["silicon-wafer"]} />
       <Callout kind="fact">
         <p>
           Chip factories are kept far cleaner than a hospital operating room. One speck of dust is wider than thousands of

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "silicon-wafer",
+    "src": "photos/silicon-wafer.jpg",
+    "width": 960,
+    "height": 970,
+    "alt": "A round, mirror-polished silicon wafer",
+    "caption": "A polished silicon wafer. Hundreds of chips are built on one wafer at the same time.",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Inductiveload",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silicon_wafer.jpg"
+  }
+]
