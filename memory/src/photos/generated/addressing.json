@@ -1,1 +1,32 @@
-[]
+[
+  {
+    "id": "motherboard-cpu-and-dimm-slots",
+    "src": "photos/motherboard-cpu-and-dimm-slots.jpg",
+    "width": 960,
+    "height": 798,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "PantheraLeo1359531",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Asus-ROG-Strix-Z390-F-Gaming-Motherboard_20201120_DSC6025.jpg"
+  },
+  {
+    "id": "dimm-modules-installed",
+    "src": "photos/dimm-modules-installed.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Chrihern",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Memoria_RAM.JPG"
+  },
+  {
+    "id": "dimm-slots-empty",
+    "src": "photos/dimm-slots-empty.jpg",
+    "width": 960,
+    "height": 397,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Project Kei",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Four_SDRAM_DIMM_slots_on_a_computer_motherboard.jpg"
+  }
+]
