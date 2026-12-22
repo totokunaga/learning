@@ -97,7 +97,7 @@ export function upcoming(s: CpuState): Micro | null {
   return microSteps(s.ir)[s.cursor] ?? null;
 }
 
-/** The instruction the control unit holds: decoded, and not yet replaced by the next fetch. */
+/** The decoded instruction the control unit holds until the next fetch replaces it. */
 export function current(s: CpuState): Instruction | null {
   const holding = s.halted || s.cursor >= FETCH.length || (s.retired > 0 && s.cursor <= FETCH.indexOf("fetch-read"));
   return holding ? decode(s.ir) : null;

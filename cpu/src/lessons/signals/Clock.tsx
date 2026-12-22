@@ -71,7 +71,7 @@ export function Clock() {
           </filter>
         </defs>
         <text x={X0} y={18} fontSize={12} fill="var(--muted)">
-          clock signal (older ←, now at the right)
+          clock signal, oldest on the left, newest on the right
         </text>
         <line x1={X0} x2={X1} y1={Y_LOW} y2={Y_LOW} stroke="var(--line)" strokeDasharray="3 5" />
         <path d={wavePath(clock)} fill="none" stroke="var(--accent)" strokeWidth={3} strokeLinejoin="round" />
@@ -105,7 +105,7 @@ export function Clock() {
         </motion.text>
 
         <text x={320} y={146} textAnchor="middle" fontSize={13} fill="var(--muted)">
-          Storage boxes: on every tick, each one copies the box to its left
+          On every tick, each storage box copies the box to its left
         </text>
         {clock.regs.map((_, i) => (
           <g key={i}>

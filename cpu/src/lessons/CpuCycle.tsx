@@ -13,9 +13,9 @@ const SAYS: Record<Op, (a: number) => string> = {
   SUB: (a) => `Subtract the number stored at address ${a} from register A.`,
   STORE: (a) => `Copy register A into RAM at address ${a}.`,
   JMP: (a) => `Jump: put ${a} into the PC, so the next instruction comes from address ${a}.`,
-  JZ: (a) => `If the last result was zero, jump to address ${a}. Otherwise carry on.`,
-  JNZ: (a) => `If the last result was NOT zero, jump to address ${a}. Otherwise carry on.`,
-  HALT: () => "Stop. The program is finished. (The operand bits are ignored.)",
+  JZ: (a) => `If the last result was zero, jump to address ${a}. Otherwise go on to the next instruction.`,
+  JNZ: (a) => `If the last result was NOT zero, jump to address ${a}. Otherwise go on to the next instruction.`,
+  HALT: () => "Stop. The program is finished. The CPU ignores the operand bits.",
 };
 
 const DOES: Record<Op, (a: number | string) => string> = {
@@ -42,8 +42,8 @@ export default function CpuCycleLesson() {
   return (
     <MotionConfig reducedMotion="user">
       <p>
-        Everything so far (transistors, gates, adders, memory) comes together here. A CPU runs a program by repeating
-        one tiny routine, billions of times a second:
+        This lesson puts together everything so far: transistors, gates, adders, and memory. A CPU runs a program by
+        repeating one tiny routine billions of times a second:
       </p>
       <ol>
         <li>
@@ -56,7 +56,7 @@ export default function CpuCycleLesson() {
           <b style={{ color: PHASE_COLOR.execute }}>Execute</b>: do it.
         </li>
       </ol>
-      <p>That's the whole trick. Every app you have ever used is this loop, running very, very fast.</p>
+      <p>That is all a CPU does. Every app you have ever used runs on this same three-step loop.</p>
 
       <h2>Instructions are just numbers</h2>
       <p>
@@ -75,18 +75,18 @@ export default function CpuCycleLesson() {
           <b>IR (instruction register)</b>: holds the instruction being worked on right now.
         </li>
         <li>
-          <b>Control unit</b>: the boss. It decodes the instruction and tells every other part what to do.
+          <b>Control unit</b>: decodes the instruction and tells every other part what to do.
         </li>
         <li>
-          <b>Registers A and B</b>: tiny, super-fast storage slots inside the CPU. A (the "accumulator") keeps the
-          running result.
+          <b>Registers A and B</b>: small, fast storage slots inside the CPU. A is called the "accumulator". It keeps
+          the running result.
         </li>
         <li>
-          <b>ALU (arithmetic logic unit)</b>: the calculator, built from adders like the one you made.
+          <b>ALU (arithmetic logic unit)</b>: does the math. It is built from adders like the one you made.
         </li>
         <li>
-          <b>Flags</b>: 1-bit notes the ALU leaves behind. Z means "the result was zero". C means "the result didn't fit
-          in 8 bits" (a carry, or a borrow when subtracting).
+          <b>Flags</b>: 1-bit values that describe the last ALU result. Z means "the result was zero". C means "the
+          result didn't fit in 8 bits", which happens on a carry, or on a borrow when subtracting.
         </li>
         <li>
           <b>Buses</b>: bundles of wires. The <span style={{ color: "var(--warn)" }}>address bus</span> says which RAM
@@ -103,22 +103,22 @@ export default function CpuCycleLesson() {
 
       <Callout kind="idea">
         <p>
-          <b>Jumps are how loops and if-statements work.</b> A jump just writes a new address into the PC. The CPU
-          doesn't "know" it is looping. It simply fetches from wherever the PC points next.
+          <b>Jumps are how loops and if-statements work.</b> A jump writes a new address into the PC, and that's all.
+          The CPU has no concept of a loop. It fetches from whatever address the PC holds next.
         </p>
       </Callout>
       <Callout kind="fact">
         <p>
           Instructions and data sit side by side in the same RAM, and the CPU can't tell them apart. The byte{" "}
-          <code>0000 0111</code> is the number 7 only because no PC ever points at it. This design is called the{" "}
+          <code>0000 0111</code> is the number 7 only because the PC never points at it. This design is called the{" "}
           <b>von Neumann architecture</b>, and almost every computer since the 1940s uses it.
         </p>
       </Callout>
       <Callout kind="analogy">
         <p>
-          Our toy needs 5 to 8 steps per instruction. A real core finishes several instructions on each of its billions
-          of clock ticks per second, because it overlaps the steps of different instructions. That trick is called{" "}
-          <b>pipelining</b>, and it's the next lesson.
+          Our toy CPU needs 5 to 8 steps per instruction. A real core ticks billions of times per second and finishes
+          several instructions on each tick. It does this by overlapping the steps of different instructions. This is
+          called <b>pipelining</b>, and it's the next lesson.
         </p>
       </Callout>
     </MotionConfig>
@@ -140,7 +140,7 @@ function InstructionEncoder() {
     ));
 
   return (
-    <Stage title="Build an instruction" hint="Flip bits, or click a row of the cheat sheet to pick an opcode.">
+    <Stage title="Build an instruction" hint="Flip bits, or click one of the opcode buttons below.">
       <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-end" }}>
         <BitGroup label="opcode: what to do" color="var(--accent-2)">
           {bitRow(4)}
@@ -181,7 +181,7 @@ function InstructionEncoder() {
         <span style={{ flexBasis: "100%", color: "var(--muted)" }}>
           {ins
             ? SAYS[ins.op](addrOf(ins))
-            : `${bits(byte >> 4, 4)} isn't an opcode our tiny CPU knows. If it ever tried to run it, it would stop.`}
+            : `${bits(byte >> 4, 4)} isn't an opcode our toy CPU knows. If the CPU tried to run it, it would stop.`}
         </span>
       </motion.div>
 
@@ -277,7 +277,10 @@ function ToyCpu() {
   const phase = run.event ? PHASE_OF[run.event.kind] : null;
 
   return (
-    <Stage title="A toy CPU" hint="Step moves one tiny step. Try “Count down” and watch the PC when JNZ runs.">
+    <Stage
+      title="A toy CPU"
+      hint={'Each press of Step runs one small step. Try "Count down" and watch the PC when JNZ runs.'}
+    >
       <div className="controls" style={{ marginTop: 0 }}>
         {PROGRAMS.map((p) => (
           <button
@@ -321,7 +324,7 @@ function ToyCpu() {
             {narrate(run.event)}
           </>
         ) : (
-          <>Press Step to begin. The PC starts at 0, so the very first instruction comes from address 0.</>
+          <>Press Step to begin. The PC starts at 0, so the first instruction comes from address 0.</>
         )}
       </div>
 
@@ -537,7 +540,7 @@ function narrate(e: CpuEvent): string {
       return `The PC holds ${e.addr}, so address ${e.addr} (${bits(e.addr, 4)}) travels along the address bus to RAM.`;
     case "fetch-read": {
       const ins = decode(e.byte);
-      return `RAM sends back what's stored at address ${e.addr}: ${nibbles(e.byte)}${ins ? ` (${mnemonic(ins)})` : ""}. It lands in the Instruction Register.`;
+      return `RAM sends back the byte at address ${e.addr}: ${nibbles(e.byte)}${ins ? ` (${mnemonic(ins)})` : ""}. The IR now holds it.`;
     }
     case "pc-inc":
       return `The PC adds 1 (${e.from} → ${e.to}), so it already points at the next instruction.`;
@@ -554,13 +557,13 @@ function narrate(e: CpuEvent): string {
     case "alu":
       return `The ALU ${e.op === "ADD" ? "adds" : "subtracts"}: ${e.x} ${e.op === "ADD" ? "+" : "−"} ${e.y} = ${e.result}.`;
     case "write-back":
-      return `The result ${e.value} goes back into A. Flags: Z = ${e.flags.z ? "1 (it's zero!)" : "0 (not zero)"}, C = ${e.flags.c ? "1 (it didn't fit)" : "0"}.`;
+      return `The result ${e.value} goes back into A. Flags: Z = ${e.flags.z ? "1 (it's zero)" : "0 (not zero)"}, C = ${e.flags.c ? "1 (it didn't fit)" : "0"}.`;
     case "store":
-      return `A's value ${e.value} travels on the data bus and is written into RAM box ${e.addr}.`;
+      return `The value in A, ${e.value}, travels on the data bus, and RAM stores it in box ${e.addr}.`;
     case "jump":
       if (e.op === "JMP") return `JMP writes ${e.target} into the PC. The next fetch comes from address ${e.target}.`;
       if (e.taken) {
-        return `Z is ${e.flags.z ? 1 : 0}, so ${e.op} jumps: the PC becomes ${e.target}. The next fetch comes from address ${e.target}: that's a loop!`;
+        return `Z is ${e.flags.z ? 1 : 0}, so ${e.op} jumps and the PC becomes ${e.target}. The next fetch comes from address ${e.target}, so the loop runs again.`;
       }
       return `Z is ${e.flags.z ? 1 : 0}, so ${e.op} does nothing. The PC keeps pointing at the next instruction and the loop ends.`;
     case "halt":
@@ -665,7 +668,7 @@ function CpuDiagram({
               : !decoded
                 ? "waiting for an instruction…"
                 : finished
-                  ? "finished ✓ (fetching the next one)"
+                  ? "finished ✓, fetching the next one"
                   : "decoded ✓"}
           </text>
           <DecodeCell

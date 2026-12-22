@@ -56,9 +56,9 @@ export function NoisyBits() {
   const wrong = samples.filter((s) => !s.ok).length;
   const status =
     noise === 0
-      ? "A perfectly clean signal. Every bit reads correctly."
+      ? "The signal has no noise, so every bit reads correctly."
       : wrong === 0
-        ? `All ${bits.length} bits read correctly, even though the wave is wobbly.`
+        ? `All ${bits.length} bits read correctly, even though the wave is noisy.`
         : `${wrong} of ${bits.length} bits misread. The noise pushed the voltage past a threshold.`;
 
   return (

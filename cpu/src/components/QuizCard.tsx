@@ -8,7 +8,7 @@ export function QuizCard({ quiz }: { quiz: Quiz }) {
 
   return (
     <section className="quiz">
-      <h2>🧩 Quick check</h2>
+      <h2>Quick check</h2>
       <p className="quiz-q">{quiz.question}</p>
       <div className="quiz-choices">
         {quiz.choices.map((c, i) => {

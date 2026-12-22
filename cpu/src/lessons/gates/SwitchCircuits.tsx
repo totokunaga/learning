@@ -30,7 +30,7 @@ const CIRCUITS: readonly Circuit[] = [
     tab: "Series → AND",
     gate: "AND",
     explain:
-      "Two switches in a row. The current has only one path, through A and then through B, so the lamp lights only when A and B are both on.",
+      "The two switches are in a row. The current has only one path, through A and then through B, so the lamp lights only when A and B are both on.",
     segments: [
       { d: "M50 100 V40 H170", live: (i) => i.a && i.b },
       { d: "M230 40 H330", live: (i) => i.a && i.b },
@@ -47,7 +47,7 @@ const CIRCUITS: readonly Circuit[] = [
     tab: "Parallel → OR",
     gate: "OR",
     explain:
-      "Two switches side by side. The current can take either path, so the lamp lights when A or B is on (or both).",
+      "The two switches are side by side. The current can take either path, so the lamp lights when A is on, B is on, or both are on.",
     segments: [
       { d: "M50 100 V40 H150", live: (i) => i.a || i.b },
       { d: "M150 40 H220", live: (i) => i.a },
@@ -70,7 +70,7 @@ const CIRCUITS: readonly Circuit[] = [
     tab: "Shortcut → NOT",
     gate: "NOT",
     explain:
-      "Here the switch is a shortcut around the lamp. Turn A on and the current takes the easy path through the switch, skipping the lamp. Input on, lamp off: that's NOT.",
+      "Here the switch is a shortcut around the lamp. Turn A on and the current flows through the switch instead of the lamp. When the input is on, the lamp is off. That is NOT.",
     segments: [
       { d: "M50 100 V40 H120", live: always },
       { d: "M200 40 H300", live: always },
@@ -248,7 +248,7 @@ export function SwitchCircuits() {
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 600 240" width={600} role="img" aria-label={`${circuit.tab} circuit. Lamp is ${lit ? "on" : "off"}.`}>
+      <svg viewBox="0 0 600 240" width={600} role="img" aria-label={`${circuit.tab.split(" → ")[0]} switches make the ${circuit.gate} gate. Lamp is ${lit ? "on" : "off"}.`}>
         {circuit.segments.map((s) => (
           <CurrentWire key={s.d} d={s.d} live={s.live(inputs)} />
         ))}

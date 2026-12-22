@@ -26,7 +26,7 @@ const DOPINGS: Record<Doping, DopingInfo> = {
     dopant: { symbol: "P", color: "var(--electron)" },
     carrier: "electron",
     caption: {
-      off: "Phosphorus has 5 outer electrons. Four fit into bonds, and the fifth is left over, free to wander through the crystal.",
+      off: "Phosphorus has 5 outer electrons. Four fit into bonds, and the fifth is left over, free to move through the crystal.",
       on: "The free electrons drift toward the + side. Current flows! This is n-type silicon, n for the negative electrons that carry the current.",
     },
   },

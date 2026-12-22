@@ -66,9 +66,9 @@ export default function PipelineLesson() {
   return (
     <MotionConfig reducedMotion="user">
       <p>
-        In the last lesson, our toy CPU finished one instruction completely before it even fetched the next. That wastes
-        hardware: while the ALU is busy executing, the parts that fetch and decode sit around doing nothing. Real CPUs
-        use a trick you already know from doing laundry.
+        In the last lesson, our toy CPU finished each instruction before it fetched the next. That wastes hardware.
+        While the ALU is busy executing, the parts that fetch and decode sit idle. Real CPUs use a trick you already
+        know from doing laundry.
       </p>
 
       <LaundryStage />
@@ -99,35 +99,35 @@ export default function PipelineLesson() {
       </ul>
       <p>
         Each stage is separate hardware, so up to four different instructions can be inside the pipeline at once, one
-        per stage. The grid below shows every clock cycle: each row is an instruction, each column is a tick of the
-        clock.
+        per stage. The grid below shows every clock cycle. Each row is an instruction, and each column is one tick of
+        the clock.
       </p>
 
       <InstructionStage />
 
-      <h2>When the pipeline hiccups</h2>
+      <h2>When the pipeline stalls</h2>
       <p>
-        A pipeline flows smoothly only when instructions don't depend on each other. If an instruction needs a result
-        that an earlier one hasn't written yet, it has to wait. Try <b>Data hazard</b> above: the ⏸ cells are an
-        instruction stuck waiting, and the empty slot that travels down the pipeline behind it is called a <b>bubble</b>{" "}
-        (or <b>stall</b>).
+        A pipeline stays full only when instructions don't depend on each other. If an instruction needs a result that
+        an earlier one hasn't written yet, it has to wait. Try <b>Data hazard</b> above. Each ⏸ cell is an instruction
+        waiting for a result. The empty slot that moves down the pipeline behind it is called a <b>bubble</b>, or a{" "}
+        <b>stall</b>.
       </p>
       <p>
-        Jumps cause trouble too. Until a jump has executed, the CPU doesn't know which instruction comes next, so it
-        can't fetch anything. Try <b>Jump</b> and watch the Fetch stage sit empty.
+        Jumps stall the pipeline too. Until a jump has executed, the CPU doesn't know which instruction comes next, so
+        it can't fetch anything. Try <b>Jump</b> and watch the Fetch stage sit empty.
       </p>
 
       <Callout kind="fact">
         <p>
           Modern CPUs have pipelines 15 to 20 stages deep. Instead of waiting at every jump, they <i>guess</i> where it
-          will go (<b>branch prediction</b>) and they guess right well over 90% of the time. When they guess wrong, they
-          throw away the half-done work and refill the pipeline.
+          will go. This is called <b>branch prediction</b>, and the guess is right well over 90% of the time. When the
+          guess is wrong, the CPU throws away the half-done work and refills the pipeline.
         </p>
       </Callout>
       <Callout kind="idea">
         <p>
-          Each instruction still needs 4 cycles from start to finish. But watch the <b>Done</b> tray once the pipeline
-          is full: how often does a new instruction land there?
+          Each instruction still needs 4 cycles from start to finish. Once the pipeline is full, watch the <b>Done</b>{" "}
+          tray. How often does a new instruction arrive there?
         </p>
       </Callout>
     </MotionConfig>
@@ -171,7 +171,7 @@ function LaundryStage() {
   return (
     <Stage
       title="Laundry day"
-      hint="Switch between the two ways and press Play. Same machines, same loads: only the order changes."
+      hint="Switch between the two modes and press Play. Both use the same machines and the same loads. Only the order changes."
     >
       <div className="controls" style={{ marginTop: 0 }}>
         <ModeButton
@@ -307,7 +307,7 @@ function hazardNote(jobs: readonly (Job & { detail: string })[], tl: Timeline, i
     return `${job.label} (${job.detail}) needs the result of ${jobs[needs]!.label}, which isn't written until the end of cycle ${writtenAt}. So it waits. Stalls cost ${lost} extra cycle${lost === 1 ? "" : "s"}.`;
   }
   const br = jobs.findIndex((j) => j.branch);
-  return `The CPU can't fetch past ${jobs[br]?.label ?? "the jump"} until it has executed, so Fetch sits empty. That costs ${lost} extra cycles.`;
+  return `The CPU can't fetch past ${jobs[br]?.label ?? "the jump"} until that jump has executed, so Fetch sits empty. That costs ${lost} extra cycles.`;
 }
 
 function ModeButton({

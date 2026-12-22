@@ -20,8 +20,8 @@ type Phase = "off" | "gathering" | "on";
 const phaseOf = (v: number): Phase => (v > V_TH + 1e-9 ? "on" : v > 0.02 ? "gathering" : "off");
 const PHASE_TEXT: Record<Phase, string> = {
   off: "OFF. No voltage on the gate, so there is no channel. The p-type silicon blocks the path and no current flows.",
-  gathering: `Still OFF. The gate pulls a few electrons up and pushes holes away, but below the ${V_TH} V threshold there aren't enough electrons to bridge the gap.`,
-  on: "ON. Enough electrons crowd under the gate to form a channel. Current flows from source to drain, and the bulb lights.",
+  gathering: `Still OFF. The gate pulls a few electrons up and pushes holes away, but below the ${V_TH} V threshold there aren't enough electrons to connect the source to the drain.`,
+  on: "ON. Enough electrons collect under the gate to form a channel. Current flows from source to drain, and the bulb lights.",
 };
 
 const LOOP: readonly (readonly [number, number])[] = [

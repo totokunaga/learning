@@ -20,7 +20,7 @@ function describe(step: ColumnStep): string {
   const next = step.place * 2;
   const carry = step.carryOut
     ? next > MAX
-      ? ", and carry 1… but there is no 16s column!"
+      ? ", but there is no 16s column to carry 1 into"
       : `, and carry 1 to the ${next}s column`
     : "";
   return `${step.place}s column: ${terms.join(" + ")} = ${total}${inBinary}. Write ${Number(step.sum)}${carry}.`;

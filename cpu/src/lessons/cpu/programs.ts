@@ -43,7 +43,7 @@ export const PROGRAMS: readonly Program[] = [
     id: "countdown",
     title: "Count down",
     icon: "⏬",
-    blurb: "Subtract 1 again and again. JNZ jumps back to address 1 until the count hits 0.",
+    blurb: "Subtract 1 again and again. JNZ jumps back to address 1 until the count reaches 0.",
     code: [
       { op: "LOAD", addr: 15 },
       { op: "SUB", addr: 14 },
@@ -60,7 +60,7 @@ export const PROGRAMS: readonly Program[] = [
     id: "multiply",
     title: "Multiply 6 × 3",
     icon: "✖️",
-    blurb: "No multiply instruction? Add 6 three times, counting down each time.",
+    blurb: "Our CPU has no multiply instruction, so add 6 three times and count down after each one.",
     code: [
       { op: "LOAD", addr: 13 },
       { op: "ADD", addr: 14 },

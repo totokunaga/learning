@@ -21,17 +21,17 @@ export default function SignalsLesson() {
         volts means <strong>0</strong>.
       </p>
       <p>
-        Real wires are noisy. Nearby wires, heat, and the power supply all jiggle the voltage a little. So the chip never
-        asks for an exact value. Anything above a high threshold reads as 1, anything below a low threshold reads as 0,
-        and circuits are designed to stay out of the band in between.
+        Real wires are noisy. Nearby wires, heat, and the power supply all push the voltage up and down a little. So
+        the chip never asks for an exact value. Anything above a high threshold reads as 1, anything below a low
+        threshold reads as 0, and circuits are designed to stay out of the band in between.
       </p>
-      <Stage title="Sending 8 bits over a noisy wire" hint="Flip the bits, then turn up the noise. The wave gets messy long before the bits do.">
+      <Stage title="Sending 8 bits over a noisy wire" hint="Flip the bits, then turn up the noise. The wave gets distorted long before any bit reads wrong.">
         <NoisyBits />
       </Stage>
       <Callout kind="idea">
         <p>
-          This is why computers are digital. In an analog signal, every wiggle of noise changes the message. A digital
-          signal only has to answer one question, high or low, and a small wiggle doesn't change the answer.
+          This is why computers are digital. In an analog signal, any noise changes the message. A digital signal only has
+          to answer one question, high or low, and a little noise doesn't change the answer.
         </p>
       </Callout>
 
@@ -54,7 +54,7 @@ export default function SignalsLesson() {
       <p>
         Each time the clock rises from 0 to 1 is a <strong>tick</strong>. On every tick, every storage box in the chip
         saves its input at the same moment. Between ticks, signals have time to travel and settle. Everything in the
-        chip moves in step, like rowers pulling to the beat of a drum.
+        chip moves in step.
       </p>
       <Stage title="The clock ticking" hint="Change the clock speed, or pause and step one tick at a time. The boxes only move on a tick.">
         <Clock />

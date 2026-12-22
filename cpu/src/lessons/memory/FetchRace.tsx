@@ -32,13 +32,13 @@ export function FetchRace() {
   const ssd = MEMORY.ssd;
 
   return (
-    <Stage title="The fetch race" hint="Press the button: the CPU asks every level for a value at the same moment.">
+    <Stage title="The fetch race" hint="Press the button. The CPU asks every level for a value at the same moment.">
       <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 12 }}>
         <span style={{ color: "var(--muted)" }}>Cycles waited:</span>
         <span style={{ fontFamily: "var(--mono)", fontSize: "1.8rem", fontWeight: 800, color: "var(--accent)", minWidth: "4ch" }}>
           {Math.floor(cycles)}
         </span>
-        <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>(slowed down: one cycle here is {MS_PER_CYCLE} ms, a real one is ⅓ of a nanosecond)</span>
+        <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>This race is slowed down. One cycle here is {MS_PER_CYCLE} ms, and a real one is ⅓ of a nanosecond.</span>
       </div>
       <div style={{ overflowX: "auto", contain: "inline-size" }}>
         <div
@@ -111,8 +111,8 @@ export function FetchRace() {
         </button>
         {over && (
           <span style={{ color: "var(--warn)" }}>
-            The SSD is still on its way: {((RACE_MS / MS_PER_CYCLE / ssd.cycles) * 100).toFixed(2)}% there. At this speed it
-            would arrive in {humanTime((ssd.cycles * MS_PER_CYCLE) / 1000)}.
+            The SSD value has traveled only {((RACE_MS / MS_PER_CYCLE / ssd.cycles) * 100).toFixed(2)}% of the way. At this
+            speed it would arrive in {humanTime((ssd.cycles * MS_PER_CYCLE) / 1000)}.
           </span>
         )}
       </div>

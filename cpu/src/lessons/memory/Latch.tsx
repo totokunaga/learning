@@ -73,12 +73,12 @@ export function Latch() {
   }, [held]);
 
   let status = "Q = 0. Press Set to store a 1.";
-  if (held === "set") status = "S = 1: the OR lights up, then the AND, then Q… and Q flows back into the OR.";
-  else if (held === "reset") status = "R = 1: the NOT goes dark, the AND switches off, and the loop breaks.";
-  else if (wires.q) status = "Q = 1, and it stays 1 even though S is back to 0. The loop is remembering it!";
+  if (held === "set") status = "S = 1. The OR lights up, then the AND, then Q, and Q flows back into the OR.";
+  else if (held === "reset") status = "R = 1. The NOT outputs 0, the AND switches off, and the loop breaks.";
+  else if (wires.q) status = "Q = 1, and it stays 1 even though S is back to 0. The loop is storing it.";
 
   return (
-    <Stage title="A latch: a loop that remembers one bit" hint="Press Set, then wait for the button to let go. Q stays on. Press Reset to clear it.">
+    <Stage title="A latch: a loop that remembers one bit" hint="Press Set, then wait until the button turns off. Q stays on. Press Reset to clear it.">
       <svg viewBox="0 0 620 260" width={620} role="img" aria-label={`Latch storing Q = ${Number(wires.q)}`}>
         <Wire d={WIRES.set} on={inputs.set} />
         <Wire d={WIRES.reset} on={inputs.reset} />

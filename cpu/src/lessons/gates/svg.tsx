@@ -31,7 +31,7 @@ function bodyTip(body: Shape["body"], w: number): number {
   return body === "not" ? w * 0.75 : w;
 }
 
-/** Where wires attach. Input points sit just inside the body, which is drawn on top of them. */
+/** Returns the points where wires attach. Input points are just inside the body, which is drawn on top of them. */
 export function gatePorts(kind: GateKind, { x, y, w, h }: Box): { inputs: Point[]; output: Point } {
   const shape = SHAPES[kind];
   const inX = x + w * 0.3;

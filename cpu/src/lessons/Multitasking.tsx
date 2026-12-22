@@ -26,10 +26,10 @@ export default function MultitaskingLesson() {
         core can only follow one stream of instructions at a time. So how does everything seem to run at once?
       </p>
       <p>
-        The <b>operating system</b> (OS) is a program whose job is to share the CPU. Its <b>scheduler</b> gives each
-        program a short turn, called a <b>time slice</b>, then moves on to the next one in line. The turns are so short
-        that, to you, it all looks simultaneous. Taking turns in a circle like this is called <b>round-robin</b>{" "}
-        scheduling.
+        The <b>operating system</b> (OS) is a program whose job is to share the CPU between programs. Its{" "}
+        <b>scheduler</b> gives each program a short turn, called a <b>time slice</b>, then moves on to the next one in
+        line. The turns are so short that all the programs seem to run at once. Taking turns in a circle like this is
+        called <b>round-robin</b> scheduling.
       </p>
 
       <SingleCoreStage />
@@ -38,33 +38,35 @@ export default function MultitaskingLesson() {
       <p>
         Every program has its own register values: its own PC, its own A and B. To pause a program, the OS <b>saves</b>{" "}
         those registers into that program's box in memory. To resume another program, it <b>loads</b> that program's
-        saved registers back into the core, and the program carries on exactly where it stopped, never knowing it was
-        paused. That swap is a <b>context switch</b>. Watch the little register tag fly between the core and the cards
-        above. While it flies, no real work gets done: those are the grey striped blocks on the timeline.
+        saved registers back into the core. The program continues from exactly where it stopped, and it cannot tell that
+        it was paused. That swap is a <b>context switch</b>. Watch the little register tag move between the core and the
+        cards above. No program does any work while the tag moves. Those moments are the grey striped blocks on the
+        timeline.
       </p>
       <p>
-        That's the trade-off behind the slider. Tiny slices mean lots of switches, so a big share of time is wasted.
-        Huge slices mean few switches, but while 🎮 Game has the core for a long turn, 🎵 Music and 💬 Chat have to
-        wait, and the computer feels laggy. Real systems pick slices of a few milliseconds.
+        The time slice slider controls a trade-off. Tiny slices mean lots of switches, so a big share of the core's time
+        goes to switching. Huge slices mean few switches. But while 🎮 Game has the core for a long turn, 🎵 Music and
+        💬 Chat have to wait, and the computer feels laggy. Real systems pick slices of a few milliseconds.
       </p>
 
       <h2>Who decides when to switch? Interrupts</h2>
       <p>
-        A program never has to give up the CPU politely. A small <b>timer</b> chip sends the core an <b>interrupt</b>{" "}
-        when the time slice is up: a signal that makes the CPU drop what it's doing and jump into the OS, which then
-        picks who runs next (⏰ on the core). Devices interrupt too. When the disk or the network finally delivers data,
-        it sends an interrupt so the waiting program can rejoin the line (📨).
+        A program never has to give up the CPU on its own. A small <b>timer</b> chip sends the core an <b>interrupt</b>{" "}
+        when the time slice is up. An interrupt is a signal that makes the CPU stop the current program and jump into
+        the OS. The OS then picks which program runs next. The core shows ⏰ when this happens. Devices send interrupts
+        too. When the disk or the network delivers data, it sends an interrupt, and the waiting program goes back in
+        line. Its card shows 📨.
       </p>
       <p>
-        That waiting matters. Disks and networks are thousands to millions of times slower than the CPU. A program
-        that's waiting for them is <b>blocked</b>, and the scheduler simply skips it and gives the core to someone who
-        can use it. In the timeline, look at the 💤 rows for 🎵 Music and 🌐 Browser.
+        Disks and networks are thousands to millions of times slower than the CPU. A program that's waiting for them is{" "}
+        <b>blocked</b>. The scheduler skips it and gives the core to a program that is ready to run. In the timeline,
+        look at the 💤 rows for 🎵 Music and 🌐 Browser.
       </p>
 
       <h2>More cores: real parallelism</h2>
       <p>
         A <b>multi-core</b> chip puts several complete cores on one piece of silicon. Each has its own registers, ALU
-        and fetch–decode–execute loop, so programs can truly run at the same instant. The scheduler now hands out turns
+        and fetch-decode-execute loop, so different programs run at the same instant. The scheduler now hands out turns
         on every core.
       </p>
       <p>
@@ -77,14 +79,14 @@ export default function MultitaskingLesson() {
       <Callout kind="idea">
         <p>
           More cores only help when there is enough work to share. Give 4 cores to a single one-thread program and three
-          of them sit idle. That's why programs that need speed (games, video editors, browsers) are written to use many
-          threads.
+          of them sit idle. That's why programs that need speed, like games, video editors, and browsers, are written to
+          use many threads.
         </p>
       </Callout>
       <Callout kind="fact">
         <p>
-          A phone today has around 6 to 8 cores and a laptop often 8 to 16 or more. Your OS is juggling thousands of
-          threads, switching each core hundreds or thousands of times every second. Our numbers are slowed way down so
+          A phone today has around 6 to 8 cores, and a laptop often has 8 to 16 or more. Your OS manages thousands of
+          threads and switches each core hundreds or thousands of times every second. The demos here run much slower so
           you can watch.
         </p>
       </Callout>
@@ -107,12 +109,16 @@ function SingleCoreStage() {
     stats.switchShare > 0.35
       ? {
           icon: "😵",
-          text: "Mostly switching! A big share of the core's time is wasted saving and loading registers.",
+          text: "Mostly switching! A big share of the core's time goes to saving and loading registers.",
           color: "var(--bad)",
         }
       : stats.longestWait > 15
         ? { icon: "🐌", text: "Laggy! Long turns make other programs freeze while they wait.", color: "var(--warn)" }
-        : { icon: "👍", text: "A good balance: little time wasted, and nobody waits too long.", color: "var(--good)" };
+        : {
+            icon: "👍",
+            text: "A good balance. Little time goes to switching, and no program waits too long.",
+            color: "var(--good)",
+          };
 
   return (
     <Stage title="One core, four programs" hint="Press Play, then drag the time slice slider and compare the numbers.">
@@ -642,7 +648,7 @@ function Gantt({
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label={`Timeline of ${lanes} lanes: which program ran on each core, and who waited for I/O`}
+        aria-label={`Timeline of ${lanes} lanes: which program ran on each core, and which programs waited for I/O`}
         style={{ minWidth: 560 }}
       >
         <defs>

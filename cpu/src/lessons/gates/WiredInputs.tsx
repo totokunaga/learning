@@ -4,7 +4,7 @@ import { BitSwitch } from "../../components/ui";
 const RAIL = 60;
 const BIT_HALF = 27;
 
-/** Wires in the drawing should start at this x so they emerge from under the switch at any zoom. */
+/** Wires in the drawing should start at this x so each wire begins under its switch at any zoom. */
 export const WIRE_START = -RAIL / 2;
 
 export type WiredInput = { name: string; y: number; value: boolean; onToggle: () => void };

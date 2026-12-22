@@ -92,7 +92,7 @@ export default function App() {
             onClick={() => go(index + 1)}
             disabled={index === lessons.length - 1}
           >
-            Next: {lessons[index + 1]?.title ?? "You made it! 🎉"} →
+            {lessons[index + 1] ? `Next: ${lessons[index + 1]!.title} →` : "That was the last lesson"}
           </button>
         </footer>
       </main>

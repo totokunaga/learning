@@ -87,19 +87,19 @@ const VIEWS: readonly View[] = [
   {
     id: "physical",
     label: "1. Cross-section",
-    caption: "What is physically there: two n-type islands in p-type silicon, a thin oxide, and a gate on top.",
+    caption: "This is what is physically there: two n-type islands in p-type silicon, a thin oxide, and a gate on top.",
     Device: PhysicalDevice,
   },
   {
     id: "symbol",
     label: "2. Circuit symbol",
-    caption: "How engineers draw it. The gate is a plate separated from the channel by a gap, just like the oxide layer.",
+    caption: "This is how engineers draw it. The gate is a plate, and the gap between the plate and the channel is the oxide layer.",
     Device: SymbolDevice,
   },
   {
     id: "switch",
     label: "3. Just a switch",
-    caption: "What it does. Gate 1 closes the switch and current flows. Gate 0 opens it and current stops.",
+    caption: "This is what it does. Gate 1 closes the switch and current flows. Gate 0 opens it and current stops.",
     Device: SwitchDevice,
   },
 ];

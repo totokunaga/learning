@@ -27,7 +27,8 @@ export default function TransistorLesson() {
           electrons, so it blocks the path between the islands.
         </li>
         <li>
-          <strong>Gate.</strong> A conductor on top, wired to a control voltage. This is the switch's handle.
+          <strong>Gate.</strong> A conductor on top, wired to a control voltage. That voltage turns the transistor on
+          or off.
         </li>
         <li>
           <strong>Oxide.</strong> A layer of glass-like insulator, only a few atoms thick, that keeps the gate from
@@ -36,8 +37,8 @@ export default function TransistorLesson() {
       </ul>
       <p>
         Put a positive voltage on the gate and it pulls electrons toward it. They can't cross the oxide, so they pile up
-        in a thin layer just underneath. That layer is the <strong>channel</strong>, a bridge of electrons from source
-        to drain. Take the voltage away and the channel disappears.
+        in a thin layer just underneath. That layer is the <strong>channel</strong>, a path of electrons that connects
+        the source to the drain. Take the voltage away and the channel disappears.
       </p>
       <Stage title="A MOSFET, sliced open" hint="Drag the gate voltage up past the threshold, or press the button to flip the switch.">
         <CrossSection />

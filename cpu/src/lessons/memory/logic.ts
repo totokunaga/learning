@@ -7,7 +7,7 @@ export type LatchWires = { orOut: boolean; notReset: boolean; q: boolean };
 
 export const LATCH_START: LatchWires = { orOut: false, notReset: true, q: false };
 
-/** One gate delay: every gate reacts to the wires as they were a moment ago. */
+/** One gate delay. Each gate computes its output from the wires as they were one tick ago. */
 export function latchTick(w: LatchWires, { set, reset }: LatchInputs): LatchWires {
   return { orOut: GATES.OR.fn(set, w.q), notReset: !reset, q: GATES.AND.fn(w.orOut, w.notReset) };
 }

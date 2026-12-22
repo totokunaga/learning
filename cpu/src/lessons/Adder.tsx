@@ -8,8 +8,8 @@ export default function AdderLesson() {
   return (
     <MotionConfig reducedMotion="user">
       <p>
-        A wire can only be on or off, so a computer writes every number with just two digits, 1 and 0. That's called{" "}
-        <strong>binary</strong>. It works just like the decimal numbers you know, except each column is worth{" "}
+        A wire can only be on or off, so a computer writes every number with only two digits, 1 and 0. That's called{" "}
+        <strong>binary</strong>. It works like the decimal numbers you know. The difference is that each column is worth{" "}
         <em>double</em> the one to its right instead of ten times as much: 1, 2, 4, 8, and so on.
       </p>
 
@@ -21,7 +21,7 @@ export default function AdderLesson() {
       <BinaryCounter />
       <Callout kind="idea">
         <p>
-          In binary, <strong>1 + 1 = 10</strong>. That's not ten, it's "one 2 and no 1s", which is two. Just like 9 + 1
+          In binary, <strong>1 + 1 = 10</strong>. That's not ten. It means "one 2 and no 1s", which is two. As with 9 + 1
           in decimal, the column fills up, so you write 0 and <em>carry</em> 1 into the next column.
         </p>
       </Callout>
@@ -29,26 +29,25 @@ export default function AdderLesson() {
       <h2>Adding two bits</h2>
       <p>
         Adding two single bits gives two answers: a <strong>sum</strong> bit for this column and a <strong>carry</strong>{" "}
-        bit for the next. Look closely at the truth table below. The sum is 1 when the inputs <em>differ</em>: that's
-        XOR! The carry is 1 only when <em>both</em> inputs are 1: that's AND! Two gates from the last lesson, and we can
-        add.
+        bit for the next. Look at the truth table below. The sum is 1 when the inputs <em>differ</em>. That's XOR. The
+        carry is 1 only when <em>both</em> inputs are 1. That's AND. With two gates from the last lesson, we can add.
       </p>
       <HalfAdder />
 
       <h2>Adding whole numbers</h2>
       <p>
         Every column after the first has a third thing to add: the carry coming in from its right. A circuit that adds
-        three bits is called a <strong>full adder</strong>, and it's just two half adders plus an OR gate. Line up four
-        of them and you can add 4-bit numbers. The carry from each column feeds the next one, rippling from right to
-        left, which is why this design is called a <strong>ripple-carry adder</strong>.
+        three bits is called a <strong>full adder</strong>, and it's two half adders plus an OR gate. Line up four of
+        them and you can add 4-bit numbers. Each column passes its carry to the column on its left. The carry moves
+        from right to left like a ripple, so this design is called a <strong>ripple-carry adder</strong>.
       </p>
       <RippleAdder />
       <Callout kind="fact">
         <p>
-          Real CPUs add 64-bit numbers, which go up to about 18 quintillion, and they use clever shortcuts so they don't
-          have to wait for the carry to ripple across all 64 columns. Overflow still happens, though: in 2014 the view
-          counter on "Gangnam Style" passed 2,147,483,647, the biggest number its 32-bit counter could hold (one bit
-          is saved for a minus sign), and YouTube had to switch to a 64-bit counter.
+          Real CPUs add 64-bit numbers, which go up to about 18 quintillion. They use extra shortcut circuits so they
+          don't have to wait for the carry to ripple across all 64 columns. Overflow still happens, though. In 2014 the
+          view counter on "Gangnam Style" passed 2,147,483,647. The counter had 32 bits, and one of them was saved for a
+          minus sign, so that was the biggest number it could hold. YouTube had to switch to a 64-bit counter.
         </p>
       </Callout>
     </MotionConfig>

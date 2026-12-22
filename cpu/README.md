@@ -1,16 +1,16 @@
 # Inside the CPU
 
-An interactive, animated lesson deck for CS 101 students. Nine lessons go from sand to multitasking, and each one ends in a quick check question.
+Nine animated lessons that teach CS 101 students how a CPU works. The first lesson covers what a chip is made of, and the last covers how one chip runs many programs. Each lesson ends with a quiz question.
 
-1. From Sand to Silicon: fabrication, the crystal lattice, doping
-2. The Transistor: a MOSFET you can switch on with a gate voltage
-3. Electric Signals & the Clock: noise margins, a pulse on a wire, the clock
-4. Logic Gates: switches in series and parallel, a gate playground
-5. Binary & Adding Numbers: binary counting, half adder, 4-bit ripple-carry adder
-6. Memory: a latch, registers, the memory hierarchy, cache hit vs. miss
-7. Fetch, Decode, Execute: a toy CPU that runs three programs step by step
+1. From sand to silicon: fabrication, the crystal lattice, doping
+2. The transistor: a MOSFET you can switch on with a gate voltage
+3. Electric signals and the clock: noise margins, a pulse on a wire, the clock
+4. Logic gates: switches in series and parallel, a gate playground
+5. Binary and adding numbers: binary counting, half adder, 4-bit ripple-carry adder
+6. How memory remembers bits: a latch, registers, the memory hierarchy, cache hit vs. miss
+7. Fetch, decode, execute: a toy CPU that runs three programs step by step
 8. Pipelining: laundry, then a 4-stage pipeline with hazards
-9. Multitasking & Multiple Cores: round-robin scheduling, context switches, cores
+9. Multitasking and multiple cores: round-robin scheduling, context switches, cores
 
 ## Run
 

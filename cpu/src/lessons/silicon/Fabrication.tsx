@@ -448,10 +448,10 @@ function DiceScene() {
           one die = one chip
         </Label>
         <Label x={490} y={228}>
-          ({DIES.length} on this small wafer, hundreds
+          {DIES.length} on this small wafer,
         </Label>
         <Label x={490} y={246}>
-          on a real one)
+          hundreds on a real one
         </Label>
       </motion.g>
     </g>
@@ -522,7 +522,7 @@ const FAB_STEPS: readonly FabStep[] = [
   {
     id: "ingot",
     label: "Grow",
-    text: "A small seed crystal dips into the molten silicon and is pulled up slowly while it spins. Atoms line up behind it and grow one giant, flawless crystal called an ingot.",
+    text: "A small seed crystal dips into the molten silicon and is pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern, and the crystal grows into one giant, flawless cylinder called an ingot.",
     Scene: IngotScene,
   },
   {
@@ -534,7 +534,7 @@ const FAB_STEPS: readonly FabStep[] = [
   {
     id: "print",
     label: "Print",
-    text: "Photolithography means printing with light. Light shines through a mask, a stencil of one layer of the circuit, onto a light-sensitive coating. The lit areas are etched away or filled with new material. Then comes a new coating, a new mask, and the next layer.",
+    text: "Photolithography means printing with light. Light shines through a mask, a stencil of one layer of the circuit, onto a light-sensitive coating. The lit areas are etched away or filled with new material. The next layer starts with a new coating and a new mask.",
     Scene: PrintScene,
   },
   {

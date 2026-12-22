@@ -21,9 +21,9 @@ const NO_STATS: Stats = { hits: 0, misses: 0, cycles: 0 };
 const SLOT_TINT: Record<Flash["kind"], string> = { hit: "var(--good)", miss: "var(--bad)", ram: "var(--bad)" };
 
 function describe({ address, access }: Report): string {
-  if (access.hit) return `Address ${address}: HIT! The copy in L1 answered in ${access.cycles} cycles.`;
-  const replaced = access.evicted === null ? "" : ` It replaced address ${access.evicted}, the one used longest ago.`;
-  return `Address ${address}: MISS. Not in L1, so the CPU waited for RAM: ${access.cycles} cycles. A copy is now in the cache.${replaced}`;
+  if (access.hit) return `Address ${address}: HIT! L1 had a copy, so the load took ${access.cycles} cycles.`;
+  const replaced = access.evicted === null ? "" : ` The copy replaced address ${access.evicted}, which was used longest ago.`;
+  return `Address ${address}: MISS. It wasn't in L1, so the CPU waited ${access.cycles} cycles for RAM. A copy is now in the cache.${replaced}`;
 }
 
 export function CacheDemo() {
