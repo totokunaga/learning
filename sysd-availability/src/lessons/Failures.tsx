@@ -21,26 +21,26 @@ export default function FailuresLesson() {
           }
           ja={
             <>
-              前のレッスンの3つの障害は、入力ミス、コマンド、悪いファイルから始まりました。このレッスンでは、故障の原因を種類に分けます。そして、たくさんの部品でできたシステムが、どの部品1つよりも止まりやすい理由を見ます。
+              前のレッスンで見た3つの障害は、それぞれ入力ミス、保守作業のコマンド、不具合のあるファイルから始まりました。このレッスンでは、まず故障の原因をいくつかの種類に分けます。次に、たくさんの部品でできたシステムが、部品のどれか1つよりも止まりやすいのはなぜかを見ていきます。
             </>
           }
         />
       </p>
 
       <h2>
-        <T en="Six kinds of causes" ja="原因の6つの種類" />
+        <T en="Six kinds of causes" ja="6種類の原因" />
       </h2>
       <p>
         <T
           en={
             <>
-              The causes of outages fall into a few kinds. Many outages have more than one. In the S3 outage, a typo met
-              a tool that had no limit on how many servers it could remove.
+              The causes of outages fall into the six kinds below. Many outages have more than one cause. In the S3
+              outage, a typo went into a tool that had no limit on how many servers it could remove.
             </>
           }
           ja={
             <>
-              障害の原因は、いくつかの種類に分けられます。原因が1つではない障害もたくさんあります。S3の障害では、入力ミスと、外せるサーバーの数に上限のないツールが重なりました。
+              障害の原因は、下の6つの種類に分けられます。原因は1つとはかぎらず、いくつも重なる障害もよくあります。S3の障害では、入力ミスに加えて、外せるサーバーの数に上限のないツールが使われていました。
             </>
           }
         />
@@ -53,14 +53,14 @@ export default function FailuresLesson() {
             en={
               <>
                 Google's reliability engineers found that roughly 70% of their outages come from changes to a live
-                system, such as new code or new settings. They report this in the book <em>Site Reliability
-                Engineering</em> (2016). Lesson 9 shows how teams make changes safer.
+                system, such as new code or new settings. They report this in their 2016 book <em>Site Reliability
+                Engineering</em>. Lesson 9 shows how teams make changes safer.
               </>
             }
             ja={
               <>
-                Googleの信頼性エンジニアは、障害のおよそ70%が、動いているシステムへの変更、たとえば新しいプログラムや新しい設定から起きていることを見つけました。2016年の本『Site
-                Reliability Engineering』で報告されています。変更を安全にする方法は、レッスン9で見ます。
+                Googleの信頼性エンジニアによると、障害のおよそ70%は、動いているシステムへの変更から起きています。新しいプログラムを入れたときや、設定を変えたときです。この数字は、2016年の本『Site
+                Reliability Engineering』で報告されています。変更を安全に行う方法は、レッスン9で見ます。
               </>
             }
           />
@@ -75,13 +75,13 @@ export default function FailuresLesson() {
           en={
             <>
               Loading one web page often takes several parts in a row. Your browser asks DNS for the site's address. A
-              web server builds the page, and it reads data from a database. The page works only if every one of these
-              parts works at that moment. Parts that all have to work are <strong>in series</strong>.
+              web server builds the page from data it reads from a database. The page works only if every one of these
+              parts works at that moment. When every part has to work, the parts are <strong>in series</strong>.
             </>
           }
           ja={
             <>
-              1つのウェブページを開くだけでも、たいていはいくつもの部品を順に通ります。ブラウザはDNSにサイトのアドレスを聞きます。Webサーバーがページを作り、そのためにデータベースからデータを読みます。ページが動くのは、その瞬間にこれらの部品がすべて動いているときだけです。すべてが動いていなければならない部品のつなぎ方を
+              ウェブページを1つ開くだけでも、たいていはいくつもの部品を順番に通ります。まずブラウザが、DNSにサイトのアドレスを問い合わせます。次にWebサーバーが、データベースから読んだデータを使ってページを作ります。ページが表示されるのは、その瞬間にこれらの部品がすべて動いているときだけです。このように、すべてが動いていなければならない部品のつなぎ方を
               <strong>直列</strong>と呼びます。
             </>
           }
@@ -91,24 +91,25 @@ export default function FailuresLesson() {
         <T
           en={
             <>
-              Suppose each part is up 99% of the time, and the parts fail independently, which means one failing does
-              not make another more likely to fail. The chance that all three work is 0.99 × 0.99 × 0.99, about 97%.
-              Each part you add multiplies the total by another number below 1, so the total can only go down.
+              Suppose each part is up 99% of the time. Suppose also that the parts fail independently, which means one
+              part failing does not make another more likely to fail. The chance that all three work is 0.99 × 0.99 ×
+              0.99, about 97%. Each part you add multiplies the total by another number below 1, so the total can only
+              go down.
             </>
           }
           ja={
             <>
-              それぞれの部品が99%の時間動いていて、互いに関係なく故障するとします。「関係なく」とは、1つが故障しても、ほかが故障しやすくはならないという意味です。3つともが動いている確率は
-              0.99 × 0.99 × 0.99 で、約97%です。部品を1つ足すたびに、全体に1より小さい数をかけることになるので、全体の可用性は下がる一方です。
+              それぞれの部品が、時間の99%は動いているとします。また、部品は互いに関係なく故障するとします。「関係なく」とは、1つが故障しても、ほかの部品が故障しやすくはならないという意味です。3つすべてが動いている確率は
+              0.99 × 0.99 × 0.99 で、約97%です。部品を1つ足すたびに、1より小さい数をもう1回かけることになります。だから全体の可用性は、下がることはあっても上がることはありません。
             </>
           }
         />
       </p>
       <Stage
-        title={{ en: "Build a chain of parts", ja: "部品の鎖を作る" }}
+        title={{ en: "Build a chain of parts", ja: "部品をつないで鎖を作る" }}
         hint={{
           en: "Send requests and watch where they fail. Then add parts and watch the total fall. Set each part to 90% to see more failures.",
-          ja: "リクエストを送って、どこで失敗するかを見ましょう。次に部品を足して、全体の数字が下がるのを見ましょう。各部品を90%にすると、失敗がよく見えます。",
+          ja: "リクエストを送って、どこで失敗するかを見ましょう。次に部品を足して、全体の可用性が下がっていく様子を見ましょう。各部品を90%にすると、失敗がもっとよく見えます。",
         }}
       >
         <ChainBuilder />
@@ -125,7 +126,7 @@ export default function FailuresLesson() {
             }
             ja={
               <>
-                昔のクリスマスの電飾には、電球を直列につないだものがありました。電流が電球を1つずつ順に通るので、1つが切れると全部が消えてしまいます。長い電飾ほど、切れる電球も多くなります。
+                昔のクリスマスの電飾には、電球を直列につないだものがありました。電流が電球を1つずつ順に通るので、1つが切れると全部が消えてしまいます。長い電飾ほど、切れるおそれのある電球も多くなります。
               </>
             }
           />
@@ -146,7 +147,7 @@ export default function FailuresLesson() {
           }
           ja={
             <>
-              <strong>単一障害点</strong>とは、それ1つが故障しただけでシステム全体が止まってしまう部品のことです。下のサイトには、同じ仕事をするWebサーバーが2台あります。だから、どちらか1台が故障しても、だれも気づきません。それ以外の部品は、どれも1つずつしかありません。
+              <strong>単一障害点</strong>とは、そこが1か所故障しただけでシステム全体が止まってしまう部品のことです。下のサイトには、同じ仕事をするWebサーバーが2台あります。そのため、どちらか1台が故障しても、だれも気づきません。ほかの部品は、どれも1つずつしかありません。
             </>
           }
         />
@@ -170,7 +171,7 @@ export default function FailuresLesson() {
           }
           ja={
             <>
-              電源やDNSも単一障害点です。このサイトを運営するチームがプログラムを書いた部品ではないのに、です。次のレッスンでは、部品が故障したときに代わりを務める予備の用意のしかたを見ます。
+              電源とDNSも単一障害点です。このサイトを運営するチームは、どちらのプログラムも書いていません。自分たちで作っていない部品でも、単一障害点になるのです。次のレッスンでは、部品に予備を用意して、故障したときに代わりを務めさせる方法を見ます。
             </>
           }
         />

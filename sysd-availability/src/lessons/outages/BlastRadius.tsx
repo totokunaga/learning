@@ -52,20 +52,20 @@ function caption(broken: ReadonlySet<BlastId>): Bi {
   if (broken.size === 0)
     return {
       en: "Every app works, and every face is happy. Each face stands for a crowd of that app's users. Click any box to break it.",
-      ja: "どのアプリも動いていて、みんな笑顔です。顔の1つ1つが、そのアプリのたくさんのユーザーを表します。どれかの箱をクリックして、壊してみましょう。",
+      ja: "どのアプリも動いていて、みんな笑顔です。顔の1つ1つが、そのアプリを使う大勢のユーザーを表しています。どれかの箱をクリックして、壊してみましょう。",
     };
   const down = downAt(BLAST, broken);
   const apps = APPS.filter((a) => down.has(a)).length;
   const faces = FACES.filter((f) => down.has(f)).length;
   const base: Bi = {
     en: `${apps} of ${APPS.length} apps are down, and ${faces} of ${FACES.length} faces are unhappy.`,
-    ja: `${APPS.length}個のアプリのうち${apps}個が止まり、${FACES.length}個の顔のうち${faces}個が困っています。`,
+    ja: `アプリは${APPS.length}個のうち${apps}個が止まり、顔は${FACES.length}個のうち${faces}個が困っています。`,
   };
   const statusDark = down.has("status") && !broken.has("status");
   if (!statusDark) return base;
   return {
     en: `${base.en} The status page is down too, so users cannot even find out what is wrong. AWS had this problem in 2017.`,
-    ja: `${base.ja}状況ページも止まったので、ユーザーは何が起きているのかを知ることさえできません。2017年のAWSでも、これが起きました。`,
+    ja: `${base.ja}状況ページも止まったので、ユーザーは何が起きているのかを知ることさえできません。2017年のAWSでも、同じことが起きました。`,
   };
 }
 
@@ -93,7 +93,7 @@ export function BlastRadius() {
         </span>
         <span>
           <span className="og-key shared" />
-          <T en="shared services the apps rent" ja="アプリが借りている共通のサービス" />
+          <T en="shared services the apps rent" ja="各アプリが借りている共通のサービス" />
         </span>
       </div>
       <CascadeGraph

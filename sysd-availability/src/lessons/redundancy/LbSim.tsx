@@ -56,27 +56,27 @@ function caption(lb: Lb, mode: Mode): Bi {
         }
       : {
           en: "Server 1 answers every request while the other two wait as standbys. Click Server 1 to crash it.",
-          ja: "サーバー1がすべてのリクエストに答え、ほかの2台は待機系として待っています。サーバー1をクリックして、故障させてみましょう。",
+          ja: "サーバー1がすべてのリクエストに答え、ほかの2台は待機系として控えています。サーバー1をクリックして、故障させてみましょう。",
         };
   const name = serverName(first);
   if (!lb.checks && lb.inRotation[first])
     return {
       en: `The load balancer has no way to know that ${name.en} crashed, so it keeps sending requests there. Every one of them fails.`,
-      ja: `ロードバランサには、${name.ja}が故障したことを知る方法がありません。だからリクエストを送り続け、そのすべてが失敗します。`,
+      ja: `ロードバランサには、${name.ja}が故障したことを知る手段がありません。そのため${name.ja}にリクエストを送り続け、その1つ1つが失敗します。`,
     };
   if (lb.inRotation[first])
     return {
       en: `${name.en} has crashed, but the load balancer has not checked yet. Requests sent there fail until the next health check.`,
-      ja: `${name.ja}が故障しましたが、ロードバランサはまだ確認していません。次のヘルスチェックまでは、そこへ送ったリクエストは失敗します。`,
+      ja: `${name.ja}が故障しましたが、ロードバランサはまだ確認していません。次のヘルスチェックまでは、${name.ja}へ送ったリクエストは失敗します。`,
     };
   return mode === "active-passive"
     ? {
-        en: `The health check found that ${name.en} did not answer. The load balancer failed over to the next standby, and requests work again.`,
+        en: `The health check found that ${name.en} did not answer. The load balancer failed over to the next standby, and requests succeed again.`,
         ja: `ヘルスチェックで、${name.ja}が応答しないことがわかりました。ロードバランサは次の待機系へフェイルオーバーし、リクエストはまた成功するようになりました。`,
       }
     : {
         en: `The health check found that ${name.en} did not answer, so the load balancer took it out of rotation. The other servers now share its work.`,
-        ja: `ヘルスチェックで、${name.ja}が応答しないことがわかりました。ロードバランサはこのサーバーを振り分け先から外し、残りのサーバーが仕事を分け合っています。`,
+        ja: `ヘルスチェックで、${name.ja}が応答しないことがわかりました。ロードバランサは${name.ja}を振り分け先から外しました。いまは残りのサーバーが、その分の仕事を分け合っています。`,
       };
 }
 
@@ -99,7 +99,7 @@ export function LbSim() {
   const active = mode === "active-passive" ? lb.inRotation.findIndex(Boolean) : -1;
 
   const role = (i: number): Bi => {
-    if (!lb.inRotation[i]) return { en: "taken out", ja: "外された" };
+    if (!lb.inRotation[i]) return { en: "out of rotation", ja: "除外中" };
     if (mode === "active-active") return { en: "in rotation", ja: "振り分け先" };
     return i === active ? { en: "active", ja: "稼働系" } : { en: "standby", ja: "待機系" };
   };

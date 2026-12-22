@@ -6,8 +6,8 @@ import { INCIDENTS, type Incident, type StepKind } from "./incidents";
 
 const KIND: Record<StepKind, Bi> = {
   cause: { en: "Cause", ja: "きっかけ" },
-  spread: { en: "Spreads", ja: "広がる" },
-  people: { en: "People hit", ja: "困る人たち" },
+  spread: { en: "Spread", ja: "広がり" },
+  people: { en: "People hit", ja: "人への影響" },
   fix: { en: "Repair", ja: "復旧" },
 };
 
@@ -125,7 +125,7 @@ export function IncidentTimeline() {
         ))}
       </div>
       <div className="og-length">
-        <T en="How long: " ja="長さ：" />
+        <T en="How long: " ja="続いた時間：" />
         <b>{t(incident.length)}</b>
       </div>
       <Chain incident={incident} step={step} onPick={go} />
@@ -160,7 +160,7 @@ export function IncidentTimeline() {
       </AnimatePresence>
       <div className="controls">
         <button type="button" className="btn" onClick={() => go(step - 1)} disabled={step === 0}>
-          <T en="◀ Back" ja="◀ もどる" />
+          <T en="◀ Back" ja="◀ 前へ" />
         </button>
         <button type="button" className="btn primary" onClick={() => go(step + 1)} disabled={step === last}>
           <T en="Next ▶" ja="次へ ▶" />
@@ -173,7 +173,7 @@ export function IncidentTimeline() {
             setPlaying(!playing);
           }}
         >
-          {playing ? <T en="Pause" ja="一時停止" /> : <T en="Play it all" ja="最後まで再生" />}
+          {playing ? <T en="Pause" ja="一時停止" /> : <T en="Play all" ja="最後まで再生" />}
         </button>
         <span className="og-count">
           <T en={`Step ${step + 1} of ${last + 1}`} ja={`ステップ ${step + 1} / ${last + 1}`} />

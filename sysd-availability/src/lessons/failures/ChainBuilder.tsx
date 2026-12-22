@@ -188,7 +188,7 @@ export function ChainBuilder() {
       </svg>
       <div className="fl-add">
         <span className="fl-row-label">
-          <T en="Add a part" ja="部品を足す" />
+          <T en="Add a part" ja="部品を追加" />
         </span>
         {PART_KINDS.filter((k) => !kinds.includes(k)).map((k) => (
           <button
@@ -207,7 +207,7 @@ export function ChainBuilder() {
       <div className="fl-readout">
         <div className="fl-total">
           <span className="fl-total-label">
-            <T en="The page works" ja="ページが動く割合" />
+            <T en="The page works" ja="ページが表示される割合" />
           </span>
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.b key={total} initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
@@ -218,7 +218,7 @@ export function ChainBuilder() {
         </div>
         <div className="fl-total">
           <span className="fl-total-label">
-            <T en="Down per year, about" ja="1年で止まる時間（約）" />
+            <T en="Downtime per year, about" ja="1年間の停止時間（約）" />
           </span>
           <b className="fl-bad">{t(durationText(downtimeSeconds(total, "year")))}</b>
         </div>
@@ -228,7 +228,7 @@ export function ChainBuilder() {
           <T en={`Send ${BATCH} requests`} ja={`リクエストを${BATCH}回送る`} />
         </button>
         <button type="button" className="btn" onClick={() => reset(kinds.length)} disabled={tally.sent === 0}>
-          <T en="Clear the count" ja="回数をリセット" />
+          <T en="Reset the count" ja="回数をリセット" />
         </button>
         <span className="fl-tally" aria-live="polite">
           {tally.sent === 0 ? (

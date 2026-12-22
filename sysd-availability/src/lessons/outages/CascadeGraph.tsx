@@ -39,9 +39,9 @@ export function useNarrow(query = "(max-width: 620px)") {
 const delay = (wave: number | undefined) => ({ "--d": `${(wave ?? 0) * WAVE_S}s` }) as CSSProperties;
 
 const STATE_TEXT: Record<"up" | "broken" | "down", Bi> = {
-  up: { en: "working", ja: "動いている" },
-  broken: { en: "broken", ja: "故障" },
-  down: { en: "down because something it needs is down", ja: "必要なものが止まったので停止" },
+  up: { en: "working", ja: "稼働中" },
+  broken: { en: "broken", ja: "故障中" },
+  down: { en: "down because something it needs is down", ja: "必要な部品が止まったため停止中" },
 };
 
 /**

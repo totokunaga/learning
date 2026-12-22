@@ -100,13 +100,13 @@ export function SpareHours() {
       </div>
       <p className="rd-strip-note">
         <T
-          en={`Each thin line is one hour out of ${HOURS}. Red means that machine is down. The service is down only where its row is red: ${serviceHours} of ${HOURS} hours here.`}
-          ja={`細い線の1本1本が、${HOURS}時間のうちの1時間です。赤は、その機械が止まっている時間です。サービス全体が止まるのは、いちばん下の行が赤いところだけです。ここでは${HOURS}時間のうち${serviceHours}時間です。`}
+          en={`Each thin line is one hour out of ${HOURS}. Red means that machine is down. The service is down only where its own row is red. Here that is ${serviceHours} of ${HOURS} hours.`}
+          ja={`細い線の1本1本が、${HOURS}時間のうちの1時間です。赤は、その行の機械が止まっている時間です。サービス全体が止まるのは、いちばん下の行が赤いところだけで、ここでは${HOURS}時間のうち${serviceHours}時間です。`}
         />
       </p>
       <div className="controls">
         <button type="button" className="btn" onClick={() => setSeed(seed + 1)}>
-          <T en="🎲 Shuffle the bad hours" ja="🎲 止まる時間を並べかえる" />
+          <T en="🎲 Shuffle the down hours" ja="🎲 止まる時間をシャッフル" />
         </button>
       </div>
 
@@ -130,7 +130,7 @@ export function SpareHours() {
         </div>
         <div className="fl-total">
           <span className="fl-total-label">
-            <T en="Down per year, about" ja="1年で止まる時間（約）" />
+            <T en="Downtime per year, about" ja="1年間の停止時間（約）" />
           </span>
           <b className="fl-bad">{t(durationText(downtimeSeconds(total, "year")))}</b>
         </div>

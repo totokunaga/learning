@@ -15,6 +15,17 @@ const NAME: Record<SitePart, { icon: string; label: Bi }> = {
   power: { icon: "⚡", label: { en: "Power", ja: "電源" } },
 };
 
+/** How a caption names each part in the middle of a sentence. */
+const IN_TEXT: Record<SitePart, Bi> = {
+  site: { en: "your users", ja: "ユーザー" },
+  dns: { en: "DNS", ja: "DNS" },
+  lb: { en: "the load balancer", ja: "ロードバランサ" },
+  "web-a": { en: "web server A", ja: "Webサーバー A" },
+  "web-b": { en: "web server B", ja: "Webサーバー B" },
+  db: { en: "the database", ja: "データベース" },
+  power: { en: "the power supply", ja: "電源" },
+};
+
 const SPOFS = singlePointsOfFailure(SITE, "site");
 
 type Layout = {
@@ -59,30 +70,30 @@ function caption(broken: ReadonlySet<SitePart>, siteDown: boolean): Bi {
   if (parts.length === 0)
     return {
       en: "Your site is up. Break one part at a time and watch whether the users can still reach it.",
-      ja: "サイトは動いています。部品を1つずつ壊して、ユーザーがまだサイトを使えるかを見てみましょう。",
+      ja: "サイトは動いています。部品を1つずつ壊して、ユーザーがまだサイトを使えるか確かめてみましょう。",
     };
   const [part] = parts;
   if (parts.length === 1 && part) {
-    const name = NAME[part].label;
+    const name = IN_TEXT[part];
     const twin = TWIN[part];
     if (siteDown || !twin)
       return {
-        en: `${name.en} alone took the whole site down. It is a single point of failure.`,
-        ja: `${name.ja}が1つ壊れただけで、サイト全体が止まりました。これは単一障害点です。`,
+        en: `Breaking ${name.en} alone took the whole site down, so it is a single point of failure.`,
+        ja: `${name.ja}が壊れただけで、サイト全体が止まりました。${name.ja}は単一障害点です。`,
       };
     return {
-      en: `The site survived without ${name.en}, because ${NAME[twin].label.en} does the same job.`,
-      ja: `${name.ja}がなくても、サイトは動き続けました。${NAME[twin].label.ja}が同じ仕事をするからです。`,
+      en: `The site survived without ${name.en}, because ${IN_TEXT[twin].en} does the same job.`,
+      ja: `${name.ja}が壊れても、サイトは動き続けました。${IN_TEXT[twin].ja}が同じ仕事をするからです。`,
     };
   }
   if (parts.length === 2 && broken.has("web-a") && broken.has("web-b"))
     return {
       en: "Both web servers are down, so nothing is left to answer requests. A spare helps only if it does not fail at the same time.",
-      ja: "Webサーバーが2台とも止まったので、リクエストに答えるものがなくなりました。予備が役に立つのは、同時に故障しないときだけです。",
+      ja: "Webサーバーが2台とも止まったので、リクエストに答えるサーバーが残っていません。予備が役に立つのは、同時に故障しないときだけです。",
     };
   return siteDown
-    ? { en: `With ${parts.length} parts broken, the site is down.`, ja: `${parts.length}個の部品が壊れて、サイトは止まっています。` }
-    : { en: `With ${parts.length} parts broken, the site is still up.`, ja: `${parts.length}個の部品が壊れても、サイトはまだ動いています。` };
+    ? { en: `With ${parts.length} parts broken, the site is down.`, ja: `部品が${parts.length}個壊れて、サイトは止まっています。` }
+    : { en: `With ${parts.length} parts broken, the site is still up.`, ja: `部品が${parts.length}個壊れても、サイトはまだ動いています。` };
 }
 
 export function SinglePoints() {
@@ -140,7 +151,7 @@ export function SinglePoints() {
             exit={{ opacity: 0 }}
             transition={{ delay: siteDown ? (wave ?? 0) * WAVE_S : 0 }}
           >
-            {siteDown ? <T en="✕ Site down" ja="✕ サイト停止" /> : <T en="✓ Site up" ja="✓ サイト稼働中" />}
+            {siteDown ? <T en="✕ Site down" ja="✕ サイト停止中" /> : <T en="✓ Site up" ja="✓ サイト稼働中" />}
           </motion.span>
         </AnimatePresence>
         <span className="fl-found">
