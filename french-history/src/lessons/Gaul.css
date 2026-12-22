@@ -1,0 +1,84 @@
+.ga-map-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 270px); gap: 18px; align-items: start; }
+@media (max-width: 760px) { .ga-map-layout { grid-template-columns: minmax(0, 1fr); } }
+.ga-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ga-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.ga-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.ga-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.ga-steps .ga-pill { min-width: 2.6em; font-family: var(--mono); }
+.ga-card { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); }
+.ga-card p { margin: 8px 0 0; font-size: .95rem; }
+.ga-card-title { font-weight: 700; font-size: 1.05rem; }
+.ga-card-sub { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; color: var(--muted); font-size: .88rem; margin-top: 4px; }
+.ga-chip { font-size: .78rem; font-weight: 700; padding: 1px 10px; border-radius: 99px; border: 1px solid currentColor; }
+.ga-part-note { color: var(--muted); }
+
+.ga-part { fill-opacity: .22; stroke-width: 1.5; stroke-linejoin: round; }
+.ga-river { fill: none; stroke: #5b8fd9; stroke-opacity: .55; stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.ga-route path { fill: none; stroke: var(--warn); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 0; }
+.ga-amphora circle { fill: var(--accent); stroke: var(--bg); stroke-width: 1.5; }
+.ga-site { fill: var(--warn); stroke: var(--bg); stroke-width: 1.5; }
+.ga-greek { fill: var(--accent-2); stroke: var(--text); stroke-width: 1.5; }
+.ga-map-label { font-size: 13px; font-weight: 700; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.ga-river-label { font-size: 11px; font-style: italic; fill: #8fb5ee; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.ga-part-label { font-size: 15px; font-weight: 800; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; }
+.ga-people { cursor: pointer; outline: none; }
+.ga-hit { fill: transparent; }
+.ga-dot { fill: var(--text); stroke: var(--bg); stroke-width: 1.5; transition: r .2s; }
+.ga-people:hover .ga-dot, .ga-people:focus-visible .ga-dot { fill: var(--accent); }
+.ga-people.active .ga-dot { fill: var(--accent); }
+.ga-ring { fill: none; stroke: var(--accent); stroke-width: 2; }
+
+.ga-trail path { fill: none; stroke: var(--bad); stroke-width: 3; stroke-linecap: round; }
+.ga-trail-old { fill: none; stroke: var(--bad); stroke-opacity: .35; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ga-future { fill: none; stroke: var(--muted); stroke-opacity: .6; stroke-width: 1.5; }
+.ga-stop line { stroke-width: 3; stroke-linecap: round; }
+.ga-stop.rome line { stroke: var(--bad); }
+.ga-stop.gauls line { stroke: var(--accent); }
+.ga-stop.crossing { fill: var(--muted); }
+.ga-legion rect { fill: var(--bad); stroke: var(--text); stroke-width: 1.5; }
+.ga-legion text { font-size: 6.5px; font-weight: 800; fill: var(--text); font-family: var(--mono); }
+.ga-year { font-size: 26px; font-weight: 800; fill: var(--accent); font-family: var(--serif); }
+.ga-slider { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--muted); font-size: .85rem; }
+.ga-slider input { flex: 1; min-width: 0; accent-color: var(--bad); }
+.ga-slider-end { white-space: nowrap; }
+.ga-year-chip { font-weight: 800; color: var(--accent); font-family: var(--serif); font-size: 1.1rem; }
+.ga-outcome { font-size: .78rem; font-weight: 700; padding: 1px 10px; border-radius: 99px; border: 1px solid currentColor; }
+.ga-outcome.rome { color: var(--bad); }
+.ga-outcome.gauls { color: var(--accent); }
+.ga-outcome.crossing { color: var(--muted); }
+.ga-legend { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; color: var(--muted); font-size: .82rem; }
+.ga-key { font-weight: 900; }
+.ga-key.rome { color: var(--bad); }
+.ga-key.gauls { color: var(--accent); margin-left: 8px; }
+
+.ga-siege { display: block; width: 100%; max-width: 720px; height: auto; margin-inline: auto; border-radius: 10px; }
+.ga-ground { fill: color-mix(in srgb, var(--good) 7%, var(--panel-2)); }
+.ga-hill ellipse { fill: color-mix(in srgb, var(--good) 14%, var(--panel-2)); }
+.ga-water path { fill: none; stroke: #5b8fd9; stroke-width: 4; stroke-opacity: .7; stroke-linecap: round; }
+.ga-plateau { fill: color-mix(in srgb, var(--accent) 22%, var(--panel-2)); stroke: var(--accent); stroke-width: 1.5; }
+.ga-siege-label { font-size: 15px; font-weight: 700; fill: var(--text); paint-order: stroke; stroke: var(--panel-2); stroke-width: 3px; }
+.ga-siege-label.dim { fill: var(--muted); font-weight: 600; font-style: italic; }
+.ga-siege-label.strong { font-size: 17px; font-family: var(--serif); }
+.ga-gauls circle { fill: var(--accent); stroke: var(--bg); stroke-width: .8; }
+.ga-arrows path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.ga-arrows.gaul path { stroke: var(--accent); }
+.ga-arrows.rome path { stroke: var(--bad); }
+.ga-head.gaul { fill: var(--accent); }
+.ga-head.rome { fill: var(--bad); }
+.ga-wall path { fill: none; stroke: var(--bad); stroke-linecap: round; }
+.ga-wall.inner path { stroke-width: 5; }
+.ga-wall.outer path { stroke-width: 3.5; stroke: color-mix(in srgb, var(--bad) 55%, var(--text)); }
+.ga-camps rect { fill: var(--bad); stroke: var(--text); stroke-width: 1.2; }
+.ga-weak circle { fill: none; stroke: var(--warn); stroke-width: 3; }
+.ga-weak.gold circle { stroke: var(--accent); }
+.ga-siege-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; color: var(--muted); font-size: .85rem; }
+.ga-swatch { display: inline-block; width: 22px; height: 0; vertical-align: middle; border-top: 5px solid var(--bad); }
+.ga-swatch.outer { border-top-width: 3.5px; border-color: color-mix(in srgb, var(--bad) 55%, var(--text)); }
+.ga-swatch.camp { width: 12px; height: 10px; border: 1.2px solid var(--text); background: var(--bad); }
+.ga-swatch.gaul { width: 10px; height: 10px; border: 0; border-radius: 50%; background: var(--accent); }
+.ga-step-text { margin-top: 12px; min-height: 7.5em; }
+.ga-step-text p { margin: 6px 0 0; max-width: 70ch; }
+@media (max-width: 560px) {
+  .ga-siege-label { font-size: 26px; stroke-width: 4px; }
+  .ga-siege-label.strong { font-size: 28px; }
+}

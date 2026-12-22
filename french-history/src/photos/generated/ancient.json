@@ -1,1 +1,302 @@
-[]
+[
+  {
+    "id": "vercingetorix-statue",
+    "src": "photos/vercingetorix-statue.jpg",
+    "width": 960,
+    "height": 1440,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Myrabella",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alise-Sainte-Reine_statue_Vercingetorix_par_Millet_2.jpg"
+  },
+  {
+    "id": "gaulish-stater",
+    "src": "photos/gaulish-stater.jpg",
+    "width": 960,
+    "height": 960,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Autorité émettrice de monnaie",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monnaie_-_Stat%C3%A8re,_or,_fonds_celtique,_Arvernes,_Type_VERCINGETORIX_-_btv1b112857651_(1_of_2).jpg"
+  },
+  {
+    "id": "caesar-tusculum",
+    "src": "photos/caesar-tusculum.jpg",
+    "width": 960,
+    "height": 1440,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Marie-Lan Taÿ Pamart",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_of_Julius_Caesar_from_Tusculum_MAntTorino_2089_n01.jpg"
+  },
+  {
+    "id": "caesar-arles",
+    "src": "photos/caesar-arles.jpg",
+    "width": 960,
+    "height": 1413,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Carole Raddato from FRANKFURT, Germany",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Marble_bust_found_in_the_Rhone_River_near_Arles,_debated_as_a_possible_portrait_of_Julius_Caesar,_Mus%C3%A9e_de_l%27Arles_antique_(14537973818).jpg"
+  },
+  {
+    "id": "vix-krater",
+    "src": "photos/vix-krater.jpg",
+    "width": 960,
+    "height": 1440,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Own work",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chatillon-sur-Seine_-_Mus%C3%A9e_du_Pays_chatillonnais_-_Crat%C3%A8re_de_Vix_-_01.jpg"
+  },
+  {
+    "id": "gaulish-torc",
+    "src": "photos/gaulish-torc.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "GO69",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A2tillon-sur-Seine_(21)_Mus%C3%A9e_du_Pays_ch%C3%A2tillonnais_-_Torque_du_tr%C3%A9sor_de_Vix.jpg"
+  },
+  {
+    "id": "vercingetorix-royer",
+    "src": "photos/vercingetorix-royer.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Lionel Royer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lionel_Royer_-_Vercingetorix_Throwing_down_His_Weapons_at_the_feet_of_Julius_Caesar.jpg"
+  },
+  {
+    "id": "alesia-works",
+    "src": "photos/alesia-works.jpg",
+    "width": 960,
+    "height": 593,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Benjamin Smith",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alise-Sainte-Reine_-_Contrevallation.jpg"
+  },
+  {
+    "id": "druids",
+    "src": "photos/druids.jpg",
+    "width": 960,
+    "height": 1233,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Henri-Paul Motte (1846-1922)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Motte_Druide_coupant_le_gui_au_6e_jour_de_la_lune.jpg"
+  },
+  {
+    "id": "lyon-theater",
+    "src": "photos/lyon-theater.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Pymouss",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyon_5_-_Th%C3%A9%C3%A2tre_antique_de_Fourvi%C3%A8re_01.jpg"
+  },
+  {
+    "id": "maison-carree",
+    "src": "photos/maison-carree.jpg",
+    "width": 960,
+    "height": 674,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Krzysztof Golik",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maison_Carree_in_Nimes_(16).jpg"
+  },
+  {
+    "id": "pont-du-gard",
+    "src": "photos/pont-du-gard.jpg",
+    "width": 960,
+    "height": 371,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Benh LIEU SONG (Flickr)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg"
+  },
+  {
+    "id": "arles-arena",
+    "src": "photos/arles-arena.jpg",
+    "width": 960,
+    "height": 620,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Rolf Süssbrich",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FranceArlesArenes_07-2010.jpg"
+  },
+  {
+    "id": "orange-theater",
+    "src": "photos/orange-theater.jpg",
+    "width": 850,
+    "height": 567,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Gromelle Grand Angle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Th%C3%A9%C3%A2tre_Antique_d%27Orange,_2007.jpg"
+  },
+  {
+    "id": "reims-porte-mars",
+    "src": "photos/reims-porte-mars.jpg",
+    "width": 960,
+    "height": 537,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ludvig14",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Reims_Portede_Mars_016_7344.jpg"
+  },
+  {
+    "id": "saintes-arch",
+    "src": "photos/saintes-arch.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Xfigpower",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saintes_-_Arc_de_Germanicus_(4).jpg"
+  },
+  {
+    "id": "lutetia-arena",
+    "src": "photos/lutetia-arena.jpg",
+    "width": 960,
+    "height": 642,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Mbzt",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:P1090451_Paris_V_arenes_de_Lut%C3%A8ce_rwk.JPG"
+  },
+  {
+    "id": "lyon-tablet",
+    "src": "photos/lyon-tablet.jpg",
+    "width": 960,
+    "height": 691,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Morburre",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lyon-TableClaudienne.jpg"
+  },
+  {
+    "id": "circus-mosaic",
+    "src": "photos/circus-mosaic.jpg",
+    "width": 960,
+    "height": 500,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "QuartierLatin1968",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mosaico_del_circo_MCGR_2285.jpg"
+  },
+  {
+    "id": "pillar-boatmen",
+    "src": "photos/pillar-boatmen.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "PHGCOM",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pilier_des_Nautes_Cernunos.jpg"
+  },
+  {
+    "id": "saint-martin",
+    "src": "photos/saint-martin.jpg",
+    "width": 960,
+    "height": 1779,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "El Greco",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Greco_-_San_Mart%C3%ADn_y_el_mendigo.jpg"
+  },
+  {
+    "id": "clovis-baptism-master",
+    "src": "photos/clovis-baptism-master.jpg",
+    "width": 960,
+    "height": 1293,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Master of Saint Giles",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chlodwigs_taufe.jpg"
+  },
+  {
+    "id": "clovis-baptism-chroniques",
+    "src": "photos/clovis-baptism-chroniques.jpg",
+    "width": 960,
+    "height": 959,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bapt%C3%AAme_de_Clovis.jpg"
+  },
+  {
+    "id": "clotilde",
+    "src": "photos/clotilde.jpg",
+    "width": 960,
+    "height": 1435,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Thomas Cooper Gotch",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thomas_Cooper_Gotch_-_La_reine_Clotilde.jpg"
+  },
+  {
+    "id": "childeric-bees",
+    "src": "photos/childeric-bees.jpg",
+    "width": 960,
+    "height": 680,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Abeilles_de_Child%C3%A9ric_Ier.jpg"
+  },
+  {
+    "id": "childeric-ring",
+    "src": "photos/childeric-ring.jpg",
+    "width": 960,
+    "height": 1102,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "PHGCOM",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seal_of_Childeric_I_Tournai_tomb.jpg"
+  },
+  {
+    "id": "merovingian-jewelry",
+    "src": "photos/merovingian-jewelry.jpg",
+    "width": 960,
+    "height": 480,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown artist",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fibulae_Aregund_MAN87424.jpg"
+  },
+  {
+    "id": "charles-martel",
+    "src": "photos/charles-martel.png",
+    "width": 960,
+    "height": 790,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Charles de Steuben",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Steuben_-_Bataille_de_Poitiers.png"
+  },
+  {
+    "id": "pepin-anointing",
+    "src": "photos/pepin-anointing.jpg",
+    "width": 960,
+    "height": 1128,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Bibliothèque Sainte-Geneviève, Paris",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Etienne_II_couronne_P%C3%A9pin-Child%C3%A9ric_III_d%C3%A9pos%C3%A9.jpg"
+  },
+  {
+    "id": "gregory-manuscript",
+    "src": "photos/gregory-manuscript.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "GFreihalter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Paris_1er_Louvre_Le_tr%C3%A9sor_de_Notre-Dame_Histoire_des_Francs_995.jpg"
+  }
+]
