@@ -36,7 +36,7 @@ export function CallStack() {
       title={{ en: "Call and return", ja: "呼び出しと戻り" }}
       hint={{
         en: "Step through the program. Watch where the second call to square puts its frame.",
-        ja: "プログラムを1手ずつ進めましょう。2回目の square の呼び出しが、フレームをどこに置くかに注目です。",
+        ja: "プログラムを1手ずつ進めましょう。2回目の square の呼び出しが、フレームをどこに置くかに注目しましょう。",
       }}
     >
       <div className="stack-split">

@@ -32,7 +32,7 @@ function narrate(lines: number, gc: Gc): Bi {
   if (gc === "swept")
     return {
       en: `Then it sweeps. It frees every block it did not mark. ${freeBytes(SWEPT.next.heap)} bytes are free again, so the next malloc(16) would work.`,
-      ja: `次にスイープします。印のついていないブロックを、すべて解放するのです。空きが${freeBytes(SWEPT.next.heap)}バイトに戻ったので、次の malloc(16) は成功します。`,
+      ja: `次にスイープします。印のついていないブロックを、すべて解放します。空きが${freeBytes(SWEPT.next.heap)}バイトに戻ったので、次の malloc(16) は成功します。`,
     };
   if (lines === 0)
     return {
@@ -94,8 +94,8 @@ export function Leaks() {
     <Stage
       title={{ en: "Pointers and leaks", ja: "ポインタとリーク" }}
       hint={{
-        en: "Run the program line by line, and watch for blocks that lose their last arrow. Then let a garbage collector clean up.",
-        ja: "プログラムを1行ずつ実行して、最後の矢印をなくしたブロックに注目しましょう。そのあと、ガベージコレクタに片づけてもらいましょう。",
+        en: "Run the program line by line, and watch for blocks that lose their last arrow. Then run a garbage collector to free them.",
+        ja: "プログラムを1行ずつ実行して、最後の矢印をなくしたブロックに注目しましょう。そのあと、ガベージコレクタを動かして、それらを解放しましょう。",
       }}
     >
       <div className="heap-split">

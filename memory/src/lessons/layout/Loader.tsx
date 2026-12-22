@@ -47,7 +47,7 @@ const label = (c: Cell) => (c.value === null ? c.name : `${c.name} = ${c.value}`
 
 const STEP_TEXT: readonly Bi[] = [
   {
-    en: "The program file sits on the disk. The operating system has made a new, empty address space for it. Press Next to load the program.",
+    en: "The program file is on the disk. The operating system has made a new, empty address space for it. Press Next to load the program.",
     ja: "プログラムのファイルはディスクの上にあります。OSは、このプログラムのために新しい空っぽのアドレス空間を用意しました。「次へ」を押して読み込みましょう。",
   },
   {
@@ -55,12 +55,12 @@ const STEP_TEXT: readonly Bi[] = [
     ja: "ローダが、ファイルのヘッダを読みます。ヘッダには、それぞれの部分の大きさと、メモリのどこに置くかが書いてあります。",
   },
   {
-    en: 'The loader copies the text section into the text segment: the machine code for square and main, and the constant "Ada". This segment is read-only, so a bug cannot overwrite the code.',
-    ja: 'ローダは、テキストのセクションをテキストセグメントに写します。square と main の機械語と、定数 "Ada" です。このセグメントは読み取り専用なので、バグがあってもコードを書き換えられません。',
+    en: 'The loader copies the text section into the text segment. That section holds the machine code for square and main, and the constant "Ada". This segment is read-only, so a bug cannot overwrite the code.',
+    ja: 'ローダは、テキストのセクションをテキストセグメントに写します。セクションに入っているのは、square と main の機械語と、定数 "Ada" です。このセグメントは読み取り専用なので、バグがあってもコードを書き換えられません。',
   },
   {
-    en: "Next it copies the data section. count arrives with its starting value, 5, and name arrives holding the address of \"Ada\".",
-    ja: '次に、データのセクションを写します。count は初期値の 5 を持って、name は "Ada" のアドレスを持ってやってきます。',
+    en: "Next it copies the data section. count gets its starting value, 5. name gets the address of \"Ada\".",
+    ja: '次に、データのセクションを写します。count には初期値の 5 が入り、name には "Ada" のアドレスが入ります。',
   },
   {
     en: "The file stores only how big BSS is. total needs 4 bytes, so the loader sets aside 4 bytes and fills them with zeros.",
@@ -169,7 +169,7 @@ export function Loader() {
               )}
               {id === "bss" && (
                 <text x={b.x + 8} y={b.y + 38} fontSize={11} style={{ fill: "var(--muted)" }}>
-                  {t({ en: "size only: 4 bytes", ja: "大きさだけ: 4バイト" })}
+                  {t({ en: "size only: 4 bytes", ja: "大きさだけ：4バイト" })}
                 </text>
               )}
               {(id === "text" || id === "data") &&

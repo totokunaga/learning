@@ -13,15 +13,15 @@ export default function StackLesson() {
         <T
           en={
             <>
-              Every time a function runs, it needs a place for its local variables. It also needs a note of where to go
-              back to when it is done. It gets both on the <strong>stack</strong>, the segment at the top of the memory
+              Every time a function runs, it needs a place for its local variables. It also needs to store where to go back
+              to when it is done. It gets both on the <strong>stack</strong>, the segment at the top of the memory
               map. Nobody has to ask for stack memory or give it back. Calling a function takes some, and returning gives
               it back.
             </>
           }
           ja={
             <>
-              関数が動くときには、ローカル変数を置く場所が必要です。終わったときにどこへ戻ればよいかのメモも必要です。この2つは、メモリマップのいちばん上にあるセグメント、
+              関数が動くときには、ローカル変数を置く場所が必要です。終わったときにどこへ戻ればよいかを、記録しておく必要もあります。この2つは、メモリマップのいちばん上にあるセグメント、
               <strong>スタック</strong>
               に置かれます。スタックのメモリは、わざわざ頼んだり返したりする必要がありません。関数を呼べば使われ、関数が戻れば返されます。
             </>
@@ -122,15 +122,15 @@ export default function StackLesson() {
         <T
           en={
             <>
-              The stack has a size limit. Below it, the operating system leaves memory the program may not touch. If calls
-              keep piling up, the next frame runs into that memory and the program crashes. That is a{" "}
+              The stack has a size limit. Below it, the operating system leaves memory the program may not use. If calls
+              keep adding frames, the next frame overlaps that memory and the program crashes. That is a{" "}
               <strong>stack overflow</strong>. A missing base case is the usual cause, because then the function calls
               itself forever.
             </>
           }
           ja={
             <>
-              スタックには大きさの上限があります。その下には、プログラムがさわってはいけないメモリをOSが置いています。呼び出しが積み重なり続けると、次のフレームがそのメモリにぶつかり、プログラムが止まります。これが
+              スタックには大きさの上限があります。その下には、プログラムが使ってはいけないメモリをOSが置いています。呼び出しのたびにフレームが増え続けると、次のフレームがそのメモリに重なり、プログラムが止まります。これが
               <strong>スタックオーバーフロー</strong>
               です。よくある原因は、終了条件を書き忘れることです。そうすると、関数は自分自身を永遠に呼び続けます。
             </>

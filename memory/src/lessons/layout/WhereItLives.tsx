@@ -35,7 +35,7 @@ const WHY: Record<CodeItemId, Bi> = {
     ja: 'name はグローバル変数のポインタです。初期値として "Ada" のアドレスを持つので、count と同じデータセグメントに入ります。',
   },
   ada: {
-    en: 'The string "Ada" is a constant: 4 bytes, A, d, a, and a null terminator. Constants sit in the read-only part of the text segment, next to the code.',
+    en: 'The string "Ada" is a constant: 4 bytes, A, d, a, and a null terminator. Constants are in the read-only part of the text segment, next to the code.',
     ja: '文字列 "Ada" は定数です。A、d、a とヌル終端の4バイトです。定数は、テキストセグメントの中の読み取り専用の部分に、コードと並んで置かれます。',
   },
   square: {
@@ -47,7 +47,7 @@ const WHY: Record<CodeItemId, Bi> = {
     ja: "main も関数なので、その機械語もテキストセグメントに入ります。",
   },
   n: {
-    en: "n is a local variable. It lives in main's stack frame and goes away when main returns.",
+    en: "n is a local variable. It is in main's stack frame and goes away when main returns.",
     ja: "n はローカル変数です。main のスタックフレームの中にあり、main が戻ると消えます。",
   },
   box: {
@@ -133,19 +133,19 @@ export function WhereItLives() {
     ? WHY[current]
     : placed.length === ITEMS.length
       ? {
-          en: "Every piece of the program is on the map. Code and constants sit at the bottom, then globals, then the heap. The stack is at the top.",
+          en: "Every piece of the program is on the map. Code and constants are at the bottom, then globals, then the heap. The stack is at the top.",
           ja: "プログラムのすべての部品が地図に載りました。いちばん下にコードと定数、その上にグローバル変数、さらにその上にヒープがあります。スタックはいちばん上です。",
         }
       : {
-          en: "Click any underlined part of the program to see where it lives in memory.",
+          en: "Click any underlined part of the program to see where it goes in memory.",
           ja: "プログラムの下線のついた部分をクリックすると、それがメモリのどこに置かれるかがわかります。",
         };
 
   return (
     <Stage
-      title={{ en: "Where does it live?", ja: "どこに置かれる？" }}
+      title={{ en: "Where does it go?", ja: "どこに置かれる？" }}
       hint={{
-        en: "Click each underlined name. Its chip lands in its segment and stays there.",
+        en: "Click each underlined name. Its chip moves to its segment and stays there.",
         ja: "下線のついた名前を1つずつクリックしましょう。名前のチップが置き場所のセグメントに入り、そのまま残ります。",
       }}
     >
@@ -174,7 +174,7 @@ export function WhereItLives() {
                       p.item === current ? "current" : "",
                     ].join(" ")}
                     onClick={() => pick(p.item!)}
-                    aria-label={t({ en: `Where does ${p.text} live?`, ja: `${p.text} はどこに置かれる？` })}
+                    aria-label={t({ en: `Where does ${p.text} go?`, ja: `${p.text} はどこに置かれる？` })}
                   >
                     {p.text}
                   </button>

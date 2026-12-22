@@ -183,7 +183,7 @@ export function StackView({
       )}
 
       <text x={ROW_X + ROW_W / 2} y={height - 8} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-        {t({ en: "▼ lower addresses: the stack grows this way", ja: "▼ 小さいアドレス：スタックはこちらへ伸びる" })}
+        {t({ en: "▼ the stack grows toward lower addresses", ja: "▼ スタックは小さいアドレスへ伸びる" })}
       </text>
     </svg>
   );

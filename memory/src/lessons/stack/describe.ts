@@ -17,8 +17,8 @@ export function describe(event: Event, brief = false): Bi {
       const reuse: Bi =
         event.overwrote > 0
           ? {
-              en: ` It lands exactly where the last frame was and writes over ${event.overwrote} old values.`,
-              ja: `前のフレームとまったく同じ場所に置かれ、古い値${event.overwrote}つを上書きします。`,
+              en: ` The new frame goes exactly where the last frame was and writes over ${event.overwrote} old values.`,
+              ja: `新しいフレームは、前のフレームとまったく同じ場所に置かれ、古い値${event.overwrote}つを上書きします。`,
             }
           : { en: "", ja: "" };
       return {
@@ -33,7 +33,7 @@ export function describe(event: Event, brief = false): Bi {
       if (!event.to)
         return {
           en: `main returns ${event.value} to the start code, and the program ends. SP is back at the top. The old values are still in RAM, but nothing uses them.`,
-          ja: `main が起動コードに ${event.value} を返し、プログラムが終わります。SPはいちばん上に戻りました。古い値はまだRAMに残っていますが、もう誰も使いません。`,
+          ja: `main が起動コードに ${event.value} を返し、プログラムが終わります。SPはいちばん上に戻りました。古い値はまだRAMに残っていますが、もう使われません。`,
         };
       const to = frameLabel(event.to);
       if (brief)
@@ -48,8 +48,8 @@ export function describe(event: Event, brief = false): Bi {
     }
     case "overflow":
       return {
-        en: `There is no room for ${frameLabel(event)}. Its frame would run into the guard below the stack, so the operating system stops the program. Stack overflow!`,
-        ja: `${frameLabel(event)} のフレームを置く場所がありません。スタックの下にあるガードにぶつかるので、OSがプログラムを止めます。スタックオーバーフローです！`,
+        en: `There is no room for ${frameLabel(event)}. Its frame would overlap the guard below the stack, so the operating system stops the program. Stack overflow!`,
+        ja: `${frameLabel(event)} のフレームを置く場所がありません。フレームがスタックの下にあるガードに重なるので、OSがプログラムを止めます。スタックオーバーフローです！`,
       };
   }
 }

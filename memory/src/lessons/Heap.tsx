@@ -12,15 +12,15 @@ export default function HeapLesson() {
         <T
           en={
             <>
-              The stack is easy to use, but it has two limits. Everything in a frame is gone when the function returns,
-              and the whole stack is small, only a few megabytes. Sometimes a program needs memory that outlives a call,
-              or more memory than the stack has, such as room for a large photo. For that, it gets memory from the{" "}
+              The stack is easy to use, but it has two limits. Everything in a frame is gone when the function returns.
+              The whole stack is also small, only a few megabytes. Sometimes a program needs memory that stays after a call
+              returns, or more memory than the stack has, such as room for a large photo. For that, it gets memory from the{" "}
               <strong>heap</strong>.
             </>
           }
           ja={
             <>
-              スタックは手軽に使えますが、2つの限界があります。関数が戻るとフレームの中身はなくなりますし、スタック全体も数MBほどしかありません。でもプログラムには、関数の呼び出しが終わっても残るメモリや、大きな写真を入れる場所のように、スタックより多くのメモリが必要なことがあります。そんなときは、
+              スタックは手軽に使えますが、2つの限界があります。関数が戻ると、フレームの中身はなくなります。また、スタック全体も数MBほどしかありません。でもプログラムには、関数の呼び出しが終わっても残るメモリが必要なことがあります。大きな写真を入れる場所のように、スタックより多くのメモリが必要なこともあります。そんなときは、
               <strong>ヒープ</strong>からメモリをもらいます。
             </>
           }
@@ -47,7 +47,7 @@ export default function HeapLesson() {
               バイトを探し、使用中の印をつけて、そのアドレスを返します。このアドレスが<strong>ポインタ</strong>
               です。確保した<strong>ブロック</strong>は、そのポインタを <code>free</code>{" "}
               に渡すまで予約されたままです。下のおもちゃのヒープは64バイトで、<em>ファーストフィット</em>
-              という方法を使います。malloc は、十分に大きい空きの穴のうち、最初に見つかったものを使うのです。穴が必要より大きければ、malloc
+              という方法を使います。malloc は、十分に大きい空きの穴のうち、最初に見つかったものを使います。穴が必要より大きければ、malloc
               はそれを分けて、残りを空きのままにします。free が空きの穴のとなりのブロックを返すと、2つはつながって1つの穴になります。
             </>
           }
@@ -78,15 +78,15 @@ export default function HeapLesson() {
           <T
             en={
               <>
-                Real allocators keep a few bytes of bookkeeping next to each block, such as its size, and round sizes up.
-                When the heap runs out, malloc asks the operating system for more pages before it gives up and returns
-                NULL.
+                Real allocators keep a few bytes of bookkeeping, such as the block's size, next to each block. They also
+                round sizes up. When the heap runs out, malloc asks the operating system for more pages. It returns NULL
+                only if it cannot get them.
               </>
             }
             ja={
               <>
                 本物のメモリ確保のしくみは、ブロックの大きさなどの管理用の情報を、それぞれのブロックのとなりに数バイト置いています。大きさも切りのよい数に切り上げます。ヒープが足りなくなると、malloc
-                はあきらめて NULL を返す前に、OSにページを追加してもらいます。
+                はOSにページを追加してもらいます。追加できなかったときだけ、NULL を返します。
               </>
             }
           />
@@ -121,15 +121,15 @@ export default function HeapLesson() {
           en={
             <>
               Languages such as Java, Python, and JavaScript have a <strong>garbage collector</strong> instead. It finds
-              the blocks that no variable can reach and frees them for you. One classic way is <em>mark and sweep</em>,
-              and the end of the demo below shows it.
+              the blocks that no variable can reach and frees them for you. One classic way is <em>mark and sweep</em>.
+              The end of the demo below shows it.
             </>
           }
           ja={
             <>
               Java、Python、JavaScriptなどの言語には、代わりに<strong>ガベージコレクション</strong>
-              のしくみがあります。どの変数からもたどり着けないブロックを見つけて、自動で解放してくれるのです。昔からある方法の1つが
-              <em>マーク・アンド・スイープ</em>で、下のデモの最後で見ることができます。
+              のしくみがあります。どの変数からもたどり着けないブロックを見つけて、自動で解放します。昔からある方法の1つが
+              <em>マーク・アンド・スイープ</em>です。下のデモの最後で、この方法を見ることができます。
             </>
           }
         />

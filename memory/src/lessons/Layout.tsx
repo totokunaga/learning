@@ -139,14 +139,14 @@ export default function LayoutLesson() {
             en={
               <>
                 Add the line <code>name[0] = 'B';</code> to the program and run it. On Linux it usually crashes
-                with a segmentation fault. <code>"Ada"</code> sits in read-only memory, so the write fails, and the
+                with a segmentation fault. <code>"Ada"</code> is in read-only memory, so the write fails, and the
                 operating system stops the program.
               </>
             }
             ja={
               <>
                 このプログラムに <code>name[0] = 'B';</code> という1行を足して実行してみましょう。Linuxでは、たいていセグメンテーション違反で止まります。
-                <code>"Ada"</code> は読み取り専用のメモリにあるので、書き込みが失敗し、OSがプログラムを止めるのです。
+                <code>"Ada"</code> は読み取り専用のメモリにあるので、書き込みが失敗し、OSがプログラムを止めます。
               </>
             }
           />
@@ -198,15 +198,15 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                Real loaders are lazier than this one. They do not copy the whole file up front. They only record which
-                part of the file belongs at which address. The first time the program touches a page, a page fault
-                brings that page in from the file. A page of code that
-                never runs may never be read from the disk at all.
+                A real loader does not copy the whole file up front the way this demo does. It only records which part
+                of the file belongs at which address. The first time the program uses a page, a page fault happens. The
+                operating system then reads that page from the file. If a page of code never runs, the operating system
+                may never read it from the disk.
               </>
             }
             ja={
               <>
-                本物のローダは、このデモよりもなまけものです。最初にファイル全体を写したりはしません。ファイルのどの部分をどのアドレスに置くかを記録しておくだけです。プログラムがあるページに初めてさわったとき、ページフォールトが起きて、そのページがファイルから読み込まれます。一度も実行されないコードのページは、ディスクから一度も読まれないこともあります。
+                本物のローダは、このデモのように最初にファイル全体を写したりはしません。ファイルのどの部分をどのアドレスに置くかを記録しておくだけです。プログラムがあるページを初めて使うとき、ページフォールトが起きます。するとOSが、そのページをファイルから読み込みます。一度も実行されないコードのページは、OSがディスクから一度も読まないこともあります。
               </>
             }
           />

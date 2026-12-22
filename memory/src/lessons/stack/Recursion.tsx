@@ -89,7 +89,7 @@ export function Recursion() {
           guard
           label={{
             en: `The stack, with ${snap.m.frames.length} frames${crashed ? ", overflowed" : ""}`,
-            ja: `フレームが${snap.m.frames.length}個あるスタック${crashed ? "（オーバーフロー）" : ""}`,
+            ja: `フレームが${snap.m.frames.length}個あるスタック${crashed ? "。オーバーフローしています" : ""}`,
           }}
         />
       </div>
