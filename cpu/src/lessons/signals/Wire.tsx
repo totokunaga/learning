@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { BitSwitch, useTicker } from "../../components/ui";
+import { T, useT } from "../../i18n";
 
 const CELLS = 36;
 const WIRE_X0 = 104;
@@ -37,13 +38,17 @@ function Lamp({ x, on, label }: { x: number; on: boolean; label: string }) {
 }
 
 export function WireDemo() {
+  const t = useT();
   const [wire, setWire] = useState(START);
   useTicker(!settled(wire), 32, () => setWire(step));
   const received = wire.cells[CELLS - 1]!;
 
   return (
     <>
-      <svg viewBox="0 0 640 176" width="100%" role="img" aria-label={`Wire: sender ${input(wire) ? 1 : 0}, receiver ${received ? 1 : 0}`}>
+      <svg viewBox="0 0 640 176" width="100%" role="img" aria-label={t({
+          en: `Wire: sender ${input(wire) ? 1 : 0}, receiver ${received ? 1 : 0}`,
+          ja: `配線：送信側 ${input(wire) ? 1 : 0}、受信側 ${received ? 1 : 0}`,
+        })}>
         <defs>
           <filter id="sg-glow" x="-100%" y="-100%" width="300%" height="300%">
             <feGaussianBlur stdDeviation="4" result="blur" />
@@ -54,22 +59,22 @@ export function WireDemo() {
           </filter>
         </defs>
         <text x={WIRE_X0} y={TRACE_HIGH - 10} fontSize={12} fill="var(--muted)">
-          voltage along the wire
+          <T en="voltage along the wire" ja="配線にそった電圧" />
         </text>
         <line x1={WIRE_X0} x2={WIRE_X1} y1={TRACE_LOW} y2={TRACE_LOW} stroke="var(--line)" strokeDasharray="3 5" />
         <path d={tracePath(wire.cells)} fill="none" stroke="var(--accent)" strokeWidth={2.5} />
         {wire.cells.map((on, i) => (
           <rect key={i} x={WIRE_X0 + i * CELL_W} y={101} width={CELL_W + 0.5} height={8} fill={on ? "var(--accent)" : "var(--off)"} />
         ))}
-        <Lamp x={58} on={input(wire)} label="Sender" />
-        <Lamp x={582} on={received} label="Receiver" />
+        <Lamp x={58} on={input(wire)} label={t({ en: "Sender", ja: "送信側" })} />
+        <Lamp x={582} on={received} label={t({ en: "Receiver", ja: "受信側" })} />
       </svg>
       <div className="controls">
-        <BitSwitch value={wire.level} onToggle={() => setWire((w) => ({ ...w, level: !w.level }))} label="sender" />
+        <BitSwitch value={wire.level} onToggle={() => setWire((w) => ({ ...w, level: !w.level }))} label={t({ en: "sender", ja: "送信" })} />
         <button type="button" className="btn" disabled={wire.level} onClick={() => setWire((w) => ({ ...w, pulse: PULSE_TICKS }))}>
-          Send a quick pulse
+          <T en="Send a quick pulse" ja="短いパルスを送る" />
         </button>
-        <BitSwitch value={received} label="receiver" />
+        <BitSwitch value={received} label={t({ en: "receiver", ja: "受信" })} />
       </div>
     </>
   );

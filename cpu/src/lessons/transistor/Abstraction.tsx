@@ -1,6 +1,7 @@
 import { useState, type ReactElement } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BitSwitch } from "../../components/ui";
+import { T, useT, type Bi } from "../../i18n";
 
 const LINE_Y = 142;
 const GATE_X = 320;
@@ -40,7 +41,7 @@ function SymbolDevice({ on }: DeviceProps) {
       <line x1={368} x2={440} y1={LINE_Y} y2={LINE_Y} stroke="var(--muted)" strokeWidth={3} />
       <line x1={272} x2={368} y1={LINE_Y} y2={LINE_Y} stroke={on ? "var(--electron)" : "var(--off)"} strokeWidth={6} style={{ transition: "stroke .3s" }} />
       <text x={320} y={176} textAnchor="middle" fontSize={13} fill="var(--muted)">
-        gap = the oxide
+        <T en="gap = the oxide" ja="すき間 = 酸化膜" />
       </text>
     </g>
   );
@@ -78,28 +79,37 @@ function SwitchDevice({ on }: DeviceProps) {
 
 type View = {
   id: string;
-  label: string;
-  caption: string;
+  label: Bi;
+  caption: Bi;
   Device: (props: DeviceProps) => ReactElement;
 };
 
 const VIEWS: readonly View[] = [
   {
     id: "physical",
-    label: "1. Cross-section",
-    caption: "This is what is physically there: two n-type islands in p-type silicon, a thin oxide, and a gate on top.",
+    label: { en: "1. Cross-section", ja: "1. 断面図" },
+    caption: {
+      en: "This is what is physically there: two n-type islands in p-type silicon, a thin oxide, and a gate on top.",
+      ja: "実際にあるものをそのまま描いた図です。p型シリコンの中にn型の島が2つあり、その上に薄い酸化膜とゲートが載っています。",
+    },
     Device: PhysicalDevice,
   },
   {
     id: "symbol",
-    label: "2. Circuit symbol",
-    caption: "This is how engineers draw it. The gate is a plate, and the gap between the plate and the channel is the oxide layer.",
+    label: { en: "2. Circuit symbol", ja: "2. 回路記号" },
+    caption: {
+      en: "This is how engineers draw it. The gate is a plate, and the gap between the plate and the channel is the oxide layer.",
+      ja: "エンジニアはこう描きます。ゲートは1枚の板で表し、板とチャネルの間のすき間が酸化膜の層です。",
+    },
     Device: SymbolDevice,
   },
   {
     id: "switch",
-    label: "3. Just a switch",
-    caption: "This is what it does. Gate 1 closes the switch and current flows. Gate 0 opens it and current stops.",
+    label: { en: "3. Just a switch", ja: "3. ただのスイッチ" },
+    caption: {
+      en: "This is what it does. Gate 1 closes the switch and current flows. Gate 0 opens it and current stops.",
+      ja: "トランジスタがしていることは、これだけです。ゲートが1ならスイッチが閉じて電流が流れ、ゲートが0ならスイッチが開いて電流が止まります。",
+    },
     Device: SwitchDevice,
   },
 ];
@@ -139,34 +149,35 @@ function Flow({ on }: { on: boolean }) {
 }
 
 export function Abstraction() {
+  const t = useT();
   const [gate, setGate] = useState(false);
   const [index, setIndex] = useState(0);
   const view = VIEWS[index]!;
 
   return (
     <>
-      <div className="tr-pills" role="group" aria-label="Level of detail">
+      <div className="tr-pills" role="group" aria-label={t({ en: "Level of detail", ja: "図の詳しさ" })}>
         {VIEWS.map((v, i) => (
           <button key={v.id} type="button" className={i === index ? "tr-pill active" : "tr-pill"} onClick={() => setIndex(i)} aria-pressed={i === index}>
-            {v.label}
+            {t(v.label)}
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 640 220" width="100%" role="img" aria-label={`${view.label}, gate ${gate ? 1 : 0}`}>
+      <svg viewBox="0 0 640 220" width="100%" role="img" aria-label={t({ en: `${view.label.en}, gate ${gate ? 1 : 0}`, ja: `${view.label.ja}、ゲート ${gate ? 1 : 0}` })}>
         <line x1={40} x2={200} y1={LINE_Y} y2={LINE_Y} stroke="var(--muted)" strokeWidth={3} />
         <line x1={440} x2={600} y1={LINE_Y} y2={LINE_Y} stroke="var(--muted)" strokeWidth={3} />
         <circle cx={40} cy={LINE_Y} r={6} fill="var(--muted)" />
         <circle cx={600} cy={LINE_Y} r={6} fill="var(--muted)" />
         <text x={40} y={LINE_Y + 30} textAnchor="middle" fontSize={14} fill="var(--text)">
-          Source
+          <T en="Source" ja="ソース" />
         </text>
         <text x={600} y={LINE_Y + 30} textAnchor="middle" fontSize={14} fill="var(--text)">
-          Drain
+          <T en="Drain" ja="ドレイン" />
         </text>
         <line x1={GATE_X} x2={GATE_X} y1={30} y2={70} stroke={wireColor(gate)} strokeWidth={3} />
         <circle cx={GATE_X} cy={26} r={6} fill={wireColor(gate)} />
         <text x={GATE_X + 14} y={31} fontSize={14} fontWeight={700} fill={gate ? "var(--accent)" : "var(--text)"}>
-          Gate = {gate ? 1 : 0}
+          <T en="Gate" ja="ゲート" /> = {gate ? 1 : 0}
         </text>
         <AnimatePresence mode="wait">
           <motion.g key={view.id} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 1.08 }} transition={{ duration: 0.25 }}>
@@ -177,14 +188,14 @@ export function Abstraction() {
       </svg>
       <AnimatePresence mode="wait">
         <motion.p key={view.id} className="tr-caption" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-          {view.caption}
+          {t(view.caption)}
         </motion.p>
       </AnimatePresence>
       <div className="controls">
-        <BitSwitch value={gate} onToggle={() => setGate((g) => !g)} label="gate" />
-        <span className={gate ? "tr-badge on" : "tr-badge"}>{gate ? "Current flows from source to drain" : "No current"}</span>
+        <BitSwitch value={gate} onToggle={() => setGate((g) => !g)} label={t({ en: "gate", ja: "ゲート" })} />
+        <span className={gate ? "tr-badge on" : "tr-badge"}>{gate ? <T en="Current flows from source to drain" ja="ソースからドレインへ電流が流れる" /> : <T en="No current" ja="電流は流れない" />}</span>
         <button type="button" className="btn" onClick={() => setIndex((index + 1) % VIEWS.length)}>
-          {index < VIEWS.length - 1 ? "Simplify →" : "Back to the atoms ↺"}
+          {index < VIEWS.length - 1 ? <T en="Simplify →" ja="もっと簡単に →" /> : <T en="Back to the atoms ↺" ja="原子の図に戻る ↺" />}
         </button>
       </div>
     </>

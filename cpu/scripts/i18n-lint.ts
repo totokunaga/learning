@@ -5,6 +5,7 @@ import ts from "typescript";
 const ROOT = new URL("../", import.meta.url).pathname;
 const PROSE = /[a-z]{3,}/;
 const JAPANESE = /[\u3040-\u30ff\u4e00-\u9fff]/;
+const CSS_VALUE = /var\(--|color-mix\(|-gradient\(|\b\d*\.?\d+(px|rem|em|ms|s|%|deg|fr)\b/;
 const PROPER_NOUNS = new Set(["Wikimedia Commons"]);
 const isProse = (text: string) => PROSE.test(text) && !JAPANESE.test(text) && !PROPER_NOUNS.has(text.trim());
 const SENTENCE = /[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}/;
@@ -32,7 +33,8 @@ function exempt(node: ts.Node): boolean {
     if (ts.isImportDeclaration(p) || ts.isExportDeclaration(p)) return true;
     if (ts.isNewExpression(p) && p.expression.getText() === "Error") return true;
     if (ts.isCallExpression(p) && /^console\./.test(p.expression.getText())) return true;
-    if (ts.isJsxAttribute(p) && p.name.getText() === "className") return true;
+    if (ts.isJsxAttribute(p) && ["className", "style"].includes(p.name.getText())) return true;
+    if (ts.isPropertyAssignment(p) && ["file", "id", "src"].includes(nameOf(p)!)) return true;
     if (ts.isTypeNode(p)) return true;
   }
   return false;
@@ -69,7 +71,7 @@ function lint(file: string): Problem[] {
       if (en !== undefined && en === ja && isProse(en)) report(node, "untranslated-pair", en);
     }
 
-    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && branch(node) !== "en" && !exempt(node))
+    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && !CSS_VALUE.test(node.text) && branch(node) !== "en" && !exempt(node))
       report(node, branch(node) === "ja" ? "english-in-ja" : "english-sentence", node.text);
 
     ts.forEachChild(node, visit);

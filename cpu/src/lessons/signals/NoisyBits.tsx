@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import { BitSwitch, useTicker } from "../../components/ui";
+import { T, useT } from "../../i18n";
 
 const HIGH = 0.9;
 const LOW = 0.1;
@@ -36,6 +37,7 @@ function noisyWave(bits: readonly boolean[], noise: number, seed: number): numbe
 }
 
 export function NoisyBits() {
+  const t = useT();
   const [bits, setBits] = useState<readonly boolean[]>([true, false, true, true, false, false, true, false]);
   const [noise, setNoise] = useState(0.12);
   const [seed, setSeed] = useState(1);
@@ -56,14 +58,23 @@ export function NoisyBits() {
   const wrong = samples.filter((s) => !s.ok).length;
   const status =
     noise === 0
-      ? "The signal has no noise, so every bit reads correctly."
+      ? {
+          en: "The signal has no noise, so every bit reads correctly.",
+          ja: "信号にノイズがないので、すべてのビットを正しく読み取れます。",
+        }
       : wrong === 0
-        ? `All ${bits.length} bits read correctly, even though the wave is noisy.`
-        : `${wrong} of ${bits.length} bits misread. The noise pushed the voltage past a threshold.`;
+        ? {
+            en: `All ${bits.length} bits read correctly, even though the wave is noisy.`,
+            ja: `波にノイズが乗っていても、${bits.length}ビットすべてを正しく読み取れています。`,
+          }
+        : {
+            en: `${wrong} of ${bits.length} bits misread. The noise pushed the voltage past a threshold.`,
+            ja: `${bits.length}ビット中${wrong}ビットを読み間違えました。ノイズで電圧がしきい値を越えたためです。`,
+          };
 
   return (
     <>
-      <svg viewBox="0 0 640 276" width="100%" role="img" aria-label={`Noisy signal, ${wrong} bits misread`}>
+      <svg viewBox="0 0 640 276" width="100%" role="img" aria-label={t({ en: `Noisy signal, ${wrong} bits misread`, ja: `ノイズのある信号、読み間違い${wrong}ビット` })}>
         <rect x={X0} y={vy(1.12)} width={X1 - X0} height={vy(READ_HIGH) - vy(1.12)} fill="var(--accent)" opacity={0.08} />
         <rect x={X0} y={vy(READ_HIGH)} width={X1 - X0} height={vy(READ_LOW) - vy(READ_HIGH)} fill="var(--warn)" opacity={0.08} />
         <rect x={X0} y={vy(READ_LOW)} width={X1 - X0} height={vy(-0.12) - vy(READ_LOW)} fill="var(--off)" opacity={0.25} />
@@ -89,10 +100,10 @@ export function NoisyBits() {
           0.3 V
         </text>
         <text x={8} y={18} fontSize={12} fill="var(--muted)">
-          sent
+          <T en="sent" ja="送った値" />
         </text>
         <text x={8} y={268} fontSize={12} fill="var(--muted)">
-          read
+          <T en="read" ja="読んだ値" />
         </text>
         {bits.map((bit, i) => (
           <text key={i} x={X0 + (i + 0.5) * bitW} y={18} textAnchor="middle" fontSize={14} fontFamily="var(--mono)" fill="var(--muted)">
@@ -109,16 +120,18 @@ export function NoisyBits() {
           </g>
         ))}
       </svg>
-      <p className={wrong ? "sg-status bad" : "sg-status"}>{status}</p>
+      <p className={wrong ? "sg-status bad" : "sg-status"}>{t(status)}</p>
       <div className="controls">
-        <span className="sg-label">Bits to send</span>
+        <span className="sg-label">
+          <T en="Bits to send" ja="送るビット" />
+        </span>
         {bits.map((bit, i) => (
           <BitSwitch key={i} value={bit} onToggle={() => setBits(bits.map((b, j) => (j === i ? !b : b)))} />
         ))}
       </div>
       <div className="controls">
         <label className="sg-slider">
-          Noise
+          <T en="Noise" ja="ノイズ" />
           <input type="range" min={0} max={0.5} step={0.01} value={noise} onChange={(e) => setNoise(Number(e.target.value))} />
           <span className="sg-value">±{noise.toFixed(2)} V</span>
         </label>

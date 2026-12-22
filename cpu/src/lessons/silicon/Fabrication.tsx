@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTicker } from "../../components/ui";
 import { RealPhotos } from "../../components/RealPhotos";
 import type { PhotoId } from "../../photos";
+import { T, useT, type Bi } from "../../i18n";
 
 const SAND = "#d9b76e";
 const SILICON = "#8b9dc3";
@@ -112,7 +113,9 @@ function SandScene() {
           SiO₂
         </Label>
       </motion.g>
-      <Label x={482} y={250}>one silicon + two oxygen atoms</Label>
+      <Label x={482} y={250}>
+        <T en="one silicon + two oxygen atoms" ja="シリコン原子1個 + 酸素原子2個" />
+      </Label>
     </g>
   );
 }
@@ -155,10 +158,14 @@ function PurifyScene() {
           99.9999999%
         </Label>
         <Label x={515} y={152} color="var(--text)">
-          pure silicon
+          <T en="pure silicon" ja="純粋なシリコン" />
         </Label>
-        <Label x={515} y={190}>about 1 stray atom</Label>
-        <Label x={515} y={210}>in every billion</Label>
+        <Label x={515} y={190}>
+          <T en="about 1 stray atom" ja="混じり物の原子は" />
+        </Label>
+        <Label x={515} y={210}>
+          <T en="in every billion" ja="10億個に約1個" />
+        </Label>
       </motion.g>
     </g>
   );
@@ -192,22 +199,22 @@ function IngotScene() {
         transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
       />
       <Label x={470} y={24} anchor="start" color="var(--text)">
-        pulled up slowly,
+        <T en="pulled up slowly," ja="ゆっくり回しながら" />
       </Label>
       <Label x={470} y={42} anchor="start" color="var(--text)">
-        spinning
+        <T en="spinning" ja="引き上げる" />
       </Label>
       <Label x={470} y={118} anchor="start" color="var(--text)">
-        ingot: one flawless
+        <T en="ingot: one flawless" ja="インゴット：傷のない" />
       </Label>
       <Label x={470} y={136} anchor="start" color="var(--text)">
-        crystal, 30 cm wide
+        <T en="crystal, 30 cm wide" ja="1つの結晶、直径30 cm" />
       </Label>
       <Label x={470} y={236} anchor="start">
-        molten silicon
+        <T en="molten silicon" ja="溶けたシリコン" />
       </Label>
       <motion.text x={300} textAnchor="end" fontSize={14} fill="var(--muted)" initial={{ attrY: 198 }} animate={{ attrY: 42 }} transition={grow}>
-        seed crystal
+        <T en="seed crystal" ja="種結晶" />
       </motion.text>
     </g>
   );
@@ -262,25 +269,28 @@ function WaferScene() {
         <circle cx={530} cy={130} r={80} fill="url(#si-wafer)" stroke="#e0e7ff" strokeWidth={2} />
       </motion.g>
       <Label x={530} y={236} color="var(--text)">
-        a polished wafer
+        <T en="a polished wafer" ja="磨き上げたウェハ" />
       </Label>
-      <Label x={530} y={256}>30 cm across, under 1 mm thick</Label>
+      <Label x={530} y={256}>
+        <T en="30 cm across, under 1 mm thick" ja="直径30 cm、厚さ1 mm未満" />
+      </Label>
     </g>
   );
 }
 
-type Layer = { name: string; color: string; slits: readonly number[] };
+type Layer = { name: Bi; color: string; slits: readonly number[] };
 
 const LAYERS: readonly Layer[] = [
-  { name: "transistors", color: "var(--electron)", slits: [196, 256, 336, 416] },
-  { name: "insulation", color: "var(--accent-2)", slits: [176, 226, 296, 366, 436] },
-  { name: "copper wiring", color: COPPER, slits: [206, 286, 386] },
+  { name: { en: "transistors", ja: "トランジスタ" }, color: "var(--electron)", slits: [196, 256, 336, 416] },
+  { name: { en: "insulation", ja: "絶縁膜" }, color: "var(--accent-2)", slits: [176, 226, 296, 366, 436] },
+  { name: { en: "copper wiring", ja: "銅の配線" }, color: COPPER, slits: [206, 286, 386] },
 ];
 const SLIT = 26;
 const LAYER_H = 12;
 const WAFER_TOP = 232;
 
 function PrintScene() {
+  const t = useT();
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState(reduce ? LAYERS.length : 0);
   useTicker(!reduce, 1500, () => setPhase((p) => (p + 1) % (LAYERS.length + 1)));
@@ -292,11 +302,11 @@ function PrintScene() {
     <g>
       <rect x={220} y={8} width={200} height={28} rx={8} fill="var(--accent-2)" opacity={0.9} />
       <Label x={320} y={27} color={INK} weight={700}>
-        UV light
+        <T en="UV light" ja="紫外線（UV）" />
       </Label>
       <rect x={170} y={WAFER_TOP} width={300} height={30} rx={3} fill={SILICON} />
       {done.map((layer, i) => (
-        <g key={`${layer.name}-${i}`}>
+        <g key={`${layer.name.en}-${i}`}>
           {layer.slits.map((x) => (
             <motion.rect
               key={x}
@@ -327,30 +337,30 @@ function PrintScene() {
         </motion.g>
       )}
       <Label x={160} y={106} anchor="end">
-        mask
+        <T en="mask" ja="マスク" />
       </Label>
       <Label x={160} y={252} anchor="end">
-        wafer
+        <T en="wafer" ja="ウェハ" />
       </Label>
       {mask ? (
         <>
           <Label x={490} y={150} anchor="start" color="var(--text)" weight={700}>
-            Layer {phase + 1} of {LAYERS.length}
+            {t({ en: `Layer ${phase + 1} of ${LAYERS.length}`, ja: `${phase + 1}層目（全${LAYERS.length}層）` })}
           </Label>
           <Label x={490} y={170} anchor="start" color={mask.color}>
-            {mask.name}
+            {t(mask.name)}
           </Label>
         </>
       ) : (
         <>
           <Label x={490} y={150} anchor="start" color="var(--text)" weight={700}>
-            {LAYERS.length} layers done.
+            {t({ en: `${LAYERS.length} layers done.`, ja: `${LAYERS.length}層が完成。` })}
           </Label>
           <Label x={490} y={170} anchor="start">
-            Real chips use
+            <T en="Real chips use" ja="本物のチップでは" />
           </Label>
           <Label x={490} y={188} anchor="start">
-            dozens of masks.
+            <T en="dozens of masks." ja="マスクを数十枚使う" />
           </Label>
         </>
       )}
@@ -392,6 +402,7 @@ function DieArt() {
 }
 
 function DiceScene() {
+  const t = useT();
   const picked = DIES.find((d) => d.id === PICKED)!;
   const cx = picked.x + DIE / 2;
   const cy = picked.y + DIE / 2;
@@ -447,13 +458,13 @@ function DiceScene() {
       </g>
       <motion.g initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.6 }}>
         <Label x={490} y={208} color="var(--text)" weight={700}>
-          one die = one chip
+          <T en="one die = one chip" ja="ダイ1個 = チップ1個" />
         </Label>
         <Label x={490} y={228}>
-          {DIES.length} on this small wafer,
+          {t({ en: `${DIES.length} on this small wafer,`, ja: `この小さなウェハに${DIES.length}個、` })}
         </Label>
         <Label x={490} y={246}>
-          hundreds on a real one
+          <T en="hundreds on a real one" ja="本物のウェハなら数百個" />
         </Label>
       </motion.g>
     </g>
@@ -461,8 +472,14 @@ function DiceScene() {
 }
 
 const PIN_STEPS = Array.from({ length: 9 }, (_, i) => i * 20);
+const PACKAGE_NOTES: readonly Bi[] = [
+  { en: "die placed on a package", ja: "ダイをパッケージに載せる" },
+  { en: "metal lid spreads heat", ja: "金属のふたで熱を逃がす" },
+  { en: "pins connect to the board", ja: "ピンで基板とつなぐ" },
+];
 
 function PackageScene() {
+  const t = useT();
   return (
     <g>
       {PIN_STEPS.map((p) => (
@@ -485,16 +502,16 @@ function PackageScene() {
           CPU
         </text>
       </motion.g>
-      {["die placed on a package", "metal lid spreads heat", "pins connect to the board"].map((text, i) => (
-        <motion.g key={text} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + i * 0.7 }}>
+      {PACKAGE_NOTES.map((note, i) => (
+        <motion.g key={note.en} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.6 + i * 0.7 }}>
           <Label x={456} y={96 + i * 40} anchor="start" color="var(--text)">
-            {text}
+            {t(note)}
           </Label>
         </motion.g>
       ))}
       <motion.g initial={{ opacity: 0, scale: 0.5 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 2.6, type: "spring" }}>
         <Label x={110} y={146} color="var(--good)" size={18} weight={800}>
-          ✓ tested
+          <T en="✓ tested" ja="✓ 検査済み" />
         </Label>
       </motion.g>
     </g>
@@ -503,8 +520,8 @@ function PackageScene() {
 
 type FabStep = {
   id: string;
-  label: string;
-  text: string;
+  label: Bi;
+  text: Bi;
   photo: PhotoId;
   Scene: () => ReactElement;
 };
@@ -512,70 +529,92 @@ type FabStep = {
 const FAB_STEPS: readonly FabStep[] = [
   {
     id: "sand",
-    label: "Sand",
-    text: "It starts with sand. Quartz sand is silicon dioxide (SiO₂), silicon atoms bonded to oxygen atoms. Silicon is the second most common element in Earth's crust, so we won't run out.",
+    label: { en: "Sand", ja: "砂" },
+    text: {
+      en: "It starts with sand. Quartz sand is silicon dioxide (SiO₂), silicon atoms bonded to oxygen atoms. Silicon is the second most common element in Earth's crust, so we won't run out.",
+      ja: "始まりは砂です。石英の砂は二酸化ケイ素（SiO₂）、つまりシリコン原子に酸素原子が結びついたものです。シリコンは地球の地殻で2番目に多い元素なので、なくなる心配はありません。",
+    },
     photo: "quartz-sand",
     Scene: SandScene,
   },
   {
     id: "purify",
-    label: "Purify",
-    text: "The sand is melted and chemically cleaned until it is 99.9999999% pure silicon. That leaves about one stray atom in every billion.",
+    label: { en: "Purify", ja: "精製" },
+    text: {
+      en: "The sand is melted and chemically cleaned until it is 99.9999999% pure silicon. That leaves about one stray atom in every billion.",
+      ja: "砂を溶かし、化学的にきれいにして、純度99.9999999%のシリコンにします。混じり物の原子は、10億個に約1個しか残りません。",
+    },
     photo: "purified-silicon",
     Scene: PurifyScene,
   },
   {
     id: "ingot",
-    label: "Grow",
-    text: "A small seed crystal dips into the molten silicon and is pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern, and the crystal grows into one giant, flawless cylinder called an ingot.",
+    label: { en: "Grow", ja: "結晶を育てる" },
+    text: {
+      en: "A small seed crystal dips into the molten silicon and is pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern, and the crystal grows into one giant, flawless cylinder called an ingot.",
+      ja: "小さな種結晶を溶けたシリコンに浸し、回転させながらゆっくり引き上げます。溶けたシリコンの原子が同じ並び方で次々にくっつき、結晶は傷ひとつない巨大な円柱に育ちます。これをインゴットと呼びます。",
+    },
     photo: "silicon-ingot",
     Scene: IngotScene,
   },
   {
     id: "wafer",
-    label: "Slice",
-    text: "A diamond saw slices the ingot into thin discs called wafers. Each wafer is polished until it is smoother than a mirror.",
+    label: { en: "Slice", ja: "薄く切る" },
+    text: {
+      en: "A diamond saw slices the ingot into thin discs called wafers. Each wafer is polished until it is smoother than a mirror.",
+      ja: "ダイヤモンドのノコギリで、インゴットを薄い円盤に切り分けます。この円盤がウェハです。ウェハは1枚ずつ、鏡よりもなめらかになるまで磨かれます。",
+    },
     photo: "blank-wafers",
     Scene: WaferScene,
   },
   {
     id: "print",
-    label: "Print",
-    text: "Photolithography means printing with light. Light shines through a mask, a stencil of one layer of the circuit, onto a light-sensitive coating. The lit areas are etched away or filled with new material. The next layer starts with a new coating and a new mask.",
+    label: { en: "Print", ja: "焼き付ける" },
+    text: {
+      en: "Photolithography means printing with light. Light shines through a mask, a stencil of one layer of the circuit, onto a light-sensitive coating. The lit areas are etched away or filled with new material. The next layer starts with a new coating and a new mask.",
+      ja: "フォトリソグラフィとは、光で印刷することです。回路1層分の形にくり抜いた型紙を「マスク」といいます。マスクに光を通して、光に反応する膜を塗ったウェハに当てます。光が当たった部分は削り取られるか、新しい材料で埋められます。次の層は、新しい膜と新しいマスクで同じことをくり返します。",
+    },
     photo: "photomask",
     Scene: PrintScene,
   },
   {
     id: "dice",
-    label: "Dice",
-    text: "One wafer holds many copies of the chip. A saw cuts them apart, and each little square is called a die.",
+    label: { en: "Dice", ja: "切り分ける" },
+    text: {
+      en: "One wafer holds many copies of the chip. A saw cuts them apart, and each little square is called a die.",
+      ja: "1枚のウェハには、同じチップがたくさん並んでいます。ノコギリでそれらを切り離します。切り分けた小さな四角の1つ1つを「ダイ」と呼びます。",
+    },
     photo: "silicon-wafer",
     Scene: DiceScene,
   },
   {
     id: "package",
-    label: "Package",
-    text: "Each die is tested and sealed in a package with metal contacts so it can connect to a circuit board. That is the chip inside your laptop.",
+    label: { en: "Package", ja: "パッケージ" },
+    text: {
+      en: "Each die is tested and sealed in a package with metal contacts so it can connect to a circuit board. That is the chip inside your laptop.",
+      ja: "ダイを1つずつ検査し、金属の端子がついたパッケージに封じこめて、回路基板につなげるようにします。これが、ノートパソコンの中に入っているチップです。",
+    },
     photo: "cpu-delidded",
     Scene: PackageScene,
   },
 ];
 
 export function Fabrication() {
+  const t = useT();
   const [index, setIndex] = useState(0);
   const step = FAB_STEPS[index]!;
   const last = index === FAB_STEPS.length - 1;
 
   return (
     <>
-      <div className="si-pills" role="group" aria-label="Fabrication steps">
+      <div className="si-pills" role="group" aria-label={t({ en: "Fabrication steps", ja: "製造の手順" })}>
         {FAB_STEPS.map((s, i) => (
           <button key={s.id} type="button" className={i === index ? "si-pill active" : "si-pill"} onClick={() => setIndex(i)} aria-pressed={i === index}>
-            <span className="si-pill-num">{i + 1}</span> {s.label}
+            <span className="si-pill-num">{i + 1}</span> {t(s.label)}
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 640 280" width="100%" role="img" aria-label={`Step ${index + 1}: ${step.label}`}>
+      <svg viewBox="0 0 640 280" width="100%" role="img" aria-label={t({ en: `Step ${index + 1}: ${step.label.en}`, ja: `ステップ${index + 1}：${step.label.ja}` })}>
         <defs>
           <filter id="si-blur">
             <feGaussianBlur stdDeviation="8" />
@@ -589,10 +628,10 @@ export function Fabrication() {
       </svg>
       <div className="controls">
         <button type="button" className="btn" disabled={index === 0} onClick={() => setIndex(index - 1)}>
-          ← Back
+          <T en="← Back" ja="← 戻る" />
         </button>
         <button type="button" className="btn primary" onClick={() => setIndex(last ? 0 : index + 1)}>
-          {last ? "Start over" : "Next step →"}
+          {last ? <T en="Start over" ja="最初から" /> : <T en="Next step →" ja="次のステップ →" />}
         </button>
       </div>
       <AnimatePresence mode="wait">
@@ -604,8 +643,8 @@ export function Fabrication() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
         >
-          <p className="si-caption">{step.text}</p>
-          <RealPhotos ids={[step.photo]} title={{ en: `Step ${index + 1} in real life`, ja: `Step ${index + 1} in real life` }} />
+          <p className="si-caption">{t(step.text)}</p>
+          <RealPhotos ids={[step.photo]} title={{ en: `Step ${index + 1} in real life`, ja: `ステップ${index + 1}の本物を見てみよう` }} />
         </motion.div>
       </AnimatePresence>
     </>

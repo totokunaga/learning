@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { motion, useAnimationFrame, useReducedMotion } from "motion/react";
+import { T, useT } from "../../i18n";
 
 type Edge = { t: number; high: boolean };
 type ClockState = { phase: number; elapsed: number; edges: readonly Edge[]; regs: readonly boolean[] };
@@ -38,6 +39,7 @@ function wavePath(c: ClockState): string {
 }
 
 export function Clock() {
+  const t = useT();
   const reduce = useReducedMotion();
   const [clock, setClock] = useState(START);
   const [hz, setHz] = useState(1);
@@ -60,7 +62,10 @@ export function Clock() {
 
   return (
     <>
-      <svg viewBox="0 0 640 256" width="100%" role="img" aria-label={`Clock at ${hz} ticks per second, ${ticks} ticks so far`}>
+      <svg viewBox="0 0 640 256" width="100%" role="img" aria-label={t({
+          en: `Clock at ${hz} ticks per second, ${ticks} ticks so far`,
+          ja: `毎秒${hz}ティックのクロック、これまでに${ticks}ティック`,
+        })}>
         <defs>
           <filter id="sg-clock-glow" x="-100%" y="-100%" width="300%" height="300%">
             <feGaussianBlur stdDeviation="5" result="blur" />
@@ -71,7 +76,7 @@ export function Clock() {
           </filter>
         </defs>
         <text x={X0} y={18} fontSize={12} fill="var(--muted)">
-          clock signal, oldest on the left, newest on the right
+          <T en="clock signal, oldest on the left, newest on the right" ja="クロック信号（左ほど古く、右ほど新しい）" />
         </text>
         <line x1={X0} x2={X1} y1={Y_LOW} y2={Y_LOW} stroke="var(--line)" strokeDasharray="3 5" />
         <path d={wavePath(clock)} fill="none" stroke="var(--accent)" strokeWidth={3} strokeLinejoin="round" />
@@ -101,11 +106,11 @@ export function Clock() {
           animate={{ opacity: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
         >
-          tick!
+          <T en="tick!" ja="ティック！" />
         </motion.text>
 
         <text x={320} y={146} textAnchor="middle" fontSize={13} fill="var(--muted)">
-          On every tick, each storage box copies the box to its left
+          <T en="On every tick, each storage box copies the box to its left" ja="ティックのたびに、どの箱も左隣の箱の値をコピーします" />
         </text>
         {clock.regs.map((_, i) => (
           <g key={i}>
@@ -124,31 +129,41 @@ export function Clock() {
           ))}
         </motion.g>
         <text x={320} y={244} textAnchor="middle" fontSize={12} fill="var(--muted)">
-          Between ticks nothing moves, so every signal has time to arrive.
+          <T
+            en="Between ticks nothing moves, so every signal has time to arrive."
+            ja="ティックとティックの間は何も動かないので、どの信号にも届くまでの時間があります。"
+          />
         </text>
       </svg>
 
       <div className="sg-readouts">
         <div>
           <span className="sg-big">{ticks.toLocaleString("en-US")}</span>
-          <span className="sg-unit">ticks here</span>
+          <span className="sg-unit">
+            <T en="ticks here" ja="この画面でのティック数" />
+          </span>
         </div>
         <div>
           <span className="sg-big">{Math.round(clock.elapsed * REAL_HZ).toLocaleString("en-US")}</span>
-          <span className="sg-unit">ticks a 3 GHz chip would make in the same {clock.elapsed.toFixed(1)} s</span>
+          <span className="sg-unit">
+            {t({
+              en: `ticks a 3 GHz chip would make in the same ${clock.elapsed.toFixed(1)} s`,
+              ja: `同じ${clock.elapsed.toFixed(1)}秒間に3 GHzのチップが刻むティック数`,
+            })}
+          </span>
         </div>
       </div>
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => setRunning((r) => !r)}>
-          {running ? "Pause" : "Play"}
+          {running ? <T en="Pause" ja="一時停止" /> : <T en="Play" ja="再生" />}
         </button>
         <button type="button" className="btn" onClick={oneTick}>
-          One tick
+          <T en="One tick" ja="1ティック進める" />
         </button>
         <label className="sg-slider">
-          Clock speed
+          <T en="Clock speed" ja="クロックの速さ" />
           <input type="range" min={0.5} max={5} step={0.5} value={hz} onChange={(e) => setHz(Number(e.target.value))} />
-          <span className="sg-value">{hz === 1 ? "1 tick/s" : `${hz} ticks/s`}</span>
+          <span className="sg-value">{t({ en: hz === 1 ? "1 tick/s" : `${hz} ticks/s`, ja: `${hz} 回/秒` })}</span>
         </label>
       </div>
     </>

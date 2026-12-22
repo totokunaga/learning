@@ -9,6 +9,7 @@ import {
   useTransform,
   type MotionValue,
 } from "motion/react";
+import { T, useT, type Bi } from "../../i18n";
 
 const V_MAX = 1;
 const V_TH = 0.35;
@@ -18,10 +19,19 @@ const gatherOf = (v: number) => clamp01(v / V_TH);
 
 type Phase = "off" | "gathering" | "on";
 const phaseOf = (v: number): Phase => (v > V_TH + 1e-9 ? "on" : v > 0.02 ? "gathering" : "off");
-const PHASE_TEXT: Record<Phase, string> = {
-  off: "OFF. No voltage on the gate, so there is no channel. The p-type silicon blocks the path and no current flows.",
-  gathering: `Still OFF. The gate pulls a few electrons up and pushes holes away, but below the ${V_TH} V threshold there aren't enough electrons to connect the source to the drain.`,
-  on: "ON. Enough electrons collect under the gate to form a channel. Current flows from source to drain, and the bulb lights.",
+const PHASE_TEXT: Record<Phase, Bi> = {
+  off: {
+    en: "OFF. No voltage on the gate, so there is no channel. The p-type silicon blocks the path and no current flows.",
+    ja: "OFF。ゲートに電圧がないので、チャネルはありません。p型シリコンが道をふさいでいて、電流は流れません。",
+  },
+  gathering: {
+    en: `Still OFF. The gate pulls a few electrons up and pushes holes away, but below the ${V_TH} V threshold there aren't enough electrons to connect the source to the drain.`,
+    ja: `まだOFF。ゲートが電子を少し引き寄せ、正孔を押しのけています。でも、しきい値電圧の${V_TH} Vより下では、ソースとドレインをつなぐのに十分な電子が集まりません。`,
+  },
+  on: {
+    en: "ON. Enough electrons collect under the gate to form a channel. Current flows from source to drain, and the bulb lights.",
+    ja: "ON。ゲートの下に十分な電子が集まって、チャネルができました。ソースからドレインへ電流が流れ、電球が光ります。",
+  },
 };
 
 const LOOP: readonly (readonly [number, number])[] = [
@@ -96,8 +106,10 @@ function Jiggle({ x, y, i }: { x: number; y: number; i: number }) {
 }
 
 function Faucet({ open }: { open: number }) {
+  const t = useT();
+  const percent = Math.round(open * 100);
   return (
-    <svg viewBox="0 0 170 124" width={170} className="tr-faucet" role="img" aria-label={`Faucet ${Math.round(open * 100)}% open`}>
+    <svg viewBox="0 0 170 124" width={170} className="tr-faucet" role="img" aria-label={t({ en: `Faucet ${percent}% open`, ja: `蛇口の開き ${percent}%` })}>
       <rect x={0} y={34} width={104} height={16} rx={3} fill="#94a3b8" />
       <path d="M96 34 h10 a14 14 0 0 1 14 14 v22 h-16 v-20 h-8 z" fill="#94a3b8" />
       <rect x={48} y={24} width={20} height={12} rx={2} fill="#64748b" />
@@ -107,16 +119,17 @@ function Faucet({ open }: { open: number }) {
       <circle cx={58} cy={20} r={6} fill="#475569" />
       <rect x={112 - (2 + 10 * open) / 2} y={70} width={2 + 10 * open} height={50} rx={3} fill="var(--electron)" opacity={open > 0 ? 0.85 : 0} />
       <text x={2} y={80} fontSize={12} fill="var(--muted)">
-        handle = gate
+        <T en="handle = gate" ja="ハンドル = ゲート" />
       </text>
       <text x={2} y={96} fontSize={12} fill="var(--muted)">
-        water = electrons
+        <T en="water = electrons" ja="水 = 電子" />
       </text>
     </svg>
   );
 }
 
 export function CrossSection() {
+  const t = useT();
   const [volts, setVolts] = useState(0);
   const flip = useRef<{ stop: () => void } | null>(null);
   useEffect(() => () => flip.current?.stop(), []);
@@ -145,7 +158,10 @@ export function CrossSection() {
 
   return (
     <>
-      <svg viewBox="0 0 640 330" width="100%" role="img" aria-label={`MOSFET cross-section, gate at ${volts.toFixed(2)} volts, ${on ? "on" : "off"}`}>
+      <svg viewBox="0 0 640 330" width="100%" role="img" aria-label={t({
+          en: `MOSFET cross-section, gate at ${volts.toFixed(2)} volts, ${on ? "on" : "off"}`,
+          ja: `MOSFETの断面図、ゲート電圧 ${volts.toFixed(2)} V、${on ? "ON" : "OFF"}`,
+        })}>
         <defs>
           <radialGradient id="tr-bulb">
             <stop offset="0%" stopColor="#fef9c3" />
@@ -164,13 +180,13 @@ export function CrossSection() {
           +
         </text>
         <text x={232} y={68} textAnchor="middle" fontSize={12} fill="var(--muted)">
-          battery
+          <T en="battery" ja="電池" />
         </text>
         <circle cx={410} cy={34} r={34} fill="url(#tr-bulb)" opacity={channel} />
         <circle cx={410} cy={34} r={15} fill="var(--panel)" stroke="#cbd5e1" strokeWidth={2} />
         <path d="M402 38 q4 -10 8 0 q4 10 8 0" stroke={on ? "#fde047" : "#64748b"} strokeWidth={2} fill="none" />
         <text x={410} y={68} textAnchor="middle" fontSize={12} fill="var(--muted)">
-          bulb
+          <T en="bulb" ja="電球" />
         </text>
 
         <rect x={30} y={158} width={580} height={162} rx={10} fill="var(--warn)" fillOpacity={0.1} stroke="var(--warn)" strokeOpacity={0.35} />
@@ -188,7 +204,7 @@ export function CrossSection() {
           />
         ))}
         <text x={320} y={312} textAnchor="middle" fontSize={13} fill="var(--warn)">
-          p-type silicon (holes, almost no free electrons)
+          <T en="p-type silicon (holes, almost no free electrons)" ja="p型シリコン（正孔はあるが、自由電子はほとんどない）" />
         </text>
 
         <path d="M60 158 H232 V206 Q232 222 216 222 H76 Q60 222 60 206 Z" fill="var(--electron)" fillOpacity={0.22} stroke="var(--electron)" strokeOpacity={0.5} />
@@ -200,10 +216,10 @@ export function CrossSection() {
           <Jiggle key={`d${i}`} x={x} y={y} i={i + 2} />
         ))}
         <text x={146} y={240} textAnchor="middle" fontSize={14} fontWeight={700} fill="var(--electron)">
-          Source (n-type)
+          <T en="Source (n-type)" ja="ソース（n型）" />
         </text>
         <text x={494} y={240} textAnchor="middle" fontSize={14} fontWeight={700} fill="var(--electron)">
-          Drain (n-type)
+          <T en="Drain (n-type)" ja="ドレイン（n型）" />
         </text>
 
         <motion.rect x={232} y={159} width={176} height={11} fill="var(--electron)" initial={false} animate={{ opacity: channel * 0.75 }} />
@@ -219,13 +235,17 @@ export function CrossSection() {
           />
         ))}
         <motion.text x={320} y={190} textAnchor="middle" fontSize={13} fontWeight={700} fill="var(--electron)" initial={false} animate={{ opacity: on ? 1 : 0 }}>
-          channel
+          <T en="channel" ja="チャネル" />
         </motion.text>
 
         <rect x={232} y={146} width={176} height={12} fill="#e2e8f0" opacity={0.55} />
         <text x={414} y={141} fontSize={11} fill="var(--muted)">
-          <tspan x={414}>◂ oxide</tspan>
-          <tspan x={426} dy={13}>(insulator)</tspan>
+          <tspan x={414}>
+            <T en="◂ oxide" ja="◂ 酸化膜" />
+          </tspan>
+          <tspan x={426} dy={13}>
+            <T en="(insulator)" ja="（絶縁体）" />
+          </tspan>
         </text>
         <rect x={246} y={116} width={148} height={30} rx={4} fill="#64748b" />
         <rect x={246} y={116} width={148} height={30} rx={4} fill="var(--accent)" opacity={volts * 0.85} />
@@ -250,7 +270,7 @@ export function CrossSection() {
         <line x1={320} x2={320} y1={116} y2={90} stroke={volts > 0 ? "var(--accent)" : "var(--muted)"} strokeWidth={2.5} />
         <circle cx={320} cy={86} r={5} fill={volts > 0 ? "var(--accent)" : "var(--muted)"} />
         <text x={332} y={91} fontSize={14} fontWeight={700} fill="var(--text)">
-          Gate {volts.toFixed(2)} V
+          <T en="Gate" ja="ゲート" /> {volts.toFixed(2)} V
         </text>
 
         {FLOW_DOTS.map((offset) => (
@@ -261,21 +281,21 @@ export function CrossSection() {
       <div className="controls tr-controls">
         <div className="tr-dial">
           <label className="tr-slider">
-            Gate voltage
+            <T en="Gate voltage" ja="ゲート電圧" />
             <input type="range" min={0} max={V_MAX} step={0.01} value={volts} onChange={(e) => setByHand(Number(e.target.value))} />
             <span className="tr-value">{volts.toFixed(2)} V</span>
           </label>
           <div className="controls">
             <button type="button" className="btn primary" onClick={toggle}>
-              {on ? "Turn it OFF" : "Turn it ON"}
+              {on ? <T en="Turn it OFF" ja="OFFにする" /> : <T en="Turn it ON" ja="ONにする" />}
             </button>
             <span className={on ? "tr-badge on" : "tr-badge"}>{on ? "ON" : "OFF"}</span>
-            <span className="tr-note">turns on above {V_TH} V</span>
+            <span className="tr-note">{t({ en: `turns on above ${V_TH} V`, ja: `${V_TH} Vを超えるとON` })}</span>
           </div>
         </div>
         <Faucet open={channel} />
       </div>
-      <p className="tr-caption">{PHASE_TEXT[phase]}</p>
+      <p className="tr-caption">{t(PHASE_TEXT[phase])}</p>
     </>
   );
 }
