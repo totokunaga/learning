@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
 import { Callout } from "../components/ui";
+import { RealPhotos } from "../components/RealPhotos";
 import { CacheDemo } from "./memory/CacheDemo";
 import { FetchRace } from "./memory/FetchRace";
 import { Latch } from "./memory/Latch";
@@ -28,6 +29,7 @@ export default function MemoryLesson() {
           stops. That is why this kind of memory loses everything when you turn the computer off.
         </p>
       </Callout>
+      <RealPhotos ids={["core-memory-plane"]} />
 
       <h2>From one bit to a register</h2>
       <p>
@@ -37,6 +39,7 @@ export default function MemoryLesson() {
         slot inside the CPU that holds one number. A modern core has a few dozen of them.
       </p>
       <Register />
+      <RealPhotos ids={["ls273-register-chip"]} />
 
       <h2>The memory hierarchy</h2>
       <p>
@@ -54,6 +57,7 @@ export default function MemoryLesson() {
           minutes, and the book from another city takes more than a day.
         </p>
       </Callout>
+      <RealPhotos ids={["ddr5-ram-stick", "m2-ssd-flash"]} />
 
       <h2>Why caches work</h2>
       <p>
@@ -69,6 +73,7 @@ export default function MemoryLesson() {
           is full, the usual rule is to throw out whatever was used longest ago, as in the demo above.
         </p>
       </Callout>
+      <RealPhotos ids={["zen4-die-cache"]} />
     </MotionConfig>
   );
 }

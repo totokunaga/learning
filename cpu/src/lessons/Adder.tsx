@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
 import { Callout } from "../components/ui";
+import { RealPhotos } from "../components/RealPhotos";
 import { BinaryCounter } from "./adder/BinaryCounter";
 import { HalfAdder } from "./adder/HalfAdder";
 import { RippleAdder } from "./adder/RippleAdder";
@@ -25,6 +26,7 @@ export default function AdderLesson() {
           in decimal, the column fills up, so you write 0 and <em>carry</em> 1 into the next column.
         </p>
       </Callout>
+      <RealPhotos ids={["odometer-rollover"]} />
 
       <h2>Adding two bits</h2>
       <p>
@@ -42,6 +44,7 @@ export default function AdderLesson() {
         from right to left like a ripple, so this design is called a <strong>ripple-carry adder</strong>.
       </p>
       <RippleAdder />
+      <RealPhotos ids={["adder-chip-7483"]} />
       <Callout kind="fact">
         <p>
           Real CPUs add 64-bit numbers, which go up to about 18 quintillion. They use extra shortcut circuits so they

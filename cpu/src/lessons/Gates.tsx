@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
 import { Callout } from "../components/ui";
+import { RealPhotos } from "../components/RealPhotos";
 import { GatePlayground } from "./gates/GatePlayground";
 import { SwitchCircuits } from "./gates/SwitchCircuits";
 
@@ -24,6 +25,7 @@ export default function GatesLesson() {
           by side. <em>Either</em> one will do.
         </p>
       </Callout>
+      <RealPhotos ids={["zuse-z3-relays"]} />
 
       <h2>The gate family</h2>
       <p>
@@ -39,6 +41,7 @@ export default function GatesLesson() {
           A NAND takes only four transistors, so chip designers use it often.
         </p>
       </Callout>
+      <RealPhotos ids={["sn7400-nand-chip", "ls00-nand-die"]} />
       <p>
         Look at XOR. It outputs 1 exactly when the inputs <em>differ</em>. The next lesson uses that rule to add
         numbers.

@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "id": "zuse-z3-relays",
+    "src": "photos/zuse-z3-relays.jpg",
+    "width": 960,
+    "height": 879,
+    "alt": "A tall metal rack packed with rows of small blue relays and wires, part of a rebuilt Zuse Z3 computer",
+    "caption": "Part of a rebuilt Zuse Z3, a computer from 1941, before transistors existed. The blue boxes are relays, switches that an electromagnet flips, and they do the job of the transistors above.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "BBCLCD",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nachbau_Zuse-3.jpg"
+  },
+  {
+    "id": "sn7400-nand-chip",
+    "src": "photos/sn7400-nand-chip.jpg",
+    "width": 960,
+    "height": 803,
+    "alt": "A black SN7400N chip with 14 silver pins in two rows, printed with the Texas Instruments logo",
+    "caption": "A 7400 chip made by Texas Instruments in 1973. Its 14 pins connect to four NAND gates like the one in the playground, plus power and ground.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Mister rf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SN7400N.jpg"
+  },
+  {
+    "id": "ls00-nand-die",
+    "src": "photos/ls00-nand-die.jpg",
+    "width": 960,
+    "height": 835,
+    "alt": "Microscope photo of a small square silicon die with blue and gold circuit traces and dark bond wires at its edges",
+    "caption": "A microscope view of the silicon inside a 54LS00, a close relative of the 7400 that also holds four NAND gates. The die is less than 1 mm wide, and the dark threads at its edges are wires to the pins.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Mikhail Svarichevsky",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ti-54LS00-HD.jpg"
+  },
+  {
+    "id": "odometer-rollover",
+    "src": "photos/odometer-rollover.jpg",
+    "width": 600,
+    "height": 549,
+    "alt": "Three close-ups of a car odometer, showing all nines, then the number wheels mid-turn, then all zeros",
+    "caption": "A car odometer rolling over after 99,999.9 miles. Every wheel turns from 9 back to 0, the same way the counter above goes from 1111 back to 0000.",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Hellbus",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Odometer_rollover.jpg"
+  },
+  {
+    "id": "adder-chip-7483",
+    "src": "photos/adder-chip-7483.jpg",
+    "width": 960,
+    "height": 606,
+    "alt": "A black chip marked FLH 241 and 7483, soldered onto a yellow circuit board",
+    "caption": "A 7483 chip from 1973 adds two 4-bit numbers, the same job as the adder above. Two of them chained by their carry pins add 8-bit numbers.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Mister rf",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FLH241.jpg"
+  },
+  {
+    "id": "core-memory-plane",
+    "src": "photos/core-memory-plane.jpg",
+    "width": 960,
+    "height": 960,
+    "alt": "A square circuit board covered in a fine grid of wires, with tiny rings threaded where the wires cross",
+    "caption": "A core memory plane that stores 1,024 bits, one in each tiny magnetic ring. Unlike the latch, a ring keeps its bit when the power goes off.",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Konstantin Lanzet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:KL_CoreMemory.jpg"
+  },
+  {
+    "id": "ls273-register-chip",
+    "src": "photos/ls273-register-chip.jpg",
+    "width": 960,
+    "height": 720,
+    "alt": "A black LS273 chip with ten legs on each side, soldered onto a green circuit board",
+    "caption": "A 74LS273 chip holds eight flip-flops that share one clock pin. That makes it an 8-bit register in a single chip, like the one in the demo.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Raimond Spekking",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Animation_Technologies_LifeView_LR25_-_Hitachi_LS273-2523.jpg"
+  },
+  {
+    "id": "ddr5-ram-stick",
+    "src": "photos/ddr5-ram-stick.jpg",
+    "width": 960,
+    "height": 537,
+    "alt": "Two views of a green RAM stick, one showing its label and one showing a row of eight black chips",
+    "caption": "A 16 GB RAM stick, the same size as the RAM in the race. The row of eight black chips holds the data, and the gold edge plugs into the motherboard.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "ITEagle Europe - Sebastiaan Broekhoven",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"
+  },
+  {
+    "id": "m2-ssd-flash",
+    "src": "photos/m2-ssd-flash.jpg",
+    "width": 960,
+    "height": 540,
+    "alt": "The back of a long, thin black SSD board with two large square chips and gold contacts at one end",
+    "caption": "An SSD, the slowest level in the race. The two large black chips are flash memory, which keeps your files when the power is off.",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "4300streetcar",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_back_side.jpg"
+  },
+  {
+    "id": "zen4-die-cache",
+    "src": "photos/zen4-die-cache.jpg",
+    "width": 960,
+    "height": 620,
+    "alt": "Microscope photo of a rectangular blue silicon die with busy circuit blocks at the left and right edges and even stripes in the middle",
+    "caption": "The core chip of an AMD Ryzen 5 7600 under a microscope, about 10 mm wide. The cores sit along the left and right edges, and the evenly striped blocks between them are cache memory.",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "FritzchensFritz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSCx14_CCD_poly@5xBF.jpg"
+  }
+]

@@ -12,6 +12,9 @@ type Info = {
   title: string;
   missing?: string;
   imageinfo?: {
+    url: string;
+    width: number;
+    height: number;
     thumburl: string;
     thumbwidth: number;
     thumbheight: number;
@@ -35,6 +38,14 @@ async function api(params: Record<string, string>): Promise<any> {
     const data = res.ok ? await res.json() : { error: { code: String(res.status), info: res.statusText } };
     if (!data.error) return data;
     if (attempt >= 5) throw new Error(`${data.error.code}: ${data.error.info}`);
+    await Bun.sleep(3000 * attempt);
+  }
+}
+
+async function download(url: string): Promise<Response> {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, { headers: { "User-Agent": UA } });
+    if (res.status !== 429 || attempt >= 5) return res;
     await Bun.sleep(3000 * attempt);
   }
 }
@@ -93,7 +104,9 @@ async function fetchGroup(group: string) {
     }
     const ii = info.imageinfo[0]!;
     const ext = ii.mime === "image/png" ? "png" : "jpg";
-    const res = await fetch(ii.thumburl, { headers: { "User-Agent": UA } });
+    const small = ii.width <= WIDTH;
+    const size = small ? { width: ii.width, height: ii.height } : { width: ii.thumbwidth, height: ii.thumbheight };
+    const res = await download(small ? ii.url : ii.thumburl);
     if (!res.ok) {
       problems.push(`${p.id}: download failed ${res.status}`);
       continue;
@@ -103,14 +116,13 @@ async function fetchGroup(group: string) {
     metas.push({
       id: p.id,
       src: `photos/${name}`,
-      width: ii.thumbwidth,
-      height: ii.thumbheight,
+      ...size,
       alt: p.alt,
       caption: p.caption,
       ...lic,
       sourceUrl: ii.descriptionurl,
     });
-    console.log(`ok   ${p.id}  ${ii.thumbwidth}x${ii.thumbheight}  ${lic.license}  ${lic.author.slice(0, 40)}`);
+    console.log(`ok   ${p.id}  ${size.width}x${size.height}  ${lic.license}  ${lic.author.slice(0, 40)}`);
   }
   writeFileSync(join(ROOT, `src/photos/generated/${group}.json`), JSON.stringify(metas, null, 2) + "\n");
   if (problems.length) {
