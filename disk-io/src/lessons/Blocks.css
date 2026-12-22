@@ -1,0 +1,54 @@
+.bk-strip-label { color: var(--muted); font-size: .85rem; margin-bottom: 8px; }
+.bk-lbas { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 4px; }
+.bk-lba { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); border-radius: 6px; padding: 4px 0; font-family: var(--mono); font-size: .82rem; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.bk-lba:hover { border-color: var(--accent-2); color: var(--text); }
+.bk-lba.on { background: color-mix(in srgb, var(--accent) 24%, var(--panel)); border-color: var(--accent); color: var(--text); font-weight: 700; }
+
+.bk-drives { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 14px; }
+.bk-drive { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; min-width: 0; display: flex; flex-direction: column; }
+.bk-drive-title { font-weight: 800; letter-spacing: .04em; margin-bottom: 6px; }
+.stage .bk-drive svg { width: 100%; max-width: 380px; margin-inline: auto; }
+.bk-drive-note { margin: 8px 0 0; color: var(--accent); font-weight: 700; }
+.bk-drive-say { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+.bk-drive-status { margin: 6px 0 0; font-size: .9rem; min-height: 2.8em; }
+
+.bk-map { width: 100%; max-width: 380px; margin: 0 auto 8px; border-collapse: collapse; font-family: var(--mono); font-size: .82rem; }
+.bk-map th { color: var(--muted); font-weight: 600; text-align: center; padding: 2px 4px; font-family: var(--font); }
+.bk-map td { text-align: center; padding: 2px 4px; border-top: 1px solid var(--line); }
+.bk-map tr.on td { background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--text); font-weight: 700; }
+
+.bk-caption { min-height: 3em; margin: 12px 0 0; max-width: 70ch; }
+
+.bk-pickers { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 6px; }
+.bk-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.bk-pills-label { color: var(--muted); font-size: .85rem; margin-right: 4px; }
+.bk-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.bk-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.bk-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+
+.bk-sectors { display: flex; flex-direction: column; gap: 10px; margin: 6px 0 12px; }
+.bk-sector-row { opacity: .5; transition: opacity .2s; }
+.bk-sector-row.on { opacity: 1; }
+.bk-sector-label { font-size: .88rem; margin-bottom: 4px; }
+.bk-sector-row.on .bk-sector-label { font-weight: 700; }
+.stage .bk-sector-row svg { width: 100%; height: 22px; }
+.bk-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--muted); }
+.bk-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+.bk-math { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr); gap: 6px 16px; margin: 12px 0; align-items: baseline; }
+.bk-math dt { color: var(--muted); font-size: .88rem; }
+.bk-math dd { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.bk-gib { color: var(--accent-2); font-weight: 700; }
+@media (max-width: 560px) { .bk-math { grid-template-columns: 1fr; gap: 2px; } .bk-math dd { margin-bottom: 8px; } }
+
+.bk-rulers { margin-top: 8px; }
+.stage .bk-ruler { width: 100%; height: 16px; }
+.bk-ruler-label { font-size: .82rem; }
+.bk-bytes-bar { background: var(--accent); color: var(--bg); font-weight: 700; font-family: var(--mono); font-size: .82rem; text-align: center; border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; }
+
+.stage .bk-lanes { width: 100%; max-width: 560px; margin: 4px auto 0; }
+.bk-iface { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .9rem; }
+.bk-iface th, .bk-iface td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.bk-iface thead th { border-top: 0; color: var(--muted); }
+.bk-iface tbody th { color: var(--muted); font-weight: 500; }
+.bk-iface .on { background: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--text); }

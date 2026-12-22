@@ -1,0 +1,155 @@
+import { useState } from "react";
+import { motion } from "motion/react";
+import { useTicker } from "../../components/ui";
+import { T, useT } from "../../i18n";
+import { apply, emptyFs, extents, lookup, type Fs, type Op } from "./fs";
+import { look } from "./FsPanels";
+
+const BLOCKS = 24;
+const TURNS = 4;
+const START = emptyFs(BLOCKS, 4);
+const FILES = ["video.mp4", "game.zip"] as const;
+const CELL = 25;
+
+function turnOps(turn: number): Op[] {
+  return FILES.map((name) => (turn === 0 ? { kind: "save", name, blocks: 2 } : { kind: "grow", name, blocks: 2 }));
+}
+
+function run(fs: Fs, ops: readonly Op[]): Fs {
+  return ops.reduce((s, op) => {
+    const r = apply(s, op);
+    return r.ok ? r.next : s;
+  }, fs);
+}
+
+type Frame = { readonly head: number; readonly lit: boolean; readonly jump: boolean };
+
+/** The HDD head visits the file's blocks in order. Reaching a block that is not next door is a jump. */
+function headFrames(blocks: readonly number[]): readonly Frame[] {
+  return blocks.flatMap((block, i): Frame[] => {
+    const jump = i > 0 && block !== blocks[i - 1]! + 1;
+    return jump ? [{ head: block, lit: false, jump: true }, { head: block, lit: true, jump: false }] : [{ head: block, lit: true, jump: false }];
+  });
+}
+
+function Strip({ fs, lit, head }: { fs: Fs; lit: ReadonlySet<number>; head: number | null }) {
+  return (
+    <svg viewBox={`0 0 ${BLOCKS * CELL} 46`} className="fs-strip" aria-hidden>
+      {fs.bitmap.map((_, b) => (
+        <rect key={b} x={b * CELL + 1} y={14} width={CELL - 2} height={30} rx={3} fill="#0f172a" stroke="#334155" />
+      ))}
+      {fs.dir.flatMap(({ name, inode }) =>
+        fs.inodes[inode]!.blocks.map((b, part) => (
+          <motion.g key={`${name}#${part}`} initial={false} animate={{ x: b * CELL }} transition={{ type: "spring", stiffness: 140, damping: 20 }}>
+            <rect x={1} y={14} width={CELL - 2} height={30} rx={3} fill={look(name).color} opacity={lit.has(b) ? 1 : 0.45} />
+            {lit.has(b) && <rect x={1} y={14} width={CELL - 2} height={30} rx={3} fill="none" stroke="#fff" strokeWidth={2} />}
+          </motion.g>
+        )),
+      )}
+      {head !== null && (
+        <motion.path d="M-7 0 H7 L0 11 Z" fill="var(--warn)" initial={false} animate={{ x: head * CELL + CELL / 2 }} transition={{ type: "spring", stiffness: 220, damping: 22 }} />
+      )}
+    </svg>
+  );
+}
+
+export function Fragments() {
+  const t = useT();
+  const [turn, setTurn] = useState(0);
+  const [fs, setFs] = useState(START);
+  const [frame, setFrame] = useState(-1);
+  const [packed, setPacked] = useState(false);
+
+  const video = lookup(fs, "video.mp4");
+  const blocks = video?.inode.blocks ?? [];
+  const frames = headFrames(blocks);
+  const reading = frame >= 0 && frame < frames.length - 1;
+  const readDone = frames.length > 0 && frame === frames.length - 1;
+  useTicker(reading, 300, () => setFrame((f) => f + 1));
+
+  const seen = frame >= 0 ? frames.slice(0, frame + 1) : [];
+  const hddLit = new Set(seen.filter((f) => f.lit).map((f) => f.head));
+  const jumps = seen.filter((f) => f.jump).length;
+  const ssdLit = new Set(frame >= 0 ? blocks : []);
+
+  const grow = () => {
+    setFs(run(fs, turnOps(turn)));
+    setTurn(turn + 1);
+    setFrame(-1);
+    setPacked(false);
+  };
+  const defrag = () => {
+    const r = apply(fs, { kind: "defrag" });
+    if (r.ok) setFs(r.next);
+    setFrame(-1);
+    setPacked(true);
+  };
+  const reset = () => {
+    setFs(START);
+    setTurn(0);
+    setFrame(-1);
+    setPacked(false);
+  };
+
+  return (
+    <>
+      <div className="controls fs-buttons">
+        <button type="button" className="btn" disabled={turn >= TURNS || reading} onClick={grow}>
+          ⬇️ {turn === 0 ? <T en="Start both downloads" ja="2つのダウンロードを始める" /> : <T en="Download a bit more of each" ja="それぞれをもう少しダウンロード" />}
+        </button>
+        <button type="button" className="btn primary" disabled={!video || reading} onClick={() => setFrame(0)}>
+          ▶️ <T en="Read video.mp4" ja="video.mp4を読む" />
+        </button>
+        <button type="button" className="btn" disabled={!video || reading || packed} onClick={defrag}>
+          🧹 <T en="Defragment" ja="デフラグする" />
+        </button>
+        <button type="button" className="btn" disabled={reading} onClick={reset}>
+          <T en="Start over" ja="最初から" />
+        </button>
+      </div>
+      <div className="fs-frag">
+        <div className="fs-frag-row">
+          <div className="fs-frag-label">
+            <strong>HDD</strong>
+            <span>{t({ en: `head jumps: ${jumps}`, ja: `ヘッドのジャンプ: ${jumps}回` })}</span>
+          </div>
+          <Strip fs={fs} lit={hddLit} head={video ? (frame >= 0 ? frames[frame]!.head : blocks[0]!) : null} />
+        </div>
+        <div className="fs-frag-row">
+          <div className="fs-frag-label">
+            <strong>SSD</strong>
+            <span>{t({ en: "no head to move", ja: "動かすヘッドはない" })}</span>
+          </div>
+          <Strip fs={fs} lit={ssdLit} head={null} />
+        </div>
+      </div>
+      <ul className="fs-pieces">
+        {FILES.map((name) => {
+          const f = lookup(fs, name);
+          const n = f ? extents(f.inode.blocks).length : 0;
+          return (
+            <li key={name}>
+              <i style={{ background: look(name).color }} /> {look(name).icon} {name}:{" "}
+              {f ? t({ en: `${f.inode.blocks.length} blocks in ${n} ${n === 1 ? "piece" : "pieces"}`, ja: `${f.inode.blocks.length}ブロック、${n}つのかけら` }) : t({ en: "not started", ja: "まだ始まっていない" })}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="fs-caption" aria-live="polite">
+        {readDone
+          ? jumps > 0
+            ? t({
+                en: `The HDD head jumped ${jumps} times to reach the pieces of video.mp4. Each jump means moving the head and waiting for the platter to turn. The SSD has no head, so scattered pieces cost it almost nothing.`,
+                ja: `video.mp4のかけらを読むために、HDDのヘッドは${jumps}回ジャンプしました。ジャンプのたびに、ヘッドを動かし、プラッタが回ってくるのを待ちます。SSDにはヘッドがないので、かけらが散らばっていてもほとんど遅くなりません。`,
+              })
+            : t({
+                en: "video.mp4 is in one piece, so the HDD head read it straight through without jumping.",
+                ja: "video.mp4は1つにつながっているので、HDDのヘッドはジャンプせずに端から順に読みました。",
+              })
+          : turn === 0
+            ? t({ en: "Two downloads are about to save at the same time. Each one grows a little at a time.", ja: "2つのダウンロードが同時に保存を始めます。どちらも少しずつ大きくなります。" })
+            : t({ en: "The file system gives each new piece the first free blocks it finds, so the two files take turns along the disk.", ja: "ファイルシステムは、新しいかけらに最初に見つけた空きブロックをあたえます。そのため2つのファイルは、ディスクの上で交互に並びます。" })}
+      </p>
+    </>
+  );
+}

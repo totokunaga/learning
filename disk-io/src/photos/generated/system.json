@@ -1,1 +1,52 @@
-[]
+[
+  {
+    "id": "sata-connectors",
+    "src": "photos/sata-connectors.jpg",
+    "width": 960,
+    "height": 641,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Bubba73",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SATA_data_and_power_connectors.jpg"
+  },
+  {
+    "id": "sata-cables",
+    "src": "photos/sata-cables.jpg",
+    "width": 960,
+    "height": 723,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Gpkp",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SATA_cables_(2026).jpg"
+  },
+  {
+    "id": "nvme-m2-slot",
+    "src": "photos/nvme-m2-slot.jpg",
+    "width": 960,
+    "height": 787,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Michael Wolf (Webseite)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:MSI_X470_Gaming_Plus_Max_18509.jpg"
+  },
+  {
+    "id": "hdd-and-ssds",
+    "src": "photos/hdd-and-ssds.jpg",
+    "width": 752,
+    "height": 715,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "User5515",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SEAGATE_7200.9_160GB_HDD%2B2230_256GB_NVME_SSD%2BSANDISK_X400_256GB_SSD.jpg"
+  },
+  {
+    "id": "storage-racks",
+    "src": "photos/storage-racks.jpg",
+    "width": 960,
+    "height": 1183,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "ChrisDag",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1.2_Petabytes_of_Islilon_Clustered_Storage.jpg"
+  }
+]

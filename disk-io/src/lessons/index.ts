@@ -221,8 +221,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "Each scattered read costs an HDD a seek and half a turn on average, often near 10 ms. An SSD finds any page electronically in tens of microseconds and reads many chips at once. For one long file read in order, the gap is much smaller.",
-        ja: "散らばった読み出しのたびに、HDDはシークと平均半回転を待つので、10 ms 近くかかることもよくあります。SSDはどのページでも電気的に数十マイクロ秒で見つけ、何枚ものチップを同時に読みます。1つの長いファイルを順番に読むときは、その差はずっと小さくなります。",
+        en: "Each scattered read costs an HDD a seek and half a turn on average, often more than 10 ms. An SSD finds any page electronically in tens of microseconds and reads many chips at once. For one long file read in order, the gap is much smaller.",
+        ja: "散らばった読み出しのたびに、HDDはシークと平均半回転を待つので、10 ms 以上かかることもよくあります。SSDはどのページでも電気的に数十マイクロ秒で見つけ、何枚ものチップを同時に読みます。1つの長いファイルを順番に読むときは、その差はずっと小さくなります。",
       },
     },
   },
