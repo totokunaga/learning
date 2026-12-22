@@ -22,3 +22,14 @@ bun run build
 ```
 
 Lessons are registered in `src/lessons/index.ts`. Each lesson's pure logic lives in its folder under `src/lessons/`, next to its tests.
+
+## Photos
+
+Real-life reference photos come from Wikimedia Commons under free licenses, with a credit line under each one. Each lesson group lists its photos in `src/photos/manifest/<group>.ts`. To add or change a photo, edit the manifest and run:
+
+```sh
+bun run photos                                # download every manifest entry and its credit
+bun scripts/photos.ts search "quartz sand"    # find candidate files and their licenses
+```
+
+`bun run test` fails if a manifest entry was not downloaded or an image in `public/photos/` has no manifest entry.

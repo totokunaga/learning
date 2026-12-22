@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { Callout, Stage } from "../components/ui";
 import { CrossSection } from "./transistor/CrossSection";
 import { Abstraction } from "./transistor/Abstraction";
+import { RealPhotos } from "../components/RealPhotos";
 import "./Transistor.css";
 
 export default function TransistorLesson() {
@@ -50,6 +51,7 @@ export default function TransistorLesson() {
           always turned all the way on or all the way off.
         </p>
       </Callout>
+      <RealPhotos ids={["first-transistor", "discrete-transistors", "transistor-die"]} />
 
       <h2>From picture to switch</h2>
       <p>

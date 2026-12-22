@@ -93,7 +93,7 @@ article p { max-width: 70ch; }
 .photo-frame { display: block; padding: 0; border: 0; background: var(--panel-2); cursor: zoom-in; aspect-ratio: 4 / 3; overflow: hidden; }
 .photo-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .photo figcaption { padding: 10px 12px 12px; font-size: .88rem; color: var(--text); display: flex; flex-direction: column; gap: 4px; }
-.photo-credit { font-size: .72rem; color: var(--muted); }
+.photo-credit { font-size: .72rem; color: var(--muted); overflow-wrap: anywhere; }
 .photo-credit a { color: var(--muted); }
 .lightbox { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / .82); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
 .lightbox figure { margin: 0; max-width: min(960px, 100%); cursor: default; background: var(--panel); border-radius: var(--radius); overflow: hidden; }

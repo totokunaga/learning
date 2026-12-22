@@ -3,6 +3,7 @@ import { Callout, Stage } from "../components/ui";
 import { NoisyBits } from "./signals/NoisyBits";
 import { WireDemo } from "./signals/Wire";
 import { Clock } from "./signals/Clock";
+import { RealPhotos } from "../components/RealPhotos";
 import "./Signals.css";
 
 export default function SignalsLesson() {
@@ -34,6 +35,7 @@ export default function SignalsLesson() {
           to answer one question, high or low, and a little noise doesn't change the answer.
         </p>
       </Callout>
+      <RealPhotos ids={["oscilloscope-square-wave"]} />
 
       <h2>Signals take time to travel</h2>
       <p>
@@ -63,6 +65,7 @@ export default function SignalsLesson() {
         Clock speed is measured in hertz (Hz), meaning ticks per second. One gigahertz (GHz) is a billion ticks per
         second, so a 3 GHz CPU ticks 3,000,000,000 times every second.
       </p>
+      <RealPhotos ids={["crystal-oscillator"]} />
       <Callout kind="fact">
         <p>
           At 3 GHz, one tick lasts a third of a nanosecond. In that time, light travels only about 10 cm, about the width

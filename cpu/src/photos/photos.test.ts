@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -24,5 +24,11 @@ describe("photos", () => {
 
   it("ids are unique across lesson groups", () => {
     expect(new Set(specs.map((s) => s.id)).size).toBe(specs.length);
+  });
+
+  it("every image in public/photos belongs to a manifest entry", () => {
+    const used = new Set([...PHOTOS.values()].map((p) => p.src.replace(/^photos\//, "")));
+    const orphans = readdirSync(join(publicDir, "photos")).filter((f) => !used.has(f));
+    expect(orphans).toEqual([]);
   });
 });

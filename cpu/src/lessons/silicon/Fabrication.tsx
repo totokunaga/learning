@@ -1,6 +1,8 @@
 import { useState, type ReactElement, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useTicker } from "../../components/ui";
+import { RealPhotos } from "../../components/RealPhotos";
+import type { PhotoId } from "../../photos";
 
 const SAND = "#d9b76e";
 const SILICON = "#8b9dc3";
@@ -503,6 +505,7 @@ type FabStep = {
   id: string;
   label: string;
   text: string;
+  photo: PhotoId;
   Scene: () => ReactElement;
 };
 
@@ -511,42 +514,49 @@ const FAB_STEPS: readonly FabStep[] = [
     id: "sand",
     label: "Sand",
     text: "It starts with sand. Quartz sand is silicon dioxide (SiO₂), silicon atoms bonded to oxygen atoms. Silicon is the second most common element in Earth's crust, so we won't run out.",
+    photo: "quartz-sand",
     Scene: SandScene,
   },
   {
     id: "purify",
     label: "Purify",
     text: "The sand is melted and chemically cleaned until it is 99.9999999% pure silicon. That leaves about one stray atom in every billion.",
+    photo: "purified-silicon",
     Scene: PurifyScene,
   },
   {
     id: "ingot",
     label: "Grow",
     text: "A small seed crystal dips into the molten silicon and is pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern, and the crystal grows into one giant, flawless cylinder called an ingot.",
+    photo: "silicon-ingot",
     Scene: IngotScene,
   },
   {
     id: "wafer",
     label: "Slice",
     text: "A diamond saw slices the ingot into thin discs called wafers. Each wafer is polished until it is smoother than a mirror.",
+    photo: "blank-wafers",
     Scene: WaferScene,
   },
   {
     id: "print",
     label: "Print",
     text: "Photolithography means printing with light. Light shines through a mask, a stencil of one layer of the circuit, onto a light-sensitive coating. The lit areas are etched away or filled with new material. The next layer starts with a new coating and a new mask.",
+    photo: "photomask",
     Scene: PrintScene,
   },
   {
     id: "dice",
     label: "Dice",
     text: "One wafer holds many copies of the chip. A saw cuts them apart, and each little square is called a die.",
+    photo: "silicon-wafer",
     Scene: DiceScene,
   },
   {
     id: "package",
     label: "Package",
     text: "Each die is tested and sealed in a package with metal contacts so it can connect to a circuit board. That is the chip inside your laptop.",
+    photo: "cpu-delidded",
     Scene: PackageScene,
   },
 ];
@@ -577,18 +587,6 @@ export function Fabrication() {
           </motion.g>
         </AnimatePresence>
       </svg>
-      <AnimatePresence mode="wait">
-        <motion.p
-          key={step.id}
-          className="si-caption"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2 }}
-        >
-          {step.text}
-        </motion.p>
-      </AnimatePresence>
       <div className="controls">
         <button type="button" className="btn" disabled={index === 0} onClick={() => setIndex(index - 1)}>
           ← Back
@@ -597,6 +595,19 @@ export function Fabrication() {
           {last ? "Start over" : "Next step →"}
         </button>
       </div>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={step.id}
+          className="si-step"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+        >
+          <p className="si-caption">{step.text}</p>
+          <RealPhotos ids={[step.photo]} title={`Step ${index + 1} in real life`} />
+        </motion.div>
+      </AnimatePresence>
     </>
   );
 }

@@ -20,13 +20,13 @@ export default function SiliconLesson() {
       <Stage title="From beach to chip in 7 steps" hint="Click a step, or press Next to walk through the factory.">
         <Fabrication />
       </Stage>
-      <RealPhotos ids={["silicon-wafer"]} />
       <Callout kind="fact">
         <p>
           Chip factories are kept far cleaner than a hospital operating room. One speck of dust is wider than thousands of
           transistors, so a single speck landing on a wafer can ruin a chip.
         </p>
       </Callout>
+      <RealPhotos ids={["cleanroom"]} />
 
       <h2>Inside the crystal</h2>
       <p>
@@ -59,6 +59,7 @@ export default function SiliconLesson() {
           seat moves one place the other way. Nobody walks the whole row, yet the gap travels from one end to the other.
         </p>
       </Callout>
+      <RealPhotos ids={["silicon-crystal", "phosphorus", "boron"]} />
       <p>
         Transistors, the switches in the next lesson, are built by placing n-type and p-type regions right next to each
         other.
@@ -73,6 +74,9 @@ export default function SiliconLesson() {
       <Stage title="Zoom into a hair" hint="Drag the slider, or press Dive in.">
         <ScaleZoom />
       </Stage>
+      <div className="si-scale-photos">
+        <RealPhotos ids={["hair-sem", "red-blood-cells", "e-coli", "coronavirus"]} title="Under the microscope" />
+      </div>
       <Callout kind="fact">
         <p>
           A modern laptop chip holds tens of billions of transistors. If you counted 20 billion of them at one per

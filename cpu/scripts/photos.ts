@@ -28,6 +28,9 @@ const stripHtml = (s: string) =>
   s
     .replace(/<span[^>]*display:\s*none[^>]*>.*?<\/span>/gis, "")
     .replace(/<[^>]*>/g, "")
+    .replace(/&(amp|quot|#39|apos|lt|gt|nbsp);/g, (_, e: string) =>
+      ({ amp: "&", quot: '"', "#39": "'", apos: "'", lt: "<", gt: ">", nbsp: " " })[e]!,
+    )
     .replace(/\s+/g, " ")
     .trim();
 
