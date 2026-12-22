@@ -47,7 +47,7 @@ export function TrapLight() {
           {t({ en: `Core, n = ${CORE_N}`, ja: `コア n = ${CORE_N}` })}
         </text>
         <text x={END - 8} y={MID - CLAD - 20} textAnchor="end" className="fb-label">
-          {t({ en: "Plastic coating", ja: "樹脂の被覆" })}
+          {t({ en: "Plastic coating", ja: "プラスチックの膜" })}
         </text>
         <rect x={6} y={MID - 18} width={START - 6} height={36} rx={6} className="fb-laser" />
         <text x={(START + 6) / 2} y={MID + 5} textAnchor="middle" className="fb-laser-text">
@@ -108,13 +108,13 @@ export function TrapLight() {
       <div className="fb-readout">
         <div>
           <span>
-            <T en="Steepest angle that stays in" ja="とどまれる最大の角度" />
+            <T en="Steepest angle that stays inside" ja="閉じこめられる最大の角度" />
           </span>
           <b className="mono">{LIMIT.toFixed(1)}°</b>
         </div>
         <div className={trapped ? "good" : "bad"}>
           <span>
-            <T en="Light left at the right edge" ja="右はしに残る光" />
+            <T en="Light that reaches the right end" ja="右はしまで届く光" />
           </span>
           <b className="mono">{end >= 0.995 ? "100" : end < 0.001 ? "0" : (end * 100).toFixed(1)}%</b>
         </div>

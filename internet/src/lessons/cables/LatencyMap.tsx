@@ -143,7 +143,7 @@ export function LatencyMap() {
         <div className="fb-race-row">
           <span className="fb-swatch air" />
           <span>
-            <T en="Light in a vacuum, for comparison" ja="くらべるための、真空中の光" />
+            <T en="Light in a vacuum, for comparison" ja="（参考）真空中の光" />
           </span>
           <b className="mono">{num(Math.min(ms, vacuumMs), 1)} / {num(vacuumMs, 1)} ms</b>
         </div>
@@ -158,15 +158,15 @@ export function LatencyMap() {
             setRunning(true);
           }}
         >
-          {t(ms > 0 ? { en: "Race again", ja: "もう一度走らせる" } : { en: "Send a pulse", ja: "光を送る" })}
+          {t(ms > 0 ? { en: "Send again", ja: "もう一度送る" } : { en: "Send a pulse", ja: "光を送る" })}
         </button>
         <span className="fb-slow">
-          <T en="Slowed down 40 times." ja="40倍ゆっくり見せています。" />
+          <T en="Shown 40 times slower than real." ja="実際の40分の1の速さで見せています。" />
         </span>
       </div>
       <p className="fb-map-sum" aria-live="polite">
         {t({
-          en: `The shortest path over the Earth is ${num(km)} km. Light in fiber needs at least ${num(fiberMs)} ms one way and ${num(fiberMs * 2)} ms for a round trip.`,
+          en: `The shortest path over the Earth's surface is ${num(km)} km. Light in fiber needs at least ${num(fiberMs)} ms one way and ${num(fiberMs * 2)} ms for a round trip.`,
           ja: `地球の表面での最短距離は${num(km)}kmです。光ファイバーの中の光は、片道で少なくとも${num(fiberMs)}ms、往復で${num(fiberMs * 2)}msかかります。`,
         })}
       </p>

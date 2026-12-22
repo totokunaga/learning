@@ -26,9 +26,9 @@ export function DistanceNoise() {
     ? { en: "The signal is too weak even for BPSK. The phone loses the connection.", ja: "BPSKでも足りないほど信号が弱く、スマホの接続は切れてしまいます。" }
     : forced && forced !== auto
       ? requiredSnrDb(forced) > snr
-        ? { en: `Too much noise for ${NAME[forced]}. The radios would drop back to ${NAME[auto]}.`, ja: `${NAME[forced]}には雑音が多すぎます。無線機なら${NAME[auto]}に下げるところです。` }
+        ? { en: `There is too much noise for ${NAME[forced]}. Left to choose, the radios would drop back to ${NAME[auto]}.`, ja: `${NAME[forced]}には雑音が多すぎます。無線機にまかせれば、${NAME[auto]}に切りかえます。` }
         : { en: `${NAME[forced]} works here, but ${NAME[auto]} would carry more bits.`, ja: `ここでは${NAME[forced]}も使えますが、${NAME[auto]}ならもっと多くのビットを運べます。` }
-      : { en: `The radios picked ${NAME[auto]}. It carries ${bitsPerSymbol(auto)} bits in every symbol.`, ja: `無線機は${NAME[auto]}を選びました。1回の変化で${bitsPerSymbol(auto)}ビットを運びます。` };
+      : { en: `The radios picked ${NAME[auto]}. It carries ${bitsPerSymbol(auto)} ${bitsPerSymbol(auto) === 1 ? "bit" : "bits"} per symbol.`, ja: `無線機は${NAME[auto]}を選びました。シンボル1つで${bitsPerSymbol(auto)}ビットを運びます。` };
 
   return (
     <div className="wf-noise">
@@ -94,8 +94,8 @@ export function DistanceNoise() {
           </svg>
           <figcaption>
             {t({
-              en: `${wrong} of ${COUNT} symbols landed nearer a wrong point.`,
-              ja: `${COUNT}個のうち${wrong}個のシンボルが、まちがった点の近くに着きました。`,
+              en: `${wrong} of ${COUNT} symbols landed closer to a wrong point than to the right one.`,
+              ja: `${COUNT}個のシンボルのうち${wrong}個が、本来とちがう点の近くに届きました。`,
             })}
           </figcaption>
         </figure>
@@ -106,7 +106,7 @@ export function DistanceNoise() {
               <T en="Code" ja="方式" />
             </span>
             <span>
-              <T en="Bits per symbol" ja="1回のビット数" />
+              <T en="Bits per symbol" ja="1シンボルのビット数" />
             </span>
             <span>
               <T en="Needs" ja="必要な強さ" />

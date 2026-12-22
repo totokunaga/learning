@@ -122,7 +122,7 @@ export function BitsOnWave() {
       <p className="wf-rule">
         {t({
           en: `At ${band} GHz the wave goes up and down ${PER_SECOND[band].en} times a second. In the air, one wave is ${lambda.toFixed(1)} cm long.`,
-          ja: `${band} GHzでは、波が1秒に${PER_SECOND[band].ja}回上下します。空気中での波1つの長さは${lambda.toFixed(1)}cmです。`,
+          ja: `${band}GHzでは、波が1秒に${PER_SECOND[band].ja}回上下します。空気中での波1つの長さは${lambda.toFixed(1)}cmです。`,
         })}
       </p>
     </div>

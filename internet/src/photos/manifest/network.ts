@@ -10,7 +10,7 @@ export const photos = [
     },
     caption: {
       en: "The front panel of the first Interface Message Processor, built by BBN. At UCLA in 1969 it sent the ARPANET's first packets.",
-      ja: "BBN社が作った最初のIMP（インターフェース・メッセージ・プロセッサ）の前面パネルです。1969年にUCLAで、ARPANETの最初のパケットを送りました。",
+      ja: "BBN社がつくった最初のIMP（インターフェース・メッセージ・プロセッサ）の前面パネルです。このIMPは1969年にUCLAで、ARPANETの最初のパケットを送りました。",
     },
   },
   {
@@ -27,11 +27,11 @@ export const photos = [
     file: "File:ELECOM WRC-300FEBK WPS WiFi router.jpg",
     alt: {
       en: "Back of a black home Wi-Fi router with four numbered ports and a blue WAN port",
-      ja: "黒い家庭用Wi-Fiルーターの背面。番号つきの4つの差しこみ口と青いWAN端子がある",
+      ja: "黒い家庭用Wi-Fiルーターの背面。番号つきの4つのポートと、青いWANポートがある",
     },
     caption: {
       en: "The back of a home Wi-Fi router. The blue WAN port connects to the internet provider. The four numbered ports take copper Ethernet cables.",
-      ja: "家庭用Wi-Fiルーターの背面です。青いWAN端子がプロバイダにつながります。番号つきの4つの差しこみ口には、銅線のイーサネットケーブルをさします。",
+      ja: "家庭用Wi-Fiルーターの背面です。青いWANポートは、プロバイダにつながります。番号つきの4つのポートには、銅線のイーサネットケーブルをさします。",
     },
   },
   {
@@ -40,7 +40,7 @@ export const photos = [
     alt: { en: "Red laser light glowing along a looped optical fiber in the dark", ja: "暗い中で、輪になった光ファイバーにそって赤いレーザー光が光っている" },
     caption: {
       en: "Red laser light sent into an optical fiber follows the loop instead of going straight. A little light scatters out of this short cable, so you can see it glow. Long-distance links use infrared light.",
-      ja: "光ファイバーに入れた赤いレーザー光は、まっすぐ進まずに輪にそって曲がります。この短いケーブルでは光が少し外にもれるので、光って見えます。長距離の通信には赤外線を使います。",
+      ja: "光ファイバーに入れた赤いレーザー光は、まっすぐ進まずに輪にそって曲がります。この短いケーブルからは光が少し外にもれるので、ケーブルが赤く光って見えます。長距離の通信には赤外線を使います。",
     },
   },
   {
@@ -51,7 +51,7 @@ export const photos = [
       ja: "切り開いた光ファイバーケーブル。赤と緑の管から細い色つきのファイバーが出ている",
     },
     caption: {
-      en: "An optical cable made for burying in the ground, cut open. The red and green tubes each hold 12 glass fibers, the thin colored threads. The white tubes are empty filler.",
+      en: "A fiber cable made to be buried underground, cut open. The red and green tubes each hold 12 glass fibers, which are the thin colored threads. The white tubes are empty filler.",
       ja: "地中にうめるための光ケーブルを切り開いたものです。赤と緑の管には、それぞれ12本のガラスのファイバー（細い色つきの糸）が入っています。白い管は中身のないつめものです。",
     },
   },
@@ -64,7 +64,7 @@ export const photos = [
     },
     caption: {
       en: "The cut end of a Cat6 Ethernet cable, above a ruler in millimeters. Eight copper wires, twisted in four pairs, carry the bits as changes in voltage.",
-      ja: "Cat6というイーサネットケーブルの切り口です。下の目盛りはミリメートルです。4組によった8本の銅線が、電圧の変化でビットを運びます。",
+      ja: "Cat6というイーサネットケーブルの切り口です。下の目盛りはミリメートルです。2本ずつより合わせて4組にした8本の銅線が、電圧の変化でビットを運びます。",
     },
   },
   {
@@ -72,11 +72,11 @@ export const photos = [
     file: "File:Cisco Advanced Gateway Server (AGS) router (1986) - Computer History Museum.jpg",
     alt: {
       en: "An open 1986 Cisco router with circuit boards and ribbon cables, in a museum case",
-      ja: "博物館に展示された1986年のCiscoのルーター。回路基板と平たいケーブルが見える",
+      ja: "博物館に展示された1986年のCiscoのルーター。回路基板と平たいリボンケーブルが見える",
     },
     caption: {
-      en: "The Advanced Gateway Server, a Cisco router from 1986, at the Computer History Museum.",
-      ja: "1986年のCiscoのルーター、AGS（アドバンスト・ゲートウェイ・サーバー）です。コンピューター歴史博物館の展示です。",
+      en: "The Advanced Gateway Server, a Cisco router from 1986, on display at the Computer History Museum.",
+      ja: "コンピューター歴史博物館に展示されている、1986年のCiscoのルーター「AGS（アドバンスト・ゲートウェイ・サーバー）」です。",
     },
   },
   {
@@ -88,7 +88,7 @@ export const photos = [
     },
     caption: {
       en: "A Cisco ASR 9006, a router built for internet providers. The yellow cables plugged into it are optical fibers.",
-      ja: "インターネットプロバイダ向けのルーター、Cisco ASR 9006です。ささっている黄色いケーブルは光ファイバーです。",
+      ja: "プロバイダ向けにつくられたルーター、Cisco ASR 9006です。ささっている黄色いケーブルは光ファイバーです。",
     },
     credit: "Redfox hq",
   },

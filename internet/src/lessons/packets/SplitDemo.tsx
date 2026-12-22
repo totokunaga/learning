@@ -67,19 +67,19 @@ export function SplitDemo() {
 
   const status = !arrived
     ? t({
-        en: `The server cuts ${num(bytes)} bytes into ${sent.length} packets of at most ${num(MSS)} bytes of data each.`,
-        ja: `サーバーは${num(bytes)}バイトを、データが最大${num(MSS)}バイトずつの${sent.length}個のパケットに分けます。`,
+        en: `The server cuts ${num(bytes)} bytes into ${sent.length} packets, each with at most ${num(MSS)} bytes of data.`,
+        ja: `サーバーは${num(bytes)}バイトを${sent.length}個のパケットに分けます。1個に入るデータは最大${num(MSS)}バイトです。`,
       })
     : !done
-      ? t({ en: `${arrived} of ${sent.length} packets have reached the phone.`, ja: `${sent.length}個のうち${arrived}個がスマホに届きました。` })
+      ? t({ en: `The phone has ${arrived} of the ${sent.length} packets.`, ja: `${sent.length}個のうち${arrived}個がスマホに届きました。` })
       : sorted && isWhole(shown, bytes)
         ? t({
-            en: "Sorted by sequence number, every byte is back in its place.",
-            ja: "シーケンス番号の順に並べると、すべてのバイトが元の場所にもどりました。",
+            en: "The phone sorted the packets by sequence number, and every byte is back in its place.",
+            ja: "シーケンス番号の順に並べ直すと、すべてのバイトが元の位置にもどりました。",
           })
         : t({
-            en: `All ${sent.length} arrived, in the order ${order.map((s) => s.n).join(", ")}. The picture is scrambled.`,
-            ja: `${sent.length}個すべて届きましたが、順番は ${order.map((s) => s.n).join("、")} です。絵がバラバラです。`,
+            en: `All ${sent.length} packets arrived, in the order ${order.map((s) => s.n).join(", ")}. The picture is scrambled.`,
+            ja: `${sent.length}個すべて届きましたが、順番は ${order.map((s) => s.n).join("、")} で、絵がばらばらです。`,
           });
 
   return (
@@ -87,9 +87,7 @@ export function SplitDemo() {
       <label className="pk-slider">
         <span>
           <T en="File size" ja="ファイルの大きさ" />
-          <b className="mono">
-            {num(bytes)} <T en="bytes" ja="バイト" /> = {sent.length} <T en="packets" ja="個のパケット" />
-          </b>
+          <b className="mono">{t({ en: `${num(bytes)} bytes = ${sent.length} packets`, ja: `${num(bytes)}バイト = ${sent.length}個のパケット` })}</b>
         </span>
         <input
           type="range"
@@ -160,7 +158,7 @@ export function SplitDemo() {
           <T en="Send through the network" ja="ネットワークに送る" />
         </button>
         <button type="button" className="btn" disabled={!done || sorted} onClick={() => setSorted(true)}>
-          <T en="Sort by sequence number" ja="シーケンス番号で並べる" />
+          <T en="Sort by sequence number" ja="シーケンス番号順に並べる" />
         </button>
         <button type="button" className="btn" disabled={arrived === 0} onClick={() => restart(seed + 1)}>
           <T en="Try a new mix" ja="別の順番で試す" />

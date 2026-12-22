@@ -101,7 +101,7 @@ export function Traceroute() {
             <span className={p.rttMs > 50 ? "rt-term-ms far" : "rt-term-ms"}>{ms(p.rttMs)} ms</span>
             <span className="rt-term-name">
               {t(NODE_NAME[p.from])}
-              {p.reachedServer ? t({ en: ", the server answers", ja: "、サーバーが返事" }) : t({ en: ", time exceeded", ja: "、時間切れ" })}
+              {p.reachedServer ? t({ en: ", destination reached", ja: "、宛先に到着" }) : t({ en: ", time exceeded", ja: "、時間切れ" })}
             </span>
           </motion.div>
         ))}

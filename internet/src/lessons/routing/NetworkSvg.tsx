@@ -10,11 +10,26 @@ export const NODE_NAME: Record<NodeId, Bi> = {
   ispB: { en: "Provider 2", ja: "プロバイダ2" },
   ispC: { en: "Provider 3", ja: "プロバイダ3" },
   ix: { en: "Exchange", ja: "相互接続点" },
-  bbN: { en: "Backbone 1", ja: "基幹1" },
-  bbS: { en: "Backbone 2", ja: "基幹2" },
+  bbN: { en: "Backbone 1", ja: "基幹網1" },
+  bbS: { en: "Backbone 2", ja: "基幹網2" },
   dc: { en: "Data center", ja: "データセンター" },
   server: { en: "Server", ja: "サーバー" },
   dns: { en: "DNS resolver", ja: "DNSリゾルバー" },
+};
+
+/** Each node's name inside a sentence. English needs "the" before the names that are not numbered. */
+export const NODE_REF: Record<NodeId, Bi> = {
+  phone: { en: "the phone", ja: NODE_NAME.phone.ja },
+  home: { en: "the home router", ja: NODE_NAME.home.ja },
+  ispA: { en: "Provider 1", ja: NODE_NAME.ispA.ja },
+  ispB: { en: "Provider 2", ja: NODE_NAME.ispB.ja },
+  ispC: { en: "Provider 3", ja: NODE_NAME.ispC.ja },
+  ix: { en: "the exchange", ja: NODE_NAME.ix.ja },
+  bbN: { en: "Backbone 1", ja: NODE_NAME.bbN.ja },
+  bbS: { en: "Backbone 2", ja: NODE_NAME.bbS.ja },
+  dc: { en: "the data center", ja: NODE_NAME.dc.ja },
+  server: { en: "the server", ja: NODE_NAME.server.ja },
+  dns: { en: "the DNS resolver", ja: NODE_NAME.dns.ja },
 };
 
 /** Links to a phone or server cannot be broken in the demo. */
@@ -106,7 +121,7 @@ export function NetworkSvg({
                 role="button"
                 tabIndex={0}
                 aria-label={t({
-                  en: `${isBroken ? "Repair" : "Break"} the link from ${NODE_NAME[link.a].en} to ${NODE_NAME[link.b].en}`,
+                  en: `${isBroken ? "Repair" : "Break"} the link from ${NODE_REF[link.a].en} to ${NODE_REF[link.b].en}`,
                   ja: `${NODE_NAME[link.a].ja}と${NODE_NAME[link.b].ja}の間の線を${isBroken ? "直す" : "切る"}`,
                 })}
                 onClick={() => onToggle(k)}

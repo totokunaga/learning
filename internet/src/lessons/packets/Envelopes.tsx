@@ -8,8 +8,8 @@ const LAYER_TEXT: Record<LayerId, { name: Bi; header: Bi; trailer?: Bi; job: Bi 
     name: { en: "HTTP request", ja: "HTTPリクエスト" },
     header: { en: "HTTP request", ja: "HTTPリクエスト" },
     job: {
-      en: "The request itself. Only the server reads it, and it answers with the page.",
-      ja: "リクエストそのものです。読むのはサーバーだけで、サーバーはページを返します。",
+      en: "The request itself. Only the server reads it, and the server answers with the page.",
+      ja: "リクエストそのものです。読むのはサーバーだけで、サーバーは返事としてページを送ります。",
     },
   },
   tls: {
@@ -25,8 +25,8 @@ const LAYER_TEXT: Record<LayerId, { name: Bi; header: Bi; trailer?: Bi; job: Bi 
     name: { en: "TCP", ja: "TCP" },
     header: { en: "TCP header", ja: "TCPヘッダー" },
     job: {
-      en: "Port numbers pick the program at each end. Port 443 is the server's door for HTTPS. The phone picked 51234 for this connection.",
-      ja: "ポート番号は、両はしでどのプログラムに渡すかを決めます。443はサーバーのHTTPSの入り口です。51234は、スマホがこの通信のために選んだ番号です。",
+      en: "Port numbers say which program at each end gets the data. The server takes HTTPS on port 443. The phone picked port 51234 for this connection.",
+      ja: "ポート番号は、両はしのどのプログラムにデータをわたすかを表します。サーバーは、HTTPSを443番ポートで受けつけます。51234は、スマホがこの通信のために選んだ番号です。",
     },
   },
   ip: {
@@ -42,8 +42,8 @@ const LAYER_TEXT: Record<LayerId, { name: Bi; header: Bi; trailer?: Bi; job: Bi 
     header: { en: "Wi-Fi header", ja: "Wi-Fiヘッダー" },
     trailer: { en: "Check", ja: "チェック" },
     job: {
-      en: "Hardware addresses of the phone and the router. This label covers only the hop through the air. The router throws it away and writes a new one.",
-      ja: "スマホとルーターのハードウェアアドレスです。このラベルが使われるのは、空気を通る1区間だけです。ルーターはこれを捨てて、新しいラベルをつけ直します。",
+      en: "The hardware addresses of the phone and the router, called MAC addresses. This label covers only the hop through the air. The router throws it away and writes a new one.",
+      ja: "スマホとルーターのハードウェアアドレス（MACアドレス）です。このラベルが使われるのは、電波で飛ぶ最初の1区間だけです。ルーターはこのラベルを捨てて、新しいラベルをつけ直します。",
     },
   },
 };
@@ -53,17 +53,17 @@ const FIELD_NAME: Record<FieldKey, Bi> = {
   path: { en: "Path", ja: "パス" },
   host: { en: "Host", ja: "ホスト名" },
   tlsType: { en: "Content type (23 = app data)", ja: "種類（23 = アプリのデータ）" },
-  tlsLength: { en: "Length of the locked data", ja: "暗号化したデータの長さ" },
+  tlsLength: { en: "Length of the encrypted data", ja: "暗号化したデータの長さ" },
   tlsTag: { en: "Tamper check", ja: "改ざんチェック" },
-  srcPort: { en: "Source port (the browser)", ja: "送り元ポート（ブラウザ）" },
-  dstPort: { en: "Destination port (HTTPS)", ja: "行き先ポート（HTTPS）" },
-  srcIp: { en: "Source IP address (phone)", ja: "送り元IPアドレス（スマホ）" },
-  dstIp: { en: "Destination IP address (server)", ja: "行き先IPアドレス（サーバー）" },
-  ttl: { en: "TTL (hops it may still make)", ja: "TTL（あと何回中継できるか）" },
+  srcPort: { en: "Source port (the browser)", ja: "送信元ポート（ブラウザ）" },
+  dstPort: { en: "Destination port (HTTPS)", ja: "宛先ポート（HTTPS）" },
+  srcIp: { en: "Source IP address (phone)", ja: "送信元IPアドレス（スマホ）" },
+  dstIp: { en: "Destination IP address (server)", ja: "宛先IPアドレス（サーバー）" },
+  ttl: { en: "TTL (hops it has left)", ja: "TTL（あと何回中継できるか）" },
   protocol: { en: "What is inside (6 = TCP)", ja: "中身の種類（6 = TCP）" },
   ipLength: { en: "Total length in bytes", ja: "全体の長さ（バイト）" },
-  dstMac: { en: "To: router's MAC address", ja: "宛先: ルーターのMACアドレス" },
-  srcMac: { en: "From: phone's MAC address", ja: "送り元: スマホのMACアドレス" },
+  dstMac: { en: "Destination MAC address (router)", ja: "宛先MACアドレス（ルーター）" },
+  srcMac: { en: "Source MAC address (phone)", ja: "送信元MACアドレス（スマホ）" },
   fcs: { en: "Error check at the end", ja: "末尾の誤りチェック" },
 };
 
@@ -161,8 +161,8 @@ export function Envelopes() {
         {wraps === 0
           ? t({ en: `The request alone is ${REQUEST_BYTES} bytes.`, ja: `リクエストだけなら${REQUEST_BYTES}バイトです。` })
           : t({
-              en: `Total ${outer.size} bytes. ${REQUEST_BYTES} are the request and ${labels} are labels, which is ${Math.round((labels / outer.size) * 100)}% of the packet.`,
-              ja: `全部で${outer.size}バイトです。リクエストは${REQUEST_BYTES}バイトで、ラベルが${labels}バイト、パケットの${Math.round((labels / outer.size) * 100)}%をしめます。`,
+              en: `The whole bundle is ${outer.size} bytes. The request is ${REQUEST_BYTES} of them, and the labels are the other ${labels}, which is ${Math.round((labels / outer.size) * 100)}% of the total.`,
+              ja: `全部で${outer.size}バイトです。そのうちリクエストが${REQUEST_BYTES}バイト、ラベルが${labels}バイトで、ラベルが全体の${Math.round((labels / outer.size) * 100)}%をしめます。`,
             })}
       </p>
 
@@ -180,7 +180,8 @@ export function Envelopes() {
               <strong>
                 {t(open === "http" ? LAYER_TEXT.http.name : LAYER_TEXT[open].header)}
                 {t({ en: ".", ja: "。" })}
-              </strong>{" "}
+              </strong>
+              {t({ en: " ", ja: "" })}
               {t(LAYER_TEXT[open].job)}
             </p>
             <dl>

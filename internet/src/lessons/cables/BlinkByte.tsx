@@ -82,7 +82,7 @@ export function BlinkByte() {
         </div>
       </div>
 
-      <svg viewBox="0 0 760 200" className="fb-blink-svg" role="img" aria-label={t({ en: `The receiver reads ${got.join("")}.`, ja: `受信側は ${got.join("")} と読みます。` })}>
+      <svg viewBox="0 0 760 200" className="fb-blink-svg" role="img" aria-label={t({ en: `The sensor reads ${got.join("")}.`, ja: `受光器は ${got.join("")} と読みます。` })}>
         <text x={X0 - 8} y={DB_TOP + 4} textAnchor="end" className="fb-axis-text">
           100%
         </text>
@@ -91,7 +91,7 @@ export function BlinkByte() {
         </text>
         <line x1={X0} x2={X1} y1={dbY(20)} y2={dbY(20)} className="fb-threshold" />
         <text x={X1} y={dbY(20) - 6} textAnchor="end" className="fb-axis-text warn">
-          {t({ en: "Receiver needs 1%", ja: "受信に必要な1%" })}
+          {t({ en: "The sensor needs 1%", ja: "受光器に必要な1%" })}
         </text>
         {Array.from({ length: amps + 1 }, (_, k) => (
           <line key={k} x1={X0 + span * k} x2={X0 + span * (k + 1)} y1={dbY(0)} y2={dbY(spanDb)} className={spanDb > 20 ? "fb-level bad" : "fb-level"} />
@@ -171,8 +171,8 @@ export function BlinkByte() {
         </button>
         <span className="fb-share">
           {t({
-            en: `Light at the sensor: ${(share * 100).toPrecision(2)}% of what left the laser${share < MIN_SHARE ? ", too little" : ""}.`,
-            ja: `受光器に届く光は、レーザーを出た光の${(share * 100).toPrecision(2)}%${share < MIN_SHARE ? "で、足りません" : "です"}。`,
+            en: `The sensor gets ${(share * 100).toPrecision(2)}% of the light that left the laser${share < MIN_SHARE ? ", which is too little" : ""}.`,
+            ja: `受光器に届く光は、レーザーを出た光の${(share * 100).toPrecision(2)}%${share < MIN_SHARE ? "で、これでは足りません" : "です"}。`,
           })}
         </span>
       </div>
