@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { LayoutGroup, motion, MotionConfig } from "motion/react";
 import { Callout, Stage, useTicker } from "../components/ui";
+import { RealPhotos } from "../components/RealPhotos";
 import { APPS, withGameThreads } from "./multitasking/apps";
 import {
   simulate,
@@ -75,6 +76,7 @@ export default function MultitaskingLesson() {
       </p>
 
       <MultiCoreStage />
+      <RealPhotos ids={["amd-phenom-x4-die", "core-i9-13900k-die-labeled", "frontier-supercomputer"]} />
 
       <Callout kind="idea">
         <p>

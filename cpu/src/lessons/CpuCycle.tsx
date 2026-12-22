@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
 import { BitSwitch, Callout, Stage, useTicker } from "../components/ui";
+import { RealPhotos } from "../components/RealPhotos";
 import { bits, decode, encode, MEM_SIZE, mnemonic, OPCODES, type Instruction, type Op } from "./cpu/isa";
 import { boot, current, PHASE_OF, step, upcoming, type CpuEvent, type CpuState, type Phase } from "./cpu/machine";
 import { assemble, PROGRAMS, type Program } from "./cpu/programs";
@@ -100,6 +101,7 @@ export default function CpuCycleLesson() {
 
       <h2>Run a program</h2>
       <ToyCpu />
+      <RealPhotos ids={["core-i7-6700k-top", "core-i7-6700k-bottom", "mos-6502-die", "intel-4004-chip"]} />
 
       <Callout kind="idea">
         <p>

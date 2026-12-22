@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { LayoutGroup, motion, MotionConfig } from "motion/react";
 import { Callout, Stage, useTicker } from "../components/ui";
+import { RealPhotos } from "../components/RealPhotos";
 import { cellAt, finishedAfter, occupants, schedule, type Job, type Timeline } from "./pipeline/schedule";
 
 type Station = { name: string; icon: string; color: string };
@@ -72,6 +73,7 @@ export default function PipelineLesson() {
       </p>
 
       <LaundryStage />
+      <RealPhotos ids={["ford-assembly-line-1913"]} />
 
       <Callout kind="analogy">
         <p>
@@ -104,6 +106,7 @@ export default function PipelineLesson() {
       </p>
 
       <InstructionStage />
+      <RealPhotos ids={["intel-486-die-package"]} />
 
       <h2>When the pipeline stalls</h2>
       <p>

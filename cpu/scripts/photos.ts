@@ -21,7 +21,12 @@ type Info = {
   }[];
 };
 
-const stripHtml = (s: string) => s.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+const stripHtml = (s: string) =>
+  s
+    .replace(/<span[^>]*display:\s*none[^>]*>.*?<\/span>/gis, "")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
 async function api(params: Record<string, string>): Promise<any> {
   const url = `${API}?${new URLSearchParams({ format: "json", origin: "*", ...params })}`;
