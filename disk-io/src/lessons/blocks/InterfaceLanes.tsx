@@ -181,12 +181,12 @@ export function InterfaceLanes() {
       <p className="bk-caption">
         {sata ? (
           <T
-            en="SATA was designed for hard drives. One queue of 32 commands is plenty for a drive that finishes about 80 reads a second. An SSD could do far more, but every core has to wait its turn for the same queue."
-            ja="SATAはハードディスクのために作られました。1秒に約80回しか読み出せないドライブなら、コマンド32個の待ち行列1本で十分です。SSDはもっとたくさんこなせますが、どのコアも同じ待ち行列の順番を待たなければなりません。"
+            en="SATA was designed for HDDs. One queue of 32 commands is plenty for a drive that finishes about 80 reads a second. An SSD can finish tens of thousands of reads a second, but every core has to wait its turn for the same queue."
+            ja="SATAはHDDのために作られました。1秒に約80回しか読み出せないドライブなら、コマンド32個の待ち行列1本で十分です。SSDは1秒に何万回も読み出せますが、どのコアも同じ待ち行列の順番を待たなければなりません。"
           />
         ) : (
           <T
-            en="NVMe was designed for flash. Each CPU core gets its own queue, so cores never wait for each other, and the PCIe link carries about 13 times as much data per second as SATA."
+            en="NVMe was designed for flash. Each CPU core gets its own queue, so cores never wait for each other. The PCIe link also carries about 13 times as much data per second as SATA."
             ja="NVMeはフラッシュのために作られました。CPUコアごとに自分の待ち行列があるので、コアどうしが待ち合うことはありません。さらにPCIeの接続は、1秒にSATAの約13倍のデータを運べます。"
           />
         )}

@@ -5,12 +5,12 @@ export const photos = [
     id: "sata-connectors",
     file: "File:SATA data and power connectors.jpg",
     alt: {
-      en: "The back edge of a hard drive with two black connectors full of gold pins",
-      ja: "金色のピンが並ぶ黒いコネクタが2つある、ハードディスクの後ろの端",
+      en: "The back edge of an HDD with two black connectors full of gold pins",
+      ja: "金色のピンが並ぶ黒いコネクタが2つある、HDDの後ろの端",
     },
     caption: {
-      en: "The back of a hard drive. The short connector on the left carries data over SATA, and the long one on the right brings power.",
-      ja: "ハードディスクの後ろ側です。左の短いコネクタがSATAでデータを運び、右の長いコネクタが電気を送ります。",
+      en: "The back of an HDD. The short connector on the left carries data over SATA, and the long one on the right brings power.",
+      ja: "HDDの後ろ側です。左の短いコネクタがSATAでデータを運び、右の長いコネクタが電気を送ります。",
     },
   },
   {
@@ -41,12 +41,12 @@ export const photos = [
     id: "hdd-and-ssds",
     file: "File:SEAGATE 7200.9 160GB HDD+2230 256GB NVME SSD+SANDISK X400 256GB SSD.jpg",
     alt: {
-      en: "A 3.5-inch Seagate hard drive next to two small M.2 SSDs",
-      ja: "3.5インチのSeagate製ハードディスクと、その横の小さな2枚のM.2 SSD",
+      en: "A 3.5-inch Seagate HDD next to two small M.2 SSDs",
+      ja: "3.5インチのSeagate製HDDと、その横の小さな2枚のM.2 SSD",
     },
     caption: {
-      en: "A 160 GB desktop hard drive next to two 256 GB M.2 SSDs. The long SSD connects over SATA and the short one over NVMe. Neither has a moving part.",
-      ja: "160 GBのデスクトップ用ハードディスクと、256 GBのM.2 SSD 2枚です。長いほうのSSDはSATA、短いほうはNVMeでつながります。どちらにも動く部品はありません。",
+      en: "A 160 GB desktop HDD next to two 256 GB M.2 SSDs. The long SSD connects over SATA and the short one over NVMe. Neither has a moving part.",
+      ja: "160 GBのデスクトップ用HDDと、256 GBのM.2 SSD 2枚です。長いほうのSSDはSATA、短いほうはNVMeでつながります。どちらにも動く部品はありません。",
     },
   },
   {
@@ -57,8 +57,8 @@ export const photos = [
       ja: "青く光るストレージサーバーが並ぶ、背の高い黒いサーバーラック",
     },
     caption: {
-      en: "Racks of storage servers in a data center. The whole cluster holds 1.2 petabytes, about 1.2 million gigabytes, and the photo shows half of it.",
-      ja: "データセンターに並ぶストレージサーバーのラックです。このシステム全体で1.2ペタバイト、約120万ギガバイトを記録でき、写真に写っているのはその半分です。",
+      en: "Racks of storage servers in a data center. The whole cluster holds 1.2 petabytes, about 1.2 million gigabytes. The photo shows half of it.",
+      ja: "データセンターに並ぶストレージサーバーのラックです。このシステム全体で1.2ペタバイト、約120万ギガバイトを記録できます。写真に写っているのはその半分です。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];

@@ -120,7 +120,7 @@ export function Race() {
         </div>
         <div className="sp-pills" role="radiogroup" aria-label={t({ en: "Playback speed", ja: "再生の速さ" })}>
           <span className="sp-pills-label">
-            <T en="Play it so we can watch" ja="どちらに合わせて再生するか" />
+            <T en="Match the playback speed to" ja="どちらに合わせて再生するか" />
           </span>
           {(["hdd", "ssd"] as const).map((f) => (
             <button key={f} type="button" role="radio" aria-checked={f === fit} className={f === fit ? "sp-pill on" : "sp-pill"} onClick={() => choose(setFit, f)}>
@@ -168,15 +168,15 @@ export function Race() {
         </button>
         <span className="sp-note">
           {slow
-            ? t({ en: `Slowed down ${slow.toLocaleString("en-US")} times. The clocks show real drive time.`, ja: `${slow.toLocaleString("en-US")}倍のスロー再生です。時計は本物のドライブの時間を示します。` })
-            : t({ en: `Sped up ${(scale).toFixed(1)} times. The clocks show real drive time.`, ja: `${scale.toFixed(1)}倍の早送りです。時計は本物のドライブの時間を示します。` })}
+            ? t({ en: `The race plays back ${slow.toLocaleString("en-US")} times slower. The clocks show real drive time.`, ja: `${slow.toLocaleString("en-US")}倍のスロー再生です。時計は本物のドライブの時間を示します。` })
+            : t({ en: `The race plays back ${(scale).toFixed(1)} times faster. The clocks show real drive time.`, ja: `${scale.toFixed(1)}倍の早送りです。時計は本物のドライブの時間を示します。` })}
         </span>
       </div>
       <p className="sp-caption" aria-live="polite">
         {over &&
           t({
-            en: `HDD ${formatMs(hddTotal)}, SSD ${formatMs(ssdTotal)}. The SSD finished ${Math.round(hddTotal / ssdTotal)} times sooner.`,
-            ja: `HDDは${formatMs(hddTotal)}、SSDは${formatMs(ssdTotal)}。SSDのほうが${Math.round(hddTotal / ssdTotal)}倍早く終わりました。`,
+            en: `The HDD took ${formatMs(hddTotal)} and the SSD took ${formatMs(ssdTotal)}. The SSD finished ${Math.round(hddTotal / ssdTotal)} times sooner.`,
+            ja: `HDDは${formatMs(hddTotal)}、SSDは${formatMs(ssdTotal)}かかりました。SSDのほうが${Math.round(hddTotal / ssdTotal)}倍早く終わりました。`,
           })}
       </p>
     </>

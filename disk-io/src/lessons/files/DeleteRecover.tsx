@@ -35,7 +35,7 @@ function CatPicture({ found }: { found: readonly boolean[] }) {
   const t = useT();
   const count = found.filter(Boolean).length;
   return (
-    <svg viewBox="0 0 120 90" width={120} className="fs-cat" role="img" aria-label={t({ en: `Recovered cat.jpg: ${count} of 3 pieces`, ja: `復元したcat.jpg。3つのうち${count}つ` })}>
+    <svg viewBox="0 0 120 90" width={120} className="fs-cat" role="img" aria-label={t({ en: `Recovered cat.jpg: ${count} of 3 blocks`, ja: `復元したcat.jpg。3つのうち${count}つ` })}>
       {CAT_PIXELS.flatMap((row, y) =>
         [...row].map((ch, x) => {
           const ok = found[Math.floor(y / 3)];
@@ -52,13 +52,13 @@ type Drive = "hdd" | "ssd";
 function resultText(found: number, drive: Drive): Bi {
   if (found === CAT_PARTS)
     return {
-      en: "The recovery tool scanned every block and found all 3 pieces of cat.jpg. Deleting only changed the records, so the photo is back.",
-      ja: "復元ツールがすべてのブロックを調べ、cat.jpgの3つのかけらを全部見つけました。削除で変わったのは記録だけなので、写真は元にもどりました。",
+      en: "The recovery tool scanned every block and found all 3 blocks of cat.jpg. Deleting only changed the records, so the photo is back.",
+      ja: "復元ツールがすべてのブロックを調べ、cat.jpgの3つのブロックを全部見つけました。削除で変わったのは記録だけなので、写真は元にもどりました。",
     };
   if (found > 0)
     return {
-      en: `Only ${found} of the 3 pieces ${found === 1 ? "is" : "are"} left. song.mp3 reused the other blocks, so those bytes are gone for good.`,
-      ja: `残っていたかけらは3つのうち${found}つだけです。ほかのブロックはsong.mp3が使ったので、そのバイトはもうもどりません。`,
+      en: `Only ${found} of the 3 blocks ${found === 1 ? "is" : "are"} left. song.mp3 wrote over the other blocks, so no tool can get those bytes back.`,
+      ja: `残っていたのは、3つのブロックのうち${found}つだけです。ほかのブロックにはsong.mp3が上書きしたので、そのバイトはもうもどりません。`,
     };
   return drive === "ssd"
     ? {
@@ -72,7 +72,7 @@ const LAST_TEXT: Partial<Record<FsEvent["kind"], Bi>> = {
   unlink: { en: "Removing the name from the directory…", ja: "ディレクトリから名前を消しています…" },
   "free-inode": { en: "Freeing the inode…", ja: "inodeを空きにしています…" },
   release: { en: "Clearing the blocks' bits in the bitmap. The bytes stay where they are.", ja: "ビットマップでブロックのビットを0にしています。バイトはそのまま残ります。" },
-  trim: { en: "The operating system sends TRIM: these blocks hold nothing useful.", ja: "OSがTRIMを送ります。「このブロックにはもう用がない」という知らせです。" },
+  trim: { en: "The operating system sends TRIM to tell the SSD that no file uses these blocks anymore.", ja: "OSがTRIMを送り、もうどのファイルも使っていないブロックをSSDに伝えます。" },
   erase: { en: "Garbage collection erases the trimmed pages.", ja: "ガベージコレクションが、TRIMされたページを消去します。" },
 };
 

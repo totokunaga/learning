@@ -14,14 +14,14 @@ export default function SpeedLesson() {
         <T
           en={
             <>
-              Every lesson so far has said that SSDs are faster. This one measures how much faster, and shows when the
-              gap is huge and when it is small. It all depends on whether the blocks you want sit together or are
-              scattered across the drive.
+              Earlier lessons said that SSDs are faster. This one measures how much faster, and shows when the gap is
+              huge and when it is small. The gap depends on whether the blocks you want sit together or are scattered
+              across the drive.
             </>
           }
           ja={
             <>
-              これまでのレッスンでは、SSDのほうが速いと何度も出てきました。このレッスンでは、どれくらい速いのかを測り、差がとても大きいときと小さいときを見ていきます。決め手は、読みたいブロックがまとまっているか、ドライブのあちこちに散らばっているかです。
+              これまでのレッスンで、SSDのほうが速いという話が出てきました。このレッスンでは、どれくらい速いのかを測り、差がとても大きいときと小さいときを見ていきます。差の大きさを決めるのは、読みたいブロックがまとまっているか、ドライブのあちこちに散らばっているかです。
             </>
           }
         />
@@ -34,16 +34,16 @@ export default function SpeedLesson() {
         <T
           en={
             <>
-              A hard drive spends its time on three things. A <strong>seek</strong> moves the head to the right track,
+              An HDD spends its time on three things. A <strong>seek</strong> moves the head to the right track,
               about 9 ms on average for a desktop drive. Then the head waits for the sector to come around, 4.2 ms on
-              average at 7200 RPM. Then it reads, at about 200 MB/s. Reading in order pays the first two costs once.
-              Reading scattered blocks pays them for every block.
+              average at 7200 RPM. Then it reads, at about 200 MB/s. When the HDD reads blocks in order, it seeks and
+              waits for the platter once. When it reads scattered blocks, it seeks and waits for every block.
             </>
           }
           ja={
             <>
-              ハードディスクが時間を使うのは3つのことです。まず<strong>シーク</strong>
-              でヘッドを目的のトラックへ動かします。デスクトップ用のドライブなら平均で約9 msです。次に、セクタが回ってくるのを待ちます。7200 RPMなら平均4.2 msです。最後に、約200 MB/sの速さで読みます。順番に読めば、はじめの2つは1回ですみます。ばらばらのブロックを読むと、ブロックごとに毎回かかります。
+              HDDが時間を使うのは3つのことです。まず<strong>シーク</strong>
+              でヘッドを目的のトラックへ動かします。デスクトップ用のドライブなら平均で約9 msです。次に、セクタが回ってくるのを待ちます。7200 RPMなら平均4.2 msです。最後に、約200 MB/sの速さで読みます。順番に読めば、シークと回転待ちは1回ですみます。ばらばらのブロックを読むと、ブロックごとに毎回かかります。
             </>
           }
         />
@@ -52,14 +52,14 @@ export default function SpeedLesson() {
         <T
           en={
             <>
-              An SSD has no moving parts. In this race, each of its 16 flash chips reads a 16 KiB page in 45 µs, and all
-              16 chips can work at once. A fast NVMe SSD reads about 22,000 scattered blocks per second this way, one at
-              a time.
+              An SSD has no moving parts. In this race, each of its 16 flash chips reads a 16 KiB page in 45 µs. All 16
+              chips can work at once. At 45 µs per read, a fast NVMe SSD reads about 22,000 scattered blocks per second,
+              one at a time.
             </>
           }
           ja={
             <>
-              SSDには動く部品がありません。このレースのSSDでは、16枚のフラッシュチップがそれぞれ16 KiBのページを45 µsで読み、16枚すべてが同時に働けます。速いNVMe SSDは、こうしてばらばらのブロックを1回ずつ、1秒に約22,000個読みます。
+              SSDには動く部品がありません。このレースのSSDでは、16枚のフラッシュチップがそれぞれ16 KiBのページを45 µsで読み、16枚すべてが同時に働けます。1回の読み出しが45 µsなので、速いNVMe SSDは、ばらばらのブロックを1個ずつ、1秒に約22,000個読みます。
             </>
           }
         />
@@ -117,8 +117,8 @@ export default function SpeedLesson() {
       <Stage
         title={{ en: "Zooming through the ladder", ja: "はしごを拡大していく" }}
         hint={{
-          en: "Start at the HDD's scale, then zoom in to the SSDs and then to RAM. Watch the slower bars shoot off the edge.",
-          ja: "HDDの目盛りから始めて、SSD、RAMへと拡大してみましょう。遅いバーが端から飛び出していきます。",
+          en: "Start at the HDD's scale, then zoom in to the SSDs and then to RAM. Watch the slower bars run past the edge.",
+          ja: "HDDの目盛りから始めて、SSD、RAMへと拡大してみましょう。遅いバーは端からはみ出していきます。",
         }}
       >
         <Ladder />
@@ -150,8 +150,8 @@ export default function SpeedLesson() {
             <>
               Drive makers print two kinds of speed. <strong>Throughput</strong> is how many bytes per second a drive
               moves when it reads one big file in order. <strong>IOPS</strong>, input/output operations per second, is
-              how many separate small reads or writes it finishes each second. The first depends on the link and the
-              number of chips. The second depends on how long each read waits.
+              how many separate small reads or writes it finishes each second. Throughput depends on the link and the
+              number of chips. IOPS depends on how long each read waits.
             </>
           }
           ja={
@@ -166,8 +166,8 @@ export default function SpeedLesson() {
       <Stage
         title={{ en: "Two kinds of fast", ja: "2種類の「速い」" }}
         hint={{
-          en: "Switch between one big file and scattered blocks. The ranking stays the same, but the gaps change a lot.",
-          ja: "大きなファイル1つと、ばらばらのブロックを切りかえてみましょう。順位は変わりませんが、差の大きさがまったくちがいます。",
+          en: "Switch between one big file and scattered blocks. The ranking stays the same. Compare how many times faster each SSD is than the HDD.",
+          ja: "大きなファイル1つと、ばらばらのブロックを切りかえてみましょう。順位は変わりません。それぞれのSSDがHDDの何倍速いかを比べてみましょう。",
         }}
       >
         <Throughput />

@@ -63,13 +63,13 @@ export function SaveFile() {
       <p className="fs-caption" aria-live="polite">
         {done ? (
           <T
-            en="Saved. To open the file later, the file system goes the other way: name, then inode, then blocks."
-            ja="保存できました。あとでファイルを開くときは、逆の順にたどります。名前からinodeへ、inodeからブロックへ。"
+            en="The file is saved. To open it later, the file system reads the records in the opposite order: the name, then the inode, then the blocks."
+            ja="保存できました。あとでファイルを開くときは、ファイルシステムが記録を逆の順にたどります。名前からinodeを見つけ、inodeからブロックを見つけます。"
           />
         ) : player.playing ? (
           <T en="Writing…" ja="書き込み中…" />
         ) : (
-          <T en="notes.txt is already on the disk. Save another file and watch the order of the writes." ja="notes.txtはもうディスクにあります。別のファイルを保存して、書き込みの順番を見てみましょう。" />
+          <T en="notes.txt is already on the drive. Save another file and watch the order of the writes." ja="notes.txtはもうドライブにあります。別のファイルを保存して、書き込みの順番を見てみましょう。" />
         )}
       </p>
     </>

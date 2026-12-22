@@ -110,7 +110,7 @@ function HddView({ lba, request }: { lba: number; request: number }) {
   return (
     <div className="bk-drive">
       <div className="bk-drive-title">HDD</div>
-      <svg viewBox="0 0 300 250" role="img" aria-label={t({ en: `Hard drive platter. LBA ${lba} is track ${spot.track}, sector ${spot.sector}.`, ja: `HDDのプラッタ。LBA ${lba}はトラック${spot.track}、セクタ${spot.sector}です。` })}>
+      <svg viewBox="0 0 300 250" role="img" aria-label={t({ en: `HDD platter. LBA ${lba} is track ${spot.track}, sector ${spot.sector}.`, ja: `HDDのプラッタ。LBA ${lba}はトラック${spot.track}、セクタ${spot.sector}です。` })}>
         <motion.g style={{ rotate: spin }}>
           <circle cx={C.x} cy={C.y} r={R_OUT + 4} fill="#1e293b" stroke="#475569" />
           {TRACKS.map((n, track) =>
@@ -166,7 +166,7 @@ function HddView({ lba, request }: { lba: number; request: number }) {
       </p>
       <p className="bk-drive-say">
         {t({
-          en: `The drive works it out. Tracks before track ${spot.track} hold ${before} blocks, and ${lba} − ${before} = ${spot.sector}.`,
+          en: `The drive calculates it. Tracks before track ${spot.track} hold ${before} blocks, and ${lba} − ${before} = ${spot.sector}.`,
           ja: `計算で決まります。トラック${spot.track}より外側のトラックに${before}ブロックあるので、${lba} − ${before} = ${spot.sector}です。`,
         })}
       </p>
@@ -269,10 +269,10 @@ function SsdView({ lba, ssd, moved }: { lba: number; ssd: typeof START_SSD; move
         {t({ en: `chip ${here.chip}, block ${here.block}, page ${here.page}`, ja: `チップ${here.chip}、ブロック${here.block}、ページ${here.page}` })}
       </p>
       <p className="bk-drive-say">
-        <T en="The drive looks it up in a table. Each row of 4 pages is one block, and gray pages hold old copies." ja="対応表で調べます。4ページの横の列が1つのブロックで、灰色のページは古いコピーです。" />
+        <T en="The drive looks it up in its mapping table. Each row of 4 pages is one block, and gray pages hold old copies." ja="対応表で調べます。4ページの横の列が1つのブロックで、灰色のページは古いコピーです。" />
       </p>
       <p className="bk-drive-status" aria-live="polite">
-        {t({ en: `Found it in one lookup, with nothing to move or wait for. ${freePages(ssd)} free pages left.`, ja: `対応表を1回調べるだけで見つかり、動かすものも待つものもありません。空きページは残り${freePages(ssd)}個です。` })}
+        {t({ en: `Found it in one lookup, with nothing to move or wait for. ${freePages(ssd)} pages are still free.`, ja: `対応表を1回調べるだけで見つかり、動かすものも待つものもありません。空きページは残り${freePages(ssd)}個です。` })}
       </p>
     </div>
   );
@@ -299,7 +299,7 @@ export function LbaResolver() {
     setMoved(w.from);
     setRequest((r) => r + 1);
     setSaid({
-      en: `The operating system wrote LBA ${lba} again. The HDD wrote over the same sector. The SSD wrote a fresh page on chip ${w.to.chip} and marked the old one invalid. The address stayed ${lba}.`,
+      en: `The operating system wrote LBA ${lba} again. The HDD wrote over the same sector. The SSD wrote to a free page on chip ${w.to.chip} and marked the old page invalid. The address stayed ${lba}.`,
       ja: `OSがLBA ${lba}にもう一度書き込みました。HDDは同じセクタに上書きしました。SSDはチップ${w.to.chip}の空きページに書き、古いページを無効にしました。アドレスは${lba}のままです。`,
     });
   };

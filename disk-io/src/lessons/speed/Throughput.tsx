@@ -39,7 +39,7 @@ export function Throughput() {
           <T en="Scattered blocks: reads per second" ja="ばらばらのブロック：1秒に何回" />
         </button>
       </div>
-      <div className="sp-bars" role="table" aria-label={t(metric === "mbps" ? { en: "Sequential read speed", ja: "シーケンシャル読み出しの速さ" } : { en: "Random reads per second, one at a time", ja: "1回ずつのランダム読み出しの回数（1秒あたり）" })}>
+      <div className="sp-bars" role="table" aria-label={t(metric === "mbps" ? { en: "Read speed for one big file", ja: "大きなファイル1つを読む速さ" } : { en: "Scattered reads per second, one at a time", ja: "ばらばらのブロックを1回ずつ読んだときの、1秒あたりの回数" })}>
         {DRIVES.map((id) => (
           <div key={id} className="sp-bar-row" role="row" title={`${t(NAME[id])}: ${fmt(value(id))}`}>
             <span className="sp-bar-name" role="rowheader">
@@ -57,11 +57,11 @@ export function Throughput() {
       <p className="sp-caption">
         {metric === "mbps"
           ? t({
-              en: `For one big file, the NVMe SSD is ${times("nvme")} times as fast as the HDD. The SATA SSD has the same flash, but its link stops at 600 MB/s. Real SATA SSDs are rated up to about 560 MB/s, and the fastest PCIe 4.0 SSDs about 7,000 MB/s.`,
+              en: `For one big file, the NVMe SSD is ${times("nvme")} times as fast as the HDD. The SATA SSD has the same flash, but its link carries at most 600 MB/s. Makers rate real SATA SSDs at up to about 560 MB/s. The fastest PCIe 4.0 SSDs reach about 7,000 MB/s.`,
               ja: `大きなファイル1つなら、NVMe SSDはHDDの${times("nvme")}倍の速さです。SATA SSDも同じフラッシュを使っていますが、接続が600 MB/sで頭打ちになります。本物のSATA SSDの公称値は最大で約560 MB/s、いちばん速いPCIe 4.0のSSDは約7,000 MB/sです。`,
             })
           : t({
-              en: `For scattered blocks read one at a time, the NVMe SSD does ${times("nvme")} times as many reads as the HDD, and the SATA SSD ${times("sata")} times. The link hardly matters here. The HDD's moving parts set its speed.`,
+              en: `For scattered blocks read one at a time, the NVMe SSD does ${times("nvme")} times as many reads as the HDD. The SATA SSD does ${times("sata")} times as many. The link makes little difference here. The HDD's moving parts set its speed.`,
               ja: `ばらばらのブロックを1回ずつ読むと、NVMe SSDはHDDの${times("nvme")}倍、SATA SSDは${times("sata")}倍の回数を読めます。ここでは接続のちがいはほとんど関係ありません。HDDの速さを決めているのは、動く部品です。`,
             })}
       </p>

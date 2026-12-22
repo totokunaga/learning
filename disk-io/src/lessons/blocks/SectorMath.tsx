@@ -63,8 +63,8 @@ function SectorStrip({ size }: { size: SectorSize }) {
             <div className="bk-sector-label">
               {t(
                 sector === 512
-                  ? { en: `Eight 512-byte sectors use ${fmt(used)} bytes of platter, ${pct}% of it data.`, ja: `512バイトのセクタ8個は、プラッタを${fmt(used)}バイト使い、そのうちデータは${pct}%です。` }
-                  : { en: `One 4096-byte sector uses ${fmt(used)} bytes of platter, ${pct}% of it data.`, ja: `4096バイトのセクタ1個は、プラッタを${fmt(used)}バイト使い、そのうちデータは${pct}%です。` },
+                  ? { en: `Eight 512-byte sectors use ${fmt(used)} bytes of platter, and ${pct}% of those bytes are data.`, ja: `512バイトのセクタ8個は、プラッタを${fmt(used)}バイト使い、そのうちデータは${pct}%です。` }
+                  : { en: `One 4096-byte sector uses ${fmt(used)} bytes of platter, and ${pct}% of those bytes are data.`, ja: `4096バイトのセクタ1個は、プラッタを${fmt(used)}バイト使い、そのうちデータは${pct}%です。` },
               )}
             </div>
             <svg viewBox="0 0 600 22" preserveAspectRatio="none" aria-hidden>

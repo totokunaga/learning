@@ -14,7 +14,7 @@ export default function BlocksLesson() {
         <T
           en={
             <>
-              The last lessons opened up the drives. This one looks at a drive from the outside, the way the operating
+              The last lessons looked inside the drives. This one looks at a drive from the outside, the way the operating
               system sees it. From out here, an HDD and an SSD look the same.
             </>
           }
@@ -78,15 +78,15 @@ export default function BlocksLesson() {
           <T
             en={
               <>
-                An LBA is a promise. The same number always gives back the same data, and where the data sits is
-                the drive's business. Early PCs named the cylinder, head, and sector themselves, and by the mid-1990s LBA
-                had replaced that scheme. Because the location is hidden, you can swap an HDD for an SSD and the
-                operating system works the same.
+                The same LBA always gives back the same data. The drive never tells the operating system where that
+                data sits. Early PCs named the cylinder, head, and sector themselves. By the mid-1990s, LBA had replaced
+                that scheme. Because the drive hides the location, you can swap an HDD for an SSD and the operating
+                system works the same.
               </>
             }
             ja={
               <>
-                LBAは約束です。同じ番号を言えば、いつも同じデータが返ってきます。データがどこにあるかは、ドライブが決めることです。昔のパソコンは、シリンダ・ヘッド・セクタの番号をOS側で指定していましたが、1990年代の半ばまでにLBAに置きかわりました。場所が隠れているので、HDDをSSDに取りかえても、OSは同じように動きます。
+                同じLBAを指定すれば、いつも同じデータが返ってきます。データがどこにあるかを、ドライブはOSに教えません。昔のパソコンは、シリンダ・ヘッド・セクタの番号をOS側で指定していました。1990年代の半ばまでに、このやり方はLBAに置きかわりました。ドライブが場所を隠しているので、HDDをSSDに取りかえても、OSは同じように動きます。
               </>
             }
           />
@@ -102,14 +102,14 @@ export default function BlocksLesson() {
             <>
               A <strong>sector</strong> is the smallest piece an HDD can read or write. For decades a sector held 512
               bytes. Around 2010, drive makers moved to 4096-byte sectors. Besides its data, every sector carries a gap,
-              a mark the head syncs on, and error-correcting code. One big sector pays for those extras once, where
-              eight small sectors pay eight times.
+              a mark the head syncs on, and error-correcting code. One 4096-byte sector needs those extras once. Eight
+              512-byte sectors need them eight times.
             </>
           }
           ja={
             <>
               <strong>セクタ</strong>
-              は、HDDが読み書きできるいちばん小さな単位です。何十年もの間、1セクタは512バイトでした。2010年ごろ、ドライブのメーカーは4096バイトのセクタに切りかえました。どのセクタにも、データのほかに、すき間と、ヘッドがタイミングを合わせるための印と、誤り訂正符号がついています。大きなセクタ1個ならこの余分な部分は1回分ですみますが、小さなセクタ8個だと8回分かかります。
+              は、HDDが読み書きできるいちばん小さな単位です。何十年もの間、1セクタは512バイトでした。2010年ごろ、ドライブのメーカーは4096バイトのセクタに切りかえました。どのセクタにも、データのほかに、すき間と、ヘッドがタイミングを合わせるための印と、誤り訂正符号がついています。4096バイトのセクタ1個なら、この余分な部分は1回分ですみます。512バイトのセクタ8個では、8回分が必要です。
             </>
           }
         />
@@ -118,14 +118,14 @@ export default function BlocksLesson() {
         <T
           en={
             <>
-              A drive's size is its block count times its block size. The size on the box counts in powers of 1000, so
-              1 GB is 1,000,000,000 bytes. Computers like powers of 2, so many programs divide by 1024 instead. 1024³
-              bytes is a gibibyte, or GiB, about 7% more than a GB.
+              A drive's size is its block count times its block size. Drive makers count the size on the box in powers
+              of 1000, so 1 GB is 1,000,000,000 bytes. In binary, 1024 is a round number, so many programs divide by
+              1024 instead. 1024³ bytes is a gibibyte, or GiB, about 7% more than a GB.
             </>
           }
           ja={
             <>
-              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。箱に書いてある容量は1000の累乗で数えるので、1 GBは1,000,000,000バイトです。コンピュータは2の累乗を好むので、多くのプログラムは代わりに1024で割ります。1024³バイトはギビバイト（GiB）とよばれ、GBより約7%大きくなります。
+              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは箱に書く容量を1000の累乗で数えるので、1 GBは1,000,000,000バイトです。2進数では1024がきりのいい数なので、多くのプログラムは代わりに1024で割ります。1024³バイトはギビバイト（GiB）とよばれ、GBより約7%大きくなります。
             </>
           }
         />
@@ -133,8 +133,8 @@ export default function BlocksLesson() {
       <Stage
         title={{ en: "Sectors and capacity", ja: "セクタと容量" }}
         hint={{
-          en: "Switch between 512-byte and 4096-byte sectors, then try each drive size. The byte count stays the same, and only the ruler changes.",
-          ja: "512バイトと4096バイトのセクタを切りかえ、それぞれの容量も試してみましょう。バイト数は変わらず、変わるのはものさしだけです。",
+          en: "Switch between 512-byte and 4096-byte sectors. The block count changes, but the byte count stays the same. Then try each drive size.",
+          ja: "512バイトと4096バイトのセクタを切りかえてみましょう。ブロック数は変わりますが、バイト数は変わりません。次に、それぞれの容量も試してみましょう。",
         }}
       >
         <SectorMath />
@@ -145,12 +145,12 @@ export default function BlocksLesson() {
             en={
               <>
                 Old MBR partition tables store block numbers in 32 bits. With 512-byte blocks, that reaches only 2 TiB.
-                Bigger disks use GPT partition tables, which store 64-bit block numbers.
+                Bigger drives use GPT partition tables, which store 64-bit block numbers.
               </>
             }
             ja={
               <>
-                古いMBRというパーティション表は、ブロックの番号を32ビットで記録します。ブロックが512バイトなら、届くのは2 TiBまでです。もっと大きなディスクでは、64ビットの番号を記録するGPTというパーティション表を使います。
+                古いMBRというパーティション表は、ブロックの番号を32ビットで記録します。ブロックが512バイトなら、届くのは2 TiBまでです。もっと大きなドライブでは、64ビットの番号を記録するGPTというパーティション表を使います。
               </>
             }
           />
@@ -164,16 +164,16 @@ export default function BlocksLesson() {
         <T
           en={
             <>
-              Block requests travel to the drive over an <strong>interface</strong>. Most HDDs and many SSDs use SATA,
-              with one thin data cable and a separate power cable. Newer SSDs use NVMe, which talks over PCIe, the same
-              kind of link a graphics card uses. An NVMe drive often plugs straight into an M.2 slot on the motherboard,
+              Read and write commands travel to the drive over an <strong>interface</strong>. Most HDDs and many SSDs
+              use SATA, with one thin data cable and a separate power cable. Newer SSDs use NVMe. NVMe sends its
+              commands over PCIe, the same kind of link a graphics card uses. An NVMe drive often plugs straight into an M.2 slot on the motherboard,
               with no cable.
             </>
           }
           ja={
             <>
-              ブロックの読み書きの頼みは、<strong>インターフェース</strong>
-              を通ってドライブに届きます。ほとんどのHDDと多くのSSDはSATAを使い、細いデータ用ケーブル1本と、別の電源ケーブルでつなぎます。新しいSSDが使うNVMeは、グラフィックスカードと同じ種類の接続であるPCIeを通してやりとりします。NVMeのドライブは、マザーボードのM.2スロットに直接差しこむことが多く、ケーブルはいりません。
+              読み書きのコマンドは、<strong>インターフェース</strong>
+              を通ってドライブに届きます。ほとんどのHDDと多くのSSDはSATAを使い、細いデータ用ケーブル1本と、別の電源ケーブルでつなぎます。新しいSSDはNVMeを使います。NVMeは、グラフィックスカードと同じ種類の接続であるPCIeを通して、コマンドを送ります。NVMeのドライブは、マザーボードのM.2スロットに直接差しこむことが多く、ケーブルはいりません。
             </>
           }
         />

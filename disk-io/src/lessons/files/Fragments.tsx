@@ -95,7 +95,7 @@ export function Fragments() {
     <>
       <div className="controls fs-buttons">
         <button type="button" className="btn" disabled={turn >= TURNS || reading} onClick={grow}>
-          ⬇️ {turn === 0 ? <T en="Start both downloads" ja="2つのダウンロードを始める" /> : <T en="Download a bit more of each" ja="それぞれをもう少しダウンロード" />}
+          ⬇️ {turn === 0 ? <T en="Start both downloads" ja="2つのダウンロードを始める" /> : <T en="Download 2 more blocks of each" ja="それぞれをあと2ブロックダウンロード" />}
         </button>
         <button type="button" className="btn primary" disabled={!video || reading} onClick={() => setFrame(0)}>
           ▶️ <T en="Read video.mp4" ja="video.mp4を読む" />
@@ -147,8 +147,8 @@ export function Fragments() {
                 ja: "video.mp4は1つにつながっているので、HDDのヘッドはジャンプせずに端から順に読みました。",
               })
           : turn === 0
-            ? t({ en: "Two downloads are about to save at the same time. Each one grows a little at a time.", ja: "2つのダウンロードが同時に保存を始めます。どちらも少しずつ大きくなります。" })
-            : t({ en: "The file system gives each new piece the first free blocks it finds, so the two files take turns along the disk.", ja: "ファイルシステムは、新しいかけらに最初に見つけた空きブロックをあたえます。そのため2つのファイルは、ディスクの上で交互に並びます。" })}
+            ? t({ en: "Two downloads are about to save files at the same time. Each file grows by 2 blocks at a time.", ja: "2つのダウンロードが同時に保存を始めます。どちらのファイルも2ブロックずつ大きくなります。" })
+            : t({ en: "Each time a file grows, the file system gives it the first free blocks it finds, so the two files alternate along the drive.", ja: "ファイルが大きくなるたびに、ファイルシステムは最初に見つけた空きブロックをあたえます。そのため2つのファイルは、ドライブの上で交互に並びます。" })}
       </p>
     </>
   );
