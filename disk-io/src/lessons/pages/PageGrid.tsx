@@ -13,18 +13,18 @@ function caption(event: NoteEvent | null): Bi {
   switch (event?.kind) {
     case undefined:
       return {
-        en: "A freshly erased block. Every page is free. Press Write new data.",
+        en: "This block was just erased. Every page is free. Press Write new data.",
         ja: "消去したばかりのブロックです。どのページも空いています。「新しいデータを書く」を押してみましょう。",
       };
     case "wrote":
       return {
-        en: `Wrote ${label(event.note)} into page ${event.page}, the next free page. Now click a page to edit its data.`,
-        ja: `${label(event.note)} を、次の空きページであるページ ${event.page} に書きました。ページをクリックして、データを書き換えてみましょう。`,
+        en: `The SSD wrote ${label(event.note)} into page ${event.page}, the next free page. Now click a valid page to edit its data.`,
+        ja: `${label(event.note)} を、次の空きページであるページ ${event.page} に書きました。有効なページをクリックして、データを書き換えてみましょう。`,
       };
     case "moved":
       return {
-        en: `Flash can't change page ${event.from} in place. ${label(event.note)} went to page ${event.to}, the next free page, and page ${event.from} turned invalid. Its old bytes are still on the chip, but nothing will read them.`,
-        ja: `フラッシュは、ページ ${event.from} をその場で書き換えられません。${label(event.note)} は次の空きページであるページ ${event.to} に書かれ、ページ ${event.from} は無効になりました。古いバイトはチップに残っていますが、もうだれも読みません。`,
+        en: `Flash can't change page ${event.from} in place. The SSD wrote ${label(event.note)} into page ${event.to}, the next free page, and marked page ${event.from} invalid. Its old bytes are still on the chip, but nothing will read them.`,
+        ja: `フラッシュは、ページ ${event.from} をその場で書き換えられません。SSDは ${label(event.note)} を次の空きページであるページ ${event.to} に書き、ページ ${event.from} を無効にしました。古いバイトはチップに残っていますが、もうだれも読みません。`,
       };
     case "full":
       return {
@@ -33,16 +33,16 @@ function caption(event: NoteEvent | null): Bi {
       };
     case "stale":
       return {
-        en: `Page ${event.page} is invalid. It holds an old version that waits for the block to be erased.`,
-        ja: `ページ ${event.page} は無効です。古い版のデータが、ブロックが消去されるのを待っています。`,
+        en: `Page ${event.page} is invalid. Its old version stays on the chip until the block is erased.`,
+        ja: `ページ ${event.page} は無効です。古い版のデータは、ブロックを消去するまでチップに残ります。`,
       };
     case "erased":
       return event.lost.length > 0
         ? {
-            en: `Erased. Every page is free again, but the valid data ${names(event.lost)} was destroyed with it. A real SSD copies valid pages to another block before it erases. The next lesson shows how.`,
+            en: `The block is erased. Every page is free again, but the valid data ${names(event.lost)} was erased too. A real SSD copies valid pages to another block before it erases a block. The next lesson shows how.`,
             ja: `消去しました。すべてのページがまた空きになりましたが、有効だったデータ ${names(event.lost)} もいっしょに消えてしまいました。本物のSSDは、消去する前に有効なページを別のブロックへ写します。そのしくみは次のレッスンで見ます。`,
           }
-        : { en: "Erased. Every page is free again.", ja: "消去しました。すべてのページがまた空きになりました。" };
+        : { en: "The block is erased. Every page is free again.", ja: "消去しました。すべてのページがまた空きになりました。" };
   }
 }
 

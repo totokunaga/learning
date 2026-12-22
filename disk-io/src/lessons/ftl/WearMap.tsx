@@ -112,8 +112,8 @@ export function WearMap() {
         {t(
           finished
             ? {
-                en: `Without leveling, ${erasesOf(race.off).filter((e) => e === 0).length} blocks were never erased, while the busiest took ${Math.max(...erasesOf(race.off))} erases. With leveling, every block took about the same, and the busiest took ${Math.max(...erasesOf(race.on))}. Moving the photos costs extra writes, which is why write amplification is higher.`,
-                ja: `ウェアレベリングなしでは、${erasesOf(race.off).filter((e) => e === 0).length} 個のブロックが一度も消去されず、いちばん忙しいブロックは ${Math.max(...erasesOf(race.off))} 回消去されました。ウェアレベリングありでは、どのブロックもほぼ同じ回数で、いちばん多くても ${Math.max(...erasesOf(race.on))} 回です。写真を動かすのにも書き込みが必要なので、書き込み増幅は大きくなります。`,
+                en: `Without wear leveling, ${erasesOf(race.off).filter((e) => e === 0).length} blocks were never erased, and the most-worn block was erased ${Math.max(...erasesOf(race.off))} times. With wear leveling, every block was erased about the same number of times, and the most-worn block was erased ${Math.max(...erasesOf(race.on))} times. Moving the photos takes extra writes, so write amplification is higher.`,
+                ja: `ウェアレベリングなしでは、${erasesOf(race.off).filter((e) => e === 0).length} 個のブロックが一度も消去されず、いちばんすり減ったブロックは ${Math.max(...erasesOf(race.off))} 回消去されました。ウェアレベリングありでは、どのブロックもほぼ同じ回数で、いちばんすり減ったブロックでも ${Math.max(...erasesOf(race.on))} 回です。写真を動かすのにも書き込みが必要なので、書き込み増幅は大きくなります。`,
               }
             : {
                 en: "64 logical blocks are in use. 48 hold photos that never change. The other 16 hold one file that gets saved again and again. Darker red means more erases.",

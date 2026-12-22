@@ -25,14 +25,14 @@ function caption(frames: readonly Frame[]): Bi {
   const collected = frames.some((f) => f.event.kind === "collect");
   const moved: Bi = first.from
     ? {
-        en: `LBA ${first.lba} was in block ${first.from.block}, page ${first.from.page}. The new data went to block ${first.to.block}, page ${first.to.page}, the next free page. The table entry now points there, and the old page is invalid.`,
+        en: `LBA ${first.lba} was in block ${first.from.block}, page ${first.from.page}. The controller wrote the new data to block ${first.to.block}, page ${first.to.page}, the next free page. The table entry now points there, and the old page is invalid.`,
         ja: `LBA ${first.lba} はブロック ${first.from.block} のページ ${first.from.page} にありました。新しいデータは、次の空きページであるブロック ${first.to.block} のページ ${first.to.page} に書かれました。対応表はそこを指すように変わり、古いページは無効になりました。`,
       }
-    : { en: `LBA ${first.lba} went to block ${first.to.block}, page ${first.to.page}.`, ja: `LBA ${first.lba} はブロック ${first.to.block} のページ ${first.to.page} に書かれました。` };
+    : { en: `The controller wrote LBA ${first.lba} to block ${first.to.block}, page ${first.to.page}.`, ja: `LBA ${first.lba} はブロック ${first.to.block} のページ ${first.to.page} に書かれました。` };
   if (!collected) return moved;
   return {
-    en: `${moved.en} Free blocks ran low, so the controller also cleaned out a block and moved some arrows. The next section shows how.`,
-    ja: `${moved.ja} 空きブロックが少なくなったので、コントローラはブロックの片づけもして、いくつかの矢印を動かしました。そのしくみは次で見ます。`,
+    en: `${moved.en} Few free blocks were left, so the controller also ran garbage collection, which moved some arrows. The next section shows how.`,
+    ja: `${moved.ja} 空きブロックが少なくなったので、コントローラはガベージコレクションも行い、いくつかの矢印が動きました。そのしくみは次で見ます。`,
   };
 }
 

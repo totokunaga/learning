@@ -57,18 +57,18 @@ function describe(event: FtlEvent | null, shown: Ftl): Bi {
     case "collect": {
       const invalid = count(shown.blocks[event.block]!.pages, "invalid");
       return {
-        en: `Fewer than ${RESERVE} free blocks are left. Block ${event.block} has the most invalid pages (${invalid}). Its ${event.valid} valid pages must be copied out first.`,
+        en: `Fewer than ${RESERVE} free blocks are left. Block ${event.block} has the most invalid pages (${invalid}). The controller copies its ${event.valid} valid ${event.valid === 1 ? "page" : "pages"} out first.`,
         ja: `空きブロックが ${RESERVE} 個より少なくなりました。無効なページがいちばん多いのはブロック ${event.block}（${invalid} ページ）です。先に、有効な ${event.valid} ページを写し出します。`,
       };
     }
     case "copy":
       return {
-        en: `Copy LBA ${event.lba} from block ${event.from.block} to block ${event.to.block}. This write is extra: the computer never asked for it.`,
+        en: `The controller copies LBA ${event.lba} from block ${event.from.block} to block ${event.to.block}. The computer never asked for this extra write.`,
         ja: `LBA ${event.lba} をブロック ${event.from.block} からブロック ${event.to.block} へ写します。これは、コンピュータが頼んでいない余分な書き込みです。`,
       };
     case "erase":
       return {
-        en: `Erase block ${event.block}. All ${CONFIG.pagesPerBlock} of its pages are free again.`,
+        en: `The controller erases block ${event.block}. All ${CONFIG.pagesPerBlock} of its pages are free again.`,
         ja: `ブロック ${event.block} を消去します。${CONFIG.pagesPerBlock} ページすべてが、また空きになりました。`,
       };
   }
@@ -112,7 +112,7 @@ export function GcSim() {
       <div className="ftl-meters">
         <div>
           <span>
-            <T en="host writes" ja="コンピュータからの書き込み" />
+            <T en="computer writes" ja="コンピュータからの書き込み" />
           </span>
           <b data-testid="ftl-host">{shown.hostWrites}</b>
         </div>

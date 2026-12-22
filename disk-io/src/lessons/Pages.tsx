@@ -14,16 +14,16 @@ export default function PagesLesson() {
         <T
           en={
             <>
-              A flash cell can only go back from 0 to 1 by being erased, and a chip never erases one cell by itself.
-              Cells are grouped into <strong>pages</strong>, and pages into <strong>blocks</strong>. This lesson shows
-              what those groups do to something as simple as editing a file.
+              Only an erase turns a flash cell from 0 back to 1. A chip never erases one cell by itself. Cells are
+              grouped into <strong>pages</strong>, and pages into <strong>blocks</strong>. This lesson shows why an
+              SSD writes an edited file to a new page instead of changing the old one.
             </>
           }
           ja={
             <>
               フラッシュのセルを0から1にもどす方法は消去だけです。そしてチップは、セルを1つだけ消去することはありません。セルは
               <strong>ページ</strong>にまとめられ、ページはさらに<strong>ブロック</strong>
-              にまとめられています。このレッスンでは、このまとまりのせいで、ファイルを書き換えるだけのことがどうなるのかを見ます。
+              にまとめられています。このレッスンでは、ファイルを書き換えたとき、SSDが古いページを変えずに新しいページに書く理由を見ます。
             </>
           }
         />
@@ -55,7 +55,7 @@ export default function PagesLesson() {
         <T
           en={
             <>
-              So what happens when you change a file? Erasing the block would wipe every other page in it too. Instead,
+              So what happens when you change a file? Erasing the block would also erase every other page in it. Instead,
               the SSD writes the new version into the next free page and marks the old page <strong>invalid</strong>.
               The page with the current data is <strong>valid</strong>. The old bytes stay on the chip until the whole
               block is erased.
@@ -73,8 +73,8 @@ export default function PagesLesson() {
       <Stage
         title={{ en: "One block of flash pages", ja: "フラッシュのページが並ぶ1つのブロック" }}
         hint={{
-          en: "Write a few notes, then click a valid page to edit it. Keep editing until the block is full, then erase it.",
-          ja: "データをいくつか書いてから、有効なページをクリックして書き換えてみましょう。ブロックがいっぱいになるまで書き換えたら、消去してみましょう。",
+          en: "Press Write new data a few times, then click a valid page to edit it. Keep editing until the block is full, then erase it.",
+          ja: "「新しいデータを書く」を何回か押してから、有効なページをクリックして書き換えてみましょう。ブロックがいっぱいになるまで書き換えたら、消去してみましょう。",
         }}
       >
         <PageGrid />
@@ -105,8 +105,8 @@ export default function PagesLesson() {
         <T
           en={
             <>
-              A flash chip is built up in steps, each made of many copies of the one before it. Here are the steps in
-              one real chip, Micron's B17A, a 512 Gbit TLC die.
+              A flash chip is built in steps. Each step is many copies of the step before it. Here are the steps in one
+              real chip, Micron's B17A, a 512 Gbit TLC die.
             </>
           }
           ja={
@@ -135,14 +135,15 @@ export default function PagesLesson() {
         <T
           en={
             <>
-              The three operations take very different amounts of time. A read only senses whether current flows.
+              The three operations take different amounts of time. A read only senses whether current flows.
               Programming sends short pulses of high voltage and checks the cell after each one, until the cell reaches
-              its level. That takes 10 or more times as long as a read. An erase works on a whole block and takes longer still.
+              its level. That takes about 8 to 18 times as long as a read. An erase works on a whole block and takes about
+              60 times as long as a read.
             </>
           }
           ja={
             <>
-              3つの操作にかかる時間は、大きくちがいます。読み出しは、電流が流れるかどうかを調べるだけです。書き込みは、高い電圧を短いパルスでくり返しかけ、そのたびにセルが目標のレベルに届いたかを確かめます。そのため、読み出しの10倍以上かかります。消去はブロック全体に対して行うので、さらに時間がかかります。
+              3つの操作は、かかる時間がちがいます。読み出しは、電流が流れるかどうかを調べるだけです。書き込みは、高い電圧を短いパルスでくり返しかけ、そのたびにセルが目標のレベルに届いたかを確かめます。そのため、読み出しの約8〜18倍かかります。消去はブロック全体に対して行うので、読み出しの約60倍かかります。
             </>
           }
         />
@@ -152,13 +153,13 @@ export default function PagesLesson() {
           en={
             <>
               The numbers below come from <em>Operating Systems: Three Easy Pieces</em>, a free textbook. Newer 3D chips
-              are in the same range. A 2021 study measured a 48-layer TLC chip at about 90 µs per read, 700 µs per
+              are in the same range. A 2021 study by Park and others at the ASPLOS conference measured a 48-layer TLC chip at about 90 µs per read, 700 µs per
               program, and 5 ms per erase.
             </>
           }
           ja={
             <>
-              下の数字は、無料の教科書『Operating Systems: Three Easy Pieces』にのっているものです。新しい3Dのチップも、同じくらいの範囲に入ります。2021年の研究では、48層のTLCのチップで、読み出しが約
+              下の数字は、無料の教科書『Operating Systems: Three Easy Pieces』にのっているものです。新しい3Dのチップも、同じくらいの範囲に入ります。2021年に学会ASPLOSで発表されたParkらの研究では、48層のTLCのチップで、読み出しが約
               90 µs、書き込みが約 700 µs、消去が約 5 ms でした。
             </>
           }

@@ -14,7 +14,7 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              An SSD has no platters and no heads. It keeps every bit as a small group of electrons, locked inside a
+              An SSD has no platters and no heads. It keeps every bit as a small group of electrons, trapped inside a
               cell on a <strong>NAND flash</strong> chip. This lesson opens one cell and shows how electrons get in, how
               they get out, and how the chip reads them.
             </>
@@ -91,8 +91,8 @@ export default function FlashCellLesson() {
           <T
             en={
               <>
-                <strong>Source, drain, and channel.</strong> As in any transistor, current flows from the source to the
-                drain when the gate opens a channel between them.
+                <strong>Source, drain, and channel.</strong> As in any transistor, current flows between the source and
+                the drain when the gate opens a channel.
               </>
             }
             ja={
@@ -126,16 +126,17 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              Trapped electrons push back against the gate, so a programmed cell needs a higher gate voltage before it
-              turns on. That voltage is the cell's <strong>threshold voltage</strong>. To read, the chip puts a read
-              voltage between the two thresholds on the gate and checks whether current flows.
+              The negative charge of the trapped electrons cancels part of the gate voltage, so a programmed cell needs
+              a higher gate voltage before it turns on. That voltage is the cell's <strong>threshold voltage</strong>.
+              To read the cell, the chip puts a read voltage on the gate and checks whether current flows. The read
+              voltage is between the threshold voltage of an erased cell and that of a programmed cell.
             </>
           }
           ja={
             <>
-              閉じこめた電子はゲートの力を打ち消すので、書き込んだセルをONにするには、より高いゲート電圧が必要になります。この電圧を、セルの
+              閉じこめた電子のマイナスの電荷が、ゲートの電圧の一部を打ち消します。そのため、書き込んだセルをONにするには、より高いゲート電圧が必要になります。この電圧を、セルの
               <strong>しきい値電圧</strong>
-              といいます。読み出すときは、2つのしきい値電圧の間にある読み出し電圧をゲートにかけ、電流が流れるかどうかを調べます。
+              といいます。読み出すときは、ゲートに読み出し電圧をかけ、電流が流れるかどうかを調べます。読み出し電圧は、消去したセルと書き込んだセルの、2つのしきい値電圧の間にあります。
             </>
           }
         />
@@ -193,15 +194,15 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              The charge doesn't have to be all or nothing. If the chip programs a cell in small, careful steps, it can
-              stop at one of several levels. Four levels store 2 bits, 8 levels store 3 bits, and 16 levels store 4
+              The charge doesn't have to be all or nothing. If the chip programs a cell in short pulses and checks the
+              cell after each one, it can stop at one of several levels. Four levels store 2 bits, 8 levels store 3 bits, and 16 levels store 4
               bits. These cells are called MLC, TLC, and QLC, and a cell with one bit is SLC. To read a cell with more
               levels, the chip tries more read voltages.
             </>
           }
           ja={
             <>
-              電荷は「全部か、ゼロか」でなくてもかまいません。チップが少しずつ慎重に書き込めば、いくつかあるレベルのどれかで止めることができます。レベルが4つなら2ビット、8つなら3ビット、16なら4ビットを記録できます。このようなセルをMLC、TLC、QLCとよび、1ビットのセルをSLCとよびます。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
+              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4つなら2ビット、8つなら3ビット、16なら4ビットを記録できます。このようなセルをMLC、TLC、QLCとよび、1ビットのセルをSLCとよびます。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
             </>
           }
         />
@@ -211,13 +212,14 @@ export default function FlashCellLesson() {
           en={
             <>
               Every level has to fit in the same voltage window, so the gaps between levels shrink. A cell that loses a
-              few electrons can slide into the next level and read wrong. Hitting such narrow levels takes more careful
-              programming, which is slower, and the cells wear out after fewer program and erase cycles.
+              few electrons can drift into a neighboring level and read wrong. To hit such narrow levels, the chip uses
+              smaller pulses and more of them, so programming is slower. The cells also wear out after fewer program and
+              erase cycles.
             </>
           }
           ja={
             <>
-              どのレベルも同じ幅の電圧の中に入れなければならないので、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルにぴったり合わせるには、より慎重な書き込みが必要なので時間がかかり、書き込み・消去サイクルもより少ない回数でセルがすり減ってしまいます。
+              どのレベルも同じ幅の電圧の中に入れなければならないので、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、セルはより少ない回数の書き込み・消去サイクルですり減ってしまいます。
             </>
           }
         />
@@ -237,8 +239,8 @@ export default function FlashCellLesson() {
             en={
               <>
                 Neighboring levels differ in only one bit. This order of labels is called a <strong>Gray code</strong>.
-                If a cell drifts into the level next door, only one bit comes out wrong, and the error-correcting codes
-                stored with each page can fix a few wrong bits.
+                If a cell drifts into a neighboring level, only one bit comes out wrong. Each page also stores
+                error-correcting codes, which can fix a few wrong bits.
               </>
             }
             ja={
@@ -258,14 +260,14 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              For years, flash chips held more by making cells smaller. Smaller cells became hard to keep reliable, so
-              makers started stacking them instead. In <strong>3D NAND</strong>, layers of cells sit on top of each
+              For years, flash chips held more by making cells smaller. But a smaller cell holds fewer electrons, so
+              losing a few of them can change its level. Makers started stacking cells instead. In <strong>3D NAND</strong>, layers of cells sit on top of each
               other. A hole etched down through every layer forms a column of cells that share one channel.
             </>
           }
           ja={
             <>
-              何年もの間、フラッシュのチップはセルを小さくすることで容量を増やしてきました。けれども小さくしたセルは信頼性を保つのが難しくなり、メーカーはセルを積み重ねるようになりました。
+              何年もの間、フラッシュのチップはセルを小さくすることで容量を増やしてきました。けれども、小さなセルには電子が少ししか入らないので、数個ぬけただけでレベルが変わってしまうことがあります。そこでメーカーは、セルを積み重ねるようになりました。
               <strong>3D NAND</strong>
               では、セルの層が上に上にと重なっています。すべての層をつらぬいて下まであけた穴が、1本のチャネルを共有するセルの列になります。
             </>

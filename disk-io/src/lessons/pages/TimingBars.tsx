@@ -99,8 +99,8 @@ export function TimingBars() {
         </button>
         <span className="pg-note">
           <T
-            en="Slowed down so that 1 ms takes 1 second. The faint part of a bar is the range of typical values."
-            ja="1 ms が1秒になるように、ゆっくり再生しています。バーのうすい部分は、よくある値の幅です。"
+            en="The bars move 1,000 times slower than real time, so 1 ms takes 1 second. The faint part of a bar is the range of typical values."
+            ja="バーは実際の1,000分の1の速さで動くので、1 ms が1秒になります。バーのうすい部分は、よくある値の幅です。"
           />
         </span>
       </div>

@@ -45,13 +45,13 @@ function caption(level: Level, event: CellEvent | null): Bi {
       };
     case "tunnel-in":
       return {
-        en: "Program. 15 to 20 V on the control gate pulls electrons up from the channel. They tunnel through the thin oxide and get stuck in the floating gate, which has insulator on every side.",
+        en: "Program. 15 to 20 V on the control gate pulls electrons up from the channel. They tunnel through the thin oxide into the floating gate. Insulator surrounds the floating gate on every side, so the electrons stay there.",
         ja: "書き込み。制御ゲートに 15〜20 V をかけると、チャネルの電子が上に引っぱられます。電子は薄い酸化膜を通りぬけて浮遊ゲートに入り、そこから出られなくなります。浮遊ゲートのまわりは、すべて絶縁体だからです。",
       };
     case "tunnel-out":
       return {
-        en: "Erase. The voltage is flipped. About 20 V goes on the silicon underneath while the control gate stays at 0 V, and the trapped electrons tunnel back down.",
-        ja: "消去。電圧の向きを逆にします。下のシリコンに約 20 V をかけ、制御ゲートは 0 V のままにすると、閉じこめられていた電子が下へ通りぬけて出ていきます。",
+        en: "Erase. The chip reverses the voltage. It puts about 20 V on the silicon underneath and keeps the control gate at 0 V. The trapped electrons tunnel back down.",
+        ja: "消去。チップは電圧の向きを逆にします。下のシリコンに約 20 V をかけ、制御ゲートは 0 V のままにします。閉じこめられていた電子は、下へ通りぬけて出ていきます。",
       };
     case "unchanged":
       return event.action === "program"
@@ -60,22 +60,22 @@ function caption(level: Level, event: CellEvent | null): Bi {
     case "kept":
       return level === "programmed"
         ? {
-            en: "Power off. Nothing pushes or pulls on the electrons now, and the insulator gives them no way out, so they stay put for years. Press Read when the power comes back.",
-            ja: "電源オフ。もう電子を押したり引いたりするものはありません。でも絶縁体に囲まれているので出口がなく、電子は何年もそのまま残ります。電源が戻ったら「読み出す」を押してみましょう。",
+            en: "Power off. No voltage pushes or pulls on the electrons now. Insulator surrounds them, so they stay in the floating gate for years. Press Read when the power comes back.",
+            ja: "電源オフ。もう電子を押したり引いたりする電圧はありません。でも絶縁体に囲まれているので、電子は何年も浮遊ゲートに残ります。電源が戻ったら「読み出す」を押してみましょう。",
           }
         : {
-            en: "Power off. The cell was empty, and it stays empty. An empty cell is also a bit: it reads 1.",
-            ja: "電源オフ。セルは空だったので、空のままです。空のセルもビットの一つで、1と読まれます。",
+            en: "Power off. The cell was empty, and it stays empty. An empty cell also stores a bit. It reads 1.",
+            ja: "電源オフ。セルは空だったので、空のままです。空のセルもビットを1つ記録していて、1と読まれます。",
           };
     case "read":
       return event.conducts
         ? {
-            en: "Read. A small read voltage on the control gate is enough to turn this cell on. Current flows from source to drain, so the cell reads 1.",
-            ja: "読み出し。制御ゲートに小さな読み出し電圧をかけるだけで、このセルはONになります。ソースからドレインへ電流が流れるので、このセルは1と読まれます。",
+            en: "Read. A small read voltage on the control gate is enough to turn this cell on. Current flows between the source and the drain, so the cell reads 1.",
+            ja: "読み出し。制御ゲートに小さな読み出し電圧をかけるだけで、このセルはONになります。ソースとドレインの間に電流が流れるので、このセルは1と読まれます。",
           }
         : {
-            en: "Read. The trapped electrons push back against the gate, so the same read voltage can't open a channel. No current flows, so the cell reads 0.",
-            ja: "読み出し。閉じこめた電子がゲートの力を打ち消すので、同じ読み出し電圧ではチャネルができません。電流が流れないので、このセルは0と読まれます。",
+            en: "Read. The trapped electrons cancel part of the gate voltage, so the same read voltage can't open a channel. No current flows, so the cell reads 0.",
+            ja: "読み出し。閉じこめた電子がゲートの電圧の一部を打ち消すので、同じ読み出し電圧ではチャネルができません。電流が流れないので、このセルは0と読まれます。",
           };
   }
 }

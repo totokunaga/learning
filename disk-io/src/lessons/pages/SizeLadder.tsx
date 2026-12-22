@@ -100,7 +100,7 @@ export function SizeLadder() {
           <T en="Back to the page" ja="ページにもどる" />
         </button>
         <span className="pg-note">
-          <T en="Bar lengths use a log scale: each step right is 10 times more bytes." ja="バーの長さは対数目盛です。右へ1目盛り進むごとに、バイト数が10倍になります。" />
+          <T en="Bar lengths use a log scale. Every 10 times more bytes adds the same length to a bar." ja="バーの長さは対数目盛です。バイト数が10倍になるごとに、バーは同じ長さだけのびます。" />
         </span>
       </div>
     </>
