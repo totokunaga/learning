@@ -34,15 +34,15 @@ function caption(s: Step | null, vaddr: number, faulted: boolean): Bi {
       };
     case "load":
       return {
-        en: `Page ${p} belongs to the program and waits on disk. The OS copies it into free frame ${s.frame} and writes frame ${s.frame} into the page table.`,
-        ja: `ページ${p}はこのプログラムのもので、ディスクで待っています。OSはそれを空いているフレーム${s.frame}に写し、ページテーブルにフレーム${s.frame}と書き込みます。`,
+        en: `Page ${p} belongs to the program and is stored on disk. The OS copies it into free frame ${s.frame} and writes frame ${s.frame} into the page table.`,
+        ja: `ページ${p}はこのプログラムのもので、ディスクにあります。OSはそれを空いているフレーム${s.frame}に写し、ページテーブルにフレーム${s.frame}と書き込みます。`,
       };
     case "retry":
       return { en: "The OS lets the program run again, and the CPU retries the same read.", ja: "OSがプログラムを再開させ、CPUは同じ読み出しをもう一度行います。" };
     case "done":
       return {
-        en: `Page ${p} is in frame ${s.frame}, so the read goes to physical address ${hex4(s.paddr)}.${faulted ? " The program never noticed the page fault." : ""}`,
-        ja: `ページ${p}はフレーム${s.frame}にあるので、読み出しは物理アドレス ${hex4(s.paddr)} に届きます。${faulted ? "プログラムは、ページフォールトが起きたことに気づきません。" : ""}`,
+        en: `Page ${p} is in frame ${s.frame}, so the read goes to physical address ${hex4(s.paddr)}.${faulted ? " None of the program's own code ran during the page fault. To the program, the read only took longer." : ""}`,
+        ja: `ページ${p}はフレーム${s.frame}にあるので、読み出しは物理アドレス ${hex4(s.paddr)} に届きます。${faulted ? "ページフォールトの間、プログラム自身のコードは1行も動いていません。プログラムから見ると、読み出しに時間がかかっただけです。" : ""}`,
       };
     case "segfault":
       return p === 0

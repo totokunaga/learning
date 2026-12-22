@@ -49,8 +49,8 @@ export function WriteNumber() {
     <Stage
       title={{ en: "Write a number", ja: "数を書き込む" }}
       hint={{
-        en: "Type a number or press +1 until a byte rolls over. Then flip the byte order and watch the bytes swap places.",
-        ja: "数を入力するか、+1を押してバイトが繰り上がるところを見ましょう。次にバイトの順番を切り替えて、バイトが入れかわるようすを見ましょう。",
+        en: "Type a number, or press +1 until a byte goes from 0xFF to 0x00. Then switch the byte order and watch the bytes swap places.",
+        ja: "数を入力するか、バイトが0xFFから0x00になるまで+1を押しましょう。次にバイトの順番を切り替えて、バイトが入れかわるようすを見ましょう。",
       }}
     >
       <div className="bytes-number">
@@ -61,7 +61,7 @@ export function WriteNumber() {
             inputMode="text"
             spellCheck={false}
             aria-invalid={bad}
-            aria-label={t({ en: "A whole number from 0 to 4294967295, in decimal or 0x hex", ja: "0から4294967295までの整数（10進数か、0xで始まる16進数）" })}
+            aria-label={t({ en: "A whole number from 0 to 4294967295, in decimal or 0x hex", ja: "10進数か、0xで始まる16進数で書いた、0から4294967295までの整数" })}
             onChange={(e) => {
               setText(e.target.value);
               const n = parseNumber(e.target.value);

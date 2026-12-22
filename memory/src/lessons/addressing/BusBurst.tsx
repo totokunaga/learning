@@ -22,12 +22,12 @@ const CAPTION: Readonly<Record<BusStep["kind"] | "idle", (beat: number) => Bi>> 
     ja: `チップが最初のビットをデータバスにのせるまで、約 ${COMMAND_NS.read} ns かかります。`,
   }),
   beat: (beat) => ({
-    en: `Transfer ${beat + 1} of ${BURST_LENGTH}. Each of the ${CHIPS} chips puts 8 bits on its own 8 wires, so 64 bits cross at once.`,
-    ja: `${BURST_LENGTH}回中${beat + 1}回目の転送です。${CHIPS}個のチップが、それぞれ自分の8本の配線に8ビットずつのせるので、一度に64ビットが渡ります。`,
+    en: `Transfer ${beat + 1} of ${BURST_LENGTH}. Each of the ${CHIPS} chips puts 8 bits on its own 8 wires, so the data bus carries 64 bits at once.`,
+    ja: `${BURST_LENGTH}回中${beat + 1}回目の転送です。${CHIPS}個のチップが、それぞれ自分の8本の配線に8ビットずつのせるので、データバスは一度に64ビットを運びます。`,
   }),
   done: () => ({
-    en: `${BURST_LENGTH} transfers of ${BYTES_PER_BEAT} bytes make ${LINE_BYTES} bytes, one cache line. Two transfers happen in each clock tick, so the burst took only 4 ticks.`,
-    ja: `${BYTES_PER_BEAT}バイトの転送を${BURST_LENGTH}回で${LINE_BYTES}バイト、キャッシュライン1本分です。クロック1回につき転送が2回あるので、このバーストはたった4クロックで終わりました。`,
+    en: `${BURST_LENGTH} transfers of ${BYTES_PER_BEAT} bytes make ${LINE_BYTES} bytes, one cache line. Two transfers happen in each clock tick, so the burst took 4 ticks.`,
+    ja: `${BYTES_PER_BEAT}バイトの転送を${BURST_LENGTH}回で${LINE_BYTES}バイト、キャッシュライン1本分です。クロック1回につき転送が2回あるので、このバーストは4クロックで終わりました。`,
   }),
 };
 
@@ -83,7 +83,7 @@ export function BusBurst() {
     <Stage
       title={{ en: "Across the bus", ja: "バスを渡る" }}
       hint={{
-        en: "Press Send a read to watch one whole read, or press Step to go one move at a time.",
+        en: "Press Send a read to watch one whole read, or press Step to go one step at a time.",
         ja: "「読み出しを送る」で読み出しを最後まで見られます。「1ステップ」で1つずつ進めることもできます。",
       }}
     >

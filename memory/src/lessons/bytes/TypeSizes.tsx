@@ -32,7 +32,7 @@ const DECLARATION: Readonly<Record<CType, { code: string; sizeof: string; value:
     value: 3.14,
     color: "var(--accent-2)",
     note: {
-      en: "Eight bytes. The bits follow a special format for numbers with a decimal point, so you cannot spot the 3 or the 14 in them.",
+      en: "Eight bytes. The bits use a fixed format for numbers with a decimal point, so you cannot spot the 3 or the 14 in them.",
       ja: "8バイトです。小数点のある数のための決まった形式でビットを並べるので、バイトを見ても3や14は見つかりません。",
     },
   },

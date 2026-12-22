@@ -52,7 +52,7 @@ function caption(run: Run, ns: number): Bi {
     const n = run.done.length;
     if (n === 0)
       return {
-        en: "The bank is closed. Click a row to read from it, or run one of the lists below.",
+        en: "No row in the bank is open. Click a row to read from it, or run one of the lists below.",
         ja: "バンクの行はどれも閉じています。行をクリックして読み出すか、下のリストを実行しましょう。",
       };
     const count = (k: AccessKind) => run.done.filter((a) => a.kind === k).length;
@@ -297,7 +297,7 @@ export function RowHits() {
           {t({ en: "6 reads in row 3", ja: "行3から6回読む" })}
         </button>
         <button type="button" className="btn" onClick={() => setRun(enqueue(IDLE_RUN, JUMPING))}>
-          {t({ en: "6 reads that jump between rows", ja: "行をまたいで6回読む" })}
+          {t({ en: "6 reads that change rows", ja: "行を変えながら6回読む" })}
         </button>
         <button type="button" className="btn" onClick={() => setRun(IDLE_RUN)}>
           {t({ en: "Reset", ja: "リセット" })}

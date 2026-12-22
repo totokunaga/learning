@@ -9,8 +9,8 @@ export const photos = [
       ja: "真上から見た黒いマザーボード。四角いCPUソケットと、そのすぐ上に細長いスロットが4本ある",
     },
     caption: {
-      en: "A whole motherboard. The four long slots above the square CPU socket hold the RAM sticks. The memory bus runs between the socket and the slots through copper traces hidden inside the board.",
-      ja: "マザーボード全体です。四角いCPUソケットの上にある4本の細長いスロットに、RAMスティックをさします。メモリバスは、基板の中に隠れた銅の配線パターンを通って、ソケットとスロットの間を結んでいます。",
+      en: "A whole motherboard. The four long slots above the square CPU socket hold the RAM sticks. The memory bus is the copper traces inside the board that connect the socket to the slots.",
+      ja: "マザーボード全体です。四角いCPUソケットの上にある4本の細長いスロットに、RAMスティックをさします。メモリバスは、基板の中にある銅の配線パターンで、ソケットとスロットをつないでいます。",
     },
   },
   {

@@ -60,8 +60,8 @@ export function TwoPrograms() {
       ja: `CPUは、${t(OWNER[pick.program].name)}のページテーブルでページ${page}を探します。`,
     },
     frame: {
-      en: `The table says page ${page} sits in frame ${frame} of RAM.`,
-      ja: `表によると、ページ${page}はRAMのフレーム${frame}にあります。`,
+      en: `The page table shows that page ${page} is in frame ${frame} of RAM.`,
+      ja: `ページテーブルを見ると、ページ${page}はRAMのフレーム${frame}にあります。`,
     },
     done: {
       en: `Frame ${frame} with the same offset gives physical address ${tr.kind === "ok" ? hex4(tr.paddr) : ""}. Now try the same address in the other program.`,

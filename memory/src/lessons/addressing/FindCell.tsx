@@ -36,12 +36,12 @@ const CAPTION: Readonly<Record<Phase, (r: CellRead, bits: string) => Bi>> = {
     ja: `このアドレスは2進数で ${bits} です。最初の1ビットがバンクを、次の3ビットが行を、最後の3ビットが列を選びます。「読み出す」を押しましょう。`,
   }),
   bank: ({ at }) => ({
-    en: `The bank bit is ${at.bank}, so bank ${at.bank} does this read. The other bank is free to work on a different request.`,
+    en: `The bank bit is ${at.bank}, so bank ${at.bank} does this read. The other bank can handle a different request at the same time.`,
     ja: `バンクのビットは ${at.bank} なので、バンク${at.bank}がこの読み出しを担当します。もう一方のバンクは、別の要求を同時に進められます。`,
   }),
   row: ({ at }) => ({
-    en: `The row decoder turns the 3 row bits into one word line. Word line ${at.row} switches on the transistor of every cell in row ${at.row}.`,
-    ja: `行デコーダが、行の3ビットを1本のワード線に変えます。ワード線${at.row}が、行${at.row}にあるすべてのセルのトランジスタをONにします。`,
+    en: `The row decoder uses the 3 row bits to pick one word line. Word line ${at.row} switches on the transistor of every cell in row ${at.row}.`,
+    ja: `行デコーダが、行の3ビットを使って1本のワード線を選びます。ワード線${at.row}が、行${at.row}にあるすべてのセルのトランジスタをONにします。`,
   }),
   copy: ({ at }) => ({
     en: `All ${COLS} cells in row ${at.row} share their charge with their bit lines. The sense amplifiers read every bit and hold the whole row. Together they are the row buffer.`,
@@ -52,7 +52,7 @@ const CAPTION: Readonly<Record<Phase, (r: CellRead, bits: string) => Bi>> = {
     ja: `列の3ビットが、行バッファの中から列${at.col}を選びます。`,
   }),
   done: ({ bit }) => ({
-    en: `Out comes ${bit}. Reading drained the cells, so the row buffer writes the whole row back before the row closes.`,
+    en: `The bit read out is ${bit}. Reading lowered the charge in the cells, so the row buffer writes the whole row back before the row closes.`,
     ja: `出てきたビットは ${bit} です。読み出しでセルの電荷は減ってしまったので、行を閉じる前に、行バッファが行全体を書き戻します。`,
   }),
 };
@@ -302,7 +302,7 @@ export function FindCell() {
       title={{ en: "Find a cell", ja: "セルを探す" }}
       hint={{
         en: "Flip the address bits or click any cell, then press Read and watch the chip find it.",
-        ja: "アドレスのビットを切り替えるか、好きなセルをクリックしてから「読み出す」を押し、チップがそのセルを探すようすを見ましょう。",
+        ja: "アドレスのビットを切り替えるか、好きなセルをクリックしましょう。次に「読み出す」を押して、チップがそのセルを探すようすを見ましょう。",
       }}
     >
       <div className="addressing-banks">

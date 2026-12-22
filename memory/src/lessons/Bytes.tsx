@@ -14,15 +14,15 @@ export default function BytesLesson() {
           en={
             <>
               In the toy chip, each address picked one bit. Real memory gives each address a whole{" "}
-              <strong>byte</strong>, which is 8 bits. A program never asks for a single bit. So how do numbers, letters,
-              and whole sentences fit into a row of bytes?
+              <strong>byte</strong>, which is 8 bits. A program never reads just one bit. So how do numbers and text fit
+              into a row of bytes?
             </>
           }
           ja={
             <>
               おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、アドレス1つに
               <strong>バイト</strong>
-              、つまり8ビットがまるごと割り当てられています。プログラムが1ビットだけを求めることはありません。では、数や文字、そして文章は、バイトの並びにどう収まるのでしょう？
+              、つまり8ビットがまるごと割り当てられています。プログラムが1ビットだけを読むことはありません。では、数や文字列は、バイトの並びにどう収まるのでしょう？
             </>
           }
         />
@@ -36,15 +36,15 @@ export default function BytesLesson() {
           en={
             <>
               A byte holds a number from 0 to 255. Programmers usually write bytes in <strong>hexadecimal</strong>, or
-              base 16, where the digits run from 0 to 9 and then A to F. Two hex digits make exactly one byte, so 0x00 is
-              0 and 0xFF is 255. The 0x in front only says that the number is in hex. Memory is one long row of bytes
-              numbered 0, 1, 2, and so on, and that number is the byte's address.
+              base 16. Its digits are 0 to 9 and then A to F. Two hex digits make one byte, so 0x00 is 0 and 0xFF is
+              255. The 0x in front marks the number as hex. Memory is one long row of bytes numbered 0, 1, 2, and so
+              on. A byte's number is its address.
             </>
           }
           ja={
             <>
               1バイトには、0から255までの数が入ります。プログラマはふつう、バイトを<strong>16進数</strong>
-              で書きます。16進数では、数字が0から9まで進んだあと、AからFが続きます。16進数の2けたがちょうど1バイトなので、0x00は0、0xFFは255です。前についている0xは、16進数だという印にすぎません。メモリは0、1、2と番号のついたバイトの長い列で、その番号がバイトのアドレスです。
+              で書きます。16進数では、数字が0から9まで進んだあと、AからFが続きます。16進数の2けたで1バイトなので、0x00は0、0xFFは255です。前についている0xは、16進数だという印です。メモリは0、1、2と番号のついたバイトの長い列です。その番号がバイトのアドレスです。
             </>
           }
         />
@@ -78,13 +78,13 @@ export default function BytesLesson() {
               <>
                 The names come from <em>Gulliver's Travels</em>, a novel from 1726. In it, two nations go to war over
                 which end of a boiled egg to crack first. The computer scientist Danny Cohen borrowed the names in 1980.
-                Internet protocols send numbers big-endian, so a little-endian computer has to swap the bytes when it
+                Internet protocols put numbers in big-endian order, so a little-endian computer has to swap the bytes when it
                 reads a number from a packet header.
               </>
             }
             ja={
               <>
-                この名前は、1726年の小説『ガリバー旅行記』から来ています。物語の中では、ゆで卵をどちらの端から割るかで、2つの国が戦争をします。1980年に、コンピュータ科学者のダニー・コーエンがこの名前を借りました。インターネットの通信規約は数をビッグエンディアンで送ります。そのためリトルエンディアンのコンピュータは、パケットのヘッダから数を読むとき、バイトを入れかえなければなりません。
+                この名前は、1726年の小説『ガリバー旅行記』から来ています。物語の中では、ゆで卵をどちらの端から割るかで、2つの国が戦争をします。1980年に、コンピュータ科学者のダニー・コーエンがこの名前を借りました。インターネットの通信規約では、数をビッグエンディアンの順番で並べます。そのためリトルエンディアンのコンピュータは、パケットのヘッダから数を読むとき、バイトを入れかえなければなりません。
               </>
             }
           />
@@ -101,7 +101,7 @@ export default function BytesLesson() {
               Memory can only hold numbers, so each letter gets a number. <strong>ASCII</strong>, a code from 1963,
               numbers 128 characters. A is 65, a is 97, the digit 0 is 48, and a space is 32. In C, a string is the
               bytes of its characters in a row, followed by one byte of 0 called the <strong>null terminator</strong>.
-              That 0 tells a program where the text ends.
+              A program finds the end of the text by looking for that 0.
             </>
           }
           ja={
@@ -109,7 +109,7 @@ export default function BytesLesson() {
               メモリに入れられるのは数だけなので、文字にはそれぞれ番号がついています。1963年に作られた
               <strong>ASCII</strong>
               は、128個の文字に番号をつけた決まりです。Aは65、aは97、数字の0は48、空白は32です。C言語の文字列は、文字のバイトを順に並べ、最後に0のバイトを1つつけたものです。この0を
-              <strong>ヌル終端</strong>と呼び、プログラムはこれを見て、文字列がどこで終わるかを知ります。
+              <strong>ヌル終端</strong>と呼びます。プログラムはこの0を探して、文字列がどこで終わるかを知ります。
             </>
           }
         />
@@ -118,7 +118,7 @@ export default function BytesLesson() {
         <T
           en={
             <>
-              ASCII has no Japanese characters. Most text today uses <strong>UTF-8</strong>, which keeps every ASCII
+              ASCII has no Japanese characters. Most text today uses <strong>UTF-8</strong>. UTF-8 stores every ASCII
               character as the same single byte and uses 3 bytes for most Japanese characters.
             </>
           }
@@ -159,13 +159,13 @@ export default function BytesLesson() {
           <T
             en={
               <>
-                Bytes do not know what they mean. The byte 0x41 is the letter A when the program reads it as a char, and
-                the number 65 when it reads it as a number. The type in the code decides how the CPU reads the bytes.
+                Memory does not store a type with each byte. The byte 0x41 is the letter A when the program reads it as a char, and
+                the number 65 when it reads it as a number. The type in the code determines how the CPU reads the bytes.
               </>
             }
             ja={
               <>
-                バイトは、自分が何を表しているのかを知りません。0x41というバイトは、プログラムがcharとして読めば文字のA、数として読めば65です。バイトをどう読むかを決めるのは、コードに書いた型です。
+                メモリは、バイトといっしょに型を記録しません。0x41というバイトは、プログラムがcharとして読めば文字のA、数として読めば65です。バイトをどう読むかを決めるのは、コードに書いた型です。
               </>
             }
           />
