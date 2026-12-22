@@ -30,8 +30,8 @@ const SAYS: Record<Op, (a: number) => Bi> = {
     ja: `レジスタAの値を、RAMのアドレス${a}にコピーします。`,
   }),
   JMP: (a) => ({
-    en: `Jump: put ${a} into the PC, so the next instruction comes from address ${a}.`,
-    ja: `ジャンプします。PCに${a}を入れるので、次の命令はアドレス${a}から取ってきます。`,
+    en: `Jump to address ${a}. The CPU puts ${a} into the PC, so the next instruction comes from address ${a}.`,
+    ja: `アドレス${a}へジャンプします。PCに${a}を入れるので、次の命令はアドレス${a}から取ってきます。`,
   }),
   JZ: (a) => ({
     en: `If the last result was zero, jump to address ${a}. Otherwise go on to the next instruction.`,
@@ -183,7 +183,7 @@ export default function CpuCycleLesson() {
             }
             ja={
               <>
-                <b>フラグ</b>：直前のALUの結果について教えてくれる、1ビットの値です。Zは「結果が0だった」という意味です。Cは「結果が8ビットに収まらなかった」という意味で、足し算で繰り上がったときや、引き算で上の桁から借りてきたときに1になります。
+                <b>フラグ</b>：直前のALUの結果を表す、1ビットの値です。Zは「結果が0だった」という意味です。Cは「結果が8ビットに収まらなかった」という意味です。Cは、足し算で繰り上がったときや、引き算で上の桁から借りたときに1になります。
               </>
             }
           />
@@ -238,7 +238,7 @@ export default function CpuCycleLesson() {
             }
             ja={
               <>
-                <b>ループやif文は、ジャンプで作られています。</b>ジャンプ命令がするのは、PCに新しいアドレスを書き込むことだけです。CPUは「ループ」というものを知りません。次にPCが指しているアドレスから、ただフェッチするだけです。
+                <b>ループやif文は、ジャンプで作られています。</b>ジャンプ命令がするのは、PCに新しいアドレスを書き込むことだけです。CPUの中に、ループを記録するしくみはありません。CPUは、PCが次に指しているアドレスからフェッチするだけです。
               </>
             }
           />
@@ -268,13 +268,14 @@ export default function CpuCycleLesson() {
             en={
               <>
                 Our toy CPU needs 5 to 8 steps per instruction. A real core ticks billions of times per second and
-                finishes several instructions on each tick. It does this by overlapping the steps of different
-                instructions. This is called <b>pipelining</b>, and it's the next lesson.
+                finishes several instructions on each tick. First, it overlaps the steps of different instructions.
+                This is called <b>pipelining</b>, and it's the next lesson. Second, it runs several pipelines side by
+                side, so more than one instruction can finish on the same tick.
               </>
             }
             ja={
               <>
-                私たちのおもちゃのCPUは、1つの命令に5〜8ステップかかります。本物のコアは1秒間に何十億回もティックし、1回のティックでいくつもの命令を完了させます。そのために、別々の命令のステップを重ねて同時に進めています。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。
+                私たちのおもちゃのCPUは、1つの命令に5〜8ステップかかります。本物のコアは1秒間に何十億回もティックし、1回のティックでいくつもの命令を完了させます。まず、別々の命令のステップを重ねて同時に進めます。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
               </>
             }
           />
@@ -747,7 +748,7 @@ function narrate(e: CpuEvent): Bi {
       }
       const plan = DOES[e.ins.op](addrOf(e.ins));
       return {
-        en: `The control unit splits ${nibbles(e.byte)}: opcode ${op} means ${e.ins.op}, operand ${bits(e.byte, 4)} means ${addrOf(e.ins)}. Plan: ${plan.en}.`,
+        en: `The control unit splits ${nibbles(e.byte)} into two parts. Opcode ${op} means ${e.ins.op}, and operand ${bits(e.byte, 4)} means ${addrOf(e.ins)}. Plan: ${plan.en}.`,
         ja: `制御装置が ${nibbles(e.byte)} を2つに分けます。オペコード ${op} は ${e.ins.op}、オペランド ${bits(e.byte, 4)} は ${addrOf(e.ins)} という意味です。これからすること：${plan.ja}。`,
       };
     }

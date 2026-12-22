@@ -18,7 +18,7 @@ export const photos = [
     file: "File:Intel CPU Core i7 6700K Skylake bottom.jpg",
     alt: {
       en: "Underside of an Intel Core i7-6700K, a green board covered in rows of gold pads with tiny components in the middle",
-      ja: "Intel Core i7-6700Kの裏側。緑色の基板に金色のパッドがずらりと並び、中央に小さな部品がある",
+      ja: "Intel Core i7-6700Kの裏側。緑色の基板に金色のパッドが何列も並び、中央に小さな部品がある",
     },
     caption: {
       en: "The bottom of a Core i7-6700K. Its 1,151 gold pads press onto pins in the motherboard socket and carry power and the bus signals.",
@@ -45,7 +45,7 @@ export const photos = [
       ja: "Intel C4004のチップ。金色のふたがついた白いセラミックのパッケージに、金色のピンが2列に並んでいる",
     },
     caption: {
-      en: "The Intel 4004 from 1971, the first microprocessor ever sold. Its 2,300 transistors ran a fetch, decode, execute loop like our toy CPU.",
+      en: "The Intel 4004 from 1971, the first microprocessor sold commercially. Its 2,300 transistors ran a fetch, decode, execute loop like our toy CPU.",
       ja: "1971年のIntel 4004は、世界で初めて販売されたマイクロプロセッサです。2,300個のトランジスタが、私たちのおもちゃのCPUと同じようにフェッチ、デコード、実行をくり返していました。",
     },
   },
@@ -57,8 +57,8 @@ export const photos = [
       ja: "帽子をかぶった作業員たちが腰の高さのレールに沿って並び、それぞれ丸い金属の部品を組み立てている白黒写真",
     },
     caption: {
-      en: "A Ford factory line in 1913. Each worker does one step and slides the part to the next, so every station stays busy, like the washer, dryer and folder.",
-      ja: "1913年のフォードの工場の組み立てラインです。作業員は1つの工程だけをして、部品を次の人へ送ります。洗濯機、乾燥機、たたむ係と同じように、どの持ち場もずっと働き続けます。",
+      en: "A Ford factory line in 1913. Each worker does one step and slides the part to the next worker. Every station stays busy, like the washer, dryer and folder.",
+      ja: "1913年のフォードの工場の組み立てラインです。作業員は1つの工程だけをして、部品を次の人へ送ります。洗濯機、乾燥機、たたむ係と同じように、どの持ち場も休みなく作業を続けます。",
     },
   },
   {
@@ -69,8 +69,8 @@ export const photos = [
       ja: "ふたを開けたIntel 486のパッケージ。中央に小さな長方形のシリコンのチップがあり、そのまわりを金色のピンの列が囲んでいる",
     },
     caption: {
-      en: "An Intel 486 CPU with its lid off, so you can see the silicon chip in the middle. The 486 has a 5-stage pipeline, one stage more than ours, and can finish a simple instruction every clock tick.",
-      ja: "ふたを外したIntel 486のCPUで、中央にシリコンのチップが見えます。486のパイプラインは5段で、私たちのものより1段多く、簡単な命令ならクロックが1回ティックするごとに1つ完了できます。",
+      en: "An Intel 486 CPU with its lid off, so you can see the silicon chip in the middle. The 486 has a 5-stage pipeline, one stage more than ours. It can finish a simple instruction on every clock tick.",
+      ja: "ふたを外したIntel 486のCPUで、中央にシリコンのチップが見えます。486のパイプラインは5段で、私たちのものより1段多いです。簡単な命令なら、クロックが1回ティックするごとに1つ完了できます。",
     },
   },
   {
@@ -105,8 +105,8 @@ export const photos = [
       ja: "明るいデータセンターに、青いケーブルがぎっしり詰まった黒いスーパーコンピュータFrontierのキャビネットが何列も並んでいる",
     },
     caption: {
-      en: "The Frontier supercomputer at Oak Ridge National Laboratory. Its cabinets hold more than 9,000 CPUs with 64 cores each, and one big program can spread its threads across all of them.",
-      ja: "オークリッジ国立研究所のスーパーコンピュータFrontierです。キャビネットには64コアのCPUが9,000個以上入っていて、1つの大きなプログラムがそのすべてにスレッドを分けて動かせます。",
+      en: "The Frontier supercomputer at Oak Ridge National Laboratory. Its cabinets hold more than 9,000 CPUs with 64 cores each. One big program can split its work across all of them.",
+      ja: "オークリッジ国立研究所のスーパーコンピュータFrontierです。キャビネットには64コアのCPUが9,000個以上入っています。1つの大きなプログラムが、仕事をそのすべてに分けて動かせます。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];

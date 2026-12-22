@@ -81,7 +81,7 @@ export default function PipelineLesson() {
       <p>
         <T
           en="In the last lesson, our toy CPU finished each instruction before it fetched the next. That wastes hardware. While the ALU is busy executing, the parts that fetch and decode sit idle. Real CPUs use a trick you already know from doing laundry."
-          ja="前のレッスンのおもちゃのCPUは、1つの命令を最後まで終えてから、次の命令をフェッチしていました。これではハードウェアがもったいないです。ALUが実行で忙しい間、フェッチやデコードをする部品は何もせずに待っています。本物のCPUは、洗濯でおなじみの工夫を使っています。"
+          ja="前のレッスンのおもちゃのCPUは、1つの命令を最後まで終えてから、次の命令をフェッチしていました。これではハードウェアにむだが出ます。ALUが実行で忙しい間、フェッチやデコードをする部品は何もせずに待っています。本物のCPUは、洗濯でおなじみの工夫を使っています。"
         />
       </p>
 
@@ -101,7 +101,7 @@ export default function PipelineLesson() {
             }
             ja={
               <>
-                1回分の洗濯物が、汚れた状態からたたみ終わるまでにかかる時間は、やはり3時間です。パイプラインは、1回分を速くするわけではありません。どの機械も休まず働くので、山全体が早く片づくのです。1つにかかる時間を<b>レイテンシ</b>、1時間あたりに仕上がる数を<b>スループット</b>と呼びます。パイプラインが上げるのはスループットです。
+                1回分の洗濯物が、汚れた状態からたたみ終わるまでにかかる時間は、やはり3時間です。パイプラインは、1回分を速くするわけではありません。どの機械も休まず動くので、洗濯物の山全体が早く片づきます。1つにかかる時間を<b>レイテンシ</b>、1時間あたりに仕上がる数を<b>スループット</b>と呼びます。パイプラインが上げるのはスループットです。
               </>
             }
           />
@@ -426,7 +426,7 @@ function hazardNote(jobs: readonly CpuJob[], tl: Timeline, ideal: number): Bi {
     const source = jobs[needs]!.label;
     return {
       en: `${job.label} (${job.detail.en}) needs the result of ${source}, which isn't written until the end of cycle ${writtenAt}. So it waits. Stalls cost ${lost} extra cycle${lost === 1 ? "" : "s"}.`,
-      ja: `${job.label}（${job.detail.ja}）は${source}の結果を使いますが、その結果が書き込まれるのはサイクル${writtenAt}の終わりです。だから待たされます。ストールのせいで、余分に${lost}サイクルかかります。`,
+      ja: `${job.label}（${job.detail.ja}）は${source}の結果を使いますが、その結果が書き込まれるのはサイクル${writtenAt}の終わりです。そのため、${job.label}は待ちます。ストールのせいで、余分に${lost}サイクルかかります。`,
     };
   }
   const br = jobs[jobs.findIndex((j) => j.branch)]?.label;
@@ -696,8 +696,8 @@ function Conveyor({
 }
 
 const GRID_LABEL: Record<"hour" | "cycle", Bi> = {
-  hour: { en: "Timeline grid: rows are items, columns are hours", ja: "タイムラインの表。各行が1つの洗濯物、各列が1時間です" },
-  cycle: { en: "Timeline grid: rows are items, columns are cycles", ja: "タイムラインの表。各行が1つの命令、各列が1サイクルです" },
+  hour: { en: "Timeline grid. Each row is one load, and each column is one hour.", ja: "タイムラインの表。各行が1回分の洗濯物、各列が1時間です。" },
+  cycle: { en: "Timeline grid. Each row is one instruction, and each column is one cycle.", ja: "タイムラインの表。各行が1つの命令、各列が1サイクルです。" },
 };
 
 function CycleGrid({
