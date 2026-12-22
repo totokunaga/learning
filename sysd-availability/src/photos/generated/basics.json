@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "first-web-server",
+    "src": "photos/first-web-server.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Zuzanna K. Filutowska",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:First-server-cern-computer-center.jpg"
+  },
+  {
+    "id": "cern-www-racks",
+    "src": "photos/cern-www-racks.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Hugovanmeijeren",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg"
+  },
+  {
+    "id": "backup-batteries",
+    "src": "photos/backup-batteries.jpg",
+    "width": 960,
+    "height": 957,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Jelson25",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Datacenter_Backup_Batteries.jpg"
+  },
+  {
+    "id": "backup-generator",
+    "src": "photos/backup-generator.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Mikael Häggström",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Power_generator_of_a_hospital_data_center.jpg"
+  },
+  {
+    "id": "noc-screens",
+    "src": "photos/noc-screens.jpg",
+    "width": 900,
+    "height": 600,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Azaleos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Azaleos_NOC.jpg"
+  },
+  {
+    "id": "noc-desk",
+    "src": "photos/noc-desk.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Mike Reyher",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:NOC-Architel.jpg"
+  }
+]

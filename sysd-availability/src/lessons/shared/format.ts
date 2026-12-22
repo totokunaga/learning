@@ -9,7 +9,9 @@ const UNIT: Record<DurationUnit, Bi> = {
 };
 
 function round(value: number): string {
-  return value >= 10 ? value.toFixed(0) : value.toFixed(value >= 1 ? 1 : 2);
+  const digits = value >= 10 ? 0 : value >= 1 ? 1 : 2;
+  const scale = 10 ** digits;
+  return (Math.round(value * scale + 1e-9) / scale).toFixed(digits);
 }
 
 export function durationText(seconds: number): Bi {

@@ -30,6 +30,7 @@ describe("availability math", () => {
   it("formats durations and percentages a student can read", () => {
     expect(toDuration(90)).toEqual({ value: 1.5, unit: "min" });
     expect(durationText(downtimeSeconds(0.999, "year"))).toEqual({ en: "8.8 hours", ja: "8.8時間" });
+    expect(durationText(downtimeSeconds(0.9, "year"))).toEqual({ en: "37 days", ja: "37日" });
     expect(percentText(0.99999)).toBe("99.999%");
     expect(percentText(0.9)).toBe("90%");
     expect(percentText(0.995)).toBe("99.5%");
