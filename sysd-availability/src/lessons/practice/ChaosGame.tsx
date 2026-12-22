@@ -26,10 +26,16 @@ const ADD: Record<TierId, Bi> = {
   db: { en: "+ Database replica", ja: "＋データベースのレプリカ" },
   recs: { en: "+ Recommendations", ja: "＋おすすめ" },
 };
+const COPY: Record<TierId, Bi> = {
+  lb: { en: "load balancer", ja: "ロードバランサ" },
+  web: { en: "web server", ja: "Webサーバー" },
+  db: { en: "database server", ja: "データベースのサーバー" },
+  recs: { en: "recommendations server", ja: "おすすめのサーバー" },
+};
 const HEALTH_TEXT: Record<Health, Bi> = {
   up: { en: "Site up", ja: "サイト稼働中" },
-  degraded: { en: "Site up, no picks", ja: "稼働中（おすすめなし）" },
-  down: { en: "Site down", ja: "サイト停止" },
+  degraded: { en: "Site up, no picks", ja: "サイト稼働中（おすすめなし）" },
+  down: { en: "Site down", ja: "サイト停止中" },
 };
 
 const at = (s: System, i: Instance) => ({ x: COLUMN[i.tier].x, y: COLUMN[i.tier].y + (i.index - (s[i.tier] - 1) / 2) * PITCH });
@@ -39,18 +45,18 @@ type Attack = { readonly n: number; readonly victim: Instance; readonly result: 
 function caption(a: Attack | null, s: System): Bi {
   const done: Bi =
     weakSpots(s).length === 0
-      ? { en: " No single failure can take the site down now.", ja: " もう、1か所の故障でサイトが止まることはありません。" }
+      ? { en: " No single failure can take the site down now.", ja: "もう、1か所が故障しただけでサイトが止まることはありません。" }
       : { en: "", ja: "" };
   if (!a)
     return {
       en: "This small shop site has weak spots. Release the monkey to find them before a real outage does.",
-      ja: "この小さなショップのサイトには弱点があります。本物の障害が見つける前に、モンキーを放って見つけましょう。",
+      ja: "この小さなショップのサイトには弱点があります。本物の障害で弱点が見つかる前に、モンキーを放って探し出しましょう。",
     };
-  const name = NAME[a.victim.tier];
+  const name = COPY[a.victim.tier];
   const text: Bi =
     a.result === "down"
       ? {
-          en: `The monkey stopped the ${name.en.toLowerCase()}. It was the only one, so the whole site went down. That is a single point of failure. Add a spare there.`,
+          en: `The monkey stopped the ${name.en}. It was the only one, so the whole site went down. That is a single point of failure. Add a spare there.`,
           ja: `モンキーが${name.ja}を止めました。1台しかなかったので、サイト全体が止まりました。これが単一障害点です。そこに予備を足しましょう。`,
         }
       : a.result === "degraded"
@@ -59,7 +65,7 @@ function caption(a: Attack | null, s: System): Bi {
             ja: "モンキーがおすすめサービスを止めました。サイトは動き続け、代わりに人気の商品を表示しました。レッスン8の代替処理です。",
           }
         : {
-            en: `The monkey stopped one ${name.en.toLowerCase()}. Another copy took over, so users noticed nothing.`,
+            en: `The monkey stopped one ${name.en}. Another copy took over, so users noticed nothing.`,
             ja: `モンキーが${name.ja}を1台止めました。別のコピーが引き継いだので、ユーザーは何も気づきませんでした。`,
           };
   return { en: text.en + done.en, ja: text.ja + done.ja };
@@ -144,10 +150,10 @@ export function ChaosGame() {
           </motion.span>
         </AnimatePresence>
         <span className="pr-count">
-          <T en="Attacks" ja="攻撃" /> <b>{tally.attacks}</b>
+          <T en="Attacks" ja="攻撃の回数" /> <b>{tally.attacks}</b>
         </span>
         <span className="pr-count bad">
-          <T en="Outages caused" ja="起きた障害" /> <b>{tally.outages}</b>
+          <T en="Outages caused" ja="障害の回数" /> <b>{tally.outages}</b>
         </span>
         {weakSpots(system).length === 0 && (
           <span className="pr-badge up">
@@ -173,7 +179,7 @@ export function ChaosGame() {
       </div>
       <div className="pr-spares">
         <span className="pr-spares-label">
-          <T en="Add a spare:" ja="予備を足す：" />
+          <T en="Add a spare:" ja="予備を追加：" />
         </span>
         {TIERS.map((tier) => (
           <button key={tier} type="button" className="btn pr-spare" disabled={system[tier] >= MAX_COPIES} onClick={() => spare(tier)}>

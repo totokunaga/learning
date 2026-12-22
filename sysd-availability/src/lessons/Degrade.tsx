@@ -14,13 +14,13 @@ export default function DegradeLesson() {
         <T
           en={
             <>
-              Lesson 5 showed a page that needs several services in a row. When one of them breaks, the page does not have to break with it.
-              This lesson is about how a caller should behave while a service it depends on is slow or down.
+              Lesson 5 showed a page that needs several services in series. When one of them breaks, the page does not have to break with it.
+              This lesson is about what a caller, the code that calls another service, should do while that service is slow or down.
             </>
           }
           ja={
             <>
-              レッスン5では、いくつものサービスを直列に使うページを見ました。そのうち1つがこわれても、ページまでいっしょにこわれる必要はありません。このレッスンでは、頼っているサービスが遅いときや止まっているときに、呼び出す側がどうふるまえばよいかを見ます。
+              レッスン5では、いくつものサービスに直列で頼るページを見ました。そのうち1つが壊れても、ページまでいっしょに壊れる必要はありません。このレッスンでは、依存先のサービスが遅いときや止まっているときに、呼び出す側がどうすればよいかを考えます。
             </>
           }
         />
@@ -36,14 +36,15 @@ export default function DegradeLesson() {
               A service that has crashed is easy to notice, because connections to it fail at once. A slow service is worse. Every request that
               waits for it holds memory and a connection, and the caller can run out of both. So each call to another service gets a{" "}
               <strong>timeout</strong>, a limit on how long the caller waits. When the time is up, the caller gives up and treats the call as
-              failed. An Amazon guide to timeouts and retries calls it a best practice at Amazon to set a timeout on any remote call.
+              failed. An Amazon guide to timeouts and retries says that setting a timeout on any call to another machine is a best practice at
+              Amazon.
             </>
           }
           ja={
             <>
-              止まったサービスは、すぐにわかります。接続がすぐに失敗するからです。遅いサービスのほうがやっかいです。それを待つリクエストは、待っているあいだずっとメモリと接続をにぎっていて、呼び出す側はどちらも使い果たしてしまうことがあります。そこで、ほかのサービスへの呼び出しには、どれだけ待つかの上限である
+              止まってしまったサービスは、接続がその場で失敗するので、すぐに気づけます。やっかいなのは、遅いサービスのほうです。遅いサービスを待つリクエストは、そのあいだずっとメモリと接続を抱えたままです。そのため呼び出す側は、どちらも使い果たしてしまうことがあります。そこで、ほかのサービスを呼び出すときは、どこまで待つかの上限を決めておきます。これが
               <strong>タイムアウト</strong>
-              を決めます。時間が来たら、呼び出す側はあきらめて、その呼び出しを失敗として扱います。Amazonのタイムアウトとリトライの手引きにも、ほかのマシンへの呼び出しにはすべてタイムアウトを設定するのがAmazonでのよいやり方だ、と書かれています。
+              です。時間が来たら、呼び出す側は待つのをやめ、その呼び出しを失敗として扱います。Amazonがタイムアウトとリトライについてまとめた手引きにも、ほかのマシンへの呼び出しには必ずタイムアウトを設定するのがAmazonで推奨されるやり方だ、と書かれています。
             </>
           }
         />
@@ -56,18 +57,19 @@ export default function DegradeLesson() {
         <T
           en={
             <>
-              A failed request can be sent again. A <strong>retry</strong> often works, because many failures last only a moment. But retries add
-              load. When a server goes down, every client using it fails at the same moment. If they all retry together, the server meets a crowd
-              the moment it comes back, and the crowd can knock it over again. This is called a <strong>thundering herd</strong>. Google's book{" "}
-              <em>Site Reliability Engineering</em> shows how retries can turn a small overload into a bigger one.
+              A client can send a failed request again. This is a <strong>retry</strong>, and it often works, because many failures last only a
+              moment. But retries add load. When a server goes down, every client using it fails at the same moment. If they all retry together,
+              a crowd of requests hits the server as soon as it comes back and can knock it over again. This is called a{" "}
+              <strong>thundering herd</strong>. Google's book <em>Site Reliability Engineering</em> shows how retries can turn a small overload
+              into a bigger one.
             </>
           }
           ja={
             <>
-              失敗したリクエストは、もう一度送ることができます。故障の多くはほんの一瞬なので、<strong>リトライ</strong>
-              （再試行）はよく成功します。しかし、リトライは負荷を増やします。サーバーが止まると、使っていたクライアントはみんな同じ瞬間に失敗します。全員がいっせいにリトライすると、サーバーは復旧したとたんに大勢に押し寄せられ、また倒れてしまうことがあります。これを
-              <strong>サンダリングハード</strong>（一斉アクセス）と呼びます。Googleの本『Site Reliability
-              Engineering』には、リトライが小さな過負荷を大きな過負荷に育ててしまうようすが書かれています。
+              失敗したリクエストは、送り直せます。これを<strong>リトライ</strong>
+              （再試行）といいます。故障の多くはほんの一瞬で終わるので、リトライでうまくいくことはよくあります。ただし、リトライはそのぶん負荷を増やします。サーバーが止まると、そのサーバーを使っていたクライアントは全員同時に失敗します。全員がいっせいにリトライすると、サーバーが復旧したとたんにリクエストが殺到し、サーバーがまた倒れてしまうことがあります。これを
+              <strong>サンダリングハード</strong>
+              （一斉アクセス）と呼びます。Googleの本『Site Reliability Engineering』は、リトライのせいで小さな過負荷が大きな過負荷に広がるようすを説明しています。
             </>
           }
         />
@@ -76,19 +78,18 @@ export default function DegradeLesson() {
         <T
           en={
             <>
-              The fix has two parts. With <strong>exponential backoff</strong>, a client doubles the longest it may wait after each failure: up to
-              2 seconds, then 4, then 8, up to a cap. With <strong>jitter</strong>, it picks a random wait below that limit, so clients that failed
-              together retry at different times. In this simulation, a server that gets more than twice its capacity in one second falls over again
-              and takes {SIM.restart} seconds to restart. Real servers break down under overload in many different ways.
+              The fix has two parts. With <strong>exponential backoff</strong>, a client doubles its wait limit after each failure: 2 seconds,
+              then 4, then 8, and so on up to a cap. With <strong>jitter</strong>, it waits a random time below that limit, so clients that failed
+              together retry at different times. In this simulation, a server that gets more than twice its capacity in one second falls over
+              again and takes {SIM.restart} seconds to restart. Real servers behave in many different ways under overload.
             </>
           }
           ja={
             <>
-              対策は2つあります。<strong>指数バックオフ</strong>
-              では、失敗するたびに、待ってよい時間の上限を2倍にしていきます。たとえば、最大2秒、次は4秒、その次は8秒と増やし、ある上限で止めます。
+              対策は2つあります。1つめの<strong>指数バックオフ</strong>
+              では、失敗するたびに待ち時間の上限を2秒、4秒、8秒と2倍ずつのばしていき、決めておいた最大値で止めます。2つめの
               <strong>ジッター</strong>
-              では、その上限より短いランダムな時間を選んで待ちます。こうすると、いっしょに失敗したクライアントが、ばらばらの時刻にリトライします。このシミュレーションでは、1秒に処理能力の2倍をこえるリクエストを受けたサーバーはまた倒れ、再起動に
-              {SIM.restart}秒かかることにしています。本物のサーバーが過負荷でどうこわれるかは、もっとさまざまです。
+              では、その上限までの範囲でランダムに待ち時間を選びます。こうすると、同時に失敗したクライアントも、ばらばらの時刻にリトライするようになります。このシミュレーションでは、1秒間に処理能力の2倍をこえるリクエストが来るとサーバーはまた倒れ、再起動に{SIM.restart}秒かかるものとしています。実際のサーバーが過負荷でどうなるかは、もっとさまざまです。
             </>
           }
         />
@@ -96,8 +97,8 @@ export default function DegradeLesson() {
       <Stage
         title={{ en: "A retry storm", ja: "リトライの嵐" }}
         hint={{
-          en: `Play each rule. Watch what happens at second ${SIM.outage}, when the server comes back.`,
-          ja: `それぞれのリトライのしかたで再生してみましょう。サーバーがもどる${SIM.outage}秒目に何が起きるかに注目しましょう。`,
+          en: `Play a minute with each retry rule. Watch what happens at second ${SIM.outage}, when the server comes back.`,
+          ja: `リトライのしかたを1つずつ選んで、1分間を再生してみましょう。サーバーが復旧する${SIM.outage}秒目に何が起きるかに注目します。`,
         }}
       >
         <RetryStorm />
@@ -113,7 +114,7 @@ export default function DegradeLesson() {
             }
             ja={
               <>
-                停電中のお店の前に、人だかりができているところを思い浮かべてください。明かりがついた瞬間に全員が入口へ押し寄せると、入口がつまってだれも入れません。30分ほどかけて少しずつもどってくれば、お店は全員の相手ができます。
+                停電したお店の前に、人だかりができているところを想像してください。明かりがついた瞬間に全員が入口へ押し寄せると、入口が詰まって、だれも中に入れません。30分ほどかけて少しずつ入ってくれば、お店は全員に対応できます。
               </>
             }
           />
@@ -121,23 +122,23 @@ export default function DegradeLesson() {
       </Callout>
 
       <h2>
-        <T en="Stop calling a broken service" ja="こわれたサービスを呼び続けない" />
+        <T en="Stop calling a broken service" ja="壊れたサービスを呼び続けない" />
       </h2>
       <p>
         <T
           en={
             <>
-              Retries help with short failures. When a service stays broken, every call still waits for its timeout, and the waiting piles up. A{" "}
-              <strong>circuit breaker</strong> stops this. It sits in front of the call and counts failures, like the breakers in a home's breaker box,
-              which cut the power to a circuit that draws too much current. Michael Nygard made the pattern popular in his 2007 book <em>Release It!</em>.
+              Retries help with short failures. When a service stays broken, every call still waits out its timeout, and the waiting calls pile
+              up. A <strong>circuit breaker</strong> stops this. It sits in front of the call and counts failures. The name comes from the breakers
+              in a home's breaker box, which cut the power to a circuit that draws too much current. Michael Nygard made the pattern popular in
+              his 2007 book <em>Release It!</em>
             </>
           }
           ja={
             <>
-              リトライが役に立つのは、短い故障のときです。サービスがこわれたままだと、呼び出しは毎回タイムアウトまで待ち、待ち時間がどんどんたまります。これを止めるのが
+              リトライが役に立つのは、故障が短いときです。サービスが壊れたままだと、呼び出しは毎回タイムアウトまで待たされ、待っている呼び出しがどんどん積み重なります。これを止めるのが
               <strong>サーキットブレーカー</strong>
-              です。呼び出しの手前に置いて、失敗を数えます。家の分電盤のブレーカーが、電流が流れすぎた回路の電気を切るのと同じ考え方です。Michael
-              Nygardが2007年の本『Release It!』で紹介し、広く使われるようになりました。
+              です。呼び出しの手前に置いて、失敗の回数を数えます。名前は家の分電盤にあるブレーカーから来ています。電流が流れすぎた回路の電気を切る、あのブレーカーです。2007年にMichael Nygardが本『Release It!』で取り上げ、広く知られるようになりました。
             </>
           }
         />
@@ -146,17 +147,17 @@ export default function DegradeLesson() {
         <T
           en={
             <>
-              The breaker has three states. While it is <strong>closed</strong>, calls go through. After a few failures in a row it{" "}
-              <strong>opens</strong>, and every call fails at once without reaching the service. After a cooldown it turns{" "}
+              The breaker has three states. While it is <strong>closed</strong>, calls go through. After a few failures in a row, it{" "}
+              <strong>opens</strong>, and every call fails at once without reaching the service. After a set wait, it turns{" "}
               <strong>half-open</strong> and lets one trial call through. If the trial works, the breaker closes. If not, it opens again.
             </>
           }
           ja={
             <>
               ブレーカーには3つの状態があります。<strong>クローズ</strong>
-              のあいだは、呼び出しがそのまま通ります。何回か続けて失敗すると<strong>オープン</strong>
-              になり、呼び出しはサービスに届かず、すぐに失敗します。しばらく待つと<strong>ハーフオープン</strong>
-              になり、試しに1回だけ呼び出しを通します。試しが成功すればクローズにもどり、失敗すればまたオープンになります。
+              のあいだは、呼び出しはそのまま通ります。何回か続けて失敗すると<strong>オープン</strong>
+              になり、呼び出しはサービスまで届かずに、その場で失敗します。一定時間がたつと<strong>ハーフオープン</strong>
+              になり、試しに1回だけ呼び出しを通します。この試しが成功すればクローズにもどり、失敗すればまたオープンになります。
             </>
           }
         />
@@ -164,8 +165,8 @@ export default function DegradeLesson() {
       <Stage
         title={{ en: "A circuit breaker and a fallback", ja: "サーキットブレーカーと代替処理" }}
         hint={{
-          en: "Break the service and watch the breaker open. Switch between popular items and an error page. Then fix the service and watch a trial call close the breaker.",
-          ja: "サービスをこわして、ブレーカーがオープンになるのを見てみましょう。人気の商品とエラーのページを切りかえてみましょう。それからサービスを直して、試しの呼び出しがブレーカーをクローズにもどすのを見てみましょう。",
+          en: "Break the service and watch the breaker open. Switch the page between popular items and an error page. Then fix the service and watch a trial call close the breaker.",
+          ja: "サービスを壊して、ブレーカーがオープンになるのを確かめましょう。失敗したときの表示を「人気の商品」と「エラーページ」で切りかえて、くらべてみます。最後にサービスを直すと、試しの呼び出しでブレーカーがクローズにもどります。",
         }}
       >
         <BreakerDemo />
@@ -179,16 +180,17 @@ export default function DegradeLesson() {
         <T
           en={
             <>
-              When a call fails, the page can still show something useful. This is called <strong>graceful degradation</strong>. The service keeps
-              working with fewer features. The replacement is a <strong>fallback</strong>. In 2010, Netflix's John Ciancutti wrote on the
-              Netflix Tech Blog that when their recommendations system is down, "We'll show popular titles instead of personalized picks."
+              When a call fails, the page can still show something useful, so the service keeps working with fewer features. This is called{" "}
+              <strong>graceful degradation</strong>. The stand-in the page shows is a <strong>fallback</strong>. In 2010, Netflix's John
+              Ciancutti wrote on the Netflix Tech Blog that when its recommendations system is down, "We'll show popular titles instead of
+              personalized picks."
             </>
           }
           ja={
             <>
-              呼び出しが失敗しても、ページには役に立つものを表示できます。これを<strong>グレースフルデグラデーション</strong>
-              （機能を落として動き続けること）と呼びます。代わりに出すものが<strong>代替処理</strong>
-              です。2010年、NetflixのJohn Ciancuttiは、Netflixの技術ブログに「おすすめのシステムが止まっているときは、一人ひとりに合わせたおすすめの代わりに、人気の作品を表示する」と書いています。
+              呼び出しが失敗しても、ページには何か役に立つものを表示できます。これを<strong>グレースフルデグラデーション</strong>
+              （機能を落として動き続けること）と呼びます。失敗した部分の代わりに行う処理が<strong>代替処理</strong>
+              です。2010年、NetflixのJohn Ciancuttiは同社の技術ブログに、おすすめのシステムが止まっているときは「一人ひとりに合わせたおすすめの代わりに、人気の作品を表示する」と書いています。
             </>
           }
         />
@@ -204,7 +206,7 @@ export default function DegradeLesson() {
             }
             ja={
               <>
-                代替処理があると、レッスン5の計算が変わります。おすすめがなくてもページが動くなら、おすすめサービスはもうページと直列ではありません。おすすめの故障は、ページの可用性を下げなくなります。
+                代替処理があると、レッスン5の計算が変わります。おすすめがなくてもページが動くなら、おすすめサービスはもうページと直列ではありません。おすすめサービスが故障しても、ページの可用性は下がらなくなります。
               </>
             }
           />

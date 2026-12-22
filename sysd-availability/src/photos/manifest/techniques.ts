@@ -7,7 +7,7 @@ export const photos = [
     alt: { en: "Low gray data center buildings behind a fence along a road", ja: "道路ぞいのフェンスの向こうに並ぶ、低い灰色のデータセンターの建物" },
     caption: {
       en: "AWS data center buildings in Ashburn, Virginia, in 2020. From the road, a data center looks like a plain warehouse.",
-      ja: "2020年、バージニア州アッシュバーンにあるAWSのデータセンターの建物。道路から見ると、ただの倉庫のように見えます。",
+      ja: "2020年、バージニア州アッシュバーンにあるAWSのデータセンターの建物。道路から見たデータセンターは、ただの倉庫のようです。",
     },
   },
   {
@@ -22,19 +22,19 @@ export const photos = [
   {
     id: "breaker-box",
     file: "File:Circuit Breaker.jpg",
-    alt: { en: "A Japanese home breaker box with a yellow main breaker and three small switches", ja: "黄色い主ブレーカーと3つの小さなスイッチがある、日本の家庭のブレーカー" },
+    alt: { en: "A Japanese home breaker box with a yellow main breaker and three small switches", ja: "黄色い主ブレーカーと3つの小さなスイッチが並ぶ、日本の家庭の分電盤" },
     caption: {
-      en: "The breaker box of a Japanese apartment. Each switch turns itself off when too much current flows through its circuit. The software pattern in this lesson is named after it.",
-      ja: "日本のアパートのブレーカー。回路に電流が流れすぎると、スイッチが自動で切れます。このレッスンのサーキットブレーカーは、これにちなんだ名前です。",
+      en: "The breaker box of a Japanese apartment. Each switch turns itself off when too much current flows through its circuit. The circuit breaker in this lesson is named after these switches.",
+      ja: "日本のアパートの分電盤。どのスイッチも、回路に電流が流れすぎると自動で切れます。このレッスンのサーキットブレーカーは、このスイッチにちなんだ名前です。",
     },
   },
   {
     id: "canary-coal-mine",
     file: "File:Canary coal mine.jpg",
-    alt: { en: "A miner in a cap lamp holding up a small cage with a canary", ja: "キャップランプをつけた鉱員が、カナリアの入った小さなかごを持ち上げている" },
+    alt: { en: "A miner wearing a cap lamp holds up a small cage with a canary in it", ja: "キャップランプをつけた鉱員が、カナリアの入った小さなかごを持ち上げている" },
     caption: {
-      en: "Mining foreman R. Thornburg shows a small cage with a canary used to test for carbon monoxide gas, in 1928. Photo from the U.S. Bureau of Mines.",
-      ja: "1928年、炭鉱の監督R. Thornburgが、一酸化炭素ガスを調べるためのカナリアの小さなかごを見せています。アメリカ鉱山局の写真です。",
+      en: "In 1928, mining foreman R. Thornburg shows a small cage with a canary used to test for carbon monoxide gas. Photo from the U.S. Bureau of Mines.",
+      ja: "1928年、一酸化炭素ガスの検知に使うカナリアのかごを見せる、炭鉱の現場監督R. Thornburg。アメリカ鉱山局の写真。",
     },
   },
   {

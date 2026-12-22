@@ -27,27 +27,27 @@ function caption(e: Event | null, primary: NodeId): Bi {
     case undefined:
       return {
         en: `Server ${primary} is the primary. It takes every write. Press Write data to save an order.`,
-        ja: `サーバー${primary}がプライマリです。書き込みはすべてプライマリが受けます。「データを書く」を押して、注文を保存してみましょう。`,
+        ja: `サーバー${primary}がプライマリで、書き込みをすべて受けつけます。「書き込む」を押して、注文を1件保存してみましょう。`,
       };
     case "wrote":
       return e.mode === "async"
         ? {
             en: `Server ${primary} stored write #${e.write} and told the client "saved" right away. The copies are still on their way to the replicas.`,
-            ja: `サーバー${primary}は書き込み #${e.write} を保存し、すぐにクライアントへ「保存しました」と返しました。コピーはまだレプリカへ向かっている途中です。`,
+            ja: `サーバー${primary}は書き込み #${e.write} を保存すると、すぐにクライアントへ「保存しました」と返しました。コピーはまだレプリカへ向かっている途中です。`,
           }
         : {
-            en: `Server ${primary} stored write #${e.write} and sent the copies. The client waits until every replica replies that it has one.`,
-            ja: `サーバー${primary}は書き込み #${e.write} を保存し、コピーを送りました。クライアントは、すべてのレプリカから「受け取った」と返事が来るまで待ちます。`,
+            en: `Server ${primary} stored write #${e.write} and sent the copies. The client waits until every replica confirms it has a copy.`,
+            ja: `サーバー${primary}は書き込み #${e.write} を保存し、コピーを送りました。クライアントは、すべてのレプリカから「受け取った」という確認が届くまで待たされます。`,
           };
     case "saved":
       return {
-        en: `Every running replica has write #${e.write}, so the client was told "saved". The far replica made it wait the longest.`,
-        ja: `動いているすべてのレプリカが書き込み #${e.write} を持ったので、クライアントに「保存しました」と返しました。いちばん長く待たせたのは、遠いレプリカです。`,
+        en: `Every running replica has write #${e.write}, so the client was told "saved". The far replica took the longest to confirm.`,
+        ja: `動いているレプリカすべてに書き込み #${e.write} が届いたので、クライアントに「保存しました」と返しました。確認にいちばん時間がかかったのは、遠いレプリカです。`,
       };
     case "failover": {
       const head: Bi = {
         en: `Server ${e.crashed} crashed. No running replica had more writes than server ${e.promoted}, so it was promoted to primary.`,
-        ja: `サーバー${e.crashed}が故障しました。サーバー${e.promoted}より多くの書き込みを持つレプリカはなかったので、サーバー${e.promoted}が新しいプライマリに昇格しました。`,
+        ja: `サーバー${e.crashed}が故障しました。動いているレプリカの中に、サーバー${e.promoted}より多くの書き込みを持つものはなかったので、サーバー${e.promoted}が新しいプライマリに昇格しました。`,
       };
       const lost: Bi =
         e.lost.length > 0
@@ -56,14 +56,14 @@ function caption(e: Event | null, primary: NodeId): Bi {
                 e.lost.length === 1
                   ? ` Lost: ${list(e.lost).en}. The client was told it was saved, but its copy never reached server ${e.promoted}.`
                   : ` Lost: ${list(e.lost).en}. The client was told these were saved, but their copies never reached server ${e.promoted}.`,
-              ja: ` 失われた書き込み：${list(e.lost).ja}。クライアントには「保存しました」と返したのに、コピーがサーバー${e.promoted}に届いていませんでした。`,
+              ja: `失われた書き込み：${list(e.lost).ja}。クライアントには「保存しました」と返していたのに、コピーがサーバー${e.promoted}に届いていませんでした。`,
             }
-          : { en: " No write that the client was told was saved is missing.", ja: " 「保存しました」と返した書き込みは、1つも失われていません。" };
+          : { en: ' No write marked "saved" was lost.', ja: "「保存しました」と返した書き込みは、1つも失われていません。" };
       const failed: Bi =
         e.failed.length > 0
           ? {
               en: ` ${list(e.failed).en} had not been confirmed yet, so the client got an error and can try again.`,
-              ja: ` ${list(e.failed).ja} はまだ確認が済んでいなかったので、クライアントはエラーを受け取り、やり直せます。`,
+              ja: `${list(e.failed).ja} はまだレプリカの確認がそろっていなかったので、クライアントにはエラーが返りました。クライアントは送り直せます。`,
             }
           : { en: "", ja: "" };
       return { en: head.en + lost.en + failed.en, ja: head.ja + lost.ja + failed.ja };
@@ -72,11 +72,11 @@ function caption(e: Event | null, primary: NodeId): Bi {
       return e.discarded.length > 0
         ? {
             en: `Server ${e.node} came back as a replica. It threw away ${list(e.discarded).en}, which the primary never got, and is copying the writes it missed.`,
-            ja: `サーバー${e.node}がレプリカとしてもどりました。プライマリが持っていない ${list(e.discarded).ja} を捨てて、見のがした書き込みをコピーしています。`,
+            ja: `サーバー${e.node}がレプリカとして復帰しました。いまのプライマリが持っていない ${list(e.discarded).ja} を捨て、止まっていたあいだの書き込みをコピーしています。`,
           }
         : {
             en: `Server ${e.node} came back as a replica and is copying the writes it missed.`,
-            ja: `サーバー${e.node}がレプリカとしてもどり、見のがした書き込みをコピーしています。`,
+            ja: `サーバー${e.node}がレプリカとして復帰し、止まっていたあいだの書き込みをコピーしています。`,
           };
   }
 }
@@ -88,15 +88,15 @@ const ROLE = {
 } satisfies Record<string, Bi>;
 
 const MODE_TEXT: Record<Mode, Bi> = {
-  async: { en: "Async: say saved at once", ja: "非同期：すぐに保存と返す" },
-  sync: { en: "Sync: wait for every copy", ja: "同期：全部のコピーを待つ" },
+  async: { en: "Async: reply right away", ja: "非同期：すぐに返事" },
+  sync: { en: "Sync: wait for every copy", ja: "同期：全コピーを待つ" },
 };
 
 type Status = "saved" | "waiting" | "failed" | "lost";
 const STATUS_TEXT: Record<Status, Bi> = {
   saved: { en: "saved", ja: "保存済み" },
-  waiting: { en: "waiting", ja: "待っています" },
-  failed: { en: "error, retry", ja: "エラー、再試行" },
+  waiting: { en: "waiting", ja: "返事待ち" },
+  failed: { en: "error, retry", ja: "エラー・再試行可" },
   lost: { en: "lost", ja: "消失" },
 };
 
@@ -156,7 +156,7 @@ export function ReplicaSet() {
 
   return (
     <>
-      <div className="rp-pills" role="radiogroup" aria-label={t({ en: "How the primary copies", ja: "プライマリのコピーのしかた" })}>
+      <div className="rp-pills" role="radiogroup" aria-label={t({ en: "How the primary copies", ja: "プライマリのコピー方式" })}>
         {(["async", "sync"] as const).map((m) => (
           <button
             key={m}
@@ -243,7 +243,7 @@ export function ReplicaSet() {
 
       <div className="controls">
         <button type="button" className="btn primary" disabled={c.writes.length >= MAX_WRITES} onClick={() => act({ kind: "write" })}>
-          <T en="Write data" ja="データを書く" />
+          <T en="Write data" ja="書き込む" />
         </button>
         <button type="button" className="btn rp-danger" disabled={upCount < 2} onClick={() => act({ kind: "crash" })}>
           <T en={`Crash the primary (${c.primary})`} ja={`プライマリ（${c.primary}）を故障させる`} />

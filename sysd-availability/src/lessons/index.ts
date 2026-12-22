@@ -231,7 +231,7 @@ export const lessons: readonly Lesson[] = [
       answer: 0,
       explanation: {
         en: "Coal miners once carried canaries underground because the birds showed signs of poison gas before people did. A canary release lets a small group of servers show a bad update before it reaches everyone.",
-        ja: "かつて炭鉱の作業員は、有毒ガスに人より先に反応するカナリアを連れて地下に入りました。カナリアリリースでは、少数のサーバーで悪い更新を先に見つけ、全員に届く前に止めます。",
+        ja: "かつて炭鉱の作業員は、有毒ガスに人より先に反応するカナリアを連れて地下に入りました。カナリアリリースでは、少数のサーバーで不具合のある更新を先に見つけ、全員に届く前に止めます。",
       },
     },
   },

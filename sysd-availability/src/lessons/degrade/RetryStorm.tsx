@@ -16,7 +16,7 @@ const y = (v: number) => PLOT.bottom - (v / Y_MAX) * (PLOT.bottom - PLOT.top);
 const POLICY_TEXT: Record<Policy, Bi> = {
   immediate: { en: "Retry immediately", ja: "すぐにリトライ" },
   fixed: { en: `Wait ${SIM.fixedDelay} s, then retry`, ja: `${SIM.fixedDelay}秒待ってリトライ` },
-  backoff: { en: "Exponential backoff + jitter", ja: "指数バックオフ＋ジッター" },
+  backoff: { en: "Exponential backoff with jitter", ja: "指数バックオフ＋ジッター" },
 };
 
 function summary(policy: Policy, frames: readonly Frame[]): Bi {
@@ -26,14 +26,14 @@ function summary(policy: Policy, frames: readonly Frame[]): Bi {
   if (done === null)
     return {
       en: `After ${SIM.seconds} seconds, ${last.waiting} of ${SIM.clients} clients still have no answer. The server came back at second ${SIM.outage}, and the retries knocked it over ${n} times.`,
-      ja: `${SIM.seconds}秒たっても、${SIM.clients}台のうち${last.waiting}台のクライアントが答えをもらえていません。サーバーは${SIM.outage}秒目に復旧しましたが、リトライの波で${n}回倒されました。`,
+      ja: `${SIM.seconds}秒たっても、${SIM.clients}台のクライアントのうち${last.waiting}台は、まだ応答をもらえていません。サーバーは${SIM.outage}秒目に復旧しましたが、押し寄せたリトライで${n}回倒れました。`,
     };
   return policy === "backoff"
     ? {
         en: `Every client had its answer by second ${done}. The random waits spread the retries out, so the load stayed under the server's capacity and it never fell over.`,
-        ja: `${done}秒目までに、すべてのクライアントが答えをもらいました。ランダムな待ち時間でリトライがばらけたので、負荷は処理能力の内側におさまり、サーバーは一度も倒れませんでした。`,
+        ja: `${done}秒目までに、すべてのクライアントが応答をもらいました。ランダムな待ち時間でリトライがばらけたので、負荷は処理能力の範囲におさまり、サーバーは一度も倒れませんでした。`,
       }
-    : { en: `Every client had its answer by second ${done}.`, ja: `${done}秒目までに、すべてのクライアントが答えをもらいました。` };
+    : { en: `Every client had its answer by second ${done}.`, ja: `${done}秒目までに、すべてのクライアントが応答をもらいました。` };
 }
 
 export function RetryStorm() {
@@ -61,7 +61,7 @@ export function RetryStorm() {
           </button>
         ))}
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="dg-chart" role="img" aria-label={t({ en: "Requests per second over one minute", ja: "1分間の、1秒ごとのリクエスト数" })}>
+      <svg viewBox={`0 0 ${W} ${H}`} className="dg-chart" role="img" aria-label={t({ en: "Requests per second over one minute", ja: "1分間のリクエスト数（1秒ごと）" })}>
         {visible.map((f) =>
           f.up ? null : <rect key={`down-${f.t}`} x={x(f.t)} y={PLOT.top} width={barW} height={PLOT.bottom - PLOT.top} className="dg-down" />,
         )}
@@ -110,7 +110,7 @@ export function RetryStorm() {
       <ul className="dg-legend">
         <li>
           <span className="dg-key served" />
-          <T en="answered" ja="答えられたリクエスト" />
+          <T en="answered" ja="応答できたリクエスト" />
         </li>
         <li>
           <span className="dg-key failed" />
@@ -157,7 +157,7 @@ export function RetryStorm() {
           ? t(summary(policy, frames))
           : t({
               en: `The server is down for the first ${SIM.outage} seconds. All ${SIM.clients} clients were using it, so all of them fail at second 0 and start retrying.`,
-              ja: `サーバーは最初の${SIM.outage}秒間止まっています。${SIM.clients}台のクライアントがみんな使っていたので、全員が0秒目に失敗し、リトライを始めます。`,
+              ja: `サーバーは最初の${SIM.outage}秒間止まっています。${SIM.clients}台のクライアントはみなこのサーバーを使っていたので、0秒目にそろって失敗し、リトライを始めます。`,
             })}
       </p>
     </>

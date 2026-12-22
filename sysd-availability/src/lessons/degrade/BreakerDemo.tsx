@@ -61,7 +61,7 @@ const NODE: Record<State, { x: number; y: number }> = {
 type Edge = "trip" | "cool" | "heal" | "retrip";
 const EDGES: Record<Edge, { d: string; label: Bi; at: { x: number; y: number; anchor: "start" | "middle" | "end" } }> = {
   trip: { d: "M118 160 H240", label: { en: `${BREAKER.threshold} failures in a row`, ja: `${BREAKER.threshold}回続けて失敗` }, at: { x: 180, y: 184, anchor: "middle" } },
-  cool: { d: "M306 142 Q300 86 228 52", label: { en: `after ${BREAKER.cooldown} s`, ja: `${BREAKER.cooldown}秒たつ` }, at: { x: 300, y: 92, anchor: "start" } },
+  cool: { d: "M306 142 Q300 86 228 52", label: { en: `after ${BREAKER.cooldown} s`, ja: `${BREAKER.cooldown}秒後` }, at: { x: 300, y: 92, anchor: "start" } },
   retrip: { d: "M196 62 Q226 110 262 142", label: { en: "trial fails", ja: "試しが失敗" }, at: { x: 214, y: 120, anchor: "end" } },
   heal: { d: "M134 52 Q66 80 64 142", label: { en: "trial works", ja: "試しが成功" }, at: { x: 92, y: 96, anchor: "end" } },
 };
@@ -128,7 +128,7 @@ const ITEMS: Record<"picks" | "popular", readonly { icon: string; name: Bi }[]> 
   ],
   popular: [
     { icon: "📱", name: { en: "Phone", ja: "スマホ" } },
-    { icon: "👟", name: { en: "Shoes", ja: "くつ" } },
+    { icon: "👟", name: { en: "Shoes", ja: "靴" } },
     { icon: "☕", name: { en: "Coffee", ja: "コーヒー" } },
   ],
 };
@@ -174,7 +174,7 @@ function ShopPage({ view, waiting }: { view: View; waiting: boolean }) {
       </AnimatePresence>
       <div className={waiting ? "dg-page-loading on" : "dg-page-loading"} aria-hidden={!waiting}>
         <motion.span className="dg-spinner" animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1, ease: "linear" }} />
-        <T en="Waiting for the recommendations service…" ja="おすすめサービスの返事を待っています…" />
+        <T en="Waiting for the recommendations service…" ja="おすすめサービスの応答を待っています…" />
       </div>
     </div>
   );
@@ -184,36 +184,39 @@ function caption(r: Req | undefined, serviceUp: boolean): Bi {
   if (!r)
     return {
       en: "Each second, the shop page asks the recommendations service for picks. The breaker is closed, so calls go straight through.",
-      ja: "ショップのページは1秒ごとに、おすすめサービスへ商品を問い合わせます。ブレーカーはクローズなので、呼び出しはそのまま通ります。",
+      ja: "ショップのページは1秒ごとに、表示する商品をおすすめサービスに問い合わせます。ブレーカーはクローズなので、呼び出しはそのまま通ります。",
     };
   const { from, outcome } = r.call;
   if (outcome === "short-circuit")
     return r.fallback
       ? {
-          en: "The breaker is open, so it fails the call at once without bothering the service. The page shows popular items right away instead of waiting.",
-          ja: "ブレーカーがオープンなので、サービスに問い合わせずに、すぐ失敗を返します。ページは待たずに、すぐに人気の商品を表示します。",
+          en: "The breaker is open, so it fails the call at once without calling the service. Instead of waiting, the page shows popular items right away.",
+          ja: "ブレーカーがオープンなので、サービスを呼び出さずに、その場で失敗を返します。ページは待たされることなく、すぐに人気の商品を表示します。",
         }
       : {
           en: "The breaker fails the call at once. With no fallback, the whole page shows an error, even though only the recommendations are broken.",
-          ja: "ブレーカーはすぐに失敗を返します。代替処理がないので、こわれているのはおすすめだけなのに、ページ全体がエラーになります。",
+          ja: "ブレーカーはその場で失敗を返します。代替処理がないので、壊れているのはおすすめだけなのに、ページ全体がエラーになります。",
         };
   if (from === "half-open")
     return outcome === "ok"
-      ? { en: "The trial call worked, so the breaker closed again. Calls flow normally.", ja: "試しの呼び出しが成功したので、ブレーカーはクローズにもどりました。呼び出しはふつうに通ります。" }
-      : { en: "The trial call timed out, so the breaker opened again for another cooldown.", ja: "試しの呼び出しがタイムアウトしたので、ブレーカーはまたオープンになり、もう一度待ちます。" };
+      ? { en: "The trial call worked, so the breaker closed again. Calls go through normally.", ja: "試しの呼び出しが成功したので、ブレーカーはクローズにもどりました。呼び出しはまたふつうに通ります。" }
+      : {
+          en: `The trial call timed out, so the breaker opened again for another ${BREAKER.cooldown} seconds.`,
+          ja: `試しの呼び出しがタイムアウトしたので、ブレーカーはまたオープンになりました。もう一度${BREAKER.cooldown}秒待ちます。`,
+        };
   if (outcome === "timeout")
     return r.call.next.state === "open"
       ? {
           en: `That was ${BREAKER.threshold} timeouts in a row, so the breaker opened. For the next ${BREAKER.cooldown} seconds, calls fail at once.`,
-          ja: `${BREAKER.threshold}回続けてタイムアウトしたので、ブレーカーがオープンになりました。これから${BREAKER.cooldown}秒間、呼び出しはすぐに失敗します。`,
+          ja: `${BREAKER.threshold}回続けてタイムアウトしたので、ブレーカーがオープンになりました。これから${BREAKER.cooldown}秒間は、呼び出しがその場で失敗します。`,
         }
       : {
           en: "The service did not answer, so the call waited until its timeout. The page sat waiting the whole time.",
-          ja: "サービスが答えないので、呼び出しはタイムアウトまで待ちました。そのあいだ、ページも待たされました。",
+          ja: "サービスから応答がないので、呼び出しはタイムアウトまで待ちました。そのあいだ、ページもずっと待たされていました。",
         };
   return serviceUp
-    ? { en: "The service answered, so the page shows picks made for this user.", ja: "サービスが答えたので、ページにはこのユーザーへのおすすめが表示されます。" }
-    : { en: "The service just broke. The next call will find out.", ja: "サービスがこわれました。次の呼び出しで、それがわかります。" };
+    ? { en: "The service answered, so the page shows picks made for this user.", ja: "サービスが応答したので、ページにはこのユーザー向けのおすすめが表示されます。" }
+    : { en: "The service just broke. The page will not know until its next call.", ja: "サービスが壊れました。ページがそれに気づくのは、次の呼び出しのときです。" };
 }
 
 export function BreakerDemo() {
@@ -261,7 +264,7 @@ export function BreakerDemo() {
             {t({ en: "Recommendations", ja: "おすすめ" })}
           </text>
           <text x={SERVICE_X + 58} y={80} textAnchor="middle" className="dg-service-status">
-            {serviceUp ? t({ en: "working", ja: "正常" }) : t({ en: "broken, no answer", ja: "故障中、応答なし" })}
+            {serviceUp ? t({ en: "working", ja: "正常" }) : t({ en: "broken, no answer", ja: "故障中・応答なし" })}
           </text>
         </g>
         {sim.reqs.map((r) => {
@@ -298,7 +301,7 @@ export function BreakerDemo() {
           <T en="Calls that waited for a timeout" ja="タイムアウトまで待った呼び出し" /> <b>{sim.waited}</b>
         </span>
         <span className="dg-count fast">
-          <T en="Calls the breaker failed at once" ja="ブレーカーがすぐに失敗させた呼び出し" /> <b>{sim.fast}</b>
+          <T en="Calls the breaker failed at once" ja="ブレーカーがその場で失敗させた呼び出し" /> <b>{sim.fast}</b>
         </span>
         <span className="dg-count">
           <T en="Calls that reached the broken service" ja="故障中のサービスに届いた呼び出し" /> <b>{sim.hitBroken}</b>
@@ -307,17 +310,17 @@ export function BreakerDemo() {
 
       <div className="dg-pills" role="radiogroup" aria-label={t({ en: "When recommendations fail", ja: "おすすめが失敗したとき" })}>
         <span className="dg-pills-label">
-          <T en="When recommendations fail, show:" ja="おすすめが失敗したときに出すもの：" />
+          <T en="When recommendations fail, show:" ja="おすすめが失敗したときの表示：" />
         </span>
         {([false, true] as const).map((f) => (
           <button key={String(f)} type="button" role="radio" aria-checked={f === fallback} className={f === fallback ? "dg-pill on" : "dg-pill"} onClick={() => setFallback(f)}>
-            {f ? t({ en: "popular items", ja: "人気の商品" }) : t({ en: "an error page", ja: "エラーのページ" })}
+            {f ? t({ en: "popular items", ja: "人気の商品" }) : t({ en: "an error page", ja: "エラーページ" })}
           </button>
         ))}
       </div>
       <div className="controls">
         <button type="button" className={serviceUp ? "btn dg-break" : "btn primary"} onClick={() => setServiceUp((u) => !u)}>
-          {serviceUp ? <T en="Break the service" ja="サービスをこわす" /> : <T en="Fix the service" ja="サービスを直す" />}
+          {serviceUp ? <T en="Break the service" ja="サービスを壊す" /> : <T en="Fix the service" ja="サービスを直す" />}
         </button>
         <button type="button" className="btn" onClick={() => setRunning((r) => !r)}>
           {running ? <T en="Pause" ja="一時停止" /> : <T en="Resume" ja="再開" />}

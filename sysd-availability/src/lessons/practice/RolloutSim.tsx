@@ -16,11 +16,11 @@ const num = (n: number) => n.toLocaleString("en-US");
 const pct = (r: number) => `${(r * 100).toFixed(1)}%`;
 
 const BUILD_TEXT: Record<Build, Bi> = {
-  good: { en: "A good update", ja: "よい更新" },
-  bad: { en: "A bad update", ja: "悪い更新" },
+  good: { en: "A good update", ja: "正常な更新" },
+  bad: { en: "A bad update", ja: "不具合のある更新" },
 };
 const PLAN_TEXT: Record<Plan, Bi> = {
-  "all-at-once": { en: "All at once", ja: "全部いっぺんに" },
+  "all-at-once": { en: "All at once", ja: "一度に全部" },
   waves: { en: "In waves: 1% → 10% → 50% → 100%", ja: "段階的に：1% → 10% → 50% → 100%" },
 };
 
@@ -31,28 +31,28 @@ function caption(plan: Plan, build: Build, steps: readonly Step[], step: Step | 
     case "rolling":
       return {
         en: `${step.updated} of ${SERVERS} servers run the new version. Their error rate is ${pct(step.errorRate!)}. The rollback line is ${pct(ERRORS.limit)}.`,
-        ja: `${SERVERS}台のうち${step.updated}台が新しい版を動かしています。そのエラー率は${pct(step.errorRate!)}です。ロールバックのラインは${pct(ERRORS.limit)}です。`,
+        ja: `${SERVERS}台のうち${step.updated}台が新しいバージョンで動いています。エラー率は${pct(step.errorRate!)}で、ロールバックのラインは${pct(ERRORS.limit)}です。`,
       };
     case "rolled-back":
       return plan === "all-at-once"
         ? {
-            en: `The error rate jumped past ${pct(ERRORS.limit)}, so the system rolled back. But every server had the bad update first, so all ${num(usersHit(step))} users hit it.`,
-            ja: `エラー率が${pct(ERRORS.limit)}をこえたので、システムがロールバックしました。でも、その前に全サーバーが悪い更新を受け取っていたので、${num(usersHit(step))}人のユーザー全員が影響を受けました。`,
+            en: `The error rate jumped past ${pct(ERRORS.limit)}, so the system rolled back. But every server had the bad update first, so all ${num(usersHit(step))} users ran into it.`,
+            ja: `エラー率が${pct(ERRORS.limit)}をこえたので、システムがロールバックしました。しかし、その前に全サーバーが不具合のある更新を受け取っていたので、${num(usersHit(step))}人のユーザー全員が影響を受けました。`,
           }
         : {
-            en: `The canary's error rate jumped past ${pct(ERRORS.limit)}, so the system rolled back after the first wave. Only ${num(usersHit(step))} of ${num(TOTAL_USERS)} users hit the bad update.`,
-            ja: `カナリアのエラー率が${pct(ERRORS.limit)}をこえたので、システムは最初の段階でロールバックしました。悪い更新を受けたユーザーは、${num(TOTAL_USERS)}人のうち${num(usersHit(step))}人だけです。`,
+            en: `The canary's error rate jumped past ${pct(ERRORS.limit)}, so the system rolled back after the first wave. Only ${num(usersHit(step))} of ${num(TOTAL_USERS)} users ran into the bad update.`,
+            ja: `カナリアのエラー率が${pct(ERRORS.limit)}をこえたので、システムは最初の段階でロールバックしました。影響を受けたユーザーは、${num(TOTAL_USERS)}人のうち${num(usersHit(step))}人だけです。`,
           };
     case "done":
       return plan === "waves"
         ? {
             en: `Every server has the update after ${minutes} minutes. Waves are slower, but a bad update would have stopped at 1%.`,
-            ja: `${minutes}分で、すべてのサーバーに更新が届きました。段階的に配ると時間はかかりますが、悪い更新なら1%の段階で止まっていたはずです。`,
+            ja: `${minutes}分で、すべてのサーバーに更新が届きました。段階的に配ると時間はかかりますが、不具合のある更新なら1%の段階で止まっていたはずです。`,
           }
         : build === "good"
           ? {
-              en: `Every server has the update after ${minutes} minutes. Fast, and fine this time, because the update was good.`,
-              ja: `${minutes}分で、すべてのサーバーに更新が届きました。速いですし、今回は更新がよいものだったので問題ありませんでした。`,
+              en: `Every server has the update after ${minutes} minutes. That was fast, and it went fine this time only because the update was good.`,
+              ja: `${minutes}分で、すべてのサーバーに更新が届きました。速く終わりましたが、問題が起きなかったのは、今回の更新がたまたま正常だったからです。`,
             }
           : { en: "", ja: "" };
   }
@@ -91,7 +91,7 @@ function RateChart({ steps, shown, length }: { steps: readonly Step[]; shown: nu
   const y = (r: number) => CHART.bottom - (Math.min(r, RATE_MAX) / RATE_MAX) * (CHART.bottom - CHART.top);
   const points = steps.slice(0, shown).filter((s) => s.errorRate !== null);
   return (
-    <svg viewBox={`0 0 ${CHART.w} ${CHART.h}`} className="pr-chart" role="img" aria-label={t({ en: "Error rate on the servers with the new version", ja: "新しい版のサーバーのエラー率" })}>
+    <svg viewBox={`0 0 ${CHART.w} ${CHART.h}`} className="pr-chart" role="img" aria-label={t({ en: "Error rate on the servers with the new version", ja: "新しいバージョンのサーバーのエラー率" })}>
       {[0, 0.1, 0.2, 0.3, 0.4].map((r) => (
         <g key={r}>
           <line x1={CHART.left} x2={CHART.right} y1={y(r)} y2={y(r)} className="pr-gridline" />
@@ -167,10 +167,10 @@ export function RolloutSim() {
       </div>
       <div className="pr-counts">
         <span className="pr-count">
-          <T en="Servers with the new version" ja="新しい版のサーバー" /> <b>{step ? step.updated : 0}</b> / {SERVERS}
+          <T en="Servers with the new version" ja="新しいバージョンのサーバー" /> <b>{step ? step.updated : 0}</b> / {SERVERS}
         </span>
         <span className="pr-count bad">
-          <T en="Users who got the bad update" ja="悪い更新を受けたユーザー" /> <b>{num(step ? usersHit(step) : 0)}</b> / {num(TOTAL_USERS)}
+          <T en="Users who got the bad update" ja="影響を受けたユーザー" /> <b>{num(step ? usersHit(step) : 0)}</b> / {num(TOTAL_USERS)}
         </span>
         <span className="pr-count">
           <T en="Minutes" ja="経過時間（分）" /> <b>{step ? step.minute : 0}</b>

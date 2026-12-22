@@ -40,10 +40,10 @@ const NAME: Record<DeploymentId, Bi> = {
 
 const INCIDENT_TEXT: Record<Incident, Bi> = {
   none: { en: "All normal", ja: "異常なし" },
-  server: { en: "One server dies", ja: "サーバーが1台故障" },
+  server: { en: "One server fails", ja: "サーバーが1台故障" },
   zone: { en: `Zone ${STRUCK_ZONE} loses power`, ja: `ゾーン${STRUCK_ZONE}が停電` },
   region: { en: `Region ${STRUCK_REGION} goes down`, ja: `リージョン${STRUCK_REGION}全体が停止` },
-  update: { en: "A bad update reaches every server", ja: "悪い更新が全サーバーに届く" },
+  update: { en: "A bad update reaches every server", ja: "不具合のある更新が全サーバーに届く" },
 };
 
 const CAPTION: Record<Incident, Bi> = {
@@ -53,19 +53,19 @@ const CAPTION: Record<Incident, Bi> = {
   },
   server: {
     en: "The first server in each deployment stops. Two copies are left, so every deployment stays up. The formula assumes this kind of failure, where one copy fails alone.",
-    ja: "それぞれの配置で、1台目のサーバーが止まりました。コピーが2つ残っているので、どの配置も動き続けます。公式が前提にしているのは、このように1つのコピーだけが単独で故障する場合です。",
+    ja: "どの配置でも、1台目のサーバーが止まりました。コピーが2つ残っているので、どの配置も動き続けます。公式が前提にしているのは、このようにコピーが1つずつばらばらに故障する場合です。",
   },
   zone: {
     en: `Zone ${STRUCK_ZONE} loses power. The one-zone deployment had all three copies there, so all three stopped at once. The others still have copies in other zones.`,
-    ja: `ゾーン${STRUCK_ZONE}が停電しました。1つのゾーンの配置は、3つのコピーすべてをそこに置いていたので、3つが同時に止まりました。ほかの配置には、別のゾーンにコピーが残っています。`,
+    ja: `ゾーン${STRUCK_ZONE}が停電しました。「1つのゾーン」の配置は3つのコピーをすべてそこに置いていたので、3つが同時に止まりました。ほかの2つの配置には、別のゾーンにコピーが残っています。`,
   },
   region: {
     en: `All of region ${STRUCK_REGION} goes down. Only the two-region deployment has a copy somewhere else, in zone 2a.`,
-    ja: `リージョン${STRUCK_REGION}全体が止まりました。別の場所にコピーがあるのは、2つのリージョンの配置だけです。そのコピーはゾーン2aにあります。`,
+    ja: `リージョン${STRUCK_REGION}全体が止まりました。このリージョンの外にもコピーを置いていたのは「2つのリージョン」の配置だけで、そのコピーはゾーン2aにあります。`,
   },
   update: {
     en: "The same bad update reaches every server at once, wherever it runs. Spreading copies out does not help against this. Lesson 9 shows what does.",
-    ja: "同じ悪い更新が、どこにあるサーバーにも同時に届きました。コピーを分散しても、これには効きません。何が効くのかは、レッスン9で見ます。",
+    ja: "不具合のある同じ更新が、場所に関係なく全サーバーに同時に届きました。コピーを分散しても、これは防げません。防ぐ方法はレッスン9で見ます。",
   },
 };
 
@@ -79,9 +79,9 @@ function Panel({ d, incident }: { d: DeploymentId; incident: Incident }) {
       <div className="rp-panel-head">
         <strong>{t(NAME[d])}</strong>
         <motion.span key={String(up)} initial={{ scale: 0.5 }} animate={{ scale: 1 }} className={up ? "rp-badge up" : "rp-badge down"}>
-          {up ? t({ en: "Up", ja: "稼働中" }) : t({ en: "Down", ja: "停止" })}
+          {up ? t({ en: "Up", ja: "稼働中" }) : t({ en: "Down", ja: "停止中" })}
         </motion.span>
-        <span className="rp-panel-foot">{t({ en: `${left} of 3 copies running`, ja: `コピー3つのうち${left}つが動作中` })}</span>
+        <span className="rp-panel-foot">{t({ en: `${left} of 3 copies running`, ja: `稼働中のコピー ${left}/3` })}</span>
       </div>
       <svg viewBox={`0 0 ${width} ${TOP + ZONE.h + 12}`} className="rp-map" aria-hidden>
         {REGIONS.map((r, ri) => {
@@ -160,7 +160,7 @@ export function ZoneMap() {
           ja={
             <>
               レッスン6の公式で、各コピーの可用性を{a}とすると、1 − (1 − 0.99)³ = <strong>{percentText(promised("one-zone"))}</strong>
-              。3つの配置すべてで同じです。公式はコピーの数を数えるだけで、置き場所は見ていません。
+              になり、3つの配置すべてで同じ値です。公式はコピーの数を数えるだけで、置き場所は見ていません。
             </>
           }
         />
