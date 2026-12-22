@@ -13,7 +13,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "what-is",
     title: { en: "What availability means", ja: "可用性とは" },
-    tagline: { en: "Is the service there when you need it?", ja: "使いたいときに、サービスは動いているか" },
+    tagline: { en: "Is the service there when you need it?", ja: "使いたいときに、使えるか" },
     icon: "🟢",
     Body: WhatIsLesson,
     quiz: {
@@ -37,13 +37,13 @@ export const lessons: readonly Lesson[] = [
   {
     id: "nines",
     title: { en: "Counting the nines", ja: "「9」の数で測る" },
-    tagline: { en: "Why 99.9% and 99.99% are very different promises", ja: "99.9%と99.99%は大きくちがう約束" },
+    tagline: { en: "Why 99.9% and 99.99% are very different promises", ja: "99.9%と99.99%では、約束の重さがまるでちがう" },
     icon: "9️⃣",
     Body: NinesLesson,
     quiz: {
       question: {
         en: "A service promises 99.99% availability over a year. About how much downtime does that allow?",
-        ja: "あるサービスは、1年間で99.99%の可用性を約束しています。止まってよい時間は1年で約どれくらいでしょう？",
+        ja: "あるサービスが、1年あたり99.99%の可用性を約束しています。1年に止まってよい時間は、およそどれくらいでしょう？",
       },
       choices: [
         { en: "About 8.8 hours", ja: "約8.8時間" },
@@ -77,8 +77,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "Availability = MTBF ÷ (MTBF + MTTR) = 999 ÷ 1000 = 99.9%. Making repairs twice as fast, or failures half as frequent, would both move it toward 99.95%.",
-        ja: "可用性 = MTBF ÷ (MTBF + MTTR) = 999 ÷ 1000 = 99.9%です。修理を2倍速くしても、故障を半分に減らしても、どちらも約99.95%に近づきます。",
+        en: "Availability = MTBF ÷ (MTBF + MTTR) = 999 ÷ 1000 = 99.9%. Repairing twice as fast or failing half as often would each raise it to about 99.95%.",
+        ja: "可用性 = MTBF ÷ (MTBF + MTTR) = 999 ÷ 1000 = 99.9%です。修理を2倍速くしても、故障の回数を半分にしても、可用性は約99.95%に上がります。",
       },
     },
   },
@@ -97,15 +97,15 @@ export const lessons: readonly Lesson[] = [
         { en: "A cyberattack from outside the company", ja: "社外からのサイバー攻撃" },
         {
           en: "A maintenance command that cut the links between Facebook's data centers",
-          ja: "Facebookのデータセンター同士をつなぐ回線を切ってしまった保守作業のコマンド",
+          ja: "保守作業のコマンドが、Facebookのデータセンター同士をつなぐ回線を切ったこと",
         },
         { en: "A power cut at one data center", ja: "1つのデータセンターの停電" },
         { en: "Too many people logging in at once", ja: "同時にログインする人が多すぎたこと" },
       ],
       answer: 1,
       explanation: {
-        en: "Facebook's engineers reported that a routine maintenance command disconnected their backbone network. Their DNS servers then stopped announcing their routes, so the rest of the internet could not find Facebook at all. The tools that engineers use to fix things ran on that same network.",
-        ja: "Facebookのエンジニアの報告によると、定期保守のコマンドがバックボーンネットワークを切断しました。するとDNSサーバーが経路の通知をやめ、インターネットのほかの場所からFacebookがまったく見つからなくなりました。修理に使う道具も、同じネットワークの上で動いていました。",
+        en: "Facebook's engineers reported that a routine maintenance command disconnected their backbone network. Their DNS servers then stopped announcing their routes, so the rest of the internet could not find Facebook at all. The tools engineers needed to fix it ran on that same network.",
+        ja: "Facebookのエンジニアの報告によると、定期保守のコマンドがバックボーンネットワークを切断しました。するとDNSサーバーが経路の通知をやめ、インターネットのほかの場所からFacebookがまったく見つからなくなりました。復旧に使うツールも、同じネットワークに頼っていました。",
       },
     },
   },
@@ -118,7 +118,7 @@ export const lessons: readonly Lesson[] = [
     quiz: {
       question: {
         en: "A web page needs three services in a row, and each is 99% available. About how available is the page?",
-        ja: "あるウェブページは3つのサービスをすべて使います。それぞれの可用性は99%です。ページ全体の可用性は約いくつでしょう？",
+        ja: "あるウェブページを表示するには、3つのサービスがすべて必要です。どのサービスも可用性は99%です。ページ全体の可用性は、およそいくつでしょう？",
       },
       choices: [
         { en: "99%", ja: "99%" },
@@ -142,7 +142,7 @@ export const lessons: readonly Lesson[] = [
     quiz: {
       question: {
         en: "Two servers, each 99% available and failing independently, sit behind a load balancer that never fails. How available is the service?",
-        ja: "それぞれ可用性99%のサーバー2台が、決して故障しないロードバランサの後ろにあります。2台は互いに関係なく故障します。サービスの可用性はいくつでしょう？",
+        ja: "可用性99%のサーバーが2台、故障しないロードバランサの後ろに並んでいます。2台の故障は、互いに関係なく起きるものとします。サービスの可用性はいくつでしょう？",
       },
       choices: [
         { en: "98%", ja: "98%" },
@@ -166,7 +166,7 @@ export const lessons: readonly Lesson[] = [
     quiz: {
       question: {
         en: "Why do cloud providers keep copies in separate availability zones instead of in two racks of one building?",
-        ja: "クラウド事業者が、1つの建物の2つのラックではなく、別々のアベイラビリティゾーンにコピーを置くのはなぜでしょう？",
+        ja: "クラウド事業者がコピーを、同じ建物の2つのラックではなく、別々のアベイラビリティゾーンに置くのはなぜでしょう？",
       },
       choices: [
         { en: "Separate buildings make the data load faster", ja: "建物を分けるとデータの読み込みが速くなるから" },
@@ -199,7 +199,7 @@ export const lessons: readonly Lesson[] = [
         { en: "To make the request more secure", ja: "リクエストを安全にするため" },
         {
           en: "So that thousands of clients do not all retry at the same moment and overload the server again",
-          ja: "何千ものクライアントが同じ瞬間にやり直して、サーバーをまた過負荷にしないため",
+          ja: "何千ものクライアントが一斉にやり直して、サーバーをまた過負荷にしないため",
         },
         { en: "To save battery on the phone", ja: "スマートフォンの電池を節約するため" },
         { en: "Because computers cannot keep exact time", ja: "コンピュータは正確な時間を測れないから" },
@@ -207,7 +207,7 @@ export const lessons: readonly Lesson[] = [
       answer: 1,
       explanation: {
         en: "When a server recovers, every client that failed is waiting to retry. With the same delay they all arrive together and knock it over again. Random delays spread the retries out.",
-        ja: "サーバーが復旧したとき、失敗したクライアントはみんなやり直しを待っています。待ち時間が同じだと全員が一度に押し寄せ、サーバーはまた倒れてしまいます。ランダムな待ち時間で、やり直しを時間的にばらけさせます。",
+        ja: "サーバーが復旧したとき、失敗したクライアントはみんなやり直しを待っています。待ち時間が全員同じだと一度に押し寄せ、サーバーはまた倒れてしまいます。ランダムな待ち時間を加えると、やり直すタイミングがばらけます。",
       },
     },
   },
