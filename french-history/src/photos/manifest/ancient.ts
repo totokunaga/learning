@@ -17,6 +17,7 @@ export const photos = [
   {
     id: "gaulish-stater",
     file: "File:Monnaie - Statère, or, fonds celtique, Arvernes, Type VERCINGETORIX - btv1b112857651 (1 of 2).jpg",
+    credit: "Bibliothèque nationale de France",
     alt: {
       en: "A worn gold coin with a curly-haired man's head in profile and a few letters below his chin",
       ja: "すり減った金貨。巻き毛の男性の横顔があり、あごの下にいくつかの文字が見える",
@@ -53,6 +54,7 @@ export const photos = [
   {
     id: "vix-krater",
     file: "File:Chatillon-sur-Seine - Musée du Pays chatillonnais - Cratère de Vix - 01.jpg",
+    credit: "Christophe.Finot",
     alt: {
       en: "A huge bronze vase in a glass case, with two curled handles and a band of warriors and chariots around its neck",
       ja: "ガラスケースの中の巨大な青銅の壺。うず巻き形の取っ手が2つあり、首のまわりに戦士と戦車の帯がある",

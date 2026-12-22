@@ -22,6 +22,7 @@ const charlemagne = [
   {
     id: "ch-denier",
     file: "File:Charlemagne denier Mayence 812 814.jpg",
+    credit: "Bibliothèque nationale de France",
     alt: { en: "A worn silver coin showing a man's head in profile with a wreath", ja: "月桂冠をつけた男性の横顔が刻まれた、すり減った銀貨" },
     caption: {
       en: "A silver penny, or denier, struck at Mainz between 812 and 814. It shows Charlemagne like a Roman emperor, with a laurel wreath and the words KAROLVS IMP AVG, Charles emperor augustus. Coins like this are among the few images of him made in his lifetime.",
@@ -40,6 +41,7 @@ const charlemagne = [
   {
     id: "ch-minuscule",
     file: "File:Minuscule caroline.jpg",
+    credit: "British Library",
     alt: { en: "A manuscript page of neat, rounded Latin handwriting with red capital letters at the start of each verse", ja: "整った丸い文字のラテン語が書かれ、各節の頭に赤い大文字がある写本のページ" },
     caption: {
       en: "A page from a Gospel book written in Carolingian minuscule in the 9th century, now in the British Library. Compare its small letters with the ones on your screen.",
@@ -79,6 +81,7 @@ const capetians = [
   {
     id: "cp-hugh-capet",
     file: "File:Donation par Hugues Capet 1 - Archives Nationales - AE-II-84.jpg",
+    credit: "Archives nationales (France)",
     alt: { en: "A wide sheet of old parchment covered in lines of medieval Latin handwriting, with a cross made of letters near the bottom", ja: "中世のラテン語の手書きの行がぎっしり並ぶ横長の古い羊皮紙。下のほうに文字でできた十字がある" },
     caption: {
       en: "A charter of 20 June 988 in which Hugh Capet gives the estate of Maisons-Alfort, just southeast of Paris, to the abbey of Saint-Maur-des-Fossés. The cross of letters near the bottom is the king's monogram, his mark on the document. The original is in the National Archives of France.",
@@ -88,6 +91,7 @@ const capetians = [
   {
     id: "cp-homage",
     file: "File:Hommage au Moyen Age - miniature.jpg",
+    credit: "Archives départementales des Pyrénées-Orientales",
     alt: { en: "A medieval painting of a kneeling man placing his hands between the hands of a seated man, while a clerk between them writes", ja: "ひざまずいた男性が座った男性の両手のあいだに自分の両手を差し入れ、そのあいだで書記が書きとめている中世の絵" },
     caption: {
       en: "A man who holds land kneels and puts his hands between the hands of the king's agent, while a clerk writes it down. The picture is from a 1293 record of the lands of King James II of Majorca in Roussillon, now in the south of France. The same gesture of the hands was the heart of homage.",
@@ -244,6 +248,7 @@ const hundredYears = [
   {
     id: "hy-agincourt",
     file: "File:Battle of Agincourt, St. Alban's Chronicle by Thomas Walsingham.jpg",
+    credit: "Lambeth Palace Library",
     alt: { en: "A medieval painting of two armies of knights clashing, with archers in front", ja: "弓兵を前に、騎士の軍勢がぶつかり合う中世の絵" },
     caption: {
       en: "The battle of Agincourt in an English chronicle from St Albans, painted in the 1400s. On the left, English archers in white coats with the red cross of St George draw their longbows.",
@@ -289,6 +294,7 @@ const hundredYears = [
   {
     id: "hy-charles-vii",
     file: "File:Charles VII by Jean Fouquet 1445 1450.jpg",
+    credit: "Jean Fouquet",
     alt: { en: "A painted portrait of a man in a red robe and a blue hat between white curtains", ja: "白いカーテンのあいだに座る、赤い服と青い帽子の男性の肖像画" },
     caption: {
       en: "Charles VII, painted in his lifetime by Jean Fouquet, about 1445 to 1450. The painting is in the Louvre.",

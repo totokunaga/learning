@@ -34,7 +34,7 @@ function exempt(node: ts.Node): boolean {
     if (ts.isNewExpression(p) && p.expression.getText() === "Error") return true;
     if (ts.isCallExpression(p) && /^console\./.test(p.expression.getText())) return true;
     if (ts.isJsxAttribute(p) && ["className", "style"].includes(p.name.getText())) return true;
-    if (ts.isPropertyAssignment(p) && ["file", "id", "src"].includes(nameOf(p)!)) return true;
+    if (ts.isPropertyAssignment(p) && ["file", "id", "src", "credit"].includes(nameOf(p)!)) return true;
     if (ts.isTypeNode(p)) return true;
   }
   return false;

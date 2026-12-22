@@ -20,6 +20,12 @@ describe("photos", () => {
     }
   });
 
+  it("every credit names a person or an institution", () => {
+    const notAName = /https?:|machine-readable|^Own work$|Life time|List of|cooperation project|uploaded there|Autorité émettrice|\d+B\d+$/;
+    const bad = [...PHOTOS.values()].filter((p) => notAName.test(p.credit ?? p.author)).map((p) => `${p.id}: ${p.author}`);
+    expect(bad, "add a `credit` to these manifest entries").toEqual([]);
+  });
+
   it("ids are unique across lesson groups", () => {
     expect(new Set(specs.map((s) => s.id)).size).toBe(specs.length);
   });

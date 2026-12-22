@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PhotoMeta, PhotoSpec } from "../src/photos/types";
 
@@ -92,6 +92,10 @@ async function fetchGroup(group: string) {
   }
   const found = await infos(photos.map((p) => p.file));
   const problems: string[] = [];
+  const out = join(ROOT, `src/photos/generated/${group}.json`);
+  const before = new Map<string, PhotoMeta>(
+    (existsSync(out) ? (JSON.parse(readFileSync(out, "utf8")) as PhotoMeta[]) : []).map((m) => [m.id, m]),
+  );
   const metas: PhotoMeta[] = [];
   mkdirSync(join(ROOT, "public/photos"), { recursive: true });
   for (const p of photos) {
@@ -111,7 +115,9 @@ async function fetchGroup(group: string) {
     const size = small ? { width: ii.width, height: ii.height } : { width: ii.thumbwidth, height: ii.thumbheight };
     const res = await download(small ? ii.url : ii.thumburl);
     if (!res.ok) {
-      problems.push(`${p.id}: download failed ${res.status}`);
+      const kept = before.get(p.id);
+      if (kept && existsSync(join(ROOT, "public", kept.src))) metas.push(kept);
+      problems.push(`${p.id}: download failed ${res.status}${kept ? ", kept the earlier download" : ""}`);
       continue;
     }
     const name = `${p.id}.${ext}`;
@@ -125,7 +131,7 @@ async function fetchGroup(group: string) {
     });
     console.log(`ok   ${p.id}  ${size.width}x${size.height}  ${lic.license}  ${lic.author.slice(0, 40)}`);
   }
-  writeFileSync(join(ROOT, `src/photos/generated/${group}.json`), JSON.stringify(metas, null, 2) + "\n");
+  writeFileSync(out, JSON.stringify(metas, null, 2) + "\n");
   if (problems.length) {
     console.error(problems.map((s) => `FAIL ${s}`).join("\n"));
     process.exit(1);

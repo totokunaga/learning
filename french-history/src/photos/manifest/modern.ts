@@ -64,6 +64,7 @@ export const photos = [
   {
     id: "rn-chambord-core",
     file: "File:Chateau Chambord double-helix staircase.jpg",
+    credit: "Daabomb101",
     alt: {
       en: "View straight up the hollow stone core of the staircase toward bright daylight at the top, with openings spiraling around it",
       ja: "階段の中央の空洞を真下から見上げた写真。上の明るい光に向かって、まわりの開口部がらせん状に続いている",
@@ -136,6 +137,7 @@ export const photos = [
   {
     id: "rn-edict",
     file: "File:Edit de Nantes Avril 1598.jpg",
+    credit: "Archives nationales (France)",
     alt: {
       en: "First page of a handwritten document in French on old paper, starting with a large looping letter H",
       ja: "古い紙に書かれたフランス語の手書きの文書の1ページ目。大きな飾り文字のHから始まる",
@@ -292,6 +294,7 @@ export const photos = [
   {
     id: "rv-rousseau",
     file: "File:Maurice Quentin de La Tour - Portrait of Jean-Jacques Rousseau - adjusted.jpg",
+    credit: "Maurice Quentin de La Tour",
     alt: {
       en: "Pastel portrait of Jean-Jacques Rousseau, a smiling man in a powdered wig and brown coat",
       ja: "白いかつらと茶色の上着で、ほほえむジャン＝ジャック・ルソーのパステル画",
@@ -304,6 +307,7 @@ export const photos = [
   {
     id: "rv-encyclopedie",
     file: "File:Encyclopedie de D'Alembert et Diderot - Premiere Page - ENC 1-NA5.jpg",
+    credit: "Denis Diderot and Jean le Rond d'Alembert, editors",
     alt: {
       en: "Printed title page of the Encyclopédie in French, with a small engraved emblem",
       ja: "フランス語で印刷された『百科全書』の扉。小さな版画の紋章がある",

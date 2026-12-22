@@ -14,7 +14,7 @@ function Credit({ photo }: { photo: Photo }) {
   return (
     <span className="photo-credit">
       <T en="Photo: " ja="写真: " />
-      {photo.author},{" "}
+      {photo.credit ?? photo.author},{" "}
       {photo.licenseUrl ? (
         <a href={photo.licenseUrl} target="_blank" rel="noreferrer">
           {t(licenseName(photo.license))}
