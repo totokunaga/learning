@@ -1,0 +1,12 @@
+.si-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.si-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.si-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.si-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.si-pill-num { font-family: var(--mono); opacity: .6; }
+.si-caption { min-height: 4.8em; margin: 12px 0 0; max-width: 70ch; }
+.si-legend { display: flex; flex-wrap: wrap; gap: 18px; color: var(--muted); font-size: .85rem; margin-top: 8px; }
+.si-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--electron); opacity: .6; vertical-align: middle; margin-right: 4px; }
+.si-dot.free { opacity: 1; box-shadow: 0 0 8px var(--electron); }
+.si-dot.hole { background: transparent; border: 2px solid var(--warn); opacity: 1; }
+.si-slider { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px; color: var(--muted); }
+.si-slider input { flex: 1; accent-color: var(--accent); }

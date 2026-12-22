@@ -1,0 +1,10 @@
+.sg-status { margin: 10px 0 0; color: var(--good); min-height: 1.6em; }
+.sg-status.bad { color: var(--bad); }
+.sg-label { color: var(--muted); font-size: .9rem; margin-right: 4px; }
+.sg-slider { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 240px; color: var(--muted); }
+.sg-slider input { flex: 1; accent-color: var(--accent); }
+.sg-value { font-family: var(--mono); color: var(--text); min-width: 6.5em; text-align: right; }
+.sg-readouts { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 12px; }
+.sg-readouts > div { display: flex; flex-direction: column; }
+.sg-big { font-family: var(--mono); font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.sg-unit { color: var(--muted); font-size: .85rem; }

@@ -1,0 +1,15 @@
+.tr-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tr-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 6px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.tr-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.tr-pill.active { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.tr-controls { align-items: flex-start; justify-content: space-between; }
+.tr-dial { flex: 1; min-width: 260px; }
+.tr-dial .controls { margin-top: 10px; }
+.tr-slider { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.tr-slider input { flex: 1; accent-color: var(--accent); }
+.tr-value { font-family: var(--mono); color: var(--text); min-width: 4.5em; text-align: right; }
+.tr-badge { font-family: var(--mono); font-size: .85rem; padding: 4px 10px; border-radius: 99px; background: var(--off); color: var(--muted); transition: background .2s, color .2s; }
+.tr-badge.on { background: color-mix(in srgb, var(--accent) 22%, var(--panel)); color: var(--accent); }
+.tr-note { color: var(--muted); font-size: .85rem; }
+.tr-faucet { flex: none; }
+.tr-caption { min-height: 3.4em; margin: 12px 0 0; max-width: 70ch; }
