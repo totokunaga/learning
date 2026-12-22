@@ -15,7 +15,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "enter",
     title: { en: "Type a URL, press Enter", ja: "URLを入力してエンター" },
-    tagline: { en: "Your finger becomes a request the browser can read", ja: "指の動きが、ブラウザの読めるリクエストになる" },
+    tagline: { en: "Your finger becomes a request the browser can read", ja: "指先の操作が、ブラウザの読めるリクエストになる" },
     icon: "⌨️",
     where: ["phone"],
     Body: EnterLesson,
@@ -33,7 +33,7 @@ export const lessons: readonly Lesson[] = [
       answer: 1,
       explanation: {
         en: "www.example.com is the host name. https says how to talk to the host, and /hello.html says which file to ask the host for.",
-        ja: "www.example.com がホスト名です。https は相手との話し方を、/hello.html は相手にどのファイルをたのむかを表します。",
+        ja: "www.example.com がホスト名です。https は相手との通信のしかたを、/hello.html は相手にどのファイルをたのむかを表します。",
       },
     },
   },
@@ -47,7 +47,7 @@ export const lessons: readonly Lesson[] = [
     quiz: {
       question: {
         en: "The browser saved a copy of a page 10 minutes ago. The server said Cache-Control: max-age=3600. What does the browser do now?",
-        ja: "ブラウザは10分前にページのコピーを保存しました。サーバーは Cache-Control: max-age=3600 と伝えていました。ブラウザはいまどうするでしょう？",
+        ja: "ブラウザは10分前にページのコピーを保存しました。そのときサーバーは Cache-Control: max-age=3600 を付けていました。ブラウザはいまどうするでしょう？",
       },
       choices: [
         { en: "Shows the saved copy without using the network", ja: "ネットワークを使わずに、保存したコピーを表示する" },
@@ -58,14 +58,14 @@ export const lessons: readonly Lesson[] = [
       answer: 0,
       explanation: {
         en: "max-age=3600 means the copy stays fresh for 3,600 seconds, which is one hour. A copy that is 10 minutes old is still fresh, so the browser uses it right away.",
-        ja: "max-age=3600 は、コピーが3,600秒、つまり1時間は新しいままという意味です。10分前のコピーはまだ新しいので、ブラウザはそれをすぐに使います。",
+        ja: "max-age=3600 は、コピーを3,600秒、つまり1時間は有効として使ってよいという意味です。保存から10分しかたっていないので、ブラウザはネットワークを使わずに、そのコピーをすぐ表示します。",
       },
     },
   },
   {
     id: "dns",
     title: { en: "Look up the address: DNS", ja: "住所を調べる：DNS" },
-    tagline: { en: "Turning www.example.com into a number a network can use", ja: "www.example.com を、ネットワークが使える数字に変える" },
+    tagline: { en: "Turning www.example.com into an address the network can use", ja: "www.example.com を、ネットワークが使える数字に変える" },
     icon: "📖",
     where: ["dns"],
     Body: DnsLesson,
@@ -76,14 +76,14 @@ export const lessons: readonly Lesson[] = [
       },
       choices: [
         { en: "A root server", ja: "ルートサーバー" },
-        { en: "A recursive resolver, such as one run by the internet provider", ja: "フルサービスリゾルバー（プロバイダなどが運用）" },
+        { en: "A recursive resolver, such as one run by the internet provider", ja: "フルサービスリゾルバー（プロバイダなどが運用するもの）" },
         { en: "The web server at www.example.com", ja: "www.example.com のウェブサーバー" },
         { en: "The .com server", ja: ".com のサーバー" },
       ],
       answer: 1,
       explanation: {
-        en: "The phone asks one recursive resolver. The resolver does the legwork: it asks a root server, then the .com server, then the server that holds example.com's records, and sends the final answer back.",
-        ja: "スマホが質問するのは、1台のフルサービスリゾルバーです。リゾルバーがルートサーバー、.com のサーバー、example.com の情報をもつサーバーの順にたずね、最後の答えをスマホに返します。",
+        en: "The phone asks only the recursive resolver. The resolver then asks a root server, a .com server, and the server that holds example.com's records, in that order. It sends the final answer back to the phone.",
+        ja: "スマホが質問する相手は、フルサービスリゾルバーだけです。リゾルバーがルートサーバー、.com のサーバー、example.com のレコードをもつサーバーの順にたずねて回り、最後の答えをスマホに返します。",
       },
     },
   },
@@ -107,14 +107,14 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "The IP header holds the source and destination IP addresses. The TCP header holds port numbers, and the Wi-Fi header holds the hardware addresses of the next device only.",
-        ja: "IPヘッダーには、送り元と行き先のIPアドレスが書かれています。TCPヘッダーにはポート番号が、Wi-Fiのヘッダーにはすぐ次の機器のハードウェアアドレスだけが書かれています。",
+        en: "The IP header holds the source and destination IP addresses. The TCP header holds port numbers. The Wi-Fi header holds hardware addresses, which only get the packet as far as the router.",
+        ja: "IPヘッダーには、送信元と宛先のIPアドレスが書かれています。TCPヘッダーにあるのはポート番号です。Wi-Fiのヘッダーにあるハードウェアアドレスは、パケットをルーターまで届けるためだけのものです。",
       },
     },
   },
   {
     id: "wifi",
-    title: { en: "Through the air: Wi-Fi", ja: "空気を通る：Wi-Fi" },
+    title: { en: "Through the air: Wi-Fi", ja: "空中を飛ぶ：Wi-Fi" },
     tagline: { en: "Bits ride on radio waves from the phone to the router", ja: "ビットが電波に乗って、スマホからルーターへ" },
     icon: "📶",
     where: ["radio", "router"],
@@ -136,7 +136,7 @@ export const lessons: readonly Lesson[] = [
       answer: 0,
       explanation: {
         en: "Radio waves always travel at about the speed of light. Far away, the signal is weak, so the radios pick a code with fewer, more widely spaced patterns that noise cannot blur together. Each symbol then carries fewer bits.",
-        ja: "電波は、どこでもほぼ光の速さで進みます。遠いと信号が弱くなるので、無線機は雑音でまざりにくい、少なくて間隔の広いパターンの方式を選びます。そのぶん、1回の変化で運べるビットが減ります。",
+        ja: "電波は、どこでもほぼ光の速さで進みます。遠くでは信号が弱くなるので、無線機はパターンの数が少なく、間隔の広い方式に切りかえます。こうすると雑音があってもパターンを見分けられますが、1回の変化で運べるビットは減ります。",
       },
     },
   },
@@ -150,7 +150,7 @@ export const lessons: readonly Lesson[] = [
     quiz: {
       question: {
         en: "Light in glass fiber travels about 200,000 km per second. About how long does it take to cross 10,000 km of fiber?",
-        ja: "光ファイバーの中の光は、1秒に約20万km進みます。10,000kmの光ファイバーを通るのに、約どれくらいかかるでしょう？",
+        ja: "光ファイバーの中の光は、1秒に約20万km進みます。光が10,000kmの光ファイバーを通りぬけるのに、どれくらいかかるでしょう？",
       },
       choices: [
         { en: "0.05 ms", ja: "0.05ms" },
@@ -161,7 +161,7 @@ export const lessons: readonly Lesson[] = [
       answer: 1,
       explanation: {
         en: "10,000 ÷ 200,000 = 0.05 seconds, which is 50 ms. A round trip doubles that to 100 ms before any router or server adds its own delay.",
-        ja: "10,000 ÷ 200,000 = 0.05秒、つまり50msです。行って帰ってくると、ルーターやサーバーの待ち時間を足す前に、すでに100msかかります。",
+        ja: "10,000 ÷ 200,000 = 0.05秒、つまり50msです。往復すると、ルーターやサーバーの待ち時間を足す前から、もう100msかかります。",
       },
     },
   },
@@ -186,14 +186,14 @@ export const lessons: readonly Lesson[] = [
       answer: 0,
       explanation: {
         en: "Each router subtracts 1 from the TTL. A packet caught in a loop reaches 0 and gets dropped instead of circling forever. IPv6 does the same with its Hop Limit field.",
-        ja: "ルーターはTTLから1を引きます。ぐるぐる回るパケットはやがて0になって捨てられるので、永遠に回り続けることはありません。IPv6では Hop Limit という欄が同じ役目をします。",
+        ja: "ルーターはTTLから1を引きます。ぐるぐる回るパケットはやがて0になって捨てられるので、永遠に回り続けることはありません。IPv6では、Hop Limit というフィールドが同じ役目をします。",
       },
     },
   },
   {
     id: "connection",
     title: { en: "Shake hands: TCP and TLS", ja: "あいさつする：TCPとTLS" },
-    tagline: { en: "A reliable, private line built from unreliable packets", ja: "あてにならないパケットから、確かで秘密の通り道をつくる" },
+    tagline: { en: "A reliable, private line built from unreliable packets", ja: "届くとは限らないパケットで、確実で秘密の通り道をつくる" },
     icon: "🤝",
     where: ["phone", "server"],
     Body: ConnectionLesson,
@@ -256,12 +256,12 @@ export const lessons: readonly Lesson[] = [
         { en: "Hi", ja: "Hi" },
         { en: "4869", ja: "4869" },
         { en: "HI", ja: "HI" },
-        { en: "One Japanese character", ja: "日本語の1文字" },
+        { en: "One Japanese character", ja: "日本語の文字1つ" },
       ],
       answer: 0,
       explanation: {
         en: "0x48 is 72, the code for H, and 0x69 is 105, the code for lowercase i. Bytes under 0x80 are one character each in UTF-8. A Japanese character takes three bytes, each 0x80 or above.",
-        ja: "0x48 は72で H の番号、0x69 は105で小文字の i の番号です。UTF-8では0x80より小さいバイトは1つで1文字です。日本語の文字は、0x80以上のバイト3つで1文字になります。",
+        ja: "0x48 は10進数で72、H を表す番号です。0x69 は105で、小文字の i を表します。UTF-8では、0x80より小さいバイトは1バイトで1文字になります。日本語の文字は、0x80以上のバイト3つで1文字です。",
       },
     },
   },
@@ -285,7 +285,7 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 0,
       explanation: {
-        en: "Your eye mixes red, green, and blue light that is too small to see apart. All three at full brightness look white. All three off look black, and an OLED pixel that is off gives no light at all.",
+        en: "Your eye mixes red, green, and blue lights that are too small to tell apart. All three at full brightness look white. All three off look black, and an OLED pixel that is off gives no light at all.",
         ja: "目は、小さすぎて見分けられない赤・緑・青の光をまぜて見ます。3つとも最大の明るさなら白に、3つとも消えていれば黒に見えます。有機ELの画素は、消えているときはまったく光を出しません。",
       },
     },

@@ -31,7 +31,7 @@ export function TripMap({ where, onPick }: { where: readonly Place[]; onPick: (p
   const lit = new Set(where);
   const still = useReducedMotion();
   return (
-    <svg className="trip-map" viewBox="0 0 640 168" role="group" aria-label={t({ en: "Where this lesson happens", ja: "このレッスンの場所" })}>
+    <svg className="trip-map" viewBox="0 0 640 168" role="group" aria-label={t({ en: "Where this lesson happens", ja: "このレッスンで扱う場所" })}>
       {LINKS.map(({ from, to, place, label }) => {
         const a = SPOTS[from];
         const b = SPOTS[to];

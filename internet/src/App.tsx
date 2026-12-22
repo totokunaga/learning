@@ -167,7 +167,7 @@ export default function App() {
             disabled={index === lessons.length - 1}
           >
             {next
-              ? t({ en: `Next: ${next.title.en} →`, ja: `次へ: ${next.title.ja} →` })
+              ? t({ en: `Next: ${next.title.en} →`, ja: `次へ：${next.title.ja} →` })
               : t({ en: "That was the last lesson", ja: "これで全レッスン終了です" })}
           </button>
         </footer>
