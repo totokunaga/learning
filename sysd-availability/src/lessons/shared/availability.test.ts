@@ -31,6 +31,7 @@ describe("availability math", () => {
     expect(toDuration(90)).toEqual({ value: 1.5, unit: "min" });
     expect(durationText(downtimeSeconds(0.999, "year"))).toEqual({ en: "8.8 hours", ja: "8.8時間" });
     expect(durationText(downtimeSeconds(0.9, "year"))).toEqual({ en: "37 days", ja: "37日" });
+    expect(durationText(0.001)).toEqual({ en: "less than 0.01 seconds", ja: "0.01秒未満" });
     expect(percentText(0.99999)).toBe("99.999%");
     expect(percentText(0.9)).toBe("90%");
     expect(percentText(0.995)).toBe("99.5%");

@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "outage-lga-bsod",
+    "src": "photos/outage-lga-bsod.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Smishra1",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CrowdStrike_BSOD_at_LGA.jpg"
+  },
+  {
+    "id": "outage-bali-queue",
+    "src": "photos/outage-bali-queue.jpg",
+    "width": 960,
+    "height": 859,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Juxlos",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ngurah_Rai_Microsoft_Outage_2024.jpg"
+  },
+  {
+    "id": "outage-bank-closed",
+    "src": "photos/outage-bank-closed.jpg",
+    "width": 960,
+    "height": 1280,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Kiwi128",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CrowdStrike_outage_at_ASB_in_Palmerston_North.jpg"
+  },
+  {
+    "id": "outage-checkout",
+    "src": "photos/outage-checkout.jpg",
+    "width": 960,
+    "height": 1279,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "CornyShiba",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Self-serve_checkout_register_affected_by_CrowdStrike_incident_-_20_July_2024.jpg"
+  },
+  {
+    "id": "fail-head-crash",
+    "src": "photos/fail-head-crash.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Alchemist-hp (talk) www.pse-mendelejew.de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hard_disk_head_crash.jpg"
+  },
+  {
+    "id": "fail-capacitors",
+    "src": "photos/fail-capacitors.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Ethanbrodsky",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vp6_blown_capacitor.jpg"
+  },
+  {
+    "id": "spare-generators",
+    "src": "photos/spare-generators.jpg",
+    "width": 960,
+    "height": 540,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Lapalmauz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Una_batteria_di_grossi_generatori_alimentati_a_gasolio_in_un_Data_Center_in_via_di_ultimazione.jpg"
+  },
+  {
+    "id": "spare-psu",
+    "src": "photos/spare-psu.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Mixabest",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FSC_Primergy_TX200_0015.JPG"
+  }
+]

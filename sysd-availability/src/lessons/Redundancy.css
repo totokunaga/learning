@@ -1,0 +1,57 @@
+/* Load balancer simulator */
+.rd-lb { width: 100%; max-width: 700px; margin: 0 auto; }
+.rd-wire { stroke: var(--line); stroke-width: 3; transition: stroke .3s, opacity .3s; }
+.rd-wire.off { stroke-dasharray: 4 6; opacity: .45; }
+.rd-users circle { fill: var(--panel-2); stroke: var(--muted); stroke-width: 2; }
+.rd-balancer rect { fill: var(--panel-2); stroke: var(--accent-2); stroke-width: 2; }
+.rd-balancer.checks rect { stroke: var(--good); }
+.rd-name { fill: var(--text); font-weight: 700; }
+.rd-role { fill: var(--muted); }
+.rd-server { cursor: pointer; }
+.rd-server:focus { outline: none; }
+.rd-server rect { fill: var(--panel-2); stroke: var(--accent); stroke-width: 2; transition: fill .3s, stroke .3s; }
+.rd-server:hover rect, .rd-server:focus-visible rect { stroke-width: 3; }
+.rd-server.active rect { fill: color-mix(in srgb, var(--accent) 16%, var(--panel-2)); }
+.rd-server.down rect { stroke: var(--bad); fill: color-mix(in srgb, var(--bad) 20%, var(--panel)); }
+.rd-server.out .rd-role { fill: var(--warn); }
+.rd-dot { fill: var(--accent); }
+.rd-ping.ok { fill: var(--good); }
+.rd-ping.fail { fill: var(--bad); }
+.rd-mark { font-weight: 900; }
+.rd-mark.ok { fill: var(--good); }
+.rd-mark.fail { fill: var(--bad); }
+.rd-toggle.on { border-color: var(--good); color: var(--good); }
+.rd-seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.rd-seg-btn { border: 0; background: var(--panel-2); color: var(--muted); padding: 8px 12px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s; }
+.rd-seg-btn + .rd-seg-btn { border-left: 1px solid var(--line); }
+.rd-seg-btn.active { background: color-mix(in srgb, var(--accent-2) 26%, var(--panel)); color: var(--text); font-weight: 700; }
+.rd-score { display: flex; gap: 14px; margin-top: 10px; font-family: var(--mono); font-weight: 700; }
+.rd-score-ok { color: var(--good); }
+.rd-score-fail { color: var(--bad); }
+.rd-caption { min-height: 4.8em; margin: 8px 0 0; max-width: 70ch; }
+
+/* Spares and their down hours */
+.rd-controls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin-bottom: 14px; }
+.rd-control { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rd-control-label { color: var(--muted); font-size: .85rem; margin-right: 4px; }
+.rd-step { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-size: 1.1rem; line-height: 1; }
+.rd-step:disabled { opacity: .4; cursor: default; }
+.rd-step:hover:not(:disabled) { border-color: var(--accent); }
+.rd-n { font-family: var(--mono); font-size: 1.2rem; min-width: 1.2em; text-align: center; }
+.rd-check { display: flex; align-items: center; gap: 8px; font-size: .9rem; cursor: pointer; }
+.rd-check input { accent-color: var(--accent-2); width: 18px; height: 18px; }
+.rd-strips { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: start; }
+.rd-strip-names { display: flex; flex-direction: column; }
+.rd-strip-name { display: flex; align-items: center; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.rd-strip-name.lb { color: var(--accent-2); }
+.rd-strip-name.service { color: var(--text); font-weight: 800; }
+.rd-strip-svg { display: block; width: 100%; }
+.rd-strip-bg { fill: var(--panel-2); }
+.rd-strip.service .rd-strip-bg { fill: color-mix(in srgb, var(--good) 22%, var(--panel-2)); }
+.rd-strip-down { fill: var(--bad); }
+.rd-strip.lb .rd-strip-down { fill: var(--accent-2); }
+.rd-strip.service .rd-strip-down { fill: var(--bad); }
+.rd-band { fill: color-mix(in srgb, var(--bad) 22%, transparent); }
+.rd-strip-note { color: var(--muted); font-size: .85rem; margin: 8px 0 0; max-width: 70ch; }
+.rd-seg-btn { white-space: nowrap; }
+@media (max-width: 620px) { .rd-seg { width: 100%; } .rd-seg-btn { flex: 1; padding: 8px 6px; font-size: .8rem; } }

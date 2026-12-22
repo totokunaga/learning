@@ -15,6 +15,7 @@ function round(value: number): string {
 }
 
 export function durationText(seconds: number): Bi {
+  if (seconds > 0 && seconds < 0.01) return { en: "less than 0.01 seconds", ja: "0.01秒未満" };
   const { value, unit } = toDuration(seconds);
   const n = round(value);
   return { en: `${n} ${UNIT[unit].en}`, ja: `${n}${UNIT[unit].ja}` };
