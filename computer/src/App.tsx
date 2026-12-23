@@ -1,12 +1,13 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
 import { courses, entries } from "./courses";
 import { QuizCard } from "./components/QuizCard";
 import { LANGS, T, useLang, useSetLang, useT, type Bi, type Lang } from "./i18n";
 import { THEMES, useTheme, type Theme } from "./theme";
 
 const LANG_LABEL: Record<Lang, string> = { en: "English", ja: "日本語" };
-const THEME_LABEL: Record<Theme, Bi> = { dark: { en: "☾ Dark", ja: "☾ ダーク" }, light: { en: "☀ Light", ja: "☀ ライト" } };
+const THEME_ICON: Record<Theme, string> = { dark: "☾", light: "☀" };
+const THEME_LABEL: Record<Theme, Bi> = { dark: { en: "Dark", ja: "ダーク" }, light: { en: "Light", ja: "ライト" } };
 
 function Segmented<V extends string>({
   options,
@@ -14,12 +15,15 @@ function Segmented<V extends string>({
   onChange,
   label,
   render,
+  optionLabel,
 }: {
   options: readonly V[];
   value: V;
   onChange: (v: V) => void;
   label: string;
   render: (v: V) => ReactNode;
+  /** The accessible name of an option whose visible label is only an icon. */
+  optionLabel?: (v: V) => string;
 }) {
   return (
     <div className="seg" role="radiogroup" aria-label={label}>
@@ -36,6 +40,8 @@ function Segmented<V extends string>({
           type="button"
           role="radio"
           aria-checked={o === value}
+          aria-label={optionLabel?.(o)}
+          title={optionLabel?.(o)}
           className={o === value ? "seg-option active" : "seg-option"}
           onClick={() => onChange(o)}
         >
@@ -61,6 +67,21 @@ export default function App() {
   const setLang = useSetLang();
   const [theme, setTheme] = useTheme();
   const next = entries[index + 1]?.page;
+  const reduceMotion = useReducedMotion();
+
+  // Entering a course opens it. Every other open or closed course stays as the student left it.
+  const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set([course.id]));
+  const [openFor, setOpenFor] = useState(course.id);
+  if (openFor !== course.id) {
+    setOpenFor(course.id);
+    setOpen((s) => new Set(s).add(course.id));
+  }
+  const toggle = (id: string) =>
+    setOpen((s) => {
+      const n = new Set(s);
+      if (!n.delete(id)) n.add(id);
+      return n;
+    });
 
   useEffect(() => {
     document.title = { en: "Inside the Computer", ja: "コンピュータのしくみ" }[lang];
@@ -80,45 +101,115 @@ export default function App() {
   const go = (i: number) => setIndex(Math.max(0, Math.min(entries.length - 1, i)));
 
   return (
-    <div className="app">
-      <nav className="rail" aria-label={t({ en: "Lessons", ja: "レッスン一覧" })}>
-        <div className="brand">
-          <span className="brand-chip" aria-hidden>
-            ▦
-          </span>
-          <T en="Inside the Computer" ja="コンピュータのしくみ" />
-        </div>
-        {courses.map((c) => (
-          <section key={c.id} aria-label={t(c.title)} className={c === course ? "current" : undefined}>
-            {courses.length > 1 && (
-              <h2 className="rail-course">
-                <button type="button" onClick={() => go(entries.findIndex((e) => e.course === c))}>
-                  {t(c.title)}
-                </button>
-              </h2>
-            )}
-            <ol>
-              {entries.map((e, i) =>
-                e.course === c ? (
-                  <li key={e.hash}>
+    <MotionConfig reducedMotion="user">
+      <div className="app">
+        <nav className="rail" aria-label={t({ en: "Lessons", ja: "レッスン一覧" })}>
+          <div className="brand">
+            <span className="brand-chip" aria-hidden>
+              ▦
+            </span>
+            <T en="Inside the Computer" ja="コンピュータのしくみ" />
+          </div>
+          {courses.map((c) => {
+            const isOpen = courses.length === 1 || open.has(c.id);
+            const pages = c.lessons.length + c.challenges.length;
+            return (
+              <section key={c.id} aria-label={t(c.title)}>
+                {courses.length > 1 && (
+                  <h2 className="rail-course">
                     <button
-                      className={i === index ? "rail-item active" : "rail-item"}
-                      onClick={() => go(i)}
-                      aria-current={i === index ? "page" : undefined}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={`rail-${c.id}`}
+                      onClick={() => toggle(c.id)}
                     >
-                      <span className="rail-num">{e.place.kind === "lesson" ? e.place.n : "★"}</span>
-                      <span className="rail-icon" aria-hidden>
-                        {e.page.icon}
+                      <span className="rail-chevron" aria-hidden>
+                        ›
                       </span>
-                      <span className="rail-title">{t(e.page.title)}</span>
+                      <span className="rail-course-title">{t(c.title)}</span>
+                      <span className="rail-count">{t({ en: `${pages} pages`, ja: `${pages}ページ` })}</span>
                     </button>
-                  </li>
-                ) : null,
-              )}
-            </ol>
-          </section>
-        ))}
-        <div className="rail-settings">
+                  </h2>
+                )}
+                <div id={`rail-${c.id}`}>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.ol
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
+                      >
+                        {entries.map((e, i) =>
+                          e.course === c ? (
+                            <li key={e.hash}>
+                              <button
+                                className={i === index ? "rail-item active" : "rail-item"}
+                                onClick={() => go(i)}
+                                aria-current={i === index ? "page" : undefined}
+                              >
+                                <span className="rail-num">{e.place.kind === "lesson" ? e.place.n : "★"}</span>
+                                <span className="rail-icon" aria-hidden>
+                                  {e.page.icon}
+                                </span>
+                                <span className="rail-title">{t(e.page.title)}</span>
+                              </button>
+                            </li>
+                          ) : null,
+                        )}
+                      </motion.ol>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </section>
+            );
+          })}
+          <div className="progress" aria-hidden>
+            <motion.div className="progress-fill" animate={{ width: `${((index + 1) / entries.length) * 100}%` }} />
+          </div>
+        </nav>
+
+        <main className="content">
+          <AnimatePresence mode="wait">
+            <motion.article
+              key={entry.hash}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35, ease: "easeOut" }}
+            >
+              <header className="lesson-header">
+                <div className="lesson-kicker">
+                  {courses.length > 1 && <>{t(course.title)} · </>}
+                  {place.kind === "lesson" ? (
+                    <T en={`Lesson ${place.n} of ${place.of}`} ja={`レッスン ${place.n} / ${place.of}`} />
+                  ) : (
+                    <T en={`Challenge ${place.n} of ${place.of}`} ja={`チャレンジ ${place.n} / ${place.of}`} />
+                  )}
+                </div>
+                <h1>
+                  <span aria-hidden>{page.icon}</span> {t(page.title)}
+                </h1>
+                <p className="lesson-tagline">{t(page.tagline)}</p>
+              </header>
+              <page.Body />
+              {entry.quiz && <QuizCard key={entry.hash} quiz={entry.quiz} />}
+            </motion.article>
+          </AnimatePresence>
+
+          <footer className="pager">
+            <button className="btn" onClick={() => go(index - 1)} disabled={index === 0}>
+              <T en="← Previous" ja="← 前へ" />
+            </button>
+            <button className="btn primary" onClick={() => go(index + 1)} disabled={index === entries.length - 1}>
+              {next
+                ? t({ en: `Next: ${next.title.en} →`, ja: `次へ：${next.title.ja} →` })
+                : t({ en: "This is the last page", ja: "これが最後のページです" })}
+            </button>
+          </footer>
+        </main>
+
+        <div className="settings">
           <Segmented
             options={LANGS}
             value={lang}
@@ -135,60 +226,15 @@ export default function App() {
             value={theme}
             onChange={setTheme}
             label={t({ en: "Color theme", ja: "配色" })}
-            render={(th) => <span className="seg-label">{t(THEME_LABEL[th])}</span>}
+            render={(th) => (
+              <span className="seg-label" aria-hidden>
+                {THEME_ICON[th]}
+              </span>
+            )}
+            optionLabel={(th) => t(THEME_LABEL[th])}
           />
         </div>
-        <div className="progress" aria-hidden>
-          <motion.div
-            className="progress-fill"
-            animate={{ width: `${((index + 1) / entries.length) * 100}%` }}
-          />
-        </div>
-      </nav>
-
-      <main className="content">
-        <AnimatePresence mode="wait">
-          <motion.article
-            key={entry.hash}
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-          >
-            <header className="lesson-header">
-              <div className="lesson-kicker">
-                {courses.length > 1 && <>{t(course.title)} · </>}
-                {place.kind === "lesson" ? (
-                  <T en={`Lesson ${place.n} of ${place.of}`} ja={`レッスン ${place.n} / ${place.of}`} />
-                ) : (
-                  <T en={`Challenge ${place.n} of ${place.of}`} ja={`チャレンジ ${place.n} / ${place.of}`} />
-                )}
-              </div>
-              <h1>
-                <span aria-hidden>{page.icon}</span> {t(page.title)}
-              </h1>
-              <p className="lesson-tagline">{t(page.tagline)}</p>
-            </header>
-            <page.Body />
-            {entry.quiz && <QuizCard key={entry.hash} quiz={entry.quiz} />}
-          </motion.article>
-        </AnimatePresence>
-
-        <footer className="pager">
-          <button className="btn" onClick={() => go(index - 1)} disabled={index === 0}>
-            <T en="← Previous" ja="← 前へ" />
-          </button>
-          <button
-            className="btn primary"
-            onClick={() => go(index + 1)}
-            disabled={index === entries.length - 1}
-          >
-            {next
-              ? t({ en: `Next: ${next.title.en} →`, ja: `次へ：${next.title.ja} →` })
-              : t({ en: "This is the last page", ja: "これが最後のページです" })}
-          </button>
-        </footer>
-      </main>
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

@@ -47,26 +47,29 @@ code, .mono { font-family: var(--mono); }
 
 .app { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
 @media (max-width: 860px) { .app { grid-template-columns: 1fr; } .rail { position: static !important; height: auto !important; } }
-/* On a narrow screen the rail sits above the lesson, so it lists only the current course. */
-@media (max-width: 860px) { .rail section:not(.current) ol { display: none; } }
 
 .rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 12px; }
 .brand { font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; padding: 0 8px 8px; }
 .brand-chip { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 1.2rem; }
 .rail-course { margin: 10px 8px 2px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-2); }
 .rail section:first-of-type .rail-course { margin-top: 0; }
-.rail-course button { all: unset; cursor: pointer; }
+.rail-course button { all: unset; cursor: pointer; box-sizing: border-box; width: 100%; display: flex; align-items: center; gap: 6px; padding: 4px 0; }
+.rail-chevron { flex: none; width: 1em; text-align: center; font-size: 1rem; line-height: 1; transition: transform .2s; }
+.rail-course button[aria-expanded="true"] .rail-chevron { transform: rotate(90deg); }
+.rail-count { margin-left: auto; flex: none; color: var(--muted); font-weight: 500; text-transform: none; letter-spacing: 0; }
 .rail-course button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; border-radius: 2px; }
-.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
 .rail-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; text-align: left; color: var(--muted); transition: background .2s, color .2s; }
 .rail-item:hover { background: var(--panel-2); color: var(--text); }
+.rail-item:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
 .rail-item.active { background: var(--panel-2); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
 .rail-num { font-family: var(--mono); font-size: .8rem; opacity: .6; width: 1.2em; flex: none; }
 .rail-title { font-size: .92rem; }
-.progress { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.progress { flex: none; margin-top: auto; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); }
 
-.content { padding: 40px clamp(16px, 5vw, 64px) 64px; max-width: 980px; width: 100%; margin-inline: auto; }
+/* The bottom padding keeps the floating settings panel clear of the pager. */
+.content { padding: 40px clamp(16px, 5vw, 64px) 112px; max-width: 980px; width: 100%; margin-inline: auto; }
 .lesson-header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 4px 0; line-height: 1.15; }
 .lesson-kicker { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
 .lesson-tagline { color: var(--muted); font-size: 1.1rem; margin-top: 4px; }
@@ -140,7 +143,8 @@ article h2 { margin-top: 2em; }
 .lightbox figcaption { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
 .lightbox-close { margin: 0 16px 14px; }
 
-.rail-settings { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
+/* Above the lesson, below the photo lightbox (z-index 50). */
+.settings { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; gap: 8px; padding: 6px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(0 0 0 / .25); }
 .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
 .seg-option { position: relative; border: 0; background: transparent; padding: 6px 8px; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: .85rem; transition: color .2s; }
 .seg-option.active { color: var(--bg); font-weight: 700; }
