@@ -467,8 +467,8 @@ export default function SiliconLesson() {
       <Stage
         title={{ en: "Zoom into a hair", ja: "髪の毛の中へズームイン" }}
         hint={{
-          en: "Drag the slider, or press Dive in. Notice that the smallest transistor part is smaller than a virus and only about 25 atoms wide. Drag the picture to turn it. Each thing sits on the one before it only so you can compare their sizes.",
-          ja: "スライダーを動かすか、「もぐってみる」を押してみましょう。トランジスタの最小部分はウイルスより小さく、原子25個分ほどの幅しかないことに注目しましょう。絵をドラッグすると向きを変えられます。大きさを比べやすいように、それぞれを1つ前のものの上にのせています。",
+          en: "Drag the slider, or press Dive in. Notice that the smallest transistor part is smaller than a virus and only about 20 atoms wide. Drag the picture to turn it. Each thing sits on the one before it only so you can compare their sizes.",
+          ja: "スライダーを動かすか、「もぐってみる」を押してみましょう。トランジスタの最小部分はウイルスより小さく、原子20個分ほどの幅しかないことに注目しましょう。絵をドラッグすると向きを変えられます。大きさを比べやすいように、それぞれを1つ前のものの上にのせています。",
         }}
       >
         <ScaleZoom />

@@ -110,7 +110,7 @@ export function CmosGates() {
     <Stage
       title={{ en: "Real gates, built from two kinds of transistor", ja: "2種類のトランジスタでできた本物のゲート" }}
       hint={{
-        en: "Flip the inputs. Each time, exactly one side connects the output, either to the power line or to ground.",
+        en: "Flip the input or inputs. Each time, exactly one side connects the output, either to the power line or to ground.",
         ja: "入力を切り替えてみましょう。出力はいつも、電源線かグラウンドのどちらか一方だけにつながります。",
       }}
     >

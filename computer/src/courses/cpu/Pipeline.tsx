@@ -80,8 +80,8 @@ export default function PipelineLesson() {
     <MotionConfig reducedMotion="user">
       <p>
         <T
-          en="In the last lesson, our toy CPU finished each instruction before it fetched the next. That leaves most of the hardware idle. While the ALU is busy executing, the parts that fetch and decode have nothing to do. Real CPUs use a trick you already know from doing laundry."
-          ja="前のレッスンのおもちゃのCPUは、1つの命令を最後まで終えてから、次の命令をフェッチしていました。これでは、ハードウェアの大半が遊んでしまいます。ALUが実行で忙しい間、フェッチやデコードを受け持つ部品には、やることがありません。本物のCPUは、洗濯でおなじみの工夫を使っています。"
+          en="In the last lesson, our toy CPU finished each instruction before it fetched the next. That leaves most of the hardware idle. While the ALU is busy executing, the parts that fetch and decode have nothing to do. Real CPUs use a trick you already know from doing laundry. Washing, drying, and folding each take 1 hour, and there are four baskets."
+          ja="前のレッスンのおもちゃのCPUは、1つの命令を最後まで終えてから、次の命令をフェッチしていました。これでは、ハードウェアの大半が遊んでしまいます。ALUが実行で忙しい間、フェッチやデコードを受け持つ部品には、やることがありません。本物のCPUは、洗濯でおなじみの工夫を使っています。洗う・乾かす・たたむは、それぞれ1時間かかります。洗濯物は4回分あります。"
         />
       </p>
 

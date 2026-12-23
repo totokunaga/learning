@@ -75,7 +75,7 @@ export default function TransistorLesson() {
             }
             ja={
               <>
-                <strong>基板。</strong>
+                <strong>シリコン基板。</strong>
                 トランジスタを作る土台となるp型シリコンです。正孔はありますが自由電子はほとんどないので、2つの島の間の道をふさいでいます。
               </>
             }
@@ -157,8 +157,8 @@ export default function TransistorLesson() {
       <Stage
         title={{ en: "A MOSFET, sliced open", ja: "MOSFETを切って中を見る" }}
         hint={{
-          en: "Drag the gate voltage slider up slowly and find the threshold voltage, where the transistor turns on. Or press the button, or tap the gate, to flip the switch. Drag the model to turn it.",
-          ja: "ゲート電圧のスライダーをゆっくり右へ動かして、トランジスタがONになる電圧（しきい値電圧）を見つけましょう。ボタンを押すか、ゲートをタップして、スイッチを切り替えることもできます。モデルをドラッグすると、向きを変えられます。",
+          en: "Drag the gate voltage slider slowly to the right and watch the electrons gather. Notice that the bulb lights only once the voltage passes the threshold voltage, 0.35 V here. Or press the button, or tap the gate, to flip the switch. Drag the model to turn it.",
+          ja: "ゲート電圧のスライダーをゆっくり右へ動かして、電子が集まるようすを見ましょう。電圧がしきい値電圧（ここでは0.35 V）を超えたときにだけ電球が光ることに注目しましょう。ボタンを押すか、ゲートをタップして、スイッチを切り替えることもできます。モデルをドラッグすると、向きを変えられます。",
         }}
       >
         <CrossSection />
@@ -260,8 +260,8 @@ export default function TransistorLesson() {
             <>
               Engineers don't draw atoms every time. They draw a symbol instead. Once they know how the transistor
               behaves, they treat it as a plain switch that the gate opens and closes. Each view below hides more
-              detail, but the behavior stays the same. Engineers write 1 for a gate near the power line's voltage and 0
-              for a gate near 0 volts, and the next lesson explains why. On the nMOS below, a 1 on the gate lets current
+              detail, but the behavior stays the same. Engineers write 1 for a gate voltage near the power line's voltage and 0
+              for one near 0 volts, and the next lesson explains why. On the nMOS below, a 1 on the gate lets current
               through, and a 0 blocks it.
             </>
           }

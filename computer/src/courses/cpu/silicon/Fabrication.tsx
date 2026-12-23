@@ -37,8 +37,8 @@ const FAB_STEPS: readonly FabStep[] = [
     id: "purify",
     label: { en: "Purify", ja: "精製" },
     text: {
-      en: "The sand is melted and chemically cleaned until it is 99.9999999% pure silicon. That leaves about one stray atom in every billion.",
-      ja: "砂を溶かし、化学的に不純物を取り除いて、純度99.9999999%のシリコンにします。混じり物の原子は、10億個に約1個しか残りません。",
+      en: "The sand is heated with carbon in a furnace. The carbon pulls the oxygen away and leaves crude silicon. Chemical steps then clean it until it is 99.9999999% pure. That leaves about one stray atom in every billion.",
+      ja: "砂を炭素といっしょに炉で高温に熱すると、炭素が酸素をうばい、純度の低いシリコンが残ります。そのあと化学的に不純物を取り除き、純度99.9999999%にします。混じり物の原子は、10億個に約1個しか残りません。",
     },
     photo: "purified-silicon",
   },

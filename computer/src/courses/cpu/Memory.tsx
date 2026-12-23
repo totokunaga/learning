@@ -184,15 +184,15 @@ export default function MemoryLesson() {
         <T
           en={
             <>
-              Each bit also has a small <Term def={GLOSSARY.selector}>selector</Term> called a <strong>multiplexer</strong>. When WRITE is 1, it passes the
-              input bit to the flip-flop. When WRITE is 0, it passes the flip-flop's own Q back, so a tick stores the
+              Each bit also has a small <Term def={GLOSSARY.selector}>selector</Term> called a <strong>multiplexer</strong>, and one WRITE wire controls all
+              of them. When WRITE is 1, each one passes its input bit to the flip-flop. When WRITE is 0, it passes the flip-flop's own Q back, so a tick stores the
               same bit again.
             </>
           }
           ja={
             <>
               さらに、各ビットには<strong>マルチプレクサ</strong>
-              という小さな<Term def={GLOSSARY.selector}>セレクタ</Term>がついています。WRITEが1のとき、セレクタは入力ビットをフリップフロップへ通します。WRITEが0のときはフリップフロップ自身のQを戻すので、ティックが来ても同じビットがもう一度記憶されるだけです。
+              という小さな<Term def={GLOSSARY.selector}>セレクタ</Term>がついていて、1本のWRITE線がすべてのセレクタを切り替えます。WRITEが1のとき、セレクタは入力ビットをフリップフロップへ通します。WRITEが0のときはフリップフロップ自身のQを戻すので、ティックが来ても同じビットがもう一度記憶されるだけです。
             </>
           }
         />
@@ -223,7 +223,7 @@ export default function MemoryLesson() {
         <T
           en={
             <>
-              Registers are the fastest memory, but a program can use only a few dozen of them. Programs need billions of bytes,
+              Registers are the fastest memory, but a program can use only a few dozen of them. The programs on a computer need billions of bytes in total,
               where one byte is 8 bits. So computers use layers of memory: small and fast close to the core, big and slow
               farther away. Main memory is called <strong>RAM</strong>. The small, fast layers between the core and RAM
               are called <strong>caches</strong>, named L1, L2, and L3 from nearest to farthest. The time to get a value is counted in clock <strong>cycles</strong>,
@@ -232,7 +232,7 @@ export default function MemoryLesson() {
           }
           ja={
             <>
-              レジスタはいちばん速いメモリですが、プログラムが使えるのは数十個だけです。プログラムには何十億バイト（1バイトは8ビット）ものメモリが必要です。そこでコンピュータは、メモリを何層にも重ねて使います。コアの近くには小さくて速いメモリを、遠くには大きくて遅いメモリを置きます。メインメモリは
+              レジスタはいちばん速いメモリですが、プログラムが使えるのは数十個だけです。コンピュータで動くプログラムを合わせると、何十億バイト（1バイトは8ビット）ものメモリが必要です。そこでコンピュータは、メモリを何層にも重ねて使います。コアの近くには小さくて速いメモリを、遠くには大きくて遅いメモリを置きます。メインメモリは
               <strong>RAM</strong>と呼ばれます。コアとRAMの間にある、小さくて速い層は<strong>キャッシュ</strong>
               と呼ばれます。キャッシュは、コアに近い順にL1、L2、L3と呼びます。値を取ってくるまでの時間は、クロックの<strong>サイクル</strong>数で数えます。1サイクルは、クロックの1ティックぶんの時間です。
             </>
@@ -272,7 +272,7 @@ export default function MemoryLesson() {
               value again soon, the cache returns the copy in a few cycles. That is a <strong>cache hit</strong>. If the
               value isn't in the cache, the CPU has to wait for RAM. That is a <strong>cache miss</strong>. Programs
               reuse the same data all the time, for example in a loop that goes over the same list again and again. So
-              most reads (loads) end up as hits.
+              most reads end up as hits.
             </>
           }
           ja={

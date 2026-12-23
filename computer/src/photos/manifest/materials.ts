@@ -137,7 +137,7 @@ export const photos = [
     id: "germanium-transistors",
     file: "File:1950's GE PNP Germanium Alloy Junction Transistors.jpg",
     alt: { en: "Eight small transistors in metal cans with thin wire legs, one gold and seven black, standing on white foam", ja: "白いスポンジに立てられた、細い針金の足をもつ金属ケース入りの小さなトランジスタ8個。1個は金色で、7個は黒" },
-    caption: { en: "These germanium transistors were made by General Electric in the 1950s, before silicon took over. Each metal can holds one transistor.", ja: "1950年代にゼネラル・エレクトリック（GE）が作った、ゲルマニウムのトランジスタです。シリコンに取って代わられる前のものです。金属のケース1個に、トランジスタが1個入っています。" },
+    caption: { en: "These germanium transistors were made by General Electric in the 1950s, before silicon took over. Each small metal case holds one transistor.", ja: "1950年代にゼネラル・エレクトリック（GE）が作った、ゲルマニウムのトランジスタです。シリコンに取って代わられる前のものです。金属のケース1個に、トランジスタが1個入っています。" },
   },
   {
     id: "die-wiring",

@@ -126,7 +126,7 @@ export default function MultitaskingLesson() {
           }
           ja={
             <>
-              ディスクやネットワークは、CPUより数千倍から数百万倍も遅いです。それらを待っているプログラムは、<b>ブロック</b>された状態になります。<b>I/O</b>（入出力）を待っているので、I/O待ちともいいます。スケジューラはそのプログラムを飛ばして、すぐに動けるプログラムにコアを渡します。タイムラインで、🎵 音楽と🌐 ブラウザの💤の行を見てみましょう。
+              ディスクやネットワークは、CPUより数千倍から数百万倍も遅いです。それらを待っているプログラムは、<b>ブロック</b>（待ち）状態になります。<b>I/O</b>（入出力）を待っているので、I/O待ちともいいます。スケジューラはそのプログラムを飛ばして、すぐに動けるプログラムにコアを渡します。タイムラインで、🎵 音楽と🌐 ブラウザの💤の行を見てみましょう。
             </>
           }
         />
@@ -248,14 +248,14 @@ export default function MultitaskingLesson() {
             <>
               On a Mac or <Term def={GLOSSARY.linux}>Linux</Term>, the <code>uptime</code> command prints the <b>load average</b>. It is the average
               number of threads that were running or waiting for a core over the last 1, 5, and 15 minutes. Compare it
-              with the number of cores the OS reports, where simultaneous multithreading counts each core twice. A load below that number means
+              with the number of cores the OS reports. A load below that number means
               threads rarely wait. A load well above it means the CPU is overloaded. (On Linux, a high load can also come
               from threads waiting for the disk.)
             </>
           }
           ja={
             <>
-              Macや<Term def={GLOSSARY.linux}>Linux</Term>では、<code>uptime</code>コマンドで<b>ロードアベレージ</b>を表示できます。これは、直前の1分、5分、15分の間に、実行中だったスレッドと、コアを待っていたスレッドの数の平均です。この値を、OSが表示するコアの数と比べます。同時マルチスレッディングがあるときは、1つのコアを2つと数えます。コアの数より小さければ、スレッドはほとんど待っていません。コアの数を大きく超えていれば、CPUは過負荷です。（Linuxでは、ディスクを待っているスレッドのせいでロードアベレージが高くなることもあります。）
+              Macや<Term def={GLOSSARY.linux}>Linux</Term>では、<code>uptime</code>コマンドで<b>ロードアベレージ</b>を表示できます。これは、直前の1分、5分、15分の間に、実行中だったスレッドと、コアを待っていたスレッドの数の平均です。この値を、OSが表示するコアの数と比べます。コアの数より小さければ、スレッドはほとんど待っていません。コアの数を大きく超えていれば、CPUは過負荷です。（Linuxでは、ディスクを待っているスレッドのせいでロードアベレージが高くなることもあります。）
             </>
           }
         />

@@ -7,6 +7,7 @@ import { T, useT, type Bi } from "../../i18n";
 import { bits, decode, encode, MEM_SIZE, mnemonic, OPCODES, type Instruction, type Op } from "./cpu/isa";
 import { boot, current, PHASE_OF, step, upcoming, type CpuEvent, type CpuState, type Phase } from "./cpu/machine";
 import { assemble, PROGRAMS, type Program } from "./cpu/programs";
+import "./CpuCycle.css";
 
 const OPS = Object.keys(OPCODES) as Op[];
 
@@ -309,8 +310,8 @@ function InstructionEncoder() {
     <Stage
       title={{ en: "Build an instruction", ja: "命令を作ってみよう" }}
       hint={{
-        en: "Flip the bits, or click one of the opcode buttons below. The left 4 bits change what the instruction does, and the right 4 change which address it uses.",
-        ja: "ビットを切り替えるか、下のオペコードのボタンを押してみましょう。左の4ビットで命令の種類が、右の4ビットで使うアドレスが変わります。",
+        en: "Flip the bits, or click one of the opcode buttons below. The left 4 bits change what the instruction does, and the right 4 change which address it uses. On the buttons, n stands for that address, and ← means \"gets a copy of\". PC and Z are explained in the next section.",
+        ja: "ビットを切り替えるか、下のオペコードのボタンを押してみましょう。左の4ビットで命令の種類が、右の4ビットで使うアドレスが変わります。ボタンのnはそのアドレスを表し、←は「〜のコピーを受け取る」という意味です。PCとZは、次の節で説明します。",
       }}
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-end" }}>
@@ -386,7 +387,7 @@ function InstructionEncoder() {
               </span>{" "}
               <b className="mono">{op}</b>
               <span className="mono" style={{ display: "block", color: "var(--muted)", fontSize: ".85rem" }}>
-                {t(DOES[op]("a"))}
+                {t(DOES[op]("n"))}
               </span>
             </button>
           );
@@ -844,7 +845,13 @@ function CpuDiagram({
   const labels = new Map(program.data.map((d) => [d.addr, d.label]));
 
   return (
-    <div style={{ overflowX: "auto", contain: "inline-size" }}>
+    <div className="cpucyc-diagram" style={{ overflowX: "auto", contain: "inline-size" }}>
+      <p className="cpucyc-scroll-cue">
+        <T
+          en="Scroll the diagram sideways to see all of it, including RAM on the right. →"
+          ja="図は横にスクロールできます。右側のRAMまで見てみましょう。→"
+        />
+      </p>
       <svg
         viewBox="0 0 900 560"
         role="img"
