@@ -74,6 +74,16 @@ article h2 { margin-top: 2em; }
 .callout-icon { font-size: 1.3rem; }
 .callout p { margin: 0; }
 
+.term { position: relative; display: inline-block; white-space: nowrap; border-bottom: 1px dashed var(--accent-2); cursor: help; }
+.term:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; border-radius: 2px; }
+.term-tip { position: absolute; z-index: 20; left: 50%; bottom: calc(100% + 8px); width: max-content; max-width: min(300px, calc(100vw - 16px)); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); box-shadow: 0 8px 24px rgb(0 0 0 / .35); font-size: .9rem; font-weight: 400; font-style: normal; line-height: 1.5; white-space: normal; text-align: left; pointer-events: none; animation: term-in .15s ease-out; }
+.term-tip.below { bottom: auto; top: calc(100% + 8px); }
+@keyframes term-in { from { opacity: 0; } }
+
+.steady { display: grid; }
+.steady > * { grid-area: 1 / 1; }
+.steady-ghost { visibility: hidden; }
+
 .btn { border: 1px solid var(--line); background: var(--panel-2); padding: 8px 16px; border-radius: 10px; cursor: pointer; transition: transform .1s, background .2s, border-color .2s; }
 .btn:hover:not(:disabled) { border-color: var(--accent); }
 .btn:active:not(:disabled) { transform: scale(.97); }

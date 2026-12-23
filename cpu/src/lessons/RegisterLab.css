@@ -1,0 +1,609 @@
+.rl-s1 {
+  --sig: var(--accent);
+}
+
+.rl-s0 {
+  --sig: color-mix(in srgb, var(--muted) 70%, var(--panel));
+}
+
+.rl-sz {
+  --sig: var(--muted);
+  --dash: 6 5;
+}
+
+.rl-sx {
+  --sig: var(--bad);
+}
+
+.rl-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.rl-levels {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.rl-level-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.rl-level-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.rl-level-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.rl-level-chip.active {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.rl-level-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--off);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.rl-level-chip.done .rl-level-num {
+  background: var(--good);
+  color: var(--bg);
+}
+
+.rl-level-chip.active .rl-level-num {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.rl-kicker {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rl-brief h3 {
+  margin: 4px 0 6px;
+  font-size: 1.15rem;
+}
+
+.rl-brief p {
+  margin: 0 0 8px;
+}
+
+.rl-hint {
+  margin: 0 0 6px;
+}
+
+.rl-hint summary {
+  cursor: pointer;
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.rl-hint p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.rl-review {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.rl-bench {
+  margin-top: 14px;
+}
+
+.rl-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 0.2s, transform 0.1s;
+}
+
+.rl-chip:hover,
+.rl-chip:focus-visible {
+  border-color: var(--accent);
+}
+
+.rl-chip.dragging {
+  cursor: grabbing;
+  border-color: var(--accent);
+  transform: scale(0.96);
+}
+
+.rl-chip .rl-chip-icon {
+  width: 38px;
+  height: 30px;
+  pointer-events: none;
+}
+
+.rl-chip-icon text {
+  display: none;
+}
+
+.stage .rl-board {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin-inline: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 0.2s;
+}
+
+.rl-board.dropping {
+  border-color: var(--accent);
+}
+
+.rl-grid-dot {
+  fill: var(--line);
+}
+
+.rl-board text {
+  pointer-events: none;
+  user-select: none;
+}
+
+.rl-wire {
+  fill: none;
+  stroke: var(--sig);
+  stroke-width: 4;
+  stroke-dasharray: var(--dash, none);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+
+.rl-wire.rl-s1 {
+  filter: drop-shadow(0 0 3px var(--accent));
+}
+
+.rl-wire.rl-sx {
+  stroke-width: 5;
+}
+
+.rl-wire-g.selected .rl-wire {
+  stroke-width: 6;
+  filter: drop-shadow(0 0 4px var(--accent-2));
+}
+
+.rl-wire-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 20;
+  pointer-events: stroke;
+  cursor: pointer;
+  outline: none;
+}
+
+.rl-wire-hit:focus-visible,
+.rl-wire-g.selected .rl-wire-hit {
+  stroke: color-mix(in srgb, var(--accent-2) 22%, transparent);
+}
+
+.rl-part {
+  cursor: grab;
+  outline: none;
+}
+
+.rl-part.fixed {
+  cursor: default;
+}
+
+.rl-part.fixed:has(.rl-in) {
+  cursor: pointer;
+}
+
+.rl-body {
+  fill: var(--panel-2);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.rl-gate .rl-body {
+  fill: transparent;
+  stroke: none;
+}
+
+.rl-part:focus-visible .rl-body {
+  stroke: var(--accent-2);
+  stroke-width: 3;
+}
+
+.rl-select {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.rl-lead {
+  stroke: var(--sig);
+  stroke-width: 3;
+  stroke-dasharray: var(--dash, none);
+  stroke-linecap: round;
+  transition: stroke 0.2s;
+}
+
+.rl-bubble {
+  fill: var(--panel-2);
+  stroke: var(--sig);
+  stroke-width: 2.5;
+}
+
+.rl-plate {
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.rl-blade line {
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke 0.2s;
+}
+
+.rl-blade circle {
+  fill: var(--muted);
+}
+
+.rl-blade.on line {
+  stroke: var(--accent);
+}
+
+.rl-blade.on circle {
+  fill: var(--accent);
+}
+
+.rl-fet-name {
+  font-size: 13px;
+  font-weight: 800;
+  fill: var(--text);
+}
+
+.rl-fet-rule {
+  font-size: 11px;
+  fill: var(--muted);
+}
+
+.rl-terminal .rl-body,
+.rl-rail .rl-body {
+  fill: color-mix(in srgb, var(--sig) 14%, var(--panel));
+  stroke: var(--sig);
+  transition: fill 0.2s, stroke 0.2s;
+}
+
+.rl-terminal-name {
+  font-weight: 700;
+  fill: var(--muted);
+}
+
+.rl-terminal-value {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 800;
+  fill: var(--sig);
+}
+
+.rl-rail-text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--text);
+}
+
+.rl-block .rl-body {
+  stroke: var(--accent-2);
+}
+
+.rl-block-title {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  fill: var(--text);
+}
+
+.rl-block-pin {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--muted);
+}
+
+.rl-clock {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+}
+
+.rl-pin-dot {
+  fill: var(--sig);
+  stroke: var(--bg);
+  stroke-width: 2;
+  cursor: crosshair;
+  outline: none;
+}
+
+.rl-pin-dot:focus-visible {
+  stroke: var(--accent-2);
+  stroke-width: 3;
+}
+
+.rl-pin-ring {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 2.5;
+}
+
+.rl-pin.armed .rl-pin-ring {
+  animation: rl-pulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes rl-pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+.rl-wire-draft {
+  stroke: var(--accent-2);
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.rl-ghost {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.rl-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 16px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.rl-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rl-legend li svg {
+  display: inline-block;
+  width: 24px;
+  height: 10px;
+}
+
+.rl-legend line {
+  stroke: var(--sig);
+  stroke-width: 4;
+  stroke-dasharray: var(--dash, none);
+  stroke-linecap: round;
+}
+
+.rl-status {
+  min-height: 1.4em;
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.rl-status.warn {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.rl-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.rl-inputs,
+.rl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.rl-verdict-slot {
+  min-height: 8px;
+}
+
+.rl-verdict {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.rl-verdict p {
+  margin: 0 0 8px;
+}
+
+.rl-verdict.ok {
+  border-color: var(--good);
+  background: color-mix(in srgb, var(--good) 10%, var(--panel));
+}
+
+.rl-verdict.fail {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 9%, var(--panel));
+}
+
+.rl-verdict-head {
+  font-weight: 800;
+}
+
+.rl-verdict.ok .rl-verdict-head {
+  color: var(--good);
+}
+
+.rl-verdict.fail .rl-verdict-head {
+  color: var(--bad);
+}
+
+.rl-verdict-more {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.rl-unlock strong {
+  color: var(--accent);
+}
+
+.rl-spec-wrap {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+
+.rl-spec {
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.rl-spec-title {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.rl-spec th,
+.rl-spec td {
+  padding: 3px 9px;
+  text-align: center;
+}
+
+.rl-spec th {
+  border-bottom: 2px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.rl-spec th.rl-out {
+  color: var(--accent);
+}
+
+.rl-spec .rl-out.first {
+  border-left: 2px solid var(--line);
+}
+
+.rl-spec .rl-step {
+  color: var(--muted);
+}
+
+.rl-spec td.changed {
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.rl-spec .rl-mark {
+  min-width: 1.6em;
+  font-weight: 800;
+}
+
+.rl-spec tr.pass .rl-mark {
+  color: var(--good);
+}
+
+.rl-spec tr.fail {
+  background: color-mix(in srgb, var(--bad) 16%, transparent);
+}
+
+.rl-spec tr.fail .rl-mark {
+  color: var(--bad);
+}
+
+.rl-spec-note {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .stage .rl-board {
+    width: calc(100% + 24px);
+    max-width: none;
+    margin-inline: -12px;
+  }
+
+  .rl-spec th,
+  .rl-spec td {
+    padding: 3px 5px;
+  }
+
+  .rl-tools {
+    justify-content: flex-start;
+  }
+}

@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../components/ui";
+import { Callout, Stage, Term } from "../components/ui";
+import { GLOSSARY } from "./glossary";
 import { NoisyBits } from "./signals/NoisyBits";
 import { WireDemo } from "./signals/Wire";
 import { ClockRace } from "./signals/ClockRace";
@@ -15,13 +16,13 @@ export default function SignalsLesson() {
           en={
             <>
               Transistors switch voltages on and off. To compute anything, those voltages have to mean something. This
-              lesson covers how a voltage on a wire becomes a bit, how bits travel, and the clock that keeps billions of
-              switches in step.
+              lesson covers how a voltage on a wire becomes a <Term def={GLOSSARY.bit}>bit</Term>, how bits travel,
+              and the clock that keeps billions of switches in step.
             </>
           }
           ja={
             <>
-              トランジスタは電圧をONにしたりOFFにしたりします。何かを計算するには、その電圧に意味を持たせなければなりません。このレッスンでは、配線の電圧がどうやってビットになるのか、ビットがどう伝わるのか、そして何十億個ものスイッチが動くタイミングをそろえるクロックについて学びます。
+              トランジスタは電圧をONにしたりOFFにしたりします。何かを計算するには、その電圧に意味を持たせなければなりません。このレッスンでは、配線の電圧がどうやって<Term def={GLOSSARY.bit}>ビット</Term>になるのか、ビットがどう伝わるのか、そして何十億個ものスイッチが動くタイミングをそろえるクロックについて学びます。
             </>
           }
         />
@@ -77,13 +78,14 @@ export default function SignalsLesson() {
           <T
             en={
               <>
-                This is why computers are digital. In an analog signal, any noise changes the message. A digital signal
+                This is why computers are digital. In an <Term def={GLOSSARY.analog}>analog</Term> signal, any noise
+                changes the message. A digital signal
                 only has to answer one question, high or low, and a little noise doesn't change the answer.
               </>
             }
             ja={
               <>
-                これが、コンピュータがデジタルである理由です。アナログ信号では、どんなノイズでもメッセージが変わってしまいます。デジタル信号が答えるのは「高いか、低いか」という1つの問いだけなので、少しくらいのノイズでは答えが変わりません。
+                これが、コンピュータがデジタルである理由です。<Term def={GLOSSARY.analog}>アナログ</Term>信号では、どんなノイズでもメッセージが変わってしまいます。デジタル信号が答えるのは「高いか、低いか」という1つの問いだけなので、少しくらいのノイズでは答えが変わりません。
               </>
             }
           />

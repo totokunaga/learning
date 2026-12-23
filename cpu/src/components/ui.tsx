@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { useT, type Bi } from "../i18n";
 
@@ -51,4 +51,61 @@ export function useTicker(running: boolean, ms: number, onTick: () => void) {
     const id = window.setInterval(() => cb.current(), ms);
     return () => window.clearInterval(id);
   }, [running, ms]);
+}
+
+/** A word with its definition in a pop-up on hover, focus, or tap: `<Term def={GLOSSARY.selector}>selector</Term>`. */
+export function Term({ def, children }: { def: Bi; children: ReactNode }) {
+  const t = useT();
+  const tipId = useId();
+  const tip = useRef<HTMLSpanElement>(null);
+  const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState({ dx: 0, below: false });
+
+  useLayoutEffect(() => {
+    if (!open || !tip.current) return setPlace({ dx: 0, below: false });
+    const r = tip.current.getBoundingClientRect();
+    const right = document.documentElement.clientWidth - 8;
+    setPlace({ dx: r.left < 8 ? 8 - r.left : r.right > right ? right - r.right : 0, below: r.top < 8 });
+  }, [open]);
+
+  return (
+    <span
+      className="term"
+      tabIndex={0}
+      aria-describedby={open ? tipId : undefined}
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={() => setOpen(false)}
+      onClick={() => setOpen((o) => !o)}
+      onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+    >
+      {children}
+      {open && (
+        <span
+          ref={tip}
+          id={tipId}
+          role="tooltip"
+          className={place.below ? "term-tip below" : "term-tip"}
+          style={{ translate: `calc(-50% + ${place.dx}px) 0` }}
+        >
+          {t(def)}
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** Shows `children` in a box sized for the largest of `all`, so the layout never moves when the text changes. */
+export function Steady({ all, children }: { all: readonly ReactNode[]; children: ReactNode }) {
+  return (
+    <span className="steady">
+      {all.map((v, i) => (
+        <span key={i} className="steady-ghost" aria-hidden>
+          {v}
+        </span>
+      ))}
+      <span>{children}</span>
+    </span>
+  );
 }

@@ -1,6 +1,6 @@
 import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
 import { LayoutGroup, motion, MotionConfig } from "motion/react";
-import { Callout, Stage, useTicker } from "../components/ui";
+import { Callout, Stage, Steady, useTicker } from "../components/ui";
 import { RealPhotos } from "../components/RealPhotos";
 import { T, useT, type Bi } from "../i18n";
 import "./Multitasking.css";
@@ -18,6 +18,8 @@ import {
 const ChipModelStage = lazy(() => import("./multitasking/ChipModel"));
 
 const SWITCH_COST = 1;
+/** The register tag and both slots it moves between share this height, so moving it never resizes a box. */
+const REG_TAG_HEIGHT = 28;
 const MULTI_SLICE = 3;
 const TICK_MS = 50;
 const UNITS_PER_TICK = 0.125;
@@ -137,13 +139,13 @@ export default function MultitaskingLesson() {
           en={
             <>
               A <b>multi-core</b> chip has several complete cores. Each has its own registers, ALU and
-              fetch-decode-execute loop, so different programs can run at the same instant. The scheduler now hands out
+              pipeline from the last lesson, so different programs can run at the same instant. The scheduler now hands out
               turns on every core.
             </>
           }
           ja={
             <>
-              <b>マルチコア</b>のチップには、完全なコアがいくつも入っています。コアごとに自分のレジスタ、ALU、フェッチ・デコード・実行のくり返しを持っているので、別々のプログラムが同じ瞬間に動けます。スケジューラは、それぞれのコアで、プログラムに順番を割り当てます。
+              <b>マルチコア</b>のチップには、完全なコアがいくつも入っています。コアごとに自分のレジスタ、ALU、そして前のレッスンで見たパイプラインを持っているので、別々のプログラムが同じ瞬間に動けます。スケジューラは、それぞれのコアで、プログラムに順番を割り当てます。
             </>
           }
         />
@@ -198,6 +200,28 @@ export default function MultitaskingLesson() {
         <ChipModelStage />
       </Suspense>
 
+      <p>
+        <T
+          en={
+            <>
+              Each core has its own pipeline, but a real core does more than the 4-stage pipeline in the last lesson.
+              Most cores in today's phones and laptops are <b>superscalar</b>. They fetch and decode several
+              instructions per cycle and have several ALUs, so one core works a bit like a few pipelines side by side.
+              Many cores can also run two threads at once. This is called <b>simultaneous multithreading</b>, and Intel
+              calls it Hyper-Threading. The core keeps a second PC and a second set of registers, and it fills the
+              empty slots in its pipeline with instructions from the second thread. That's why the Ryzen 9 7950X above
+              has 16 cores but runs 32 threads at once. So counting cores does not tell you how many pipelines or
+              threads a chip has.
+            </>
+          }
+          ja={
+            <>
+              コアはそれぞれ自分のパイプラインを持っていますが、本物のコアは前のレッスンの4段のパイプラインよりも多くのことをします。いまのスマートフォンやノートパソコンのコアの多くは<b>スーパースカラ</b>です。1サイクルに複数の命令をフェッチ・デコードでき、ALUもいくつも持っているので、1つのコアが、いくつかのパイプラインを並べたように働きます。さらに、1つのコアで2つのスレッドを同時に動かせるコアも多くあります。これを<b>同時マルチスレッディング</b>といい、Intelはハイパースレッディングと呼んでいます。コアは2つめのPCとレジスタの組を持ち、パイプラインの空いたところを2つめのスレッドの命令でうめます。上のRyzen 9 7950Xが、コアは16個なのに32個のスレッドを同時に動かせるのはこのためです。つまり、コアの数を数えても、パイプラインやスレッドの数はわかりません。
+            </>
+          }
+        />
+      </p>
+
       <Callout kind="fact">
         <p>
           <T
@@ -209,6 +233,35 @@ export default function MultitaskingLesson() {
     </MotionConfig>
   );
 }
+
+type Verdict = { icon: string; text: Bi; color: string };
+
+const VERDICT: Record<"thrash" | "laggy" | "good", Verdict> = {
+  thrash: {
+    icon: "😵",
+    text: {
+      en: "Too much switching! A big share of the core's time goes to saving and loading registers.",
+      ja: "切り替えが多すぎます！ コアの時間の多くが、レジスタの保存と読み込みに使われています。",
+    },
+    color: "var(--bad)",
+  },
+  laggy: {
+    icon: "🐌",
+    text: {
+      en: "Laggy! Long turns make other programs freeze while they wait.",
+      ja: "もたついています！ 1回の順番が長いので、待っているほかのプログラムが固まってしまいます。",
+    },
+    color: "var(--warn)",
+  },
+  good: {
+    icon: "👍",
+    text: {
+      en: "A good balance. Little time goes to switching, and no program waits too long.",
+      ja: "ちょうどよいバランスです。切り替えに使う時間は少なく、待たされすぎるプログラムもありません。",
+    },
+    color: "var(--good)",
+  },
+};
 
 function SingleCoreStage() {
   const t = useT();
@@ -223,32 +276,7 @@ function SingleCoreStage() {
     [],
   );
   const verdict =
-    stats.switchShare > 0.35
-      ? {
-          icon: "😵",
-          text: {
-            en: "Too much switching! A big share of the core's time goes to saving and loading registers.",
-            ja: "切り替えが多すぎます！ コアの時間の多くが、レジスタの保存と読み込みに使われています。",
-          },
-          color: "var(--bad)",
-        }
-      : stats.longestWait > 15
-        ? {
-            icon: "🐌",
-            text: {
-              en: "Laggy! Long turns make other programs freeze while they wait.",
-              ja: "もたついています！ 1回の順番が長いので、待っているほかのプログラムが固まってしまいます。",
-            },
-            color: "var(--warn)",
-          }
-        : {
-            icon: "👍",
-            text: {
-              en: "A good balance. Little time goes to switching, and no program waits too long.",
-              ja: "ちょうどよいバランスです。切り替えに使う時間は少なく、待たされすぎるプログラムもありません。",
-            },
-            color: "var(--good)",
-          };
+    VERDICT[stats.switchShare > 0.35 ? "thrash" : stats.longestWait > 15 ? "laggy" : "good"];
 
   return (
     <Stage
@@ -307,7 +335,9 @@ function SingleCoreStage() {
         animate={{ opacity: 1, y: 0 }}
         style={{ margin: "12px 0 0", color: verdict.color, fontWeight: 600 }}
       >
-        {verdict.icon} {t(verdict.text)}
+        <Steady all={Object.values(VERDICT).map((v) => `${v.icon} ${t(v.text)}`)}>
+          {verdict.icon} {t(verdict.text)}
+        </Steady>
       </motion.p>
     </Stage>
   );
@@ -468,19 +498,47 @@ function registers(processes: readonly App[], pid: string, work: number): { pc: 
   return { pc: 100 * (i + 1) + done * 4, a: (37 * (i + 3) * (done + 1)) % 256 };
 }
 
-function switchReason(events: readonly TimelineEvent[], core: number, at: number, byId: Map<string, App>): Bi {
-  const before = events.find((e) => e.kind === "run" && e.core === core && e.end === at);
-  if (!before || before.kind !== "run") return { en: "🚀 Starting up", ja: "🚀 起動中" };
-  const p = byId.get(before.pid);
-  const who = (lang: "en" | "ja") => (p ? `${p.icon} ${p.name[lang]}` : before.pid);
-  if (before.until === "slice") {
+const STARTING_UP: Bi = { en: "🚀 Starting up", ja: "🚀 起動中" };
+
+function reasonText(until: "slice" | "io" | "done", p: App): Bi {
+  const who = (lang: "en" | "ja") => `${p.icon} ${p.name[lang]}`;
+  if (until === "slice") {
     return { en: `⏰ Timer interrupt! Time's up for ${who("en")}`, ja: `⏰ タイマー割り込み！ ${who("ja")}の持ち時間が終わりました` };
   }
-  if (before.until === "io") {
-    const device = p?.io ? DEVICE[p.io.on] : { en: "device", ja: "装置" };
+  if (until === "io") {
+    const device = p.io ? DEVICE[p.io.on] : { en: "device", ja: "装置" };
     return { en: `💤 ${who("en")} must wait for the ${device.en}`, ja: `💤 ${who("ja")}は${device.ja}を待ちます` };
   }
   return { en: `✓ ${who("en")} finished`, ja: `✓ ${who("ja")}が終わりました` };
+}
+
+function switchReason(events: readonly TimelineEvent[], core: number, at: number, byId: Map<string, App>): Bi {
+  const before = events.find((e) => e.kind === "run" && e.core === core && e.end === at);
+  const p = before?.kind === "run" ? byId.get(before.pid) : undefined;
+  return before?.kind === "run" && p ? reasonText(before.until, p) : STARTING_UP;
+}
+
+const RUNNING: Bi = { en: "fetch → decode → execute…", ja: "フェッチ → デコード → 実行…" };
+const IDLE: Bi = { en: "nothing to do", ja: "やることなし" };
+const loadingText = (p: App): Bi => ({ en: `loading ${p.icon}'s registers…`, ja: `${p.icon}のレジスタを読み込み中…` });
+const savingText = (p: App): Bi => ({ en: `saving ${p.icon}'s registers…`, ja: `${p.icon}のレジスタを保存中…` });
+
+/** Every message a core box can show, so its text slots can reserve room for the longest one. */
+function coreTexts(processes: readonly App[]) {
+  return {
+    label: [
+      ...processes.map((p): Bi => ({ en: `${p.icon} ${p.name.en}`, ja: `${p.icon} ${p.name.ja}` })),
+      { en: "context switch", ja: "切り替え中" },
+      { en: "idle", ja: "空き" },
+    ],
+    reason: [
+      STARTING_UP,
+      RUNNING,
+      IDLE,
+      ...processes.flatMap((p) => (["slice", "done", ...(p.io ? ["io" as const] : [])] as const).map((u) => reasonText(u, p))),
+    ],
+    action: processes.flatMap((p) => [loadingText(p), savingText(p)]),
+  };
 }
 
 function SchedulerView({
@@ -508,6 +566,7 @@ function SchedulerView({
     setT((x) => Math.min(x + UNITS_PER_TICK * (switching ? SWITCH_SLOWDOWN : 1), end)),
   );
   const byId = new Map(processes.map((p) => [p.id, p]));
+  const texts = useMemo(() => coreTexts(processes), [processes]);
 
   const regsOnCore = (pid: string): number | null => {
     const proc = now.procs[pid]!;
@@ -529,8 +588,11 @@ function SchedulerView({
         className="mono"
         style={{
           display: "inline-flex",
+          alignItems: "center",
+          boxSizing: "border-box",
+          height: REG_TAG_HEIGHT,
           gap: 8,
-          padding: "3px 8px",
+          padding: "0 8px",
           borderRadius: 8,
           fontSize: ".78rem",
           background: "var(--bg)",
@@ -555,6 +617,7 @@ function SchedulerView({
             now={now.procs[p.id]!}
             t={t}
             events={events}
+            cores={cores}
             regs={regsOnCore(p.id) === null ? regTag(p.id) : null}
           />
         ))}
@@ -574,6 +637,7 @@ function SchedulerView({
             index={k}
             core={c}
             byId={byId}
+            texts={texts}
             reason={c.kind === "switch" ? switchReason(events, k, c.event.start, byId) : null}
           >
             {processes.filter((p) => regsOnCore(p.id) === k).map((p) => regTag(p.id))}
@@ -631,6 +695,21 @@ function SchedulerView({
   );
 }
 
+const woke = (p: App): Bi =>
+  p.io
+    ? { en: `📨 ${DEVICE[p.io.on].en} data arrived! Back in line`, ja: `📨 ${DEVICE[p.io.on].ja}からデータが届きました！ 列に戻ります` }
+    : { en: "📨 data arrived! Back in line", ja: "📨 データが届きました！ 列に戻ります" };
+
+/** Every status line a process card can show while `cores` cores run. */
+function statusTexts(p: App, cores: number): Bi[] {
+  const at = (status: ProcNow["status"], core: number | null = null): ProcNow => ({ status, work: 0, core, on: p.io?.on });
+  return [
+    ...Array.from({ length: cores }, (_, k) => STATUS.running.text(at("running", k))),
+    ...(["switching", "ready", "blocked", "done"] as const).map((s) => STATUS[s].text(at(s))),
+    woke(p),
+  ];
+}
+
 const STATUS: Record<ProcNow["status"], { text: (now: ProcNow) => Bi; color: string }> = {
   running: {
     text: (now) => ({ en: `▶ running on core ${(now.core ?? 0) + 1}`, ja: `▶ コア${(now.core ?? 0) + 1}で実行中` }),
@@ -653,17 +732,19 @@ function ProcessCard({
   now,
   t,
   events,
+  cores,
   regs,
 }: {
   process: App;
   now: ProcNow;
   t: number;
   events: readonly TimelineEvent[];
+  cores: number;
   regs: ReactNode;
 }) {
   const tr = useT();
   const status = STATUS[now.status];
-  const woke =
+  const justWoke =
     now.status !== "blocked" &&
     events.some((e) => e.kind === "blocked" && e.pid === p.id && t >= e.end && t < e.end + 1.5);
   const active = now.status === "running";
@@ -687,14 +768,8 @@ function ProcessCard({
         </span>
         <span style={{ fontSize: ".92rem", wordBreak: "keep-all" }}>{tr(p.name)}</span>
       </div>
-      <div style={{ fontSize: ".78rem", color: woke ? "var(--electron)" : status.color, fontWeight: 600 }}>
-        {tr(
-          !woke
-            ? status.text(now)
-            : p.io
-              ? { en: `📨 ${DEVICE[p.io.on].en} data arrived! Back in line`, ja: `📨 ${DEVICE[p.io.on].ja}からデータが届きました！ 列に戻ります` }
-              : { en: "📨 data arrived! Back in line", ja: "📨 データが届きました！ 列に戻ります" },
-        )}
+      <div style={{ fontSize: ".78rem", color: justWoke ? "var(--electron)" : status.color, fontWeight: 600 }}>
+        <Steady all={statusTexts(p, cores).map(tr)}>{tr(justWoke ? woke(p) : status.text(now))}</Steady>
       </div>
       <div
         style={{ height: 6, borderRadius: 99, background: "var(--line)", overflow: "hidden" }}
@@ -707,7 +782,8 @@ function ProcessCard({
       </div>
       <div
         style={{
-          minHeight: 28,
+          boxSizing: "border-box",
+          height: REG_TAG_HEIGHT + 6,
           padding: 2,
           borderRadius: 8,
           border: "1px dashed var(--line)",
@@ -730,12 +806,14 @@ function CoreBox({
   index,
   core,
   byId,
+  texts,
   reason,
   children,
 }: {
   index: number;
   core: CoreNow;
   byId: Map<string, App>;
+  texts: ReturnType<typeof coreTexts>;
   reason: Bi | null;
   children: ReactNode;
 }) {
@@ -755,16 +833,19 @@ function CoreBox({
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6 }}>
-        <b style={{ fontSize: ".8rem", letterSpacing: ".08em", color: "var(--muted)", wordBreak: "keep-all" }}>{t({ en: `CORE ${index + 1}`, ja: `コア ${index + 1}` })}</b>
-        <span style={{ fontSize: ".8rem", fontWeight: 700, color: core.kind === "run" ? p?.color : "var(--muted)" }}>
-          {core.kind === "run" && p
-            ? `${p.icon} ${t(p.name)}`
-            : t(core.kind === "switch" ? { en: "context switch", ja: "切り替え中" } : { en: "idle", ja: "空き" })}
+        <b style={{ fontSize: ".8rem", letterSpacing: ".08em", color: "var(--muted)", whiteSpace: "nowrap" }}>{t({ en: `CORE ${index + 1}`, ja: `コア ${index + 1}` })}</b>
+        <span style={{ minWidth: 0, fontSize: ".8rem", fontWeight: 700, textAlign: "right", color: core.kind === "run" ? p?.color : "var(--muted)" }}>
+          <Steady all={texts.label.map(t)}>
+            {core.kind === "run" && p
+              ? `${p.icon} ${t(p.name)}`
+              : t(core.kind === "switch" ? { en: "context switch", ja: "切り替え中" } : { en: "idle", ja: "空き" })}
+          </Steady>
         </span>
       </div>
       <div
         style={{
-          minHeight: 34,
+          boxSizing: "border-box",
+          height: REG_TAG_HEIGHT + 8,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -777,27 +858,13 @@ function CoreBox({
       >
         {children}
       </div>
-      <div
-        style={{ fontSize: ".75rem", color: core.kind === "switch" ? "var(--warn)" : "var(--muted)", minHeight: 18 }}
-      >
-        {core.kind === "switch" ? (
-          <>
-            {reason && t(reason)}
-            <br />
-            {t(
-              loading(core) || !from
-                ? {
-                    en: `loading ${p?.icon ?? "the next program"}'s registers…`,
-                    ja: `${p?.icon ?? "次のプログラム"}のレジスタを読み込み中…`,
-                  }
-                : { en: `saving ${from.icon}'s registers…`, ja: `${from.icon}のレジスタを保存中…` },
-            )}
-          </>
-        ) : core.kind === "run" ? (
-          <T en="fetch → decode → execute…" ja="フェッチ → デコード → 実行…" />
-        ) : (
-          <T en="nothing to do" ja="やることなし" />
-        )}
+      <div style={{ fontSize: ".75rem", color: core.kind === "switch" ? "var(--warn)" : "var(--muted)" }}>
+        <Steady all={texts.reason.map(t)}>
+          {t(core.kind === "switch" ? (reason ?? STARTING_UP) : core.kind === "run" ? RUNNING : IDLE)}
+        </Steady>
+        <Steady all={texts.action.map(t)}>
+          {core.kind === "switch" && p ? t(loading(core) || !from ? loadingText(p) : savingText(from)) : null}
+        </Steady>
       </div>
     </motion.div>
   );

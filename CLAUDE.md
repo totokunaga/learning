@@ -51,6 +51,7 @@ When a third course copies this shell, move the shared files into one package.
 - Animate with SVG and `motion`. Wrap each lesson in `<MotionConfig reducedMotion="user">`.
 - Prefix lesson CSS classes and keep them in `src/lessons/<Lesson>.css`.
 - Use `Stage`, `Callout`, `useTicker`, and `RealPhotos` from `src/components/`. `BitSwitch` is specific to computing.
+- Explain each term where it first appears. If the prose uses a term before any lesson explains it, wrap that first use in `<Term def={GLOSSARY.<key>}>` in both languages and add the definition to `src/lessons/glossary.ts`. Keep `Term` out of `Stage`s, because their `overflow: hidden` clips the pop-up.
 
 ## Get the facts right
 

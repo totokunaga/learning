@@ -9,7 +9,7 @@ import CpuCycleLesson from "./CpuCycle";
 import PipelineLesson from "./Pipeline";
 import MultitaskingLesson from "./Multitasking";
 
-export const lessons: readonly Lesson[] = [
+export const lessons = [
   {
     id: "silicon",
     title: { en: "From sand to silicon", ja: "砂からシリコンへ" },
@@ -226,4 +226,6 @@ export const lessons: readonly Lesson[] = [
       },
     },
   },
-];
+] as const satisfies readonly Lesson[];
+
+export type LessonId = (typeof lessons)[number]["id"];

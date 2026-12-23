@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout } from "../components/ui";
+import { Callout, Term } from "../components/ui";
+import { GLOSSARY } from "./glossary";
 import { RealPhotos } from "../components/RealPhotos";
 import { T } from "../i18n";
 import { BinaryCounter } from "./adder/BinaryCounter";
@@ -129,7 +130,8 @@ export default function AdderLesson() {
             en={
               <>
                 Real CPUs add 64-bit numbers, which go up to about 18 quintillion. They use extra shortcut circuits so
-                they don't have to wait for the carry to ripple across all 64 columns. Overflow is still a real risk, though. In
+                they don't have to wait for the carry to ripple across all 64 columns.{" "}
+                <Term def={GLOSSARY.overflow}>Overflow</Term> is still a real risk, though. In
                 2014 the view counter on "Gangnam Style" was closing in on 2,147,483,647. The counter had 32 bits, and one
                 of them was set aside for a minus sign, so that was the biggest number it could hold. YouTube switched to
                 a 64-bit counter before the count went past it.
@@ -137,7 +139,7 @@ export default function AdderLesson() {
             }
             ja={
               <>
-                本物のCPUは64ビットの数を足します。64ビットで表せる数は、約1800京（1京は1兆の1万倍）までです。繰り上がりが64桁すべてを伝わるのを待たずにすむよう、近道をする回路も追加されています。それでもオーバーフローは現実の問題です。2014年、「江南スタイル（Gangnam
+                本物のCPUは64ビットの数を足します。64ビットで表せる数は、約1800京（1京は1兆の1万倍）までです。繰り上がりが64桁すべてを伝わるのを待たずにすむよう、近道をする回路も追加されています。それでも<Term def={GLOSSARY.overflow}>オーバーフロー</Term>は現実の問題です。2014年、「江南スタイル（Gangnam
                 Style）」の再生回数が2,147,483,647に近づきました。このカウンタは32ビットで、そのうち1ビットはマイナスの符号用でした。そのため、2,147,483,647が表せるいちばん大きな数でした。YouTubeは、再生回数がこの数を超える前に、64ビットのカウンタに切り替えました。
               </>
             }

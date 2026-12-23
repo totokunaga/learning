@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../components/ui";
+import { Callout, Stage, Term } from "../components/ui";
+import { GLOSSARY } from "./glossary";
 import { Fabrication } from "./silicon/Fabrication";
 import { Doping } from "./silicon/Doping";
 import { ScaleZoom } from "./silicon/Scale";
@@ -100,17 +101,20 @@ export default function SiliconLesson() {
             en={
               <>
                 <strong>It switches, and it stays OFF when hot.</strong> Silicon is a semiconductor, so after{" "}
-                <JumpTo id="si-crystal">doping</JumpTo>, a voltage can turn it on and off.{" "}
-                <a href="#transistor">Lesson 2</a> shows how. Its band gap of 1.12 eV is big enough that its
-                transistors still switch off in a hot CPU.
+                <JumpTo id="si-crystal">doping</JumpTo>, a <Term def={GLOSSARY.voltage}>voltage</Term> can turn it
+                on and off. <a href="#transistor">Lesson 2</a> shows how. Its band gap of 1.12{" "}
+                <Term def={GLOSSARY.electronVolt}>eV</Term> is big enough that its{" "}
+                <Term def={GLOSSARY.transistor}>transistors</Term> still switch off in a hot CPU.
               </>
             }
             ja={
               <>
                 <strong>切り替えができて、熱くてもOFFのままでいられる。</strong>
                 シリコンは半導体なので、<JumpTo id="si-crystal">ドーピング</JumpTo>
-                をしておけば、電圧でONとOFFを切り替えられます。そのしくみは<a href="#transistor">レッスン2</a>
-                で学びます。バンドギャップは1.12 eVと十分に大きいので、CPUが熱くなってもトランジスタをOFFにできます。
+                をしておけば、<Term def={GLOSSARY.voltage}>電圧</Term>でONとOFFを切り替えられます。そのしくみは
+                <a href="#transistor">レッスン2</a>で学びます。バンドギャップは1.12{" "}
+                <Term def={GLOSSARY.electronVolt}>eV</Term>と十分に大きいので、CPUが熱くなっても
+                <Term def={GLOSSARY.transistor}>トランジスタ</Term>をOFFにできます。
               </>
             }
           />
@@ -373,15 +377,17 @@ export default function SiliconLesson() {
           <T
             en={
               <>
-                <strong>Insulation.</strong> Silicon dioxide and newer "low-k" materials fill the space between all the
-                other parts. Insulation keeps neighboring wires and transistors apart. A thin insulating layer also sits
-                under each transistor's gate.
+                <strong>Insulation.</strong> Silicon dioxide and newer "<Term def={GLOSSARY.lowK}>low-k</Term>"
+                materials fill the space between all the other parts. Insulation keeps neighboring wires and transistors
+                apart. A thin insulating layer also sits under each transistor's{" "}
+                <Term def={GLOSSARY.transistorGate}>gate</Term>.
               </>
             }
             ja={
               <>
                 <strong>絶縁膜。</strong>
-                二酸化ケイ素や、新しい「low-k材料」が、ほかの部品の間のすき間を埋めています。絶縁膜は、隣り合う配線やトランジスタどうしを離しておきます。また、それぞれのトランジスタのゲートの下にも、薄い絶縁膜があります。
+                二酸化ケイ素や、新しい「<Term def={GLOSSARY.lowK}>low-k材料</Term>」が、ほかの部品の間のすき間を埋めています。絶縁膜は、隣り合う配線やトランジスタどうしを離しておきます。また、それぞれのトランジスタの
+                <Term def={GLOSSARY.transistorGate}>ゲート</Term>の下にも、薄い絶縁膜があります。
               </>
             }
           />
@@ -391,7 +397,8 @@ export default function SiliconLesson() {
             en={
               <>
                 <strong>Copper wiring.</strong> More than ten layers of copper wires stack above the transistors and
-                connect them into circuits. On the newest chips, the thinnest wires are less than 20 nanometers wide.
+                connect them into circuits. On the newest chips, the thinnest wires are less than 20{" "}
+                <Term def={GLOSSARY.nanometer}>nanometers</Term> wide.
                 Chips were wired with aluminum until IBM introduced copper wiring in 1997. Copper has about 37% less
                 resistance than aluminum, so signals travel faster and the wires heat up less.
               </>
@@ -399,7 +406,7 @@ export default function SiliconLesson() {
             ja={
               <>
                 <strong>銅の配線。</strong>
-                トランジスタの上には10層以上の銅の配線が重なっていて、トランジスタどうしをつないで回路を作ります。最新のチップでは、いちばん細い配線の幅は20ナノメートルもありません。1997年にIBMが銅の配線を使い始めるまで、チップの配線はアルミニウムでした。銅はアルミニウムより抵抗が約37%小さいので、信号が速く伝わり、配線もあまり熱くなりません。
+                トランジスタの上には10層以上の銅の配線が重なっていて、トランジスタどうしをつないで回路を作ります。最新のチップでは、いちばん細い配線の幅は20<Term def={GLOSSARY.nanometer}>ナノメートル</Term>もありません。1997年にIBMが銅の配線を使い始めるまで、チップの配線はアルミニウムでした。銅はアルミニウムより抵抗が約37%小さいので、信号が速く伝わり、配線もあまり熱くなりません。
               </>
             }
           />

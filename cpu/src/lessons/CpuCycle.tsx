@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { motion, MotionConfig, useReducedMotion } from "motion/react";
-import { BitSwitch, Callout, Stage, useTicker } from "../components/ui";
+import { BitSwitch, Callout, Stage, Term, useTicker } from "../components/ui";
+import { GLOSSARY } from "./glossary";
 import { RealPhotos } from "../components/RealPhotos";
 import { T, useT, type Bi } from "../i18n";
 import { bits, decode, encode, MEM_SIZE, mnemonic, OPCODES, type Instruction, type Op } from "./cpu/isa";
@@ -118,12 +119,12 @@ export default function CpuCycleLesson() {
             <>
               A program is a list of instructions stored in RAM as plain binary numbers. Each instruction in our toy
               CPU is 8 bits, which is one byte. The first 4 bits, the <b>opcode</b>, say <i>what to do</i>. The last 4 bits, the{" "}
-              <b>operand</b>, say <i>which memory address</i> to use. Flip the bits and see which instruction you get.
+              <b>operand</b>, say <i>which <Term def={GLOSSARY.address}>memory address</Term></i> to use. Flip the bits and see which instruction you get.
             </>
           }
           ja={
             <>
-              プログラムとは命令を並べたもので、RAMの中にただの2進数として入っています。このおもちゃのCPUでは、1つの命令が8ビット、つまり1バイトです。前半の4ビットは<b>オペコード</b>で、「何をするか」を表します。後半の4ビットは<b>オペランド</b>で、「どのメモリアドレスを使うか」を表します。ビットを切り替えて、どんな命令になるか見てみましょう。
+              プログラムとは命令を並べたもので、RAMの中にただの2進数として入っています。このおもちゃのCPUでは、1つの命令が8ビット、つまり1バイトです。前半の4ビットは<b>オペコード</b>で、「何をするか」を表します。後半の4ビットは<b>オペランド</b>で、「どの<Term def={GLOSSARY.address}>メモリアドレス</Term>を使うか」を表します。ビットを切り替えて、どんな命令になるか見てみましょう。
             </>
           }
         />
@@ -136,55 +137,55 @@ export default function CpuCycleLesson() {
       <ul>
         <li>
           <T
-            en={<><b>PC (program counter)</b>: holds the <i>address</i> of the next instruction to fetch.</>}
-            ja={<><b>PC（プログラムカウンタ）</b>：次にフェッチする命令のアドレスを持っています。</>}
+            en={<><b>PC (program counter)</b>: a register that holds the <i>address</i> of the next instruction to fetch.</>}
+            ja={<><b>PC（プログラムカウンタ）</b>：次にフェッチする命令のアドレスを持つレジスタです。</>}
           />
         </li>
         <li>
           <T
-            en={<><b>IR (instruction register)</b>: holds the instruction being worked on right now.</>}
-            ja={<><b>IR（命令レジスタ）</b>：いま処理している命令を持っています。</>}
+            en={<><b>IR (instruction register)</b>: a register that holds the instruction being worked on right now.</>}
+            ja={<><b>IR（命令レジスタ）</b>：いま処理している命令を持つレジスタです。</>}
           />
         </li>
         <li>
           <T
-            en={<><b>Control unit</b>: decodes the instruction and tells every other part what to do.</>}
-            ja={<><b>制御装置</b>：命令をデコードして、ほかのすべての部品に何をするかを指示します。</>}
+            en={<><b>Control unit</b>: decodes the instruction and tells every other part what to do. It is not a register. It is mostly gates, plus a small counter that remembers which step of the cycle it is on.</>}
+            ja={<><b>制御装置</b>：命令をデコードして、ほかのすべての部品に何をするかを指示します。レジスタではありません。ほとんどがゲートでできていて、いまサイクルのどの段階かを覚えておく小さなカウンタが加わっています。</>}
           />
         </li>
         <li>
           <T
             en={
               <>
-                <b>Registers A and B</b>: small, fast storage slots inside the CPU. A is called the "accumulator". It
+                <b>Registers A and B</b>: small, fast storage slots inside the CPU, built from flip-flops like the ones in the last lesson. A is called the "accumulator". It
                 keeps the running result. B holds the second number for the ALU.
               </>
             }
             ja={
               <>
-                <b>レジスタAとB</b>：CPUの中にある、小さくて速い記憶場所です。Aは「アキュムレータ」と呼ばれ、計算の途中の結果を持ち続けます。Bは、ALUで使う2つめの数を持ちます。
+                <b>レジスタAとB</b>：CPUの中にある、小さくて速い記憶場所です。前のレッスンで見たフリップフロップでできています。Aは「アキュムレータ」と呼ばれ、計算の途中の結果を持ち続けます。Bは、ALUで使う2つめの数を持ちます。
               </>
             }
           />
         </li>
         <li>
           <T
-            en={<><b>ALU (arithmetic logic unit)</b>: does the math. It is built from adders like the one you made.</>}
-            ja={<><b>ALU（算術論理演算装置）</b>：計算をする部分です。あなたが作ったような加算器でできています。</>}
+            en={<><b>ALU (arithmetic logic unit)</b>: does the math. It is not a register. It is built from gates and adders like the one you made, so it stores nothing and works out an answer from whatever is on its inputs right now.</>}
+            ja={<><b>ALU（算術論理演算装置）</b>：計算をする部分です。レジスタではありません。ゲートと、あなたが作ったような加算器でできているので、何も記憶せず、いま入力に来ている値から答えを出します。</>}
           />
         </li>
         <li>
           <T
             en={
               <>
-                <b>Flags</b>: 1-bit values that describe the last ALU result. Z means "the result was zero". C means
+                <b>Flags</b>: 1-bit values that describe the last ALU result. Each flag is a one-bit register, so it keeps that fact until the next ALU result replaces it. Z means "the result was zero". C means
                 "the result didn't fit in 8 bits". C becomes 1 when an addition carries past the top bit, or when a
                 subtraction goes below 0.
               </>
             }
             ja={
               <>
-                <b>フラグ</b>：直前のALUの結果を表す、1ビットの値です。Zは「結果が0だった」という意味です。Cは「結果が8ビットに収まらなかった」という意味です。Cは、足し算でいちばん上の桁から繰り上がりが出たときや、引き算の答えが0より小さくなるときに1になります。
+                <b>フラグ</b>：直前のALUの結果を表す、1ビットの値です。フラグはそれぞれ1ビットのレジスタなので、次のALUの結果で書きかわるまで、その値を持ち続けます。Zは「結果が0だった」という意味です。Cは「結果が8ビットに収まらなかった」という意味です。Cは、足し算でいちばん上の桁から繰り上がりが出たときや、引き算の答えが0より小さくなるときに1になります。
               </>
             }
           />
@@ -233,14 +234,14 @@ export default function CpuCycleLesson() {
           <T
             en={
               <>
-                <b>Jumps are how loops and if-statements work.</b> A jump writes a new address into the PC, and that's
+                <b>Jumps are how loops and <Term def={GLOSSARY.ifStatement}>if-statements</Term> work.</b> A jump writes a new address into the PC, and that's
                 all. The CPU has no concept of a loop. It just fetches the next instruction from whatever address the PC
                 holds.
               </>
             }
             ja={
               <>
-                <b>ループやif文は、ジャンプで作られています。</b>ジャンプ命令がするのは、PCに新しいアドレスを書き込むことだけです。CPU自体は、ループというものを知りません。CPUは、PCが指しているアドレスから次の命令をフェッチするだけです。
+                <b>ループや<Term def={GLOSSARY.ifStatement}>if文</Term>は、ジャンプで作られています。</b>ジャンプ命令がするのは、PCに新しいアドレスを書き込むことだけです。CPU自体は、ループというものを知りません。CPUは、PCが指しているアドレスから次の命令をフェッチするだけです。
               </>
             }
           />

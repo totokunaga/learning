@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../components/ui";
+import { Callout, Stage, Term } from "../components/ui";
+import { GLOSSARY } from "./glossary";
 import { CrossSection } from "./transistor/CrossSection";
 import { Abstraction } from "./transistor/Abstraction";
 import { GateDriver } from "./transistor/GateDriver";
@@ -34,13 +35,14 @@ export default function TransistorLesson() {
         <T
           en={
             <>
-              The kind used in CPUs is called a MOSFET, short for metal-oxide-semiconductor field-effect transistor. The
-              first three words name its layers from top to bottom. Here is a slice through one:
+              The kind used in CPUs is called a MOSFET, short for metal-oxide-semiconductor{" "}
+              <Term def={GLOSSARY.fieldEffect}>field-effect</Term> transistor. The first three words name its layers
+              from top to bottom. Here is a slice through one:
             </>
           }
           ja={
             <>
-              CPUで使われているのは、MOSFETという種類です。MOSは金属（Metal）・酸化膜（Oxide）・半導体（Semiconductor）の頭文字で、上から下へ順に層の名前を並べたものです。FETは電界効果トランジスタ（Field-Effect
+              CPUで使われているのは、MOSFETという種類です。MOSは金属（Metal）・酸化膜（Oxide）・半導体（Semiconductor）の頭文字で、上から下へ順に層の名前を並べたものです。FETは<Term def={GLOSSARY.fieldEffect}>電界効果</Term>トランジスタ（Field-Effect
               Transistor）の略です。1つを切った断面を見てみましょう。
             </>
           }

@@ -8,11 +8,12 @@ export type Quiz = {
   explanation: Bi;
 };
 
-export type Lesson = {
+export type Page = {
   id: string;
   title: Bi;
   tagline: Bi;
   icon: string;
   Body: ComponentType;
-  quiz: Quiz;
 };
+
+export type Lesson = Page & { quiz: Quiz };

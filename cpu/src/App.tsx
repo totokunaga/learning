@@ -1,6 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { lessons } from "./lessons";
+import { pages } from "./lessons/pages";
+import type { Lesson } from "./lessons/types";
 import { QuizCard } from "./components/QuizCard";
 import { LANGS, T, useLang, useSetLang, useT, type Bi, type Lang } from "./i18n";
 import { THEMES, useTheme, type Theme } from "./theme";
@@ -48,18 +50,19 @@ function Segmented<V extends string>({
 
 function indexFromHash(): number {
   const id = window.location.hash.slice(1);
-  const i = lessons.findIndex((l) => l.id === id);
+  const i = pages.findIndex((p) => p.id === id);
   return i < 0 ? 0 : i;
 }
 
 export default function App() {
   const [index, setIndex] = useState(indexFromHash);
-  const lesson = lessons[index]!;
+  const page = pages[index]!;
+  const lesson: Lesson | undefined = lessons[index];
   const t = useT();
   const lang = useLang();
   const setLang = useSetLang();
   const [theme, setTheme] = useTheme();
-  const next = lessons[index + 1];
+  const next = pages[index + 1];
 
   useEffect(() => {
     document.title = { en: "Inside the CPU", ja: "CPUのしくみ" }[lang];
@@ -72,11 +75,11 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    if (window.location.hash.slice(1) !== lesson.id) window.location.hash = lesson.id;
+    if (window.location.hash.slice(1) !== page.id) window.location.hash = page.id;
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [lesson.id]);
+  }, [page.id]);
 
-  const go = (i: number) => setIndex(Math.max(0, Math.min(lessons.length - 1, i)));
+  const go = (i: number) => setIndex(Math.max(0, Math.min(pages.length - 1, i)));
 
   return (
     <div className="app">
@@ -88,18 +91,18 @@ export default function App() {
           <T en="Inside the CPU" ja="CPUのしくみ" />
         </div>
         <ol>
-          {lessons.map((l, i) => (
-            <li key={l.id}>
+          {pages.map((p, i) => (
+            <li key={p.id}>
               <button
                 className={i === index ? "rail-item active" : "rail-item"}
                 onClick={() => go(i)}
                 aria-current={i === index ? "page" : undefined}
               >
-                <span className="rail-num">{i + 1}</span>
+                <span className="rail-num">{i < lessons.length ? i + 1 : "★"}</span>
                 <span className="rail-icon" aria-hidden>
-                  {l.icon}
+                  {p.icon}
                 </span>
-                <span className="rail-title">{t(l.title)}</span>
+                <span className="rail-title">{t(p.title)}</span>
               </button>
             </li>
           ))}
@@ -127,7 +130,7 @@ export default function App() {
         <div className="progress" aria-hidden>
           <motion.div
             className="progress-fill"
-            animate={{ width: `${((index + 1) / lessons.length) * 100}%` }}
+            animate={{ width: `${((index + 1) / pages.length) * 100}%` }}
           />
         </div>
       </nav>
@@ -135,7 +138,7 @@ export default function App() {
       <main className="content">
         <AnimatePresence mode="wait">
           <motion.article
-            key={lesson.id}
+            key={page.id}
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
@@ -143,15 +146,24 @@ export default function App() {
           >
             <header className="lesson-header">
               <div className="lesson-kicker">
-                <T en={`Lesson ${index + 1} of ${lessons.length}`} ja={`レッスン ${index + 1} / ${lessons.length}`} />
+                {lesson ? (
+                  <T en={`Lesson ${index + 1} of ${lessons.length}`} ja={`レッスン ${index + 1} / ${lessons.length}`} />
+                ) : next ? (
+                  <T
+                    en={`Challenge ${index - lessons.length + 1} of ${pages.length - lessons.length}`}
+                    ja={`チャレンジ ${index - lessons.length + 1} / ${pages.length - lessons.length}`}
+                  />
+                ) : (
+                  <T en="Final challenge" ja="最終チャレンジ" />
+                )}
               </div>
               <h1>
-                <span aria-hidden>{lesson.icon}</span> {t(lesson.title)}
+                <span aria-hidden>{page.icon}</span> {t(page.title)}
               </h1>
-              <p className="lesson-tagline">{t(lesson.tagline)}</p>
+              <p className="lesson-tagline">{t(page.tagline)}</p>
             </header>
-            <lesson.Body />
-            <QuizCard key={lesson.id} quiz={lesson.quiz} />
+            <page.Body />
+            {lesson && <QuizCard key={lesson.id} quiz={lesson.quiz} />}
           </motion.article>
         </AnimatePresence>
 
@@ -162,11 +174,11 @@ export default function App() {
           <button
             className="btn primary"
             onClick={() => go(index + 1)}
-            disabled={index === lessons.length - 1}
+            disabled={index === pages.length - 1}
           >
             {next
               ? t({ en: `Next: ${next.title.en} →`, ja: `次へ：${next.title.ja} →` })
-              : t({ en: "This is the last lesson", ja: "これが最後のレッスンです" })}
+              : t({ en: "This is the last page", ja: "これが最後のページです" })}
           </button>
         </footer>
       </main>

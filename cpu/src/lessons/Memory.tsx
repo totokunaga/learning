@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout } from "../components/ui";
+import { Callout, Term } from "../components/ui";
+import { GLOSSARY } from "./glossary";
 import { RealPhotos } from "../components/RealPhotos";
 import { T } from "../i18n";
 import { CacheDemo } from "./memory/CacheDemo";
@@ -145,13 +146,14 @@ export default function MemoryLesson() {
             <>
               A <strong>register</strong> is a row of flip-flops, usually 8, 32, or 64, that share one clock wire. They
               all store their bits at the same rising edge, so the register never holds half of an old number and half
-              of a new one. A modern core has a few dozen registers that programs can name, and hundreds more hidden inside.
+              of a new one. A modern <Term def={GLOSSARY.core}>core</Term> has a few dozen registers that programs can
+              name, and hundreds more hidden inside.
             </>
           }
           ja={
             <>
               <strong>レジスタ</strong>
-              は、1本のクロック線を共有するフリップフロップを、8個、32個、64個などと並べたものです。すべてのフリップフロップが同じ立ち上がりでビットを記憶するので、レジスタが古い数の半分と新しい数の半分を混ぜて持つことはありません。最近のコアには、プログラムから名前で使えるレジスタが数十個あり、内部にはさらに数百個の隠れたレジスタがあります。
+              は、1本のクロック線を共有するフリップフロップを、8個、32個、64個などと並べたものです。すべてのフリップフロップが同じ立ち上がりでビットを記憶するので、レジスタが古い数の半分と新しい数の半分を混ぜて持つことはありません。最近の<Term def={GLOSSARY.core}>コア</Term>には、プログラムから名前で使えるレジスタが数十個あり、内部にはさらに数百個の隠れたレジスタがあります。
             </>
           }
         />
@@ -160,7 +162,7 @@ export default function MemoryLesson() {
         <T
           en={
             <>
-              Each bit also has a small selector called a <strong>multiplexer</strong>. When LOAD is 1, it passes the
+              Each bit also has a small <Term def={GLOSSARY.selector}>selector</Term> called a <strong>multiplexer</strong>. When LOAD is 1, it passes the
               input bit to the flip-flop. When LOAD is 0, it passes the flip-flop's own Q back, so a tick stores the
               same bit again.
             </>
@@ -168,7 +170,7 @@ export default function MemoryLesson() {
           ja={
             <>
               さらに、各ビットには<strong>マルチプレクサ</strong>
-              という小さなセレクタがついています。LOADが1のとき、セレクタは入力ビットをフリップフロップへ通します。LOADが0のときはフリップフロップ自身のQを戻すので、ティックしても同じビットがもう一度記憶されるだけです。
+              という小さな<Term def={GLOSSARY.selector}>セレクタ</Term>がついています。LOADが1のとき、セレクタは入力ビットをフリップフロップへ通します。LOADが0のときはフリップフロップ自身のQを戻すので、ティックしても同じビットがもう一度記憶されるだけです。
             </>
           }
         />
@@ -177,13 +179,14 @@ export default function MemoryLesson() {
         <T
           en={
             <>
-              The registers A, B, PC, and IR in the next lesson are built like this. At each tick, the control unit
-              turns on LOAD only for the register it wants to write.
+              The registers A, B, PC, and IR in the next lesson are built like this. At each tick, the{" "}
+              <Term def={GLOSSARY.controlUnit}>control unit</Term> turns on LOAD only for the register it wants to
+              write.
             </>
           }
           ja={
             <>
-              次のレッスンに出てくるレジスタA、B、PC、IRも、このしくみでできています。制御装置はティックごとに、書き込みたいレジスタだけLOADを1にします。
+              次のレッスンに出てくるレジスタA、B、PC、IRも、このしくみでできています。<Term def={GLOSSARY.controlUnit}>制御装置</Term>はティックごとに、書き込みたいレジスタだけLOADを1にします。
             </>
           }
         />
@@ -221,14 +224,15 @@ export default function MemoryLesson() {
             en={
               <>
                 Picture yourself doing homework. A register is a note already on your desk. L1 is your desk drawer, L2
-                the bookshelf, L3 the storeroom down the hall. RAM is a trip to the library across town. The SSD is like
+                the bookshelf, L3 the storeroom down the hall. RAM is a trip to the library across town. The{" "}
+                <Term def={GLOSSARY.ssd}>SSD</Term> is like
                 ordering a book from a library in another city. If grabbing the note takes 1 second, the trip across
                 town takes about 2 minutes, and the book from another city takes more than a day.
               </>
             }
             ja={
               <>
-                宿題をしているところを想像してください。レジスタは、もう机の上にあるメモです。L1は机の引き出し、L2は本棚、L3は廊下の先の物置です。RAMは、町の反対側にある図書館まで出かけるようなものです。SSDは、別の町の図書館から本を取り寄せるようなものです。机のメモを手に取るのに1秒かかるとすると、町の反対側までは約2分、別の町からの本は1日以上かかります。
+                宿題をしているところを想像してください。レジスタは、もう机の上にあるメモです。L1は机の引き出し、L2は本棚、L3は廊下の先の物置です。RAMは、町の反対側にある図書館まで出かけるようなものです。<Term def={GLOSSARY.ssd}>SSD</Term>は、別の町の図書館から本を取り寄せるようなものです。机のメモを手に取るのに1秒かかるとすると、町の反対側までは約2分、別の町からの本は1日以上かかります。
               </>
             }
           />
