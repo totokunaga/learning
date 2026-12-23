@@ -46,7 +46,7 @@ code, .mono { font-family: var(--mono); }
 
 .rail { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--panel); border-right: 1px solid var(--line); padding: 20px 14px; display: flex; flex-direction: column; gap: 12px; }
 .brand { font-weight: 800; font-size: 1.15rem; display: flex; align-items: center; gap: 10px; padding: 0 8px 8px; }
-.brand-chip { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--bg); font-size: 1.2rem; }
+.brand-chip { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--bg); font-size: 1.2rem; }
 .rail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
 .rail-item { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; text-align: left; color: var(--muted); transition: background .2s, color .2s; }
 .rail-item:hover { background: var(--panel-2); color: var(--text); }
@@ -55,7 +55,7 @@ code, .mono { font-family: var(--mono); }
 .rail-title { font-size: .92rem; }
 .rail-settings { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
 .progress { height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.progress-fill { height: 100%; background: var(--accent); }
 
 .content { padding: 40px clamp(16px, 5vw, 64px) 64px; max-width: 980px; width: 100%; margin-inline: auto; }
 .lesson-header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 4px 0; line-height: 1.15; }
@@ -79,7 +79,7 @@ article h2 { margin-top: 2em; }
 .btn:hover:not(:disabled) { border-color: var(--accent); }
 .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:disabled { opacity: .4; cursor: default; }
-.btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--bg); border: 0; font-weight: 700; }
+.btn.primary { background: var(--accent); color: var(--bg); border: 0; font-weight: 700; }
 
 .bit { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 54px; height: 54px; padding: 4px 8px; border-radius: 12px; border: 2px solid var(--line); background: var(--off); color: var(--muted); cursor: pointer; font-family: var(--mono); transition: background .2s, color .2s, box-shadow .2s, border-color .2s; }
 .bit:disabled { cursor: default; }
@@ -87,7 +87,7 @@ article h2 { margin-top: 2em; }
 .bit-label { font-size: .7rem; opacity: .8; }
 .bit-value { font-size: 1.3rem; font-weight: 800; line-height: 1; }
 
-.quiz { margin-top: 40px; background: linear-gradient(160deg, var(--panel), var(--panel-2)); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.quiz { margin-top: 40px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
 .quiz h2 { margin: 0 0 8px; }
 .quiz-q { font-weight: 600; }
 .quiz-choices { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
@@ -123,7 +123,7 @@ article h2 { margin-top: 2em; }
 .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
 .seg-option { position: relative; border: 0; background: transparent; padding: 6px 8px; border-radius: 8px; cursor: pointer; color: var(--muted); font-size: .85rem; transition: color .2s; }
 .seg-option.active { color: var(--bg); font-weight: 700; }
-.seg-pill { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 8px) / 2); border-radius: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+.seg-pill { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 8px) / 2); border-radius: 8px; background: var(--accent); }
 .seg-label { position: relative; }
 :lang(ja) article p { line-height: 1.85; }
 :lang(ja) .lesson-kicker { letter-spacing: .04em; }

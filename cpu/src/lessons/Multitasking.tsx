@@ -221,6 +221,47 @@ export default function MultitaskingLesson() {
           }
         />
       </p>
+      <p>
+        <T
+          en={
+            <>
+              How can you tell when your own CPU has more work than it can handle? Open Task Manager on Windows
+              (Ctrl+Shift+Esc) or Activity Monitor on a Mac and look at <b>CPU usage</b>. It is the share of time the
+              cores spend running programs instead of sitting idle. High usage alone is fine. It only means the cores
+              are kept busy. The CPU is <b>overloaded</b> when more threads are ready to run than there are cores, so
+              some of them wait in line, like the ⏳ cards in the demos above. Your apps then feel slow, even though no
+              program is broken.
+            </>
+          }
+          ja={
+            <>
+              自分のCPUが、こなしきれないほどの仕事をかかえているかどうかは、どうすればわかるのでしょう？
+              Windowsならタスクマネージャー（Ctrl+Shift+Escで開きます）、Macならアクティビティモニタを開いて、<b>CPU使用率</b>を見てみましょう。CPU使用率は、コアが何もせずに待つのではなく、プログラムを実行していた時間の割合です。使用率が高いだけなら問題ありません。コアがむだなく働いているというだけです。CPUが<b>過負荷</b>なのは、すぐに動けるスレッドがコアの数より多く、いくつかが列に並んで待っているときです。上のデモの⏳のカードがそうです。このとき、どのプログラムも壊れていないのに、アプリの動きが遅く感じられます。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              On a Mac or Linux, the <code>uptime</code> command prints the <b>load average</b>. It is the average
+              number of threads that were running or waiting for a core over the last 1, 5, and 15 minutes. Compare it
+              with the number of cores the OS reports, where SMT counts each core twice. A load below that number means
+              threads rarely wait. A load well above it means the CPU is overloaded. Linux also counts threads waiting
+              for the disk, so on Linux a high load can mean slow storage instead. Watch for one more trap. In Activity
+              Monitor and in <code>top</code>, 100% for one program means one whole core. If one program sits at 100% on an
+              8-core chip while total usage is about 12%, the CPU isn't overloaded. That program has only one thread,
+              so it can use only one core.
+            </>
+          }
+          ja={
+            <>
+              MacやLinuxでは、<code>uptime</code>コマンドで<b>ロードアベレージ</b>を表示できます。これは、直前の1分、5分、15分の間に、実行中だったスレッドと、コアを待っていたスレッドの数の平均です。この値を、OSが表示するコアの数と比べます。SMTがあるときは、1つのコアを2つと数えます。コアの数より小さければ、スレッドはほとんど待っていません。コアの数を大きく超えていれば、CPUは過負荷です。Linuxはディスクを待っているスレッドも数に入れるので、Linuxでロードアベレージが高いときは、CPUではなくストレージが遅いだけのこともあります。もう1つ、まちがえやすい点があります。アクティビティモニタや<code>top</code>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。8コアのチップで1つのプログラムが100%なのに、全体の使用率が12%ほどなら、CPUは過負荷ではありません。そのプログラムにはスレッドが1つしかないので、コアを1つしか使えないのです。
+            </>
+          }
+        />
+      </p>
 
       <Callout kind="fact">
         <p>
@@ -436,7 +477,7 @@ function MultiCoreStage() {
                     fontWeight: 700,
                     color: "var(--bg)",
                     whiteSpace: "nowrap",
-                    background: on ? "linear-gradient(90deg, var(--accent), var(--accent-2))" : "var(--muted)",
+                    background: on ? "var(--accent)" : "var(--muted)",
                   }}
                 >
                   {t({ en: `all done at ${e.end} ms`, ja: `完了まで ${e.end} ms` })}
@@ -828,7 +869,7 @@ function CoreBox({
         padding: 10,
         borderRadius: 14,
         border: "3px solid var(--line)",
-        background: "linear-gradient(160deg, var(--panel-2), var(--panel))",
+        background: "var(--panel-2)",
         minHeight: 112,
       }}
     >

@@ -23,7 +23,7 @@
 .pg-ladder-times { font-family: var(--mono); font-size: .8rem; color: var(--warn); }
 .pg-ladder-size { margin-left: auto; font-family: var(--mono); font-weight: 700; color: var(--accent); }
 .pg-ladder-track { height: 12px; border-radius: 99px; background: var(--panel-2); margin: 4px 0; overflow: hidden; }
-.pg-ladder-bar { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.pg-ladder-bar { height: 100%; border-radius: 99px; background: var(--accent); }
 .pg-ladder-note { color: var(--muted); font-size: .88rem; }
 
 .pg-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }

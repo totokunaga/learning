@@ -543,7 +543,7 @@ function Compare({
                 fontSize: ".8rem",
                 fontWeight: 700,
                 color: "var(--bg)",
-                background: r.on ? "linear-gradient(90deg, var(--accent), var(--accent-2))" : "var(--muted)",
+                background: r.on ? "var(--accent)" : "var(--muted)",
                 whiteSpace: "nowrap",
               }}
             >
