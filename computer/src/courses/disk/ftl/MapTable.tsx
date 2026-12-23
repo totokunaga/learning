@@ -181,6 +181,9 @@ export function Legend() {
       <span className="ftl-key active">
         <T en="block being written" ja="書き込み中のブロック" />
       </span>
+      <span>
+        <T en="The number in a page is the LBA it holds. B1·P2 means block 1, page 2." ja="ページの中の数字は、そのページが持つLBAです。B1·P2は、ブロック1のページ2という意味です。" />
+      </span>
     </div>
   );
 }

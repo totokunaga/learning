@@ -58,7 +58,8 @@ export default function FilesLesson() {
         <T
           en={
             <>
-              A careful file system writes the data first and the records that point to it last. If the power fails
+              A careful file system marks the blocks used and writes the data first. It writes the inode and the
+              directory entry, the records that point to the data, last. If the power fails
               halfway, the file system may leave a block marked used that no file owns. It never leaves a name that
               points at blocks it has not written yet. Real file systems such as ext4 and NTFS use 4096-byte blocks by
               default.
@@ -66,7 +67,7 @@ export default function FilesLesson() {
           }
           ja={
             <>
-              注意深いファイルシステムは、先にデータを書き、そのデータを指す記録をあとから書きます。途中で電源が切れると、だれのものでもない使用中のブロックが残ることはあります。それでも、まだ書いていないブロックを指す名前が残ることはありません。ext4やNTFSのような本物のファイルシステムは、ふつう4096バイトのブロックを使います。
+              注意深いファイルシステムは、まずブロックを使用中にしてデータを書き、データを指す記録（inodeとディレクトリ）を最後に書きます。途中で電源が切れると、だれのものでもない使用中のブロックが残ることはあります。それでも、まだ書いていないブロックを指す名前が残ることはありません。ext4やNTFSのような本物のファイルシステムは、ふつう4096バイトのブロックを使います。
             </>
           }
         />
@@ -139,7 +140,7 @@ export default function FilesLesson() {
             }
             ja={
               <>
-                ごみ箱を空にしても、HDDの上のファイルはこわれません。バイトを読めなくするには、ファイルが使っていたすべてのブロックを、プログラムで上書きする必要があります。
+                ごみ箱を空にしても、HDDからファイルの中身は消えません。バイトを読めなくするには、ファイルが使っていたすべてのブロックを、プログラムで上書きする必要があります。
               </>
             }
           />

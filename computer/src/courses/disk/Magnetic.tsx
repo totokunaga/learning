@@ -60,13 +60,13 @@ export default function MagneticLesson() {
         <T
           en={
             <>
-              Since 2005, drives stand these regions up, so each one points up out of the disk or down into it. Older drives
-              laid them flat along the track. Standing them up packs more of them into the same space.
+              Since about 2005, new drives stand these regions up, so each one points up out of the disk or down into it.
+              Older drives laid them flat along the track. Standing them up packs more of them into the same space.
             </>
           }
           ja={
             <>
-              2005年からのドライブは、この領域を立てて並べています。それぞれの領域は、円盤の上向きか下向きを向いています。それより前のドライブは、領域をトラックに沿って寝かせていました。立てたほうが、同じ広さにたくさん詰めこめるのです。
+              2005年ごろから、新しいドライブはこの領域を立てて並べています。それぞれの領域は、円盤の面に対して上向きか下向きです。それより前のドライブは、領域をトラックに沿って寝かせていました。立てたほうが、同じ広さにたくさん詰めこめるのです。
             </>
           }
         />
@@ -75,14 +75,15 @@ export default function MagneticLesson() {
         <T
           en={
             <>
-              This lesson uses one simple code, and real drives use more complex ones. A <strong>1</strong> flips the
-              direction at the start of its region. A <strong>0</strong> keeps the direction the same. Real codes also
-              store data as changes in direction, as this one does.
+              In the last lesson, each region looked like one bit. Real drives do not read up as 1 and down as 0. They
+              read the places where the direction changes. This lesson uses one simple code, and real drives use more
+              complex ones. A <strong>1</strong> flips the direction at the start of its region. A <strong>0</strong>{" "}
+              keeps the direction the same. Real codes also store data as changes in direction, as this one does.
             </>
           }
           ja={
             <>
-              このレッスンでは簡単な決まりを1つ使います。本物のドライブは、もっと複雑な決まりを使っています。
+              前のレッスンでは、領域1つがそのままビットのように見えました。でも本物のドライブは、上向きを1、下向きを0とは読みません。読むのは、向きが変わる場所です。このレッスンでは簡単な決まりを1つ使います。本物のドライブは、もっと複雑な決まりを使っています。
               <strong>1</strong>なら、その領域の始まりで向きを反転させます。<strong>0</strong>
               なら、向きをそのままにします。本物の決まりでも、この決まりと同じく、データを向きの変化として記録します。
             </>
@@ -92,8 +93,8 @@ export default function MagneticLesson() {
       <Stage
         title={{ en: "Writing a byte onto a track", ja: "トラックに1バイトを書き込む" }}
         hint={{
-          en: "Flip some bits, then press Write. Watch which regions change direction as the head passes. The drawing is not to scale.",
-          ja: "ビットをいくつか切りかえてから、「書き込む」を押しましょう。ヘッドが通るとき、どの領域の向きが変わるかを見てみましょう。図は実際の縮尺ではありません。",
+          en: "Flip some bits, then press Write. Watch which regions change direction as the head passes. The first region, marked start, is always written the same way, so the first bit has a direction to compare with. The drawing is not to scale.",
+          ja: "ビットをいくつか切りかえてから、「書き込む」を押しましょう。ヘッドが通るとき、どの領域の向きが変わるかを見てみましょう。「開始」の領域はいつも同じ向きに書くので、最初のビットにも比べる相手があります。図は実際の縮尺ではありません。",
         }}
       >
         <WriteDemo written={written} onWrite={setWritten} initialDraft={FIRST_DRAFT} />
@@ -141,11 +142,16 @@ export default function MagneticLesson() {
         <T
           en={
             <>
-              To decode, the drive splits the signal into slots, one per region. A slot with a pulse is a 1, and a slot
-              without one is a 0.
+              To decode, the drive splits the signal into slots, one per region. A pulse points up or down, depending
+              on which way the direction flipped. A slot with a pulse of either kind is a 1, and a slot without one is a
+              0.
             </>
           }
-          ja={<>ドライブは、信号を領域1つぶんずつの区間に分けて読み取ります。パルスがある区間は1、ない区間は0です。</>}
+          ja={
+            <>
+              ドライブは、信号を領域1つぶんずつの区間に分けて読み取ります。パルスは、向きがどちらに反転したかによって、上向きにも下向きにも出ます。どちらのパルスでも、パルスがある区間は1、ない区間は0です。
+            </>
+          }
         />
       </p>
       <Stage

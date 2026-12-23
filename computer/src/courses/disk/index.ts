@@ -29,8 +29,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "The aluminum or glass gives the platter a flat, stiff base. The bits sit in a cobalt alloy magnetic film only tens of nanometers thick, sputtered onto each side and covered with a carbon layer that protects it.",
-        ja: "アルミニウムやガラスは、平らで曲がらない土台です。ビットがあるのは、両面に吹きつけたコバルト合金の膜の中です。厚さは数十ナノメートルしかなく、上を炭素の保護膜がおおっています。",
+        en: "The aluminum or glass gives the platter a flat, stiff base. The bits sit in a cobalt alloy magnetic film only 10 to 20 nanometers thick, sputtered onto each side and covered with a carbon layer that protects it.",
+        ja: "アルミニウムやガラスは、平らで曲がらない土台です。ビットがあるのは、両面に吹きつけたコバルト合金の膜の中です。厚さは10〜20ナノメートルしかなく、上を炭素の保護膜がおおっています。",
       },
     },
   },
@@ -168,7 +168,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "The operating system, by naming a platter, track, and sector", ja: "OSが、プラッタとトラックとセクタを指定して決める" },
         { en: "The drive's own controller", ja: "ドライブの中のコントローラ" },
-        { en: "The CPU's cache", ja: "CPUのキャッシュ" },
+        { en: "The file system, when it saves the file", ja: "ファイルを保存するときのファイルシステム" },
         { en: "The file's name", ja: "ファイルの名前" },
       ],
       answer: 1,
@@ -221,8 +221,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "Each scattered read costs an HDD a seek and half a turn on average, often more than 10 ms. An SSD finds any page electronically in tens of microseconds and reads many chips at once. For one long file read in order, the gap shrinks to tens of times.",
-        ja: "散らばった読み出しのたびに、HDDはシークと平均半回転を待つので、10 ms 以上かかることもよくあります。SSDはどのページでも電気的に数十マイクロ秒で見つけ、何枚ものチップを同時に読みます。1つの長いファイルを順番に読むときは、その差は数十倍にまで縮まります。",
+        en: "Each scattered read costs an HDD a seek and half a turn on average, often more than 10 ms. An SSD finds any page electronically in tens of microseconds, and when many reads are queued, it reads many chips at once. For one long file read in order, the gap shrinks to about 3 times for a SATA SSD and about 30 times for an NVMe SSD.",
+        ja: "散らばった読み出しのたびに、HDDはシークと平均半回転を待つので、10 ms 以上かかることもよくあります。SSDはどのページでも電気的に数十マイクロ秒で見つけ、たくさんの読み出しが待っていれば、何枚ものチップを同時に読みます。1つの長いファイルを順番に読むときは、その差はSATAのSSDなら約3倍、NVMeのSSDなら約30倍にまで縮まります。",
       },
     },
   },

@@ -15,15 +15,15 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              An SSD has no platters and no heads. It keeps every bit as a small group of electrons, trapped inside a
-              cell on a <strong>NAND flash</strong> chip. This lesson opens one cell and shows how electrons get in, how
-              they get out, and how the chip reads them.
+              An SSD has no platters and no heads. It stores each bit in a cell on a <strong>NAND flash</strong> chip
+              by trapping electrons in the cell or by leaving it empty. This lesson opens one cell and shows how
+              electrons get in, how they get out, and how the chip reads them.
             </>
           }
           ja={
             <>
-              SSDには、プラッタもヘッドもありません。ビットはすべて、<strong>NANDフラッシュ</strong>
-              というチップのセルの中に閉じこめた、小さな電子のかたまりとして記録します。このレッスンでは、セルを1つ開いて、電子がどう入り、どう出ていき、チップがそれをどう読むのかを見ていきます。
+              SSDには、プラッタもヘッドもありません。ビットは、<strong>NANDフラッシュ</strong>
+              というチップのセルに記録します。セルの中に電子を閉じこめるか、空のままにしておくかで、ビットを表します。このレッスンでは、セルを1つ開いて、電子がどう入り、どう出ていき、チップがそれをどう読むのかを見ていきます。
             </>
           }
         />
@@ -146,8 +146,8 @@ export default function FlashCellLesson() {
       <Stage
         title={{ en: "One flash cell, sliced open", ja: "フラッシュのセルを1つ切って中を見る" }}
         hint={{
-          en: "Program the cell, unplug it, then read it. Then erase it and read again. Drag the model to turn it. It is not to scale: the real tunnel oxide is only a few nanometers thick.",
-          ja: "セルに書き込み、電源を切ってから、読み出してみましょう。次に消去して、もう一度読み出してみましょう。モデルをドラッグすると、向きを変えられます。大きさの比率は実際とちがいます。本物のトンネル酸化膜の厚さは、数ナノメートルしかありません。",
+          en: "Program the cell, unplug it, then read it. Then erase it and read again. Drag the model to turn it. It is not to scale. In a real floating gate cell, the tunnel oxide is only about 10 nanometers thick.",
+          ja: "セルに書き込み、電源を切ってから、読み出してみましょう。次に消去して、もう一度読み出してみましょう。モデルをドラッグすると、向きを変えられます。大きさの比率は実際とちがいます。本物の浮遊ゲートのセルでは、トンネル酸化膜の厚さは約10ナノメートルしかありません。",
         }}
       >
         <CellSection />
@@ -207,7 +207,7 @@ export default function FlashCellLesson() {
           }
           ja={
             <>
-              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4つなら2ビット、8つなら3ビット、16なら4ビットを記録できます。このようなセルをMLC、TLC、QLCとよび、1ビットのセルをSLCとよびます。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
+              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4つなら2ビット、8つなら3ビット、16個なら4ビットを記録できます。このようなセルをMLC、TLC、QLCとよび、1ビットのセルをSLCとよびます。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
             </>
           }
         />
@@ -216,15 +216,16 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              Every level has to fit in the same voltage window, so the gaps between levels shrink. A cell that loses a
-              few electrons can drift into a neighboring level and read wrong. To hit such narrow levels, the chip uses
+              The chip can use only a fixed range of threshold voltages, called the window. Every level has to fit in
+              this window, so as the levels multiply, the gaps between them shrink. A cell that loses a few electrons can drift into a
+              neighboring level and read wrong. To hit such narrow levels, the chip uses
               smaller pulses and more of them, so programming is slower. The cells also wear out after fewer program and
               erase cycles.
             </>
           }
           ja={
             <>
-              どのレベルも同じ幅の電圧の中に入れなければならないので、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、セルはより少ない回数の書き込み・消去サイクルですり減ってしまいます。
+              チップが使えるしきい値電圧の範囲は決まっていて、この範囲をウィンドウとよびます。どのレベルもこのウィンドウの中に入れなければならないので、レベルが増えるほど、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、セルはより少ない回数の書き込み・消去サイクルですり減ってしまいます。
             </>
           }
         />
@@ -232,8 +233,8 @@ export default function FlashCellLesson() {
       <Stage
         title={{ en: "Squeezing more levels into one cell", ja: "1つのセルに、もっと多くのレベルをつめこむ" }}
         hint={{
-          en: "Go from SLC to QLC. The window stays the same width while the levels multiply.",
-          ja: "SLCからQLCまで切りかえてみましょう。幅は同じままで、レベルの数だけが増えていきます。",
+          en: "Go from SLC to QLC. Each hump shows where the threshold voltages of many cells at one level fall. The window stays the same width while the levels multiply.",
+          ja: "SLCからQLCまで切りかえてみましょう。山の1つ1つは、同じレベルにある多くのセルのしきい値電圧が、どのあたりに集まるかを表します。ウィンドウの幅は同じままで、レベルの数だけが増えていきます。",
         }}
       >
         <LevelWindow />

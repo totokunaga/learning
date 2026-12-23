@@ -13,8 +13,8 @@ export const HDD: Record<HddPart, PartInfo> = {
       ja: "アルミニウムかガラスの円盤です。両面に厚さ10〜20 nmのコバルト合金の膜があり、その上を薄い炭素の保護膜と潤滑剤がおおっています。",
     },
     job: {
-      en: "It holds the bits. Each bit is a tiny region of the cobalt alloy film, magnetized one way or the other.",
-      ja: "ビットを持ちます。1つのビットは、コバルト合金の膜の小さな領域です。どちら向きに磁化しているかで、ビットを表します。",
+      en: "It holds the bits. They are stored in tiny regions of the cobalt alloy film, each magnetized one way or the other.",
+      ja: "ビットを持ちます。ビットは、コバルト合金の膜の小さな領域の磁化の向きを使って記録します。",
     },
   },
   spindle: {
@@ -35,8 +35,8 @@ export const HDD: Record<HddPart, PartInfo> = {
       ja: "軽くて曲がりにくいアルミニウムのアームです。先にある薄いステンレスのばねが、スライダを支えています。",
     },
     job: {
-      en: "It swings the head across the platter to the right track. An average move takes about 9 milliseconds.",
-      ja: "ヘッドをプラッタの上で振って、目的のトラックまで運びます。1回の移動には、平均で約9ミリ秒かかります。",
+      en: "It swings the head across the platter to the right ring of bits. An average move takes about 9 milliseconds.",
+      ja: "ヘッドをプラッタの上で振って、目的のビットが並ぶ輪の上まで運びます。1回の移動には、平均で約9ミリ秒かかります。",
     },
   },
   head: {
@@ -107,8 +107,8 @@ export const SSD: Record<SsdPart, PartInfo> = {
       ja: "小さなプロセッサが入ったシリコンのチップです。ドライブ専用のプログラム（ファームウェア）を動かします。",
     },
     job: {
-      en: "It exchanges data with the computer over PCIe, decides which flash page each piece of data goes to, fixes bit errors, and spreads the wear evenly over the cells.",
-      ja: "PCIeでコンピュータとやりとりし、それぞれのデータをフラッシュのどのページに置くか決め、ビットの誤りを直し、セルがかたよってすり減らないようにします。",
+      en: "It exchanges data with the computer through the edge connector, decides which flash page each piece of data goes to, fixes bit errors, and spreads the wear evenly over the cells.",
+      ja: "端子を通してコンピュータとやりとりし、それぞれのデータをフラッシュのどのページに置くか決め、ビットの誤りを直し、セルがかたよってすり減らないようにします。",
     },
   },
   dram: {
@@ -169,8 +169,8 @@ export const COMPARE: Record<Property, Comparison> = {
     hdd: {
       headline: { en: "Spinning platters and a swinging arm", ja: "回るプラッタと、振れるアーム" },
       detail: {
-        en: "The platters spin the whole time the drive is working, and the arm swings for every new track. The edge of a 3.5-inch platter at 7200 RPM moves at over 120 km/h.",
-        ja: "ドライブが動いている間、プラッタはずっと回り続け、新しいトラックに移るたびにアームが振れます。7200 RPMで回る3.5インチのプラッタのふちは、時速120 km以上で動いています。",
+        en: "The platters spin the whole time the drive is working, and the arm swings each time the head moves to another ring of bits. The edge of a 3.5-inch platter at 7200 RPM moves at over 120 km/h.",
+        ja: "ドライブが動いている間、プラッタはずっと回り続け、ヘッドがビットの並ぶ別の輪へ移るたびにアームが振れます。7200 RPMで回る3.5インチのプラッタのふちは、時速120 km以上で動いています。",
       },
     },
     ssd: {
@@ -186,15 +186,15 @@ export const COMPARE: Record<Property, Comparison> = {
     hdd: {
       headline: { en: "A tiny magnet", ja: "小さな磁石" },
       detail: {
-        en: "A bit is a small region of the cobalt alloy film. The region is magnetized to point up or down.",
-        ja: "1つのビットは、コバルト合金の膜の小さな領域です。その領域は、上向きか下向きに磁化しています。",
+        en: "Bits are stored in small regions of the cobalt alloy film. Each region is magnetized to point up or down.",
+        ja: "ビットは、コバルト合金の膜の小さな領域に記録します。それぞれの領域は、上向きか下向きに磁化しています。",
       },
     },
     ssd: {
       headline: { en: "Trapped electrons", ja: "閉じこめた電子" },
       detail: {
-        en: "A bit is stored as electrons trapped inside a flash cell. An insulator all around them keeps them from leaking away.",
-        ja: "ビットは、フラッシュのセルの中に閉じこめた電子として記録します。まわりを絶縁体が囲んでいるので、電子は逃げ出しません。",
+        en: "A flash cell stores a bit by trapping electrons inside it, or by staying empty. An insulator all around the trapped electrons keeps them from leaking away.",
+        ja: "フラッシュのセルは、中に電子を閉じこめるか、空のままでいるかで、ビットを記録します。閉じこめた電子のまわりを絶縁体が囲んでいるので、電子は逃げ出しません。",
       },
     },
   },

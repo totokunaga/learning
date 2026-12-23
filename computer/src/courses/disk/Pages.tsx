@@ -15,7 +15,7 @@ export default function PagesLesson() {
         <T
           en={
             <>
-              Only an erase turns a flash cell from 0 back to 1. A chip never erases one cell by itself. Cells are
+              Only an erase turns a flash cell from 0 back to 1. A chip never erases one cell by itself. The bits are
               grouped into <strong>pages</strong>, and pages into <strong>erase blocks</strong>, or blocks for short.
               These are not the 4 KB pages of virtual memory or the heap blocks from <code>malloc</code> in the RAM
               part. This lesson shows why an SSD writes an edited file to a new page instead of changing the old one.
@@ -23,7 +23,7 @@ export default function PagesLesson() {
           }
           ja={
             <>
-              フラッシュのセルを0から1にもどす方法は消去だけです。そしてチップは、セルを1つだけ消去することはありません。セルは
+              フラッシュのセルを0から1にもどす方法は消去だけです。そしてチップは、セルを1つだけ消去することはありません。ビットは
               <strong>ページ</strong>にまとめられ、ページはさらに<strong>消去ブロック</strong>
               （略してブロック）にまとめられています。これは、「RAMのしくみ」で出てきた仮想メモリの4 KBのページや、
               <code>malloc</code>
@@ -42,15 +42,15 @@ export default function PagesLesson() {
             <>
               The chip reads and writes one whole page at a time. In current chips a page holds 16 KB of data. A page
               can be written only when it is <strong>free</strong>, which means erased. Erasing works only on a whole
-              block of hundreds or thousands of pages. Inside a block, pages are written in order, from the lowest page
-              up.
+              block of hundreds or thousands of pages. Inside a block, pages are written in order, starting from page
+              0.
             </>
           }
           ja={
             <>
               チップは、1ページを丸ごと一度に読み書きします。いまのチップでは、1ページに 16 KB
               のデータが入ります。ページに書き込めるのは、そのページが<strong>空き</strong>
-              、つまり消去ずみのときだけです。そして消去は、数百から数千のページが集まったブロック全体に対してしか行えません。ブロックの中のページは、いちばん下のページから順番に書いていきます。
+              、つまり消去ずみのときだけです。そして消去は、数百から数千のページが集まったブロック全体に対してしか行えません。ブロックの中のページは、ページ0から番号の順に書いていきます。
             </>
           }
         />
@@ -110,13 +110,15 @@ export default function PagesLesson() {
           en={
             <>
               A flash chip is built in steps. Each step is many copies of the step before it. Here are the steps in one
-              real chip, Micron's B17A, a 512 Gbit TLC die.
+              real chip, Micron's B17A, a 512 Gbit TLC die. In a TLC chip, the cells on one word line hold 3 pages,
+              because each cell holds 3 bits. A word line is the wire that links the control gates of one row of cells,
+              much like the word line in the RAM part's capacitor lesson.
             </>
           }
           ja={
             <>
               フラッシュのチップは、前の段階のものをたくさん集めて次の段階を作る、という形でできています。本物のチップの例として、Micronの
-              512 Gbit のTLCのダイ「B17A」の各段階を見てみましょう。
+              512 Gbit のTLCのダイ「B17A」の各段階を見てみましょう。TLCのチップでは、1本のワード線に並ぶセルが3ページぶんを持ちます。セル1つが3ビットを持つからです。ワード線は、1列に並んだセルの制御ゲートをつなぐ配線です。「RAMのしくみ」の「1ビットに1つのコンデンサ」のレッスンに出てきたワード線と、よく似た役目です。
             </>
           }
         />
@@ -124,7 +126,7 @@ export default function PagesLesson() {
       <Stage
         title={{ en: "From one cell to one package", ja: "1つのセルから1つのパッケージまで" }}
         hint={{
-          en: "Zoom out one step at a time. Notice how much bigger a block is than a page. The 3D drawing is schematic and not to scale: a real chip has far more cells, layers, and blocks.",
+          en: "Zoom out one step at a time. Notice how much bigger a block is than a page. The 3D drawing is a schematic and not to scale. A real chip has far more cells, layers, and blocks.",
           ja: "1段階ずつズームアウトしてみましょう。ブロックがページよりどれだけ大きいかに注目しましょう。3Dの図は模式図で、実際の縮尺ではありません。本物のチップには、もっとずっと多くのセル・層・ブロックがあります。",
         }}
       >

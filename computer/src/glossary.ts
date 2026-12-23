@@ -199,8 +199,8 @@ export const GLOSSARY = {
     ja: "データセンターの大きなコンピュータ向けではなく、デスクトップPCやノートPC向けに作られたSSDです。",
   },
   flashPage: {
-    en: "The group of cells that a flash chip reads or writes at one time, about 16 KB in today's chips. It is not the page of virtual memory from the RAM part.",
-    ja: "フラッシュのチップが一度に読み書きするセルのまとまりで、いまのチップでは約16 KBです。「RAMのしくみ」で出てきた仮想メモリのページとは別のものです。",
+    en: "The bits that a flash chip reads or writes at one time, about 16 KB in today's chips. It is not the page of virtual memory from the RAM part.",
+    ja: "フラッシュのチップが一度に読み書きするビットのまとまりで、いまのチップでは約16 KBです。「RAMのしくみ」で出てきた仮想メモリのページとは別のものです。",
   },
   microsecond: {
     en: "Short for microsecond, a millionth of a second. One µs is 1,000 ns.",

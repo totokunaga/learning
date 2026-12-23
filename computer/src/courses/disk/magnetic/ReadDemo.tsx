@@ -75,8 +75,8 @@ export function ReadDemo({ written }: { written: readonly Bit[] }) {
       <p className="mag-status" aria-live="polite">
         {done
           ? t({
-              en: `Read ${bits.join("")}. A pulse means 1 and no pulse means 0, so these are the bits that were written.`,
-              ja: `${bits.join("")} と読み取りました。パルスがあれば1、なければ0なので、書き込んだビットと同じです。`,
+              en: `Read ${bits.join("")}. A pulse up or down means 1, and no pulse means 0, so these are the bits that were written.`,
+              ja: `${bits.join("")} と読み取りました。上向きでも下向きでも、パルスがあれば1、なければ0なので、書き込んだビットと同じです。`,
             })
           : headX === null
             ? t({ en: "Press the button to send the read head along the track.", ja: "ボタンを押して、読み出しヘッドをトラックに沿って動かしましょう。" })

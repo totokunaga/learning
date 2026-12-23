@@ -111,16 +111,16 @@ export default function FtlLesson() {
             <>
               Those copies are writes the computer never asked for. The amount written to flash divided by the amount
               the computer asked to write is the <strong>write amplification</strong>. A value of 2 means every byte
-              the computer saves is written to flash twice. SSDs keep some spare flash that the computer can't see.
-              With more spare flash, the block that garbage collection picks holds fewer valid pages, so there is less
-              to copy.
+              the computer saves is written to flash twice. SSDs keep a <strong>spare area</strong> of flash that the
+              computer can't see. With a bigger spare area, each block waits longer before garbage collection picks
+              it. By then, more of its pages have gone invalid, so there are fewer valid pages to copy.
             </>
           }
           ja={
             <>
               この写す作業は、コンピュータが頼んでいない書き込みです。フラッシュへの書き込みの量を、コンピュータからの書き込みの量で割ったものを
               <strong>書き込み増幅</strong>
-              といいます。2なら、コンピュータが保存した1バイトが、フラッシュには2回書かれるということです。SSDは、コンピュータからは見えない予備のフラッシュを持っています。予備が多いほど、ガベージコレクションが選ぶブロックに残っている有効なページは少なくなり、写す量が減ります。
+              といいます。2なら、コンピュータが保存した1バイトが、フラッシュには2回書かれるということです。SSDは、コンピュータからは見えない<strong>予備の領域</strong>をフラッシュの中に持っています。予備の領域が大きいほど、それぞれのブロックは、ガベージコレクションに選ばれるまで長く待ちます。そのあいだに無効なページが増えるので、写す有効なページは少なくなります。
             </>
           }
         />
@@ -128,8 +128,8 @@ export default function FtlLesson() {
       <Stage
         title={{ en: "Garbage collection at work", ja: "ガベージコレクションのようす" }}
         hint={{
-          en: "Press Keep writing and watch the counters. A gold outline marks the block that garbage collection picked.",
-          ja: "「書き続ける」を押して、数字の変化を見てみましょう。金色の枠は、ガベージコレクションが選んだブロックです。",
+          en: "Press Keep writing. Write amplification stays at ×1.00 until garbage collection copies its first page, then rises. A gold outline marks the block that garbage collection picked.",
+          ja: "「書き続ける」を押しましょう。書き込み増幅は、ガベージコレクションが最初のページを写すまでは×1.00ですが、そのあと上がっていきます。金色の枠は、ガベージコレクションが選んだブロックです。",
         }}
       >
         <GcSim />

@@ -47,7 +47,7 @@ export function Ladder() {
       <div className="sp-ladder">
         <span className="sp-ladder-head" />
         <span className="sp-ladder-head">
-          <T en="One scattered read" ja="1回の読み出し" />
+          <T en="One scattered read" ja="ばらばらの読み出し1回" />
         </span>
         <span className="sp-ladder-head">
           <T en="If RAM took 1 second" ja="RAMが1秒だとしたら" />

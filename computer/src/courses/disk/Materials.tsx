@@ -92,8 +92,8 @@ export default function MaterialsLesson() {
       <Stage
         title={{ en: "An HDD with its lid off", ja: "ふたを外したHDD" }}
         hint={{
-          en: "Drag to turn the drive and pinch to zoom. Point at a part to see what it is made of and what it does. Click it to fade the other parts, and click it again to bring them back. The slider is drawn larger than life so you can point at it.",
-          ja: "ドラッグで回し、ピンチで拡大できます。部品にポインタを重ねると、何でできていて何をするのかが出ます。クリックするとほかの部品がうすくなり、もう一度クリックすると元にもどります。スライダは指しやすいように実物より大きくかいています。",
+          en: "Drag to turn the drive and pinch to zoom. Point at a part, or pick it from the buttons above the model, to see what it is made of and what it does. Click it to fade the other parts, and click it again to bring them back. The slider is drawn larger than life so you can point at it.",
+          ja: "ドラッグで回し、ピンチで拡大できます。部品にポインタを重ねるか、モデルの上のボタンで選ぶと、何でできていて何をするのかが出ます。クリックするとほかの部品がうすくなり、もう一度クリックすると元にもどります。スライダは指しやすいように実物より大きくかいています。",
         }}
       >
         <Loading3D>
@@ -165,15 +165,16 @@ export default function MaterialsLesson() {
         <T
           en={
             <>
-              Both drives keep data with the power off, but for different physical reasons. An HDD uses magnetism, so it
-              needs moving parts to bring a head to the right spot on the platter. An SSD uses electric charge, so it can
-              reach any cell through wires. The moving parts make an HDD slower than an SSD and easier to damage with a
-              bump.
+              Both drives keep data with the power off, but for different physical reasons. An HDD stores bits as
+              magnetism in the film on its platters. Its head can sense only the bits right under it, so the drive
+              needs moving parts to bring the head to the right spot. An SSD stores bits as electric charge in cells.
+              Wires run to every cell, so it can reach any cell without moving anything. The moving parts make an HDD
+              slower than an SSD and easier to damage with a bump.
             </>
           }
           ja={
             <>
-              どちらのドライブも電源なしでデータを持ち続けますが、その物理的なしくみはちがいます。HDDは磁気を使うので、プラッタの目的の場所までヘッドを運ぶ、動く部品が必要です。SSDは電気の電荷を使うので、配線を通してどのセルにも届きます。動く部品があるので、HDDはSSDより遅く、衝撃でこわれやすいのです。
+              どちらのドライブも電源なしでデータを持ち続けますが、その物理的なしくみはちがいます。HDDは、プラッタの膜の磁気としてビットを記録します。ヘッドが感じとれるのは、真下にあるビットだけです。そのため、目的の場所までヘッドを運ぶ、動く部品が必要です。SSDは、セルの中の電荷としてビットを記録します。どのセルにも配線がつながっているので、何も動かさずにどのセルにも届きます。動く部品があるので、HDDはSSDより遅く、衝撃でこわれやすいのです。
             </>
           }
         />

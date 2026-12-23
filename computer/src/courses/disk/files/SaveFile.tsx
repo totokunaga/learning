@@ -11,7 +11,7 @@ const START: Fs = (() => {
 
 const FILES = [
   { name: "cat.jpg", blocks: 3 },
-  { name: "song.mp3", blocks: 4 },
+  { name: "song.mp3", blocks: 2 },
   { name: "essay.doc", blocks: 2 },
 ] as const;
 

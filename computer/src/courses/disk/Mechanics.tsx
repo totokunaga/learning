@@ -121,7 +121,7 @@ export default function MechanicsLesson() {
           ja={
             <>
               ヘッドがトラックの上に来ても、目的のセクタはトラックのどこにあるかわかりません。すぐに来ることもあれば、ちょうど通りすぎたところで、ほぼ1回転待つこともあります。平均すると、待つのは半回転です。パソコン用のドライブの多くは
-              5400 <Term def={GLOSSARY.rpm}>RPM</Term> か 7200 RPM で回り、速いサーバー用のドライブは 15000 RPM で回るものもあります。
+              5400 <Term def={GLOSSARY.rpm}>RPM</Term> か 7200 RPM で回り、速いサーバー用のドライブには、15000 RPM で回るものもあります。
             </>
           }
         />
@@ -129,8 +129,8 @@ export default function MechanicsLesson() {
       <Stage
         title={{ en: "Average rotational latency", ja: "平均の回転待ち時間" }}
         hint={{
-          en: "Pick a speed, then read some random sectors. Read 50 at once to see where the average settles. Real sectors are much smaller than these.",
-          ja: "回転数を選んでから、ランダムなセクタをいくつか読みましょう。一度に50個読むと、平均がどこに落ち着くかがわかります。本物のセクタは、図よりずっと小さいです。",
+          en: "Pick a speed, then read some random sectors. Press Read 50 more at once to see where the average settles. Real sectors are much smaller than these.",
+          ja: "回転数を選んでから、ランダムなセクタをいくつか読みましょう。「さらに50個を一度に読む」を押すと、平均がどこに落ち着くかがわかります。本物のセクタは、図よりずっと小さいです。",
         }}
       >
         <RpmDemo />

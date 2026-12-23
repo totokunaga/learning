@@ -56,8 +56,8 @@ const ROWS: readonly { label: Bi; value: Record<InterfaceId, Bi | string> }[] = 
   {
     label: { en: "Link", ja: "接続" },
     value: {
-      sata: { en: "one cable, 6 Gb/s", ja: "ケーブル1本、6 Gb/s" },
-      nvme: { en: "PCIe 4.0, 4 lanes of 16 GT/s", ja: "PCIe 4.0、16 GT/s のレーン4本" },
+      sata: { en: "one cable", ja: "ケーブル1本" },
+      nvme: { en: "PCIe 4.0, 4 lanes", ja: "PCIe 4.0、レーン4本" },
     },
   },
   {

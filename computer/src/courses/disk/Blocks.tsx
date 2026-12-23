@@ -51,15 +51,16 @@ export default function BlocksLesson() {
         <T
           en={
             <>
-              The controller inside the drive turns each LBA into a physical location. An HDD uses arithmetic. It
-              usually starts at the outer edge of the platter and counts sectors inward, one track at a time. Outer
-              tracks are longer, so they hold more sectors. An SSD looks the number up in the mapping table of its flash
+              The controller inside the drive turns each LBA into a physical location. An HDD uses arithmetic. In the
+              simple picture below, it starts at the outer edge of one platter surface and counts sectors inward, one
+              track at a time. Real drives also switch between platter surfaces. Outer tracks are longer, so they hold
+              more sectors. An SSD looks the number up in the mapping table of its flash
               translation layer.
             </>
           }
           ja={
             <>
-              ドライブの中のコントローラが、それぞれのLBAを物理的な場所に変えます。HDDは計算で求めます。ふつうはプラッタのいちばん外側から始めて、トラックを1本ずつ内側へ、セクタを数えていきます。外側のトラックほど長いので、たくさんのセクタが入ります。SSDは、フラッシュ変換層の対応表で番号を調べます。
+              ドライブの中のコントローラが、それぞれのLBAを物理的な場所に変えます。HDDは計算で求めます。下の図では簡単にして、プラッタの1つの面のいちばん外側から始め、トラックを1本ずつ内側へ、セクタを数えていきます。本物のドライブは、プラッタの面も切りかえながら数えます。外側のトラックほど長いので、たくさんのセクタが入ります。SSDは、フラッシュ変換層の対応表で番号を調べます。
             </>
           }
         />

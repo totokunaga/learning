@@ -3,7 +3,7 @@ import { useAnimationFrame } from "motion/react";
 import { Scene3D, useStill } from "../../../components/Scene3D";
 import type { View } from "../../../components/sceneModel";
 import { T, useT, type Bi } from "../../../i18n";
-import { accessTime, headAt, platterDegAt, SECTORS, sectorSpanDeg, snapshot, totalMs, type Access, type Phase, type Request } from "./disk";
+import { accessTime, headAt, platterDegAt, SECTORS, sectorSpanDeg, snapshot, totalMs, TRACKS, type Access, type Phase, type Request } from "./disk";
 import { buildSeek, sectorOf } from "./seekScene";
 import { fmtMs, SLOW } from "./time";
 
@@ -12,8 +12,13 @@ const mod360 = (d: number) => ((d % 360) + 360) % 360;
 
 type Read = { readonly req: Request; readonly access: Access; readonly startMs: number };
 
+/** The number a student sees for a track. Track 0 is the outermost, as in the lesson on block addresses. */
+const trackNo = (track: number) => TRACKS - 1 - track;
+/** Track indexes from the outer edge inward, the order the track picker lists them. */
+const OUTER_FIRST = Array.from({ length: TRACKS }, (_, i) => TRACKS - 1 - i);
+
 const PHASE_TEXT: Record<Phase, (track: number) => Bi> = {
-  seek: (track) => ({ en: `Seeking. The arm swings to track ${track + 1}.`, ja: `シーク中です。アームがトラック${track + 1}へ振れています。` }),
+  seek: (track) => ({ en: `Seeking. The arm swings to track ${trackNo(track)}.`, ja: `シーク中です。アームがトラック${trackNo(track)}へ振れています。` }),
   rotate: () => ({ en: "Waiting. The head is on the track, and the sector is still coming around.", ja: "回転待ちです。ヘッドはトラックの上にあり、セクタが回ってくるのを待っています。" }),
   transfer: () => ({ en: "Reading the 4 KB sector as it passes under the head.", ja: "ヘッドの下を通る 4 KB のセクタを読んでいます。" }),
   done: () => ({ en: "Done. Pick another sector.", ja: "読み終わりました。別のセクタを選んでみましょう。" }),
@@ -87,9 +92,9 @@ export function SeekDemo() {
         <label className="mech-select">
           <T en="Track" ja="トラック" />
           <select value={choice.track} onChange={(e) => setChoice((c) => ({ track: Number(e.target.value), sector: Math.min(c.sector, SECTORS[Number(e.target.value)]! - 1) }))}>
-            {SECTORS.map((_, tr) => (
+            {OUTER_FIRST.map((tr) => (
               <option key={tr} value={tr}>
-                {tr === 0 ? t({ en: "1, innermost", ja: "1（いちばん内側）" }) : tr === SECTORS.length - 1 ? t({ en: `${tr + 1}, outermost`, ja: `${tr + 1}（いちばん外側）` }) : tr + 1}
+                {tr === TRACKS - 1 ? t({ en: "0, outermost", ja: "0（いちばん外側）" }) : tr === 0 ? t({ en: `${trackNo(tr)}, innermost`, ja: `${trackNo(tr)}（いちばん内側）` }) : trackNo(tr)}
               </option>
             ))}
           </select>
@@ -99,7 +104,7 @@ export function SeekDemo() {
           <select value={choice.sector} onChange={(e) => setChoice((c) => ({ ...c, sector: Number(e.target.value) }))}>
             {Array.from({ length: SECTORS[choice.track]! }, (_, k) => (
               <option key={k} value={k}>
-                {k + 1}
+                {k}
               </option>
             ))}
           </select>
