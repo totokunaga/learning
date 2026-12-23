@@ -199,16 +199,16 @@ function IngotScene() {
         transition={{ duration: 0.8, repeat: Infinity, ease: "linear" }}
       />
       <Label x={470} y={24} anchor="start" color="var(--text)">
-        <T en="pulled up slowly," ja="ゆっくり回しながら" />
+        <T en="pulled up slowly" ja="ゆっくり回しながら" />
       </Label>
       <Label x={470} y={42} anchor="start" color="var(--text)">
-        <T en="spinning" ja="引き上げる" />
+        <T en="while spinning" ja="引き上げる" />
       </Label>
       <Label x={470} y={118} anchor="start" color="var(--text)">
-        <T en="ingot: one flawless" ja="インゴット：傷のない" />
+        <T en="ingot: one flawless" ja="インゴット：欠陥のない" />
       </Label>
       <Label x={470} y={136} anchor="start" color="var(--text)">
-        <T en="crystal, 30 cm wide" ja="1つの結晶、直径30 cm" />
+        <T en="crystal, 30 cm across" ja="1つの結晶、直径30 cm" />
       </Label>
       <Label x={470} y={236} anchor="start">
         <T en="molten silicon" ja="溶けたシリコン" />
@@ -360,7 +360,7 @@ function PrintScene() {
             <T en="Real chips use" ja="本物のチップでは" />
           </Label>
           <Label x={490} y={188} anchor="start">
-            <T en="dozens of masks." ja="マスクを数十枚使う" />
+            <T en="dozens of masks." ja="マスクを数十枚使う。" />
           </Label>
         </>
       )}
@@ -475,7 +475,7 @@ const PIN_STEPS = Array.from({ length: 9 }, (_, i) => i * 20);
 const PACKAGE_NOTES: readonly Bi[] = [
   { en: "die placed on a package", ja: "ダイをパッケージに載せる" },
   { en: "metal lid spreads heat", ja: "金属のふたで熱を逃がす" },
-  { en: "pins connect to the board", ja: "ピンで基板とつなぐ" },
+  { en: "pins connect to the board", ja: "ピンで回路基板とつなぐ" },
 ];
 
 function PackageScene() {
@@ -531,7 +531,7 @@ const FAB_STEPS: readonly FabStep[] = [
     id: "sand",
     label: { en: "Sand", ja: "砂" },
     text: {
-      en: "It starts with sand. Quartz sand is silicon dioxide (SiO₂), silicon atoms bonded to oxygen atoms. Silicon is the second most common element in Earth's crust, so we won't run out.",
+      en: "It starts with sand. Quartz sand is silicon dioxide (SiO₂), made of silicon atoms bonded to oxygen atoms. Silicon is the second most common element in Earth's crust, so we won't run out.",
       ja: "始まりは砂です。石英の砂は二酸化ケイ素（SiO₂）、つまりシリコン原子に酸素原子が結びついたものです。シリコンは地球の地殻で2番目に多い元素なので、なくなる心配はありません。",
     },
     photo: "quartz-sand",
@@ -542,7 +542,7 @@ const FAB_STEPS: readonly FabStep[] = [
     label: { en: "Purify", ja: "精製" },
     text: {
       en: "The sand is melted and chemically cleaned until it is 99.9999999% pure silicon. That leaves about one stray atom in every billion.",
-      ja: "砂を溶かし、化学的にきれいにして、純度99.9999999%のシリコンにします。混じり物の原子は、10億個に約1個しか残りません。",
+      ja: "砂を溶かし、化学的に不純物を取り除いて、純度99.9999999%のシリコンにします。混じり物の原子は、10億個に約1個しか残りません。",
     },
     photo: "purified-silicon",
     Scene: PurifyScene,
@@ -551,8 +551,8 @@ const FAB_STEPS: readonly FabStep[] = [
     id: "ingot",
     label: { en: "Grow", ja: "結晶を育てる" },
     text: {
-      en: "A small seed crystal dips into the molten silicon and is pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern, and the crystal grows into one giant, flawless cylinder called an ingot.",
-      ja: "小さな種結晶を溶けたシリコンに浸し、回転させながらゆっくり引き上げます。溶けたシリコンの原子が同じ並び方で次々にくっつき、結晶は傷ひとつない巨大な円柱に育ちます。これをインゴットと呼びます。",
+      en: "A small seed crystal is dipped into the molten silicon, then pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern as the seed, and the crystal grows into one giant, flawless cylinder called an ingot.",
+      ja: "小さな種結晶を溶けたシリコンに浸し、回転させながらゆっくり引き上げます。溶けたシリコンの原子が種結晶と同じ並び方で次々にくっつき、結晶は欠陥のない巨大な円柱に育ちます。これをインゴットと呼びます。",
     },
     photo: "silicon-ingot",
     Scene: IngotScene,
@@ -571,7 +571,7 @@ const FAB_STEPS: readonly FabStep[] = [
     id: "print",
     label: { en: "Print", ja: "焼き付ける" },
     text: {
-      en: "Photolithography means printing with light. Light shines through a mask, a stencil of one layer of the circuit, onto a light-sensitive coating. The lit areas are etched away or filled with new material. The next layer starts with a new coating and a new mask.",
+      en: "Photolithography means printing with light. A mask is a stencil of one layer of the circuit. Light shines through the mask onto a light-sensitive coating on the wafer. The lit areas are etched away or filled with new material. The next layer starts with a new coating and a new mask.",
       ja: "フォトリソグラフィとは、光で印刷することです。回路1層分の形にくり抜いた型紙を「マスク」といいます。マスクに光を通して、光に反応する膜を塗ったウェハに当てます。光が当たった部分は削り取られるか、新しい材料で埋められます。次の層は、新しい膜と新しいマスクで同じことをくり返します。",
     },
     photo: "photomask",
@@ -591,7 +591,7 @@ const FAB_STEPS: readonly FabStep[] = [
     id: "package",
     label: { en: "Package", ja: "パッケージ" },
     text: {
-      en: "Each die is tested and sealed in a package with metal contacts so it can connect to a circuit board. That is the chip inside your laptop.",
+      en: "Each die is tested and sealed in a package with metal contacts so it can connect to a circuit board. The result is the chip inside your laptop.",
       ja: "ダイを1つずつ検査し、金属の端子がついたパッケージに封じこめて、回路基板につなげるようにします。これが、ノートパソコンの中に入っているチップです。",
     },
     photo: "cpu-delidded",

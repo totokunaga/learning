@@ -76,8 +76,8 @@ const CIRCUITS: readonly Circuit[] = [
     wiring: { en: "Shortcut", ja: "近道" },
     gate: "NOT",
     explain: {
-      en: "Here the switch is a shortcut around the lamp. Turn A on and the current flows through the switch instead of the lamp. When the input is on, the lamp is off. That is NOT.",
-      ja: "ここではスイッチがランプを迂回する近道になっています。AをONにすると、電流はランプではなくスイッチのほうを流れます。入力がONだとランプは消えます。これがNOTです。",
+      en: "Here the switch is a shortcut around the lamp. Turn A on and the current flows through the switch instead of the lamp. So when A is on, the lamp is off, and when A is off, the lamp is on. That is NOT.",
+      ja: "ここでは、スイッチがランプをよけて通る近道になっています。AをONにすると、電流はランプではなくスイッチのほうを流れます。つまり、AがONならランプは消え、AがOFFならランプはつきます。これがNOTです。",
     },
     segments: [
       { d: "M50 100 V40 H120", live: always },

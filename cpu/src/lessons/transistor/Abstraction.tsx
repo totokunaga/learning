@@ -98,8 +98,8 @@ const VIEWS: readonly View[] = [
     id: "symbol",
     label: { en: "2. Circuit symbol", ja: "2. 回路記号" },
     caption: {
-      en: "This is how engineers draw it. The gate is a plate, and the gap between the plate and the channel is the oxide layer.",
-      ja: "エンジニアはこう描きます。ゲートは1枚の板で表し、板とチャネルの間のすき間が酸化膜の層です。",
+      en: "This is how engineers draw it. The gate is drawn as a plate, and the gap between the plate and the channel stands for the oxide layer.",
+      ja: "エンジニアはこう描きます。ゲートは1枚の板で表し、板とチャネルの間のすき間が酸化膜の層を表します。",
     },
     Device: SymbolDevice,
   },
@@ -107,7 +107,7 @@ const VIEWS: readonly View[] = [
     id: "switch",
     label: { en: "3. Just a switch", ja: "3. ただのスイッチ" },
     caption: {
-      en: "This is what it does. Gate 1 closes the switch and current flows. Gate 0 opens it and current stops.",
+      en: "This is what it does. A 1 on the gate closes the switch, and current flows. A 0 opens it, and current stops.",
       ja: "これがトランジスタのしていることです。ゲートが1ならスイッチが閉じて、電流が流れます。ゲートが0ならスイッチが開いて、電流が止まります。",
     },
     Device: SwitchDevice,
@@ -193,7 +193,7 @@ export function Abstraction() {
       </AnimatePresence>
       <div className="controls">
         <BitSwitch value={gate} onToggle={() => setGate((g) => !g)} label={t({ en: "gate", ja: "ゲート" })} />
-        <span className={gate ? "tr-badge on" : "tr-badge"}>{gate ? <T en="Current flows from source to drain" ja="ソースからドレインへ電流が流れる" /> : <T en="No current" ja="電流は流れない" />}</span>
+        <span className={gate ? "tr-badge on" : "tr-badge"}>{gate ? <T en="Electrons flow from source to drain" ja="ソースからドレインへ電子が流れる" /> : <T en="No current" ja="電流は流れない" />}</span>
         <button type="button" className="btn" onClick={() => setIndex((index + 1) % VIEWS.length)}>
           {index < VIEWS.length - 1 ? <T en="Simplify →" ja="もっと簡単に →" /> : <T en="Back to the atoms ↺" ja="原子の図に戻る ↺" />}
         </button>

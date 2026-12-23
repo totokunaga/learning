@@ -165,8 +165,8 @@ export const MATERIALS: { readonly [K in MaterialId]: K extends SemiconductorId 
       {
         tone: "pro",
         text: {
-          en: "It is cheap and plentiful. It makes up about 28% of Earth's crust, and it comes from sand.",
-          ja: "安くてたくさんあります。地殻の重さの約28%をしめ、砂から取り出せます。",
+          en: "It is cheap and plentiful. It makes up about 28% of Earth's crust by mass, and it comes from sand.",
+          ja: "安くてたくさんあります。地殻の重さの約28%を占め、砂から取り出せます。",
         },
       },
       {

@@ -80,8 +80,8 @@ export default function PipelineLesson() {
     <MotionConfig reducedMotion="user">
       <p>
         <T
-          en="In the last lesson, our toy CPU finished each instruction before it fetched the next. That wastes hardware. While the ALU is busy executing, the parts that fetch and decode sit idle. Real CPUs use a trick you already know from doing laundry."
-          ja="前のレッスンのおもちゃのCPUは、1つの命令を最後まで終えてから、次の命令をフェッチしていました。これではハードウェアにむだが出ます。ALUが実行で忙しい間、フェッチやデコードをする部品は何もせずに待っています。本物のCPUは、洗濯でおなじみの工夫を使っています。"
+          en="In the last lesson, our toy CPU finished each instruction before it fetched the next. That leaves most of the hardware idle. While the ALU is busy executing, the parts that fetch and decode have nothing to do. Real CPUs use a trick you already know from doing laundry."
+          ja="前のレッスンのおもちゃのCPUは、1つの命令を最後まで終えてから、次の命令をフェッチしていました。これでは、ハードウェアの大半が遊んでしまいます。ALUが実行で忙しい間、フェッチやデコードを受け持つ部品には、やることがありません。本物のCPUは、洗濯でおなじみの工夫を使っています。"
         />
       </p>
 
@@ -94,14 +94,14 @@ export default function PipelineLesson() {
             en={
               <>
                 Each load still spends 3 hours going from dirty to folded. Pipelining doesn't make one load faster. It
-                makes the whole pile finish sooner, because every machine stays busy. Engineers call the time for one
-                item its <b>latency</b>, and the number of items finished per hour the <b>throughput</b>. Pipelining
-                raises throughput.
+                makes the whole pile finish sooner, because washing, drying and folding all go on at the same time.
+                Engineers call the time for one item its <b>latency</b>, and the number of items finished per hour
+                the <b>throughput</b>. Pipelining raises throughput.
               </>
             }
             ja={
               <>
-                1回分の洗濯物が、汚れた状態からたたみ終わるまでにかかる時間は、やはり3時間です。パイプラインは、1回分を速くするわけではありません。どの機械も休まず動くので、洗濯物の山全体が早く片づきます。1つにかかる時間を<b>レイテンシ</b>、1時間あたりに仕上がる数を<b>スループット</b>と呼びます。パイプラインが上げるのはスループットです。
+                1回分の洗濯物が、汚れた状態からたたみ終わるまでにかかる時間は、やはり3時間です。パイプライン処理は、1回分を速くするわけではありません。洗う・乾かす・たたむが同時に進むので、洗濯物の山全体が早く片づくのです。1つを仕上げるのにかかる時間を<b>レイテンシ</b>、1時間あたりに仕上がる数を<b>スループット</b>と呼びます。パイプライン処理で上がるのは、スループットです。
               </>
             }
           />
@@ -113,8 +113,8 @@ export default function PipelineLesson() {
       </h2>
       <p>
         <T
-          en="A CPU splits each instruction into stages, just like washing, drying and folding. Ours has four:"
-          ja="CPUは、洗う・乾かす・たたむと同じように、1つの命令をいくつかのステージに分けます。私たちのCPUのステージは4つです。"
+          en="A CPU splits the work of each instruction into stages, just like washing, drying and folding. The CPU in this lesson has four:"
+          ja="CPUは、洗う・乾かす・たたむと同じように、1つの命令の処理をいくつかのステージに分けます。このレッスンのCPUには、ステージが4つあります。"
         />
       </p>
       <ul>
@@ -154,8 +154,8 @@ export default function PipelineLesson() {
       </ul>
       <p>
         <T
-          en="Each stage is separate hardware, so up to four different instructions can be inside the pipeline at once, one per stage. The grid below shows every clock cycle. Each row is an instruction, and each column is one tick of the clock."
-          ja="ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。下の表はクロックのサイクルを1つずつ示しています。各行が1つの命令、各列がクロックの1ティックです。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write）の頭文字です。"
+          en="Each stage has its own hardware, so up to four different instructions can be inside the pipeline at once, one per stage. In the grid below, each row is one instruction and each column is one clock cycle."
+          ja="ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。下の表では、各行が1つの命令、各列がクロックの1サイクルです。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write）の頭文字です。"
         />
       </p>
 
@@ -169,15 +169,16 @@ export default function PipelineLesson() {
         <T
           en={
             <>
-              A pipeline stays full only when instructions don't depend on each other. If an instruction needs a result
-              that an earlier one hasn't written yet, it has to wait. Try <b>Data hazard</b> above. Each ⏸ cell is an
-              instruction waiting for a result. The empty slot that moves down the pipeline behind it is called a{" "}
-              <b>bubble</b>, or a <b>stall</b>.
+              A pipeline stays full only while every instruction gets its inputs in time. If an instruction needs a
+              result that an earlier one hasn't written yet, it has to wait. Anything that blocks the flow of a pipeline
+              like this is called a <b>hazard</b>. Try <b>Data hazard</b> above. Each ⏸ cell is an instruction waiting
+              for a result. The empty slot that moves down the pipeline ahead of it is called a <b>bubble</b>, or a{" "}
+              <b>stall</b>.
             </>
           }
           ja={
             <>
-              パイプラインがいっぱいのまま進めるのは、命令どうしが互いの結果を待つ必要がないときだけです。前の命令がまだ書き込んでいない結果を必要とする命令は、待つしかありません。上の<b>データハザード</b>を試してみましょう。ハザードとは、パイプラインの流れをじゃまするもののことです。⏸のマスは、結果を待っている命令です。その後ろからパイプラインを流れていく空きの枠を<b>バブル</b>、または<b>ストール</b>と呼びます。
+              パイプラインがいっぱいのまま進めるのは、どの命令も、使う値が間に合っているときだけです。前の命令がまだ書き込んでいない結果を必要とする命令は、待つしかありません。このように、パイプラインの流れをじゃまするものを<b>ハザード</b>と呼びます。上の<b>データハザード</b>を試してみましょう。⏸のマスは、結果を待っている命令です。このとき、待っている命令より先のステージには空きの枠ができて、パイプラインを流れていきます。この空きの枠を<b>バブル</b>、または<b>ストール</b>と呼びます。
             </>
           }
         />
@@ -203,14 +204,14 @@ export default function PipelineLesson() {
           <T
             en={
               <>
-                Modern CPUs have pipelines 15 to 20 stages deep. Instead of waiting at every jump, they <i>guess</i>{" "}
+                Modern CPUs have pipelines 15 to 20 stages deep. Instead of waiting at each jump, they <i>guess</i>{" "}
                 where it will go. This is called <b>branch prediction</b>, and the guess is right well over 90% of the
                 time. When the guess is wrong, the CPU throws away the half-done work and refills the pipeline.
               </>
             }
             ja={
               <>
-                最近のCPUのパイプラインは15〜20段もあります。ジャンプのたびに待つかわりに、どこへ飛ぶかを「予想」します。これを<b>分岐予測</b>と呼び、予想は90%をはるかに超える割合で当たります。外れたときは、途中まで進めた作業を捨てて、パイプラインを詰め直します。
+                最近のCPUのパイプラインは15〜20段もあります。そこでCPUは、ジャンプのたびに待つかわりに、どこへ飛ぶかを「予想」します。これを<b>分岐予測</b>と呼び、予想が当たる割合は90%をはるかに超えます。予想が外れたときは、途中まで進めた作業を捨てて、パイプラインを詰め直します。
               </>
             }
           />
@@ -227,7 +228,7 @@ export default function PipelineLesson() {
             }
             ja={
               <>
-                1つの命令が始まってから終わるまでには、やはり4サイクルかかります。パイプラインがいっぱいになったら、<b>完了</b>の箱を見てください。新しい命令はどれくらいの間隔でやって来るでしょう？
+                1つの命令が始まってから終わるまでには、やはり4サイクルかかります。パイプラインがいっぱいになったら、<b>完了</b>の箱を見てください。新しい命令は、どれくらいの間隔で届くでしょう？
               </>
             }
           />
@@ -277,8 +278,8 @@ function LaundryStage() {
     <Stage
       title={{ en: "Laundry day", ja: "洗濯の日" }}
       hint={{
-        en: "Switch between the two modes and press Play. Both use the same machines and the same loads. Only the order changes.",
-        ja: "2つのモードを切り替えて「再生」を押しましょう。どちらも同じ機械で、同じ洗濯物を洗います。違うのは順番だけです。",
+        en: "Pick a mode and press Play, then try the other one. Both modes wash, dry and fold the same four loads. Only the schedule changes.",
+        ja: "モードを選んで「再生」を押し、もう一方のモードでも試しましょう。どちらも同じ4回分の洗濯物を、洗って、乾かして、たたみます。違うのは作業の進め方だけです。",
       }}
     >
       <div className="controls" style={{ marginTop: 0 }}>
@@ -347,7 +348,7 @@ function InstructionStage() {
       title={{ en: "A 4-stage pipeline", ja: "4段のパイプライン" }}
       hint={{
         en: "Try each program in both modes. In Data hazard, look for the ⏸ cells.",
-        ja: "どのプログラムも、両方のモードで試してみましょう。「データハザード」では⏸のマスを探してみましょう。",
+        ja: "3つのプログラムを、それぞれ両方のモードで試しましょう。「データハザード」では、⏸のマスを探してください。",
       }}
     >
       <div className="controls" style={{ marginTop: 0 }}>
@@ -426,7 +427,7 @@ function hazardNote(jobs: readonly CpuJob[], tl: Timeline, ideal: number): Bi {
     const source = jobs[needs]!.label;
     return {
       en: `${job.label} (${job.detail.en}) needs the result of ${source}, which isn't written until the end of cycle ${writtenAt}. So it waits. Stalls cost ${lost} extra cycle${lost === 1 ? "" : "s"}.`,
-      ja: `${job.label}（${job.detail.ja}）は${source}の結果を使いますが、その結果が書き込まれるのはサイクル${writtenAt}の終わりです。そのため、${job.label}は待ちます。ストールのせいで、余分に${lost}サイクルかかります。`,
+      ja: `${job.label}（${job.detail.ja}）は${source}の結果を必要としますが、その結果が書き込まれるのはサイクル${writtenAt}の終わりです。そのため、${job.label}は待ちます。ストールによって、全体で${lost}サイクル余分にかかります。`,
     };
   }
   const br = jobs[jobs.findIndex((j) => j.branch)]?.label;

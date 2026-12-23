@@ -10,7 +10,7 @@ export const photos = [
     },
     caption: {
       en: "A real CPU, the Intel Core i7-6700K from 2015. The metal lid covers the silicon chip and carries its heat to the cooler.",
-      ja: "本物のCPU、2015年のIntel Core i7-6700Kです。金属のふたがシリコンのチップを覆い、その熱をクーラーへ逃がします。",
+      ja: "本物のCPUである、2015年のIntel Core i7-6700Kです。金属のふたがシリコンのチップを覆い、チップの熱をクーラーへ伝えます。",
     },
   },
   {
@@ -57,8 +57,8 @@ export const photos = [
       ja: "帽子をかぶった作業員たちが腰の高さのレールに沿って並び、それぞれ丸い金属の部品を組み立てている白黒写真",
     },
     caption: {
-      en: "A Ford factory line in 1913. Each worker does one step and slides the part to the next worker. Every station stays busy, like the washer, dryer and folder.",
-      ja: "1913年のフォードの工場の組み立てラインです。作業員は1つの工程だけをして、部品を次の人へ送ります。洗濯機、乾燥機、たたむ係と同じように、どの持ち場も休みなく作業を続けます。",
+      en: "A Ford assembly line in 1913. Each worker does one step and slides the part to the next worker. Every station stays busy, like the wash, dry, and fold stations in the laundry demo.",
+      ja: "1913年のフォードの工場の組み立てラインです。作業員は1つの工程だけをして、部品を次の人へ送ります。洗濯の例の「洗う」「乾かす」「たたむ」と同じように、どの持ち場も休みなく作業を続けます。",
     },
   },
   {
@@ -70,7 +70,7 @@ export const photos = [
     },
     caption: {
       en: "An Intel 486 CPU with its lid off, so you can see the silicon chip in the middle. The 486 has a 5-stage pipeline, one stage more than ours. It can finish a simple instruction on every clock tick.",
-      ja: "ふたを外したIntel 486のCPUで、中央にシリコンのチップが見えます。486のパイプラインは5段で、私たちのものより1段多いです。簡単な命令なら、クロックが1回ティックするごとに1つ完了できます。",
+      ja: "ふたを外したIntel 486のCPUで、中央にシリコンのチップが見えます。486のパイプラインは5段で、私たちのパイプラインより1段多くなっています。簡単な命令なら、クロックが1回ティックするごとに1つ完了できます。",
     },
   },
   {
@@ -106,7 +106,7 @@ export const photos = [
     },
     caption: {
       en: "The Frontier supercomputer at Oak Ridge National Laboratory. Its cabinets hold more than 9,000 CPUs with 64 cores each. One big program can split its work across all of them.",
-      ja: "オークリッジ国立研究所のスーパーコンピュータFrontierです。キャビネットには64コアのCPUが9,000個以上入っています。1つの大きなプログラムが、仕事をそのすべてに分けて動かせます。",
+      ja: "オークリッジ国立研究所のスーパーコンピュータFrontierです。キャビネットには64コアのCPUが9,000個以上入っています。1つの大きなプログラムの仕事を、そのすべてに分けて実行できます。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];

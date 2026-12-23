@@ -1,0 +1,17 @@
+.mem-tabs { margin: 0 0 12px; }
+.mem-status { margin: 12px 0 0; min-height: 3.2em; }
+.mem-legend { margin: 6px 0 0; color: var(--muted); font-size: .85rem; }
+.mem-scope { margin-top: 14px; }
+
+.mem-counters { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.mem-counter { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.mem-counter-title { font-weight: 700; margin-bottom: 4px; }
+.mem-counter svg { margin-inline: auto; }
+.mem-hold { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; min-width: 15em; }
+
+.mem-reg-bit { cursor: pointer; outline: none; }
+.mem-reg-focus { opacity: 0; }
+.mem-reg-bit:focus-visible .mem-reg-focus { opacity: 1; }
+.mem-reg-readout { display: grid; grid-template-columns: auto auto auto; justify-content: start; gap: 4px 12px; margin-top: 10px; font-family: var(--mono); color: var(--muted); }
+.mem-reg-readout > span:nth-child(3n + 1) { font-family: var(--font); font-weight: 700; }
+.mem-reg-stored { color: var(--accent); font-weight: 800; }

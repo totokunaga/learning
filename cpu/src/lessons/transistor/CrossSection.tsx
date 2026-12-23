@@ -22,12 +22,12 @@ const PHASE_TEXT: Record<Phase, Bi> = {
     ja: "OFF。ゲートに電圧がないので、チャネルはありません。p型シリコンが道をふさいでいて、電流は流れません。",
   },
   gathering: {
-    en: `Still OFF. The gate pulls a few electrons up and pushes holes away, but below the ${V_TH} V threshold there aren't enough electrons to connect the source to the drain.`,
-    ja: `まだOFF。ゲートが電子を少し引き寄せ、正孔を押しのけています。でも、しきい値電圧の${V_TH} Vより下では、ソースとドレインをつなぐのに十分な電子が集まりません。`,
+    en: `Still OFF. The gate pulls a few electrons up and pushes holes away, but below the threshold voltage of ${V_TH} V there aren't enough electrons to connect the source to the drain.`,
+    ja: `まだOFF。ゲートが電子を少し引き寄せ、正孔を押しのけています。でも、しきい値電圧（${V_TH} V）より下では、ソースとドレインをつなぐのに十分な電子が集まりません。`,
   },
   on: {
-    en: "ON. Enough electrons collect under the gate to form a channel. Current flows from source to drain, and the bulb lights.",
-    ja: "ON。ゲートの下に十分な電子が集まって、チャネルができました。ソースからドレインへ電流が流れ、電球が光ります。",
+    en: "ON. Enough electrons collect under the gate to form a channel. Electrons flow from the source to the drain, and the bulb lights.",
+    ja: "ON。ゲートの下に十分な電子が集まって、チャネルができました。ソースからドレインへ電子が流れ、電球が光ります。",
   },
 };
 

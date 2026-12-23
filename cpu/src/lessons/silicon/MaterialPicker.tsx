@@ -59,8 +59,8 @@ function caption(id: MaterialId, on: boolean, celsius: number, level: number): B
   const info = MATERIALS[id];
   if (info.kind === "conductor")
     return {
-      en: "Copper conducts whether the switch is ON or OFF. Its atoms always have free electrons, so nothing can turn the current off.",
-      ja: "銅は、スイッチがONでもOFFでも電気を通します。銅の原子にはいつも自由電子があるので、電流を止める方法がありません。",
+      en: "Copper conducts whether the switch is ON or OFF. Copper always has free electrons, so nothing can turn the current off.",
+      ja: "銅は、スイッチがONでもOFFでも電気を通します。銅にはいつも自由電子があるので、電流を止める方法がありません。",
     };
   if (info.kind === "insulator")
     return {
@@ -69,14 +69,14 @@ function caption(id: MaterialId, on: boolean, celsius: number, level: number): B
     };
   if (on)
     return {
-      en: `The switch is ON, so current flows through the ${info.name.en.toLowerCase()}. In a real chip, a voltage on a transistor's gate does this job, as lesson 2 shows.`,
+      en: `The switch is ON, so current flows through the ${info.name.en.toLowerCase()}. In a real chip, a voltage on a transistor's gate does this job. Lesson 2 shows how.`,
       ja: `スイッチがONなので、${info.name.ja}に電流が流れます。本物のチップでは、トランジスタのゲートにかけた電圧がこの役目をします。くわしくはレッスン2で学びます。`,
     };
   const n = scientific(freeElectrons(id, celsius));
   if (level === 0)
     return {
-      en: `The switch is OFF and no current flows. At ${celsius} °C, heat frees only ${n} electrons per cm³, too few to leak through.`,
-      ja: `スイッチがOFFなので、電流は流れません。${celsius} °Cで熱によって自由になる電子は、1 cm³あたり${n}個だけです。漏れ出すには少なすぎます。`,
+      en: `The switch is OFF and no current flows. At ${celsius} °C, heat frees only ${n} electrons per cm³, too few for current to leak through.`,
+      ja: `スイッチがOFFなので、電流は流れません。${celsius} °Cで熱によって自由になる電子は、1 cm³あたり${n}個だけです。電流が漏れるには少なすぎます。`,
     };
   return {
     en: `The switch is OFF, but current still leaks through. At ${celsius} °C, heat frees ${n} electrons per cm³, enough to carry current. A leaky switch wastes power and heats the chip even more.`,

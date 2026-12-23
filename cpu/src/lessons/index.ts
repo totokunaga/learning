@@ -23,40 +23,37 @@ export const lessons: readonly Lesson[] = [
       },
       choices: [
         { en: "To make the chip shinier", ja: "チップをピカピカにするため" },
-        { en: "To control how easily electricity flows through it", ja: "電気の流れやすさを調整するため" },
+        { en: "To control how easily electricity flows through it", ja: "電気の通しやすさを調整するため" },
         { en: "To make the wafer stronger", ja: "ウェハを丈夫にするため" },
         { en: "To cool the chip down", ja: "チップを冷やすため" },
       ],
       answer: 1,
       explanation: {
-        en: "This is called doping. Phosphorus adds free electrons and makes n-type silicon. Boron adds holes and makes p-type silicon. Either way, the silicon now carries current in a way engineers can control.",
-        ja: "これをドーピングと呼びます。リンは自由電子を増やしてn型シリコンを作り、ホウ素は正孔を増やしてp型シリコンを作ります。どちらの場合も、電流の流れ方を設計どおりに調整できるようになります。",
+        en: "This is called doping. Phosphorus adds free electrons and makes n-type silicon. Boron adds holes and makes p-type silicon. Either way, engineers can now control how well the silicon conducts.",
+        ja: "これをドーピングと呼びます。リンは自由電子を増やしてn型シリコンを作り、ホウ素は正孔を増やしてp型シリコンを作ります。どちらの場合も、シリコンの電気の通しやすさを調整できるようになります。",
       },
     },
   },
   {
     id: "transistor",
-    title: { en: "The transistor, a tiny switch", ja: "トランジスタ、小さなスイッチ" },
-    tagline: { en: "The one building block of every chip", ja: "すべてのチップを作るたった一つの部品" },
+    title: { en: "The transistor, a tiny switch", ja: "トランジスタという小さなスイッチ" },
+    tagline: { en: "The basic building block of every chip", ja: "あらゆるチップを形づくる基本の部品" },
     icon: "🔌",
     Body: TransistorLesson,
     quiz: {
       question: {
-        en: "In a MOSFET transistor, what turns the switch ON?",
-        ja: "MOSFETトランジスタのスイッチをONにするのは何でしょう？",
+        en: "In a MOSFET, what turns the switch ON?",
+        ja: "MOSFETのスイッチをONにするのは何でしょう？",
       },
       choices: [
         { en: "Heating the transistor", ja: "トランジスタを温めること" },
-        {
-          en: "A voltage on the gate that opens a channel between source and drain",
-          ja: "ゲートにかけた電圧が、ソースとドレインの間にチャネルを作ること",
-        },
+        { en: "Putting a voltage on the gate", ja: "ゲートに電圧をかけること" },
         { en: "Shining light on it", ja: "光を当てること" },
         { en: "Spinning the electrons", ja: "電子を回転させること" },
       ],
       answer: 1,
       explanation: {
-        en: "A voltage on the gate pulls electrons into a thin channel that connects source and drain, so current can flow. Remove the voltage and the channel disappears, so current stops.",
+        en: "A voltage on the gate pulls electrons into a thin channel that connects the source and the drain, so current can flow. Remove the voltage and the channel disappears, so the current stops.",
         ja: "ゲートに電圧をかけると電子が引き寄せられ、ソースとドレインをつなぐ薄いチャネルができて電流が流れます。電圧をなくすとチャネルが消え、電流は止まります。",
       },
     },
@@ -69,8 +66,8 @@ export const lessons: readonly Lesson[] = [
     Body: SignalsLesson,
     quiz: {
       question: {
-        en: "A 3 GHz CPU's clock ticks about how many times per second?",
-        ja: "3 GHzのCPUのクロックは、1秒間に約何回刻むでしょう？",
+        en: "How many times per second does the clock of a 3 GHz CPU tick?",
+        ja: "3 GHzのCPUでは、クロックは1秒間に何回ティックするでしょう？",
       },
       choices: [
         { en: "3 thousand", ja: "3千回" },
@@ -80,8 +77,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 2,
       explanation: {
-        en: "Giga means billion, so 3 GHz is 3,000,000,000 ticks every second.",
-        ja: "ギガは10億を表すので、3 GHzは1秒間に3,000,000,000回です。",
+        en: "One hertz is one tick per second, and giga means a billion. So 3 GHz is 3,000,000,000 ticks every second.",
+        ja: "1ヘルツは1秒に1ティックで、ギガは10億を表します。だから3 GHzは、1秒間に3,000,000,000ティックです。",
       },
     },
   },
@@ -90,22 +87,22 @@ export const lessons: readonly Lesson[] = [
     title: { en: "Logic gates", ja: "論理ゲート" },
     tagline: {
       en: "Wiring switches together to compute yes-or-no answers",
-      ja: "スイッチをつないで「はい・いいえ」を計算する",
+      ja: "スイッチをつないで「はい・いいえ」の答えを出す",
     },
     icon: "🚪",
     Body: GatesLesson,
     quiz: {
       question: { en: "An AND gate outputs 1 when…", ja: "ANDゲートが1を出力するのはどんなとき？" },
       choices: [
-        { en: "Either input is 1", ja: "どちらかの入力が1のとき" },
+        { en: "At least one input is 1", ja: "少なくとも1つの入力が1のとき" },
         { en: "Both inputs are 1", ja: "両方の入力が1のとき" },
         { en: "Both inputs are 0", ja: "両方の入力が0のとき" },
         { en: "The inputs differ", ja: "2つの入力が異なるとき" },
       ],
       answer: 1,
       explanation: {
-        en: "AND outputs 1 only when every input is 1. An output of 1 when the inputs differ is XOR.",
-        ja: "ANDはすべての入力が1のときだけ1を出力します。入力が異なるときに1を出力するのはXORです。",
+        en: "AND outputs 1 only when both inputs are 1. OR outputs 1 when at least one input is 1, and XOR outputs 1 when the inputs differ.",
+        ja: "ANDが1を出力するのは、両方の入力が1のときだけです。少なくとも1つの入力が1なら1を出すのはOR、入力が異なるときに1を出すのはXORです。",
       },
     },
   },
@@ -116,17 +113,17 @@ export const lessons: readonly Lesson[] = [
     icon: "➕",
     Body: AdderLesson,
     quiz: {
-      question: { en: "In binary, what is 1 + 1?", ja: "2進数で 1 + 1 はいくつ？" },
+      question: { en: "How do you write 1 + 1 in binary?", ja: "1 + 1 の答えを2進数で書くと、どうなるでしょう？" },
       choices: [
         { en: "2", ja: "2" },
         { en: "11", ja: "11" },
         { en: "10", ja: "10" },
-        { en: "0, with nothing carried", ja: "0（繰り上がりなし）" },
+        { en: "0, with no carry", ja: "0（繰り上がりなし）" },
       ],
       answer: 2,
       explanation: {
-        en: "1 + 1 = 2, and 2 is written 10 in binary. The sum bit is 0, and a 1 carries into the next column.",
-        ja: "1 + 1 = 2 で、2は2進数で10と書きます。その桁は0になり、1が次の桁へ繰り上がります。",
+        en: "Binary has only the digits 0 and 1, so two is written 10. The sum bit is 0, and a 1 carries into the next column.",
+        ja: "2進数には0と1の数字しかないので、2は10と書きます。その桁の和は0になり、1が次の桁へ繰り上がります。",
       },
     },
   },
@@ -139,12 +136,12 @@ export const lessons: readonly Lesson[] = [
     quiz: {
       question: { en: "Why do CPUs have caches?", ja: "CPUにキャッシュがあるのはなぜでしょう？" },
       choices: [
-        { en: "RAM is too small", ja: "RAMの容量が小さすぎるから" },
+        { en: "To make up for RAM being too small", ja: "RAMの容量不足を補うため" },
         {
-          en: "Reaching RAM is slow, so recently used data is kept close and fast",
-          ja: "RAMまでは遠くて遅いので、最近使ったデータを近くの速い場所に置くため",
+          en: "To keep recently used data close to the core, because reaching RAM is slow",
+          ja: "RAMから読むのは遅いので、最近使ったデータをコアの近くに置いておくため",
         },
-        { en: "Caches make the CPU cooler", ja: "キャッシュでCPUが冷えるから" },
+        { en: "To keep the CPU cool", ja: "CPUを冷やすため" },
         { en: "To store the operating system", ja: "OSを保存するため" },
       ],
       answer: 1,
@@ -162,19 +159,19 @@ export const lessons: readonly Lesson[] = [
     Body: CpuCycleLesson,
     quiz: {
       question: {
-        en: "What does the Program Counter (PC) hold?",
+        en: "What does the program counter (PC) hold?",
         ja: "プログラムカウンタ（PC）が持っているのは何でしょう？",
       },
       choices: [
         { en: "The result of the last addition", ja: "直前の足し算の結果" },
-        { en: "How many programs are running", ja: "動いているプログラムの数" },
+        { en: "The number of programs running", ja: "動いているプログラムの数" },
         { en: "The memory address of the next instruction", ja: "次の命令のメモリアドレス" },
         { en: "The clock speed", ja: "クロックの速さ" },
       ],
       answer: 2,
       explanation: {
-        en: "The PC holds the address of the next instruction to fetch. A jump instruction writes a new address into it.",
-        ja: "PCは次にフェッチする命令のアドレスを持っています。ジャンプ命令はPCに新しいアドレスを書き込みます。",
+        en: "The PC holds the address of the next instruction to fetch. A jump instruction writes a new address into it. The result of an addition goes into register A, the accumulator.",
+        ja: "PCは次にフェッチする命令のアドレスを持っています。ジャンプ命令はPCに新しいアドレスを書き込みます。足し算の結果が入るのは、アキュムレータのレジスタAです。",
       },
     },
   },
@@ -186,8 +183,8 @@ export const lessons: readonly Lesson[] = [
     Body: PipelineLesson,
     quiz: {
       question: {
-        en: "With a 4-stage pipeline running at full speed, roughly how many instructions finish each cycle?",
-        ja: "4段のパイプラインが全速で動いているとき、1サイクルあたり約何個の命令が完了するでしょう？",
+        en: "Once a 4-stage pipeline is full, how many instructions finish each cycle?",
+        ja: "4段のパイプラインがいっぱいになると、1サイクルに何個の命令が完了するでしょう？",
       },
       choices: [
         { en: "1/4", ja: "1/4" },
@@ -197,8 +194,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "Each instruction still takes 4 cycles. Once the pipeline is full, one instruction finishes every cycle, the same way a laundry line finishes one load per step.",
-        ja: "1つの命令にかかるのは変わらず4サイクルです。でもパイプラインが埋まると、毎サイクル1つの命令が完了します。洗濯の流れ作業で、1ステップごとに1回分が仕上がるのと同じです。",
+        en: "Each instruction still takes 4 cycles from start to finish. Once the pipeline is full, one instruction finishes every cycle. In the laundry demo, one load finished every hour in the same way.",
+        ja: "1つの命令が始まってから終わるまでには、やはり4サイクルかかります。でもパイプラインがいっぱいになると、毎サイクル1つの命令が完了します。洗濯の例で、1時間ごとに1回分が仕上がったのと同じです。",
       },
     },
   },
@@ -210,22 +207,22 @@ export const lessons: readonly Lesson[] = [
     Body: MultitaskingLesson,
     quiz: {
       question: {
-        en: "On a single core, how does the OS run many programs 'at the same time'?",
-        ja: "コアが1つしかないとき、OSはどうやって多くのプログラムを「同時に」動かしているのでしょう？",
+        en: "On a single core, how does the OS make many programs seem to run at once?",
+        ja: "コアが1つしかないとき、OSはどうやって多くのプログラムを同時に動いているように見せているのでしょう？",
       },
       choices: [
         { en: "It runs them all in the exact same instant", ja: "すべてをまったく同じ瞬間に実行している" },
         {
-          en: "It switches between them thousands of times a second, saving and restoring each one's registers",
-          ja: "1秒間に何千回も切り替え、そのたびに各プログラムのレジスタを保存・復元している",
+          en: "It switches between them thousands of times a second, saving and loading each one's registers",
+          ja: "1秒間に何千回もプログラムを切り替え、そのたびにレジスタを保存したり読み込んだりしている",
         },
         { en: "It merges them into one program", ja: "全部を1つのプログラムにまとめている" },
-        { en: "It can't; one program at a time until it quits", ja: "できない。1つが終わるまで次は動かない" },
+        { en: "It runs each program to the end before it starts the next", ja: "1つのプログラムを最後まで動かしてから、次を動かしている" },
       ],
       answer: 1,
       explanation: {
-        en: "The OS gives each program a short time slice. At each context switch it saves one program's registers and loads the next program's registers.",
-        ja: "OSは各プログラムに短いタイムスライスを割り当てます。コンテキストスイッチのたびに、今のプログラムのレジスタを保存し、次のプログラムのレジスタを読み込みます。",
+        en: "The OS gives each program a short time slice. At each context switch it saves one program's registers and loads the next program's registers. Only one program runs at any instant, but the turns are so short that they all seem to run at once.",
+        ja: "OSは各プログラムに短いタイムスライスを割り当てます。コンテキストスイッチのたびに、今のプログラムのレジスタを保存し、次のプログラムのレジスタを読み込みます。どの瞬間にも動いているのは1つだけですが、持ち時間がとても短いので、すべてが同時に動いているように見えます。",
       },
     },
   },

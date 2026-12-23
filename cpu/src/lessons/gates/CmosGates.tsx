@@ -54,11 +54,11 @@ const live = (s: Segment, state: CmosState) => {
 const CAPTION: Record<"high" | "low", Bi> = {
   high: {
     en: "The pMOS side connects the output to the power line. The nMOS side has a gap, so ground is cut off. The output wire sits at 1 V, which means 1.",
-    ja: "pMOS側が出力を電源線につないでいます。nMOS側にはすき間があるので、グラウンドとは切れています。出力の配線は1 Vになり、これは1を意味します。",
+    ja: "pMOS側が出力を電源線につないでいます。nMOS側にはすき間があるので、出力はグラウンドから切り離されています。出力の配線は1 Vになり、これは1を意味します。",
   },
   low: {
     en: "The nMOS side connects the output to ground. The pMOS side has a gap, so the power line is cut off. The output wire sits at 0 V, which means 0.",
-    ja: "nMOS側が出力をグラウンドにつないでいます。pMOS側にはすき間があるので、電源線とは切れています。出力の配線は0 Vになり、これは0を意味します。",
+    ja: "nMOS側が出力をグラウンドにつないでいます。pMOS側にはすき間があるので、出力は電源線から切り離されています。出力の配線は0 Vになり、これは0を意味します。",
   },
 };
 
@@ -110,8 +110,8 @@ export function CmosGates() {
     <Stage
       title={{ en: "Real gates, built from two kinds of transistor", ja: "2種類のトランジスタでできた本物のゲート" }}
       hint={{
-        en: "Flip the inputs. Exactly one side connects the output, to the power line or to ground.",
-        ja: "入力を切りかえてみましょう。出力をつなぐのは、電源線かグラウンドのどちらか一方だけです。",
+        en: "Flip the inputs. Each time, exactly one side connects the output, either to the power line or to ground.",
+        ja: "入力を切り替えてみましょう。出力はいつも、電源線かグラウンドのどちらか一方だけにつながります。",
       }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }} role="tablist">

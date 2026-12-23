@@ -67,10 +67,10 @@ export function GatePlayground() {
               <GateSymbol kind={kind} box={BOX} on={out} />
             </motion.g>
           </AnimatePresence>
-          <Led at={{ x: LED_X, y: 100 }} on={out} label="OUT" />
+          <Led at={{ x: LED_X, y: 100 }} on={out} label={t({ en: "OUT", ja: "出力" })} />
         </WiredInputs>
         <TruthTable
-          columns={gate.arity === 1 ? ["A", "OUT"] : ["A", "B", "OUT"]}
+          columns={gate.arity === 1 ? ["A", t({ en: "OUT", ja: "出力" })] : ["A", "B", t({ en: "OUT", ja: "出力" })]}
           rows={table.map((r) => [...r.inputs, r.out])}
           outputs={1}
           active={rowIndex(inputs)}

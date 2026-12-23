@@ -21,7 +21,7 @@ const LAYERS: readonly Layer[] = [
     },
     why: {
       en: "These are the switches. Every logic gate, adder, and register later in this course is built from them. Lesson 2 shows how one switches.",
-      ja: "これがスイッチです。このコースで後に出てくる論理ゲート、加算器、レジスタは、すべてこれで作られています。スイッチの切りかわり方はレッスン2で学びます。",
+      ja: "これがスイッチです。このコースのあとで出てくる論理ゲート、加算器、レジスタは、すべてこれで作られています。スイッチの切りかわり方はレッスン2で学びます。",
     },
   },
   {
@@ -30,7 +30,7 @@ const LAYERS: readonly Layer[] = [
     material: { en: "Tungsten", ja: "タングステン" },
     why: {
       en: "These short vertical plugs connect each transistor to the first layer of wires. Tungsten fills narrow holes without leaving gaps, and it keeps copper away from the silicon. Copper atoms that reach the silicon would ruin the transistors.",
-      ja: "トランジスタと1層目の配線をつなぐ、短い縦の柱です。タングステンは、細い穴をすきまなくうめられます。また、銅をシリコンから遠ざけておけます。銅の原子がシリコンに入りこむと、トランジスタがだめになってしまうからです。",
+      ja: "トランジスタと1層目の配線をつなぐ、短い縦の柱です。タングステンは、細い穴をすき間なく埋められます。また、銅をシリコンから遠ざけておけます。銅の原子がシリコンに入りこむと、トランジスタがだめになってしまうからです。",
     },
   },
   {
@@ -42,7 +42,7 @@ const LAYERS: readonly Layer[] = [
     },
     why: {
       en: "These connect neighboring transistors into logic gates. They are the narrowest wires on the chip. On the newest chips they are less than 20 nanometers wide.",
-      ja: "隣り合うトランジスタをつないで、論理ゲートを作ります。チップの中でいちばん細い配線で、最新のチップでは幅が20 nmもありません。",
+      ja: "隣り合うトランジスタをつないで、論理ゲートを作ります。チップの中でいちばん細い配線で、最新のチップでは幅が20ナノメートルもありません。",
     },
     levels: [
       { y: 282, h: 14, w: 20, pitch: 38, start: 40 },
@@ -56,7 +56,7 @@ const LAYERS: readonly Layer[] = [
     material: { en: "Copper", ja: "銅" },
     why: {
       en: "These wider wires connect circuits in one region of the chip, such as an adder to a register. Small copper posts called vias link each layer to the next.",
-      ja: "もう少し太い配線で、加算器とレジスタのように、チップの一部の区域にある回路どうしをつなぎます。ビアと呼ばれる小さな銅の柱が、上下の層をつないでいます。",
+      ja: "チップの同じ区域にある回路どうし、たとえば加算器とレジスタをつなぐ、もう少し太い配線です。ビアと呼ばれる小さな銅の柱が、上下の層をつないでいます。",
     },
     levels: [
       { y: 178, h: 26, w: 30, pitch: 76, start: 78 },
@@ -72,7 +72,7 @@ const LAYERS: readonly Layer[] = [
     },
     why: {
       en: "These long wires carry power, the clock signal, and data across the whole chip. A thicker wire has less resistance, so a signal can travel far without slowing down much.",
-      ja: "電源、クロック信号、データを、チップ全体に運ぶ長い配線です。太い配線ほど抵抗が小さいので、信号は遠くまで、あまり遅くならずに届きます。",
+      ja: "電力、クロック信号、データを、チップ全体に運ぶ長い配線です。太い配線ほど抵抗が小さいので、信号は遠くまで、あまり遅くならずに届きます。",
     },
     levels: [
       { y: 76, h: 40, w: 56, pitch: 152, start: 78 },
@@ -88,7 +88,7 @@ const LAYERS: readonly Layer[] = [
     },
     why: {
       en: "It fills every gap around the wires and between the transistors, so each signal stays on its own wire. It also holds the wires in place. Low-k materials let a wire disturb its neighbor less, so signals switch faster.",
-      ja: "配線のまわりやトランジスタの間のすきまを、すべてうめています。そのおかげで、信号はそれぞれ自分の配線の上だけを進みます。配線を支えて動かないようにする役目もあります。low-k材料を使うと、配線が隣の配線に与える影響が小さくなり、信号が速く切りかわります。",
+      ja: "配線のまわりやトランジスタの間のすき間を、すべて埋めています。そのおかげで、信号はそれぞれ自分の配線だけを通ります。配線を支えて動かないようにする役目もあります。low-k材料を使うと、配線が隣の配線に与える影響が小さくなり、信号が速く切りかわります。",
     },
   },
 ];
@@ -362,7 +362,7 @@ export function ChipLayers() {
           {insulated ? <T en="Remove the insulation" ja="絶縁膜を取り除く" /> : <T en="Put the insulation back" ja="絶縁膜を元に戻す" />}
         </button>
         <button type="button" className={metal === "aluminum" ? "btn primary" : "btn"} onClick={() => setMetal((m) => (m === "copper" ? "aluminum" : "copper"))} aria-pressed={metal === "aluminum"}>
-          {metal === "copper" ? <T en="Aluminum instead of copper" ja="銅の代わりにアルミニウムを使う" /> : <T en="Back to copper" ja="銅に戻す" />}
+          {metal === "copper" ? <T en="Use aluminum instead of copper" ja="銅の代わりにアルミニウムを使う" /> : <T en="Back to copper" ja="銅に戻す" />}
         </button>
       </div>
       <ul className="si-effects">
@@ -373,7 +373,7 @@ export function ChipLayers() {
           ) : (
             <T
               en="Short circuit. Without insulation, nothing holds the wires apart. Wires A and B touch, so the signal meant for A leaks into B."
-              ja="ショート（短絡）です。絶縁膜がないと、配線を離しておくものがありません。配線AとBがふれてしまい、Aに送ったはずの信号がBにも漏れます。"
+              ja="ショート（短絡）です。絶縁膜がないと、配線を離しておくものがありません。配線AとBが触れてしまい、Aに送ったはずの信号がBにも漏れます。"
             />
           )}
         </li>
@@ -381,8 +381,8 @@ export function ChipLayers() {
           <span aria-hidden>{metal === "copper" ? "✓" : "✗"}</span>{" "}
           {metal === "copper" ? (
             <T
-              en="Copper wires. Copper's resistivity is 1.7 µΩ·cm, so the pulse crosses quickly."
-              ja="銅の配線です。銅の抵抗率は1.7 µΩ·cmと小さいので、パルスはすばやく端まで届きます。"
+              en="Copper wires. Resistivity measures how strongly a material resists current. Copper's is 1.7 µΩ·cm, so the pulse crosses quickly."
+              ja="銅の配線です。抵抗率は、材料の電流の流れにくさを表す値です。銅の抵抗率は1.7 µΩ·cmと小さいので、パルスはすばやく端まで届きます。"
             />
           ) : (
             <T

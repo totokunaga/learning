@@ -21,7 +21,7 @@ export default function GatesLesson() {
           }
           ja={
             <>
-              トランジスタ1個は、ただのスイッチです。スイッチ1つだけでは何も判断できません。でも何個かをつなぎ合わせると、「はい・いいえ」で答える小さな質問に答えられるようになります。たとえば
+              トランジスタ1個は、ただのスイッチです。スイッチ1つだけでは何も判断できません。でも何個かをつなぎ合わせると、答えが「はい」か「いいえ」になる小さな質問に答えられるようになります。たとえば
               <em>「両方ともONか？」</em>や<em>「少なくとも1つはONか？」</em>
               といった質問です。こうした質問の1つに答える回路を<strong>論理ゲート</strong>と呼びます。
             </>
@@ -32,15 +32,15 @@ export default function GatesLesson() {
         <T
           en={
             <>
-              We'll use the same code as before: <strong>1</strong> means on and <strong>0</strong> means off. On means
-              voltage is present. Each switch below is a transistor, and the letter next to it names the input that flips
-              it on.
+              We'll use the same rule as before: <strong>1</strong> means on and <strong>0</strong> means off. On means
+              voltage is present. Each switch below stands for a transistor, and the letter next to it names the input
+              that turns it on.
             </>
           }
           ja={
             <>
               ここでも前と同じ決まりを使います。<strong>1</strong>はON、<strong>0</strong>
-              はOFFです。ONとは、電圧がかかっている状態のことです。下のスイッチはどれもトランジスタで、横の文字は、そのスイッチをONにする入力の名前です。
+              はOFFです。ONとは、電圧がかかっている状態のことです。下のスイッチは、どれもトランジスタを表しています。横の文字は、そのスイッチをONにする入力の名前です。
             </>
           }
         />
@@ -55,14 +55,14 @@ export default function GatesLesson() {
           <T
             en={
               <>
-                Series is a hallway with two doors. You get through only if <em>both</em> are open. Parallel is two doors
-                side by side. <em>Either</em> one will do.
+                Series is like a hallway with two doors, one after the other. You get through only if <em>both</em> are
+                open. Parallel is like two doors side by side. <em>Either</em> one will do.
               </>
             }
             ja={
               <>
-                直列は、ドアが2枚続いている廊下のようなものです。<em>両方</em>
-                開いていないと通り抜けられません。並列は、ドアが2枚横に並んでいる状態です。<em>どちらか</em>
+                直列は、ドアが2枚続いている廊下のようなものです。<em>両方とも</em>
+                開いていないと通り抜けられません。並列は、2枚のドアが横に並んでいるようなものです。<em>どちらか</em>
                 1枚が開いていれば通れます。
               </>
             }
@@ -78,15 +78,16 @@ export default function GatesLesson() {
         <T
           en={
             <>
-              The lamp circuits above are a model. In a chip, a gate's output is a wire that feeds the gates of the next
-              transistors, and that wire must sit at either 1 volt or 0 volts. Picking the line takes a second kind of
-              transistor. The <strong>nMOS</strong> transistor from lesson 2 turns on when its gate is 1. A{" "}
-              <strong>pMOS</strong> transistor is its mirror image and turns on when its gate is 0.
+              The lamp circuits above are a model. In a chip, a logic gate's output is a wire that leads to the transistor
+              gates of the next logic gate. That wire must connect to either the power line, at 1 volt, or ground, at 0
+              volts. Choosing between the two takes a second kind of transistor. Both kinds appeared in lesson 2. An{" "}
+              <strong>nMOS</strong> transistor turns on when its gate is 1. A <strong>pMOS</strong> transistor is its
+              mirror image and turns on when its gate is 0.
             </>
           }
           ja={
             <>
-              上のランプの回路は、わかりやすくした模型です。チップの中では、ゲートの出力は次のトランジスタのゲートにつながる配線で、その配線は1ボルトか0ボルトのどちらかになっていなければなりません。どちらの線につなぐかを選ぶには、もう1種類のトランジスタが必要です。レッスン2の
+              上のランプの回路は、わかりやすくした模型です。チップの中では、論理ゲートの出力は1本の配線で、次の論理ゲートのトランジスタのゲートにつながっています。この配線は、電源線（1ボルト）かグラウンド（0ボルト）のどちらかにつながっていなければなりません。どちらにつなぐかを選ぶには、もう1種類のトランジスタが必要です。2種類とも、レッスン2で登場しました。
               <strong>nMOS</strong>
               トランジスタは、ゲートが1のときにONになります。
               <strong>pMOS</strong>
@@ -100,7 +101,7 @@ export default function GatesLesson() {
           en={
             <>
               Put a pMOS between the power line and the output, put an nMOS between the output and ground, and wire both
-              gates to the same input. Input 1 turns on the nMOS, so the output connects to ground and reads 0. Input 0
+              transistor gates to the same input. Input 1 turns on the nMOS, so the output connects to ground and reads 0. Input 0
               turns on the pMOS, so the output connects to the power line and reads 1. That pair is a NOT gate. This
               design is called <strong>CMOS</strong>, short for complementary MOS, and almost every digital chip made
               today uses it.
@@ -108,9 +109,9 @@ export default function GatesLesson() {
           }
           ja={
             <>
-              電源線と出力の間にpMOSを、出力とグラウンドの間にnMOSを置き、2つのゲートを同じ入力につなぎます。入力が1ならnMOSがONになり、出力はグラウンドにつながって0になります。入力が0ならpMOSがONになり、出力は電源線につながって1になります。この組がNOTゲートです。このつくりを
+              電源線と出力の間にpMOSを、出力とグラウンドの間にnMOSを置き、2つのトランジスタのゲートを同じ入力につなぎます。入力が1ならnMOSがONになり、出力はグラウンドにつながって0になります。入力が0ならpMOSがONになり、出力は電源線につながって1になります。この組がNOTゲートです。このつくりを
               <strong>CMOS</strong>
-              （相補型MOS）と呼び、今作られているデジタルチップのほとんどがこの方式です。
+              （complementary MOS、相補型MOSの略）と呼びます。今作られているデジタルチップのほとんどが、この方式を使っています。
             </>
           }
         />
@@ -122,13 +123,13 @@ export default function GatesLesson() {
             <>
               Bigger gates follow the same plan. In a NAND, the two nMOS transistors sit in a row, like the AND circuit
               above, so the output reaches ground only when A and B are both 1. The two pMOS transistors sit side by
-              side, so an input at 0 connects the output to the power line. Once the inputs settle, there is no path
+              side, so if either input is 0, the output connects to the power line. Once the inputs settle, there is no path
               from the power line straight to ground, so a gate that holds still uses almost no current.
             </>
           }
           ja={
             <>
-              もっと大きなゲートも、同じ考え方でできています。NANDでは、2つのnMOSが上のANDの回路と同じように直列に並んでいるので、出力がグラウンドにつながるのはAとBが両方1のときだけです。2つのpMOSは並列に並んでいるので、どちらかの入力が0なら出力は電源線につながります。入力が落ち着けば、電源線からグラウンドへまっすぐ通じる道はないので、じっとしているゲートは電流をほとんど使いません。
+              もっと大きなゲートも、同じ考え方でできています。NANDでは、2つのnMOSが上のANDの回路と同じように直列に並んでいるので、出力がグラウンドにつながるのはAとBが両方1のときだけです。2つのpMOSは並列に並んでいるので、どちらかの入力が0なら出力は電源線につながります。入力が落ち着くと、電源線からグラウンドへまっすぐ通じる道はなくなります。そのため、じっとしているゲートは電流をほとんど使いません。
             </>
           }
         />
@@ -142,15 +143,15 @@ export default function GatesLesson() {
           en={
             <>
               Engineers don't draw the switches every time. Each gate gets its own symbol, and we describe it with a{" "}
-              <strong>truth table</strong>. A truth table lists every possible input and the output the gate gives for
-              it. Two inputs can only be 00, 01, 10, or 11, so the whole table fits in four rows.
+              <strong>truth table</strong>. A truth table lists every possible combination of inputs and the output
+              the gate gives for each one. Two inputs can only be 00, 01, 10, or 11, so the whole table fits in four rows.
             </>
           }
           ja={
             <>
               エンジニアは毎回スイッチを描いたりはしません。ゲートごとに専用の記号があり、その動きは
               <strong>真理値表</strong>
-              で表します。真理値表とは、ありうる入力をすべて並べて、それぞれに対するゲートの出力を書いた表です。入力が2つなら組み合わせは00、01、10、11の4通りしかないので、表は4行に収まります。
+              で表します。真理値表とは、ありうる入力の組み合わせをすべて並べて、それぞれに対するゲートの出力を書いた表です。入力が2つなら組み合わせは00、01、10、11の4通りしかないので、表は4行に収まります。
             </>
           }
         />
@@ -169,7 +170,7 @@ export default function GatesLesson() {
             ja={
               <>
                 <strong>NANDは万能です。</strong>
-                NANDの2つの入力に同じ信号を入れると、NOTになります。NANDのあとにNOTをつなぐと、ANDになります。NANDゲートさえたくさんあれば、ほかのどのゲートも作れます。そこからCPUをまるごと作ることもできます。NANDはトランジスタ4個だけで作れるので、チップの設計者がよく使います。
+                NANDの2つの入力に同じ信号を入れると、NOTになります。NANDのあとにNOTをつなぐと、ANDになります。NANDゲートさえたくさんあれば、ほかのどのゲートも作れます。それらを組み合わせれば、CPUをまるごと作ることもできます。NANDはトランジスタ4個だけで作れるので、チップの設計者がよく使います。
               </>
             }
           />
@@ -180,7 +181,7 @@ export default function GatesLesson() {
         <T
           en={
             <>
-              Look at XOR. It outputs 1 exactly when the inputs <em>differ</em>. The next lesson uses that rule to add
+              Look at XOR. It outputs 1 only when the inputs <em>differ</em>. The next lesson uses that rule to add
               numbers.
             </>
           }

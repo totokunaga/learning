@@ -67,17 +67,17 @@ function caption(mode: Mode, period: number, bad: number): Bi {
   const p = period.toFixed(2);
   if (mode === "none")
     return {
-      en: `No clock, so the receiver acts on every change. When 1 (01) turns into 2 (10), the short-path bit arrives first, so for 0.2 ns the wires read 00 and the receiver takes a 0. It made ${bad} wrong readings, and nothing told it which ones.`,
-      ja: `クロックがないので、受信側は変化があるたびに読み取ります。1（01）が2（10）に変わるとき、短い経路のビットが先に届くので、0.2 nsの間だけ配線は00になり、受信側は0と読んでしまいます。間違った読み取りは${bad}回で、どれが間違いかを教えてくれるものはありません。`,
+      en: `No clock, so the receiver reads the wires every time one changes. When 1 (01) turns into 2 (10), the short-path bit changes first, so for 0.2 ns the wires show 00 and the receiver reads 0. It made ${bad} wrong readings, and it had no way to tell which ones were wrong.`,
+      ja: `クロックがないので、受信側は配線が変わるたびに読み取ります。1（01）が2（10）に変わるとき、短い経路のビットが先に変わるので、0.2 nsの間だけ配線は00になり、受信側は0と読んでしまいます。間違った読み取りは${bad}回でしたが、どれが間違いなのかを受信側が知る方法はありません。`,
     };
   if (bad === 0)
     return {
       en: `With a clock. The sender changes on one tick, and the receiver reads on the next tick, ${p} ns later. Both bits have arrived by then, so every reading is right.`,
-      ja: `クロックあり。送信側はティックで値を変え、受信側は${p} ns後の次のティックで読み取ります。そのころには両方のビットが届いているので、読み取りはすべて正しくなります。`,
+      ja: `クロックあり。送信側はあるティックで値を変え、受信側は${p} ns後の次のティックで読み取ります。そのころには両方のビットが届いているので、読み取りはすべて正しくなります。`,
     };
   return {
-    en: `The clock is too fast. One tick lasts ${p} ns, less than the ${SLOWEST} ns long path, so the receiver reads before the 2s bit arrives. ${bad} readings are wrong. The slowest path sets a chip's top speed.`,
-    ja: `クロックが速すぎます。1ティックは${p} nsで、長い経路の${SLOWEST} nsより短いので、2の位のビットが届く前に読み取ってしまいます。間違いは${bad}回です。チップの最高速度は、いちばん遅い経路で決まります。`,
+    en: `The clock is too fast. One tick lasts ${p} ns, shorter than the ${SLOWEST} ns the long path takes, so the receiver reads before the 2s bit arrives. ${bad} readings are wrong. The slowest path sets a chip's top speed.`,
+    ja: `クロックが速すぎます。1ティックは${p} nsで、長い経路にかかる${SLOWEST} nsより短いので、受信側は2の位のビットが届く前に読み取ってしまいます。間違いは${bad}回です。チップの最高速度は、いちばん遅い経路で決まります。`,
   };
 }
 
@@ -199,8 +199,10 @@ export function ClockRace() {
           <T en="↻ Replay" ja="↻ もう一度" />
         </button>
         {mode === "clock" && (
-          <label className="sg-race-slider">
-            <T en="Tick length" ja="1ティックの長さ" />
+          <label className="sg-race-slider" style={{ flexWrap: "wrap" }}>
+            <span style={{ whiteSpace: "nowrap" }}>
+              <T en="Tick length" ja="1ティックの長さ" />
+            </span>
             <input type="range" min={0.15} max={0.6} step={0.01} value={period} onChange={(e) => setPeriod(Number(e.target.value))} />
             <span className="mono">
               {period.toFixed(2)} ns ≈ {(1 / period).toFixed(1)} GHz

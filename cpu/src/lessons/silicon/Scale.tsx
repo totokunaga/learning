@@ -9,7 +9,7 @@ const THINGS: readonly Thing[] = [
   { name: { en: "Red blood cell", ja: "赤血球" }, sizeNm: 7_000, color: "#f87171" },
   { name: { en: "Bacterium", ja: "細菌" }, sizeNm: 1_000, color: "#4ade80" },
   { name: { en: "Virus", ja: "ウイルス" }, sizeNm: 100, color: "#a78bfa" },
-  { name: { en: "Tiniest transistor part", ja: "トランジスタの最小部分" }, sizeNm: 5, color: "#5eead4" },
+  { name: { en: "Smallest transistor part", ja: "トランジスタの最小部分" }, sizeNm: 5, color: "#5eead4" },
   { name: { en: "Silicon atom", ja: "シリコン原子" }, sizeNm: 0.2, color: "#38bdf8" },
 ];
 

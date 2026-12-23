@@ -68,8 +68,8 @@ export const PROGRAMS: readonly Program[] = [
     title: { en: "Multiply 6 × 3", ja: "6 × 3 を計算する" },
     icon: "✖️",
     blurb: {
-      en: "Our CPU has no multiply instruction, so add 6 three times and count down after each one.",
-      ja: "このCPUには掛け算の命令がありません。そこで6を3回足し、足すたびに残り回数を1減らします。",
+      en: "Our toy CPU has no multiply instruction. So add 6 three times, and count down by 1 after each addition.",
+      ja: "このおもちゃのCPUには掛け算の命令がありません。そこで6を3回足し、足すたびに残り回数を1減らします。",
     },
     code: [
       { op: "LOAD", addr: 13 },
@@ -85,7 +85,7 @@ export const PROGRAMS: readonly Program[] = [
       { addr: 12, value: 1, label: { en: "one", ja: "定数1" } },
       { addr: 13, value: 0, label: { en: "total", ja: "合計" } },
       { addr: 14, value: 6, label: { en: "x", ja: "x" } },
-      { addr: 15, value: 3, label: { en: "times", ja: "残り回数" } },
+      { addr: 15, value: 3, label: { en: "times left", ja: "残り回数" } },
     ],
   },
 ];

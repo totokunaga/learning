@@ -53,8 +53,8 @@ const DOES: Record<Op, (a: number | string) => Bi> = {
   SUB: (a) => same(`A ← A − RAM[${a}]`),
   STORE: (a) => same(`RAM[${a}] ← A`),
   JMP: (a) => same(`PC ← ${a}`),
-  JZ: (a) => ({ en: `if Z: PC ← ${a}`, ja: `Z=1 なら PC ← ${a}` }),
-  JNZ: (a) => ({ en: `if not Z: PC ← ${a}`, ja: `Z=0 なら PC ← ${a}` }),
+  JZ: (a) => ({ en: `if Z=1, PC ← ${a}`, ja: `Z=1 なら PC ← ${a}` }),
+  JNZ: (a) => ({ en: `if Z=0, PC ← ${a}`, ja: `Z=0 なら PC ← ${a}` }),
   HALT: () => ({ en: "stop", ja: "停止" }),
 };
 
@@ -78,8 +78,8 @@ export default function CpuCycleLesson() {
     <MotionConfig reducedMotion="user">
       <p>
         <T
-          en="This lesson puts together everything so far: transistors, gates, adders, and memory. A CPU runs a program by repeating one tiny routine billions of times a second:"
-          ja="このレッスンでは、ここまでに学んだトランジスタ、ゲート、加算器、メモリをすべて組み合わせます。CPUは、たった1つの小さな手順を1秒間に何十億回もくり返して、プログラムを実行します。その手順は次の3つです。"
+          en="This lesson brings together everything so far: transistors, gates, adders, and memory. A CPU runs a program by repeating one tiny routine billions of times a second:"
+          ja="このレッスンでは、ここまでに学んだトランジスタ、ゲート、加算器、メモリをすべて組み合わせます。CPUは、たった1つの小さな手順を1秒間に何十億回もくり返して、プログラムを実行します。その手順は、次の3つのステップでできています。"
         />
       </p>
       <ol>
@@ -105,7 +105,7 @@ export default function CpuCycleLesson() {
       <p>
         <T
           en="That is all a CPU does. Every app you have ever used runs on this same three-step loop."
-          ja="CPUがしていることは、これだけです。あなたがこれまでに使ったどのアプリも、この同じ3ステップのくり返しで動いています。"
+          ja="CPUがしていることは、これだけです。これまでに使ってきたどのアプリも、この3ステップのくり返しで動いています。"
         />
       </p>
 
@@ -116,14 +116,14 @@ export default function CpuCycleLesson() {
         <T
           en={
             <>
-              A program is a list of instructions stored in RAM as plain binary numbers. Our toy CPU uses 8-bit
-              instructions. The first 4 bits, the <b>opcode</b>, say <i>what to do</i>. The last 4 bits, the{" "}
-              <b>operand</b>, say <i>which memory address</i> to use. Flip the bits and see what you've written.
+              A program is a list of instructions stored in RAM as plain binary numbers. Each instruction in our toy
+              CPU is 8 bits, which is one byte. The first 4 bits, the <b>opcode</b>, say <i>what to do</i>. The last 4 bits, the{" "}
+              <b>operand</b>, say <i>which memory address</i> to use. Flip the bits and see which instruction you get.
             </>
           }
           ja={
             <>
-              プログラムとは命令を並べたもので、RAMの中にただの2進数として入っています。私たちのおもちゃのCPUは、8ビットの命令を使います。前半の4ビットは<b>オペコード</b>で、「何をするか」を表します。後半の4ビットは<b>オペランド</b>で、「どのメモリアドレスを使うか」を表します。ビットを切り替えて、どんな命令になるか見てみましょう。
+              プログラムとは命令を並べたもので、RAMの中にただの2進数として入っています。このおもちゃのCPUでは、1つの命令が8ビット、つまり1バイトです。前半の4ビットは<b>オペコード</b>で、「何をするか」を表します。後半の4ビットは<b>オペランド</b>で、「どのメモリアドレスを使うか」を表します。ビットを切り替えて、どんな命令になるか見てみましょう。
             </>
           }
         />
@@ -157,12 +157,12 @@ export default function CpuCycleLesson() {
             en={
               <>
                 <b>Registers A and B</b>: small, fast storage slots inside the CPU. A is called the "accumulator". It
-                keeps the running result.
+                keeps the running result. B holds the second number for the ALU.
               </>
             }
             ja={
               <>
-                <b>レジスタAとB</b>：CPUの中にある、小さくて速い記憶場所です。Aは「アキュムレータ」と呼ばれ、計算の途中の結果を持ち続けます。
+                <b>レジスタAとB</b>：CPUの中にある、小さくて速い記憶場所です。Aは「アキュムレータ」と呼ばれ、計算の途中の結果を持ち続けます。Bは、ALUで使う2つめの数を持ちます。
               </>
             }
           />
@@ -178,12 +178,13 @@ export default function CpuCycleLesson() {
             en={
               <>
                 <b>Flags</b>: 1-bit values that describe the last ALU result. Z means "the result was zero". C means
-                "the result didn't fit in 8 bits", which happens on a carry, or on a borrow when subtracting.
+                "the result didn't fit in 8 bits". C becomes 1 when an addition carries past the top bit, or when a
+                subtraction goes below 0.
               </>
             }
             ja={
               <>
-                <b>フラグ</b>：直前のALUの結果を表す、1ビットの値です。Zは「結果が0だった」という意味です。Cは「結果が8ビットに収まらなかった」という意味です。Cは、足し算で繰り上がったときや、引き算で上の桁から借りたときに1になります。
+                <b>フラグ</b>：直前のALUの結果を表す、1ビットの値です。Zは「結果が0だった」という意味です。Cは「結果が8ビットに収まらなかった」という意味です。Cは、足し算でいちばん上の桁から繰り上がりが出たときや、引き算の答えが0より小さくなるときに1になります。
               </>
             }
           />
@@ -193,7 +194,7 @@ export default function CpuCycleLesson() {
             en={
               <>
                 <b>Buses</b>: bundles of wires. The <span style={{ color: "var(--warn)" }}>address bus</span> says
-                which RAM box we want. The <span style={{ color: "var(--electron)" }}>data bus</span> carries the
+                which RAM box the CPU wants to use. The <span style={{ color: "var(--electron)" }}>data bus</span> carries the
                 number itself.
               </>
             }
@@ -209,8 +210,8 @@ export default function CpuCycleLesson() {
         <T
           en={
             <>
-              You'll see short notes like <code>A ← RAM[14]</code>. Read the arrow as "gets a copy of": register A
-              gets a copy of what's in RAM box 14.
+              You'll see short notes like <code>A ← RAM[14]</code>. Read the arrow as "gets a copy of". In this
+              example, register A gets a copy of the number in RAM box 14.
             </>
           }
           ja={
@@ -233,12 +234,13 @@ export default function CpuCycleLesson() {
             en={
               <>
                 <b>Jumps are how loops and if-statements work.</b> A jump writes a new address into the PC, and that's
-                all. The CPU has no concept of a loop. It fetches from whatever address the PC holds next.
+                all. The CPU has no concept of a loop. It just fetches the next instruction from whatever address the PC
+                holds.
               </>
             }
             ja={
               <>
-                <b>ループやif文は、ジャンプで作られています。</b>ジャンプ命令がするのは、PCに新しいアドレスを書き込むことだけです。CPUの中に、ループを記録するしくみはありません。CPUは、PCが次に指しているアドレスからフェッチするだけです。
+                <b>ループやif文は、ジャンプで作られています。</b>ジャンプ命令がするのは、PCに新しいアドレスを書き込むことだけです。CPU自体は、ループというものを知りません。CPUは、PCが指しているアドレスから次の命令をフェッチするだけです。
               </>
             }
           />
@@ -267,15 +269,16 @@ export default function CpuCycleLesson() {
           <T
             en={
               <>
-                Our toy CPU needs 5 to 8 steps per instruction. A real core ticks billions of times per second and
-                finishes several instructions on each tick. First, it overlaps the steps of different instructions.
-                This is called <b>pipelining</b>, and it's the next lesson. Second, it runs several pipelines side by
-                side, so more than one instruction can finish on the same tick.
+                Our toy CPU needs 5 to 8 steps per instruction. A real core ticks billions of times per second and can
+                finish several instructions on each tick. It does this in two ways. First, it overlaps the steps of
+                different instructions. This is called <b>pipelining</b>, and it is the topic of the next lesson.
+                Second, it runs several pipelines side by side, so more than one instruction can finish on the same
+                tick.
               </>
             }
             ja={
               <>
-                私たちのおもちゃのCPUは、1つの命令に5〜8ステップかかります。本物のコアは1秒間に何十億回もティックし、1回のティックでいくつもの命令を完了させます。まず、別々の命令のステップを重ねて同時に進めます。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
+                このおもちゃのCPUは、1つの命令に5〜8ステップかかります。本物のコアは1秒間に何十億回もティックし、1回のティックでいくつもの命令を完了させることができます。そのための工夫は2つあります。まず、別々の命令のステップを重ねて同時に進めます。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
               </>
             }
           />
@@ -304,7 +307,7 @@ function InstructionEncoder() {
     <Stage
       title={{ en: "Build an instruction", ja: "命令を作ってみよう" }}
       hint={{
-        en: "Flip bits, or click one of the opcode buttons below.",
+        en: "Flip the bits, or click one of the opcode buttons below.",
         ja: "ビットを切り替えるか、下のオペコードのボタンを押してみましょう。",
       }}
     >
@@ -350,7 +353,7 @@ function InstructionEncoder() {
             ins
               ? SAYS[ins.op](addrOf(ins))
               : {
-                  en: `${bits(byte >> 4, 4)} isn't an opcode our toy CPU knows. If the CPU tried to run it, it would stop.`,
+                  en: `${bits(byte >> 4, 4)} isn't an opcode our toy CPU knows. If the CPU tried to run this instruction, it would stop.`,
                   ja: `${bits(byte >> 4, 4)} は、おもちゃのCPUが知らないオペコードです。CPUがこれを実行しようとすると、止まってしまいます。`,
                 },
           )}
@@ -453,7 +456,7 @@ function ToyCpu() {
     <Stage
       title={{ en: "A toy CPU", ja: "おもちゃのCPU" }}
       hint={{
-        en: 'Each press of Step runs one small step. Try "Count down" and watch the PC when JNZ runs.',
+        en: 'Each press of Step moves the CPU one small step forward. Pick "Count down" and watch the PC when JNZ runs.',
         ja: "「ステップ」を1回押すごとに、小さなステップが1つ進みます。「カウントダウン」を選んで、JNZが動くときのPCに注目しましょう。",
       }}
     >
@@ -730,7 +733,7 @@ function narrate(e: CpuEvent): Bi {
       const ins = decode(e.byte);
       return {
         en: `RAM sends back the byte at address ${e.addr}: ${nibbles(e.byte)}${ins ? ` (${mnemonic(ins)})` : ""}. The IR now holds it.`,
-        ja: `RAMがアドレス${e.addr}のバイト ${nibbles(e.byte)}${ins ? `（${mnemonic(ins)}）` : ""} を送り返します。IRがそれを受け取りました。`,
+        ja: `RAMがアドレス${e.addr}のバイト ${nibbles(e.byte)}${ins ? `（${mnemonic(ins)}）` : " "}を送り返します。これでIRにそのバイトが入りました。`,
       };
     }
     case "pc-inc":
@@ -742,7 +745,7 @@ function narrate(e: CpuEvent): Bi {
       const op = bits(e.byte >> 4, 4);
       if (!e.ins) {
         return {
-          en: `The control unit doesn't recognise opcode ${op}, so the CPU will stop.`,
+          en: `The control unit doesn't recognize opcode ${op}, so the CPU will stop.`,
           ja: `制御装置はオペコード ${op} を知らないので、CPUは止まります。`,
         };
       }
@@ -760,12 +763,12 @@ function narrate(e: CpuEvent): Bi {
     case "read":
       return e.into === "a"
         ? {
-            en: `RAM sends ${e.value} back on the data bus, into register A.`,
-            ja: `RAMが${e.value}をデータバスで送り返し、レジスタAに入れます。`,
+            en: `RAM sends ${e.value} back along the data bus into register A.`,
+            ja: `RAMが${e.value}をデータバスで送り返し、レジスタAがそれを受け取ります。`,
           }
         : {
-            en: `RAM sends ${e.value} back on the data bus, into register B, ready for the ALU.`,
-            ja: `RAMが${e.value}をデータバスで送り返し、レジスタBに入れます。これでALUの準備ができました。`,
+            en: `RAM sends ${e.value} back along the data bus into register B, ready for the ALU.`,
+            ja: `RAMが${e.value}をデータバスで送り返し、レジスタBがそれを受け取ります。これでALUで計算する準備ができました。`,
           };
     case "alu": {
       const add = e.op === "ADD";
@@ -782,7 +785,7 @@ function narrate(e: CpuEvent): Bi {
       };
     case "store":
       return {
-        en: `The value in A, ${e.value}, travels on the data bus, and RAM stores it in box ${e.addr}.`,
+        en: `The value in A, ${e.value}, travels along the data bus, and RAM stores it in box ${e.addr}.`,
         ja: `Aの値 ${e.value} がデータバスを通り、RAMがそれを${e.addr}番の箱にしまいます。`,
       };
     case "jump": {
@@ -799,8 +802,8 @@ function narrate(e: CpuEvent): Bi {
             ja: `Zが${z}なので、${e.op}はジャンプし、PCは${e.target}になります。次のフェッチはアドレス${e.target}からなので、ループがもう一度回ります。`,
           }
         : {
-            en: `Z is ${z}, so ${e.op} does nothing. The PC keeps pointing at the next instruction and the loop ends.`,
-            ja: `Zが${z}なので、${e.op}は何もしません。PCは次の命令を指したままなので、ループはここで終わります。`,
+            en: `Z is ${z}, so ${e.op} does not jump. The PC keeps pointing at the next instruction and the loop ends.`,
+            ja: `Zが${z}なので、${e.op}はジャンプしません。PCは次の命令を指したままなので、ループはここで終わります。`,
           };
     }
     case "halt":
@@ -935,7 +938,7 @@ function CpuDiagram({
           <DecodeCell
             x={408}
             w={176}
-            label={t({ en: "does", ja: "すること" })}
+            label={t({ en: "action", ja: "動作" })}
             big={decoded ? t(DOES[decoded.op](addrOf(decoded))) : "—"}
             small=""
             mono

@@ -39,8 +39,8 @@ export function FetchRace() {
     <Stage
       title={{ en: "The fetch race", ja: "フェッチ競争" }}
       hint={{
-        en: "Press the button. The CPU asks every level for a value at the same moment.",
-        ja: "ボタンを押すと、CPUがすべての階層へ同時に値を取りに行きます。このように値を取ってくることをフェッチといいます。",
+        en: "Press the button. The CPU asks every level for a value at the same moment. Getting a value from memory is called a fetch.",
+        ja: "ボタンを押すと、CPUがすべての階層へ同時に値を取りに行きます。メモリから値を取ってくることを「フェッチ」といいます。",
       }}
     >
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", marginBottom: 12 }}>
@@ -52,8 +52,8 @@ export function FetchRace() {
         </span>
         <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>
           <T
-            en={`This race is slowed down. One cycle here is ${MS_PER_CYCLE} ms, and a real one is ⅓ of a nanosecond.`}
-            ja={`このレースはスロー再生です。ここでの1サイクルは${MS_PER_CYCLE}\u00a0msですが、本物は⅓ナノ秒です。`}
+            en={`This race runs in slow motion. Here one cycle lasts ${MS_PER_CYCLE} ms. On a real 3 GHz CPU, it lasts ⅓ of a nanosecond.`}
+            ja={`このレースはスロー再生です。ここでは1サイクルが${MS_PER_CYCLE}\u00a0msですが、3\u00a0GHzの本物のCPUでは⅓ナノ秒です。`}
           />
         </span>
       </div>
@@ -137,8 +137,8 @@ export function FetchRace() {
         {over && (
           <span style={{ color: "var(--warn)" }}>
             <T
-              en={`The SSD value has traveled only ${ssdShare}% of the way. At this speed it would arrive in ${ssdEta.en}.`}
-              ja={`SSDの値は、まだ道のりの${ssdShare}%しか進んでいません。この速さだと、届くまでに${ssdEta.ja}かかります。`}
+              en={`The value from the SSD has covered only ${ssdShare}% of the way. At this speed, it would take ${ssdEta.en} to arrive.`}
+              ja={`SSDからの値は、まだ道のりの${ssdShare}%しか進んでいません。この速さだと、届くまでに${ssdEta.ja}かかります。`}
             />
           </span>
         )}

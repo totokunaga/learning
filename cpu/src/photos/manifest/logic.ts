@@ -10,8 +10,8 @@ export const photos = [
       ja: "小さな青いリレーと配線がぎっしり並んだ、背の高い金属のラック。復元されたコンピュータZuse Z3の一部",
     },
     caption: {
-      en: "Part of a rebuilt Zuse Z3, a computer from 1941, before transistors existed. The blue boxes are relays, switches that an electromagnet flips. They do the job of the transistors above.",
-      ja: "復元されたZuse Z3の一部です。Z3は、トランジスタがまだなかった1941年のコンピュータです。青い箱はリレーと呼ばれる、電磁石で切り替えるスイッチです。上の回路のトランジスタと同じ役目をしています。",
+      en: "Part of a rebuilt Zuse Z3, a computer from 1941, before transistors existed. The blue boxes are relays, switches that an electromagnet flips. They do the same job as the transistor switches above.",
+      ja: "復元されたZuse Z3の一部です。Z3は、トランジスタがまだなかった1941年のコンピュータです。青い箱はリレーと呼ばれる、電磁石で切り替えるスイッチです。上の回路でスイッチになっているトランジスタと同じ役目をしています。",
     },
   },
   {
@@ -22,7 +22,7 @@ export const photos = [
       ja: "銀色のピンが2列に14本並んだ黒いSN7400Nチップ。テキサス・インスツルメンツのロゴが印刷されている",
     },
     caption: {
-      en: "A 7400 chip made by Texas Instruments in 1973. Its 14 pins connect to four NAND gates like the one in the playground, plus power and ground.",
+      en: "A 7400 chip made by Texas Instruments in 1973. It holds four NAND gates like the one in the gate playground above. Its 14 pins connect to those gates and to power and ground.",
       ja: "テキサス・インスツルメンツが1973年に作った7400チップです。上で試したのと同じNANDゲートが4個入っています。14本のピンは、それらのゲートと電源、グラウンドにつながっています。",
     },
   },
@@ -30,12 +30,12 @@ export const photos = [
     id: "ls00-nand-die",
     file: "File:Ti-54LS00-HD.jpg",
     alt: {
-      en: "Microscope photo of a small square silicon die with blue and gold circuit traces and dark bond wires at its edges",
-      ja: "小さな正方形のシリコンダイの顕微鏡写真。青と金色の回路パターンがあり、縁には黒っぽいボンディングワイヤが見える",
+      en: "Microscope photo of a small silicon die with blue and gold circuit traces and dark bond wires at its edges",
+      ja: "小さなシリコンダイの顕微鏡写真。青と金色の回路パターンがあり、縁には黒っぽいボンディングワイヤが見える",
     },
     caption: {
-      en: "A microscope view of the silicon inside a 54LS00, a variant of the 7400 that also holds four NAND gates. The die is less than 1 mm wide. The thin dark lines at its edges are wires to the pins.",
-      ja: "54LS00の中にあるシリコンを顕微鏡で見たところです。54LS00は7400の派生版で、同じくNANDゲートを4個持っています。ダイの幅は1 mm足らずです。縁にある黒っぽい細い線は、ピンへつながる配線です。",
+      en: "A microscope view of the silicon inside a 54LS00, a close relative of the 7400 that also holds four NAND gates. The die is less than 1 mm wide. The dark wires at its edges lead to the pins.",
+      ja: "54LS00の中にあるシリコンを顕微鏡で見たところです。54LS00は7400の仲間で、同じくNANDゲートを4個持っています。ダイの幅は1 mm足らずです。縁にある黒っぽい線は、ピンへつながる配線です。",
     },
   },
 
@@ -86,8 +86,8 @@ export const photos = [
       ja: "両側に10本ずつ足がある黒いLS273チップ。緑の回路基板にはんだ付けされている",
     },
     caption: {
-      en: "A 74LS273 chip holds eight flip-flops that share one clock pin. That makes it an 8-bit register in a single chip, like the one in the demo.",
-      ja: "74LS273チップには、1本のクロックピンを共有するフリップフロップが8個入っています。つまり、このチップ1つがデモと同じ8ビットのレジスタです。",
+      en: "A 74LS273 chip holds eight flip-flops that share one clock pin, so this one chip is an 8-bit register. It has no LOAD input, so it stores its 8 inputs at every rising edge of the clock.",
+      ja: "74LS273チップには、1本のクロックピンを共有するフリップフロップが8個入っています。つまり、このチップ1つが8ビットのレジスタです。LOAD入力はないので、クロックが立ち上がるたびに8本の入力を記憶します。",
     },
   },
   {
@@ -98,20 +98,20 @@ export const photos = [
       ja: "緑色のRAMモジュールを2つの面から写した写真。片方にはラベル、もう片方には8個並んだ黒いチップが見える",
     },
     caption: {
-      en: "A 16 GB RAM stick, the same size as the RAM in the race. The row of eight black chips holds the data, and the gold edge plugs into the motherboard.",
-      ja: "16 GBのRAMモジュールで、上の競争に出てきたRAMと同じ容量です。8個並んだ黒いチップがデータを記憶し、金色の端子をマザーボードに差し込みます。",
+      en: "A 16 GB RAM stick, the same capacity as the RAM in the fetch race. The row of eight black chips holds the data, and the gold edge plugs into the motherboard.",
+      ja: "16 GBのRAMモジュールで、上のフェッチ競争に出てきたRAMと同じ容量です。8個並んだ黒いチップがデータを記憶し、金色の端子をマザーボードに差し込みます。",
     },
   },
   {
     id: "m2-ssd-flash",
     file: "File:Western Digital SN850X NVME solid state drive 8TB back side.jpg",
     alt: {
-      en: "The back of a long, thin black SSD board with two large square chips and gold contacts at one end",
-      ja: "細長い黒いSSD基板の裏側。大きな正方形のチップが2個あり、片方の端に金色の端子がある",
+      en: "The back of a long, thin black SSD board with two large black chips and gold contacts at one end",
+      ja: "細長い黒いSSD基板の裏側。大きな黒いチップが2個あり、片方の端に金色の端子がある",
     },
     caption: {
-      en: "An SSD, the slowest level in the race. The two large black chips are flash memory, which keeps your files when the power is off.",
-      ja: "競争でいちばん遅かったSSDです。大きな黒いチップ2個はフラッシュメモリで、電源を切ってもファイルが消えません。",
+      en: "An SSD, the slowest level in the fetch race. The two large black chips are flash memory, which keeps your files when the power is off.",
+      ja: "フェッチ競争でいちばん遅かったSSDです。大きな黒いチップ2個はフラッシュメモリで、電源を切ってもファイルが消えません。",
     },
   },
   {
@@ -122,8 +122,8 @@ export const photos = [
       ja: "長方形の青いシリコンダイの顕微鏡写真。左右の端には細かい回路のブロックがあり、真ん中には均一なしま模様が並んでいる",
     },
     caption: {
-      en: "The core chip of an AMD Ryzen 5 7600 under a microscope, about 10 mm wide. The cores sit along the left and right edges, and the evenly striped blocks between them are cache memory.",
-      ja: "AMD Ryzen 5 7600のコアが入ったチップを顕微鏡で見たところで、幅は約10 mmです。コアは左右の端に並んでいて、その間にある均一なしま模様のブロックがキャッシュメモリです。",
+      en: "The die that holds the cores of an AMD Ryzen 5 7600, seen under a microscope. It is about 10 mm wide. The cores sit along the left and right edges, and the evenly striped blocks between them are cache memory.",
+      ja: "AMD Ryzen 5 7600のコアが入ったダイを、顕微鏡で見たところです。幅は約10 mmです。コアは左右の端に並んでいて、その間にある均一なしま模様のブロックがキャッシュメモリです。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];

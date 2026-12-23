@@ -13,8 +13,9 @@ function Credit({ photo }: { photo: Photo }) {
   const t = useT();
   return (
     <span className="photo-credit">
-      <T en="Photo: " ja="写真: " />
-      {photo.author},{" "}
+      <T en="Photo: " ja="写真：" />
+      {photo.author}
+      <T en=", " ja="、" />
       {photo.licenseUrl ? (
         <a href={photo.licenseUrl} target="_blank" rel="noreferrer">
           {t(licenseName(photo.license))}
@@ -22,7 +23,7 @@ function Credit({ photo }: { photo: Photo }) {
       ) : (
         t(licenseName(photo.license))
       )}
-      <T en=", via " ja=" / 出典: " />
+      <T en=", via " ja="／出典：" />
       <a href={photo.sourceUrl} target="_blank" rel="noreferrer">
         Wikimedia Commons
       </a>
@@ -59,7 +60,7 @@ export function RealPhotos({ ids, title = IN_REAL_LIFE }: { ids: readonly PhotoI
               className="photo-frame"
               onClick={() => setOpen(p)}
               whileHover={{ scale: 1.02 }}
-              aria-label={t({ en: `Enlarge photo: ${p.alt.en}`, ja: `写真を拡大: ${p.alt.ja}` })}
+              aria-label={t({ en: `Enlarge photo: ${p.alt.en}`, ja: `写真を拡大：${p.alt.ja}` })}
             >
               <img src={url(p)} alt={t(p.alt)} width={p.width} height={p.height} loading="lazy" decoding="async" />
             </motion.button>

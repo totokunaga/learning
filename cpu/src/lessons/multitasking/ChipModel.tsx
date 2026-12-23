@@ -19,8 +19,8 @@ const INFO: Record<PartId, PartInfo> = {
       ja: "ニッケルでめっきした銅。はんだにふれる裏側の部分は、金でめっきされています。",
     },
     purpose: {
-      en: "Spreads the heat of the small, hot dies over a wide surface for the cooler to take away. It also shields the dies from the cooler's pressure. The notches in its sides make room for capacitors.",
-      ja: "小さくて熱いダイの熱を広い面に広げ、クーラーが運び去れるようにします。クーラーに押される力からダイを守る役目もあります。側面の切り欠きは、コンデンサを置く場所です。",
+      en: "Spreads the heat from the small, hot dies over a wide surface, where the cooler can carry it away. It also keeps the cooler's clamping force off the dies. The notches in its sides make room for capacitors.",
+      ja: "小さくて熱いダイの熱を広い面に広げて、クーラーへ逃がします。クーラーを押しつける力からダイを守る役目もあります。側面の切り欠きは、コンデンサをよけるためのものです。",
     },
     swatch: "#c9ccd2",
   },
@@ -28,8 +28,8 @@ const INFO: Record<PartId, PartInfo> = {
     name: { en: "Lid adhesive", ja: "ふたの接着剤" },
     material: { en: "A flexible adhesive", ja: "やわらかい接着剤" },
     purpose: {
-      en: "Glues the lid's eight feet to the substrate. It stays a little soft, so the lid and the substrate can expand by different amounts as they heat up.",
-      ja: "ふたの8本の足を基板に貼りつけます。少しやわらかいままなので、ふたと基板が熱でちがう量だけ伸びても、はがれません。",
+      en: "Glues the lid's eight feet to the substrate. It stays slightly soft, so the lid and the substrate can expand by different amounts as they heat up without coming apart.",
+      ja: "ふたの8本の足を基板に貼りつけます。固まったあとも少しやわらかいので、熱でふたと基板の伸び方がちがっても、はがれません。",
     },
     swatch: "#2b2d31",
   },
@@ -38,7 +38,7 @@ const INFO: Record<PartId, PartInfo> = {
     material: { en: "A thin layer of metal solder, mostly indium", ja: "インジウムを主成分とする、うすい金属はんだ" },
     purpose: {
       en: "Bonds each die to the lid and fills the microscopic gaps between them. Air carries heat poorly, so without this layer the dies would overheat.",
-      ja: "ダイとふたをくっつけ、そのあいだの目に見えないすき間をうめます。空気は熱を伝えにくいので、この層がないとダイが熱くなりすぎます。",
+      ja: "ダイとふたをくっつけ、そのあいだのごく小さなすき間をうめます。空気は熱を伝えにくいので、この層がないとダイが熱くなりすぎます。",
     },
     swatch: "#bfc4cc",
   },
@@ -46,11 +46,11 @@ const INFO: Record<PartId, PartInfo> = {
     name: { en: "Core die (CCD), ×2", ja: "コアのダイ（CCD）×2" },
     material: {
       en: "Silicon, 10.4 × 6.7 mm, with layers of copper wiring on its underside. Made on TSMC's 5 nm process.",
-      ja: "シリコン。大きさは10.4 × 6.7mmで、下の面に銅の配線の層が重なっています。TSMCの5nmプロセスで作られています。",
+      ja: "シリコン。大きさは10.4 × 6.7mmで、下の面には銅の配線が何層にも重なっています。TSMCの5nmプロセスで作られています。",
     },
     purpose: {
-      en: "Each die holds 8 complete cores and 32 MB of shared cache. These are the cores the scheduler hands out turns on.",
-      ja: "1つのダイに、完全なコアが8個と、共有の32MBキャッシュがあります。スケジューラが順番を割り当てるのは、このコアです。",
+      en: "Each die holds 8 complete cores and 32 MB of shared cache. These are the cores that the scheduler shares between programs.",
+      ja: "1枚のダイに、完全なコア8個と、それらが共有する32MBのキャッシュがのっています。スケジューラは、このコアをプログラムに順番に使わせます。",
     },
     swatch: "#122531",
   },
@@ -58,11 +58,11 @@ const INFO: Record<PartId, PartInfo> = {
     name: { en: "I/O die", ja: "I/Oダイ" },
     material: {
       en: "Silicon, 12.5 × 9.7 mm, with copper wiring. Made on TSMC's 6 nm process.",
-      ja: "シリコン。大きさは12.5 × 9.7mmで、銅の配線がのっています。TSMCの6nmプロセスで作られています。",
+      ja: "シリコン。大きさは12.5 × 9.7mmで、銅の配線があります。TSMCの6nmプロセスで作られています。",
     },
     purpose: {
-      en: "Connects the cores to everything else: the memory controller for the DDR5 RAM, 28 PCIe lanes for the graphics card and SSDs, and a small built-in GPU.",
-      ja: "コアとほかのすべてをつなぎます。DDR5メモリのためのメモリコントローラ、グラフィックボードやSSDのための28本のPCIeレーン、小さな内蔵GPUがあります。",
+      en: "Connects the cores to everything else. It holds the memory controller for the DDR5 RAM, 28 PCIe lanes for the graphics card and SSDs, and a small built-in GPU.",
+      ja: "コアと、コンピュータのほかの部分をつなぎます。DDR5メモリを制御するメモリコントローラ、グラフィックボードやSSDとつながる28本のPCIeレーン、小さな内蔵GPUを持っています。",
     },
     swatch: "#122531",
   },
@@ -70,7 +70,7 @@ const INFO: Record<PartId, PartInfo> = {
     name: { en: "Solder bumps", ja: "はんだバンプ" },
     material: { en: "Tiny balls of tin-based solder", ja: "スズを主成分とする、小さなはんだの粒" },
     purpose: {
-      en: "Each die is mounted face down, called flip chip. Thousands of bumps join the die's wiring to the substrate below it. Zoom in to see them.",
+      en: "Each die is mounted face down, a method called flip chip. Thousands of bumps join the die's wiring to the substrate below it. Zoom in to see them.",
       ja: "ダイは表を下にして取りつけられます。これをフリップチップといいます。何千個ものバンプが、ダイの配線を下の基板につなぎます。拡大すると見えます。",
     },
     swatch: "#c9ccd2",
@@ -80,19 +80,19 @@ const INFO: Record<PartId, PartInfo> = {
     material: { en: "Epoxy resin", ja: "エポキシ樹脂" },
     purpose: {
       en: "Fills the gap between each die and the substrate around the bumps. It holds the bumps in place so they don't crack as the chip heats and cools.",
-      ja: "ダイと基板のあいだの、バンプのまわりのすき間をうめます。チップが熱くなったり冷えたりしても、バンプが割れないように支えます。",
+      ja: "ダイと基板のあいだで、バンプのまわりのすき間をうめます。チップが熱くなったり冷えたりしても、バンプが割れないように支えます。",
     },
     swatch: "#8d9296",
   },
   caps: {
     name: { en: "Capacitors", ja: "コンデンサ" },
     material: {
-      en: "Many thin ceramic layers stacked between metal electrodes (MLCC), with metal terminals on two ends",
-      ja: "金属の電極のあいだに、うすいセラミックの層をたくさん重ねたもの（積層セラミックコンデンサ）。両はしに金属の端子があります",
+      en: "Thin layers of ceramic stacked between metal electrodes (an MLCC), with a metal terminal at each end",
+      ja: "うすいセラミックと金属の電極を何層にも重ねたもの（積層セラミックコンデンサ）。両端に金属の端子があります",
     },
     purpose: {
-      en: "Small stores of charge right next to the dies. When billions of transistors switch at once, they supply current faster than the distant power supply can, so the voltage stays steady.",
-      ja: "ダイのすぐそばにある、小さな電気のたくわえです。何十億個ものトランジスタがいっせいに切り替わるとき、遠くの電源よりも速く電流を送り、電圧を安定させます。",
+      en: "Hold small amounts of charge right next to the dies. When billions of transistors switch at once, they deliver current faster than the distant power supply can, so the voltage stays steady.",
+      ja: "ダイのすぐそばで、電気を少しだけためておきます。何十億個ものトランジスタがいっせいに切り替わると、遠くの電源より先に電流を送り、電圧が下がらないようにします。",
     },
     swatch: "#d3b58a",
   },
@@ -100,11 +100,11 @@ const INFO: Record<PartId, PartInfo> = {
     name: { en: "Package substrate", ja: "パッケージ基板" },
     material: {
       en: "Layers of fiberglass-reinforced resin with copper wiring between them, under a teal solder mask",
-      ja: "ガラス繊維で強くした樹脂の層と、そのあいだの銅の配線。表面は青緑色のソルダーレジストでおおわれています",
+      ja: "ガラス繊維入りの樹脂と銅の配線を、交互に重ねたもの。表面は青緑色のソルダーレジストでおおわれています",
     },
     purpose: {
-      en: "Spreads the dies' tiny, tightly packed connections out to pads big enough to touch the socket. Its wires also carry data between the core dies and the I/O die. The gold triangle marks the corner that goes on the socket's triangle.",
-      ja: "ダイの小さくて密な接続を、ソケットにふれられる大きさのパッドまで広げます。中の配線は、コアのダイとI/Oダイのあいだのデータも運びます。金色の三角は、ソケットの三角に合わせる角の目印です。",
+      en: "Fans the dies' tiny, tightly packed connections out to pads big enough for the socket's pins. Its wires also carry data between the core dies and the I/O die. The gold triangle marks the corner that lines up with the triangle on the socket.",
+      ja: "ダイの細かく密集した接続を、ソケットのピンが届く大きさのパッドまで広げます。中の配線は、コアのダイとI/Oダイのあいだのデータも運びます。金色の三角は、ソケットの三角に合わせる角の目印です。",
     },
     swatch: "#00566c",
   },
@@ -112,8 +112,8 @@ const INFO: Record<PartId, PartInfo> = {
     name: { en: "Contact pads", ja: "接点パッド" },
     material: { en: "Copper, plated with gold", ja: "金でめっきした銅" },
     purpose: {
-      en: "1,718 flat pads press onto springy pins in the motherboard socket, called AM5. They carry power, ground, and every signal in and out of the chip. Turn the chip over to see them.",
-      ja: "1,718個の平らなパッドが、AM5というマザーボードのソケットのばねのようなピンに押し当てられます。電源、グラウンド、チップに出入りするすべての信号を運びます。チップを裏返すと見えます。",
+      en: "1,718 flat pads press onto springy pins in the motherboard's AM5 socket. They carry power, ground, and every signal in and out of the chip. Turn the chip over to see them.",
+      ja: "1,718個の平らなパッドが、マザーボードのAM5ソケットにある、ばねのようなピンに押し当てられます。電源、グラウンド、チップに出入りするすべての信号を運びます。チップを裏返すと見えます。",
     },
     swatch: "#e0b85a",
   },
@@ -223,8 +223,8 @@ export default function ChipModelStage() {
     <Stage
       title={{ en: "A modern CPU, taken apart", ja: "いまのCPUを分解してみよう" }}
       hint={{
-        en: "Drag to turn the chip and scroll or pinch to zoom. Point at a part to see what it is. Turn it over to see the gold pads underneath.",
-        ja: "ドラッグでチップを回し、スクロールかピンチで拡大縮小できます。部品を指すと、それが何かがわかります。裏返すと、金色のパッドが見えます。",
+        en: "Drag to turn the chip, and scroll or pinch to zoom. Hover over or tap a part to see what it is. Turn the chip over to see the gold pads underneath.",
+        ja: "ドラッグでチップを回し、スクロールやピンチで拡大・縮小できます。部品にカーソルを合わせるかタップすると、説明が出ます。裏返すと、金色のパッドが見えます。",
       }}
     >
       <div
@@ -233,7 +233,7 @@ export default function ChipModelStage() {
         role="img"
         aria-label={t({
           en: "3D model of an AMD Ryzen 9 7950X package: a heat spreader, solder, two core dies, an I/O die, solder bumps, underfill, capacitors, a substrate and 1,718 contact pads",
-          ja: "AMD Ryzen 9 7950Xのパッケージの3Dモデル。ヒートスプレッダ、はんだ、2つのコアのダイ、I/Oダイ、はんだバンプ、アンダーフィル、コンデンサ、基板、1,718個の接点パッドがある",
+          ja: "AMD Ryzen 9 7950Xのパッケージの3Dモデル。ヒートスプレッダ、はんだ、2つのコアのダイ、I/Oダイ、はんだバンプ、アンダーフィル、コンデンサ、基板、1,718個の接点パッドがあります",
         })}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -252,7 +252,7 @@ export default function ChipModelStage() {
       {inline &&
         (tip || (
           <p className="cm-tip inline cm-tip-empty">
-            {t({ en: "Tap a part to see what it is.", ja: "部品をタップすると、それが何かがわかります。" })}
+            {t({ en: "Tap a part to see what it is.", ja: "部品をタップすると、説明が出ます。" })}
           </p>
         ))}
 
@@ -292,8 +292,8 @@ export default function ChipModelStage() {
       </div>
       <p className="cm-note">
         {t({
-          en: "Drawn to scale, 40 mm across. Every pad, capacitor and die sits where it does on photos of a real Ryzen 7000 chip taken apart. The thinnest layers use typical thicknesses, because AMD doesn't publish them.",
-          ja: "実際の縮尺（40mm四方）で描いています。パッド、コンデンサ、ダイは、分解した本物のRyzen 7000の写真と同じ位置にあります。いちばんうすい層は、AMDが厚さを公表していないので、よくある値を使っています。",
+          en: "Drawn to scale, 40 mm across. Every pad, capacitor and die is placed where it appears in photos of a real Ryzen 7000 chip taken apart. AMD doesn't publish how thick the thinnest layers are, so those use typical values.",
+          ja: "実際の縮尺（40mm四方）で描いています。パッド、コンデンサ、ダイは、分解した本物のRyzen 7000の写真のとおりの位置に置いています。いちばんうすい層の厚さはAMDが公表していないため、一般的な値を使っています。",
         })}
       </p>
     </Stage>

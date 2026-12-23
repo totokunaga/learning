@@ -98,16 +98,15 @@ export function HalfAdder() {
               in binary
               <span style={{ color: "var(--muted)" }}>
                 {" "}
-                (carry {Number(carry)}, sum {Number(sum)}) = {total}
+                (carry {Number(carry)}, sum {Number(sum)}), which is {total} in decimal
               </span>
             </>
           }
           ja={
             <>
-              （2進数）
+              （2進数）。
               <span style={{ color: "var(--muted)" }}>
-                {" "}
-                繰り上がり {Number(carry)}、和 {Number(sum)}、10進数では {total}
+                繰り上がり {Number(carry)}、和 {Number(sum)} で、10進数では {total} です。
               </span>
             </>
           }

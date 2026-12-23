@@ -5,19 +5,19 @@ import { RAIL_VOLTS, channelOf, chargeStep, currentInto, gatePhaseOf, type GateP
 
 const PHASE_TEXT: Record<GatePhase, Bi> = {
   charging: {
-    en: "Charging. Electrons leave the gate through the wire, toward the power line. The gate turns more positive, and once it passes the threshold the channel forms.",
+    en: "Charging. Electrons leave the gate through the wire, toward the power line. The gate turns more positive, and once it passes the threshold voltage, the channel forms.",
     ja: "充電中。電子が配線を通ってゲートから出ていき、電源線へ向かいます。ゲートはだんだんプラスになり、しきい値電圧を超えるとチャネルができます。",
   },
   on: {
-    en: "ON, and holding. The gate has reached the power line's voltage, so the current stops. The oxide blocks any path onward, and the gate stays on without drawing current.",
-    ja: "ONのまま保持。ゲートが電源線と同じ電圧になったので、電流は止まりました。酸化膜の先には道がないので、ゲートは電流を使わずにONのままでいられます。",
+    en: "ON, and holding. The gate has reached the power line's voltage, so the current stops. The oxide blocks the path into the silicon, so the transistor stays ON without drawing current.",
+    ja: "ONのまま保持。ゲートが電源線と同じ電圧になったので、電流は止まりました。酸化膜がシリコンへの道をふさいでいるので、トランジスタは電流を使わずにONのままでいられます。",
   },
   discharging: {
-    en: "Discharging. Electrons flow back onto the gate from ground. The gate's voltage falls, and below the threshold the channel disappears.",
-    ja: "放電中。電子がグラウンドからゲートへもどってきます。ゲートの電圧が下がり、しきい値電圧より下になるとチャネルが消えます。",
+    en: "Discharging. Electrons flow back onto the gate from ground. The gate's voltage falls, and once it drops below the threshold voltage, the channel disappears.",
+    ja: "放電中。電子がグラウンドからゲートへ戻ってきます。ゲートの電圧が下がり、しきい値電圧より下になるとチャネルが消えます。",
   },
   off: {
-    en: "OFF, and holding. The gate sits at 0 V, same as ground, so no current flows and there is no channel.",
+    en: "OFF, and holding. The gate sits at 0 V, the same as ground, so no current flows and there is no channel.",
     ja: "OFFのまま保持。ゲートはグラウンドと同じ0 Vなので、電流は流れず、チャネルもありません。",
   },
 };
@@ -113,10 +113,10 @@ export function GateDriver() {
         <circle cx={PIVOT[0]} cy={PIVOT[1]} r={6} fill="var(--text)" />
         <text x={30} y={126} fontSize={12} fill="var(--muted)">
           <tspan x={30}>
-            <T en="other transistors" ja="ほかのトランジスタ" />
+            <T en="other transistors" ja="ほかのトランジスタが" />
           </tspan>
           <tspan x={30} dy={15}>
-            <T en="pick a line" ja="が線を選ぶ" />
+            <T en="pick a line" ja="線を選ぶ" />
           </tspan>
         </text>
 

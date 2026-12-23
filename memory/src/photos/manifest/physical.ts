@@ -9,8 +9,8 @@ export const photos = [
       ja: "緑色のRAMスティックの両面。片面には白いラベルがあり、もう片面には黒いチップが4個ずつ2組並んでいる。どちらの面にも、下のふちに金の端子が並んでいる。",
     },
     caption: {
-      en: "Both sides of a 16 GB DDR5 stick, the same kind as in the drawing. All eight black chips are on one side, 2 GB each. The small parts in the middle are the stick's power circuit.",
-      ja: "16 GBのDDR5スティックの両面で、上の図と同じ種類です。8個の黒いチップはすべて片面にあり、1個あたり2 GBです。真ん中の小さな部品は、スティックの電源回路です。",
+      en: "Both sides of a 16 GB DDR5 stick, the same kind as in the model. All eight black chips are on one side, 2 GB each. The small parts in the middle are the stick's power circuit.",
+      ja: "16 GBのDDR5スティックの両面で、上の3Dモデルと同じ種類です。8個の黒いチップはすべて片面にあり、1個あたり2 GBです。真ん中の小さな部品は、スティックの電源回路です。",
     },
   },
   {

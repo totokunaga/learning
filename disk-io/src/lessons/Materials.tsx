@@ -1,11 +1,27 @@
+import { lazy, Suspense, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
 import { Callout, Stage } from "../components/ui";
 import { RealPhotos } from "../components/RealPhotos";
 import { T } from "../i18n";
-import { HddView } from "./materials/HddView";
-import { SsdView } from "./materials/SsdView";
 import { Compare } from "./materials/Compare";
 import "./Materials.css";
+
+const HddView = lazy(() => import("./materials/HddView").then((m) => ({ default: m.HddView })));
+const SsdView = lazy(() => import("./materials/SsdView").then((m) => ({ default: m.SsdView })));
+
+function Loading3D({ children }: { children: ReactNode }) {
+  return (
+    <Suspense
+      fallback={
+        <p className="m3d-loading">
+          <T en="Loading the 3D model…" ja="3Dモデルを読みこんでいます…" />
+        </p>
+      }
+    >
+      {children}
+    </Suspense>
+  );
+}
 
 export default function MaterialsLesson() {
   return (
@@ -75,11 +91,13 @@ export default function MaterialsLesson() {
       <Stage
         title={{ en: "An HDD with its lid off", ja: "ふたを外したHDD" }}
         hint={{
-          en: "Click a part, or pick one from the list, to see what it is made of and what it does.",
-          ja: "部品をクリックするか、上の一覧から選んで、何でできていて何をするのかを見てみましょう。",
+          en: "Drag to turn the drive and pinch to zoom. Point at a part to see what it is made of and what it does. Click it to fade the other parts, and click it again to bring them back. The slider is drawn larger than life so you can point at it.",
+          ja: "ドラッグで回し、ピンチで拡大できます。部品にポインタを重ねると、何でできていて何をするのかが出ます。クリックするとほかの部品がうすくなり、もう一度クリックすると元にもどります。スライダは指しやすいように実物より大きくかいています。",
         }}
       >
-        <HddView />
+        <Loading3D>
+          <HddView />
+        </Loading3D>
       </Stage>
       <Callout kind="fact">
         <p>
@@ -127,11 +145,13 @@ export default function MaterialsLesson() {
       <Stage
         title={{ en: "An M.2 SSD board", ja: "M.2 SSDの基板" }}
         hint={{
-          en: "Click a chip, the board, or the gold contacts to see what each is made of and what it does.",
-          ja: "チップや基板、金色の端子をクリックして、何でできていて何をするのかを見てみましょう。",
+          en: "Turn the board over to see the contacts on both faces. Point at a chip, the board, or the gold contacts to see what each is made of and what it does. Click one to fade the rest.",
+          ja: "基板を裏返すと、両面の端子が見えます。チップや基板、金色の端子にポインタを重ねて、何でできていて何をするのかを見てみましょう。クリックすると、ほかの部品がうすくなります。",
         }}
       >
-        <SsdView />
+        <Loading3D>
+          <SsdView />
+        </Loading3D>
       </Stage>
       <RealPhotos ids={["ssd-m2-bare", "ssd-mx500-revisions"]} />
 

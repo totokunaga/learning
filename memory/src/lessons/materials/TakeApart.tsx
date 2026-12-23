@@ -1,8 +1,10 @@
-import { useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { Suspense, lazy, useState } from "react";
 import { Stage } from "../../components/ui";
 import { T, useT, type Bi } from "../../i18n";
-import { BOARD, BOARD_LAYERS, NOTCH, PARTS, PART_IDS, STICK_VIEW, partBounds, type BoardLayer, type PartId } from "./stick";
+import { BOARD_LAYERS, PART_IDS, type BoardLayer, type PartId } from "./stick";
+import type { StickLabel } from "./StickModel";
+
+const StickModel = lazy(() => import("./StickModel"));
 
 type PartText = { name: Bi; madeOf: Bi; job: Bi };
 
@@ -53,192 +55,47 @@ const PART_TEXT: Record<PartId, PartText> = {
   },
 };
 
-const LAYER_STYLE: Record<BoardLayer, { fill: string; label: Bi }> = {
-  coating: { fill: "#1d6b45", label: { en: "green coating", ja: "緑のコーティング" } },
-  copper: { fill: "#c8773a", label: { en: "copper", ja: "銅" } },
-  fiberglass: { fill: "#d8cc96", label: { en: "fiberglass", ja: "ガラス繊維" } },
+const LAYER_LABEL: Record<Exclude<BoardLayer, "coating">, Bi> = {
+  copper: { en: "copper", ja: "銅" },
+  fiberglass: { en: "fiberglass", ja: "ガラス繊維" },
 };
 
-const GOLD = "#e3b341";
-const SPRING = { type: "spring", stiffness: 120, damping: 18 } as const;
-
-/** The board outline with the notch cut out of the bottom edge. */
-const BOARD_PATH = (() => {
-  const { x, y, w, h } = BOARD;
-  const bottom = y + h;
-  return `M${x} ${y} H${x + w} V${bottom} H${NOTCH.x + NOTCH.w} V${NOTCH.y} H${NOTCH.x} V${bottom} H${x} Z`;
-})();
-
-const FINGER_PITCH = 6;
-const contacts = PARTS.contacts[0]!.box;
-const FINGERS = Array.from({ length: Math.floor(contacts.w / FINGER_PITCH) }, (_, i) => contacts.x + i * FINGER_PITCH + 1).filter(
-  (x) => x + 4 < NOTCH.x - 2 || x > NOTCH.x + NOTCH.w + 2,
-);
-
-function offsetOf(piece: { apart: { dx: number; dy: number } }, apart: boolean) {
-  return apart ? { x: piece.apart.dx, y: piece.apart.dy } : { x: 0, y: 0 };
-}
-
-function BoardSheets({ apart, onPick }: { apart: boolean; onPick: () => void }) {
-  const t = useT();
-  const sheets = PARTS.board.map((piece, i) => ({ piece, layer: BOARD_LAYERS[i]!, i })).reverse();
-  return (
-    <g onClick={onPick} style={{ cursor: "pointer" }}>
-      {sheets.map(({ piece, layer, i }) => (
-        <motion.g key={i} initial={false} animate={offsetOf(piece, apart)} transition={SPRING}>
-          <g fill={LAYER_STYLE[layer].fill} stroke="rgb(0 0 0 / .35)" strokeWidth={1}>
-            <path d={BOARD_PATH} />
-          </g>
-          {i > 0 && (
-            <AnimatePresence>
-              {apart && (
-                <motion.text
-                  x={BOARD.x + BOARD.w - 8}
-                  y={BOARD.y + BOARD.h - 3}
-                  textAnchor="end"
-                  fontSize={12}
-                  fontWeight={700}
-                  fill={layer === "fiberglass" ? "#3b3520" : "#2a1406"}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1, transition: { delay: 0.35 } }}
-                  exit={{ opacity: 0 }}
-                >
-                  {t(LAYER_STYLE[layer].label)}
-                </motion.text>
-              )}
-            </AnimatePresence>
-          )}
-          {i === 0 && <Traces />}
-        </motion.g>
-      ))}
-    </g>
-  );
-}
-
-function Traces() {
-  return (
-    <g stroke="#c8773a" strokeOpacity={0.55} strokeWidth={1.2} fill="none">
-      {PARTS.chips.flatMap(({ box }) =>
-        [10, 20, 30, 40].map((dx) => <path key={`${box.x}-${dx}`} d={`M${box.x + dx} ${box.y + box.h} V${contacts.y - 2}`} />),
-      )}
-      <path d={`M${BOARD.x + 14} ${BOARD.y + 12} H${BOARD.x + BOARD.w - 14}`} />
-      <path d={`M${BOARD.x + 14} ${BOARD.y + 17} H${BOARD.x + BOARD.w - 14}`} />
-      <g fill="#c8773a" fillOpacity={0.35} stroke="none">
-        {PARTS.chips.map(({ box }) => (
-          <rect key={box.x} x={box.x + 3} y={box.y + 3} width={box.w - 6} height={box.h - 6} rx={2} />
-        ))}
-      </g>
-      <g fill="#a88b6a" stroke="none">
-        {PARTS.chips.map(({ box }) => (
-          <rect key={box.x} x={box.x + 18} y={box.y - 12} width={12} height={5} rx={1} />
-        ))}
-      </g>
-    </g>
-  );
-}
-
-function Chip({ x, y, w, h }: { x: number; y: number; w: number; h: number }) {
-  return (
-    <g>
-      <rect x={x} y={y} width={w} height={h} rx={3} fill="#1c1c22" stroke="#3a3a46" />
-      <circle cx={x + 6} cy={y + 6} r={2} fill="#3a3a46" />
-      <rect x={x + 9} y={y + h / 2 - 6} width={w - 18} height={3} rx={1} fill="#4b4b58" />
-      <rect x={x + 12} y={y + h / 2 + 2} width={w - 24} height={3} rx={1} fill="#4b4b58" />
-    </g>
-  );
-}
-
-function Label({ x, y, text, anchor = "middle" }: { x: number; y: number; text: string; anchor?: "middle" | "start" | "end" }) {
-  return (
-    <motion.text
-      x={x}
-      y={y}
-      textAnchor={anchor}
-      fontSize={15}
-      fontWeight={700}
-      fill="var(--text)"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1, transition: { delay: 0.35 } }}
-      exit={{ opacity: 0 }}
-    >
-      {text}
-    </motion.text>
-  );
-}
+/** Layer labels sit on the strip of each sheet that shows above the one in front of it, spread out so they do not cover each other. */
+const LABELS: readonly StickLabel[] = [
+  { part: "chips", piece: 5, at: { x: 0.5, y: 1, z: 1 }, side: "above", text: { en: "DRAM chips × 8", ja: "DRAMチップ × 8" } },
+  { part: "spd", piece: 0, at: { x: 0.5, y: 0, z: 1 }, side: "below", text: PART_TEXT.spd.name },
+  { part: "contacts", piece: 0, at: { x: 0.85, y: 0, z: 1 }, side: "below", text: PART_TEXT.contacts.name },
+  { part: "board", piece: 0, at: { x: 0.12, y: 1, z: 1 }, side: "below", text: { en: "circuit board", ja: "基板" } },
+  ...BOARD_LAYERS.flatMap((layer, i): StickLabel[] =>
+    layer === "coating" ? [] : [{ part: "board", piece: i, at: { x: 0.3 + 0.2 * i, y: 1, z: 1 }, side: "below", text: LAYER_LABEL[layer] }],
+  ),
+];
 
 export function TakeApart() {
   const t = useT();
   const [apart, setApart] = useState(false);
   const [picked, setPicked] = useState<PartId | null>(null);
-  const chipsApart = partBounds("chips", true);
-  const spdApart = partBounds("spd", true);
-  const contactsApart = partBounds("contacts", true);
-  const outline = picked ? partBounds(picked, apart) : null;
   const text = picked ? PART_TEXT[picked] : null;
 
   return (
     <Stage
       title={{ en: "Take apart a RAM stick", ja: "RAMスティックを分解しよう" }}
       hint={{
-        en: 'Press "Take it apart", then click any part to see what it is made of and what it does.',
-        ja: "「分解する」を押してから、好きな部品をクリックしましょう。何でできていて、どんな役目なのかがわかります。",
+        en: 'Press "Take it apart", then click any part to see what it is made of and what it does. Click an empty spot to see every part again. Drag the stick to turn it.',
+        ja: "「分解する」を押してから、好きな部品をクリックしましょう。何でできていて、どんな役目なのかがわかります。何もないところをクリックすると、すべての部品がもう一度見えます。スティックはドラッグすると回せます。",
       }}
     >
-      <svg
-        viewBox={`0 0 ${STICK_VIEW.w} ${STICK_VIEW.h}`}
-        width={STICK_VIEW.w}
-        role="img"
-        aria-label={t({ en: "A DDR5 RAM stick drawn from the front", ja: "正面から見たDDR5のRAMスティック" })}
-      >
-        <BoardSheets apart={apart} onPick={() => setPicked("board")} />
-
-        <motion.g initial={false} animate={offsetOf(PARTS.contacts[0]!, apart)} transition={SPRING} onClick={() => setPicked("contacts")} style={{ cursor: "pointer" }}>
-          <g fill={GOLD}>
-            {FINGERS.map((x) => (
-              <rect key={x} x={x} y={contacts.y} width={4} height={contacts.h} rx={1} />
-            ))}
-          </g>
-        </motion.g>
-
-        <motion.g initial={false} animate={offsetOf(PARTS.chips[0]!, apart)} transition={SPRING} onClick={() => setPicked("chips")} style={{ cursor: "pointer" }}>
-          {PARTS.chips.map(({ box }) => (
-            <Chip key={box.x} {...box} />
-          ))}
-        </motion.g>
-
-        <motion.g initial={false} animate={offsetOf(PARTS.spd[0]!, apart)} transition={SPRING} onClick={() => setPicked("spd")} style={{ cursor: "pointer" }}>
-          <Chip {...PARTS.spd[0]!.box} />
-        </motion.g>
-
-        <AnimatePresence>
-          {apart && (
-            <g key="labels" pointerEvents="none">
-              <Label x={chipsApart.x} y={chipsApart.y - 8} anchor="start" text={t({ en: "DRAM chips × 8", ja: "DRAMチップ × 8" })} />
-              <Label x={spdApart.x + spdApart.w + 10} y={spdApart.y + 15} anchor="start" text={t(PART_TEXT.spd.name)} />
-              <Label x={contactsApart.x} y={contactsApart.y + contactsApart.h + 15} anchor="start" text={t(PART_TEXT.contacts.name)} />
-              <Label x={BOARD.x + 10} y={BOARD.y + BOARD.h - 8} anchor="start" text={t({ en: "circuit board", ja: "基板" })} />
-            </g>
-          )}
-        </AnimatePresence>
-
-        {outline && (
-          <motion.rect
-            key={`${picked}-${apart}`}
-            x={outline.x - 5}
-            y={outline.y - 5}
-            width={outline.w + 10}
-            height={outline.h + 10}
-            rx={8}
-            fill="none"
-            stroke="var(--accent)"
-            strokeWidth={2.5}
-            strokeDasharray="6 5"
-            pointerEvents="none"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1, transition: { delay: 0.45 } }}
-          />
-        )}
-      </svg>
+      <div className="materials-stick" role="img" aria-label={t({ en: "A 3D model of a DDR5 RAM stick, seen from the front", ja: "正面から見たDDR5のRAMスティックの3Dモデル" })}>
+        <Suspense
+          fallback={
+            <p className="materials-stick-note">
+              <T en="Loading the 3D model" ja="3Dモデルを読み込んでいます" />
+            </p>
+          }
+        >
+          <StickModel apart={apart} picked={picked} onPick={setPicked} labels={LABELS} />
+        </Suspense>
+      </div>
 
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => setApart((a) => !a)}>

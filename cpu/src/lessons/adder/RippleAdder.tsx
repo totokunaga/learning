@@ -175,8 +175,8 @@ export function RippleAdder() {
     <Stage
       title={{ en: "4-bit ripple-carry adder", ja: "4ビットのリップルキャリー加算器" }}
       hint={{
-        en: "Click bits to pick two numbers, then press Add. Try 9 + 8 to see overflow. Then open the gates and add again.",
-        ja: "ビットをクリックして2つの数を決めたら、「足し算する」を押しましょう。9 + 8 を試すと、オーバーフローが見られます。次にゲートの中身を開いて、もう一度足してみましょう。",
+        en: "Click bits to pick two numbers, then press Add. Try 9 + 8 to see overflow. Then switch to \"Inside: the gates\" and press Add again.",
+        ja: "ビットをクリックして2つの数を決めたら、「足し算する」を押しましょう。9 + 8 を試すと、オーバーフローが見られます。次に「中身：ゲート」に切り替えて、もう一度「足し算する」を押してみましょう。",
       }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }} role="tablist">

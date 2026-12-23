@@ -45,15 +45,15 @@ export default function MultitaskingLesson() {
         <T
           en={
             <>
-              The <b>operating system</b> (OS) is a program whose job is to share the CPU between programs. Its{" "}
-              <b>scheduler</b> gives each program a short turn, called a <b>time slice</b>, then moves on to the next
-              one in line. The turns are so short that all the programs seem to run at once. Taking turns in a circle
-              like this is called <b>round-robin</b> scheduling.
+              The <b>operating system</b> (OS) is the program in charge of the computer. One of its jobs is to share the
+              CPU between programs. Its <b>scheduler</b> gives each program a short turn, called a <b>time slice</b>,
+              then moves on to the next one in line. The turns are so short that all the programs seem to run at once.
+              Taking turns in a circle like this is called <b>round-robin</b> scheduling.
             </>
           }
           ja={
             <>
-              <b>オペレーティングシステム</b>（OS）は、CPUを複数のプログラムで分け合うことが仕事のプログラムです。OSの中の<b>スケジューラ</b>は、各プログラムに<b>タイムスライス</b>と呼ばれる短い持ち時間を与え、それが終わると列の次のプログラムに移ります。持ち時間が短いので、すべてのプログラムが同時に動いているように見えます。このように輪になって順番に回すやり方を、<b>ラウンドロビン</b>方式のスケジューリングと呼びます。
+              <b>オペレーティングシステム</b>（OS）は、コンピュータ全体を管理するプログラムです。その仕事の1つが、CPUを複数のプログラムで分け合うことです。OSの中の<b>スケジューラ</b>は、各プログラムに<b>タイムスライス</b>と呼ばれる短い持ち時間を与え、それが終わると列の次のプログラムに移ります。持ち時間が短いので、すべてのプログラムが同時に動いているように見えます。このように輪になって順番に回すやり方を、<b>ラウンドロビン</b>方式のスケジューリングと呼びます。
             </>
           }
         />
@@ -69,35 +69,35 @@ export default function MultitaskingLesson() {
           en={
             <>
               Every program has its own register values: its own PC, its own A and B. To pause a program, the OS{" "}
-              <b>saves</b> those registers into that program's box in memory. To resume another program, it{" "}
-              <b>loads</b> that program's saved registers back into the core. The program continues from exactly where
-              it stopped, and it cannot tell that it was paused. That swap is a <b>context switch</b>. Watch the little
-              register tag move between the core and the cards above. No program does any work while the tag moves.
-              Those moments are the grey striped blocks on the timeline.
+              <b>saves</b> those registers to a spot in memory set aside for that program. To resume another program,
+              it <b>loads</b> that program's saved registers back into the core. The program continues from exactly
+              where it stopped, and it cannot tell that it was paused. That swap is a <b>context switch</b>. Watch the
+              little register tag move between the core and the cards above. No program does any work while the tag
+              moves. Those moments are the grey striped blocks on the timeline.
             </>
           }
           ja={
             <>
-              どのプログラムも、自分専用のレジスタの値を持っています。自分のPC、自分のA、自分のBです。プログラムを一時停止するとき、OSはそのレジスタの値を、メモリの中にあるそのプログラム用の箱に<b>保存</b>します。別のプログラムを再開するときは、そのプログラムの保存しておいたレジスタの値を、コアに<b>読み込み</b>ます。プログラムは止まったところからそのまま続きを始めます。プログラムから見ると、一時停止の前と後で何も変わりません。この入れ替えが<b>コンテキストスイッチ</b>です。上のカードとコアの間を、小さなレジスタの札が行き来するのを見てみましょう。札が動いている間は、どのプログラムも仕事をしていません。タイムラインの灰色のしま模様のブロックが、その時間です。
+              どのプログラムも、自分専用のレジスタの値を持っています。自分のPC、自分のA、自分のBです。プログラムを一時停止するとき、OSはそのレジスタの値を、メモリの中の、そのプログラム専用の場所に<b>保存</b>します。別のプログラムを再開するときは、そのプログラムの保存しておいたレジスタの値を、コアに<b>読み込み</b>ます。プログラムは止まったところからそのまま続きを始めます。プログラムから見ると、一時停止の前と後で何も変わりません。この入れ替えが<b>コンテキストスイッチ</b>です。上のカードとコアの間を、小さなレジスタの札が行き来するのを見てみましょう。札が動いている間は、どのプログラムも仕事をしていません。タイムラインの灰色のしま模様のブロックが、その時間です。
             </>
           }
         />
       </p>
       <p>
         <T
-          en="The time slice slider controls a trade-off. Tiny slices mean lots of switches, so a big share of the core's time goes to switching. Huge slices mean few switches. But while 🎮 Game has the core for a long turn, 🎵 Music and 💬 Chat have to wait, and the computer feels laggy. Real systems pick slices of a few milliseconds."
-          ja="タイムスライスのスライダーで調整するのは、トレードオフ（一方をよくすると、もう一方が悪くなる関係）です。スライスが極端に短いと切り替えが増え、コアの時間の大部分が切り替えに使われます。スライスが極端に長いと、切り替えは減ります。でも🎮 ゲームが長い順番でコアを使っている間、🎵 音楽と💬 チャットは待たされるので、コンピュータの動きがもたついて感じられます。実際のシステムは、数ミリ秒のスライスを選んでいます。"
+          en="The time slice slider controls a trade-off. Tiny slices mean lots of switches, so a big share of the core's time goes to switching. Huge slices mean few switches. But while 🎮 Game has the core for a long turn, 🎵 Music and 💬 Chat have to wait, and the computer feels laggy. Real systems pick slices of a few to a few tens of milliseconds."
+          ja="タイムスライスのスライダーで調整するのは、トレードオフ（一方をよくすると、もう一方が悪くなる関係）です。スライスが極端に短いと切り替えが増え、コアの時間の多くが切り替えに使われます。スライスが極端に長いと、切り替えは減ります。でも🎮 ゲームが長い持ち時間でコアを使っている間、🎵 音楽と💬 チャットは待たされるので、コンピュータの動きがもたついて感じられます。実際のシステムは、数ミリ秒から数十ミリ秒のスライスを選んでいます。"
         />
       </p>
 
       <h2>
-        <T en="Who decides when to switch? Interrupts" ja="いつ切り替えるのか？ 割り込みのしくみ" />
+        <T en="Who decides when to switch? Interrupts" ja="いつ切り替えるかを決めるもの：割り込み" />
       </h2>
       <p>
         <T
           en={
             <>
-              A program never has to give up the CPU on its own. A small <b>timer</b> chip sends the core an{" "}
+              A program never has to give up the CPU on its own. A small <b>timer</b> circuit sends the core an{" "}
               <b>interrupt</b> when the time slice is up. An interrupt is a signal that makes the CPU stop the current
               program and jump into the OS. The OS then picks which program runs next. The core shows ⏰ when this
               happens. Devices send interrupts too. When the disk or the network delivers data, it sends an interrupt,
@@ -106,7 +106,7 @@ export default function MultitaskingLesson() {
           }
           ja={
             <>
-              プログラムが自分からCPUを手放す必要はありません。タイムスライスが終わると、小さな<b>タイマー</b>のチップがコアに<b>割り込み</b>を送ります。割り込みとは、CPUにいまのプログラムを止めさせ、OSへジャンプさせる信号です。そのあとOSが、次にどのプログラムを動かすかを選びます。このとき、コアには⏰が表示されます。割り込みは周辺の装置からも届きます。ディスクやネットワークも、データを届けると割り込みを送ります。すると、待っていたプログラムが順番待ちの列に戻ります。そのカードには📨が表示されます。
+              プログラムが自分からCPUを手放す必要はありません。タイムスライスが終わると、小さな<b>タイマー</b>回路がコアに<b>割り込み</b>を送ります。割り込みとは、CPUにいまのプログラムを止めさせ、OSへジャンプさせる信号です。そのあとOSが、次にどのプログラムを動かすかを選びます。このとき、コアには⏰が表示されます。割り込みを送るのは、タイマーだけではありません。ディスクやネットワークも、データを届けると割り込みを送ります。すると、待っていたプログラムが順番待ちの列に戻ります。そのカードには📨が表示されます。
             </>
           }
         />
@@ -116,13 +116,14 @@ export default function MultitaskingLesson() {
           en={
             <>
               Disks and networks are thousands to millions of times slower than the CPU. A program that's waiting for
-              them is <b>blocked</b>. The scheduler skips it and gives the core to a program that is ready to run. In
-              the timeline, look at the 💤 rows for 🎵 Music and 🌐 Browser.
+              them is <b>blocked</b>. It is waiting for <b>I/O</b>, short for input and output. The scheduler skips
+              it and gives the core to a program that is ready to run. In the timeline, look at the 💤 rows for 🎵 Music
+              and 🌐 Browser.
             </>
           }
           ja={
             <>
-              ディスクやネットワークは、CPUより数千倍から数百万倍も遅いです。それらを待っているプログラムは<b>ブロック</b>された状態、つまりI/O待ちになります。スケジューラはそのプログラムを飛ばして、すぐに動けるプログラムにコアを渡します。タイムラインで、🎵 音楽と🌐 ブラウザの💤の行を見てみましょう。
+              ディスクやネットワークは、CPUより数千倍から数百万倍も遅いです。それらを待っているプログラムは、<b>ブロック</b>された状態になります。<b>I/O</b>（入出力）を待っているので、I/O待ちともいいます。スケジューラはそのプログラムを飛ばして、すぐに動けるプログラムにコアを渡します。タイムラインで、🎵 音楽と🌐 ブラウザの💤の行を見てみましょう。
             </>
           }
         />
@@ -135,14 +136,14 @@ export default function MultitaskingLesson() {
         <T
           en={
             <>
-              A <b>multi-core</b> chip puts several complete cores on one piece of silicon. Each has its own registers,
-              ALU and fetch-decode-execute loop, so different programs run at the same instant. The scheduler now
-              hands out turns on every core.
+              A <b>multi-core</b> chip has several complete cores. Each has its own registers, ALU and
+              fetch-decode-execute loop, so different programs can run at the same instant. The scheduler now hands out
+              turns on every core.
             </>
           }
           ja={
             <>
-              <b>マルチコア</b>のチップは、1枚のシリコンの上に、完全なコアをいくつも載せています。コアごとに自分のレジスタ、ALU、フェッチ・デコード・実行のくり返しを持っているので、別々のプログラムが同じ瞬間に動けます。スケジューラは、すべてのコアに順番を割り当てます。
+              <b>マルチコア</b>のチップには、完全なコアがいくつも入っています。コアごとに自分のレジスタ、ALU、フェッチ・デコード・実行のくり返しを持っているので、別々のプログラムが同じ瞬間に動けます。スケジューラは、それぞれのコアで、プログラムに順番を割り当てます。
             </>
           }
         />
@@ -151,8 +152,9 @@ export default function MultitaskingLesson() {
         <T
           en={
             <>
-              One program can also split its work into <b>threads</b>: separate streams of instructions that share the
-              program's memory. With spare cores, a two-thread game can run on two cores at once.
+              One program can also split its work into <b>threads</b>. A thread is a separate stream of instructions
+              that shares the program's memory with the other threads. With spare cores, a two-thread game can run on
+              two cores at once.
             </>
           }
           ja={
@@ -178,15 +180,15 @@ export default function MultitaskingLesson() {
         <T
           en={
             <>
-              Where do those cores live? In a desktop CPU like AMD's Ryzen 7000 series, from 2022, they sit on two small
-              silicon <b>dies</b> of 8 cores each. A third die handles memory and the connections to the rest of the
-              computer. All three are sealed inside one <b>package</b> about 40 mm square, the part you hold in your
-              hand.
+              Where do those cores live? In a 16-core desktop CPU like AMD's Ryzen 9 7950X, from 2022, they sit on two
+              small silicon <b>dies</b>, 8 cores on each. A third die handles memory and the connections to the rest of
+              the computer. All three are sealed inside a single <b>package</b> about 40 mm square. The package is the
+              part you hold when you install a CPU.
             </>
           }
           ja={
             <>
-              そのコアはどこにあるのでしょう？ 2022年に出たAMD Ryzen 7000シリーズのようなデスクトップ用CPUでは、8コアずつをのせた2枚の小さなシリコンの<b>ダイ</b>にあります。3枚目のダイは、メモリとコンピュータのほかの部分とのつながりを受け持ちます。3枚とも、手に持てる40mm四方ほどの1つの<b>パッケージ</b>に閉じこめられています。
+              そのコアはどこにあるのでしょう？ 2022年に出たAMD Ryzen 9 7950Xのような16コアのデスクトップ用CPUでは、コアは8個ずつ、2枚の小さなシリコンの<b>ダイ</b>にのっています。3枚目のダイは、メモリや、コンピュータのほかの部分とのつながりを受け持ちます。3枚のダイは、40mm四方ほどの1つの<b>パッケージ</b>に封じこめられています。CPUを取りつけるときに手で持つのが、このパッケージです。
             </>
           }
         />
@@ -199,8 +201,8 @@ export default function MultitaskingLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en="A phone today has around 6 to 8 cores, and a laptop often has 8 to 16 or more. Your OS manages thousands of threads and switches each core hundreds or thousands of times every second. The demos here run much slower so you can watch."
-            ja="いまのスマートフォンにはおよそ6〜8個のコアがあり、ノートパソコンでは8〜16個以上あることもよくあります。OSは何千ものスレッドを管理し、各コアを1秒間に何百回から何千回も切り替えています。ここのデモは、目で追えるようにずっとゆっくり動かしています。"
+            en="A phone today has around 6 to 8 cores, and a laptop often has 8 to 16 or more. Your OS manages thousands of threads and switches each core hundreds or thousands of times every second. The demos here run much slower so you can watch, and they make each switch far more costly than a real one, which takes only a few microseconds."
+            ja="いまのスマートフォンにはおよそ6〜8個のコアがあり、ノートパソコンでは8〜16個以上あることもよくあります。OSは何千ものスレッドを管理し、各コアを1秒間に何百回から何千回も切り替えています。ここのデモは、目で追えるようにずっとゆっくり動かしています。切り替えにかかる時間も、実際の数マイクロ秒よりずっと長くしています。"
           />
         </p>
       </Callout>
@@ -225,8 +227,8 @@ function SingleCoreStage() {
       ? {
           icon: "😵",
           text: {
-            en: "Mostly switching! A big share of the core's time goes to saving and loading registers.",
-            ja: "ほとんど切り替えばかり！ コアの時間の大部分が、レジスタの保存と読み込みに使われています。",
+            en: "Too much switching! A big share of the core's time goes to saving and loading registers.",
+            ja: "切り替えが多すぎます！ コアの時間の多くが、レジスタの保存と読み込みに使われています。",
           },
           color: "var(--bad)",
         }
@@ -287,7 +289,7 @@ function SingleCoreStage() {
       >
         <Stat label={t({ en: "everything finished at", ja: "すべて終わった時刻" })} value={`${stats.end} ms`} />
         <Stat
-          label={t({ en: "time lost to switching", ja: "切り替えに使われた時間" })}
+          label={t({ en: "time lost to switching", ja: "切り替えに使われた時間の割合" })}
           value={`${Math.round(stats.switchShare * 100)}%`}
           meter={stats.switchShare / 0.5}
           bad={stats.switchShare > 0.35}
@@ -606,7 +608,7 @@ function SchedulerView({
             setPlaying(false);
           }}
         >
-          <T en="↺ Restart" ja="↺ 最初から" />
+          <T en="↺ Reset" ja="↺ リセット" />
         </button>
         <input
           type="range"
@@ -634,12 +636,12 @@ const STATUS: Record<ProcNow["status"], { text: (now: ProcNow) => Bi; color: str
     text: (now) => ({ en: `▶ running on core ${(now.core ?? 0) + 1}`, ja: `▶ コア${(now.core ?? 0) + 1}で実行中` }),
     color: "var(--accent)",
   },
-  switching: { text: () => ({ en: "⇄ registers loading…", ja: "⇄ レジスタ読込中…" }), color: "var(--accent-2)" },
+  switching: { text: () => ({ en: "⇄ loading registers…", ja: "⇄ レジスタを読み込み中…" }), color: "var(--accent-2)" },
   ready: { text: () => ({ en: "⏳ waiting for a turn", ja: "⏳ 順番待ち" }), color: "var(--muted)" },
   blocked: {
     text: (now) =>
       now.on
-        ? { en: `💤 waiting for ${DEVICE[now.on].en}`, ja: `💤 ${DEVICE[now.on].ja}待ち` }
+        ? { en: `💤 waiting for the ${DEVICE[now.on].en}`, ja: `💤 ${DEVICE[now.on].ja}待ち` }
         : { en: "💤 waiting for I/O", ja: "💤 I/O待ち" },
     color: "var(--warn)",
   },
@@ -690,8 +692,8 @@ function ProcessCard({
           !woke
             ? status.text(now)
             : p.io
-              ? { en: `📨 ${DEVICE[p.io.on].en} done! Back in line`, ja: `📨 ${DEVICE[p.io.on].ja}から届きました！ 列に戻ります` }
-              : { en: "📨 data done! Back in line", ja: "📨 データが届きました！ 列に戻ります" },
+              ? { en: `📨 ${DEVICE[p.io.on].en} data arrived! Back in line`, ja: `📨 ${DEVICE[p.io.on].ja}からデータが届きました！ 列に戻ります` }
+              : { en: "📨 data arrived! Back in line", ja: "📨 データが届きました！ 列に戻ります" },
         )}
       </div>
       <div
@@ -757,7 +759,7 @@ function CoreBox({
         <span style={{ fontSize: ".8rem", fontWeight: 700, color: core.kind === "run" ? p?.color : "var(--muted)" }}>
           {core.kind === "run" && p
             ? `${p.icon} ${t(p.name)}`
-            : t(core.kind === "switch" ? { en: "context switch", ja: "切り替え中" } : { en: "idle", ja: "アイドル" })}
+            : t(core.kind === "switch" ? { en: "context switch", ja: "切り替え中" } : { en: "idle", ja: "空き" })}
         </span>
       </div>
       <div
@@ -786,7 +788,7 @@ function CoreBox({
               loading(core) || !from
                 ? {
                     en: `loading ${p?.icon ?? "the next program"}'s registers…`,
-                    ja: `${p?.icon ?? "次のプログラム"}のレジスタを読込中…`,
+                    ja: `${p?.icon ?? "次のプログラム"}のレジスタを読み込み中…`,
                   }
                 : { en: `saving ${from.icon}'s registers…`, ja: `${from.icon}のレジスタを保存中…` },
             )}
@@ -926,7 +928,7 @@ function Gantt({
           </text>
         ))}
         <text x={4} y={height - 4} fontSize={10} fill="var(--muted)">
-          {tr({ en: "time (ms)", ja: "時間 (ms)" })}
+          {tr({ en: "time (ms)", ja: "時間（ms）" })}
         </text>
       </svg>
     </div>

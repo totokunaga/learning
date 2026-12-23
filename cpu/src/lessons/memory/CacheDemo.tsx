@@ -25,14 +25,14 @@ function describe({ address, access }: Report): Bi {
   if (access.hit)
     return {
       en: `Address ${address}: HIT! L1 had a copy, so the load took ${access.cycles} cycles.`,
-      ja: `アドレス ${address}：ヒット！ L1にコピーがあったので、${access.cycles}サイクルで読み込めました。`,
+      ja: `アドレス ${address}：ヒット！L1にコピーがあったので、${access.cycles}サイクルで読み込めました。`,
     };
   const { evicted } = access;
   return {
     en: `Address ${address}: MISS. It wasn't in L1, so the CPU waited ${access.cycles} cycles for RAM. A copy is now in the cache.${
       evicted === null ? "" : ` The copy replaced address ${evicted}, which was used longest ago.`
     }`,
-    ja: `アドレス ${address}：ミス。L1になかったので、CPUはRAMを${access.cycles}サイクル待ちました。いまはキャッシュにコピーがあります。${
+    ja: `アドレス ${address}：ミス。L1になかったので、CPUはRAMを${access.cycles}サイクル待ちました。これでキャッシュにコピーが入りました。${
       evicted === null ? "" : `このコピーは、いちばん長く使われていなかったアドレス ${evicted} と入れ替わりました。`
     }`,
   };
@@ -284,9 +284,15 @@ export function CacheDemo() {
             <T
               en={
                 <>
-                  <span style={{ color: "var(--good)" }}>{stats.hits} hits</span> ·{" "}
-                  <span style={{ color: "var(--bad)" }}>{stats.misses} misses</span> · {stats.cycles} cycles{" "}
-                  <span style={{ color: "var(--muted)" }}>(no cache: {loads * MEMORY.ram.cycles})</span>
+                  <span style={{ color: "var(--good)" }}>
+                    {stats.hits} {stats.hits === 1 ? "hit" : "hits"}
+                  </span>{" "}
+                  ·{" "}
+                  <span style={{ color: "var(--bad)" }}>
+                    {stats.misses} {stats.misses === 1 ? "miss" : "misses"}
+                  </span>{" "}
+                  · {stats.cycles} cycles{" "}
+                  <span style={{ color: "var(--muted)" }}>(without a cache: {loads * MEMORY.ram.cycles})</span>
                 </>
               }
               ja={

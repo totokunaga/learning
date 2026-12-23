@@ -1,4 +1,3 @@
-import type { KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { T, useT } from "../../i18n";
 import type { PartInfo } from "./parts";
@@ -11,14 +10,14 @@ export function PartButtons<Id extends string>({
 }: {
   ids: readonly Id[];
   table: Record<Id, PartInfo>;
-  selected: Id;
-  onSelect: (id: Id) => void;
+  selected: Id | null;
+  onSelect: (id: Id | null) => void;
 }) {
   const t = useT();
   return (
     <div className="mat-pills" role="group" aria-label={t({ en: "Parts", ja: "部品" })}>
       {ids.map((id) => (
-        <button key={id} type="button" className={id === selected ? "mat-pill active" : "mat-pill"} aria-pressed={id === selected} onClick={() => onSelect(id)}>
+        <button key={id} type="button" className={id === selected ? "mat-pill active" : "mat-pill"} aria-pressed={id === selected} onClick={() => onSelect(id === selected ? null : id)}>
           {t(table[id].name)}
         </button>
       ))}
@@ -26,8 +25,14 @@ export function PartButtons<Id extends string>({
   );
 }
 
-export function PartCard({ info }: { info: PartInfo }) {
+export function PartCard({ info }: { info: PartInfo | null }) {
   const t = useT();
+  if (!info)
+    return (
+      <p className="mat-card mat-card-empty">
+        <T en="Pick a part to see what it is made of and what it does. The other parts fade so you can see it." ja="部品を選ぶと、何でできていて何をするのかが出ます。ほかの部品はうすくなるので、選んだ部品がよく見えます。" />
+      </p>
+    );
   return (
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
@@ -57,22 +62,4 @@ export function PartCard({ info }: { info: PartInfo }) {
       </motion.div>
     </AnimatePresence>
   );
-}
-
-/** Props that make an SVG group act as a button for one part. */
-export function partProps<Id extends string>(id: Id, label: string, selected: Id, onSelect: (id: Id) => void) {
-  return {
-    role: "button",
-    tabIndex: 0,
-    "aria-label": label,
-    "aria-pressed": id === selected,
-    className: id === selected ? "mat-part selected" : "mat-part",
-    onClick: () => onSelect(id),
-    onKeyDown: (e: KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        onSelect(id);
-      }
-    },
-  } as const;
 }

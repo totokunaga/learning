@@ -81,13 +81,13 @@ function caption(now: number, end: number, trace: readonly FullAdderTrace[]): Bi
     };
   if (now < end)
     return {
-      en: `${now} gate delays. ${ready} of ${WIDTH} sum bits are ready. The columns to the left are waiting for the carry.`,
-      ja: `${now}ゲート遅延。${WIDTH}つの和のビットのうち${ready}つが決まりました。左の桁は繰り上がりを待っています。`,
+      en: `${now} gate delays. ${ready} of ${WIDTH} sum bits are ready. The columns further left are still waiting for their carry.`,
+      ja: `${now}ゲート遅延。和のビット${WIDTH}つのうち${ready}つが決まりました。それより左の桁は、まだ繰り上がりを待っています。`,
     };
   const lost = trace.at(-1)!.carryOut.value;
   return {
-    en: `Done after ${end} gate delays. Each column had to wait 2 more delays for the carry from its right.${lost ? " The last carry has nowhere to go, so it is lost." : ""} A 64-bit adder built this way would need ${BITS_64_DELAY}.`,
-    ja: `${end}ゲート遅延で完了。どの桁も、右から来る繰り上がりを2ゲート遅延ずつ余分に待ちました。${lost ? "最後の繰り上がりは入る桁がないので消えます。" : ""}この作りの64ビット加算器なら、${BITS_64_DELAY}ゲート遅延かかります。`,
+    en: `Done after ${end} gate delays. Each column finished 2 gate delays after the column on its right, because it had to wait for that column's carry.${lost ? " The last carry has nowhere to go, so it is lost." : ""} A 64-bit adder built this way would need ${BITS_64_DELAY} gate delays.`,
+    ja: `${end}ゲート遅延で完了。どの桁も右隣の桁からの繰り上がりを待つので、右隣より2ゲート遅延あとに終わりました。${lost ? "最後の繰り上がりは入る桁がないので消えます。" : ""}この作りの64ビット加算器なら、${BITS_64_DELAY}ゲート遅延かかります。`,
   };
 }
 
@@ -176,8 +176,8 @@ export function GateRipple({ a, b, onA, onB }: { a: number; b: number; onA: (n: 
                     </g>
                   );
                 })}
-                <Chip x={40} y={24} sig={col.a} now={Infinity} onClick={flip(a, onA)} label={`A ${place}s = ${Number(col.a.value)}`} />
-                <Chip x={64} y={24} sig={col.b} now={Infinity} onClick={flip(b, onB)} label={`B ${place}s = ${Number(col.b.value)}`} />
+                <Chip x={40} y={24} sig={col.a} now={Infinity} onClick={flip(a, onA)} label={t({ en: `A ${place}s = ${Number(col.a.value)}`, ja: `A ${place}の位 = ${Number(col.a.value)}` })} />
+                <Chip x={64} y={24} sig={col.b} now={Infinity} onClick={flip(b, onB)} label={t({ en: `B ${place}s = ${Number(col.b.value)}`, ja: `B ${place}の位 = ${Number(col.b.value)}` })} />
                 <Chip x={52} y={227} sig={col.sum} now={now} />
               </g>
             );
@@ -212,7 +212,7 @@ export function GateRipple({ a, b, onA, onB }: { a: number; b: number; onA: (n: 
           {t({ en: "Add", ja: "足し算する" })}
         </button>
         <span className="mono" style={{ color: "var(--muted)" }}>
-          {t({ en: `gate delays: ${now} / ${end}`, ja: `ゲート遅延: ${now} / ${end}` })}
+          {t({ en: `gate delays: ${now} / ${end}`, ja: `ゲート遅延：${now} / ${end}` })}
         </span>
       </div>
     </>

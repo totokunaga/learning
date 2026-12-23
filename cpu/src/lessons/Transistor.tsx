@@ -21,7 +21,7 @@ export default function TransistorLesson() {
           }
           ja={
             <>
-              トランジスタは、動く部品のないスイッチです。指でレバーを押す代わりに、小さな電圧でONとOFFを切りかえます。ノートパソコンのCPUは、このスイッチを数百億個もつなぎ合わせたもので、いちばん忙しいものは1秒間に何十億回も切りかわります。このコースの残りはすべて、そのつなぎ方の話です。
+              トランジスタは、動く部品のないスイッチです。指でレバーを押す代わりに、小さな電圧でONとOFFを切り替えます。ノートパソコンのCPUは、このスイッチを数百億個もつなぎ合わせたものです。そのうち最もよく動くスイッチは、1秒間に何十億回も切りかわります。このコースの残りはすべて、そのつなぎ方の話です。
             </>
           }
         />
@@ -35,7 +35,7 @@ export default function TransistorLesson() {
           en={
             <>
               The kind used in CPUs is called a MOSFET, short for metal-oxide-semiconductor field-effect transistor. The
-              name lists its layers from top to bottom. Here is a slice through one:
+              first three words name its layers from top to bottom. Here is a slice through one:
             </>
           }
           ja={
@@ -134,7 +134,7 @@ export default function TransistorLesson() {
         <T
           en={
             <>
-              Its channel is made of electrons, which carry a negative charge, so this kind is called an{" "}
+              This transistor's channel is made of electrons, which carry a negative charge, so this kind is called an{" "}
               <strong>nMOS</strong> transistor, with n for negative. Its mirror image is the <strong>pMOS</strong>{" "}
               transistor. A pMOS swaps the two kinds of silicon. Its source and drain are p-type islands in n-type
               silicon, and its channel is made of holes. In a chip, it also works the opposite way. A pMOS turns on when
@@ -155,8 +155,8 @@ export default function TransistorLesson() {
       <Stage
         title={{ en: "A MOSFET, sliced open", ja: "MOSFETを切って中を見る" }}
         hint={{
-          en: "Drag the gate voltage up past the threshold, or press the button to flip the switch.",
-          ja: "ゲート電圧をしきい値電圧より上まで動かすか、ボタンを押してスイッチを切りかえてみましょう。",
+          en: "Drag the gate voltage slider up slowly and find the threshold voltage, where the transistor turns on. Or press the button to flip the switch.",
+          ja: "ゲート電圧のスライダーをゆっくり右へ動かして、トランジスタがONになる電圧（しきい値電圧）を見つけましょう。ボタンを押してスイッチを切り替えることもできます。",
         }}
       >
         <CrossSection />
@@ -188,15 +188,15 @@ export default function TransistorLesson() {
         <T
           en={
             <>
-              The gate has to conduct electricity. For decades it was made of polysilicon, silicon packed with so many
-              impurity atoms that it conducts almost like a metal. Since 2007, most fast chips have used a real metal
-              gate instead. A tiny tungsten plug joins the top of the gate to copper wires that run in layers above the
+              The gate has to conduct electricity. For decades it was made of polysilicon, silicon doped so heavily
+              that it conducts almost like a metal. In 2007 Intel switched to a real metal gate,
+              and other fast chips followed. A tiny tungsten plug joins the top of the gate to copper wires that run in layers above the
               transistors.
             </>
           }
           ja={
             <>
-              ゲートは電気を通さなければなりません。何十年もの間、ゲートはポリシリコンでできていました。不純物の原子を大量に混ぜて、金属に近いほど電気を通すようにしたシリコンです。2007年からは、速いチップのほとんどが本物の金属でゲートを作っています。ゲートの上には小さなタングステンの柱があり、トランジスタの上に何層にも重なった銅の配線とつながっています。
+              ゲートは電気を通さなければなりません。何十年もの間、ゲートはポリシリコンでできていました。大量にドーピングして、金属に近いほど電気を通すようにしたシリコンです。2007年にIntelが本物の金属のゲートに切り替え、ほかの速いチップもあとに続きました。ゲートの上には小さなタングステンの柱があり、トランジスタの上に何層にも重なった銅の配線とつながっています。
             </>
           }
         />
@@ -214,7 +214,7 @@ export default function TransistorLesson() {
           }
           ja={
             <>
-              その配線をたどると、ほかのトランジスタに行き着きます。ほかのトランジスタが、この配線をチップの電源線（約1ボルト）か、グラウンド（0ボルト）のどちらかにつなぎます。電源線そのものが切りかわることはありません。チップが動いている間ずっと1ボルトのままで、変わるのはつなぎ先だけです。そのほかのトランジスタも自分のゲートで操られていて、そのゲートはさらに別のトランジスタにつながっています。こうして、あるトランジスタが次のトランジスタを操ります。どちらの線につなぐかを選ぶトランジスタの組は、レッスン4で紹介します。
+              その配線をたどると、ほかのトランジスタに行き着きます。それらのトランジスタが、この配線をチップの電源線（約1ボルト）か、グラウンド（0ボルト）のどちらかにつなぎます。電源線そのものが切りかわることはありません。チップが動いている間ずっと1ボルトのままで、変わるのはつなぎ先だけです。それらのトランジスタも自分のゲートで操られていて、そのゲートはさらに別のトランジスタにつながっています。こうして、あるトランジスタが次のトランジスタを操ります。どちらの線につなぐかを選ぶトランジスタの組は、レッスン4で紹介します。
             </>
           }
         />
@@ -225,7 +225,7 @@ export default function TransistorLesson() {
             <>
               The oxide stops current from passing through the gate into the silicon. The gate and the silicon under it
               act as a <strong>capacitor</strong>, two conductors with an insulator between them. Connect the wire to the
-              power line and electrons flow off the gate until it reaches 1 volt. Then the current stops, and the gate
+              power line and electrons flow off the gate until the gate reaches 1 volt. Then the current stops, and the gate
               stays charged. Connect the wire to ground and electrons flow back until the gate is at 0 volts. A transistor
               needs a short burst of current each time it flips and almost none while it holds still.
             </>
@@ -234,16 +234,16 @@ export default function TransistorLesson() {
             <>
               酸化膜があるので、電流はゲートを通り抜けてシリコンへ流れることはできません。ゲートとその下のシリコンは、2つの導体の間に絶縁体をはさんだ
               <strong>コンデンサ</strong>
-              として働きます。配線を電源線につなぐと、ゲートが1ボルトになるまで電子がゲートから流れ出ます。そこで電流は止まり、ゲートは充電されたままになります。配線をグラウンドにつなぐと、ゲートが0ボルトになるまで電子がもどってきます。トランジスタが電流を使うのは切りかわる瞬間だけで、じっとしている間はほとんど使いません。
+              として働きます。配線を電源線につなぐと、ゲートが1ボルトになるまで電子がゲートから流れ出ます。そこで電流は止まり、ゲートは充電されたままになります。配線をグラウンドにつなぐと、ゲートが0ボルトになるまで電子が戻ってきます。トランジスタが電流を使うのは切りかわる瞬間だけで、じっとしている間はほとんど使いません。
             </>
           }
         />
       </p>
       <Stage
-        title={{ en: "Charging and draining the gate", ja: "ゲートを充電する、放電する" }}
+        title={{ en: "Charging and draining the gate", ja: "ゲートの充電と放電" }}
         hint={{
-          en: "Switch the wire between the power line and ground. Watch when current flows. This demo is slowed down billions of times.",
-          ja: "配線を電源線とグラウンドの間で切りかえて、電流がいつ流れるかを見てみましょう。この図は、実際より何十億倍もゆっくり動いています。",
+          en: "Press the button to connect the wire to the power line or to ground, and watch when current flows. This demo is slowed down billions of times.",
+          ja: "ボタンを押して配線を電源線かグラウンドにつなぎ、電流がいつ流れるかを見てみましょう。この図は、実際より何十億倍もゆっくり動いています。",
         }}
       >
         <GateDriver />
@@ -256,14 +256,14 @@ export default function TransistorLesson() {
         <T
           en={
             <>
-              Engineers don't draw atoms every time. They draw a symbol, and once they trust it, they treat the
-              transistor as a plain switch that the gate opens and closes. Each view below hides more detail, but the
-              behavior stays the same. Gate 1 lets current through, and gate 0 blocks it.
+              Engineers don't draw atoms every time. They draw a symbol instead. Once they know how the transistor
+              behaves, they treat it as a plain switch that the gate opens and closes. Each view below hides more
+              detail, but the behavior stays the same. A 1 on the gate lets current through, and a 0 blocks it.
             </>
           }
           ja={
             <>
-              エンジニアは毎回原子を描いたりはしません。代わりに記号を描きます。そして記号を信頼できるようになったら、トランジスタを「ゲートで開け閉めするただのスイッチ」として扱います。下の図は進むごとに細かい部分を隠していきますが、動きは変わりません。ゲートが1なら電流が通り、0なら止まります。
+              エンジニアは毎回原子を描いたりはしません。代わりに記号を描きます。そしてトランジスタのふるまいがわかったら、トランジスタを「ゲートで開け閉めするただのスイッチ」として扱います。下の図は進むごとに細かい部分を隠していきますが、動きは変わりません。ゲートが1なら電流が通り、0なら止まります。
             </>
           }
         />
@@ -271,8 +271,8 @@ export default function TransistorLesson() {
       <Stage
         title={{ en: "Three ways to see one transistor", ja: "1つのトランジスタの3つの見方" }}
         hint={{
-          en: "Flip the gate bit, then simplify the picture. The behavior never changes.",
-          ja: "ゲートのビットを切りかえてから、図を簡単にしていきましょう。動きはまったく変わりません。",
+          en: "Flip the gate bit, then press Simplify. The behavior never changes.",
+          ja: "ゲートのビットを切り替えてから、「もっと簡単に」を押してみましょう。動きはまったく変わりません。",
         }}
       >
         <Abstraction />
@@ -290,7 +290,7 @@ export default function TransistorLesson() {
             ja={
               <>
                 これが<strong>抽象化</strong>
-                です。コンピュータサイエンスでいちばん役に立つ考え方の一つです。あるものが何をするかがわかれば、中でどう動いているかは考えなくてよくなります。次のレッスンからは、トランジスタはただのスイッチです。
+                です。コンピュータサイエンスでいちばん役に立つ考え方の一つです。あるものが何をするかがわかれば、中でどう動いているかは考えなくてよくなります。次のレッスンからは、トランジスタをただのスイッチとして扱います。
               </>
             }
           />

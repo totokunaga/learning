@@ -77,25 +77,25 @@ export function Latch() {
   let status: Bi = { en: "Q = 0. Press Set to store a 1.", ja: "Q = 0 です。「セット」を押して1を記憶させましょう。" };
   if (held === "set")
     status = {
-      en: "S = 1. The OR lights up, then the AND, then Q, and Q flows back into the OR.",
-      ja: "S = 1。まずORが光り、次にAND、そしてQが光ります。QはORへ戻っていきます。",
+      en: "S = 1. The OR lights up first, then the AND and Q. Q then flows back into the OR.",
+      ja: "S = 1 です。まずORが光り、次にANDとQが光ります。QはORへ戻っていきます。",
     };
   else if (held === "reset")
     status = {
       en: "R = 1. The NOT outputs 0, the AND switches off, and the loop breaks.",
-      ja: "R = 1。NOTが0を出力してANDがOFFになり、ループが切れます。",
+      ja: "R = 1 です。NOTが0を出力してANDがOFFになり、ループが切れます。",
     };
   else if (wires.q)
     status = {
-      en: "Q = 1, and it stays 1 even though S is back to 0. The loop is storing it.",
-      ja: "Q = 1。Sが0に戻っても、Qは1のままです。ループがこの1を記憶しています。",
+      en: "Q = 1, and it stays 1 even though S is back to 0. The loop is storing the 1.",
+      ja: "Q = 1 です。Sが0に戻っても、Qは1のままです。ループがこの1を記憶しています。",
     };
 
   return (
     <Stage
       title={{ en: "A latch: a loop that remembers one bit", ja: "ラッチ：1ビットを覚えるループ" }}
       hint={{
-        en: "Press Set, then wait until the button turns off. Q stays on. Press Reset to clear it.",
+        en: "Press Set and wait for the button's color to go back to normal. Q stays at 1. Press Reset to clear it to 0.",
         ja: "「セット」を押して、ボタンの色が元に戻るまで待ちましょう。Qは1のままです。「リセット」を押すと0に戻ります。",
       }}
     >

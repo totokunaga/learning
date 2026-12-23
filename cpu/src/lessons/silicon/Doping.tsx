@@ -19,11 +19,11 @@ const DOPINGS: Record<Doping, DopingInfo> = {
     carrier: null,
     caption: {
       off: {
-        en: "Every silicon atom shares its 4 outer electrons with its 4 neighbors. Each bond holds 2 electrons, and every electron is locked in place.",
+        en: "Every silicon atom shares its 4 valence electrons with its 4 neighbors. Each bond holds 2 electrons, and every electron is locked in place.",
         ja: "どのシリコン原子も、4個の価電子を隣の4個の原子と共有しています。1本の結合には電子が2個ずつあり、すべての電子がその場所に固定されています。",
       },
       on: {
-        en: "The battery is connected, but nothing moves. Every electron is stuck in a bond, so pure silicon barely conducts.",
+        en: "The battery is connected, but nothing moves. Every electron is locked in a bond, so pure silicon barely conducts.",
         ja: "電池をつないでも、何も動きません。すべての電子が結合に閉じこめられているので、純粋なシリコンはほとんど電気を通しません。",
       },
     },
@@ -34,12 +34,12 @@ const DOPINGS: Record<Doping, DopingInfo> = {
     carrier: "electron",
     caption: {
       off: {
-        en: "Phosphorus has 5 outer electrons. Four fit into bonds, and the fifth is left over, free to move through the crystal.",
+        en: "Phosphorus has 5 valence electrons. Four fit into bonds, and the fifth is left over, free to move through the crystal.",
         ja: "リンは価電子を5個持っています。4個は結合に収まり、5個目は余って、結晶の中を自由に動き回れます。",
       },
       on: {
-        en: "The free electrons drift toward the + side. Current flows! This is n-type silicon, n for the negative electrons that carry the current.",
-        ja: "自由電子が + 側へ流れていきます。電流が流れました！これがn型シリコンです。nは、電流を運ぶ電子が負（negative）の電気を持つことを表します。",
+        en: "The free electrons drift toward the + side. Current flows! This is n-type silicon. The n stands for negative, the charge of the electrons that carry the current.",
+        ja: "自由電子が + 側へ流れていきます。電流が流れました！これがn型シリコンです。nは、電流を運ぶ電子がマイナス（negative）の電荷をもつことを表します。",
       },
     },
   },
@@ -49,12 +49,12 @@ const DOPINGS: Record<Doping, DopingInfo> = {
     carrier: "hole",
     caption: {
       off: {
-        en: "Boron has only 3 outer electrons, so one bond is an electron short. That gap is a hole. Neighboring electrons hop into it at random.",
-        ja: "ホウ素は価電子を3個しか持っていないので、結合の1本で電子が1個足りません。この空きが正孔です。隣の電子が、でたらめな向きにこの穴へ飛び移ります。",
+        en: "Boron has only 3 valence electrons, so one bond is an electron short. That gap is a hole. Neighboring electrons hop into it at random.",
+        ja: "ホウ素は価電子を3個しか持っていないので、結合の1本で電子が1個足りません。この空きが正孔です。隣の電子が、ランダムにこの正孔へ飛び移ります。",
       },
       on: {
-        en: "Electrons hop rightward into the hole, toward the + side, so the hole itself moves left. This is p-type silicon, p for the holes that act like positive charges.",
-        ja: "電子が + 側の右へ向かって正孔に飛び移るので、正孔そのものは左へ動きます。これがp型シリコンです。pは、正孔が正（positive）の電気のようにふるまうことを表します。",
+        en: "Electrons hop rightward into the hole, toward the + side, so the hole itself moves left. This is p-type silicon. The p stands for positive, because the holes act like positive charges.",
+        ja: "電子が右の + 側へ向かって正孔に飛び移るので、正孔そのものは左へ動きます。これがp型シリコンです。pは、正孔がプラス（positive）の電荷のようにふるまうことを表します。",
       },
     },
   },
@@ -269,7 +269,7 @@ export function Doping() {
       <p className="si-caption">{t(battery ? info.caption.on : info.caption.off)}</p>
       <div className="controls">
         <button type="button" className={battery ? "btn primary" : "btn"} onClick={() => setBattery((b) => !b)} aria-pressed={battery}>
-          {battery ? <T en="Disconnect battery" ja="電池を外す" /> : <T en="Connect a battery" ja="電池をつなぐ" />}
+          {battery ? <T en="Disconnect the battery" ja="電池を外す" /> : <T en="Connect the battery" ja="電池をつなぐ" />}
         </button>
       </div>
     </>
