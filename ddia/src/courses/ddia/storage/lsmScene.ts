@@ -10,11 +10,17 @@ export type LsmView = {
 };
 
 const SLOT = 0.44;
-const Y = { mem: 3.4, l0: 1.85, l1: 0.2 } as const;
+// Each level stacks a caption, then its key labels, cubes and tray, with room so no label touches a shape.
+const Y = { mem: 4.2, l0: 2.2, l1: 0.2 } as const;
+const CAPTION_LIFT = 1.0;
+/** Where the memory band ends and the disk band begins, between the memtable tray and the level-0 caption. */
+const MEM_FLOOR = Y.l0 + CAPTION_LIFT + 0.45;
 const L0_X = (i: number) => (i - (L0_LIMIT - 1) / 2) * 2.05;
-const SPAWN = new THREE.Vector3(-2.5, 3.6, 0);
+const SPAWN = new THREE.Vector3(-2.5, Y.mem + 0.2, 0);
 /** Half the size of the drawing, for framing it. */
-export const LSM_HALF = { w: 3.3, h: 2.55 } as const;
+export const LSM_HALF = { w: 3.3, h: 3.05 } as const;
+/** The camera looks at the middle of the drawing, from the bottom of the disk band to the top of the memory band. */
+export const LSM_TARGET_Y = 2.62;
 const PROBE_STEP = 0.45;
 const LABEL_LIFT = new THREE.Vector3(0, 0.4, 0.1);
 
@@ -39,23 +45,24 @@ export function buildLsm(ctx: SceneContext): SceneHandle<LsmView> {
 
   const fit = boxFit(ctx);
   fit.set(LSM_HALF.w, LSM_HALF.h);
-  // Memory in the lighter band on top, disk in the darker band below.
+  // Memory in the tinted band on top, disk in the band below.
   const band = (y0: number, y1: number, color: THREE.Color) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(LSM_HALF.w * 2 - 0.2, y1 - y0), new THREE.MeshBasicMaterial({ color }));
     m.position.set(0, (y0 + y1) / 2, -0.7);
     scene.add(m);
   };
-  band(3.0, 4.6, colors.panel2);
-  band(-0.45, 2.95, colors.panel);
+  band(MEM_FLOOR + 0.02, Y.mem + CAPTION_LIFT + 0.45, colors.panel2.clone().lerp(colors.accent2, 0.12));
+  band(Y.l1 - 0.6, MEM_FLOOR - 0.02, colors.panel.clone().lerp(colors.electron, 0.06));
 
   const caption = (text: string, y: number, color: THREE.Color) => {
     const s = ctx.label(text, { size: 0.27, color: colors.bg, background: color });
-    s.position.set(0, y, -0.5);
+    // In the same plane as the cubes, so the camera's downward tilt does not push a caption into the tray above.
+    s.position.set(0, y, 0);
     scene.add(s);
   };
-  caption(t({ en: "memtable, in memory", ja: "memtable（メモリ）" }), Y.mem + 0.8, colors.accent2);
-  caption(t({ en: "level 0 on disk: one table per flush", ja: "レベル0（ディスク）：書き出し1回で表1つ" }), Y.l0 + 0.88, colors.electron);
-  caption(t({ en: "level 1 on disk: merged by compaction", ja: "レベル1（ディスク）：コンパクションで統合" }), Y.l1 + 0.75, colors.good);
+  caption(t({ en: "memtable, in memory", ja: "memtable（メモリ）" }), Y.mem + CAPTION_LIFT, colors.accent2);
+  caption(t({ en: "level 0 on disk: one table per flush", ja: "レベル0（ディスク）：書き出し1回で表1つ" }), Y.l0 + CAPTION_LIFT, colors.electron);
+  caption(t({ en: "level 1 on disk: merged by compaction", ja: "レベル1（ディスク）：コンパクションで統合" }), Y.l1 + CAPTION_LIFT, colors.good);
 
   const memTray = tray(MEMTABLE_LIMIT * SLOT + 0.25, 0.8, colors.accent2);
   memTray.position.set(0, Y.mem - 0.25, 0);

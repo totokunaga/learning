@@ -92,7 +92,7 @@ export function buildShapes(ctx: SceneContext): SceneHandle<ShapesView> {
   };
   for (const table of TABLES) {
     const at = TABLE_AT[table];
-    label(table, 0.3, new THREE.Vector3(at.x, 0.3, at.z - 0.5), groups.relational, colors.accent2);
+    label(table, 0.27, new THREE.Vector3(at.x, 0.3, at.z - 0.65), groups.relational, colors.accent2);
     ROWS[table].forEach((key, i) => {
       const mesh = new THREE.Mesh(rowGeom, solid(colors.off));
       mesh.position.set(at.x, 0.07, at.z + i * ROW_PITCH);

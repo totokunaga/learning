@@ -27,3 +27,9 @@
 .dm-id { color: var(--muted); font-size: .68rem; }
 .dm-check { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; cursor: pointer; }
 .dm-check input { accent-color: var(--accent); }
+
+/* On a phone, five narrow cards per row keep the 50 résumé cards from filling several screens. */
+@media (max-width: 560px) {
+  .dm-cards { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 4px; }
+  .dm-card { min-height: 40px; padding: 3px 4px; font-size: .66rem; }
+}

@@ -33,7 +33,7 @@ type Action = "post-celebrity" | "post-ana" | "read";
 export function Timelines() {
   const t = useT();
   const [approach, setApproach] = useState<Approach>("write");
-  const [reader, setReader] = useState<UserId>(7);
+  const [reader, setReader] = useState<UserId>(4);
   const [shot, setShot] = useState<FanoutView["shot"]>(null);
   const [last, setLast] = useState<Action | null>(null);
 
@@ -79,13 +79,13 @@ export function Timelines() {
       />
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => fire("post-celebrity", post(approach, CELEBRITY), null)}>
-          <T en="The celebrity posts" ja="有名人が投稿する" />
+          <T en="Post as the celebrity" ja="有名人として投稿" />
         </button>
         <button type="button" className="btn" onClick={() => fire("post-ana", post(approach, ANA), null)}>
-          <T en="Ana posts" ja="アナが投稿する" />
+          <T en="Post as Ana" ja="アナとして投稿" />
         </button>
         <button type="button" className="btn" onClick={() => fire("read", read(approach, reader), approach === "read" ? null : reader)}>
-          <T en="The reader opens their timeline" ja="読む人がタイムラインを開く" />
+          <T en="Open the reader's timeline" ja="読む人のタイムラインを開く" />
         </button>
       </div>
       <table className="rel-cost">
@@ -117,7 +117,7 @@ export function Timelines() {
           </tr>
           <tr className={last === "read" ? "on" : undefined}>
             <th>
-              <T en="The reader opens a timeline (follows 4)" ja="タイムラインを開く（4人をフォロー）" />
+              <T en="The reader opens a timeline (follows 4)" ja="読む人がタイムラインを開く（4人をフォロー）" />
             </th>
             <td className="mono">0</td>
             <td className="mono">{reads}</td>

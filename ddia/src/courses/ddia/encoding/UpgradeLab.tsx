@@ -52,8 +52,8 @@ function story(r: Request, change: Change): Bi {
       ja: `${field}の意味はわかりませんでしたが、そのバイトをそのまま持ちはこんだので、何も消えていません。`,
     },
     lost: {
-      en: `It decoded the record into its own objects, which have no place for ${field}, so writing them back dropped the value. This is the trap in the book's Figure 4-7.`,
-      ja: `レコードを自分のオブジェクトにデコードしましたが、そこには${field}の置き場がないので、書きもどすと値が消えました。本の図4-7にある落とし穴です。`,
+      en: `It decoded the record into its own objects, which have no place for ${field}, so writing them back dropped the value. This is the trap the book warns about.`,
+      ja: `レコードを自分のオブジェクトにデコードしましたが、そこには${field}の置き場がないので、書きもどすと値が消えました。本が注意している落とし穴です。`,
     },
     missing: {
       en: `It looks for ${field} under its own tag number and finds nothing there. The value is stored, under a tag this code does not know.`,

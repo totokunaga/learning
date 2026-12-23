@@ -36,6 +36,7 @@ export function DiskFarm() {
     setPlaying(false);
   };
   const perYear = faultsPerDay(disks, mttf) * DAYS;
+  const bugHit = bugDay !== null && shown >= bugDay;
 
   return (
     <>
@@ -78,7 +79,7 @@ export function DiskFarm() {
       </div>
       <label className="rel-slider">
         <span>
-          <T en="Mean time to failure of one disk" ja="ディスク1台の平均故障間隔" /> <b className="mono">{t({ en: `${mttf} years`, ja: `${mttf}年` })}</b>
+          <T en="Mean time to failure (MTTF) of one disk" ja="ディスク1台の平均故障時間（MTTF）" /> <b className="mono">{t({ en: `${mttf} years`, ja: `${mttf}年` })}</b>
         </span>
         <input type="range" min={10} max={50} step={5} value={mttf} onChange={(e) => restart(() => setMttf(Number(e.target.value)))} />
       </label>
@@ -98,7 +99,7 @@ export function DiskFarm() {
             setPlaying(true);
           }}
         >
-          <T en="Tomorrow, a bug stops every disk" ja="明日、バグですべてのディスクが止まる" />
+          <T en="Release a buggy update" ja="バグ入りの更新を出す" />
         </button>
         <button type="button" className="btn" onClick={() => restart(() => {})}>
           <T en="Reset" ja="リセット" />
@@ -106,8 +107,12 @@ export function DiskFarm() {
       </div>
       <p className="rel-caption">
         {t({
-          en: `Expected: ${fmt(Math.round(perYear))} disk faults a year, about ${faultsPerDay(disks, mttf).toFixed(2)} a day. ${copies === 1 ? "With one copy, every fault is a failure. The data on that disk is gone." : "With three copies, a fault is covered unless all three disks holding an item break before the first one is replaced."}`,
-          ja: `予想される障害は1年に${fmt(Math.round(perYear))}回、1日あたり約${faultsPerDay(disks, mttf).toFixed(2)}回です。${copies === 1 ? "コピーが1つなら、障害はすべて故障になります。そのディスクのデータは消えてしまいます。" : "コピーが3つなら、1台目を取りかえる前に、同じデータを持つ3台がすべて壊れないかぎり、障害は故障になりません。"}`,
+          en: bugHit
+            ? `On day ${bugDay}, the update stopped every disk at once. All the copies of each item broke together, so ${copies === 1 ? "one copy" : "three copies"} could not save any data. Faults that hit every machine at once are why redundancy alone is not enough.`
+            : `Expected: ${fmt(Math.round(perYear))} disk faults a year, about ${faultsPerDay(disks, mttf).toFixed(2)} a day. ${copies === 1 ? "With one copy, every fault is a failure. The data on that disk is gone." : "With three copies, a fault is covered unless all three disks holding an item break before the first one is replaced."}`,
+          ja: bugHit
+            ? `${bugDay}日目に、更新のバグですべてのディスクが一度に止まりました。どのデータもコピーがすべて同時に壊れたので、${copies === 1 ? "コピー1つ" : "コピー3つ"}ではデータを守れませんでした。全部のマシンを同時に襲う障害には、冗長化だけでは足りません。`
+            : `予想される障害は1年に${fmt(Math.round(perYear))}回、1日あたり約${faultsPerDay(disks, mttf).toFixed(2)}回です。${copies === 1 ? "コピーが1つなら、障害はすべて故障になります。そのディスクのデータは消えてしまいます。" : "コピーが3つなら、1台目を取りかえる前に、同じデータを持つ3台がすべて壊れないかぎり、障害は故障になりません。"}`,
         })}
       </p>
       <p className="rel-note">

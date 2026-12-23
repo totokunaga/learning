@@ -132,3 +132,6 @@ export function spaceUsed(tree: BTree): { stored: number; live: number } {
   const all = [...tree.pages.values()];
   return { stored: all.length * PAGE_KEYS, live: all.reduce((n, p) => n + p.keys.length, 0) };
 }
+
+/** What the student sees first: a root page holding two of its three keys, so the second insert splits it. */
+export const startBTree = (): BTree => [31, 64].reduce((tree, key) => insert(tree, key).tree, emptyBTree());

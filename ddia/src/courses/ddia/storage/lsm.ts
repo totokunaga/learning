@@ -92,6 +92,18 @@ export function write(lsm: Lsm, key: number, value: number | null): Lsm {
   return next;
 }
 
+/**
+ * What the student sees first: two flushed level-0 tables, and a memtable holding one value and one tombstone.
+ * Key 7 has an old version in the older table and a newer one in the newer table.
+ */
+export const START_WRITES: readonly (readonly [key: number, value: number | null])[] = [
+  [2, 41], [7, 18], [9, 63], [11, 25],
+  [4, 50], [7, 72], [5, 33], [10, 88],
+  [3, 57], [9, null],
+];
+
+export const startLsm = (): Lsm => START_WRITES.reduce((s, [key, value]) => write(s, key, value), emptyLsm());
+
 /** Where a read looked. Tables whose Bloom filter says "not here" are skipped without reading them. */
 export type Probe = { readonly where: "memtable" | number; readonly skipped: boolean; readonly found: Version | null };
 

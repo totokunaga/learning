@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { ThreeView } from "../../../components/ThreeView";
 import { T, useT } from "../../../i18n";
 import { mulberry32 } from "../reliability/random";
-import { PAGE_KEYS, depth, emptyBTree, insert, lookup, type BTree, type InsertResult } from "./btree";
+import { PAGE_KEYS, depth, insert, lookup, startBTree, type BTree, type InsertResult } from "./btree";
 import { BTREE_TARGET_Y, buildBTree, type BTreeAction, type BTreeView } from "./btreeScene";
 
 /** Enough keys to grow a third level, few enough that every page fits on a phone screen. */
@@ -16,11 +16,12 @@ type Last = BTreeAction & {
 };
 
 const keysOf = (tree: BTree) => [...tree.pages.values()].flatMap((p) => p.keys).sort((a, b) => a - b);
+const START = startBTree();
 
 export function BTreeLab() {
   const t = useT();
   const rng = useRef(mulberry32(4));
-  const [tree, setTree] = useState<BTree>(emptyBTree);
+  const [tree, setTree] = useState<BTree>(START);
   const [last, setLast] = useState<Last | null>(null);
   const keys = keysOf(tree);
   const full = keys.length >= MAX_KEYS;
@@ -87,7 +88,7 @@ export function BTreeLab() {
           type="button"
           className="btn"
           onClick={() => {
-            setTree(emptyBTree());
+            setTree(START);
             setLast(null);
           }}
         >
@@ -131,12 +132,12 @@ function story(last: Last | null, full: boolean, levels: number) {
   if (full)
     return {
       en: `The tree holds ${MAX_KEYS} keys, as many as this view shows. Look up or update keys, or reset to grow it again.`,
-      ja: `木にはこの図で見せられる最大の${MAX_KEYS}個のキーが入りました。検索や更新を試すか、リセットしてもう一度育ててください。`,
+      ja: `木にはこの図で見せられる最大の${MAX_KEYS}個のキーが入りました。検索や更新を試すか、リセットしてもう一度育てましょう。`,
     };
   if (!last)
     return {
-      en: "Insert keys and watch the root page fill. The fourth key does not fit, so the page splits in two and the middle key moves up into a new root.",
-      ja: "キーを挿入して、根のページが埋まるのを見てください。4つめのキーは入らないので、ページが2つに分かれ、まん中のキーが新しい根へ上がります。",
+      en: `The root page holds ${keysOf(START).length} keys and has room for ${PAGE_KEYS}. Insert a key to fill it. The key after that does not fit, so the page splits in two and the middle key moves up into a new root.`,
+      ja: `根のページにはキーが${keysOf(START).length}つあり、${PAGE_KEYS}つまで入ります。キーを挿入して埋めましょう。その次のキーは入らないので、ページが2つに分かれ、まん中のキーが新しい根へ上がります。`,
     };
   const pages = last.path.length;
   if (last.kind === "lookup" && pages < levels)

@@ -16,19 +16,20 @@ export default function ReliabilityLesson() {
           en={
             <>
               Think of a photo-sharing app. Most of its work is storing photos, finding them again, and sending them
-              to people. It does little heavy computing. The book calls such an app <strong>data-intensive</strong>,
-              and calls the databases, <Term def={GLOSSARY.foundations_cache}>caches</Term>, and{" "}
-              <Term def={GLOSSARY.foundations_queue}>queues</Term> it is built from <strong>data systems</strong>. This course
-              has one lesson for each of the book's 12 chapters.
+              to people. It does little heavy computing. Martin Kleppmann's book "Designing Data-Intensive
+              Applications" (2017) calls such an app <strong>data-intensive</strong>. It calls the databases,{" "}
+              <Term def={GLOSSARY.foundations_cache}>caches</Term>, and{" "}
+              <Term def={GLOSSARY.foundations_queue}>queues</Term> that the app is built from{" "}
+              <strong>data systems</strong>. This course follows that book, with one lesson for each of its 12 chapters, in order.
             </>
           }
           ja={
             <>
-              写真共有アプリを考えてみましょう。このアプリの仕事のほとんどは、写真を保存し、あとで見つけ、人に届けることです。重い計算はあまりしません。本では、こうしたアプリを
+              写真共有アプリを考えてみましょう。このアプリの仕事のほとんどは、写真を保存し、あとで見つけ、人に届けることです。重い計算はあまりしません。マーティン・クレップマンの本『データ指向アプリケーションデザイン』（原書は2017年）は、こうしたアプリを
               <strong>データ指向アプリケーション</strong>
-              と呼び、それを組み立てているデータベースや<Term def={GLOSSARY.foundations_cache}>キャッシュ</Term>、
+              と呼びます。そして、アプリを組み立てているデータベース、<Term def={GLOSSARY.foundations_cache}>キャッシュ</Term>、
               <Term def={GLOSSARY.foundations_queue}>キュー</Term>を<strong>データシステム</strong>
-              と呼びます。このコースでは、本の12章それぞれに1つずつレッスンがあります。
+              と呼びます。このコースはこの本に沿っていて、12の章それぞれに、順に1つずつレッスンがあります。
             </>
           }
         />
@@ -38,7 +39,7 @@ export default function ReliabilityLesson() {
           en={
             <>
               A parent stores every photo of their children in the app. One morning a disk breaks. Do the photos
-              survive? On a holiday, ten times as many people upload at once. Does the app slow to a crawl? A year
+              survive? On a holiday, ten times as many people upload at once. Does the app become very slow? A year
               later, the team wants to add video. Can they? These questions are about reliability, scalability, and
               maintainability. Each one can be measured, and this lesson shows how.
             </>
@@ -90,22 +91,22 @@ export default function ReliabilityLesson() {
           {
             term: { en: "Response time", ja: "応答時間" },
             def: {
-              en: "The time from a client sending a request to it receiving the answer, including time spent waiting in queues and on the network.",
-              ja: "クライアントがリクエストを送ってから答えを受け取るまでの時間。順番待ちやネットワークで待つ時間もふくみます。",
+              en: "The time from a client, such as a web browser, sending a request to it receiving the answer. It includes the time spent waiting in queues and on the network.",
+              ja: "クライアント（Webブラウザなど、リクエストを送る側）がリクエストを送ってから、答えを受け取るまでの時間。列での順番待ちや、ネットワークで待つ時間もふくみます。",
             },
           },
           {
             term: { en: "Percentile", ja: "パーセンタイル" },
             def: {
-              en: "Sort the measurements from smallest to largest. The p99 is the value that 99% of them are at or below. The p50, or median, is the middle one.",
-              ja: "測った値を小さい順に並べたとき、p99は99%の値がそれ以下になる値です。p50（中央値）は、ちょうど真ん中の値です。",
+              en: "Sort the measurements from smallest to largest. The p99, or 99th percentile, is the value that 99% of them are at or below. With 1,000 requests, it is the 990th. The p50, or median, is the middle one.",
+              ja: "測った値を小さい順に並べます。p99（99パーセンタイル）は、99%の値がそれ以下になる値です。1,000件のリクエストなら、990番めの値です。p50（中央値）は、ちょうど真ん中の値です。",
             },
           },
           {
             term: { en: "Maintainability", ja: "保守性" },
             def: {
               en: "How easily people can keep the system running, understand it, and change it over the years.",
-              ja: "何年ものあいだ、人がシステムを動かしつづけ、理解し、変えていけるかどうか。その変えやすさ。",
+              ja: "人がシステムを何年も動かしつづけ、理解し、変えていくのが、どれだけ楽か。",
             },
           },
         ]}
@@ -119,15 +120,17 @@ export default function ReliabilityLesson() {
           en={
             <>
               A hard disk runs for 10 to 50 years on average before it breaks. That number is its{" "}
-              <strong>mean time to failure</strong>, or MTTF. It sounds safe until there are many disks. A cluster of
-              10,000 disks loses about one disk a day. In a large system some part is always broken, so a good design
-              expects faults and keeps them from turning into failures.
+              <strong>mean time to failure</strong>, or MTTF. It sounds safe until there are many disks. Take a storage
+              cluster, a group of machines that work together, with 10,000 disks. Say each disk has an MTTF of 30
+              years, which is about 11,000 days. Then each disk has about a 1 in 11,000 chance of breaking on any given
+              day, and the cluster loses about 0.9 disks a day. In a large system some part is always broken, so a good
+              design expects faults and keeps them from turning into failures.
             </>
           }
           ja={
             <>
-              ハードディスクは、壊れるまでに平均10〜50年動きます。この数を<strong>平均故障間隔</strong>
-              （MTTF）といいます。安心に聞こえますが、それはディスクが少ないときの話です。10,000台のディスクを持つクラスタでは、1日に約1台が壊れます。大きなシステムでは、いつもどこかが壊れています。だからよい設計では、障害が起きるものと考えて、それが故障にならないようにします。
+              ハードディスクは、壊れるまでに平均10〜50年動きます。この長さを<strong>平均故障時間</strong>
+              （MTTF、mean time to failure）といいます。安心に聞こえますが、ディスクがたくさんあると話が変わります。10,000台のディスクを持つストレージクラスタ（いっしょに動くマシンの集まり）を考えましょう。どのディスクもMTTFが30年、つまり約11,000日だとします。1台のディスクがある1日に壊れる確率は約11,000分の1なので、クラスタ全体では1日に約0.9台が壊れます。大きなシステムでは、いつもどこかが壊れています。だからよい設計では、障害が起きるものと考えて、それが故障にならないようにします。
             </>
           }
         />
@@ -155,8 +158,8 @@ export default function ReliabilityLesson() {
       <Stage
         title={{ en: "A year in a storage cluster", ja: "ストレージクラスタの1年" }}
         hint={{
-          en: "Play a year with 1 copy, then with 3 copies. Try 100 disks too. Then press the bug button and see what three copies can do.",
-          ja: "コピー1つで1年を再生し、次にコピー3つで再生してみましょう。100台でも試してみましょう。最後にバグのボタンを押して、コピー3つで何が起きるか見てみましょう。",
+          en: "Press Play a year. A broken disk jumps up, orange if another copy saved its data and red if the data is lost. Then pick 3 copies and play again. Last, press Release a buggy update.",
+          ja: "「1年を再生」を押しましょう。壊れたディスクは跳ね上がり、ほかのコピーでデータが助かればオレンジ、データが消えれば赤になります。次にコピー3つを選んで、もう一度再生します。最後に「バグ入りの更新を出す」を押しましょう。",
         }}
       >
         <DiskFarm />
@@ -166,15 +169,16 @@ export default function ReliabilityLesson() {
         <T
           en={
             <>
-              People cause faults too. A 2003 study of large internet services found that configuration mistakes by
-              operators were the leading cause of outages, while hardware played a part in only 10 to 25% of them.
-              Teams guard against this with test environments that use real data but serve no real users, with
-              changes that reach a few users first, and with quick ways to undo a change.
+              People cause faults too. A 2003 study of large internet services looked at outages, the times when a
+              service stopped working. The leading cause was configuration mistakes by operators, the people who run
+              the servers. Hardware played a part in only 10 to 25% of the outages. Teams guard against human error. They
+              test changes in an environment that has real data but no real users. They send a change
+              to a few users first. They keep a quick way to undo a change.
             </>
           }
           ja={
             <>
-              人も障害を起こします。2003年に大きなインターネットサービスを調べた研究では、障害の原因でいちばん多かったのは運用者による設定のまちがいでした。ハードウェアが関わっていたのは、障害の10〜25%だけでした。チームはこれに備えて、本物のデータを使えるけれど本物の利用者はいない試験環境を用意し、変更をまず一部の利用者にだけ届け、変更をすぐに元に戻せるようにします。
+              人も障害を起こします。2003年に、大きなインターネットサービスの停止（サービスが動かなくなること）を調べた研究があります。原因でいちばん多かったのは、運用者（サーバーを動かす人）による設定のまちがいでした。ハードウェアが関わっていたのは、停止の10〜25%だけでした。チームは、次のようにして人のまちがいに備えます。本物のデータはあるけれど本物の利用者はいない環境で、変更を試します。変更を、まず一部の利用者にだけ届けます。変更をすぐに元に戻せるようにしておきます。
             </>
           }
         />
@@ -187,7 +191,7 @@ export default function ReliabilityLesson() {
         <T
           en={
             <>
-              An app that works for 1,000 users may collapse at 100,000. Saying "this system scales" tells you
+              An app that works for 1,000 users may stop working at 100,000. Saying "this system scales" tells you
               nothing. You need to say which load grows and what the plan is for it. Start by describing the load with
               load parameters. Which ones matter depends on the app: requests per second for a web server, reads per
               write for a database, or people online at once in a chat room.
@@ -204,7 +208,7 @@ export default function ReliabilityLesson() {
         <T
           en={
             <>
-              The book's example is Twitter in November 2012. Users posted 4,600 tweets per second on average and
+              The book's example is Twitter in November 2012. Users made 4,600 posts per second on average and
               12,000 at peak. They opened their <strong>home timeline</strong>, the list of posts from everyone they
               follow, 300,000 times per second. Storing 12,000 posts a second is easy. The hard part is{" "}
               <strong>fan-out</strong>. One post has to reach every follower's timeline.
@@ -221,10 +225,10 @@ export default function ReliabilityLesson() {
         />
       </p>
       <Stage
-        title={{ en: "Two ways to build a timeline", ja: "タイムラインの2つの作り方" }}
+        title={{ en: "Three ways to build a timeline", ja: "タイムラインの3つの作り方" }}
         hint={{
-          en: "Pick a way to build timelines. Post as the celebrity and as Ana, then open a timeline. Tap a person in the ring to make them the reader.",
-          ja: "タイムラインの作り方を選びましょう。有名人とアナで投稿してから、タイムラインを開いてみましょう。輪の中の人をタップすると、その人が読む人になります。",
+          en: "Pick a way to build timelines, then press the three buttons under the picture. Watch the packets fly, and compare the Writes and Reads columns in the table. Tap a person in the ring to make them the reader.",
+          ja: "タイムラインの作り方を1つ選び、図の下の3つのボタンを押しましょう。データが飛ぶようすを見て、表の「書き込み」と「読み取り」の列を比べます。輪の中の人をタップすると、その人が読む人になります。",
         }}
       >
         <Timelines />
@@ -235,13 +239,14 @@ export default function ReliabilityLesson() {
             <>
               Twitter first built timelines at read time, and the database could not keep up with the reads. It
               switched to copying posts at post time, because timelines were opened about 65 times as often as people
-              posted. Then celebrities became the expensive case, so Twitter moved to the hybrid. The number that
-              decided all this was the spread of followers per user, a load parameter.
+              posted. Then celebrities became the expensive case, so Twitter moved to the hybrid. The load parameter
+              that decided all this was the number of followers per user. On average a post reached 75 followers,
+              but some accounts had over 30 million.
             </>
           }
           ja={
             <>
-              Twitterは最初、読むときにタイムラインを組み立てていましたが、データベースが読み取りに追いつきませんでした。そこで、投稿のときにコピーする方式に切り替えました。タイムラインが開かれる回数は、投稿の約65倍だったからです。すると今度は有名人の投稿が重くなったので、組み合わせの方式に移りました。これを決めたのは、1人あたりのフォロワー数のばらつきという、負荷のパラメータでした。
+              Twitterは最初、読むときにタイムラインを組み立てていましたが、データベースが読み取りに追いつきませんでした。そこで、投稿のときにコピーする方式に切り替えました。タイムラインが開かれる回数は、投稿の約65倍だったからです。すると今度は有名人の投稿が重くなったので、組み合わせの方式に移りました。これを決めたのは、1人あたりのフォロワー数という負荷のパラメータです。1件の投稿が届くフォロワーは平均75人でしたが、3,000万人を超えるフォロワーを持つアカウントもありました。
             </>
           }
         />
@@ -276,17 +281,20 @@ export default function ReliabilityLesson() {
           en={
             <>
               Each request takes a slightly different time, so response time is not one number. It is a spread of
-              values. The <strong>mean</strong>, the sum divided by the count, hides how many users waited a long
-              time. Percentiles show it. The response times at high percentiles, such as p99 and p999, are called{" "}
-              <strong>tail latency</strong>.
+              values. Say 10 requests take 20, 20, 20, 30, 30, 30, 30, 40, 50 and 1,000 milliseconds (ms, thousandths
+              of a second). The <strong>mean</strong>, the sum divided by the count, is 127 ms, yet 9 of the 10 users
+              waited 50 ms or less. The mean hides how many users waited a long time, and percentiles show it. Here
+              the median, or p50, is 30 ms, and the p99 is 1,000 ms, the one slow request. The slow end of the sorted
+              list is called the tail. So the response times at high percentiles, such as p99 and p999 (the 99.9th
+              percentile), are called <strong>tail latency</strong>. Latency means delay.
             </>
           }
           ja={
             <>
-              リクエストごとにかかる時間は少しずつちがうので、応答時間は1つの数ではなく、ばらついた値の集まりです。
+              リクエストごとにかかる時間は少しずつちがうので、応答時間は1つの数ではなく、ばらついた値の集まりです。たとえば10件のリクエストが、20、20、20、30、30、30、30、40、50、1,000ミリ秒（ms、1000分の1秒）かかったとします。
               <strong>平均</strong>
-              （合計を個数で割ったもの）では、長く待たされた人がどれだけいたかがわかりません。それを示すのがパーセンタイルです。p99やp999のような高いパーセンタイルの応答時間を
-              <strong>テールレイテンシ</strong>と呼びます。
+              （合計を個数で割ったもの）は127 msですが、10人のうち9人は50 ms以内に答えを受け取っています。平均では、長く待たされた人がどれだけいたかがわかりません。それを示すのがパーセンタイルです。この例では、中央値（p50）は30 msで、p99は1,000 ms、つまり1件だけの遅いリクエストです。並べた列の遅いほうの端を「テール（しっぽ）」と呼びます。そこで、p99やp999（99.9パーセンタイル）のような高いパーセンタイルの応答時間を
+              <strong>テールレイテンシ</strong>と呼びます。レイテンシは「遅れ」という意味です。
             </>
           }
         />
@@ -296,12 +304,12 @@ export default function ReliabilityLesson() {
           {
             name: { en: "Response time percentiles (p50, p99, p999)", ja: "応答時間のパーセンタイル（p50、p99、p999）" },
             how: {
-              en: "Record how long each request took. Sort the last few minutes of times and read the value at the 50%, 99%, or 99.9% position. Libraries such as HdrHistogram and t-digest estimate these without keeping every value. To combine servers, add their histograms. Averaging their percentiles gives a meaningless number.",
-              ja: "リクエストごとにかかった時間を記録します。直近数分の値を並べ替え、50%、99%、99.9%の位置にある値を読みます。HdrHistogramやt-digestなどのライブラリを使うと、すべての値をとっておかなくても推定できます。複数のサーバーをまとめるときは、ヒストグラムを足し合わせます。パーセンタイルどうしを平均しても、意味のない数になります。",
+              en: "Record how long each request took. Sort the last few minutes of times and read the value at the 50%, 99%, or 99.9% position. Libraries such as HdrHistogram and t-digest estimate these without keeping every value. They keep a histogram, a count of the requests in each range of times. To combine servers, add their histograms. Averaging their percentiles gives a meaningless number.",
+              ja: "リクエストごとにかかった時間を記録します。直近数分の値を並べ替え、50%、99%、99.9%の位置にある値を読みます。HdrHistogramやt-digestなどのライブラリを使うと、すべての値をとっておかなくても推定できます。これらは、ヒストグラム（時間の範囲ごとにリクエストの数を数えたもの）を持っています。複数のサーバーをまとめるときは、ヒストグラムを足し合わせます。パーセンタイルどうしを平均しても、意味のない数になります。",
             },
             example: {
-              en: "Amazon sets the response time targets of its internal services at p99.9. It also found that 100 ms more response time cost 1% of sales (DDIA p. 15).",
-              ja: "Amazonは、社内サービスの応答時間の目標をp99.9で決めています。また、応答時間が100 ms増えると売上が1%減ることも確かめました（DDIA 15ページ）。",
+              en: "Amazon sets the response time targets of its internal services at p99.9. It also found that adding 100 ms to the response time cut sales by 1%.",
+              ja: "Amazonは、社内サービスの応答時間の目標をp99.9で決めています。また、応答時間が100 ms増えると、売上が1%減ることもわかりました。",
             },
           },
           {
@@ -311,8 +319,8 @@ export default function ReliabilityLesson() {
               ja: "サービスが動いていた時間 ÷ 全体の時間を、パーセントで表します。1年は8,766時間なので、99.9%なら1年に8.8時間、99.99%なら53分まで止まってよいことになります。",
             },
             example: {
-              en: "The book's sample service level agreement (SLA): the service counts as up when its p50 is under 200 ms and its p99 under 1 s, and it must be up 99.9% of the time (DDIA p. 15).",
-              ja: "本にある、サービスレベル契約（SLA）の例です。p50が200 ms未満、p99が1秒未満なら、サービスは動いているとみなします。そして、99.9%の時間は動いていなければなりません（DDIA 15ページ）。",
+              en: "The book's sample service level agreement (SLA), a contract that says how well a service must work. The service counts as up when its p50 is under 200 ms and its p99 is under 1 s, and it must be up 99.9% of the time.",
+              ja: "本にある、サービスレベル契約（SLA、サービスの品質を約束する契約）の例です。p50が200 ms未満、p99が1秒未満なら、サービスは動いているとみなします。そして、99.9%の時間は動いていなければなりません。",
             },
           },
           {
@@ -322,19 +330,19 @@ export default function ReliabilityLesson() {
               ja: "1日あたりの予想される障害の数 = 部品の数 ÷ 日数で表したMTTF。ハードウェアの警告や修理の記録から本当の障害の数を数えて、比べます。",
             },
             example: {
-              en: "Hard disks have an MTTF of about 10 to 50 years, so a cluster of 10,000 disks loses about one disk a day (DDIA p. 7).",
-              ja: "ハードディスクのMTTFは約10〜50年なので、10,000台のクラスタでは1日に約1台が壊れます（DDIA 7ページ）。",
+              en: "Hard disks have an MTTF of about 10 to 50 years, so a cluster of 10,000 disks loses about one disk a day.",
+              ja: "ハードディスクのMTTFは約10〜50年なので、10,000台のクラスタでは1日に約1台が壊れます。",
             },
           },
           {
             name: { en: "Throughput", ja: "スループット" },
             how: {
-              en: "Requests or records handled per second, counted by the server and plotted on a dashboard. Batch jobs report records per second, and online services report requests per second.",
-              ja: "1秒あたりに処理したリクエストやレコードの数です。サーバーが数え、ダッシュボードにグラフで表示します。バッチ処理なら1秒あたりのレコード数、オンラインのサービスなら1秒あたりのリクエスト数を見ます。",
+              en: "Requests or records, the items of data, handled per second. The server counts them, and a dashboard, a screen that shows the state of a system, draws them as a graph. A job that works through a large file reports records per second, and an online service reports requests per second.",
+              ja: "1秒あたりに処理したリクエストやレコード（データ1件）の数です。サーバーが数え、ダッシュボード（状態を見せる画面）にグラフで表示します。大きなファイルを順に処理する仕事なら1秒あたりのレコード数、オンラインのサービスなら1秒あたりのリクエスト数を見ます。",
             },
             example: {
-              en: "Twitter, November 2012: 4,600 posts per second on average, 12,000 at peak, and 300,000 timeline reads per second (DDIA p. 11).",
-              ja: "2012年11月のTwitter：投稿は平均で1秒に4,600件、ピークで12,000件、タイムラインの読み取りは1秒に300,000回（DDIA 11ページ）。",
+              en: "Twitter, November 2012: 4,600 posts per second on average, 12,000 at peak, and 300,000 timeline reads per second.",
+              ja: "2012年11月のTwitter：投稿は平均で1秒に4,600件、ピークで12,000件、タイムラインの読み取りは1秒に300,000回。",
             },
           },
         ]}
@@ -343,14 +351,17 @@ export default function ReliabilityLesson() {
         <T
           en={
             <>
-              Tail latency matters most when one page calls many backend services at once. The page waits for the
-              slowest call. If 1 call in 100 is slow, a page that makes 100 calls meets at least one slow call 63% of
-              the time. The book calls this <strong>tail latency amplification</strong>.
+              Tail latency matters most when one page needs answers from many backend services at once. A backend
+              service is a program behind a website that its servers ask for data. The page waits for the slowest
+              answer. Say 1 call in 100 is slow, so each call is fast with a probability of 0.99. A page that makes 100
+              calls is fast only when all 100 are fast, and 0.99 multiplied by itself 100 times is about 0.37. So 63%
+              of those pages wait for at least one slow call. The book calls this{" "}
+              <strong>tail latency amplification</strong>.
             </>
           }
           ja={
             <>
-              テールレイテンシがいちばん効いてくるのは、1つのページが一度にたくさんのバックエンドのサービスを呼ぶときです。ページは、いちばん遅い呼び出しを待ちます。100回に1回の呼び出しが遅いなら、100回呼ぶページは、63%の確率で少なくとも1回は遅い呼び出しにあたります。本ではこれを
+              テールレイテンシがいちばん効いてくるのは、1つのページが、一度にたくさんのバックエンドサービスから答えをもらうときです。バックエンドサービスとは、Webサイトの裏で、サーバーがデータを頼むプログラムのことです。ページは、いちばん遅い答えを待ちます。100回に1回の呼び出しが遅いとすると、1回の呼び出しが速い確率は0.99です。100回呼ぶページが速いのは、100回すべてが速いときだけです。0.99を100回かけると、約0.37になります。つまり、63%のページは、少なくとも1回は遅い呼び出しを待つことになります。本ではこれを
               <strong>テールレイテンシの増幅</strong>と呼んでいます。
             </>
           }
@@ -359,8 +370,8 @@ export default function ReliabilityLesson() {
       <Stage
         title={{ en: "Percentiles and the tail", ja: "パーセンタイルとテール" }}
         hint={{
-          en: "Mark p50 and then p99. Raise the number of backend calls and watch the median page join the slow tail.",
-          ja: "p50とp99に印をつけてみましょう。それからバックエンドの呼び出し回数を増やして、真ん中のページまで遅いテールに入っていくようすを見てみましょう。",
+          en: "Tap p50, then p99, and read the value where the dashed lines cross. Then drag the slider up to 100 calls. Watch the orange bars of slow pages spread left until even the p50 page is slow.",
+          ja: "p50、次にp99をタップして、点線が交わるところの値を読みましょう。それからスライダーを100回まで動かします。遅いページを表すオレンジの棒が左へ広がり、p50のページまで遅くなるのを見ましょう。",
         }}
       >
         <Percentiles />
@@ -372,7 +383,7 @@ export default function ReliabilityLesson() {
               <>
                 Measure response time at the client, not only at the server. A server can work on only a few requests
                 at once, so a few slow ones hold up the requests queued behind them. This is{" "}
-                <strong>head-of-line blocking</strong>. The server starts its clock when it picks a request up, so it
+                <strong>head-of-line blocking</strong>, named for the slow request at the head, or front, of the line. The server starts its clock when it picks a request up, so it
                 never sees the time spent waiting in the queue.
               </>
             }
@@ -380,7 +391,7 @@ export default function ReliabilityLesson() {
               <>
                 応答時間は、サーバーだけでなくクライアントでも測りましょう。サーバーが同時に処理できるリクエストは少しだけなので、遅いリクエストがいくつかあると、その後ろに並んだリクエストが待たされます。これを
                 <strong>ヘッドオブラインブロッキング</strong>
-                といいます。サーバーはリクエストを取り出したときに時間を測りはじめるので、列で待っていた時間は見えません。
+                （列の先頭がふさぐこと）といいます。サーバーはリクエストを取り出したときに時間を測りはじめるので、列で待っていた時間は見えません。
               </>
             }
           />
@@ -394,19 +405,21 @@ export default function ReliabilityLesson() {
         <T
           en={
             <>
-              <strong>Amazon S3, February 28, 2017.</strong> At 9:37 a.m. Pacific time, an engineer ran a routine
-              command to take a few servers out of service in S3's Northern Virginia region, and typed one input
-              wrong. The command removed far more servers, including ones that kept the{" "}
-              <Term def={GLOSSARY.foundations_index}>index</Term> of every stored object.
+              <strong>Amazon S3, February 28, 2017.</strong> S3 is the service of Amazon Web Services (AWS) that stores
+              files, which it calls objects, for other companies. At 9:37 a.m. Pacific time, an engineer ran a routine
+              command to take a few servers out of service in S3's Northern Virginia region, one of the areas where
+              AWS runs data centers, buildings full of servers. The engineer typed one input wrong. The command removed far more servers,
+              including ones that kept the <Term def={GLOSSARY.foundations_index}>index</Term> of every stored object.
               S3 in that region did not fully recover until 1:54 p.m., 4 hours and 17 minutes later. Other AWS services
-              that keep their data in S3 there stopped working well too. This was a human error. In its report, AWS said it changed the tool to
-              remove servers more slowly and to refuse to take any part of S3 below the minimum it needs.
+              that keep their data in S3 there stopped working well too. In its report, AWS said it changed the tool
+              to remove servers more slowly and to refuse to take any part of S3 below the minimum number of servers
+              it needs.
             </>
           }
           ja={
             <>
               <strong>Amazon S3、2017年2月28日。</strong>
-              太平洋時間の午前9時37分、エンジニアがS3のバージニア北部リージョンで、いくつかのサーバーを外すいつもの命令を実行しました。そのとき、入力を1つまちがえました。命令は予定よりずっと多くのサーバーを外し、その中には、保存されたすべてのオブジェクトの<Term def={GLOSSARY.foundations_index}>インデックス</Term>を管理するサーバーもふくまれていました。このリージョンのS3が完全に戻ったのは午後1時54分、4時間17分後でした。そこのS3にデータを置いているAWSのほかのサービスも、うまく動かなくなりました。これは人のまちがいによる障害です。AWSは報告書で、このツールがサーバーをもっとゆっくり外すようにし、S3のどの部分も必要な最低限の数を下回らないようにしたと述べています。
+              S3は、Amazon Web Services（AWS）のサービスの1つで、ほかの会社のファイルを預かります。S3では、ファイルをオブジェクトと呼びます。太平洋時間の午前9時37分、エンジニアが、S3のバージニア北部リージョン（AWSがデータセンター、つまりサーバーを集めた建物を置く地域の1つ）で、いくつかのサーバーを外すいつもの命令を実行しました。そのとき、入力を1つまちがえました。命令は予定よりずっと多くのサーバーを外し、その中には、保存されたすべてのオブジェクトの<Term def={GLOSSARY.foundations_index}>インデックス</Term>を管理するサーバーもふくまれていました。このリージョンのS3が完全に戻ったのは午後1時54分、4時間17分後でした。そこのS3にデータを置いているAWSのほかのサービスも、うまく動かなくなりました。AWSは報告書で、このツールを2つの点で変えたと述べています。サーバーをもっとゆっくり外すこと。そして、S3のどの部分でも、必要な最低限の数よりサーバーを減らす命令は受けつけないことです。
             </>
           }
         />
@@ -417,15 +430,15 @@ export default function ReliabilityLesson() {
           en={
             <>
               <strong>The leap second, June 30, 2012.</strong> Clocks around the world added one extra second at the
-              end of the day. A bug in the Linux kernel made many applications hang at the same moment. This is the
-              book's example of a correlated software fault. Every server ran the same kernel, so adding servers did
-              not help.
+              end of the day. A bug in the Linux kernel, the core of the Linux operating system, made many applications
+              hang at the same moment. This is the book's example of a correlated software fault, one that hits many
+              machines at once. Every server ran the same kernel, so adding servers did not help.
             </>
           }
           ja={
             <>
               <strong>うるう秒、2012年6月30日。</strong>
-              世界中の時計が、その日の終わりに1秒を足しました。Linuxカーネルのバグのせいで、たくさんのアプリケーションが同じ瞬間に止まりました。本では、連動して起きるソフトウェアの障害の例としてあげています。どのサーバーも同じカーネルを動かしていたので、サーバーを増やしても助けになりませんでした。
+              世界中の時計が、その日の終わりに1秒を足しました。Linuxカーネル（Linuxというオペレーティングシステムの中心部分）のバグのせいで、たくさんのアプリケーションが同じ瞬間に止まりました。本は、これを連動して起きるソフトウェアの障害、つまり多くのマシンを同時に襲う障害の例としてあげています。どのサーバーも同じカーネルを動かしていたので、サーバーを増やしても助けになりませんでした。
             </>
           }
         />
@@ -436,14 +449,14 @@ export default function ReliabilityLesson() {
             <>
               <strong>Netflix's Chaos Monkey, 2011.</strong> On July 19, 2011, Netflix described a tool that shuts
               down its own servers at random, on purpose. Many serious bugs hide in code that handles errors, and that
-              code rarely runs. Causing faults all the time keeps the fault tolerance tested, so engineers find a weak
-              spot before a real outage does.
+              code rarely runs. Causing faults on purpose, again and again, keeps that code tested. Engineers then find
+              a weak spot before a real outage does.
             </>
           }
           ja={
             <>
               <strong>NetflixのChaos Monkey、2011年。</strong>
-              2011年7月19日、Netflixは、自分たちのサーバーをわざとランダムに止める道具を紹介しました。深刻なバグの多くは、エラーを処理するコードにひそんでいて、そのコードはめったに動きません。いつも障害を起こしておけば、耐障害性のしくみが試されつづけるので、本物の障害より先に、エンジニアが弱いところを見つけられます。
+              2011年7月19日、Netflixは、自分たちのサーバーをわざとランダムに止める道具を紹介しました。深刻なバグの多くは、エラーを処理するコードにひそんでいて、そのコードはめったに動きません。わざと何度も障害を起こせば、そのコードが試されつづけます。すると、本物の停止が起きる前に、エンジニアが弱いところを見つけられます。
             </>
           }
         />

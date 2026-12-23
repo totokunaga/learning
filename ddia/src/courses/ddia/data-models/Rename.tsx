@@ -80,7 +80,7 @@ export function Rename() {
       <p className="dm-note">{t({ en: `Each card stands for ${fmt(perCard)} résumé${perCard === 1 ? "" : "s"}.`, ja: `カード1枚が、履歴書${fmt(perCard)}件を表します。` })}</p>
       <div className="controls">
         <button type="button" className="btn primary" disabled={running || progress > 0} onClick={() => setRunning(true)}>
-          <T en="Rename Acme to Acme Robotics" ja="アクメ社の名前をアクメ・ロボティクス社に変える" />
+          <T en="Rename to Acme Robotics" ja="アクメ・ロボティクス社に改名" />
         </button>
         <label className="dm-check">
           <input type="checkbox" checked={crash} onChange={(e) => (setCrash(e.target.checked), reset())} />

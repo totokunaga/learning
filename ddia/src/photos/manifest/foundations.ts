@@ -6,8 +6,8 @@ export const photos = [
     file: "File:Head crash.JPG",
     alt: { en: "An opened hard disk, its read head above a platter with faint circular scratches", ja: "開けたハードディスク。読み取りヘッドの下のプラッタに、うすい輪の形の傷がある" },
     caption: {
-      en: "A hard disk after a head crash. The read head touched the spinning platter and scratched rings into it, destroying the data there.",
-      ja: "ヘッドクラッシュを起こしたハードディスク。読み取りヘッドが回転するプラッタにふれて輪の形の傷をつけ、そこにあったデータをこわしました。",
+      en: "A hard disk after a head crash. The read head touched the spinning platter, the disk that holds the data, and scratched rings into it, destroying the data there.",
+      ja: "ヘッドクラッシュを起こしたハードディスク。読み取りヘッドが、回転するプラッタ（データを記録する円盤）にふれて輪の形の傷をつけ、そこにあったデータをこわしました。",
     },
   },
   {
@@ -24,8 +24,8 @@ export const photos = [
     file: "File:IBM System360 Model 30.jpg",
     alt: { en: "An IBM System/360 Model 30 mainframe with its console and cabinets", ja: "IBM System/360 Model 30のメインフレーム。操作盤とキャビネットが並んでいる" },
     caption: {
-      en: "An IBM System/360 Model 30 at the Computer History Museum. IBM's IMS database ran on mainframes of this family and stored every record as a tree, much like a JSON document.",
-      ja: "コンピュータ歴史博物館にあるIBM System/360 Model 30。IBMのデータベースIMSはこのシリーズのメインフレームで動き、すべてのレコードを木の形で保存しました。JSONのドキュメントによく似ています。",
+      en: "An IBM System/360 Model 30 at the Computer History Museum. IBM's IMS database ran on mainframes of this family, the large computers that a whole company shared. IMS stored every record as a tree, much like a JSON document.",
+      ja: "コンピュータ歴史博物館にあるIBM System/360 Model 30。IBMのデータベースIMSは、このシリーズのメインフレーム（会社全体で使う大型コンピュータ）で動き、すべてのレコードを木の形で保存しました。JSONのドキュメントによく似ています。",
     },
   },
   {

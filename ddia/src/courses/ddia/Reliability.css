@@ -26,3 +26,9 @@
 .rel-bar.slow { fill: var(--warn); }
 .rel-mark { stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 5 4; }
 .rel-mark-label { fill: var(--accent-2); font-size: 14px; font-weight: 700; }
+
+/* On a phone the chart shrinks to about half its drawn size, so its text is drawn larger to stay readable. */
+@media (max-width: 600px) {
+  .rel-tick { font-size: 20px; }
+  .rel-mark-label { font-size: 22px; }
+}

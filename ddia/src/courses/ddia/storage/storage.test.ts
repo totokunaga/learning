@@ -1,9 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { PAGE_KEYS, depth, emptyBTree, insert, levels, lookup } from "./btree";
-import { L0_LIMIT, MEMTABLE_LIMIT, emptyLsm, read, spaceUsed, write } from "./lsm";
+import { PAGE_KEYS, depth, emptyBTree, insert, levels, lookup, startBTree } from "./btree";
+import { L0_LIMIT, MEMTABLE_LIMIT, START_WRITES, emptyLsm, read, spaceUsed, startLsm, write } from "./lsm";
 import { keysFor, runBTree, runLsm } from "./workload";
 
 describe("LSM-tree", () => {
+  it("starts with two level-0 tables and a memtable that holds a tombstone", () => {
+    const lsm = startLsm();
+    expect(lsm.stats.userWrites).toBe(START_WRITES.length);
+    expect(lsm.l0).toHaveLength(2);
+    expect(lsm.l1).toBeNull();
+    expect(lsm.memtable.map((v) => [v.key, v.value])).toEqual([[3, 57], [9, null]]);
+    expect(read(lsm, 7)).toMatchObject({ value: 72, tablesRead: 1 });
+    expect(read(lsm, 9).value).toBeNull();
+  });
+
   it("flushes a full memtable into a sorted level-0 table", () => {
     let lsm = emptyLsm();
     for (const k of [9, 3, 7, 1]) lsm = write(lsm, k, k * 10);
@@ -36,6 +46,16 @@ describe("LSM-tree", () => {
 });
 
 describe("B-tree", () => {
+  it("starts with a root page one key short of full, so the second insert splits it", () => {
+    let tree = startBTree();
+    expect([...tree.pages.values()].map((p) => p.keys)).toEqual([[31, 64]]);
+    tree = insert(tree, 50).tree;
+    expect(depth(tree)).toBe(1);
+    const r = insert(tree, 80);
+    expect(r.split).toBe(true);
+    expect(depth(r.tree)).toBe(2);
+  });
+
   it("splits a full page and moves the middle key up", () => {
     let tree = emptyBTree();
     for (const k of [10, 20, 30]) tree = insert(tree, k).tree;

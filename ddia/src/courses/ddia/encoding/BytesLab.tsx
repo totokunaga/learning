@@ -39,8 +39,8 @@ const ABOUT: Readonly<Record<FormatId, Bi>> = {
     ja: "Thriftは、フィールド名のかわりにフィールドタグ（スキーマに書いた番号）を使います。BinaryProtocolは数をいつも同じ幅で書くので、1337は8バイトになります。",
   },
   thriftCompact: {
-    en: "CompactProtocol packs the field tag and the type into one byte and writes numbers as variable-length integers, so 1337 fits in 2 bytes.",
-    ja: "CompactProtocolは、フィールドタグと型を1バイトにまとめ、数を可変長の整数で書くので、1337は2バイトに収まります。",
+    en: "CompactProtocol packs the field tag and the type into one byte. It writes numbers as variable-length integers, which use fewer bytes for smaller numbers, so 1337 fits in 2 bytes.",
+    ja: "CompactProtocolは、フィールドタグと型を1バイトにまとめます。数は可変長の整数（小さい数ほど少ないバイトで書く方式）で書くので、1337は2バイトに収まります。",
   },
   protobuf: {
     en: "Protocol Buffers also uses field tags and variable-length integers. A list is the same tag repeated once for each item.",
@@ -56,15 +56,15 @@ function describe(b: Byte): Bi {
   const f = b.field ?? "";
   switch (b.detail) {
     case "branch":
-      return { en: "The union branch: 1 means favoriteNumber holds a long, not null.", ja: "unionの選択肢。1は、favoriteNumberがnullではなくlongを持つという意味です。" };
+      return { en: "Avro's choice marker for a field that may be empty. 1 means favoriteNumber holds a number, of the type long, not null.", ja: "空でもよいフィールドのための、Avroの選択の印。1は、favoriteNumberがnullではなく、long型の数を持つという意味です。" };
     case "intMarker":
-      return { en: "A type marker: the next 2 bytes are an unsigned 16-bit integer.", ja: "型の印。次の2バイトが符号なし16ビット整数であることを示します。" };
+      return { en: "A type marker. The next 2 bytes are an unsigned 16-bit integer.", ja: "型の印。次の2バイトが符号なし16ビット整数であることを示します。" };
     case "elementType":
-      return { en: "The type of every item in the list: string.", ja: "リストの項目すべての型。ここでは文字列です。" };
+      return { en: "The type of every item in the list. Here it is string.", ja: "リストの項目すべての型。ここでは文字列です。" };
     case "mapHeader":
-      return { en: "A header: a map with 3 entries starts here.", ja: "見出し。ここから3項目のマップが始まります。" };
+      return { en: "A header. A map with 3 entries, like a JSON object with 3 fields, starts here.", ja: "見出し。ここから3項目のマップ（3つのフィールドを持つJSONのオブジェクトのようなもの）が始まります。" };
     case "end":
-      return { en: "An end marker: nothing more follows in this record or list.", ja: "終わりの印。このレコードやリストには、もう何も続きません。" };
+      return { en: "An end marker. Nothing more follows in this record or list.", ja: "終わりの印。このレコードやリストには、もう何も続きません。" };
     case undefined:
       break;
   }

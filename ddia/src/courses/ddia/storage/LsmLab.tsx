@@ -2,28 +2,39 @@ import { useMemo, useRef, useState } from "react";
 import { ThreeView } from "../../../components/ThreeView";
 import { T, useT } from "../../../i18n";
 import { mulberry32 } from "../reliability/random";
-import { MEMTABLE_LIMIT, emptyLsm, read, write, type Lsm, type ReadResult } from "./lsm";
-import { buildLsm, type LsmView } from "./lsmScene";
+import { L0_LIMIT, MEMTABLE_LIMIT, read, startLsm, write, type Lsm, type ReadResult } from "./lsm";
+import { LSM_TARGET_Y, buildLsm, type LsmView } from "./lsmScene";
 
 const KEYS = 12;
+
+/** What the last button press did to the tree, for the status line. Null before the first press. */
+type Event = { readonly kind: "write" | "delete" | "flush" | "compact"; readonly key: number };
 
 export function LsmLab() {
   const t = useT();
   const rng = useRef(mulberry32(11));
-  const [lsm, setLsm] = useState<Lsm>(emptyLsm);
+  const [lsm, setLsm] = useState<Lsm>(startLsm);
   const [key, setKey] = useState(7);
+  const [event, setEvent] = useState<Event | null>(null);
   const [last, setLast] = useState<{ id: number; key: number; result: ReadResult } | null>(null);
 
   const view: LsmView = useMemo(() => ({ lsm, read: last && { id: last.id, probes: last.result.probes } }), [lsm, last]);
   const value = () => 10 + Math.floor(rng.current() * 90);
-  const put = (next: Lsm) => {
+  const put = (next: Lsm, kind: "write" | "delete", k: number) => {
+    const s = lsm.stats;
+    setEvent({ kind: next.stats.compactions > s.compactions ? "compact" : next.stats.flushes > s.flushes ? "flush" : kind, key: k });
     setLsm(next);
     setLast(null);
   };
   const writeRandom = (n: number) => {
     let next = lsm;
     for (let i = 0; i < n; i++) next = write(next, 1 + Math.floor(rng.current() * KEYS), value());
-    put(next);
+    put(next, "write", key);
+  };
+  const reset = () => {
+    setLsm(startLsm());
+    setEvent(null);
+    setLast(null);
   };
   const s = lsm.stats;
   const amp = s.userWrites ? s.diskWrites / s.userWrites : 0;
@@ -33,8 +44,8 @@ export function LsmLab() {
       <ThreeView
         build={buildLsm}
         state={view}
-        view={{ position: [0, 3.6, 9], target: [0, 2.08, 0] }}
-        height={360}
+        view={{ position: [0, 4.1, 9], target: [0, LSM_TARGET_Y, 0] }}
+        height={400}
         label={{
           en: "An LSM-tree. New writes fly from the app into the memtable in memory. A full memtable drops to disk as a level-0 table, and compaction merges level 0 into one level-1 table.",
           ja: "LSMツリー。新しい書き込みはアプリからメモリ上のmemtableへ飛びます。いっぱいになったmemtableはレベル0の表としてディスクに落ち、コンパクションでレベル0がレベル1の1つの表にまとまります。",
@@ -47,10 +58,10 @@ export function LsmLab() {
         <input type="range" min={1} max={KEYS} value={key} onChange={(e) => setKey(Number(e.target.value))} />
       </label>
       <div className="controls">
-        <button type="button" className="btn primary" onClick={() => put(write(lsm, key, value()))}>
+        <button type="button" className="btn primary" onClick={() => put(write(lsm, key, value()), "write", key)}>
           {t({ en: `Write key ${key}`, ja: `キー${key}を書く` })}
         </button>
-        <button type="button" className="btn" onClick={() => put(write(lsm, key, null))}>
+        <button type="button" className="btn" onClick={() => put(write(lsm, key, null), "delete", key)}>
           {t({ en: `Delete key ${key}`, ja: `キー${key}を削除` })}
         </button>
         <button type="button" className="btn" onClick={() => setLast({ id: (last?.id ?? 0) + 1, key, result: read(lsm, key) })}>
@@ -59,7 +70,7 @@ export function LsmLab() {
         <button type="button" className="btn" onClick={() => writeRandom(MEMTABLE_LIMIT)}>
           <T en="Write 4 random keys" ja="ランダムなキーを4つ書く" />
         </button>
-        <button type="button" className="btn" onClick={() => put(emptyLsm())}>
+        <button type="button" className="btn" onClick={reset}>
           <T en="Reset" ja="リセット" />
         </button>
       </div>
@@ -80,27 +91,43 @@ export function LsmLab() {
           <T en="Compactions" ja="コンパクション" /> <b className="mono">{s.compactions}</b>
         </span>
       </div>
-      <p className="st-caption" aria-live="polite">{last ? t(readStory(last.key, last.result)) : t(writeStory(lsm))}</p>
+      <p className="st-caption" aria-live="polite">{last ? t(readStory(last.key, last.result)) : t(writeStory(lsm, event))}</p>
       <p className="st-note">
         <T
-          en="Simplified: real memtables hold megabytes, real engines keep many levels, and a real Bloom filter sometimes answers 'maybe' for a key that is not there. Each write also goes to a log on disk first, so it counts once before the flush."
-          ja="この図は単純にしています。本物のmemtableは数メガバイトを持ち、本物のエンジンにはレベルがたくさんあり、本物のブルームフィルタはないキーにも「あるかも」と答えることがあります。書き込みはまずディスク上のログにも書くので、書き出しの前に1回数えています。"
+          en="Simplified: real memtables hold megabytes, and real engines keep many levels. A read skips a table when its Bloom filter, a small summary kept in memory, says the key is not there. A real Bloom filter sometimes answers 'maybe' for a missing key. Each write also goes to a log on disk first, so it counts once before the flush."
+          ja="この図は単純にしています。本物のmemtableは数メガバイトを持ち、本物のエンジンにはレベルがたくさんあります。読み取りは、メモリに置いた小さな要約であるブルームフィルタが「このキーはない」と答えた表を飛ばします。本物のブルームフィルタは、ないキーにも「あるかも」と答えることがあります。書き込みはまずディスク上のログにも書くので、書き出しの前に1回数えています。"
         />
       </p>
     </>
   );
 }
 
-function writeStory(lsm: Lsm) {
+function writeStory(lsm: Lsm, event: Event | null) {
   const n = lsm.memtable.length;
-  if (lsm.stats.userWrites === 0)
+  const k = event?.key;
+  if (!event)
     return {
-      en: "Write a few keys. Each new version is a cube. Orange cubes hold a value, and red cubes are tombstones, the markers a delete writes.",
-      ja: "キーをいくつか書いてみましょう。新しい版は1つの立方体です。オレンジの立方体は値を持ち、赤い立方体は削除が書く印（トゥームストーン）です。",
+      en: `This LSM-tree has already taken ${lsm.stats.userWrites} writes. They filled ${lsm.l0.length} memtables, which went to disk as level-0 tables, and ${n} versions wait in the memtable. Each cube is one version of a key. An orange cube holds a value. A red cube is a tombstone, the marker a delete writes.`,
+      ja: `このLSMツリーには、すでに${lsm.stats.userWrites}回の書き込みがありました。いっぱいになったmemtableが${lsm.l0.length}回、レベル0の表としてディスクに書き出され、memtableには${n}つの版が残っています。立方体1つが、キーの1つの版です。オレンジの立方体は値を持ちます。赤い立方体はトゥームストーン（墓石）で、削除が書く印です。`,
+    };
+  if (event.kind === "compact")
+    return {
+      en: `Level 0 reached ${L0_LIMIT + 1} tables, so compaction merged them with level 1 into one new level-1 table. It kept only the newest version of each key and dropped the deleted keys. Level 1 now holds ${lsm.l1?.entries.length ?? 0} keys.`,
+      ja: `レベル0の表が${L0_LIMIT + 1}つになったので、コンパクションがそれらとレベル1をマージして、新しいレベル1の表を1つ作りました。キーごとにいちばん新しい版だけを残し、削除されたキーは捨てました。いまレベル1には${lsm.l1?.entries.length ?? 0}個のキーがあります。`,
+    };
+  if (event.kind === "flush")
+    return {
+      en: `The memtable reached ${MEMTABLE_LIMIT} keys, so the engine wrote it to disk as a new level-0 table, already sorted. Tables on disk are never edited. When a key is in two tables, the newer table wins.`,
+      ja: `memtableのキーが${MEMTABLE_LIMIT}個になったので、エンジンはそれを、並んだままの新しいレベル0の表としてディスクに書き出しました。ディスク上の表は書きかえません。同じキーが2つの表にあるときは、新しい表のほうが優先されます。`,
+    };
+  if (event.kind === "delete")
+    return {
+      en: `Deleting key ${k} wrote a tombstone, a red cube, into the memtable. Older versions of key ${k} stay on disk until compaction drops them.`,
+      ja: `キー${k}を削除すると、memtableにトゥームストーン（赤い立方体）が書かれました。キー${k}の古い版は、コンパクションで捨てられるまでディスクに残ります。`,
     };
   return {
-    en: `The memtable holds ${n} of ${MEMTABLE_LIMIT} keys, sorted. At ${MEMTABLE_LIMIT} it is written to disk as a new level-0 table. Old tables are never edited. A newer table simply wins.`,
-    ja: `memtableには${MEMTABLE_LIMIT}個中${n}個のキーが、順に並んで入っています。${MEMTABLE_LIMIT}個になると、新しいレベル0の表としてディスクに書き出します。古い表は書きかえません。新しい表のほうが優先されるだけです。`,
+    en: `The memtable holds ${n} of ${MEMTABLE_LIMIT} keys, sorted. At ${MEMTABLE_LIMIT} keys, the engine writes it to disk as a new level-0 table.`,
+    ja: `memtableには、${MEMTABLE_LIMIT}個中${n}個のキーが順に並んでいます。${MEMTABLE_LIMIT}個になると、エンジンはそれを新しいレベル0の表としてディスクに書き出します。`,
   };
 }
 
