@@ -12,11 +12,16 @@ const CODE: Record<Command, (f: Field) => string> = {
   head: () => `head -n ${HEAD_LINES}`,
 };
 
+const AWK_FIELD: Record<Field, Bi> = {
+  1: { en: "$1 is the 1st word, the visitor's address.", ja: "$1は1つ目の単語、つまり訪問者のアドレスです。" },
+  3: { en: "$3 is the 3rd word, the page.", ja: "$3は3つ目の単語、つまりページです。" },
+};
+
 /** What each command does, and which part of a MapReduce job does the same work. */
 const ROLE: Record<Command, { what: Bi; mr: Bi }> = {
   cat: { what: { en: "Read the log, one line per request.", ja: "ログを読みます。1行が1回のリクエストです。" }, mr: { en: "input", ja: "入力" } },
   awk: {
-    what: { en: "Keep only one field of each line. $3 is the 3rd word, the page.", ja: "各行から1つの欄だけを取り出します。$3は3つ目の単語、つまりページです。" },
+    what: { en: "Keep only one field of each line.", ja: "各行から1つの欄だけを取り出します。" },
     mr: { en: "map", ja: "mapの役" },
   },
   sort: {
@@ -93,7 +98,10 @@ export function Pipeline() {
 
       <div className="batch-out">
         <div className="batch-out-head">
-          <span>{t(ROLE[command].what)}</span>
+          <span>
+            {t(ROLE[command].what)}
+            {command === "awk" && t({ en: ` ${AWK_FIELD[field].en}`, ja: AWK_FIELD[field].ja })}
+          </span>
           <span className="batch-out-count mono">{t({ en: `${rows.length} lines`, ja: `${rows.length}行` })}</span>
         </div>
         <motion.ol className="batch-out-lines mono" layout>

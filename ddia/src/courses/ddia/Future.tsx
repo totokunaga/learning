@@ -46,7 +46,7 @@ export default function FutureLesson() {
           }
           ja={
             <>
-              むずかしいのは、4つの中身をそろえておくことです。本の答えは、これまでの3つのレッスンの上に立っています。「バッチ処理」のレッスンで見た記録のシステムを1つ決め、すべての書き込みをまずそこへ送ります。データベースは変更をログに記録し、「ストリーム処理」のレッスンで見た変更データキャプチャが、そのログをほかのシステムへ運びます。ログは、「一貫性と合意」のレッスンで見たように、すべての書き込みを1つの全順序に並べます。全順序とは、どの読み手から見ても同じになる1本の順番です。派生システムはどれも同じ項目を同じ順に適用するので、同じ答えにたどり着きます。どれかがこわれたら、捨ててログを最初から読み直せば、作り直せます。
+              むずかしいのは、4つの中身をそろえておくことです。本の答えは、直前の3つのレッスンの上に立っています。「バッチ処理」のレッスンで見た記録のシステムを1つ決め、すべての書き込みをまずそこへ送ります。データベースは変更をログに記録し、「ストリーム処理」のレッスンで見た変更データキャプチャが、そのログをほかのシステムへ運びます。ログは、「一貫性と合意」のレッスンで見たように、すべての書き込みを1つの全順序に並べます。全順序とは、どの読み手から見ても同じになる1本の順番です。派生システムはどれも同じ項目を同じ順に適用するので、同じ答えにたどり着きます。どれかがこわれたら、捨ててログを最初から読み直せば、作り直せます。
             </>
           }
         />
@@ -260,7 +260,7 @@ export default function FutureLesson() {
               The layers in between don't prevent this. TCP, the protocol that carries most web requests and resends lost
               packets, removes duplicate packets. But it does so only inside one connection, and the retry opens a new
               one. The fix has to span the whole path. The phone makes an <strong>operation ID</strong> once per payment
-              and sends it with every attempt. The database keeps a table of the IDs it has run. A uniqueness constraint
+              and sends it with every attempt. The database keeps a requests table of the IDs it has run. A uniqueness constraint
               on the ID column, a rule that no two rows may have the same ID, protects the table. The database records the ID and moves the money in
               the same transaction. A second attempt with the same ID breaks the constraint, so the database aborts that transaction and no money moves.
             </>
@@ -269,7 +269,7 @@ export default function FutureLesson() {
             <>
               途中の層は、これを防げません。TCPは、多くのWebのリクエストを運び、消えたパケットを送り直すプロトコルです。TCPは重複したパケットを取りのぞきますが、それは1本の接続の中だけで、やり直しは新しい接続を開きます。解決策は、道のり全体にまたがる必要があります。スマートフォンは支払い1回につき1つの
               <strong>操作ID</strong>
-              を作り、試すたびにそれを送ります。データベースは、実行したIDの表を持ちます。そしてID列に、同じIDの行を2つ置けないという一意制約をかけます。IDの記録とお金の移動は、同じトランザクションで行います。同じIDの2回目は制約に引っかかるので、データベースはそのトランザクションをアボートし、お金は動きません。
+              を作り、試すたびにそれを送ります。データベースは、実行したIDを記録するrequestsテーブルを持ちます。そしてID列に、同じIDの行を2つ置けないという一意制約をかけます。IDの記録とお金の移動は、同じトランザクションで行います。同じIDの2回目は制約に引っかかるので、データベースはそのトランザクションをアボートし、お金は動きません。
             </>
           }
         />
@@ -543,7 +543,7 @@ export default function FutureLesson() {
                 The EU's General Data Protection Regulation, or GDPR, has applied since 25 May 2018. It gives people a right
                 to have their personal data erased, and a right not to have a decision that seriously affects them, such as a
                 refused loan, made by a computer alone. Fines for breaking these
-                rules can reach €20 million or 4% of a company's worldwide annual turnover, whichever is higher.
+                rules can reach €20 million or 4% of a company's worldwide yearly revenue, whichever is higher.
               </>
             }
             ja={

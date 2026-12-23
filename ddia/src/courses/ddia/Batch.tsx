@@ -179,8 +179,9 @@ export default function BatchLesson() {
               <code>uniq</code> only has to compare each line with the one before it. When the data does not fit in
               memory, GNU <code>sort</code> writes sorted chunks to disk and merges them, like the LSM-tree in the
               "Storage and retrieval" lesson. So the same line of commands works on gigabytes of log. In 2014 Adam
-              Drake ran a pipeline like this on a laptop at about 270 MB/s. An earlier job on 7 machines running Hadoop, a
-              many-machine system that this lesson turns to next, had processed the same kind of data at about 1.14 MB/s, so the laptop was more than 200 times faster.
+              Drake ran a pipeline like this on a laptop at about 270 MB/s. An earlier job ran on 7 machines with Hadoop,
+              a system that spreads work over many machines. This lesson turns to it next. That job had processed the
+              same kind of data at about 1.14 MB/s, so the laptop was more than 200 times faster.
             </>
           }
           ja={
@@ -188,7 +189,7 @@ export default function BatchLesson() {
               むずかしいところは<code>sort</code>がやっています。同じ行をとなり合わせにするので、
               <code>uniq</code>
               は1つ前の行とくらべるだけですみます。データがメモリに入りきらないとき、GNUの<code>sort</code>
-              は、並べ替えたかたまりをディスクに書き、あとでマージします。「ストレージと検索」のレッスンのLSMツリーと同じやり方です。だから同じ1行のコマンドで、何GBものログを処理できます。2014年にAdam Drakeは、ノートパソコンでこのようなパイプラインを約270 MB/sで動かしました。それ以前に、このあと見るたくさんのマシンで動くシステムHadoopを使い、7台で動かしたジョブは、同じ種類のデータを約1.14 MB/sで処理していました。ノートパソコンのほうが200倍以上速かったのです。
+              は、並べ替えたかたまりをディスクに書き、あとでマージします。「ストレージと検索」のレッスンのLSMツリーと同じやり方です。だから同じ1行のコマンドで、何GBものログを処理できます。2014年にAdam Drakeは、ノートパソコンでこのようなパイプラインを約270 MB/sで動かしました。それ以前に、仕事をたくさんのマシンに分けるシステムHadoopを使って、7台で動かしたジョブがありました。Hadoopはこのあと見ます。そのジョブは、同じ種類のデータを約1.14 MB/sで処理していました。ノートパソコンのほうが200倍以上速かったのです。
             </>
           }
         />
@@ -245,8 +246,8 @@ export default function BatchLesson() {
       <Stage
         title={{ en: "The MapReduce factory floor", ja: "MapReduceの工場" }}
         hint={{
-          en: "Press the run button three times, for the map, the shuffle and the reduce. Tap a page below the floor to follow its cubes to one reducer. Then switch the input to Skewed and compare 3 and 4 reducers. Watch one reducer keep working after the others are done.",
-          ja: "実行ボタンを3回押して、map、シャッフル、reduceを順に動かしましょう。下のページをタップすると、その立方体がどのreducerへ行くかを追えます。次に入力を「偏りあり」にして、reducerを3台と4台で比べてみましょう。1台のreducerだけが、ほかが終わったあとも働き続けます。",
+          en: "The machines m0, m1 and m2 are the mappers. Press the run button three times, for the map, the shuffle and the reduce. Tap a page below the floor to follow its cubes to one reducer. Then switch the input to Skewed and compare 3 and 4 reducers. Watch one reducer keep working after the others are done.",
+          ja: "マシンm0、m1、m2がmapperです。実行ボタンを3回押して、map、シャッフル、reduceを順に動かしましょう。下のページをタップすると、その立方体がどのreducerへ行くかを追えます。次に入力を「偏りあり」にして、reducerを3台と4台で比べてみましょう。1台のreducerだけが、ほかが終わったあとも働き続けます。",
         }}
       >
         <Factory />

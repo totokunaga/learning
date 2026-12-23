@@ -200,8 +200,8 @@ export default function ConsensusLesson() {
               starts a new <strong>epoch</strong>, a number one higher than the last, and asks the others for votes.
               Each node votes at most once per epoch, so each epoch has at most one leader. A node also refuses to vote
               for a candidate whose log, its list of writes, is missing entries the node has. A committed entry sits on a
-              majority, and a winner needs votes from a majority, so at least one voter has the entry and says no to a
-              candidate without it. As a result, a new leader never loses committed data. An old leader that was cut off may still
+              majority, say N1, N2 and N3. All of them refuse a candidate that lacks it, so that candidate can collect
+              at most 2 of the 5 votes, which is not a majority. As a result, a new leader never loses committed data. An old leader that was cut off may still
               think it leads. Its writes can't reach a majority, so they never commit. It steps down as soon as it hears
               of a higher epoch.
             </>
@@ -210,7 +210,7 @@ export default function ConsensusLesson() {
             <>
               フォロワーがリーダーからの連絡を受けなくなると、最初にタイムアウトしたフォロワーが立候補します。前より1大きい番号の新しい
               <strong>エポック</strong>
-              を始め、ほかのノードに投票を頼みます。どのノードも1つのエポックで1回しか投票しないので、1つのエポックのリーダーは多くても1人です。また、ノードは、自分のログ（書き込みの列）にあるエントリを持っていない候補者には投票しません。コミット済みのエントリは過半数のノードにあり、当選するには過半数の票が要ります。だから投票したノードの少なくとも1台はそのエントリを持っていて、持っていない候補者には「いいえ」と答えます。そのため、新しいリーダーがコミット済みのデータを失うことはありません。切り離された古いリーダーは、まだ自分がリーダーだと思っているかもしれません。でも、その書き込みは過半数に届かないのでコミットされません。もっと大きいエポックを知ったとたんに、リーダーをやめます。
+              を始め、ほかのノードに投票を頼みます。どのノードも1つのエポックで1回しか投票しないので、1つのエポックのリーダーは多くても1人です。また、ノードは、自分のログ（書き込みの列）にあるエントリを持っていない候補者には投票しません。コミット済みのエントリは過半数、たとえばN1、N2、N3にあります。この3台はどれも、そのエントリを持たない候補者には投票しないので、その候補者が集められる票は5票中2票までで、過半数に届きません。そのため、新しいリーダーがコミット済みのデータを失うことはありません。切り離された古いリーダーは、まだ自分がリーダーだと思っているかもしれません。でも、その書き込みは過半数に届かないのでコミットされません。もっと大きいエポックを知ったとたんに、リーダーをやめます。
             </>
           }
         />
@@ -452,15 +452,15 @@ export default function ConsensusLesson() {
               <strong>Jepsen tests MongoDB, April 2015.</strong> Kyle Kingsbury's Jepsen tool split a five-node MongoDB
               2.6.7 cluster in two while clients read and wrote one document with MongoDB's strictest settings. The old
               primary, MongoDB's word for the leader, was on the minority side. It kept answering reads for a few seconds after the majority side had elected a
-              new one. A checker called Knossos searched for one order of operations, as a single copy would run them, that explained every result and
-              found none, so the reads weren't linearizable. MongoDB later added a read setting named "linearizable" in
+              new one. A checker called Knossos tried every order in which a single copy could have run the operations. No
+              order explained all the results, so the reads weren't linearizable. MongoDB later added a read setting named "linearizable" in
               version 3.4.
             </>
           }
           ja={
             <>
               <strong>JepsenによるMongoDBの検証（2015年4月）。</strong>
-              カイル・キングズベリーの検証ツールJepsenは、5台のMongoDB 2.6.7のクラスタを2つに分断し、そのあいだにクライアントが1つのドキュメントを読み書きしました。設定はMongoDBで最も厳しいものです。古いプライマリ（MongoDBでのリーダーの呼び名）は少数側に残りました。このプライマリは、多数側が新しいプライマリを選んだあとも、数秒のあいだ読み取りに答え続けました。Knossosというチェッカーが、コピーが1つしかないときのような1列の操作の順番で、すべての結果を説明できるものを探しましたが、見つかりませんでした。つまり読み取りは線形化可能ではありませんでした。のちにMongoDBは、バージョン3.4で「linearizable」という読み取りの設定を加えました。
+              カイル・キングズベリーの検証ツールJepsenは、5台のMongoDB 2.6.7のクラスタを2つに分断し、そのあいだにクライアントが1つのドキュメントを読み書きしました。設定はMongoDBで最も厳しいものです。古いプライマリ（MongoDBでのリーダーの呼び名）は少数側に残りました。このプライマリは、多数側が新しいプライマリを選んだあとも、数秒のあいだ読み取りに答え続けました。Knossosというチェッカーは、コピーが1つだけなら操作がどんな順番で実行されえたかを、すべて試しました。どの順番でも結果を説明できなかったので、読み取りは線形化可能ではありませんでした。のちにMongoDBは、バージョン3.4で「linearizable」という読み取りの設定を加えました。
             </>
           }
         />

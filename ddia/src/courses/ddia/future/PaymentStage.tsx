@@ -109,7 +109,7 @@ export default function PaymentStage() {
           scenario.useId
             ? {
                 en: "When a retry arrives with an operation ID that the database has already saved, the database aborts the retry's transaction and no money moves. The server answers the retry with the saved result of the first attempt, so the phone shows that the payment went through.",
-                ja: "やり直しが、データベースに保存ずみの操作IDを持ってくると、データベースはそのトランザクションを中止し、お金は動きません。サーバーは最初の試みで保存した結果をやり直しへの応答として返すので、スマートフォンには支払い完了と表示されます。",
+                ja: "やり直しが、データベースに保存ずみの操作IDを持ってくると、データベースはそのトランザクションをアボートし、お金は動きません。サーバーは最初の試みで保存した結果をやり直しへの応答として返すので、スマートフォンには支払い完了と表示されます。",
               }
             : {
                 en: "The database runs the transfer as one transaction, as in the transactions lesson. That keeps the two balances in step, but it can't stop a second transaction that the retry starts.",
