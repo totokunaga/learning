@@ -15,14 +15,14 @@ export default function BytesLesson() {
           en={
             <>
               In the toy chip, each address picked one bit. Real memory gives each address a whole byte,
-              like each RAM box of the CPU part's toy CPU. As the bus demo showed, each chip on a stick hands over 8 bits at a time, never just one. The CPU, too, numbers memory by the byte, not the bit. A program never reads just one bit. Even when it asks for one
+              like each RAM box of the CPU part's toy CPU. As the bus demo showed, each chip on a stick hands over 8 bits at a time, never just one. The CPU, too, numbers memory by the byte, not the bit. Even when it asks for one
               byte, the cache fetches the whole 64-byte line that holds it, as the last lesson showed, and the CPU picks
               that byte out of the line. So how do numbers and text fit into a line of bytes?
             </>
           }
           ja={
             <>
-              おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、「CPUのしくみ」に出てきたおもちゃのCPUのRAMの箱と同じように、アドレス1つに1バイトがまるごと割り当てられています。前のレッスンのバスのデモで見たように、スティックのチップは、いつも8ビットずつまとめて渡します。1ビットだけを渡すことはありません。CPUも、メモリにビットではなくバイトごとに番号をつけます。プログラムが1ビットだけを読むことはありません。1バイトを読むときも、前のレッスンで見たように、キャッシュはそのバイトを含む64バイトのラインをまるごと読み、CPUがその中から1バイトを取り出します。では、数や文字列は、バイトの並びにどう収まるのでしょう？
+              おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、「CPUのしくみ」に出てきたおもちゃのCPUのRAMの箱と同じように、アドレス1つに1バイトがまるごと割り当てられています。前のレッスンのバスのデモで見たように、スティックのチップは、いつも8ビットずつまとめて渡します。1ビットだけを渡すことはありません。CPUも、メモリにビットではなくバイトごとに番号をつけます。1バイトを読むときも、前のレッスンで見たように、キャッシュはそのバイトを含む64バイトのラインをまるごと読み、CPUがその中から1バイトを取り出します。では、数や文字列は、バイトの並びにどう収まるのでしょう？
             </>
           }
         />

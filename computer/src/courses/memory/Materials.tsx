@@ -16,7 +16,7 @@ export default function MaterialsLesson() {
             <>
               While a program runs, the computer keeps its code and data in <strong>RAM</strong>. In a desktop PC, RAM
               comes on <strong>sticks</strong>. A stick is a narrow circuit board that plugs into a slot on the{" "}
-              <Term def={GLOSSARY.motherboard}>motherboard</Term>. It holds billions of bits. In this lesson we take one apart and zoom in until we reach a single bit.
+              <Term def={GLOSSARY.motherboard}>motherboard</Term>. A stick holds billions of bits. In this lesson we take one apart and zoom in until we reach a single bit.
             </>
           }
           ja={
@@ -38,7 +38,7 @@ export default function MaterialsLesson() {
             <>
               A RAM stick has four main kinds of parts. The <strong>circuit board</strong> holds everything together. The black{" "}
               <strong><Term def={GLOSSARY.dram}>DRAM</Term> chips</strong> store the bits. The <strong>gold contacts</strong> along the bottom edge connect
-              the stick to the motherboard. A small chip called the <strong>SPD</strong>, short for serial presence detect, holds a record of
+              the stick to the motherboard. A small chip called the <strong>SPD</strong> holds a record of
               what kind of stick it is, and the computer reads that record.
             </>
           }
@@ -47,7 +47,7 @@ export default function MaterialsLesson() {
               RAMスティックのおもな部品は4種類です。<strong>基板</strong>がすべてを支えています。黒い
               <strong><Term def={GLOSSARY.dram}>DRAM</Term>チップ</strong>がビットを記憶します。下のふちに並ぶ<strong>金の端子</strong>
               が、スティックとマザーボードをつなぎます。<strong>SPD</strong>
-              （シリアル・プレゼンス・ディテクト）という小さなチップには、これがどんな種類のスティックなのかが記録されていて、コンピュータがそれを読み取ります。
+              という小さなチップには、これがどんな種類のスティックなのかが記録されていて、コンピュータがそれを読み取ります。
             </>
           }
         />

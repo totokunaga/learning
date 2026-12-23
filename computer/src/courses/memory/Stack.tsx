@@ -108,7 +108,7 @@ export default function StackLesson() {
               each one has its own <code>n</code>. The function <code>fact</code> computes the <strong>factorial</strong> of <code>n</code>, every whole number from <code>n</code> down to 1 multiplied together. For n = 4, that is 4 × 3 × 2 × 1 = 24. <code>fact(4)</code> calls <code>fact(3)</code>, which calls{" "}
               <code>fact(2)</code>, down to <code>fact(1)</code>. <code>fact(1)</code> returns 1 without calling
               anything, because of the line <code>if (n &lt;= 1) return 1;</code>. That line is the{" "}
-              <strong>base case</strong>. Then the frames pop from the bottom up, and each
+              <strong>base case</strong>. Then the frames pop, newest first, and each
               one multiplies and returns: 1, 2, 6, 24.
             </>
           }
@@ -119,7 +119,7 @@ export default function StackLesson() {
               <code>fact(4)</code> が <code>fact(3)</code> を呼び、<code>fact(3)</code> が <code>fact(2)</code>{" "}
               を呼び、と続いて <code>fact(1)</code> まで来ます。<code>fact(1)</code>{" "}
               は、<code>if (n &lt;= 1) return 1;</code> という行があるので、何も呼ばずに1を返します。この行を
-              <strong>終了条件</strong>と呼びます。そのあと、フレームは下から順にポップされ、それぞれがかけ算をして値を返します。1、2、6、24です。
+              <strong>終了条件</strong>と呼びます。そのあと、フレームは新しいものから順にポップされ、それぞれがかけ算をして値を返します。1、2、6、24です。
             </>
           }
         />

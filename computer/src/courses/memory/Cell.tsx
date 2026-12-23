@@ -100,14 +100,14 @@ export default function CellLesson() {
         <T
           en={
             <>
-              Look again at step 3. Opening the cell spread its charge onto the bit line, so the read erased the bit in
-              the capacitor. That is why every DRAM read ends by writing the bit back. The sense amplifier holds the full
+              Look again at step 3. Opening the cell shared charge between the capacitor and the bit line, so the capacitor ended up near
+              half and no longer holds a clear bit. That is why every DRAM read ends by writing the bit back. The sense amplifier holds the full
               value. While the word line is still on, the sense amplifier writes that value back into the capacitor.
             </>
           }
           ja={
             <>
-              3番目の手順をもう一度見てみましょう。セルを開くと電荷がビット線に広がるので、読み出しによってコンデンサのビットは消えてしまいます。だからDRAMの読み出しは、必ず最後にビットを書き戻します。センスアンプは正しい値を持っています。ワード線がONのうちに、センスアンプがその値をコンデンサに書き戻します。
+              3番目の手順をもう一度見てみましょう。セルを開くと、コンデンサとビット線の間で電荷が行き来し、コンデンサの電荷は半分近くになります。読み出しによって、コンデンサにはっきりしたビットが残らなくなるのです。だからDRAMの読み出しは、必ず最後にビットを書き戻します。センスアンプは正しい値を持っています。ワード線がONのうちに、センスアンプがその値をコンデンサに書き戻します。
             </>
           }
         />

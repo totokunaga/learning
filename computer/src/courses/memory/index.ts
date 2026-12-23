@@ -212,7 +212,7 @@ export const lessons: readonly Lesson[] = [
       question: { en: "What is a memory leak?", ja: "メモリリークとは何でしょう？" },
       choices: [
         { en: "Charge leaking out of a DRAM capacitor", ja: "DRAMのコンデンサから電荷が漏れること" },
-        { en: "Heap memory the program no longer uses but never frees", ja: "プログラムがもう使わないのに、解放していないヒープのメモリ" },
+        { en: "Heap memory the program can no longer reach, so it can never be freed", ja: "プログラムがもうたどれなくなり、二度と解放できないヒープのメモリ" },
         { en: "Another program reading your memory", ja: "ほかのプログラムが自分のメモリを読むこと" },
         { en: "A stack that grows into the heap", ja: "スタックが伸びてヒープにぶつかること" },
       ],

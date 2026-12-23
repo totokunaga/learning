@@ -80,14 +80,14 @@ export default function VirtualLesson() {
           <T
             en={
               <>
-                Looking up a table on every access would be slow, so the CPU keeps recent translations in a small cache
+                The page tables are themselves in RAM, so looking one up on every access would be slow, so the CPU keeps recent translations in a small cache
                 called the TLB, short for translation lookaside buffer. Real page tables are <Term def={GLOSSARY.tree}>trees</Term>. On most 64-bit PCs the tree has 4 levels, so a translation
                 that is not in the TLB can need up to 4 extra memory reads.
               </>
             }
             ja={
               <>
-                読み書きのたびに表を調べていたら遅くなってしまいます。そこでCPUは、最近使った変換をTLB（トランスレーション・ルックアサイド・バッファ）という小さなキャッシュに覚えておきます。本物のページテーブルは<Term def={GLOSSARY.tree}>木</Term>の形をしています。ほとんどの64ビットのPCでは木が4段なので、TLBにない変換には、余分なメモリの読み出しが最大4回かかります。
+                ページテーブル自体もRAMの中にあるので、読み書きのたびに表を調べていたら遅くなってしまいます。そこでCPUは、最近使った変換をTLB（トランスレーション・ルックアサイド・バッファ）という小さなキャッシュに覚えておきます。本物のページテーブルは<Term def={GLOSSARY.tree}>木</Term>の形をしています。ほとんどの64ビットのPCでは木が4段なので、TLBにない変換には、余分なメモリの読み出しが最大4回かかります。
               </>
             }
           />

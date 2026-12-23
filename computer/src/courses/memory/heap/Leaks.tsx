@@ -94,8 +94,8 @@ export function Leaks() {
     <Stage
       title={{ en: "Pointers and leaks", ja: "ポインタとリーク" }}
       hint={{
-        en: "Run the program line by line, and watch for blocks that lose their last arrow. Then run a garbage collector to free them.",
-        ja: "プログラムを1行ずつ実行して、最後の矢印をなくしたブロックに注目しましょう。そのあと、ガベージコレクタを動かして、それらを解放しましょう。",
+        en: "Run the program line by line, and watch for blocks that lose their last arrow. Then pretend this program ran in a language with a garbage collector, and run one to free them.",
+        ja: "プログラムを1行ずつ実行して、最後の矢印をなくしたブロックに注目しましょう。そのあと、この言語にガベージコレクタがあるつもりで動かして、それらを解放しましょう。",
       }}
     >
       <div className="heap-split">

@@ -27,8 +27,8 @@ function describe(sim: Sim, refreshOn: boolean, wrong: number): Bi {
     };
   if (refreshOn && wrong === 0)
     return {
-      en: "Refresh rewrites one row per tick. Each cell gets back to full charge before it drops below the line. Every bit is still right.",
-      ja: "リフレッシュが1ティックに1行ずつ書き戻しています。どのセルも、点線より下がる前に満タンに戻ります。ビットはすべて正しいままです。",
+      en: "Refresh rewrites one row per step. Each cell gets back to full charge before it drops below the line. Every bit is still right.",
+      ja: "リフレッシュが1ステップに1行ずつ書き戻しています。どのセルも、点線より下がる前に満タンに戻ります。ビットはすべて正しいままです。",
     };
   if (refreshOn)
     return {
@@ -142,7 +142,7 @@ export function FadingBits() {
 
       <div className="refresh-stats">
         <span>
-          <T en="Ticks" ja="ティック" /> <strong className="mono">{sim.ticks}</strong>
+          <T en="Time passed" ja="経過時間" /> <strong className="mono">{sim.ticks}</strong>
         </span>
         <span className={wrong ? "refresh-bad" : undefined}>
           <T en="Wrong bits" ja="まちがったビット" /> <strong className="mono">{wrong}</strong>
@@ -157,7 +157,7 @@ export function FadingBits() {
           {refreshOn ? <T en="Refresh: ON" ja="リフレッシュ：ON" /> : <T en="Refresh: OFF" ja="リフレッシュ：OFF" />}
         </button>
         <button type="button" className="btn" onClick={() => setSim((s) => step(s, refreshOn))} disabled={playing}>
-          <T en="One tick" ja="1ティック進める" />
+          <T en="One step" ja="1ステップ進める" />
         </button>
         <button type="button" className="btn" onClick={reset}>
           <T en="Write fresh data" ja="データを書き直す" />

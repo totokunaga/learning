@@ -39,8 +39,8 @@ const CAPTION: Readonly<Record<ReadStep, (r: CellRead, bits: string) => Bi>> = {
     ja: `列の3ビットが、行バッファの中から列${at.col}を選びます。`,
   }),
   done: ({ bit }) => ({
-    en: `The bit read out is ${bit}. Reading lowered the charge in the cells, so the row buffer writes the whole row back before the row closes.`,
-    ja: `出てきたビットは ${bit} です。読み出しでセルの電荷は減ってしまったので、行を閉じる前に、行バッファが行全体を書き戻します。`,
+    en: `The bit read out is ${bit}. Reading moved every cell's charge toward half, so the row buffer writes the whole row back before the row closes.`,
+    ja: `出てきたビットは ${bit} です。読み出しで、どのセルの電荷も半分近くになってしまったので、行を閉じる前に、行バッファが行全体を書き戻します。`,
   }),
 };
 

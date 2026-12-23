@@ -35,7 +35,7 @@ export default function AddressingLesson() {
         <T
           en={
             <>
-              The chip never searches. It splits the address bits into groups, and each group picks one part of the chip. In our
+              Nobody searches. The address bits are split into groups, and each group picks one part of the chip. In our
               toy chip, the first bit picks a <strong>bank</strong>, which is one grid of cells that works on its own.
               The next 3 bits pick a <strong>row</strong> in that bank, and the last 3 bits pick a{" "}
               <strong>column</strong> in that row. Real chips are bigger. This lesson uses numbers for DDR4, which is
@@ -45,7 +45,7 @@ export default function AddressingLesson() {
           }
           ja={
             <>
-              チップは、セルを1つずつ探したりしません。アドレスのビットをいくつかのグループに分け、グループごとにチップの一部分を1つ選びます。このおもちゃのチップでは、最初の1ビットが
+              セルを1つずつ探すことはありません。アドレスのビットをいくつかのグループに分け、グループごとにチップの一部分を1つ選びます。このおもちゃのチップでは、最初の1ビットが
               <strong>バンク</strong>
               を選びます。バンクとは、それだけで独立して動くセルの格子のことです。次の3ビットがそのバンクの中の
               <strong>行</strong>を、最後の3ビットがその行の中の<strong>列</strong>
@@ -185,12 +185,12 @@ export default function AddressingLesson() {
               The memory controller is inside the CPU chip. Copper traces in the motherboard connect it to the slots
               that hold the RAM sticks. These traces are the real version of the address bus and data bus of the CPU part's
               toy CPU. The real address bus carries commands as well as the address, and it sends the address as
-              bank, row, and column numbers. So in a real system the memory controller does the split, and the chip gets the row with Activate and the column with Read. The data bus has 64 wires. On a DDR4 stick with 8 of these chips, 8 GB in all, each chip drives 8 of those 64 wires.
+              bank, row, and column numbers. So in a real system the memory controller does the split, and the chip gets the row with Activate and the column with Read. The data bus has 64 wires. On a DDR4 stick with 8 of these chips, 8 GB in all (not the 16 GB stick from the first lesson), each chip drives 8 of those 64 wires.
             </>
           }
           ja={
             <>
-              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、「CPUのしくみ」に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスは、アドレスに加えてコマンドも運びます。アドレスは、バンク・行・列の番号に分けて送ります。つまり本物のコンピュータでは、この分割はメモリコントローラが行い、チップは行の番号をアクティベートで、列の番号をリードで受け取ります。データバスには64本の配線があります。このチップが8個のっている、全部で8 GBのDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
+              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、「CPUのしくみ」に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスは、アドレスに加えてコマンドも運びます。アドレスは、バンク・行・列の番号に分けて送ります。つまり本物のコンピュータでは、この分割はメモリコントローラが行い、チップは行の番号をアクティベートで、列の番号をリードで受け取ります。データバスには64本の配線があります。このチップが8個のっている、全部で8 GBのDDR4のスティック（最初のレッスンの16 GBのスティックとは別のものです）では、チップ1個が64本のうち8本を受け持ちます。
             </>
           }
         />
