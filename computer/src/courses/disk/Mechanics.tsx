@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../../components/ui";
+import { Callout, Stage, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { SeekDemo } from "./mechanics/SeekDemo";
@@ -98,8 +99,8 @@ export default function MechanicsLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en={<>To seek that fast, the voice coil pushes the head with an acceleration of up to 550 g, 550 times the pull of Earth's gravity.</>}
-            ja={<>これほど速くシークするために、ボイスコイルはヘッドを最大 550 g、つまり地球の重力の550倍の加速度で動かします。</>}
+            en={<>To seek that fast, the <Term def={GLOSSARY.voiceCoil}>voice coil</Term> pushes the head with an acceleration of up to 550 g, 550 times the pull of Earth's gravity.</>}
+            ja={<>これほど速くシークするために、<Term def={GLOSSARY.voiceCoil}>ボイスコイル</Term>はヘッドを最大 550 g、つまり地球の重力の550倍の加速度で動かします。</>}
           />
         </p>
       </Callout>
@@ -114,13 +115,13 @@ export default function MechanicsLesson() {
             <>
               Once the head is on the track, the sector could be anywhere around it. Sometimes it arrives right away.
               Sometimes it has just gone past, and the head waits almost a full turn. On average the head waits half a
-              turn. Most PC drives spin at 5400 or 7200 RPM, and fast server drives spin at up to 15000 RPM.
+              turn. Most PC drives spin at 5400 or 7200 <Term def={GLOSSARY.rpm}>RPM</Term>, and fast server drives spin at up to 15000 RPM.
             </>
           }
           ja={
             <>
               ヘッドがトラックの上に来ても、目的のセクタはトラックのどこにあるかわかりません。すぐに来ることもあれば、ちょうど通りすぎたところで、ほぼ1回転待つこともあります。平均すると、待つのは半回転です。パソコン用のドライブの多くは
-              5400 RPM か 7200 RPM で回り、速いサーバー用のドライブは 15000 RPM で回るものもあります。
+              5400 <Term def={GLOSSARY.rpm}>RPM</Term> か 7200 RPM で回り、速いサーバー用のドライブは 15000 RPM で回るものもあります。
             </>
           }
         />

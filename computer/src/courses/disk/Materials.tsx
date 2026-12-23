@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../../components/ui";
+import { Callout, Stage, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { Compare } from "./materials/Compare";
@@ -56,7 +57,7 @@ export default function MaterialsLesson() {
           en={
             <>
               Take the lid off an HDD and the first thing you see is the <strong>platter</strong>, a disk polished like a
-              mirror. Many drives stack several platters on one spindle. An arm reaches over the platter, and at its tip a
+              mirror. Many drives stack several platters on one <Term def={GLOSSARY.spindle}>spindle</Term>. An arm reaches over the platter, and at its tip a
               slider about 1 mm long carries the <strong>heads</strong> that write and read the bits. A metal case keeps
               out dust, and a circuit board is screwed to the bottom.
             </>
@@ -64,7 +65,7 @@ export default function MaterialsLesson() {
           ja={
             <>
               HDDのふたを外すと、まず目に入るのが<strong>プラッタ</strong>
-              です。鏡のようにみがかれた円盤で、1本のスピンドルに何枚も重ねたドライブも多くあります。プラッタの上にはアームがのびていて、その先にある長さ1
+              です。鏡のようにみがかれた円盤で、1本の<Term def={GLOSSARY.spindle}>スピンドル</Term>に何枚も重ねたドライブも多くあります。プラッタの上にはアームがのびていて、その先にある長さ1
               mmほどのスライダが、ビットを書き込んだり読み出したりする<strong>ヘッド</strong>
               を運んでいます。金属のケースがほこりを防ぎ、底には基板がねじで留めてあります。
             </>

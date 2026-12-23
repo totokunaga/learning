@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../../components/ui";
+import { Callout, Stage, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { LbaResolver } from "./blocks/LbaResolver";
@@ -78,14 +79,14 @@ export default function BlocksLesson() {
             en={
               <>
                 The same LBA always gives back the same data. The drive never tells the operating system where that
-                data sits. Early PCs named the cylinder, head, and sector themselves. By the mid-1990s, LBA had replaced
+                data sits. Early PCs named the <Term def={GLOSSARY.cylinder}>cylinder</Term>, head, and sector themselves. By the mid-1990s, LBA had replaced
                 that scheme. Because the drive hides the location, you can swap an HDD for an SSD and the operating
                 system works the same.
               </>
             }
             ja={
               <>
-                同じLBAを指定すれば、いつも同じデータが返ってきます。データがどこにあるかを、ドライブはOSに教えません。昔のパソコンは、シリンダ・ヘッド・セクタの番号をOS側で指定していました。1990年代の半ばまでに、このやり方はLBAに置きかわりました。ドライブが場所を隠しているので、HDDをSSDに取りかえても、OSは同じように動きます。
+                同じLBAを指定すれば、いつも同じデータが返ってきます。データがどこにあるかを、ドライブはOSに教えません。昔のパソコンは、<Term def={GLOSSARY.cylinder}>シリンダ</Term>・ヘッド・セクタの番号をOS側で指定していました。1990年代の半ばまでに、このやり方はLBAに置きかわりました。ドライブが場所を隠しているので、HDDをSSDに取りかえても、OSは同じように動きます。
               </>
             }
           />
@@ -145,13 +146,13 @@ export default function BlocksLesson() {
           <T
             en={
               <>
-                Old MBR partition tables store block numbers in 32 bits. With 512-byte blocks, that reaches only 2 TiB.
+                Old MBR <Term def={GLOSSARY.partitionTable}>partition tables</Term> store block numbers in 32 bits. With 512-byte blocks, that reaches only 2 TiB.
                 Bigger drives use GPT partition tables, which store 64-bit block numbers.
               </>
             }
             ja={
               <>
-                古いMBRというパーティション表は、ブロックの番号を32ビットで記録します。ブロックが512バイトなら、届くのは2 TiBまでです。もっと大きなドライブでは、64ビットの番号を記録するGPTというパーティション表を使います。
+                古いMBRという<Term def={GLOSSARY.partitionTable}>パーティション表</Term>は、ブロックの番号を32ビットで記録します。ブロックが512バイトなら、届くのは2 TiBまでです。もっと大きなドライブでは、64ビットの番号を記録するGPTというパーティション表を使います。
               </>
             }
           />

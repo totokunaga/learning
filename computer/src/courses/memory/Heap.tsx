@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout } from "../../components/ui";
+import { Callout, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { T } from "../../i18n";
 import { Leaks } from "./heap/Leaks";
 import { MallocFree } from "./heap/MallocFree";
@@ -78,14 +79,14 @@ export default function HeapLesson() {
           <T
             en={
               <>
-                Real allocators keep a few bytes of bookkeeping, such as the block's size, next to each block. They also
+                Real <Term def={GLOSSARY.allocator}>allocators</Term> keep a few bytes of bookkeeping, such as the block's size, next to each block. They also
                 round sizes up. When the heap runs out, malloc asks the operating system for more pages. It returns NULL
                 only if it cannot get them.
               </>
             }
             ja={
               <>
-                本物のメモリ確保のしくみは、ブロックの大きさなどの管理用の情報を、それぞれのブロックのとなりに数バイト置いています。大きさも切りのよい数に切り上げます。ヒープが足りなくなると、malloc
+                本物の<Term def={GLOSSARY.allocator}>メモリ確保のしくみ</Term>は、ブロックの大きさなどの管理用の情報を、それぞれのブロックのとなりに数バイト置いています。大きさも切りのよい数に切り上げます。ヒープが足りなくなると、malloc
                 はOSにページを追加してもらいます。追加できなかったときだけ、NULL を返します。
               </>
             }

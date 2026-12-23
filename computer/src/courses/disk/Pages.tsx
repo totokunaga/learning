@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../../components/ui";
+import { Callout, Stage, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { PageGrid } from "./pages/PageGrid";
@@ -156,14 +157,14 @@ export default function PagesLesson() {
           en={
             <>
               The numbers below come from <em>Operating Systems: Three Easy Pieces</em>, a free textbook. Newer 3D chips
-              are in the same range. A 2021 study by Park and others at the ASPLOS conference measured a 48-layer TLC chip at about 90 µs per read, 700 µs per
+              are in the same range. A 2021 study by Park and others at the ASPLOS conference measured a 48-layer TLC chip at about 90 <Term def={GLOSSARY.microsecond}>µs</Term> per read, 700 µs per
               program, and 5 ms per erase.
             </>
           }
           ja={
             <>
               下の数字は、無料の教科書『Operating Systems: Three Easy Pieces』にのっているものです。新しい3Dのチップも、同じくらいの範囲に入ります。2021年に学会ASPLOSで発表されたParkらの研究では、48層のTLCのチップで、読み出しが約
-              90 µs、書き込みが約 700 µs、消去が約 5 ms でした。
+              90 <Term def={GLOSSARY.microsecond}>µs</Term>、書き込みが約 700 µs、消去が約 5 ms でした。
             </>
           }
         />

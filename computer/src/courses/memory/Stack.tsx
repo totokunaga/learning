@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout } from "../../components/ui";
+import { Callout, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { CallStack } from "./stack/CallStack";
@@ -38,8 +39,8 @@ export default function StackLesson() {
             <>
               Each call <strong>pushes</strong> a <strong>stack frame</strong>, which has nothing to do with the frames
               of RAM in the virtual memory lesson. The stack frame holds the{" "}
-              <strong>return address</strong>, which is the spot in the caller to go back to, and the function's
-              parameters and local variables. The compiler, the program that turns C into machine code, often keeps a few of the variables in CPU
+              <strong>return address</strong>, which is the spot in the caller to go back to, and the function's{" "}
+              <Term def={GLOSSARY.parameter}>parameters</Term> and local variables. The <Term def={GLOSSARY.compiler}>compiler</Term> often keeps a few of the variables in CPU
               registers instead. A
               CPU register called the <strong>stack pointer</strong>, or SP, holds the address where the stack ends.
               Pushing a frame moves SP down.
@@ -49,7 +50,7 @@ export default function StackLesson() {
             <>
               関数を呼ぶたびに、<strong>スタックフレーム</strong>が1つ<strong>プッシュ</strong>
               されます。スタックフレームは、仮想メモリのレッスンに出てきたRAMのフレームとは別のものです。スタックフレームには、<strong>戻りアドレス</strong>
-              と、その関数の引数とローカル変数が入ります。戻りアドレスとは、呼んだ側のどこに戻るかを示すアドレスです。ただし、コンパイラ（C言語を機械語に変えるプログラム）は、変数のいくつかを、フレームではなくCPUのレジスタに置くこともよくあります。CPUには
+              と、その関数の<Term def={GLOSSARY.parameter}>引数</Term>とローカル変数が入ります。戻りアドレスとは、呼んだ側のどこに戻るかを示すアドレスです。ただし、<Term def={GLOSSARY.compiler}>コンパイラ</Term>は、変数のいくつかを、フレームではなくCPUのレジスタに置くこともよくあります。CPUには
               <strong>スタックポインタ</strong>
               （SP）というレジスタがあり、スタックの終わりのアドレスを持っています。フレームをプッシュすると、SPは下へ動きます。
             </>

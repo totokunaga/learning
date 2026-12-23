@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../../components/ui";
+import { Callout, Stage, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { T } from "../../i18n";
 import { SaveFile } from "./files/SaveFile";
 import { DeleteRecover } from "./files/DeleteRecover";
@@ -35,7 +36,7 @@ export default function FilesLesson() {
         <T
           en={
             <>
-              A simple file system in the style of Unix keeps three kinds of records, called <strong>metadata</strong>.
+              A simple file system in the style of <Term def={GLOSSARY.unix}>Unix</Term> keeps three kinds of records, called <strong>metadata</strong>.
               The <strong>free-space bitmap</strong> has one bit per block, 1 for used and 0 for free. An{" "}
               <strong>inode</strong> describes one file and lists its blocks in order. A <strong>directory</strong> maps
               each name to an inode number. The name is not in the inode. Only the directory holds it.
@@ -43,7 +44,7 @@ export default function FilesLesson() {
           }
           ja={
             <>
-              Unix風のかんたんなファイルシステムは、<strong>メタデータ</strong>
+              <Term def={GLOSSARY.unix}>Unix</Term>風のかんたんなファイルシステムは、<strong>メタデータ</strong>
               とよばれる3種類の記録を持っています。<strong>空き領域ビットマップ</strong>
               は、ブロック1つにつき1ビットで、1なら使用中、0なら空きです。<strong>inode</strong>
               は1つのファイルについての記録で、そのファイルのブロックを順番に並べた一覧を持っています。

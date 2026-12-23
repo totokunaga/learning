@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../../components/ui";
+import { Callout, Stage, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import type { Bit } from "./magnetic/track";
@@ -21,12 +22,12 @@ export default function MagneticLesson() {
             <>
               The cobalt alloy film on a platter is a magnet that can be set one small region at a time. A write head sets
               each region to point one of two ways. Later, a read head senses which way the regions point. In this lesson
-              you write one byte onto a track and read it back.
+              you write one byte onto a <Term def={GLOSSARY.track}>track</Term> and read it back.
             </>
           }
           ja={
             <>
-              プラッタの表面のコバルト合金の膜は、小さな領域ごとに向きを決められる磁石です。書き込みヘッドが、それぞれの領域を2つの向きのどちらかにそろえます。あとで読み出しヘッドが、どの領域がどちらを向いているかを感じとります。このレッスンでは、1バイトのデータをトラックに書き込んで、読み出します。
+              プラッタの表面のコバルト合金の膜は、小さな領域ごとに向きを決められる磁石です。書き込みヘッドが、それぞれの領域を2つの向きのどちらかにそろえます。あとで読み出しヘッドが、どの領域がどちらを向いているかを感じとります。このレッスンでは、1バイトのデータを<Term def={GLOSSARY.track}>トラック</Term>に書き込んで、読み出します。
             </>
           }
         />

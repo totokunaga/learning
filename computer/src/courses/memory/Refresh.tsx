@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout } from "../../components/ui";
+import { Callout, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { DramVsSram } from "./refresh/DramVsSram";
@@ -36,7 +37,7 @@ export default function RefreshLesson() {
         <T
           en={
             <>
-              The fix is called <strong>refresh</strong>. The memory controller sends each chip refresh commands again and
+              The fix is called <strong>refresh</strong>. The <Term def={GLOSSARY.memoryController}>memory controller</Term> sends each chip refresh commands again and
               again. Each command refreshes a few rows. Refreshing a row works like the read in the last lesson. The chip
               opens the row, the sense amplifiers detect each bit, and they write it back at full charge. No data leaves
               the chip.
@@ -45,7 +46,7 @@ export default function RefreshLesson() {
           ja={
             <>
               この問題を解決するのが<strong>リフレッシュ</strong>
-              です。メモリコントローラは、各チップにリフレッシュの命令をくり返し送ります。1回の命令で、何行かをリフレッシュします。行のリフレッシュは、前のレッスンの読み出しと同じしくみです。チップが行を開き、センスアンプが各ビットを検出し、満タンの電荷で書き戻します。データはチップの外に出ません。
+              です。<Term def={GLOSSARY.memoryController}>メモリコントローラ</Term>は、各チップにリフレッシュの命令をくり返し送ります。1回の命令で、何行かをリフレッシュします。行のリフレッシュは、前のレッスンの読み出しと同じしくみです。チップが行を開き、センスアンプが各ビットを検出し、満タンの電荷で書き戻します。データはチップの外に出ません。
             </>
           }
         />
@@ -58,14 +59,14 @@ export default function RefreshLesson() {
             <>
               Refresh only helps if it happens in time. Once a cell's charge falls below half, refresh reads the wrong bit
               and writes the wrong bit back at full charge. Most cells hold their charge far longer than they need to. A
-              few weak cells do not, and the refresh rule has to protect every cell. So the DDR4 standard requires a
+              few weak cells do not, and the refresh rule has to protect every cell. So the <Term def={GLOSSARY.ddr}>DDR4</Term> standard requires a
               refresh of every row at least once every 64 ms. DDR5 cuts that to 32 ms. Charge leaks faster in a hot chip,
               so above 85 °C both standards cut the time in half again. This constant refreshing is why DRAM is called <em>dynamic</em> RAM.
             </>
           }
           ja={
             <>
-              リフレッシュは、間に合わなければ役に立ちません。セルの電荷が半分より下がってしまうと、リフレッシュはまちがったビットを読み、まちがったビットを満タンで書き戻します。ほとんどのセルは必要よりずっと長く電荷を保てますが、少数の弱いセルはそうではありません。リフレッシュのルールは、すべてのセルを守らなければなりません。そこでDDR4の規格では、すべての行を少なくとも64
+              リフレッシュは、間に合わなければ役に立ちません。セルの電荷が半分より下がってしまうと、リフレッシュはまちがったビットを読み、まちがったビットを満タンで書き戻します。ほとんどのセルは必要よりずっと長く電荷を保てますが、少数の弱いセルはそうではありません。リフレッシュのルールは、すべてのセルを守らなければなりません。そこで<Term def={GLOSSARY.ddr}>DDR4</Term>の規格では、すべての行を少なくとも64
               msに1回リフレッシュすると決められています。DDR5では32
               msに縮まりました。熱いチップでは電荷が速く漏れるので、85 °Cを超えると、どちらの規格でもさらに半分の時間になります。このように絶えずリフレッシュし続けることから、DRAMは
               <em>ダイナミック</em>RAM、つまり「動的な」RAMと呼ばれます。
@@ -80,13 +81,13 @@ export default function RefreshLesson() {
               <>
                 Leaking is slow, not instant. In 2008, a team at Princeton University showed that RAM keeps much of its
                 data for seconds to minutes after the power goes off. Chilled chips keep it even longer. The team used this
-                to recover disk encryption keys from a computer's memory. This attack is called a{" "}
+                to recover disk <Term def={GLOSSARY.encryptionKey}>encryption keys</Term> from a computer's memory. This attack is called a{" "}
                 <strong>cold boot attack</strong>.
               </>
             }
             ja={
               <>
-                電荷の漏れはゆっくりで、一瞬で消えるわけではありません。2008年に、プリンストン大学の研究チームが、電源を切ってもRAMのデータの多くが数秒から数分は残ることを示しました。チップを冷やせば、もっと長く残ります。研究チームはこれを使って、コンピュータのメモリからディスク暗号化の鍵を取り出しました。この方法を
+                電荷の漏れはゆっくりで、一瞬で消えるわけではありません。2008年に、プリンストン大学の研究チームが、電源を切ってもRAMのデータの多くが数秒から数分は残ることを示しました。チップを冷やせば、もっと長く残ります。研究チームはこれを使って、コンピュータのメモリからディスク<Term def={GLOSSARY.encryptionKey}>暗号化の鍵</Term>を取り出しました。この方法を
                 <strong>コールドブート攻撃</strong>と呼びます。
               </>
             }
@@ -141,13 +142,13 @@ export default function RefreshLesson() {
           <T
             en={
               <>
-                Refresh costs time. While a bank refreshes its rows, the CPU cannot read or write that bank. Memory
+                Refresh costs time. While a <Term def={GLOSSARY.bank}>bank</Term> refreshes its rows, the CPU cannot read or write that bank. Memory
                 controllers try to schedule refresh for moments when the CPU is not waiting.
               </>
             }
             ja={
               <>
-                リフレッシュには時間がかかります。バンクが行をリフレッシュしている間、CPUはそのバンクを読み書きできません。メモリコントローラは、CPUが待っていないときにリフレッシュを入れるよう工夫しています。
+                リフレッシュには時間がかかります。<Term def={GLOSSARY.bank}>バンク</Term>が行をリフレッシュしている間、CPUはそのバンクを読み書きできません。メモリコントローラは、CPUが待っていないときにリフレッシュを入れるよう工夫しています。
               </>
             }
           />

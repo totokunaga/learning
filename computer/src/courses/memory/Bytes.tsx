@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout } from "../../components/ui";
+import { Callout, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { T } from "../../i18n";
 import { TypeSizes } from "./bytes/TypeSizes";
 import { WriteNumber } from "./bytes/WriteNumber";
@@ -51,19 +52,19 @@ export default function BytesLesson() {
         <T
           en={
             <>
-              An int in C takes 4 bytes, and the CPU stores them at 4 neighboring addresses. But which byte goes first?
+              An <Term def={GLOSSARY.int}>int</Term> in <Term def={GLOSSARY.cLanguage}>C</Term> takes 4 bytes, and the CPU stores them at 4 neighboring addresses. But which byte goes first?
               A <strong>little-endian</strong> CPU puts the lowest byte, the one worth the least, at the lowest
-              address. A <strong>big-endian</strong> CPU puts the highest byte there instead. x86 and most ARM CPUs are
+              address. A <strong>big-endian</strong> CPU puts the highest byte there instead. <Term def={GLOSSARY.x86}>x86</Term> and most <Term def={GLOSSARY.arm}>ARM</Term> CPUs are
               little-endian.
             </>
           }
           ja={
             <>
-              C言語のintは4バイトで、CPUはそれをとなり合った4つのアドレスに書き込みます。では、どのバイトが先頭に来るのでしょう？
+              <Term def={GLOSSARY.cLanguage}>C言語</Term>の<Term def={GLOSSARY.int}>int</Term>は4バイトで、CPUはそれをとなり合った4つのアドレスに書き込みます。では、どのバイトが先頭に来るのでしょう？
               <strong>リトルエンディアン</strong>
               のCPUは、いちばん下の位のバイト、つまりいちばん小さい位を受け持つバイトを、いちばん小さいアドレスに置きます。
               <strong>ビッグエンディアン</strong>
-              のCPUは、そこにいちばん上の位のバイトを置きます。x86やほとんどのARMのCPUは、リトルエンディアンです。
+              のCPUは、そこにいちばん上の位のバイトを置きます。<Term def={GLOSSARY.x86}>x86</Term>やほとんどの<Term def={GLOSSARY.arm}>ARM</Term>のCPUは、リトルエンディアンです。
             </>
           }
         />
@@ -77,12 +78,12 @@ export default function BytesLesson() {
                 The names come from <em>Gulliver's Travels</em>, a novel from 1726. In it, two nations go to war over
                 which end of a boiled egg to crack first. The computer scientist Danny Cohen borrowed the names in 1980.
                 Internet protocols put numbers in big-endian order, so a little-endian computer has to swap the bytes when it
-                reads a number from a packet header.
+                reads a number from a <Term def={GLOSSARY.packetHeader}>packet header</Term>.
               </>
             }
             ja={
               <>
-                この名前は、1726年の小説『ガリバー旅行記』から来ています。物語の中では、ゆで卵をどちらの端から割るかで、2つの国が戦争をします。1980年に、コンピュータ科学者のダニー・コーエンがこの名前を借りました。インターネットの通信規約では、数をビッグエンディアンの順番で並べます。そのためリトルエンディアンのコンピュータは、パケットのヘッダから数を読むとき、バイトを入れかえなければなりません。
+                この名前は、1726年の小説『ガリバー旅行記』から来ています。物語の中では、ゆで卵をどちらの端から割るかで、2つの国が戦争をします。1980年に、コンピュータ科学者のダニー・コーエンがこの名前を借りました。インターネットの通信規約では、数をビッグエンディアンの順番で並べます。そのためリトルエンディアンのコンピュータは、<Term def={GLOSSARY.packetHeader}>パケットのヘッダ</Term>から数を読むとき、バイトを入れかえなければなりません。
               </>
             }
           />
@@ -137,14 +138,14 @@ export default function BytesLesson() {
         <T
           en={
             <>
-              Every type in C has a fixed size. On a 64-bit machine, a char is 1 byte, an int is 4, a double is 8, and a{" "}
+              Every type in C has a fixed size. On a 64-bit machine, a <Term def={GLOSSARY.char}>char</Term> is 1 byte, an int is 4, a <Term def={GLOSSARY.double}>double</Term> is 8, and a{" "}
               <strong>pointer</strong> is 8. A pointer holds an address, and a 64-bit machine stores every address in 64
               bits.
             </>
           }
           ja={
             <>
-              C言語の型には、それぞれ決まった大きさがあります。64ビットのマシンでは、charは1バイト、intは4バイト、doubleは8バイト、
+              C言語の型には、それぞれ決まった大きさがあります。64ビットのマシンでは、<Term def={GLOSSARY.char}>char</Term>は1バイト、intは4バイト、<Term def={GLOSSARY.double}>double</Term>は8バイト、
               <strong>ポインタ</strong>
               は8バイトです。ポインタにはアドレスが入っていて、64ビットのマシンはアドレスを64ビットで持つからです。
             </>

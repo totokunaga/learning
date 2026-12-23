@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout } from "../../components/ui";
+import { Callout, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { T } from "../../i18n";
 import { Loader } from "./layout/Loader";
 import { WhereItLives } from "./layout/WhereItLives";
@@ -47,14 +48,13 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                <strong>text</strong>: the machine code of every function, plus constants such as string literals.
-                Machine code is a program's instructions stored as binary numbers, as in the CPU part's fetch, decode,
-                execute lesson. The text segment is read-only.
+                <strong>text</strong>: the <Term def={GLOSSARY.machineCode}>machine code</Term> of every <Term def={GLOSSARY.function}>function</Term>, plus constants such as <Term def={GLOSSARY.stringLiteral}>string literals</Term>.
+                The text segment is read-only.
               </>
             }
             ja={
               <>
-                <strong>テキスト</strong>：すべての関数の機械語と、文字列リテラルなどの定数です。機械語とは、「CPUのしくみ」の「フェッチ、デコード、実行」のレッスンで見たように、2進数で表した命令のことです。テキストセグメントは読み取り専用です。
+                <strong>テキスト</strong>：すべての<Term def={GLOSSARY.function}>関数</Term>の<Term def={GLOSSARY.machineCode}>機械語</Term>と、<Term def={GLOSSARY.stringLiteral}>文字列リテラル</Term>などの定数です。テキストセグメントは読み取り専用です。
               </>
             }
           />
@@ -63,12 +63,12 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                <strong>data</strong>: global variables that have a starting value, like <code>int count = 5;</code>.
+                <strong>data</strong>: <Term def={GLOSSARY.globalVariable}>global variables</Term> that have a starting value, like <code>int count = 5;</code>.
               </>
             }
             ja={
               <>
-                <strong>データ</strong>：<code>int count = 5;</code> のように、初期値のあるグローバル変数です。
+                <strong>データ</strong>：<code>int count = 5;</code> のように、初期値のある<Term def={GLOSSARY.globalVariable}>グローバル変数</Term>です。
               </>
             }
           />
@@ -91,12 +91,12 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                <strong>heap</strong>: blocks the program asks for with <code>malloc</code>. It grows up.
+                <strong>heap</strong>: blocks the program asks for with <Term def={GLOSSARY.malloc}><code>malloc</code></Term>. It grows up.
               </>
             }
             ja={
               <>
-                <strong>ヒープ</strong>：プログラムが <code>malloc</code> で頼んだブロックです。上に向かって伸びます。
+                <strong>ヒープ</strong>：プログラムが <Term def={GLOSSARY.malloc}><code>malloc</code></Term> で頼んだブロックです。上に向かって伸びます。
               </>
             }
           />
@@ -105,13 +105,13 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                <strong>stack</strong>: the local variables of each function call. It starts near the top and grows
+                <strong>stack</strong>: the <Term def={GLOSSARY.localVariable}>local variables</Term> of each function call. It starts near the top and grows
                 down.
               </>
             }
             ja={
               <>
-                <strong>スタック</strong>：関数を呼ぶたびに使うローカル変数です。いちばん上のあたりから始まり、下に向かって伸びます。
+                <strong>スタック</strong>：関数を呼ぶたびに使う<Term def={GLOSSARY.localVariable}>ローカル変数</Term>です。いちばん上のあたりから始まり、下に向かって伸びます。
               </>
             }
           />
@@ -161,16 +161,15 @@ export default function LayoutLesson() {
         <T
           en={
             <>
-              A program starts out as a file on the disk. When you run it, the operating system makes a new process with
-              an empty address space. A process is a running program, like each of the programs that shared a core in
-              the CPU part's multitasking lesson. Then a part of the operating system called the{" "}
+              A program starts out as a file on the disk. When you run it, the operating system makes a new <Term def={GLOSSARY.process}>process</Term> with
+              an empty address space. Then a part of the operating system called the{" "}
               <strong>loader</strong> fills in the address space. The file has a header and a few sections. The loader copies each section to its segment, and then sets
               up the parts the file does not contain.
             </>
           }
           ja={
             <>
-              プログラムは、最初はディスクの上のファイルです。実行すると、OSは空っぽのアドレス空間を持つ新しいプロセスを作ります。プロセスとは実行中のプログラムのことで、「CPUのしくみ」のマルチタスクのレッスンで1つのコアを分け合っていたプログラムの1つ1つがそうです。それから、
+              プログラムは、最初はディスクの上のファイルです。実行すると、OSは空っぽのアドレス空間を持つ新しい<Term def={GLOSSARY.process}>プロセス</Term>を作ります。それから、
               <strong>ローダ</strong>
               と呼ばれるOSの一部が、そのアドレス空間の中身を埋めていきます。ファイルには、ヘッダといくつかのセクションが入っています。ローダは、それぞれのセクションを対応するセグメントに写し、そのあとでファイルに入っていない部分を用意します。
             </>

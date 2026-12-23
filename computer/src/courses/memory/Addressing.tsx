@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout } from "../../components/ui";
+import { Callout, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { BusBurst } from "./addressing/BusBurst";
@@ -144,13 +145,13 @@ export default function AddressingLesson() {
             en={
               <>
                 Memory controllers leave rows open on purpose. They also reorder waiting requests so that reads to the
-                same row go one after another. A program that reads an array in order gets mostly row hits. A program that
+                same row go one after another. A program that reads an <Term def={GLOSSARY.array}>array</Term> in order gets mostly row hits. A program that
                 reads addresses scattered across RAM gets many misses and runs slower.
               </>
             }
             ja={
               <>
-                メモリコントローラは、わざと行を開いたままにしておきます。さらに、待っている要求の順番を並べかえて、同じ行への読み出しが続けて来るようにします。配列を先頭から順番に読むプログラムは、ほとんどが行ヒットになります。RAMのあちこちのアドレスを読むプログラムはミスが多くなり、遅くなります。
+                メモリコントローラは、わざと行を開いたままにしておきます。さらに、待っている要求の順番を並べかえて、同じ行への読み出しが続けて来るようにします。<Term def={GLOSSARY.array}>配列</Term>を先頭から順番に読むプログラムは、ほとんどが行ヒットになります。RAMのあちこちのアドレスを読むプログラムはミスが多くなり、遅くなります。
               </>
             }
           />
@@ -182,7 +183,7 @@ export default function AddressingLesson() {
           en={
             <>
               One Read returns a <strong>burst</strong> of 8 transfers. Each transfer moves 64 bits, which is 8
-              bytes. That makes 64 bytes, the size of one cache line. A cache line is the unit the CPU's caches copy from RAM.
+              bytes. That makes 64 bytes, the size of one <Term def={GLOSSARY.cacheLine}>cache line</Term>.
               DDR stands for double data rate. The bus sends data on both the rising and the falling edge of the clock.
               A DDR4-3200 stick makes 3,200 million transfers per second, so it can deliver up to 25.6 GB every second.
             </>
@@ -191,7 +192,7 @@ export default function AddressingLesson() {
             <>
               リード1回で、8回の転送がひと続きになった
               <strong>バースト</strong>
-              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これはキャッシュライン1本分の大きさです。キャッシュラインとは、CPUのキャッシュがRAMからデータを写すときの単位です。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックは1秒に32億回転送するので、1秒あたり最大25.6GBを届けられます。
+              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックは1秒に32億回転送するので、1秒あたり最大25.6GBを届けられます。
             </>
           }
         />

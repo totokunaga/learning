@@ -1,5 +1,6 @@
 import { MotionConfig } from "motion/react";
-import { Callout, Stage } from "../../components/ui";
+import { Callout, Stage, Term } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { CellSection } from "./flash-cell/CellSection";
@@ -109,8 +110,8 @@ export default function FlashCellLesson() {
           en={
             <>
               To <strong>program</strong> a cell means to write to it, not to run a program. To program the cell, the
-              chip puts 15 to 20 volts on the control gate. That pulls on the electrons in the channel so hard that some
-              tunnel through the oxide. To <strong>erase</strong> it, the chip puts about 20 volts on the silicon
+              chip puts 15 to 20 volts on the control gate. That pulls on the electrons in the channel so hard that some{" "}
+              <Term def={GLOSSARY.tunnel}>tunnel</Term> through the oxide. To <strong>erase</strong> it, the chip puts about 20 volts on the silicon
               underneath instead, and the electrons tunnel back out.
             </>
           }
@@ -118,7 +119,7 @@ export default function FlashCellLesson() {
             <>
               セルに書き込むことを<strong>プログラムする</strong>
               ともいいます。プログラムを動かすという意味ではありません。セルに書き込むときは、制御ゲートに 15〜20 V
-              をかけます。チャネルの電子が強く引っぱられ、その一部が酸化膜を通りぬけます。<strong>消去</strong>
+              をかけます。チャネルの電子が強く引っぱられ、その一部が酸化膜を<Term def={GLOSSARY.tunnel}>通りぬけます</Term>。<strong>消去</strong>
               するときは、代わりに下のシリコンに約 20 V をかけます。すると電子は、通りぬけて外へもどっていきます。
             </>
           }
@@ -157,7 +158,7 @@ export default function FlashCellLesson() {
             <>
               How long do the electrons stay? In the RAM part's refresh lesson, a DRAM cell leaked its charge so fast
               that every row needed a refresh at least every 64 ms. A flash cell keeps its electrons for a year or more
-              with no power and no refresh. The JEDEC standard for SSDs asks a client SSD that has used up its rated
+              with no power and no refresh. The <Term def={GLOSSARY.jedec}>JEDEC</Term> standard for SSDs asks a <Term def={GLOSSARY.clientSsd}>client SSD</Term> that has used up its rated
               writes to keep its data for 1 year with the power off at 30 °C. A fresh SLC chip from Micron is rated for
               10 years.
             </>
@@ -165,7 +166,7 @@ export default function FlashCellLesson() {
           ja={
             <>
               電子はどれくらいの間とどまるのでしょう。「RAMのしくみ」の「漏れとリフレッシュ」のレッスンでは、DRAMのセルの電荷がすぐに漏れるので、すべての行を少なくとも64
-              msに1回リフレッシュしていました。フラッシュのセルは、電源もリフレッシュもなしで、1年以上電子を保ちます。SSDの規格を決めているJEDECは、パソコン用のSSDに対して、決められた量を書き終えたあとでも、電源を切った状態で
+              msに1回リフレッシュしていました。フラッシュのセルは、電源もリフレッシュもなしで、1年以上電子を保ちます。SSDの規格を決めている<Term def={GLOSSARY.jedec}>JEDEC</Term>は、<Term def={GLOSSARY.clientSsd}>パソコン用のSSD</Term>に対して、決められた量を書き終えたあとでも、電源を切った状態で
               30 °C のとき1年間データを保つことを求めています。新品のMicronのSLCチップは、10年もつとされています。
             </>
           }
@@ -176,13 +177,13 @@ export default function FlashCellLesson() {
           <T
             en={
               <>
-                An erased cell reads as 1, so a freshly erased page reads as all 1s, the byte <code>0xFF</code> over and
+                An erased cell reads as 1, so a freshly erased <Term def={GLOSSARY.flashPage}>page</Term> reads as all 1s, the byte <code>0xFF</code> over and
                 over. Programming can only turn 1s into 0s. The only way to turn a 0 back into a 1 is an erase.
               </>
             }
             ja={
               <>
-                消去したセルは1と読まれます。なので、消去したばかりのページは全部が1、つまりバイト <code>0xFF</code>
+                消去したセルは1と読まれます。なので、消去したばかりの<Term def={GLOSSARY.flashPage}>ページ</Term>は全部が1、つまりバイト <code>0xFF</code>
                 のくり返しになります。書き込みでできるのは、1を0にすることだけです。0を1にもどすには、消去するしかありません。
               </>
             }
