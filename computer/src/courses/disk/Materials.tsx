@@ -106,7 +106,7 @@ export default function MaterialsLesson() {
             en={
               <>
                 The head does not touch the platter while the drive runs. The spinning platter drags a
-                thin layer of air along with it, and the slider rides on that air. The lesson on spin and seek shows how thin
+                thin layer of air along with it, and the slider rides on that air. The lesson "Spin and seek" shows how thin
                 the gap is.
               </>
             }

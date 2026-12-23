@@ -113,15 +113,15 @@ export default function FtlLesson() {
               Those copies are writes the computer never asked for. The amount written to flash divided by the amount
               the computer asked to write is the <strong>write amplification</strong>. A value of 2 means every byte
               the computer saves is written to flash twice. SSDs keep a <strong>spare area</strong> of flash that the
-              computer can't see. With a bigger spare area, each block waits longer before garbage collection picks
-              it. By then, more of its pages have gone invalid, so there are fewer valid pages to copy.
+              computer can't see. With a bigger spare area, free blocks run out later, so each block waits longer
+              before garbage collection picks it. By then, more of its pages have gone invalid, so there are fewer valid pages to copy.
             </>
           }
           ja={
             <>
               この写す作業は、コンピュータが頼んでいない書き込みです。フラッシュへの書き込みの量を、コンピュータからの書き込みの量で割ったものを
               <strong>書き込み増幅</strong>
-              といいます。2なら、コンピュータが保存した1バイトが、フラッシュには2回書かれるということです。SSDは、コンピュータからは見えない<strong>予備の領域</strong>をフラッシュの中に持っています。予備の領域が大きいほど、それぞれのブロックは、ガベージコレクションに選ばれるまで長く待ちます。そのあいだに無効なページが増えるので、写す有効なページは少なくなります。
+              といいます。2なら、コンピュータが保存した1バイトが、フラッシュには2回書かれるということです。SSDは、コンピュータからは見えない<strong>予備の領域</strong>をフラッシュの中に持っています。予備の領域が大きいほど、空きブロックがなくなるのが遅くなるので、それぞれのブロックはガベージコレクションに選ばれるまで長く待ちます。そのあいだに無効なページが増えるので、写す有効なページは少なくなります。
             </>
           }
         />

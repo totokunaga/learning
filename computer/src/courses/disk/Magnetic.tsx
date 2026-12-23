@@ -75,7 +75,7 @@ export default function MagneticLesson() {
         <T
           en={
             <>
-              So far it looked as if each region were one bit, up for 1 and down for 0. Real drives store data in the
+              You might expect each region to be one bit, up for 1 and down for 0. Real drives store data in the
               changes of direction instead. This lesson uses a simple code: a <strong>1</strong> flips the direction at
               the start of its region, and a <strong>0</strong> keeps it. Real drives use more complex codes built on
               the same idea.
@@ -83,7 +83,7 @@ export default function MagneticLesson() {
           }
           ja={
             <>
-              ここまでは、領域1つが1ビットで、上向きが1、下向きが0のように見えました。でも本物のドライブは、向きが変わる場所にデータを記録します。このレッスンでは簡単な決まりを使います。
+              領域1つが1ビットで、上向きが1、下向きが0だと思うかもしれません。でも本物のドライブは、向きが変わる場所にデータを記録します。このレッスンでは簡単な決まりを使います。
               <strong>1</strong>ならその領域の始まりで向きを反転させ、<strong>0</strong>
               なら向きをそのままにします。本物のドライブは、同じ考え方にもとづく、もっと複雑な決まりを使っています。
             </>

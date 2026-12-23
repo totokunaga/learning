@@ -17,8 +17,8 @@ export default function PagesLesson() {
             <>
               Only an erase turns a flash cell from 0 back to 1. A chip never erases one cell by itself. The bits are
               grouped into <strong>pages</strong>, and pages into <strong>erase blocks</strong>, or blocks for short.
-              These are not the 4 KB pages of virtual memory or the heap blocks from <code>malloc</code> in the RAM
-              part. This lesson shows why an SSD writes an edited file to a new page instead of changing the old one.
+              These are not the 4 KB pages of virtual memory or the heap blocks from <code>malloc</code> in Inside
+              RAM. This lesson shows why an SSD writes an edited file to a new page instead of changing the old one.
             </>
           }
           ja={
@@ -59,7 +59,8 @@ export default function PagesLesson() {
         <T
           en={
             <>
-              So what happens when you change a file? Erasing the block would also erase every other page in it. Instead,
+              So what happens when you change a file? The page already holds data, so it would have to be erased first,
+              and erasing it would also erase every other page in its block. Instead,
               the SSD writes the new version into the next free page and marks the old page <strong>invalid</strong>.
               The page with the current data is <strong>valid</strong>. The old bytes stay on the chip until the whole
               block is erased.
@@ -67,7 +68,7 @@ export default function PagesLesson() {
           }
           ja={
             <>
-              では、ファイルを変更するとどうなるのでしょう。ブロックを消去すると、その中のほかのページもすべて消えてしまいます。そこでSSDは、新しい版を次の空きページに書き、古いページを
+              では、ファイルを変更するとどうなるのでしょう。そのページにはもうデータが入っているので、書き直すにはまず消去が必要です。でも消去すると、同じブロックのほかのページもすべて消えてしまいます。そこでSSDは、新しい内容を次の空きページに書き、古いページを
               <strong>無効</strong>にします。いまのデータが入っているページは<strong>有効</strong>
               です。古いバイトは、ブロック全体が消去されるまでチップに残ります。
             </>
@@ -95,7 +96,7 @@ export default function PagesLesson() {
             }
             ja={
               <>
-                ペンで書くノートを思い浮かべてください。消しゴムはなく、消すには章を丸ごと破りとるしかありません。1行を直したいときは、その行に線を引いて消し、次の空いている行に新しい版を書きます。章が消した行だらけになったら、残したい行を別の場所に写してから、その章を破りとります。
+                ペンで書くノートを思い浮かべてください。消しゴムはなく、消すには章を丸ごと破りとるしかありません。1行を直したいときは、その行に線を引いて消し、次の空いている行に直した内容を書きます。章が消した行だらけになったら、残したい行を別の場所に写してから、その章を破りとります。
               </>
             }
           />
@@ -125,8 +126,8 @@ export default function PagesLesson() {
       <Stage
         title={{ en: "From one cell to one package", ja: "1つのセルから1つのパッケージまで" }}
         hint={{
-          en: "Zoom out one step at a time. Notice how much bigger a block is than a page. The 3D drawing is a schematic and not to scale. A real chip has far more cells, layers, and blocks.",
-          ja: "1段階ずつズームアウトしてみましょう。ブロックがページよりどれだけ大きいかに注目しましょう。3Dの図は模式図で、実際の縮尺ではありません。本物のチップには、もっとずっと多くのセル・層・ブロックがあります。",
+          en: "Zoom out one step at a time. Notice how much bigger a block is than a page. The sizes count in 1024s: 1 MiB is 1024² bytes and 1 GiB is 1024³ bytes. The 3D drawing is a schematic and not to scale. A real chip has far more cells, layers, and blocks.",
+          ja: "1段階ずつズームアウトしてみましょう。ブロックがページよりどれだけ大きいかに注目しましょう。大きさは1024ずつで数えていて、1 MiBは1024²バイト、1 GiBは1024³バイトです。3Dの図は模式図で、実際の縮尺ではありません。本物のチップには、もっとずっと多くのセル・層・ブロックがあります。",
         }}
       >
         <SizeLadder />

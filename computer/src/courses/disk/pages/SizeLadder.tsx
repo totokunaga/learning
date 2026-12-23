@@ -31,31 +31,31 @@ const RUNGS: readonly Rung[] = [
   {
     name: { en: "Block", ja: "ブロック" },
     bytes: 2304 * 16 * KB,
-    size: { en: "36 MB", ja: "36 MB" },
+    size: { en: "36 MiB", ja: "36 MiB" },
     times: "× 2,304",
     note: { en: "2,304 pages. The smallest piece the chip can erase.", ja: "2,304 ページ。チップが消去できる最小の単位です。" },
   },
   {
     name: { en: "Plane", ja: "プレーン" },
     bytes: 504 * 2304 * 16 * KB,
-    size: { en: "about 18 GB", ja: "約 18 GB" },
+    size: { en: "about 18 GiB", ja: "約 18 GiB" },
     times: "× 504",
     note: { en: "504 blocks. Each plane can work at the same time as the others.", ja: "504 ブロック。プレーンどうしは同時に動けます。" },
   },
   {
     name: { en: "Die", ja: "ダイ" },
     bytes: 64 * GB,
-    size: { en: "64 GB", ja: "64 GB" },
+    size: { en: "64 GiB", ja: "64 GiB" },
     times: "× 4",
     note: {
-      en: "4 planes on one piece of silicon. It is sold as 512 Gbit, or 512 gigabits, which is 64 GB at 8 bits per byte. The 4 planes add up to about 71 GB, more than the label. Some blocks are bad when the die leaves the factory, and more go bad with use. The die is rated to keep at least 1,912 of its 2,016 blocks good for its whole life. Newer dies hold 1 or 2 Tbit.",
-      ja: "4つのプレーンが1枚のシリコンに乗っています。512 Gbit（ギガビット）として売られていて、1バイトは8ビットなので 64 GB です。4つのプレーンを足すと約 71 GB で、表示より多くなります。工場を出たときから使えないブロックがあり、使ううちにだめになるブロックも増えます。このダイは、2,016 個のブロックのうち少なくとも 1,912 個を、使える期間のあいだずっと使える状態に保つとされています。新しいダイは 1 Tbit や 2 Tbit です。",
+      en: "4 planes on one piece of silicon. It is sold as 512 Gbit, or 512 gigabits, which is 64 GiB at 8 bits per byte. The 4 planes add up to about 71 GiB, more than the label. Some blocks are bad when the die leaves the factory, and more go bad with use. The die is rated to keep at least 1,912 of its 2,016 blocks good for its whole life. Newer dies hold 1 or 2 Tbit.",
+      ja: "4つのプレーンが1枚のシリコンに乗っています。512 Gbit（ギガビット）として売られていて、1バイトは8ビットなので 64 GiB です。4つのプレーンを足すと約 71 GiB で、表示より多くなります。工場を出たときから使えないブロックがあり、使ううちにだめになるブロックも増えます。このダイは、2,016 個のブロックのうち少なくとも 1,912 個を、使える期間のあいだずっと使える状態に保つとされています。新しいダイは 1 Tbit や 2 Tbit です。",
     },
   },
   {
     name: { en: "Package", ja: "パッケージ" },
     bytes: 512 * GB,
-    size: { en: "512 GB", ja: "512 GB" },
+    size: { en: "512 GiB", ja: "512 GiB" },
     times: "× 8",
     note: {
       en: "8 of these dies in one package, in a 4 Tbit part built from B17A. Other packages stack 16 dies.",

@@ -107,13 +107,13 @@ export default function SpeedLesson() {
               about 100 ns per read, and goes down to the HDD. SSDs answer in tens of microseconds, hundreds of times
               slower than RAM. An HDD needs about 13 ms per scattered read, hundreds of times slower again. The numbers
               are so far apart that a single bar cannot show them all. The lesson "Pipelining" in Inside the CPU
-              used latency for the time one job takes. The lesson "How memory remembers bits" lined up these same
+              used latency for the time one job takes. The lesson "How memory remembers bits" in Inside the CPU lined up these same
               levels, from registers down to the SSD.
             </>
           }
           ja={
             <>
-              ドライブのレイテンシは、読み出し1回で、頼んでからデータが届くまでの時間です。このはしごは、約100 nsのRAMから始まり、HDDまで下りていきます。SSDは数十マイクロ秒で、RAMの数百倍の時間がかかります。HDDは、ばらばらの読み出し1回に約13 msかかり、そこからさらに数百倍です。数字がかけはなれているので、1本のバーではすべてを表せません。「CPUのしくみ」の「パイプライン」のレッスンでは、1つの仕事にかかる時間をレイテンシとよびました。「メモリがビットを覚えるしくみ」のレッスンでは、同じ階層をレジスタからSSDまで並べました。
+              ドライブのレイテンシとは、1回の読み出しを頼んでから、データが届くまでの時間です。このはしごは、約100 nsのRAMから始まり、HDDまで下りていきます。SSDは数十マイクロ秒で、RAMの数百倍の時間がかかります。HDDは、ばらばらの読み出し1回に約13 msかかり、そこからさらに数百倍です。数字がかけはなれているので、1本のバーではすべてを表せません。「CPUのしくみ」の「パイプライン」のレッスンでは、1つの仕事にかかる時間をレイテンシとよびました。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンでは、同じ階層をレジスタからSSDまで並べました。
             </>
           }
         />

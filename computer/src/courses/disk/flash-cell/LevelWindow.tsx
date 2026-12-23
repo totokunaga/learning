@@ -130,7 +130,7 @@ export function LevelWindow() {
         </div>
         <div>
           <dt>
-            <T en="bits in the same cell, vs SLC" ja="同じセルに入るビット（SLC比）" />
+            <T en="bits per cell, compared with SLC" ja="1つのセルに入るビット（SLC比）" />
           </dt>
           <dd>×{BITS[type]}</dd>
         </div>

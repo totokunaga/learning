@@ -80,7 +80,7 @@ export default function BlocksLesson() {
             en={
               <>
                 The same LBA always gives back the same data. The drive never tells the operating system where that
-                data sits. Early PCs named the <Term def={GLOSSARY.cylinder}>cylinder</Term>, the head (which platter surface), and the sector themselves. By the mid-1990s, LBA had replaced
+                data sits. On early PCs, the operating system named the <Term def={GLOSSARY.cylinder}>cylinder</Term>, the head (which platter surface), and the sector itself. By the mid-1990s, LBA had replaced
                 that scheme. Because the drive hides the location, you can swap an HDD for an SSD and the operating
                 system works the same.
               </>

@@ -149,8 +149,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 0,
       explanation: {
-        en: "Every erase wears the oxide around the cells a little. A TLC block lasts about 1,000 to 3,000 program and erase cycles. If one file were rewritten in the same block every time, that block would wear out while the others stayed new. Wear leveling evens out the count.",
-        ja: "消去のたびに、セルのまわりの酸化膜は少しずつ傷みます。TLCのブロックがもつのは、書き込みと消去を1,000〜3,000回くり返すくらいです。同じファイルをいつも同じブロックに書き直すと、そのブロックだけがすり減り、ほかのブロックは新品のままになります。ウェアレベリングは、この回数をならします。",
+        en: "Every erase wears the tunnel oxide in the cells a little. A TLC block lasts about 1,000 to 3,000 program and erase cycles. If one file's rewrites always landed in the same few blocks, those blocks would wear out while the others stayed new. Wear leveling evens out the count.",
+        ja: "消去のたびに、セルのトンネル酸化膜は少しずつ傷みます。TLCのブロックがもつのは、書き込みと消去を1,000〜3,000回くり返すくらいです。1つのファイルの書き直しが、いつも同じいくつかのブロックに入ると、そのブロックだけがすり減り、ほかのブロックは新品のままになります。ウェアレベリングは、この回数をならします。",
       },
     },
   },
@@ -186,13 +186,13 @@ export const lessons: readonly Lesson[] = [
     Body: FilesLesson,
     quiz: {
       question: {
-        en: "You delete a file and empty the trash. What usually happens to its blocks right away?",
-        ja: "ファイルを削除して、ごみ箱を空にしました。そのファイルのブロックには、ふつうすぐに何が起こるでしょう？",
+        en: "You delete a file on an HDD and empty the trash. What happens to its blocks right away?",
+        ja: "HDDの上のファイルを削除して、ごみ箱を空にしました。そのファイルのブロックには、すぐに何が起こるでしょう？",
       },
       choices: [
         { en: "The drive fills them with zeros", ja: "ドライブがゼロで埋める" },
         { en: "The file system marks them free, and the old bytes stay until something overwrites them", ja: "ファイルシステムが空きとして記録し、古いバイトは上書きされるまで残る" },
-        { en: "The file system writes zeros over the blocks right away", ja: "ファイルシステムがすぐにブロックをゼロで上書きする" },
+        { en: "The file system moves the bytes to a hidden folder", ja: "ファイルシステムがバイトを隠しフォルダに移す" },
         { en: "The file moves to RAM", ja: "ファイルがRAMに移る" },
       ],
       answer: 1,

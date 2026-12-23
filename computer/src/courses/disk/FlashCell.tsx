@@ -160,15 +160,15 @@ export default function FlashCellLesson() {
               How long do the electrons stay? In the lesson "Leaks and refresh" in Inside RAM, a DRAM cell leaked its charge so fast
               that every row needed a refresh at least every 64 ms. A flash cell keeps its electrons for a year or more
               with no power and no refresh. The <Term def={GLOSSARY.jedec}>JEDEC</Term> standard for SSDs asks a <Term def={GLOSSARY.clientSsd}>client SSD</Term> that has used up its rated
-              writes to keep its data for 1 year with the power off at 30 °C. A fresh SLC chip from Micron is rated for
-              10 years.
+              writes to keep its data for 1 year with the power off at 30 °C. A fresh Micron chip that stores one bit per
+              cell (SLC, as the next section explains) is rated for 10 years.
             </>
           }
           ja={
             <>
               電子はどれくらいの間とどまるのでしょう。「RAMのしくみ」の「漏れとリフレッシュ」のレッスンでは、DRAMのセルの電荷がすぐに漏れるので、すべての行を少なくとも64
               msに1回リフレッシュしていました。フラッシュのセルは、電源もリフレッシュもなしで、1年以上電子を保ちます。SSDの規格を決めている<Term def={GLOSSARY.jedec}>JEDEC</Term>は、<Term def={GLOSSARY.clientSsd}>パソコン用のSSD</Term>に対して、決められた量を書き終えたあとでも、電源を切った状態で
-              30 °C のとき1年間データを保つことを求めています。新品のMicronのSLCチップは、10年もつとされています。
+              30 °C のとき1年間データを保つことを求めています。1つのセルに1ビットだけを記録する、新品のMicronのチップ（SLC。次の節で説明します）は、10年もつとされています。
             </>
           }
         />
@@ -209,7 +209,7 @@ export default function FlashCellLesson() {
           }
           ja={
             <>
-              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4個なら2ビット、8個なら3ビット、16個なら4ビットを記録できます。1ビットのセルをSLC（シングルレベルセル）とよびます。2、3、4ビットのセルは、MLC、TLC、QLC（マルチ、トリプル、クアッドレベルセル）です。MLCは、TLCが生まれる前につけられた名前なので、いまでは2ビットのセルを指します。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
+              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4個なら2ビット、8個なら3ビット、16個なら4ビットを記録できます。1ビットのセルをSLC（シングルレベルセル）とよびます。2、3、4ビットのセルは、MLC、TLC、QLC（マルチ、トリプル、クアッドレベルセル）です。MLCは、TLCが生まれる前につけられた名前なので、いまでは2ビットのセルを指します。レベルが多いセルを読むとき、チップはより多くの読み出し電圧を試します。
             </>
           }
         />
@@ -218,6 +218,7 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
+              Cells programmed to the same level don't land on exactly the same voltage, so each level is a small range.
               The chip can use only a fixed range of threshold voltages, called the window. Every level has to fit in
               this window, so as the levels multiply, the gaps between them shrink. A cell that loses a few electrons can drift into a
               neighboring level and read wrong. To hit such narrow levels, the chip uses
@@ -227,7 +228,7 @@ export default function FlashCellLesson() {
           }
           ja={
             <>
-              チップが使えるしきい値電圧の範囲は決まっていて、この範囲をウィンドウとよびます。どのレベルもこのウィンドウの中に入れなければならないので、レベルが増えるほど、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、セルはより少ない回数の書き込み・消去サイクルですり減ってしまいます。
+              同じレベルに書き込んだセルでも、しきい値電圧はぴったり同じにはならず、少し幅をもって散らばります。チップが使えるしきい値電圧の範囲は決まっていて、この範囲をウィンドウとよびます。どのレベルもこのウィンドウの中に入れなければならないので、レベルが増えるほど、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、書き込みと消去を少ない回数くり返しただけで、セルがすり減ってしまいます。
             </>
           }
         />

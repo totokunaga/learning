@@ -39,7 +39,8 @@ export default function FilesLesson() {
               A simple file system in the style of <Term def={GLOSSARY.unix}>Unix</Term> keeps three kinds of records, called <strong>metadata</strong>.
               The <strong>free-space bitmap</strong> has one bit per block, 1 for used and 0 for free. An{" "}
               <strong>inode</strong> describes one file and lists its blocks in order. A <strong>directory</strong> maps
-              each name to an inode number. The name is not in the inode. Only the directory holds it.
+              each name to an inode number. The name is not in the inode. Only the directory holds it. Real file systems
+              such as ext4 and NTFS use 4096-byte blocks by default.
             </>
           }
           ja={
@@ -49,7 +50,7 @@ export default function FilesLesson() {
               は、ブロック1つにつき1ビットで、1なら使用中、0なら空きです。<strong>inode</strong>
               は1つのファイルについての記録で、そのファイルのブロックを順番に並べた一覧を持っています。
               <strong>ディレクトリ</strong>
-              は、名前とinodeの番号の対応表です。名前はinodeの中にはなく、ディレクトリにだけあります。
+              は、名前とinodeの番号の対応表です。名前はinodeの中にはなく、ディレクトリにだけあります。ext4やNTFSのような本物のファイルシステムは、ふつう4096バイトのブロックを使います。
             </>
           }
         />
@@ -62,13 +63,12 @@ export default function FilesLesson() {
               directory entry, the records that point to the data, last. If the power fails
               halfway, the file system may leave a block marked used that no file owns. It never leaves a name that
               points at blocks it has not written yet. Opening such a name would show leftover bytes from some old
-              file. Real file systems such as ext4 and NTFS use 4096-byte blocks by
-              default.
+              file.
             </>
           }
           ja={
             <>
-              注意深いファイルシステムは、まずブロックを使用中にしてデータを書き、データを指す記録（inodeとディレクトリ）を最後に書きます。途中で電源が切れると、だれのものでもない使用中のブロックが残ることはあります。それでも、まだ書いていないブロックを指す名前が残ることはありません。そんな名前を開くと、昔のファイルの残りのバイトが見えてしまいます。ext4やNTFSのような本物のファイルシステムは、ふつう4096バイトのブロックを使います。
+              注意深いファイルシステムは、まずブロックを使用中にしてデータを書き、データを指す記録（inodeとディレクトリ）を最後に書きます。途中で電源が切れると、だれのものでもない使用中のブロックが残ることはあります。それでも、まだ書いていないブロックを指す名前が残ることはありません。そんな名前を開くと、昔のファイルの残りのバイトが見えてしまいます。
             </>
           }
         />
