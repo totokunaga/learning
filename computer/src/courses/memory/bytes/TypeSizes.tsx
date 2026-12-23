@@ -56,7 +56,7 @@ export function TypeSizes() {
 
   return (
     <Stage
-      title={{ en: "How big is each type?", ja: "型ごとの大きさ" }}
+      title={{ en: "Count the bytes", ja: "バイトを数えよう" }}
       hint={{
         en: "Pick a type and count the bytes it fills.",
         ja: "型を選んで、何バイト使うか数えてみましょう。",

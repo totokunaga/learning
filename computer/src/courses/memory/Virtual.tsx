@@ -57,19 +57,19 @@ export default function VirtualLesson() {
         <T
           en={
             <>
-              The CPU's circuits translate the address of every memory access, without calling the OS. It splits the address into a page number and an{" "}
+              The CPU's circuits translate the address of every memory access, without calling the OS. The CPU splits the address into a page number and an{" "}
               <strong>offset</strong>, the position inside the page. It looks up the page in the page table to find the
               frame, and keeps the offset as it is. Positions inside a 4,096-byte page run from 0x000 to 0xFFF, which is
               exactly 3 hex digits. So the last 3 hex digits of an address are the offset, and the digits before them
               are the page number. In this toy model, addresses have 4 hex digits, so the first digit is the page
-              number.
+              number. The toy programs use only pages 0 to 7.
             </>
           }
           ja={
             <>
               CPUは、メモリを読み書きするたびに、OSを呼ばずに回路だけでアドレスを変換します。まずアドレスを、ページ番号と
               <strong>オフセット</strong>
-              、つまりページの中の位置に分けます。次にページテーブルでそのページを探してフレームを見つけ、オフセットはそのまま使います。4,096バイトのページの中の位置は0x000から0xFFFまでで、ちょうど16進数3けたです。だから、アドレスの16進数の下3けたがオフセットで、その前のけたがページ番号です。このおもちゃのモデルではアドレスが16進数4けたなので、最初の1けたがページ番号になります。
+              、つまりページの中の位置に分けます。次にページテーブルでそのページを探してフレームを見つけ、オフセットはそのまま使います。4,096バイトのページの中の位置は0x000から0xFFFまでで、ちょうど16進数3けたです。だから、アドレスの16進数の下3けたがオフセットで、その前のけたがページ番号です。このおもちゃのモデルではアドレスが16進数4けたなので、最初の1けたがページ番号になります。このおもちゃのプログラムが使うのは、ページ0〜7だけです。
             </>
           }
         />
@@ -123,15 +123,15 @@ export default function VirtualLesson() {
             <>
               If the page was never given to the program, the OS has nothing to load. It stops the program with a{" "}
               <strong>segmentation fault</strong>, which Windows calls an access violation. A null pointer is a pointer set to 0, meaning it points to nothing. To catch bugs that use one, the OS
-              never maps page 0 of a program to any frame. (Page 0 is a virtual page, so frame 0 is unaffected.) So a
-              program that reads memory through a null pointer crashes right away.
+              never maps page 0 of a program to any frame. So a
+              program that reads memory through a null pointer crashes right away. Frame 0 of RAM can still be used. Only the virtual page 0 is left unmapped.
             </>
           }
           ja={
             <>
               そのページが一度もプログラムに割り当てられていなければ、OSには読み込むものがありません。OSは
               <strong>セグメンテーション違反</strong>
-              としてプログラムを止めます。Windowsでは、これをアクセス違反と呼びます。ヌルポインタとは、何も指していないことを表すために0を入れたポインタです。これを使うバグを見つけるため、OSはプログラムのページ0をどのフレームにも対応させません（ページ0は仮想ページなので、フレーム0とは関係ありません）。だから、ヌルポインタを通してメモリを読むプログラムは、すぐに止まります。
+              としてプログラムを止めます。Windowsでは、これをアクセス違反と呼びます。ヌルポインタとは、何も指していないことを表すために0を入れたポインタです。これを使うバグを見つけるため、OSはプログラムのページ0をどのフレームにも対応させません。だから、ヌルポインタを通してメモリを読むプログラムは、すぐに止まります。RAMのフレーム0は、ふつうに使われます。対応させないのは、仮想のページ0だけです。
             </>
           }
         />

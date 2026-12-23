@@ -119,7 +119,7 @@ export function Loader() {
 
   return (
     <Stage
-      title={{ en: "Loading a program", ja: "プログラムを読み込む" }}
+      title={{ en: "Step through the loader", ja: "ローダを動かそう" }}
       hint={{
         en: "Press Next to step through what the loader does, one part at a time.",
         ja: "「次へ」を押して、ローダの仕事を1つずつ見ていきましょう。",

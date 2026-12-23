@@ -13,14 +13,14 @@ export default function LayoutLesson() {
         <T
           en={
             <>
-              In the last lesson, every program got its own set of virtual addresses, called its address space. That space is huge, and a program uses
+              In the last lesson, every program got its own set of virtual addresses, called its address space. That space is huge, 128 TB on most 64-bit PCs, and a program uses
               only a few parts of it. Each part holds one kind of thing. Once you know which part holds what, you can look
               at a line of C and say where its bytes will be.
             </>
           }
           ja={
             <>
-              前のレッスンで、どのプログラムも自分専用の仮想アドレスを持つことを学びました。この仮想アドレスの範囲全体を、アドレス空間と呼びます。アドレス空間はとても広く、プログラムが使うのはそのうちのいくつかの部分だけです。部分ごとに、入れるものの種類が決まっています。どの部分に何が入るかがわかれば、C言語の1行を見て、そのバイトがどこに置かれるかを言えるようになります。
+              前のレッスンで、どのプログラムも自分専用の仮想アドレスを持つことを学びました。この仮想アドレスの範囲全体を、アドレス空間と呼びます。アドレス空間はとても広く、64ビットのPCの多くでは128 TBあります。プログラムが使うのはそのうちのいくつかの部分だけです。部分ごとに、入れるものの種類が決まっています。どの部分に何が入るかがわかれば、C言語の1行を見て、そのバイトがどこに置かれるかを言えるようになります。
             </>
           }
         />

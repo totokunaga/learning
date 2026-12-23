@@ -105,7 +105,7 @@ export default function StackLesson() {
           en={
             <>
               A function can call itself. That is called <strong>recursion</strong>. Each call gets its own frame, so
-              each one has its own <code>n</code>. <code>fact(4)</code> calls <code>fact(3)</code>, which calls{" "}
+              each one has its own <code>n</code>. The function <code>fact</code> computes the <strong>factorial</strong> of <code>n</code>, every whole number from <code>n</code> down to 1 multiplied together. For n = 4, that is 4 × 3 × 2 × 1 = 24. <code>fact(4)</code> calls <code>fact(3)</code>, which calls{" "}
               <code>fact(2)</code>, down to <code>fact(1)</code>. <code>fact(1)</code> returns 1 without calling
               anything, because of the line <code>if (n &lt;= 1) return 1;</code>. That line is the{" "}
               <strong>base case</strong>. Then the frames pop from the bottom up, and each
@@ -115,7 +115,7 @@ export default function StackLesson() {
           ja={
             <>
               関数は、自分自身を呼ぶこともできます。これを<strong>再帰</strong>
-              と言います。呼び出しごとにフレームができるので、それぞれが自分専用の <code>n</code> を持ちます。
+              と言います。呼び出しごとにフレームができるので、それぞれが自分専用の <code>n</code> を持ちます。関数 <code>fact</code> は、<code>n</code> の<strong>階乗</strong>を計算します。階乗とは、<code>n</code> から1までの整数をすべてかけた数です。n = 4 なら、4 × 3 × 2 × 1 = 24 です。
               <code>fact(4)</code> が <code>fact(3)</code> を呼び、<code>fact(3)</code> が <code>fact(2)</code>{" "}
               を呼び、と続いて <code>fact(1)</code> まで来ます。<code>fact(1)</code>{" "}
               は、<code>if (n &lt;= 1) return 1;</code> という行があるので、何も呼ばずに1を返します。この行を

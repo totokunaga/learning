@@ -185,12 +185,12 @@ export default function AddressingLesson() {
               The memory controller is inside the CPU chip. Copper traces in the motherboard connect it to the slots
               that hold the RAM sticks. These traces are the real version of the address bus and data bus of the CPU part's
               toy CPU. The real address bus carries commands as well as the address, and it sends the address as
-              bank, row, and column numbers. The data bus has 64 wires. On a DDR4 stick with 8 of these chips, 8 GB in all, each chip drives 8 of those 64 wires.
+              bank, row, and column numbers. So in a real system the memory controller does the split, and the chip gets the row with Activate and the column with Read. The data bus has 64 wires. On a DDR4 stick with 8 of these chips, 8 GB in all, each chip drives 8 of those 64 wires.
             </>
           }
           ja={
             <>
-              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、「CPUのしくみ」に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスは、アドレスに加えてコマンドも運びます。アドレスは、バンク・行・列の番号に分けて送ります。データバスには64本の配線があります。このチップが8個のっている、全部で8 GBのDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
+              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、「CPUのしくみ」に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスは、アドレスに加えてコマンドも運びます。アドレスは、バンク・行・列の番号に分けて送ります。つまり本物のコンピュータでは、この分割はメモリコントローラが行い、チップは行の番号をアクティベートで、列の番号をリードで受け取ります。データバスには64本の配線があります。このチップが8個のっている、全部で8 GBのDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
             </>
           }
         />
@@ -211,7 +211,7 @@ export default function AddressingLesson() {
             <>
               リード1回で、8回の転送がひと続きになった
               <strong>バースト</strong>
-              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックでは、クロックは1秒に16億回ティックします。1ティックごとに2回転送するので、1秒に32億回の転送になります。32億 × 8バイト = 25.6 GBなので、1秒あたり最大25.6 GBを届けられます。
+              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックでは、クロックのティックは1秒に16億回です。1ティックごとに2回転送するので、1秒に32億回の転送になります。32億 × 8バイト = 25.6 GBなので、1秒あたり最大25.6 GBを届けられます。
             </>
           }
         />

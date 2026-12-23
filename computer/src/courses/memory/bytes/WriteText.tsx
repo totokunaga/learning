@@ -46,10 +46,10 @@ export function WriteText() {
 
   return (
     <Stage
-      title={{ en: "Write some text", ja: "文字列を書き込む" }}
+      title={{ en: "Write some text", ja: "文字列を書き込もう" }}
       hint={{
-        en: "Type anything and watch the 0 byte move to the end. Click a byte to see what it means. Try a Japanese word too.",
-        ja: "何か入力して、0のバイトが最後へ動くようすを見ましょう。バイトをクリックすると、その意味がわかります。日本語も入力してみましょう。",
+        en: "char s[] is an array of chars, one byte each. Type anything and watch the 0 byte move to the end. Click a byte to see what it means. Try a Japanese word too.",
+        ja: "char s[] は、1バイトずつの char を並べた配列です。何か入力して、0のバイトが最後へ動くようすを見ましょう。バイトをクリックすると、その意味がわかります。日本語も入力してみましょう。",
       }}
     >
       <div className="bytes-number">

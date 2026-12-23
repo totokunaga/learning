@@ -145,8 +145,8 @@ export function WhereItLives() {
     <Stage
       title={{ en: "Where does it go?", ja: "どこに置かれる？" }}
       hint={{
-        en: "Click each underlined name. A label with that name moves to the segment where it lives and stays there. In a line that makes a variable, such as char *name, the * makes name a pointer. In x * x, the * means multiply. The line #include <stdlib.h> lets the program use malloc and free.",
-        ja: "下線のついた名前を1つずつクリックしましょう。その名前の名札が置き場所のセグメントに入り、そのまま残ります。char *name のように変数を作る行の * は、その変数をポインタにします。x * x の * はかけ算です。#include <stdlib.h> は、malloc と free を使うための1行です。",
+        en: "Click each underlined name. A label with that name moves to the segment where it lives and stays there. In a line that makes a variable, such as char *name, the * makes name a pointer. In x * x, the * means multiply. void means main takes no parameters. The line #include <stdlib.h> lets the program use malloc and free.",
+        ja: "下線のついた名前を1つずつクリックしましょう。その名前の名札が置き場所のセグメントに入り、そのまま残ります。char *name のように変数を作る行の * は、その変数をポインタにします。x * x の * はかけ算です。void は、main が引数を受け取らないという意味です。#include <stdlib.h> は、malloc と free を使うための1行です。",
       }}
     >
       <div className="layout-where" ref={boxRef}>

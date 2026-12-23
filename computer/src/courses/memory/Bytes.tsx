@@ -15,14 +15,14 @@ export default function BytesLesson() {
           en={
             <>
               In the toy chip, each address picked one bit. Real memory gives each address a whole byte,
-              like each RAM box of the CPU part's toy CPU. A program never reads just one bit. Even when it asks for one
+              like each RAM box of the CPU part's toy CPU. As the bus demo showed, each chip on a stick hands over 8 bits at a time, never just one. The CPU, too, numbers memory by the byte, not the bit. A program never reads just one bit. Even when it asks for one
               byte, the cache fetches the whole 64-byte line that holds it, as the last lesson showed, and the CPU picks
               that byte out of the line. So how do numbers and text fit into a line of bytes?
             </>
           }
           ja={
             <>
-              おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、「CPUのしくみ」に出てきたおもちゃのCPUのRAMの箱と同じように、アドレス1つに1バイトがまるごと割り当てられています。プログラムが1ビットだけを読むことはありません。1バイトを読むときも、前のレッスンで見たように、キャッシュはそのバイトを含む64バイトのラインをまるごと読み、CPUがその中から1バイトを取り出します。では、数や文字列は、バイトの並びにどう収まるのでしょう？
+              おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、「CPUのしくみ」に出てきたおもちゃのCPUのRAMの箱と同じように、アドレス1つに1バイトがまるごと割り当てられています。前のレッスンのバスのデモで見たように、スティックのチップは、いつも8ビットずつまとめて渡します。1ビットだけを渡すことはありません。CPUも、メモリにビットではなくバイトごとに番号をつけます。プログラムが1ビットだけを読むことはありません。1バイトを読むときも、前のレッスンで見たように、キャッシュはそのバイトを含む64バイトのラインをまるごと読み、CPUがその中から1バイトを取り出します。では、数や文字列は、バイトの並びにどう収まるのでしょう？
             </>
           }
         />
@@ -35,17 +35,16 @@ export default function BytesLesson() {
         <T
           en={
             <>
-              A byte holds a number from 0 to 255. Programmers usually write bytes in <strong>hexadecimal</strong>, or
+              Memory is one long list of bytes numbered 0, 1, 2, and so on. A byte's number is its address. A byte holds a number from 0 to 255. Programmers usually write bytes in <strong>hexadecimal</strong>, or
               base 16. Its digits are 0 to 9 and then A to F, so A is 10 and F is 15. The 0x in front marks a number as
               hex. One hex digit stands for exactly 4 bits, 0000 to 1111. So two hex digits make one byte. For example,
-              0x41 is 4 × 16 + 1 = 65, and 0xFF is 15 × 16 + 15 = 255. Memory is one long list of bytes numbered 0, 1, 2, and so
-              on. A byte's number is its address.
+              0x41 is 4 × 16 + 1 = 65, and 0xFF is 15 × 16 + 15 = 255.
             </>
           }
           ja={
             <>
-              1バイトには、0から255までの数が入ります。プログラマはふつう、バイトを<strong>16進数</strong>
-              で書きます。16進数では、数字が0から9まで進んだあと、AからFが続きます。Aは10、Fは15です。前につける0xは、16進数だという印です。16進数の1けたは、ちょうど4ビット（0000〜1111）を表します。だから2けたで1バイトです。たとえば、0x41は4 × 16 + 1 = 65、0xFFは15 × 16 + 15 = 255です。メモリは0、1、2と番号のついたバイトの長い並びです。その番号がバイトのアドレスです。
+              メモリは0、1、2と番号のついたバイトの長い並びです。その番号がバイトのアドレスです。1バイトには、0から255までの数が入ります。プログラマはふつう、バイトを<strong>16進数</strong>
+              で書きます。16進数では、数字が0から9まで進んだあと、AからFが続きます。Aは10、Fは15です。前につける0xは、16進数だという印です。16進数の1けたは、ちょうど4ビット（0000〜1111）を表します。だから2けたで1バイトです。たとえば、0x41は4 × 16 + 1 = 65、0xFFは15 × 16 + 15 = 255です。
             </>
           }
         />
@@ -100,7 +99,7 @@ export default function BytesLesson() {
         <T
           en={
             <>
-              Memory can only hold numbers, so each letter gets a number. <strong>ASCII</strong>, a code first published in 1963,
+              Memory can only hold numbers, so each letter gets a number. <strong>ASCII</strong>, a code first published in 1963 and revised in 1967 to add lowercase letters,
               numbers 128 characters. A is 65, a is 97, the digit 0 is 48, and a space is 32. In C, a string is the
               bytes of its characters in a row, followed by one byte of 0 called the <strong>null terminator</strong>. C writes this byte as <code>\0</code>.
               A program finds the end of the text by looking for that 0.
@@ -108,7 +107,7 @@ export default function BytesLesson() {
           }
           ja={
             <>
-              メモリに入れられるのは数だけなので、文字にはそれぞれ番号がついています。1963年に初めて発表された
+              メモリに入れられるのは数だけなので、文字にはそれぞれ番号がついています。1963年に初めて発表され、1967年の改訂で小文字が加わった
               <strong>ASCII</strong>
               は、128個の文字に番号をつけた決まりです。Aは65、aは97、数字の0は48、空白は32です。C言語の文字列は、文字のバイトを順に並べ、最後に0のバイトを1つつけたものです。この0を
               <strong>ヌル終端</strong>と呼びます。C言語ではこのバイトを <code>\0</code> と書きます。プログラムはこの0を探して、文字列がどこで終わるかを知ります。

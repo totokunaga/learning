@@ -19,8 +19,8 @@ export const FIELD_COLOR: Readonly<Record<Field, string>> = {
 
 const CAPTION: Readonly<Record<ReadStep, (r: CellRead, bits: string) => Bi>> = {
   pick: (_, bits) => ({
-    en: `In binary this address is ${bits}. The first bit picks the bank, the next 3 pick the row, and the last 3 pick the column. Press Read.`,
-    ja: `このアドレスは2進数で ${bits} です。最初の1ビットがバンクを、次の3ビットが行を、最後の3ビットが列を選びます。「読み出す」を押しましょう。`,
+    en: `In binary this address is ${bits}. The leftmost bit, A6, picks the bank, the next 3 pick the row, and the last 3 pick the column. Press Read.`,
+    ja: `このアドレスは2進数で ${bits} です。いちばん左のビット A6 がバンクを、次の3ビットが行を、最後の3ビットが列を選びます。「読み出す」を押しましょう。`,
   }),
   bank: ({ at }) => ({
     en: `The bank bit is ${at.bank}, so bank ${at.bank} does this read. The other bank can handle a different request at the same time.`,
@@ -71,7 +71,7 @@ export function FindCell() {
 
   return (
     <Stage
-      title={{ en: "Find a cell", ja: "セルを探す" }}
+      title={{ en: "Find a cell", ja: "セルを探そう" }}
       hint={{
         en: "A6 to A0 are the address bits. Flip them or click any cell, then press Read and watch the chip find it. Drag to turn the chip. This toy chip is not to scale.",
         ja: "A6〜A0はアドレスの各ビットです。ビットを切り替えるか、好きなセルをクリックしましょう。次に「読み出す」を押して、チップがそのセルを探すようすを見ましょう。ドラッグすると向きを変えられます。このおもちゃのチップは、実際の比率ではありません。",

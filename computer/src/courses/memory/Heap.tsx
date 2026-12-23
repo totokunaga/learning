@@ -36,7 +36,7 @@ export default function HeapLesson() {
           en={
             <>
               <code>malloc(n)</code> finds <code>n</code> free bytes on the heap, marks them as used, and returns their
-              address. The program keeps that address in a <strong>pointer</strong>, a variable that holds an address. The <strong>block</strong> stays reserved until you
+              address. The program keeps that address in a pointer, the kind of variable from the bytes lesson that holds an address. The <strong>block</strong> stays reserved until you
               pass the pointer to <code>free</code>. The toy heap below has 64 bytes and uses <em>first fit</em>. malloc
               takes the first hole that is big enough. A hole is a run of free bytes. If the hole is bigger than needed, malloc splits it, and the
               rest stays free. When free gives back a block next to a free hole, the two merge into one.
@@ -45,8 +45,7 @@ export default function HeapLesson() {
           ja={
             <>
               <code>malloc(n)</code> は、ヒープの中から空いている <code>n</code>{" "}
-              バイトを探し、使用中の印をつけて、そのアドレスを返します。プログラムは、このアドレスを<strong>ポインタ</strong>
-              にしまいます。ポインタとは、アドレスを入れておく変数です。確保した<strong>ブロック</strong>は、そのポインタを <code>free</code>{" "}
+              バイトを探し、使用中の印をつけて、そのアドレスを返します。プログラムは、このアドレスを、バイトのレッスンで見たポインタにしまいます。確保した<strong>ブロック</strong>は、そのポインタを <code>free</code>{" "}
               に渡すまで予約されたままです。下のおもちゃのヒープは64バイトで、<em>ファーストフィット</em>
               という方法を使います。malloc は、十分に大きい穴のうち、最初に見つかったものを使います。穴とは、空いているバイトのひと続きのことです。穴が必要より大きければ、malloc
               はそれを分けて、残りを空きのままにします。free が空きの穴のとなりのブロックを返すと、2つはつながって1つの穴になります。

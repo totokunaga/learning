@@ -29,8 +29,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "Copper conducts a little better than gold, but it slowly oxidizes in air, and the oxide layer blocks current. Gold does not oxidize, so a thin layer of it keeps every contact conducting for years.",
-        ja: "じつは銅のほうが金より少しだけ電気をよく通します。でも銅は空気中で少しずつ酸化し、その酸化した層が電流をさえぎります。金は酸化しないので、薄く金をのせておくだけで、どの端子も何年も電気を通し続けます。",
+        en: "Copper conducts electricity better than gold, but it slowly oxidizes in air, and the oxide layer blocks current. Gold does not oxidize, so a thin layer of it keeps every contact conducting for years.",
+        ja: "じつは銅のほうが金より電気をよく通します。でも銅は空気中で少しずつ酸化し、その酸化した層が電流をさえぎります。金は酸化しないので、薄く金をのせておくだけで、どの端子も何年も電気を通し続けます。",
       },
     },
   },
@@ -77,8 +77,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 0,
       explanation: {
-        en: "Charge leaks out of every capacitor, and the weakest cells can lose their bit in well under a second. So the memory controller refreshes every row at least once every 64 ms. It reads the row and writes the same bits back at full charge. A normal read writes its row back too, but rows that no program reads would still leak away.",
-        ja: "どのコンデンサからも電荷は漏れていき、いちばん弱いセルは1秒もたたないうちにビットを失うことがあります。そこでメモリコントローラは、すべての行を少なくとも64ミリ秒に1回リフレッシュします。行を読み出して、同じビットを満タンの電荷で書き戻すのです。ふつうの読み出しでも行は書き戻されますが、どのプログラムも読まない行は、そのまま電荷が漏れてしまいます。",
+        en: "A normal read already writes its row back, so reads are not the problem. Charge leaks out of every capacitor, even in rows that no program reads, and the weakest cells can lose their bit in well under a second. So the memory controller refreshes every row at least once every 64 ms. It reads the row and writes the same bits back at full charge.",
+        ja: "ふつうの読み出しは、その場で行を書き戻すので、問題は読み出しではありません。どのプログラムも読まない行でも、コンデンサからは電荷が漏れていきます。いちばん弱いセルは、1秒もたたないうちにビットを失うことがあります。そこでメモリコントローラは、すべての行を少なくとも64ミリ秒に1回リフレッシュします。行を読み出して、同じビットを満タンの電荷で書き戻すのです。",
       },
     },
   },

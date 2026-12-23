@@ -47,7 +47,7 @@ export function WriteNumber() {
 
   return (
     <Stage
-      title={{ en: "Write a number", ja: "数を書き込む" }}
+      title={{ en: "Write a number", ja: "数を書き込もう" }}
       hint={{
         en: "Press 255, then +1. Watch the lowest byte roll from 0xFF to 0x00 while the next byte goes up, like the carry in 99 + 1. Then switch the byte order.",
         ja: "「255」を押してから +1 を押しましょう。いちばん下の位のバイトが0xFFから0x00に戻り、となりのバイトが1増えます。99 + 1 の繰り上がりと同じです。次にバイトの順番を切り替えましょう。",
