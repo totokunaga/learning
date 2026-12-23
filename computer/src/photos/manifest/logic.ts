@@ -86,8 +86,8 @@ export const photos = [
       ja: "両側に10本ずつ足がある黒いLS273チップ。緑の回路基板にはんだ付けされている",
     },
     caption: {
-      en: "A 74LS273 chip holds eight flip-flops that share one clock pin, so this one chip is an 8-bit register. It has no LOAD input, so it stores its 8 inputs at every rising edge of the clock.",
-      ja: "74LS273チップには、1本のクロックピンを共有するフリップフロップが8個入っています。つまり、このチップ1つが8ビットのレジスタです。LOAD入力はないので、クロックが立ち上がるたびに8本の入力を記憶します。",
+      en: "A 74LS273 chip holds eight flip-flops that share one clock pin, so this one chip is an 8-bit register. It has no WRITE input, so it stores its 8 inputs at every rising edge of the clock.",
+      ja: "74LS273チップには、1本のクロックピンを共有するフリップフロップが8個入っています。つまり、このチップ1つが8ビットのレジスタです。WRITE入力はないので、クロックが立ち上がるたびに8本の入力を記憶します。",
     },
   },
   {
