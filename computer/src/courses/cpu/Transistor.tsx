@@ -37,13 +37,13 @@ export default function TransistorLesson() {
             <>
               The kind used in CPUs is called a MOSFET, short for metal-oxide-semiconductor{" "}
               <Term def={GLOSSARY.fieldEffect}>field-effect</Term> transistor. The first three words name its layers
-              from top to bottom. Here is a slice through one:
+              from top to bottom. Here are its parts:
             </>
           }
           ja={
             <>
               CPUで使われているのは、MOSFETという種類です。MOSは金属（Metal）・酸化膜（Oxide）・半導体（Semiconductor）の頭文字で、上から下へ順に層の名前を並べたものです。FETは<Term def={GLOSSARY.fieldEffect}>電界効果</Term>トランジスタ（Field-Effect
-              Transistor）の略です。1つを切った断面を見てみましょう。
+              Transistor）の略です。部品は次のとおりです。
             </>
           }
         />
@@ -140,7 +140,7 @@ export default function TransistorLesson() {
               <strong>nMOS</strong> transistor, with n for negative. Its mirror image is the <strong>pMOS</strong>{" "}
               transistor. A pMOS swaps the two kinds of silicon. Its source and drain are p-type islands in n-type
               silicon, and its channel is made of holes. It also switches the opposite way. A pMOS turns on when its
-              gate is at 0 volts and turns off at 1 volt. Lesson 4 shows why a chip needs both.
+              gate is at 0 volts and turns off at the chip's supply voltage, about 1 volt. Lesson 4 shows why a chip needs both.
             </>
           }
           ja={
@@ -149,7 +149,7 @@ export default function TransistorLesson() {
               <strong>nMOS</strong>
               トランジスタと呼びます。nはnegative（マイナス）のnです。これと性質が逆のトランジスタが
               <strong>pMOS</strong>
-              です。pMOSでは2種類のシリコンが入れかわっています。ソースとドレインはn型シリコンの中にあるp型の島で、チャネルは正孔でできています。スイッチの入り方も逆です。pMOSはゲートが0ボルトのときにONになり、1ボルトのときにOFFになります。チップに両方が必要なわけは、レッスン4で見ていきます。
+              です。pMOSでは2種類のシリコンが入れかわっています。ソースとドレインはn型シリコンの中にあるp型の島で、チャネルは正孔でできています。スイッチの入り方も逆です。pMOSはゲートが0ボルトのときにONになり、チップの電源電圧（約1ボルト）のときにOFFになります。チップに両方が必要なわけは、レッスン4で見ていきます。
             </>
           }
         />

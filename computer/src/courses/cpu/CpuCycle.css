@@ -1,0 +1,5 @@
+.cpucyc-diagram { container-type: inline-size; }
+.cpucyc-scroll-cue { display: none; position: sticky; left: 0; margin: 0 0 8px; color: var(--muted); font-size: .85rem; }
+@container (max-width: 639px) {
+  .cpucyc-scroll-cue { display: block; }
+}

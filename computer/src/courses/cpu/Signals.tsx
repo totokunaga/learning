@@ -103,13 +103,13 @@ export default function SignalsLesson() {
             <>
               When one end of a wire switches from 0 to 1, the far end doesn't change at the same instant. The change
               travels down the wire as a wave. On a circuit board, it moves at a good fraction of the speed of light,
-              which is fast but not instant. Wires inside a chip are far thinner, so they resist current more, and signals move along them more
-              slowly.
+              which is fast but not instant. Wires inside a chip are far thinner, so they resist current more. In this simple
+              picture, signals move along them more slowly.
             </>
           }
           ja={
             <>
-              配線の片方の端が0から1に切り替わっても、反対側の端は同じ瞬間には変わりません。変化は波として配線を伝わっていきます。回路基板の上では、その速さは光の速さの何割にもなります。速いのですが、一瞬ではありません。チップの中の配線はずっと細いので電流が流れにくく、信号はもっとゆっくり進みます。
+              配線の片方の端が0から1に切り替わっても、反対側の端は同じ瞬間には変わりません。変化は波として配線を伝わっていきます。回路基板の上では、その速さは光の速さの何割にもなります。速いのですが、一瞬ではありません。チップの中の配線はずっと細いので、電流が流れにくくなります。単純に考えると、信号はそこをもっとゆっくり進みます。
             </>
           }
         />

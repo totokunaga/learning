@@ -86,7 +86,7 @@ export default function GatesLesson() {
           }
           ja={
             <>
-              上のランプの回路は、わかりやすくした模型です。ここで注意です。「ゲート」という言葉には、ここから2つの意味があります。論理ゲートは、回路全体のことです。トランジスタのゲートは、レッスン2で見た、トランジスタを操る部分のことです。チップの中では、論理ゲートの出力は1本の配線で、次の論理ゲートの中にあるトランジスタのゲートにつながっています。この配線は、電源線（1ボルト）かグラウンド（0ボルト）のどちらかにつながっていなければなりません。
+              上のランプの回路は、わかりやすくした模型です。ここで1つ注意があります。ここから先、「ゲート」という言葉は2つの意味で使います。論理ゲートは、回路全体のことです。トランジスタのゲートは、レッスン2で見た、トランジスタを操る部分のことです。チップの中では、論理ゲートの出力は1本の配線で、次の論理ゲートの中にあるトランジスタのゲートにつながっています。この配線は、電源線（1ボルト）かグラウンド（0ボルト）のどちらかにつながっていなければなりません。
             </>
           }
         />
@@ -142,15 +142,15 @@ export default function GatesLesson() {
         <T
           en={
             <>
-              Bigger gates follow the same plan. In a NAND, the two nMOS transistors sit in a row, like the AND circuit
-              above, so the output reaches ground only when A and B are both 1. The two pMOS transistors sit side by
+              Bigger gates follow the same plan. A NAND, short for NOT AND, outputs 0 only when both inputs are 1. In a NAND,
+              the two nMOS transistors sit in a row, like the AND circuit above, so the output reaches ground only when A and B are both 1. The two pMOS transistors sit side by
               side, so if either input is 0, the output connects to the power line. Once the inputs settle, there is no path
               from the power line straight to ground, so a gate that holds still uses almost no current.
             </>
           }
           ja={
             <>
-              もっと大きなゲートも、同じ考え方でできています。NANDでは、2つのnMOSが上のANDの回路と同じように直列に並んでいるので、出力がグラウンドにつながるのはAとBが両方1のときだけです。2つのpMOSは並列に並んでいるので、どちらかの入力が0なら出力は電源線につながります。入力が落ち着くと、電源線からグラウンドへまっすぐ通じる道はなくなります。そのため、じっとしているゲートは電流をほとんど使いません。
+              もっと大きなゲートも、同じ考え方でできています。NAND（NOT ANDの略）は、両方の入力が1のときだけ0を出すゲートです。NANDでは、2つのnMOSが上のANDの回路と同じように直列に並んでいるので、出力がグラウンドにつながるのはAとBが両方1のときだけです。2つのpMOSは並列に並んでいるので、どちらかの入力が0なら出力は電源線につながります。入力が落ち着くと、電源線からグラウンドへまっすぐ通じる道はなくなります。そのため、じっとしているゲートは電流をほとんど使いません。
             </>
           }
         />

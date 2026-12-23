@@ -213,8 +213,8 @@ export const lessons = [
       choices: [
         { en: "It runs them all in the exact same instant", ja: "すべてをまったく同じ瞬間に実行している" },
         {
-          en: "It switches between them thousands of times a second, saving and loading each one's registers",
-          ja: "1秒間に何千回もプログラムを切り替え、そのたびにレジスタを保存したり読み込んだりしている",
+          en: "It switches between them hundreds of times a second, saving and loading each one's registers",
+          ja: "1秒間に何百回もプログラムを切り替え、そのたびにレジスタを保存したり読み込んだりしている",
         },
         {
           en: "It gives each program its own small part of the core's ALU so they all run together",

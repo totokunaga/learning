@@ -88,8 +88,8 @@ export default function SiliconLesson() {
       <Stage
         title={{ en: "Which material makes a good switch?", ja: "スイッチに向いている材料はどれ？" }}
         hint={{
-          en: "The switch stands for a transistor's control, which Lesson 2 shows. A good material carries current when the switch is ON and stops it when it is OFF. Pick a material and flip the switch. Then drag the temperature slider to the right. A busy CPU can reach about 100 °C.",
-          ja: "スイッチは、レッスン2で見るトランジスタを操るしくみを表しています。よい材料は、スイッチがONなら電流を通し、OFFなら止めます。材料を選んでスイッチを切り替えてから、温度のスライダーを右へ動かしてみましょう。フル稼働しているCPUは、約100 °Cになることがあります。",
+          en: "The switch stands in for the control that turns a transistor on and off. Lesson 2 shows how it works. A good material carries current when the switch is ON and stops it when it is OFF. Pick a material and flip the switch. Then drag the temperature slider to the right. A busy CPU can reach about 100 °C.",
+          ja: "このスイッチは、トランジスタをONやOFFにするしくみの代わりです。くわしくはレッスン2で見ます。よい材料は、スイッチがONなら電流を通し、OFFなら止めます。材料を選んでスイッチを切り替えてから、温度のスライダーを右へ動かしてみましょう。フル稼働しているCPUは、約100 °Cになることがあります。",
         }}
       >
         <MaterialPicker />

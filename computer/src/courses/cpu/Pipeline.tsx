@@ -141,8 +141,8 @@ export default function PipelineLesson() {
         </li>
         <li>
           <T
-            en={<><b style={{ color: CPU_STAGES[2]!.color }}>Execute</b> (E): do the work in the ALU.</>}
-            ja={<><b style={{ color: CPU_STAGES[2]!.color }}>実行</b>（E）：ALUで計算をします。</>}
+            en={<><b style={{ color: CPU_STAGES[2]!.color }}>Execute</b> (E): do the work, such as an ALU calculation or a memory read for LOAD.</>}
+            ja={<><b style={{ color: CPU_STAGES[2]!.color }}>実行</b>（E）：ALUでの計算や、LOADならメモリからの読み出しなど、命令の仕事をします。</>}
           />
         </li>
         <li>
