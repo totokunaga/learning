@@ -217,13 +217,14 @@ export default function StorageLesson() {
               To change a key, the engine walks down to
               its page the same way and overwrites it. When a page is full, it splits in two and its parent gains a
               key. A page usually has several hundred children, so each level holds several hundred times as many pages
-              as the one above. A tree four levels deep with 4 KB pages and 500 children per page can hold up to 256 TB,
-              500 times the disk of a laptop with 512 GB.
+              as the one above. Take 4 KB pages with 500 children each. Below the
+              root, one level has 500 pages, the next 250,000 and the next 125,000,000, about 512 GB, the whole disk of
+              a laptop. A fourth level below the root makes it 500 times bigger, up to 256 TB.
             </>
           }
           ja={
             <>
-              キーを変えるときも、同じようにそのページまで下りていって上書きします。ページがいっぱいなら2つに分かれ、親のページにキーが1つ増えます。1ページの子はふつう数百あるので、段が1つ下がるたびにページの数は数百倍になります。4KBのページで子が500ずつなら、4段の深さで最大256TBまで入ります。512GBのディスクを持つノートパソコンの500倍です。
+              キーを変えるときも、同じようにそのページまで下りていって上書きします。ページがいっぱいなら2つに分かれ、親のページにキーが1つ増えます。1ページの子はふつう数百あるので、段が1つ下がるたびにページの数は数百倍になります。4KBのページで子が500ずつだとしましょう。根の下の1段目は500ページ、2段目は25万ページ、3段目は1億2,500万ページで、約512GB、ノートパソコンのディスクまるごとです。根の下に4段目を足すと500倍になり、最大256TBまで入ります。
             </>
           }
         />
@@ -300,8 +301,8 @@ export default function StorageLesson() {
               ),
             },
             example: {
-              en: "A B-tree four levels deep, with 4 KB pages and 500 children per page, holds up to 256 TB, so a lookup reads at most four pages.",
-              ja: "4KBのページで子が500ずつのB-treeは、4段で最大256TBまで入るので、検索で読むのは多くても4ページです。",
+              en: "A B-tree with 4 KB pages, 500 children per page and four levels below the root holds up to 256 TB, so a lookup reads at most five pages, and the root usually sits in memory.",
+              ja: "4KBのページで子が500ずつ、根の下に4段あるB-treeには最大256TBまで入ります。検索で読むのは多くても5ページで、根はたいていメモリにあります。",
             },
           },
           {

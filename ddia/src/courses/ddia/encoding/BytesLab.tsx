@@ -47,8 +47,8 @@ const ABOUT: Readonly<Record<FormatId, Bi>> = {
     ja: "Protocol Buffersも、フィールドタグと可変長の整数を使います。リストは、同じタグを項目の数だけくり返して書きます。",
   },
   avro: {
-    en: "Avro writes no names and no tags, only lengths and values in the order the schema lists them. To read the bytes, the reader must know the exact schema the writer used.",
-    ja: "Avroは名前もタグも書かず、スキーマに並んだ順に長さと値だけを書きます。このバイトを読むには、書いた側が使ったスキーマを正確に知っている必要があります。",
+    en: "Avro writes no names and no tags. Apart from one type marker for favoriteNumber, it writes only lengths and values in the order the schema lists them. To read the bytes, the reader must know the exact schema the writer used.",
+    ja: "Avroは名前もタグも書きません。favoriteNumberの型の印を1つのぞけば、スキーマに並んだ順に長さと値だけを書きます。このバイトを読むには、書いた側が使ったスキーマを正確に知っている必要があります。",
   },
 };
 
