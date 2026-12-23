@@ -19,7 +19,7 @@ if (!base || !lesson || !title) {
   process.exit(2);
 }
 const clicks = flag("--click");
-const away = flag("--away")[0] ?? "cpu/silicon";
+const away = flag("--away")[0] ?? "cpu/adder";
 const ROUND_TRIPS = 10;
 
 const cache = join(homedir(), "Library/Caches/ms-playwright");

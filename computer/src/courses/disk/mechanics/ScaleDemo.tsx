@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { animate } from "motion/react";
-import { Scene3D } from "../../../components/Scene3D";
+import { Scene3D, useStill } from "../../../components/Scene3D";
 import type { View } from "../../../components/sceneModel";
 import { T, useT, type Bi } from "../../../i18n";
 import { formatNm, OBJECTS, SCALE_STEPS, scaleBarNm, timesGap, viewNmFor, type ScaleId } from "./disk";
 import { buildScale } from "./scaleScene";
-import { useStill } from "./useStill";
 
 const NAME: Record<ScaleId, Bi> = {
   hair: { en: "Human hair", ja: "人の髪の毛" },

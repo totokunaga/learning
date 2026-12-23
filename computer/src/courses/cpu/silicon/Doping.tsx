@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { Scene3D } from "../../../components/Scene3D";
+import { Scene3D, useStill } from "../../../components/Scene3D";
 import { useTicker } from "../../../components/ui";
 import { T, useT, type Bi } from "../../../i18n";
 import { DOPING_VIEW, buildDoping, type Dopant } from "./dopingScene";
 import { START_HOLES, hop } from "./lattice";
-import { useReducedMotionLive } from "./reducedMotion";
 
 type Doping = "pure" | "n" | "p";
 
@@ -69,7 +68,7 @@ export function Doping() {
   const [mode, setMode] = useState<Doping>("pure");
   const [battery, setBattery] = useState(false);
   const [holes, setHoles] = useState(START_HOLES);
-  const reduce = useReducedMotionLive();
+  const reduce = useStill();
   const info = DOPINGS[mode];
   const shownHoles = info.carrier === "hole" ? holes : [];
   const symbol = info.dopant && <span className={`si-3d-${info.dopant.color}`}>{info.dopant.symbol}</span>;

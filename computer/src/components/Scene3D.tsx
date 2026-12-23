@@ -58,7 +58,7 @@ const watchReduce = (changed: () => void) => {
 };
 
 /** Like motion's `useReducedMotion`, but it follows the setting when it changes while the page is open. */
-const useStill = () => useSyncExternalStore(watchReduce, () => matchMedia(REDUCE).matches);
+export const useStill = () => useSyncExternalStore(watchReduce, () => matchMedia(REDUCE).matches);
 
 /** Counts changes to `data-theme` on `<html>`, so the scene can rebuild with the new colors. */
 function useThemeVersion() {
@@ -163,6 +163,11 @@ export function Scene3D<S, A extends string = never, P extends string = never>({
         controls.minPolarAngle = (90 - orbit.elevation[1]) * DEG;
         controls.maxPolarAngle = (90 - orbit.elevation[0]) * DEG;
       }
+      // Flush the momentum of the last drag, or the next damped update carries the camera off the home view.
+      const damping = controls.enableDamping;
+      controls.enableDamping = false;
+      controls.update();
+      controls.enableDamping = damping;
       const fit = homeOf();
       home = fit.distance;
       setLimits();

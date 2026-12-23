@@ -1,12 +1,11 @@
 import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Scene3D } from "../../../components/Scene3D";
+import { Scene3D, useStill } from "../../../components/Scene3D";
 import type { View } from "../../../components/sceneModel";
 import { useTicker } from "../../../components/ui";
 import { RealPhotos } from "../../../components/RealPhotos";
 import type { PhotoId } from "../../../photos";
 import { T, useT, type Bi } from "../../../i18n";
-import { useReducedMotionLive } from "./reducedMotion";
 import { DIES, PRINT_LAYERS, buildFabrication, type FabLabel, type FabStepId, type PrintLayerKind } from "./fabricationScene";
 
 const LAYER_NAMES: Record<PrintLayerKind, Bi> = {
@@ -173,7 +172,7 @@ function stepLabels(phase: number, t: <V>(b: Bi<V>) => V): Record<FabStepId, Par
 
 export function Fabrication() {
   const t = useT();
-  const reduce = useReducedMotionLive();
+  const reduce = useStill();
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState(0);
   const step = FAB_STEPS[index]!;

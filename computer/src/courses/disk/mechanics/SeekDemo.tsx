@@ -1,12 +1,11 @@
 import { useState } from "react";
 import { useAnimationFrame } from "motion/react";
-import { Scene3D } from "../../../components/Scene3D";
+import { Scene3D, useStill } from "../../../components/Scene3D";
 import type { View } from "../../../components/sceneModel";
 import { T, useT, type Bi } from "../../../i18n";
 import { accessTime, headAt, platterDegAt, SECTORS, sectorSpanDeg, snapshot, totalMs, type Access, type Phase, type Request } from "./disk";
 import { buildSeek, sectorOf } from "./seekScene";
 import { fmtMs, SLOW } from "./time";
-import { useStill } from "./useStill";
 
 const RPM = 7200;
 const mod360 = (d: number) => ((d % 360) + 360) % 360;

@@ -1,12 +1,11 @@
 import { useEffect, useState } from "react";
 import { useAnimationFrame } from "motion/react";
-import { Scene3D } from "../../../components/Scene3D";
+import { Scene3D, useStill } from "../../../components/Scene3D";
 import type { View } from "../../../components/sceneModel";
 import { T, useT } from "../../../i18n";
 import { averageWaitMs, RPMS, turnMs, waitMs, type Rpm } from "./disk";
 import { buildRpm, HEAD_DEG } from "./rpmScene";
 import { fmtMs, SLOW } from "./time";
-import { useStill } from "./useStill";
 
 const VIEW: View = { azimuth: 0, elevation: 58, orbit: { azimuth: 40, elevation: [25, 88] } };
 const CHART = { x0: 40, x1: 610, maxMs: 12, top: 34, rows: 7 } as const;
