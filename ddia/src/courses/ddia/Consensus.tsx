@@ -176,9 +176,9 @@ export default function ConsensusLesson() {
             <>
               The consensus algorithms in use today, such as Paxos, Raft and Zab, share one plan. A leader proposes a
               value, and the value is decided once a <strong>majority</strong> of the nodes accept it, such as 3 of 5.
-              Call the 5 nodes N1 to N5, and say N1, N2 and N3 accept value X. A different value would also need 3
-              nodes, and any 3 of the 5 include N1, N2 or N3. That node already holds X and reports it, and the rules make the new
-              leader propose X again instead of its own value. That is why the cluster never decides two different things. The majority rule also sets the size of a cluster. With
+              Call the 5 nodes N1 to N5, and say N1, N2 and N3 accept value X. Then the leader crashes, and a new leader
+              wants to propose its own value Y. Y would also need 3 nodes, and any 3 of the 5 include N1, N2 or N3. That
+              node tells the new leader about X, and the rules make the new leader propose X again instead of Y. That is why the cluster never decides two different things. The majority rule also sets the size of a cluster. With
               3 nodes, a majority is 2, so the cluster keeps working with 1 node down. With 5 nodes, it keeps working with
               2 down. In general, surviving f failed nodes takes 2f + 1 nodes.
             </>
@@ -187,7 +187,7 @@ export default function ConsensusLesson() {
             <>
               いま使われている合意アルゴリズム、たとえばPaxos、Raft、Zabは、同じ考え方でできています。リーダーが値を提案し、ノードの
               <strong>過半数</strong>
-              、たとえば5台中3台がそれを受け入れたら、その値に決まります。5台をN1〜N5として、N1、N2、N3が値Xを受け入れたとします。別の値に決めるにも3台が必要ですが、5台から3台を選ぶと、N1、N2、N3のどれかが必ず入ります。そのノードはXをすでに持っていてリーダーに伝え、ルールにより新しいリーダーは自分の値ではなくXを提案し直します。だからクラスタが2つのちがうことを決めてしまうことはありません。過半数のルールで、クラスタの台数も決まります。3台なら過半数は2台なので、1台が止まっても動き続けます。5台なら、2台が止まっても動き続けます。一般に、f台の故障に耐えるには2f + 1台が必要です。
+              、たとえば5台中3台がそれを受け入れたら、その値に決まります。5台をN1〜N5として、N1、N2、N3が値Xを受け入れたとします。そのあとリーダーが落ち、新しいリーダーが自分の値Yを提案しようとします。Yに決めるにも3台が必要ですが、5台から3台を選ぶと、N1、N2、N3のどれかが必ず入ります。そのノードが新しいリーダーにXのことを伝え、ルールにより新しいリーダーはYではなくXを提案し直します。だからクラスタが2つのちがうことを決めてしまうことはありません。過半数のルールで、クラスタの台数も決まります。3台なら過半数は2台なので、1台が止まっても動き続けます。5台なら、2台が止まっても動き続けます。一般に、f台の故障に耐えるには2f + 1台が必要です。
             </>
           }
         />
@@ -407,7 +407,7 @@ export default function ConsensusLesson() {
         <CommitTime />
         <p className="consensus-note">
           <T
-            en="These times are the lowest that physics allows. Each is the straight-line distance from Tokyo and back, at 200 km per millisecond, the speed of light in glass fiber. Real cables are longer and pass through switches, so real round trips take longer. Disk time is left out."
+            en="These times are the lowest that physics allows. Each is the time light in glass fiber, 200 km per millisecond, takes to cover the straight-line distance from Tokyo and back. Real cables are longer and pass through switches, so real round trips take longer. Disk time is left out."
             ja="時間は物理で決まる下限です。東京からの往復の直線距離を、光ファイバー中の光の速さ（1ミリ秒あたり200 km）で割った値です。本物のケーブルはもっと長く、途中に機器もあるので、実際の往復時間はこれより長くなります。ディスクの時間は入れていません。"
           />
         </p>

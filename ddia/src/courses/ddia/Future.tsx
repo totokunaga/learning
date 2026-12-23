@@ -187,7 +187,7 @@ export default function FutureLesson() {
               デモには2種類のトラブルが出てきて、ふるまいがちがいます。遅れた読み手は、しばらく古いデータを見せますが、やがて追いつきます。Kleppmannはこれを
               <strong>適時性</strong>
               の問題と呼びます。まちがった値を持つキャッシュや、同じ2つの書き込みを別々の順で適用した2つのストアは、どれだけ待っても直りません。こちらは
-              <strong>整合性</strong>
+              <strong>整合性（インテグリティ）</strong>
               の問題です。Kleppmannは、たいていのアプリケーションは遅いデータには耐えられても、まちがったデータには耐えられないと主張しています。クレジットカードの明細に昨日の買い物がまだ載っていないのは、ふつうのことです。明細の合計が合わないのは、深刻なバグです。
             </>
           }
@@ -261,7 +261,7 @@ export default function FutureLesson() {
               packets, removes duplicate packets. But it does so only inside one connection, and the retry opens a new
               one. The fix has to span the whole path. The phone makes an <strong>operation ID</strong> once per payment
               and sends it with every attempt. The database keeps a table of the IDs it has run. A uniqueness constraint
-              on the ID column, a rule that no two rows may have the same ID, guards it. The database records the ID and moves the money in
+              on the ID column, a rule that no two rows may have the same ID, protects the table. The database records the ID and moves the money in
               the same transaction. A second attempt with the same ID breaks the constraint, so the database aborts that transaction and no money moves.
             </>
           }

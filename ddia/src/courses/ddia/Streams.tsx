@@ -304,13 +304,13 @@ export default function StreamsLesson() {
             how: {
               en: (
                 <>
-                  LAG = LOG-END-OFFSET − CURRENT-OFFSET, for each partition. The command{" "}
+                  LAG = LOG-END-OFFSET − CURRENT-OFFSET, for each partition, where CURRENT-OFFSET is the group's committed offset. The command{" "}
                   <code>kafka-consumer-groups.sh --describe --group &lt;group&gt;</code> prints all three columns.
                 </>
               ),
               ja: (
                 <>
-                  パーティションごとに、LAG = LOG-END-OFFSET − CURRENT-OFFSET。
+                  パーティションごとに、LAG = LOG-END-OFFSET − CURRENT-OFFSET。CURRENT-OFFSETは、グループがコミットしたオフセットです。
                   <code>kafka-consumer-groups.sh --describe --group &lt;group&gt;</code>
                   というコマンドで、3つの列がすべて表示されます。
                 </>

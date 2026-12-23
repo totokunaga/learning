@@ -126,7 +126,7 @@ export function Factory() {
       />
 
       <div className="batch-clock" aria-live="polite">
-        <span className="batch-clock-tick mono">{t({ en: `Tick ${tick}`, ja: `${tick}ティック目` })}</span>
+        <span className="batch-clock-tick mono">{t({ en: `Tick ${tick}`, ja: `ティック${tick}` })}</span>
         <span className="batch-clock-phase">
           <Steady all={Object.values(PHASE).map((p) => t(p))}>{t(PHASE[phase])}</Steady>
         </span>

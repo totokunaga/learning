@@ -9,7 +9,6 @@ import {
   busy,
   initial,
   lag,
-  rebuildTicks,
   step,
   type Consumer,
   type Item,
@@ -68,7 +67,7 @@ export default function DataflowStage() {
   const state: DataflowState = { world, selected };
   const log = world.mode === "log";
   const size = world.log.length;
-  const seconds = (rebuildTicks(selected, size) * TICK_MS) / 1000;
+  const seconds = size / perSecond(selected);
 
   return (
     <Stage
@@ -187,8 +186,8 @@ export default function DataflowStage() {
       <p className="future-readout">
         {log
           ? t({
-              en: `The ${STORE_NAME[selected].en.toLowerCase()} reads ${perSecond(selected).toFixed(1)} entries per second. Rebuilding it means replaying all ${size} entries: ${size} ÷ ${perSecond(selected).toFixed(1)} per second ≈ ${seconds.toFixed(1)} s.`,
-              ja: `${STORE_NAME[selected].ja}は1秒に${perSecond(selected).toFixed(1)}件読みます。作り直すには${size}件すべてを読み直すので、${size} ÷ 毎秒${perSecond(selected).toFixed(1)}件 ≈ ${seconds.toFixed(1)}秒かかります。`,
+              en: `The ${STORE_NAME[selected].en.toLowerCase()} reads ${perSecond(selected).toFixed(1)} entries per second. Rebuilding it means replaying all ${size} entries: ${size} ÷ ${perSecond(selected).toFixed(1)} per second ≈ ${seconds.toFixed(2)} s.`,
+              ja: `${STORE_NAME[selected].ja}は1秒に${perSecond(selected).toFixed(1)}件読みます。作り直すには${size}件すべてを読み直すので、${size} ÷ 毎秒${perSecond(selected).toFixed(1)}件 ≈ ${seconds.toFixed(2)}秒かかります。`,
             })
           : t({
               en: "With dual writes there is no log, so nothing can be replayed. Each system holds whatever arrived last.",
