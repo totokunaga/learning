@@ -3,3 +3,12 @@
 .mag-bits .bit { min-width: 44px; height: 48px; }
 @media (max-width: 520px) { .mag-bits .bit { min-width: 36px; height: 44px; padding: 2px 4px; } }
 .mag-status { margin: 10px 0 0; min-height: 3.2em; color: var(--muted); }
+.mag-bit { font-family: var(--mono); font-weight: 800; color: var(--muted); }
+.mag-bit.one { color: var(--warn); }
+.mag-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; color: var(--muted); font-size: .85rem; }
+.mag-key span { display: inline-flex; align-items: center; gap: 6px; }
+.mag-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.mag-key i.north { background: var(--bad); }
+.mag-key i.south { background: var(--electron); }
+/* The aluminum look of the 3D platter. */
+.mag-key i.platter { background: #b7bcc6; }

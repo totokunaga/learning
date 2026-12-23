@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useReducedMotion } from "motion/react";
 import { BitSwitch } from "../../../components/ui";
+import type { View } from "../../../components/sceneModel";
 import { T, useT } from "../../../i18n";
 import { partlyWritten, readTrack, writeTrack, type Bit } from "./track";
-import { Head, TrackStrip, xOf } from "./TrackSvg";
+import { TrackStage } from "./TrackStage";
 
 const SECONDS_PER_REGION = 0.5;
+const VIEW: View = { azimuth: -18, elevation: 30, orbit: { azimuth: 40, elevation: [0, 70] } };
 
 export function WriteDemo({ written, onWrite, initialDraft }: { written: readonly Bit[]; onWrite: (bits: Bit[]) => void; initialDraft: readonly Bit[] }) {
   const t = useT();
@@ -44,15 +46,12 @@ export function WriteDemo({ written, onWrite, initialDraft }: { written: readonl
 
   return (
     <>
-      <svg viewBox="0 0 640 236" width="100%" role="img" aria-label={t({ en: `Track holding bits ${shownBits.join("")}`, ja: `ビット ${shownBits.join("")} を記録したトラック` })}>
-        {shownBits.map((b, i) => (
-          <text key={i} x={xOf(i + 1.5)} y={24} textAnchor="middle" fontSize={18} fontWeight={800} fill={b ? "var(--warn)" : "var(--muted)"} className="mono">
-            {b}
-          </text>
-        ))}
-        <TrackStrip regions={shown} />
-        <Head x={headX ?? 0} kind="write" field={field} />
-      </svg>
+      <TrackStage
+        state={{ regions: shown, headX: headX ?? 0, head: "write", field }}
+        view={VIEW}
+        bits={shownBits}
+        title={{ en: `3D view of one track holding bits ${shownBits.join("")}, with the write head`, ja: `ビット ${shownBits.join("")} を記録したトラックと書き込みヘッドの3D図` }}
+      />
       <div className="controls mag-controls">
         <div className="mag-bits" role="group" aria-label={t({ en: "Bits to write", ja: "書き込むビット" })}>
           {draft.map((b, i) => (

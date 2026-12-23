@@ -27,7 +27,7 @@ export const seekMs = (strokeFraction: number) =>
 export const TRANSFER = { bytes: 4096, bytesPerSecond: 128e6 } as const;
 export const transferMs = (bytes: number = TRANSFER.bytes) => (bytes / TRANSFER.bytesPerSecond) * 1000;
 
-/* The drawing: a platter seen from above, with an arm that swings around a pivot. SVG units, angles in degrees. */
+/* The drawing: a platter seen from above, with an arm that swings around a pivot. x runs right and y runs toward the student, and angles are in degrees clockwise from +x. */
 export type Point = { readonly x: number; readonly y: number };
 export const PLATTER = { x: 215, y: 210, r: 196 } as const;
 export const PIVOT: Point = { x: 548, y: 336 };
@@ -129,21 +129,9 @@ export const OBJECTS = SCALE_STEPS.filter((s): s is Exclude<(typeof SCALE_STEPS)
 /** How many times taller than the gap under the head a thing of `nm` is. */
 export const timesGap = (nm: number) => nm / FLYING_HEIGHT_NM;
 
-export const SCALE_VIEW = { width: 640, height: 300, headX: 500, surfaceY: 250 } as const;
 /** The view at each zoom step is this many times wider than the thing it frames. */
 const FRAME = 5;
 export const viewNmFor = (nm: number) => nm * FRAME;
-
-export type ScaleItem = { readonly id: ScaleId; readonly cx: number; readonly r: number };
-
-/** The objects resting on the platter in front of the head, in SVG pixels, for a view `viewNm` wide. Objects fully out of view are left out. */
-export function scaleLayout(viewNm: number): { pxPerNm: number; gapPx: number; items: ScaleItem[] } {
-  const pxPerNm = SCALE_VIEW.width / viewNm;
-  const items = OBJECTS.map((o) => ({ id: o.id, cx: SCALE_VIEW.headX - 0.75 * o.nm * pxPerNm, r: (o.nm / 2) * pxPerNm })).filter(
-    (it) => it.cx + it.r > 0 && it.cx - it.r < SCALE_VIEW.width,
-  );
-  return { pxPerNm, gapPx: FLYING_HEIGHT_NM * pxPerNm, items };
-}
 
 /** A length for people to read: "80 µm", "250 nm", "3 nm". */
 export const formatNm = (nm: number) => (nm >= 1000 ? `${+(nm / 1000).toPrecision(3)} µm` : `${+nm.toPrecision(3)} nm`);

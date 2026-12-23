@@ -92,8 +92,8 @@ export default function MagneticLesson() {
       <Stage
         title={{ en: "Writing a byte onto a track", ja: "トラックに1バイトを書き込む" }}
         hint={{
-          en: "Flip some bits, then press Write. Watch which regions change direction as the head passes.",
-          ja: "ビットをいくつか切りかえてから、「書き込む」を押しましょう。ヘッドが通るとき、どの領域の向きが変わるかを見てみましょう。",
+          en: "Flip some bits, then press Write. Watch which regions change direction as the head passes. The drawing is not to scale.",
+          ja: "ビットをいくつか切りかえてから、「書き込む」を押しましょう。ヘッドが通るとき、どの領域の向きが変わるかを見てみましょう。図は実際の縮尺ではありません。",
         }}
       >
         <WriteDemo written={written} onWrite={setWritten} initialDraft={FIRST_DRAFT} />
@@ -151,8 +151,8 @@ export default function MagneticLesson() {
       <Stage
         title={{ en: "Reading the track back", ja: "トラックを読み出す" }}
         hint={{
-          en: "Press the button. The read head reads whatever the track holds, so write new bits above and read again.",
-          ja: "ボタンを押しましょう。読み出しヘッドはトラックにあるものをそのまま読むので、上で新しいビットを書き込んでから、もう一度読んでみましょう。",
+          en: "Press the button. The read head reads whatever the track holds, so write new bits above and read again. The drawing is not to scale.",
+          ja: "ボタンを押しましょう。読み出しヘッドはトラックにあるものをそのまま読むので、上で新しいビットを書き込んでから、もう一度読んでみましょう。図は実際の縮尺ではありません。",
         }}
       >
         <ReadDemo key={written.join("")} written={written} />

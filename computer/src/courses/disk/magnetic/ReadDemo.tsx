@@ -1,12 +1,18 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, useReducedMotion } from "motion/react";
+import type { View } from "../../../components/sceneModel";
 import { T, useT } from "../../../i18n";
 import { readTrack, signalAt, writeTrack, type Bit } from "./track";
-import { Head, TrackStrip, xOf } from "./TrackSvg";
+import { TrackStage } from "./TrackStage";
 
 const SECONDS_PER_REGION = 0.5;
-const TRACE = { y: 288, amp: 36 } as const;
-const DECODE_Y = 356;
+/** Straight on, so the regions in the 3D view line up with the slots of the signal below. */
+const VIEW: View = { azimuth: 0, elevation: 30, orbit: { azimuth: 40, elevation: [0, 70] } };
+/** The signal's slots, one region wide each, placed under the regions of the 3D track. */
+const CHART = { width: 640, x0: 60, region: 58 } as const;
+const xOf = (regionUnits: number) => CHART.x0 + regionUnits * CHART.region;
+const TRACE = { y: 72, amp: 36 } as const;
+const DECODE_Y = 140;
 /** A bit is known once the head is this far past the start of its region. */
 const DECODE_LAG = 0.3;
 
@@ -37,10 +43,12 @@ export function ReadDemo({ written }: { written: readonly Bit[] }) {
 
   return (
     <>
-      <svg viewBox="0 0 640 376" width="100%" role="img" aria-label={t({ en: `Read signal of the track, decoded bits ${decoded.map((b) => b ?? "?").join("")}`, ja: `トラックの読み出し信号。読み取ったビット ${decoded.map((b) => b ?? "?").join("")}` })}>
-        <TrackStrip regions={regions} flipsUpTo={x} />
-        <Head x={x} kind="read" />
-
+      <TrackStage
+        state={{ regions, headX: x, head: "read", flipsUpTo: x }}
+        view={VIEW}
+        title={{ en: "3D view of the track, with the read head", ja: "トラックと読み出しヘッドの3D図" }}
+      />
+      <svg viewBox={`0 0 ${CHART.width} 160`} width="100%" role="img" aria-label={t({ en: `Read signal of the track, decoded bits ${decoded.map((b) => b ?? "?").join("")}`, ja: `トラックの読み出し信号。読み取ったビット ${decoded.map((b) => b ?? "?").join("")}` })}>
         <text x={xOf(0)} y={TRACE.y - TRACE.amp - 14} fontSize={16} fill="var(--muted)">
           <T en="read head signal" ja="読み出しヘッドの信号" />
         </text>
@@ -52,7 +60,7 @@ export function ReadDemo({ written }: { written: readonly Bit[] }) {
 
         {decoded.map((b, i) => (
           <g key={i} opacity={b === null ? 0.25 : 1}>
-            <rect x={xOf(i + 1) + 8} y={DECODE_Y - 22} width={44} height={32} rx={8} fill={b === 1 ? "var(--warn)" : "var(--panel-2)"} fillOpacity={b === 1 ? 0.25 : 1} stroke={b === 1 ? "var(--warn)" : "var(--line)"} />
+            <rect x={xOf(i + 1) + 8} y={DECODE_Y - 22} width={CHART.region - 16} height={32} rx={8} fill={b === 1 ? "var(--warn)" : "var(--panel-2)"} fillOpacity={b === 1 ? 0.25 : 1} stroke={b === 1 ? "var(--warn)" : "var(--line)"} />
             <text x={xOf(i + 1.5)} y={DECODE_Y + 1} textAnchor="middle" fontSize={21} fontWeight={800} fill={b === 1 ? "var(--warn)" : "var(--text)"} className="mono">
               {b ?? "?"}
             </text>

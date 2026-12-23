@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import { useAnimationFrame, useReducedMotion } from "motion/react";
+import { useAnimationFrame } from "motion/react";
+import { Scene3D } from "../../../components/Scene3D";
+import type { View } from "../../../components/sceneModel";
 import { T, useT } from "../../../i18n";
 import { averageWaitMs, RPMS, turnMs, waitMs, type Rpm } from "./disk";
-import { fmtMs, polar, SLOW, wedge } from "./svg";
+import { buildRpm, HEAD_DEG } from "./rpmScene";
+import { fmtMs, SLOW } from "./time";
+import { useStill } from "./useStill";
 
-const DISK = { x: 150, y: 150, r: 132 } as const;
-const HEAD_DEG = 0;
-const SECTOR_DEG = 24;
+const VIEW: View = { azimuth: 0, elevation: 58, orbit: { azimuth: 40, elevation: [25, 88] } };
 const CHART = { x0: 40, x1: 610, maxMs: 12, top: 34, rows: 7 } as const;
 const chartX = (ms: number) => CHART.x0 + ((CHART.x1 - CHART.x0) * ms) / CHART.maxMs;
 const mean = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
@@ -15,7 +17,7 @@ type Waiting = { readonly sectorDeg: number; readonly startMs: number; readonly 
 
 export function RpmDemo() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const [rpm, setRpm] = useState<Rpm>(7200);
   const [sim, setSim] = useState(0);
   const [samples, setSamples] = useState<number[]>([]);
@@ -47,7 +49,6 @@ export function RpmDemo() {
   const readMany = () => setSamples((s) => [...s, ...Array.from({ length: 50 }, () => waitMs(Math.random() * 360, rpm))]);
 
   const avg = samples.length ? mean(samples) : null;
-  const headPt = polar(DISK.x, DISK.y, DISK.r - 18, HEAD_DEG);
   const waited = waiting ? Math.min(sim - waiting.startMs, waiting.waitMs) : null;
 
   return (
@@ -60,21 +61,16 @@ export function RpmDemo() {
         ))}
       </div>
       <div className="mech-rpm">
-        <svg viewBox="0 0 300 300" className="mech-rpm-disk" role="img" aria-label={t({ en: `Platter spinning at ${rpm} RPM`, ja: `${rpm} RPM で回るプラッタ` })}>
-          <circle cx={DISK.x} cy={DISK.y} r={DISK.r} fill="#aeb8ca" stroke="#6b7489" strokeWidth={2} />
-          <g transform={`rotate(${platterDeg} ${DISK.x} ${DISK.y})`}>
-            {Array.from({ length: 15 }, (_, k) => (
-              <path key={k} d={wedge(DISK.x, DISK.y, DISK.r - 34, DISK.r - 4, k * SECTOR_DEG + 0.8, (k + 1) * SECTOR_DEG - 0.8)} fill={k % 2 ? "#c3cbd9" : "#d2d9e4"} />
-            ))}
-            {waiting && <path d={wedge(DISK.x, DISK.y, DISK.r - 34, DISK.r - 4, waiting.sectorDeg, waiting.sectorDeg + SECTOR_DEG)} fill="var(--warn)" />}
-          </g>
-          <circle cx={DISK.x} cy={DISK.y} r={40} fill="#8a94a8" stroke="#5f687c" strokeWidth={2} />
-          <path d={`M${headPt.x + 4} ${headPt.y} L300 ${headPt.y - 10} L300 ${headPt.y + 10} Z`} fill="#8a94a8" stroke="#5f687c" />
-          <rect x={headPt.x - 8} y={headPt.y - 6} width={16} height={12} rx={2} fill="#1f2433" stroke={waiting ? "var(--accent)" : "#e2b34d"} strokeWidth={2} />
-          <text x={DISK.x} y={DISK.y + 5} textAnchor="middle" fontSize={13} fontWeight={700} fill="#1f2433">
-            {rpm}
-          </text>
-        </svg>
+        <div className="mech-rpm-disk">
+          <Scene3D
+            build={buildRpm}
+            state={{ platterDeg, waitingDeg: waiting?.sectorDeg ?? null }}
+            view={VIEW}
+            aspect={1}
+            title={{ en: `3D view of a platter spinning at ${rpm} RPM, with the head over its outer ring`, ja: `${rpm} RPM で回るプラッタと、外側の輪の上にあるヘッドの3D図` }}
+            labels={{ rpm }}
+          />
+        </div>
         <div className="mech-rpm-side">
           <dl className="mech-big">
             <div>
@@ -100,7 +96,7 @@ export function RpmDemo() {
           </div>
           <p className="mech-status" aria-live="polite">
             {waited !== null
-              ? t({ en: `Waiting for the orange sector: ${fmtMs(waited)}`, ja: `オレンジのセクタを待っています：${fmtMs(waited)}` })
+              ? t({ en: `Waiting for the marked sector: ${fmtMs(waited)}`, ja: `色のついたセクタを待っています：${fmtMs(waited)}` })
               : avg !== null
                 ? t({
                     en: `Average of ${samples.length} ${samples.length === 1 ? "read" : "reads"}: ${fmtMs(avg)}`,

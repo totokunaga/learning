@@ -1,24 +1,12 @@
 import { useState } from "react";
-import { useAnimationFrame, useReducedMotion } from "motion/react";
+import { useAnimationFrame } from "motion/react";
+import { Scene3D } from "../../../components/Scene3D";
+import type { View } from "../../../components/sceneModel";
 import { T, useT, type Bi } from "../../../i18n";
-import {
-  accessTime,
-  ARM_LENGTH,
-  headAt,
-  PIVOT,
-  PLATTER,
-  platterDegAt,
-  SECTORS,
-  sectorSpanDeg,
-  snapshot,
-  totalMs,
-  TRACK_WIDTH,
-  trackRadius,
-  type Access,
-  type Phase,
-  type Request,
-} from "./disk";
-import { arc, fmtMs, SLOW, wedge } from "./svg";
+import { accessTime, headAt, platterDegAt, SECTORS, sectorSpanDeg, snapshot, totalMs, type Access, type Phase, type Request } from "./disk";
+import { buildSeek, sectorOf } from "./seekScene";
+import { fmtMs, SLOW } from "./time";
+import { useStill } from "./useStill";
 
 const RPM = 7200;
 const mod360 = (d: number) => ((d % 360) + 360) % 360;
@@ -39,13 +27,17 @@ const PARTS = [
 ] as const satisfies readonly { key: keyof Access; label: Bi; color: string }[];
 /** The timer bar is this many milliseconds wide, a little more than the slowest seek plus one full turn. */
 const BAR_MS = 26;
+/** Width over height. The platter and the arm beside it fill about this shape seen from the camera. */
+const ASPECT = 3 / 2;
+const VIEW: View = { azimuth: 0, elevation: 62, orbit: { azimuth: 40, elevation: [25, 88] } };
 
 export function SeekDemo() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const [sim, setSim] = useState(0);
   const [read, setRead] = useState<Read | null>(null);
   const [headTrack, setHeadTrack] = useState(2);
+  const [choice, setChoice] = useState({ track: 4, sector: 0 });
 
   const elapsed = read ? sim - read.startMs : 0;
   const snap = read ? snapshot(read.req, read.access, elapsed) : null;
@@ -58,7 +50,6 @@ export function SeekDemo() {
 
   const platterDeg = snap ? snap.platterDeg : platterDegAt(0, RPM, sim);
   const track = snap ? snap.track : headTrack;
-  const { armDeg, head } = headAt(track);
 
   const pick = (toTrack: number, sector: number) => {
     if (busy) return;
@@ -66,6 +57,7 @@ export function SeekDemo() {
     const access = accessTime(req);
     setRead({ req, access, startMs: sim });
     setHeadTrack(toTrack);
+    setChoice({ track: toTrack, sector });
     if (reduce) setSim((s) => s + totalMs(access));
   };
 
@@ -75,47 +67,48 @@ export function SeekDemo() {
 
   return (
     <>
-      <svg viewBox="0 0 640 420" width="100%" role="group" aria-label={t({ en: "Platter seen from above, with clickable sectors", ja: "上から見たプラッタ。セクタをクリックできる" })}>
-        <circle cx={PLATTER.x} cy={PLATTER.y} r={PLATTER.r} fill="#aeb8ca" stroke="#6b7489" strokeWidth={2} />
-        <g transform={`rotate(${platterDeg} ${PLATTER.x} ${PLATTER.y})`}>
-          {SECTORS.map((count, tr) =>
-            Array.from({ length: count }, (_, k) => {
-              const span = sectorSpanDeg(tr);
-              const r = trackRadius(tr);
-              const isTarget = target?.toTrack === tr && target.sector === k;
-              const cls = isTarget ? (snap?.phase === "done" ? "mech-sector done" : "mech-sector target") : "mech-sector";
-              return (
-                <path
-                  key={`${tr}-${k}`}
-                  d={wedge(PLATTER.x, PLATTER.y, r - TRACK_WIDTH / 2 + 1, r + TRACK_WIDTH / 2 - 1, k * span + 0.8, (k + 1) * span - 0.8)}
-                  className={cls}
-                  data-track={tr}
-                  data-sector={k}
-                  fill={tr % 2 ? "#c3cbd9" : "#d2d9e4"}
-                  onClick={() => pick(tr, k)}
-                  aria-label={t({ en: `Track ${tr + 1}, sector ${k + 1}`, ja: `トラック${tr + 1}、セクタ${k + 1}` })}
-                />
-              );
-            }),
-          )}
-          <line x1={PLATTER.x + trackRadius(0) - 12} x2={PLATTER.x + PLATTER.r - 4} y1={PLATTER.y} y2={PLATTER.y} stroke="#6b7489" strokeWidth={2} strokeDasharray="2 3" />
-        </g>
-        <circle cx={PLATTER.x} cy={PLATTER.y} r={58} fill="#8a94a8" stroke="#5f687c" strokeWidth={2} />
-        <circle cx={PLATTER.x} cy={PLATTER.y} r={16} fill="#6b7489" />
-
-        {target && gapDeg > 0.5 && (
-          <path d={arc(PLATTER.x, PLATTER.y, trackRadius(target.toTrack), headAt(target.toTrack).headDeg, headAt(target.toTrack).headDeg + gapDeg)} fill="none" stroke="var(--warn)" strokeWidth={4} strokeDasharray="6 5" opacity={0.9} />
-        )}
-
-        <g transform={`rotate(${armDeg} ${PIVOT.x} ${PIVOT.y}) translate(${PIVOT.x} ${PIVOT.y})`} pointerEvents="none">
-          <path d={`M-70 -26 L-30 -20 L-30 20 L-70 26 Z`} fill="none" stroke="#c97b3f" strokeWidth={7} strokeLinejoin="round" />
-          <path d={`M0 -20 L${ARM_LENGTH - 50} -7 L${ARM_LENGTH - 50} 7 L0 20 Z`} fill="#8a94a8" stroke="#5f687c" />
-          <path d={`M${ARM_LENGTH - 56} -5 L${ARM_LENGTH} -2 L${ARM_LENGTH} 2 L${ARM_LENGTH - 56} 5 Z`} fill="#dfe5ee" stroke="#8a94a8" />
-          <circle r={22} fill="#aab3c4" stroke="#5f687c" strokeWidth={2} />
-          <circle r={8} fill="#5f687c" />
-        </g>
-        <rect x={head.x - 8} y={head.y - 6} width={16} height={12} rx={2} fill="#1f2433" stroke={busy ? "var(--accent)" : "#e2b34d"} strokeWidth={2} transform={`rotate(${armDeg} ${head.x} ${head.y})`} pointerEvents="none" />
-      </svg>
+      <Scene3D
+        build={buildSeek}
+        state={{ platterDeg, track, target: target ? { track: target.toTrack, sector: target.sector, done: snap?.phase === "done" } : null, gapDeg, busy }}
+        view={VIEW}
+        aspect={ASPECT}
+        title={{ en: "3D view of a platter from above, with the arm and its head. Click a sector to read it.", ja: "上から見たプラッタとアーム、ヘッドの3D図。セクタをクリックすると読めます。" }}
+        labels={{
+          head: <T en="head" ja="ヘッド" />,
+          arm: <T en="arm" ja="アーム" />,
+          coil: <T en="voice coil" ja="ボイスコイル" />,
+        }}
+        onPick={(id) => {
+          if (!id) return;
+          const { track: tr, sector } = sectorOf(id);
+          pick(tr, sector);
+        }}
+      />
+      <div className="controls mech-pick">
+        <label className="mech-select">
+          <T en="Track" ja="トラック" />
+          <select value={choice.track} onChange={(e) => setChoice((c) => ({ track: Number(e.target.value), sector: Math.min(c.sector, SECTORS[Number(e.target.value)]! - 1) }))}>
+            {SECTORS.map((_, tr) => (
+              <option key={tr} value={tr}>
+                {tr === 0 ? t({ en: "1, innermost", ja: "1（いちばん内側）" }) : tr === SECTORS.length - 1 ? t({ en: `${tr + 1}, outermost`, ja: `${tr + 1}（いちばん外側）` }) : tr + 1}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="mech-select">
+          <T en="Sector" ja="セクタ" />
+          <select value={choice.sector} onChange={(e) => setChoice((c) => ({ ...c, sector: Number(e.target.value) }))}>
+            {Array.from({ length: SECTORS[choice.track]! }, (_, k) => (
+              <option key={k} value={k}>
+                {k + 1}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" className="btn" onClick={() => pick(choice.track, choice.sector)} disabled={busy}>
+          <T en="Read this sector" ja="このセクタを読む" />
+        </button>
+      </div>
       <p className="mech-note">
         <T en={`7200 RPM, shown ${SLOW} times slower than real life`} ja={`7200 RPM。実際より${SLOW}倍ゆっくり動かしています。`} />
       </p>

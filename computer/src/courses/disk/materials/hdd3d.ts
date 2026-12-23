@@ -18,16 +18,16 @@ export const SWING = (12 * Math.PI) / 180;
 /** Revolutions per second on screen. A real 7200 RPM platter turns 120 times a second. */
 const SHOWN_RPS = 0.4;
 
-const ALUMINUM: Look = { color: 0xb7bcc6, metalness: 0.75, roughness: 0.45 };
+export const ALUMINUM: Look = { color: 0xb7bcc6, metalness: 0.75, roughness: 0.45 };
 const CAST: Look = { color: 0x6f7682, metalness: 0.55, roughness: 0.6 };
-const MIRROR: Look = { color: 0xe4e8ef, metalness: 1, roughness: 0.1 };
-const STEEL: Look = { color: 0xc9ced8, metalness: 0.9, roughness: 0.28 };
-const COPPER: Look = { color: 0xc97b3f, metalness: 0.7, roughness: 0.35 };
-const NICKEL: Look = { color: 0x8f959f, metalness: 0.85, roughness: 0.35 };
-const CERAMIC: Look = { color: 0x2b303b, roughness: 0.35 };
+export const MIRROR: Look = { color: 0xe4e8ef, metalness: 1, roughness: 0.1 };
+export const STEEL: Look = { color: 0xc9ced8, metalness: 0.9, roughness: 0.28 };
+export const COPPER: Look = { color: 0xc97b3f, metalness: 0.7, roughness: 0.35 };
+export const NICKEL: Look = { color: 0x8f959f, metalness: 0.85, roughness: 0.35 };
+export const CERAMIC: Look = { color: 0x2b303b, roughness: 0.35 };
 const PCB: Look = { color: 0x1d6b45, roughness: 0.65 };
 const CHIP: Look = { color: 0x1c1f26, roughness: 0.45 };
-const GOLD: Look = { color: 0xe2b34d, metalness: 1, roughness: 0.3 };
+export const GOLD: Look = { color: 0xe2b34d, metalness: 1, roughness: 0.3 };
 
 const box = (part: HddPart, look: Look, [w, h, d]: readonly [number, number, number], [x, y, z]: readonly [number, number, number]) => {
   const m = partMesh(part, new BoxGeometry(w, h, d), look);

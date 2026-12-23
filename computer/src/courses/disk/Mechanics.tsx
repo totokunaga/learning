@@ -129,8 +129,8 @@ export default function MechanicsLesson() {
       <Stage
         title={{ en: "Average rotational latency", ja: "平均の回転待ち時間" }}
         hint={{
-          en: "Pick a speed, then read some random sectors. Read 50 at once to see where the average settles.",
-          ja: "回転数を選んでから、ランダムなセクタをいくつか読みましょう。一度に50個読むと、平均がどこに落ち着くかがわかります。",
+          en: "Pick a speed, then read some random sectors. Read 50 at once to see where the average settles. Real sectors are much smaller than these.",
+          ja: "回転数を選んでから、ランダムなセクタをいくつか読みましょう。一度に50個読むと、平均がどこに落ち着くかがわかります。本物のセクタは、図よりずっと小さいです。",
         }}
       >
         <RpmDemo />

@@ -5,8 +5,6 @@ import {
   headAt,
   PLATTER,
   RPMS,
-  SCALE_STEPS,
-  scaleLayout,
   SECTORS,
   sectorStartDeg,
   seekMs,
@@ -16,7 +14,6 @@ import {
   trackRadius,
   transferMs,
   turnMs,
-  viewNmFor,
   waitMs,
   formatNm,
   scaleBarNm,
@@ -137,34 +134,6 @@ describe("one read", () => {
       expect(a.transferMs).toBeLessThan(0.05);
     }
     expect(transferMs()).toBeCloseTo(0.032, 3);
-  });
-});
-
-describe("flying height to scale", () => {
-  const steps = SCALE_STEPS.map((s) => ({ ...s, layout: scaleLayout(viewNmFor(s.nm)) }));
-
-  it("keeps the gap under the head invisible next to a hair or a blood cell, a sliver next to smoke, and clear at the last step", () => {
-    const gap = Object.fromEntries(steps.map((s) => [s.id, s.layout.gapPx]));
-    expect(gap.hair).toBeLessThan(0.1);
-    expect(gap.bloodCell).toBeLessThan(0.5);
-    expect(gap.smoke).toBeLessThan(2);
-    expect(gap.gap).toBeGreaterThan(50);
-  });
-
-  it("shows each object whole at its own zoom step", () => {
-    for (const s of steps.slice(0, -1)) {
-      const item = s.layout.items.find((it) => it.id === s.id);
-      expect(item, s.id).toBeDefined();
-      expect(item!.cx - item!.r).toBeGreaterThan(0);
-      expect(item!.cx + item!.r).toBeLessThan(500);
-    }
-  });
-
-  it("draws every object at its real size relative to the others", () => {
-    const { items } = scaleLayout(viewNmFor(80_000));
-    const hair = items.find((it) => it.id === "hair")!;
-    const cell = items.find((it) => it.id === "bloodCell")!;
-    expect(hair.r / cell.r).toBeCloseTo(80 / 7, 9);
   });
 });
 

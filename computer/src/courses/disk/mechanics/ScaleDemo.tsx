@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { animate, useReducedMotion } from "motion/react";
+import { animate } from "motion/react";
+import { Scene3D } from "../../../components/Scene3D";
+import type { View } from "../../../components/sceneModel";
 import { T, useT, type Bi } from "../../../i18n";
-import { formatNm, SCALE_STEPS, SCALE_VIEW, scaleBarNm, scaleLayout, timesGap, viewNmFor, type ScaleId } from "./disk";
+import { formatNm, OBJECTS, SCALE_STEPS, scaleBarNm, timesGap, viewNmFor, type ScaleId } from "./disk";
+import { buildScale } from "./scaleScene";
+import { useStill } from "./useStill";
 
 const NAME: Record<ScaleId, Bi> = {
   hair: { en: "Human hair", ja: "人の髪の毛" },
@@ -31,12 +35,11 @@ const STEP_TEXT: Record<ScaleId, Bi> = {
   },
 };
 
-const FILL: Record<Exclude<ScaleId, "gap">, string> = { hair: "#8b5a2b", bloodCell: "#dc2626", smoke: "#9ca3af" };
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const VIEW: View = { azimuth: -18, elevation: 12, orbit: { azimuth: 40, elevation: [0, 50] } };
 
 export function ScaleDemo() {
   const t = useT();
-  const reduce = useReducedMotion();
+  const reduce = useStill();
   const [step, setStep] = useState(0);
   const [viewNm, setViewNm] = useState(viewNmFor(SCALE_STEPS[0].nm));
   const zoom = useRef<{ stop: () => void } | null>(null);
@@ -50,9 +53,6 @@ export function ScaleDemo() {
     zoom.current = animate(Math.log10(viewNm), Math.log10(to), { duration: 1.4, ease: "easeInOut", onUpdate: (v) => setViewNm(10 ** v) });
   };
 
-  const { pxPerNm, gapPx, items } = scaleLayout(viewNm);
-  const { headX, surfaceY, width, height } = SCALE_VIEW;
-  const bar = scaleBarNm(viewNm);
   const id = SCALE_STEPS[step]!.id;
 
   return (
@@ -67,58 +67,20 @@ export function ScaleDemo() {
           <T en="Zoom in" ja="拡大する" />
         </button>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} width="100%" data-theme="dark" role="img" aria-label={t({ en: `View ${formatNm(viewNm)} wide`, ja: `幅 ${formatNm(viewNm)} の範囲` })}>
-        <defs>
-          <clipPath id="mech-scale-clip">
-            <rect width={width} height={height} />
-          </clipPath>
-        </defs>
-        <g clipPath="url(#mech-scale-clip)">
-          <rect width={width} height={height} fill="#0e1428" />
-          {items.map((it) => (
-            <g key={it.id}>
-              <circle cx={it.cx} cy={surfaceY - it.r} r={it.r} fill={FILL[it.id as Exclude<ScaleId, "gap">]} opacity={0.9} />
-              {it.id === "bloodCell" && <circle cx={it.cx} cy={surfaceY - it.r} r={it.r * 0.45} fill="#f87171" opacity={0.7} />}
-            </g>
-          ))}
-          <rect x={0} y={surfaceY} width={width} height={height - surfaceY} fill="#8a94a8" />
-          <text x={16} y={surfaceY + 34} fontSize={20} fill="#0b1020">
-            <T en="platter" ja="プラッタ" />
-          </text>
-          <rect x={headX} y={-10} width={width - headX + 10} height={surfaceY - gapPx + 10} fill="#1f2433" stroke="#e2b34d" strokeWidth={2} />
-          <text x={headX + 16} y={40} fontSize={20} fill="#e2b34d">
-            <T en="head" ja="ヘッド" />
-          </text>
-          {items.filter((it) => it.r >= 8).map((it) => (
-            <text key={`l${it.id}`} x={clamp(it.cx, 120, headX - 120)} y={clamp(surfaceY - 2 * it.r - 12, 40, surfaceY - 12)} textAnchor="middle" fontSize={21} fontWeight={700} fill="var(--text)">
-              {t(NAME[it.id])} {formatNm(SCALE_STEPS.find((s) => s.id === it.id)!.nm)}
-            </text>
-          ))}
-          {gapPx >= 14 ? (
-            <g>
-              <line x1={headX - 26} x2={headX - 26} y1={surfaceY - gapPx} y2={surfaceY} stroke="var(--accent)" strokeWidth={2} />
-              <line x1={headX - 34} x2={headX - 18} y1={surfaceY - gapPx} y2={surfaceY - gapPx} stroke="var(--accent)" strokeWidth={2} />
-              <line x1={headX - 34} x2={headX - 18} y1={surfaceY} y2={surfaceY} stroke="var(--accent)" strokeWidth={2} />
-              <text x={headX - 40} y={surfaceY - gapPx / 2 + 8} textAnchor="end" fontSize={24} fontWeight={800} fill="var(--accent)">
-                3 nm
-              </text>
-            </g>
-          ) : (
-            <g>
-              <path d={`M${headX + 40} ${surfaceY - 42} Q${headX + 14} ${surfaceY - 30} ${headX + 4} ${surfaceY - 6}`} stroke="var(--accent)" strokeWidth={2} fill="none" />
-              <text x={headX + 12} y={surfaceY - 50} fontSize={19} fill="var(--accent)">
-                <T en="gap: 3 nm" ja="すき間：3 nm" />
-              </text>
-            </g>
-          )}
-          <g>
-            <line x1={width - 20 - bar * pxPerNm} x2={width - 20} y1={surfaceY + 16} y2={surfaceY + 16} stroke="#0b1020" strokeWidth={3} />
-            <text x={width - 20} y={surfaceY + 42} textAnchor="end" fontSize={18} fill="#0b1020">
-              {formatNm(bar)}
-            </text>
-          </g>
-        </g>
-      </svg>
+      <Scene3D
+        build={buildScale}
+        state={{ viewNm }}
+        view={VIEW}
+        aspect={2}
+        title={{ en: `3D view ${formatNm(viewNm)} wide of the head flying over the platter`, ja: `プラッタの上を飛ぶヘッドの3D図。幅 ${formatNm(viewNm)} の範囲` }}
+        labels={{
+          ...Object.fromEntries(OBJECTS.map((o) => [o.id, `${t(NAME[o.id])} ${formatNm(o.nm)}`])),
+          head: <T en="head" ja="ヘッド" />,
+          platter: <T en="platter" ja="プラッタ" />,
+          gap: <T en="gap: 3 nm" ja="すき間：3 nm" />,
+          bar: formatNm(scaleBarNm(viewNm)),
+        }}
+      />
       <p className="mech-status" aria-live="polite">
         {t(STEP_TEXT[id])}
       </p>
