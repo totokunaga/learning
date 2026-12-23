@@ -37,7 +37,7 @@ export default function SpeedLesson() {
               An HDD spends its time on three things. A <strong>seek</strong> moves the head to the right track,
               about 9 ms on average for a desktop drive. Then the head waits for the sector to come around, 4.2 ms on
               average at 7200 RPM. Then it reads, at about 200 MB/s. When the HDD reads blocks in order, it seeks and
-              waits for the platter once. When it reads scattered blocks, it seeks and waits for every block. Reading blocks in order is a
+              waits for the platter once. When it reads scattered blocks, it seeks and waits for every block. Reading blocks in order is a{" "}
               <strong>sequential read</strong>, and reading scattered blocks is a <strong>random read</strong>.
             </>
           }
