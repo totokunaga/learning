@@ -36,13 +36,13 @@ export default function SignalsLesson() {
           en={
             <>
               Voltage is electrical pressure, how hard electricity is being pushed along a wire. A chip uses just two
-              levels. A wire near the full supply voltage, around 1 volt on a modern chip, means <strong>1</strong>. A
+              levels. A wire near the power line's voltage, around 1 volt on a modern chip, means <strong>1</strong>. A
               wire near 0 volts means <strong>0</strong>.
             </>
           }
           ja={
             <>
-              電圧とは電気の圧力のことで、配線の中で電気がどれだけ強く押されているかを表します。チップが使う電圧の高さは2種類だけです。配線の電圧が電源電圧（最新のチップでは約1ボルト）に近ければ
+              電圧とは電気の圧力のことで、配線の中で電気がどれだけ強く押されているかを表します。チップが使う電圧の高さは2種類だけです。配線の電圧が電源線の電圧（最新のチップでは約1ボルト）に近ければ
               <strong>1</strong>、0ボルトに近ければ<strong>0</strong>を表します。
             </>
           }
@@ -60,7 +60,7 @@ export default function SignalsLesson() {
           }
           ja={
             <>
-              実際の配線には、ノイズが乗ります。近くの配線や熱、電源のせいで、電圧は少し上がったり下がったりします。そのため、電圧はぴったりの値でなくてもかまいません。高いほうのしきい値より上なら1、低いほうのしきい値より下なら0と読みます。この2つのしきい値は、レッスン2で見たトランジスタのしきい値電圧とは別のものです。回路は、電圧がその間の帯に入らないように設計されています。
+              実際の配線には、ノイズが乗ります。近くの配線や熱、電源のせいで、電圧は少し上がったり下がったりします。そのため、電圧はぴったりの値でなくてもかまいません。高いほうのしきい値より上なら1、低いほうのしきい値より下なら0と読みます。この2つのしきい値は、レッスン2で見たトランジスタのしきい値電圧とは別のものです。回路は、電圧がその2つのしきい値の間に入らないように設計されています。
             </>
           }
         />

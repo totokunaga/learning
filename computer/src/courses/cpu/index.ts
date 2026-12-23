@@ -164,14 +164,14 @@ export const lessons = [
       },
       choices: [
         { en: "The result of the last addition", ja: "直前の足し算の結果" },
-        { en: "The number of programs running", ja: "動いているプログラムの数" },
+        { en: "The instruction being worked on right now", ja: "いま処理している命令" },
         { en: "The memory address of the next instruction", ja: "次の命令のメモリアドレス" },
         { en: "The clock speed", ja: "クロックの速さ" },
       ],
       answer: 2,
       explanation: {
-        en: "The PC holds the address of the next instruction to fetch. A jump instruction writes a new address into it. The result of an addition goes into register A, the accumulator.",
-        ja: "PCは次にフェッチする命令のアドレスを持っています。ジャンプ命令はPCに新しいアドレスを書き込みます。足し算の結果が入るのは、アキュムレータのレジスタAです。",
+        en: "The PC holds the address of the next instruction to fetch. A jump instruction writes a new address into it. The instruction being worked on right now sits in the IR, not the PC. The result of an addition goes into register A, the accumulator.",
+        ja: "PCは次にフェッチする命令のアドレスを持っています。ジャンプ命令はPCに新しいアドレスを書き込みます。いま処理している命令が入るのは、PCではなくIRです。足し算の結果が入るのは、アキュムレータのレジスタAです。",
       },
     },
   },
@@ -194,7 +194,7 @@ export const lessons = [
       ],
       answer: 1,
       explanation: {
-        en: "Each instruction still takes 4 cycles from start to finish. Once the pipeline is full, one instruction finishes every cycle. In the laundry demo, one load finished every hour in the same way.",
+        en: "Each instruction still takes 4 cycles from start to finish. Once the pipeline is full, one instruction finishes every cycle. In the laundry demo, one basket finished every hour in the same way.",
         ja: "1つの命令が始まってから終わるまでには、やはり4サイクルかかります。でもパイプラインがいっぱいになると、毎サイクル1つの命令が完了します。洗濯の例で、1時間ごとに1回分が仕上がったのと同じです。",
       },
     },

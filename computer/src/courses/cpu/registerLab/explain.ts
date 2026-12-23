@@ -41,7 +41,7 @@ export function explain(level: Level, r: Failure): Bi {
     what = { en: `${name(first, "en")} is not wired to anything yet.`, ja: `${name(first, "ja")}には、まだ何も配線されていません。` };
   else if (r.problem === "floating" && first)
     what = {
-      en: `${name(first, "en")} should be ${r.expected[first]}, but nothing drives it to 0 or 1. Look for a pin with no wire, or a path that is cut off.`,
+      en: `${name(first, "en")} should be ${r.expected[first]}, but nothing connects it to 0 or 1. Look for a pin with no wire, or a path that is cut off.`,
       ja: `${name(first, "ja")}は${r.expected[first]}になるはずですが、0にも1にもなっていません。配線のないピンや、途中で切れている道がないか確かめましょう。`,
     };
   else

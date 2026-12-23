@@ -309,8 +309,8 @@ function InstructionEncoder() {
     <Stage
       title={{ en: "Build an instruction", ja: "命令を作ってみよう" }}
       hint={{
-        en: "Flip the bits, or click one of the opcode buttons below.",
-        ja: "ビットを切り替えるか、下のオペコードのボタンを押してみましょう。",
+        en: "Flip the bits, or click one of the opcode buttons below. The left 4 bits change what the instruction does, and the right 4 change which address it uses.",
+        ja: "ビットを切り替えるか、下のオペコードのボタンを押してみましょう。左の4ビットで命令の種類が、右の4ビットで使うアドレスが変わります。",
       }}
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-end" }}>

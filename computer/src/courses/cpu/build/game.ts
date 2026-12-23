@@ -206,7 +206,7 @@ export const STEPS: readonly Step[] = [
       label: { en: "Add a clock that ticks at a steady rate", ja: "一定の速さでティックを刻むクロックを加える" },
       why: {
         en: "On every tick, each part reads its inputs and updates its output. The new outputs then have a whole tick, until the next one, to arrive. A tick must last longer than a signal takes on the slowest path.",
-        ja: "ティックのたびに、各部品は入力を読み取って、出力を更新します。新しい出力が届くまでに、次のティックまで丸1ティック分の時間があります。1ティックは、いちばん遅い経路を信号が伝わる時間よりも長くなければなりません。",
+        ja: "ティックのたびに、各部品は入力を読み取って、出力を更新します。新しい出力は、次のティックまでの丸1ティックの間に、伝わって落ち着けばよいのです。1ティックは、いちばん遅い経路を信号が伝わる時間よりも長くなければなりません。",
       },
     },
     distractors: [
@@ -238,8 +238,8 @@ export const STEPS: readonly Step[] = [
     name: { en: "NAND gate", ja: "NANDゲート" },
     lesson: "gates",
     prompt: {
-      en: "Wire four CMOS transistors into a NAND gate. Its output must be 0 only when inputs A and B are both 1. Which layout works?",
-      ja: "CMOSのトランジスタ4個を、NANDゲートにつなぎます。出力が0になるのは、入力AとBが両方とも1のときだけです。どのつなぎ方がうまくいきますか？",
+      en: "Wire two pMOS and two nMOS transistors into a NAND gate. Its output must be 0 only when inputs A and B are both 1. Which layout works?",
+      ja: "pMOS 2個とnMOS 2個を、NANDゲートにつなぎます。出力が0になるのは、入力AとBが両方とも1のときだけです。どのつなぎ方がうまくいきますか？",
     },
     answer: {
       label: {

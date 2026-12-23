@@ -78,22 +78,38 @@ export default function GatesLesson() {
         <T
           en={
             <>
-              The lamp circuits above are a model. In a chip, a logic gate's output is a wire that leads to the transistor
-              gates of the next logic gate. That wire must connect to either the power line, at 1 volt, or ground, at 0
-              volts. Choosing between the two takes a second kind of transistor. Both kinds appeared in Lesson 2. An{" "}
+              The lamp circuits above are a model. Careful: the word gate now means two things. A logic gate is a whole
+              circuit. A transistor's gate is the control part from Lesson 2. In a chip, a logic gate's output is a
+              wire that leads to the transistor gates inside the next logic gate. That wire must connect to either the power line, at 1 volt, or ground, at 0
+              volts.
+            </>
+          }
+          ja={
+            <>
+              上のランプの回路は、わかりやすくした模型です。ここで注意です。「ゲート」という言葉には、ここから2つの意味があります。論理ゲートは、回路全体のことです。トランジスタのゲートは、レッスン2で見た、トランジスタを操る部分のことです。チップの中では、論理ゲートの出力は1本の配線で、次の論理ゲートの中にあるトランジスタのゲートにつながっています。この配線は、電源線（1ボルト）かグラウンド（0ボルト）のどちらかにつながっていなければなりません。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Choosing between the two takes a second kind of transistor. Both kinds appeared in Lesson 2. An{" "}
               <strong>nMOS</strong> transistor turns on when its gate is 1. A <strong>pMOS</strong> transistor is its
               mirror image and turns on when its gate is 0. Two nMOS on the same input would turn on and off together.
+              At 1, both would connect the power line straight to ground. At 0, the output would touch neither line.
               With one of each, every input turns on exactly one of the pair, so the output always connects to one
               line.
             </>
           }
           ja={
             <>
-              上のランプの回路は、わかりやすくした模型です。チップの中では、論理ゲートの出力は1本の配線で、次の論理ゲートのトランジスタのゲートにつながっています。この配線は、電源線（1ボルト）かグラウンド（0ボルト）のどちらかにつながっていなければなりません。どちらにつなぐかを選ぶには、もう1種類のトランジスタが必要です。2種類とも、レッスン2で登場しました。
+              どちらにつなぐかを選ぶには、もう1種類のトランジスタが必要です。2種類とも、レッスン2で登場しました。
               <strong>nMOS</strong>
               トランジスタは、ゲートが1のときにONになります。
               <strong>pMOS</strong>
-              トランジスタはその逆で、ゲートが0のときにONになります。同じ入力にnMOSを2個つなぐと、2個は同時にONになり、同時にOFFになってしまいます。nMOSとpMOSを1個ずつ使えば、どんな入力でも、組のうちちょうど1個だけがONになります。だから出力は、いつもどちらか1本の線につながります。
+              トランジスタはその逆で、ゲートが0のときにONになります。同じ入力にnMOSを2個つなぐと、2個は同時にONになり、同時にOFFになってしまいます。入力が1なら電源線とグラウンドが直接つながり、0なら出力がどちらの線にもつながりません。nMOSとpMOSを1個ずつ使えば、どんな入力でも、組のうちちょうど1個だけがONになります。だから出力は、いつもどちらか1本の線につながります。
             </>
           }
         />

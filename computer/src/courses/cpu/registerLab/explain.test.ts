@@ -64,7 +64,7 @@ describe("failure messages", () => {
   it("say when nothing drives an output", () => {
     const c = build("not", [["p", "pmos"]], ["POWER p.s", "p.d OUT", "A p.g"]);
     expect(say("not", c).en).toBe(
-      "With A=1, OUT should be 0, but nothing drives it to 0 or 1. Look for a pin with no wire, or a path that is cut off.",
+      "With A=1, OUT should be 0, but nothing connects it to 0 or 1. Look for a pin with no wire, or a path that is cut off.",
     );
   });
 

@@ -107,7 +107,7 @@ export default function AdderLesson() {
             <>
               Every column except the rightmost one has a third bit to add, the carry coming in from the column on its
               right. A circuit that adds three bits is called a <strong>full adder</strong>, and it's two half adders
-              plus an OR gate. The two half adders never both carry at once (if the first one carries, its sum is 0, so the second one can't carry), so an OR merges their carries. Line up four full adders and you can add 4-bit numbers. Each column passes its carry to the column on its left. The
+              plus an OR gate. The first half adder adds A and B. The second adds that sum to the carry coming in from the right. The two half adders never both carry at once (if the first one carries, its sum is 0, so the second one can't carry), so an OR merges their carries. Line up four full adders and you can add 4-bit numbers. Each column passes its carry to the column on its left. The
               carry moves from right to left like a ripple, so this design is called a{" "}
               <strong>ripple-carry adder</strong>.
             </>
@@ -116,7 +116,7 @@ export default function AdderLesson() {
             <>
               いちばん右以外の桁には、足すビットがもう1つあります。右隣の桁から送られてくる繰り上がりです。3つのビットを足す回路を
               <strong>全加算器</strong>
-              と呼びます。全加算器は、上の半加算器2つとORゲート1つでできています。2つの半加算器が同時に繰り上がることはありません（1つ目が繰り上がるとその和は0なので、2つ目は繰り上がれません）。そのため、ORで繰り上がりを1つにまとめます。全加算器を4つ並べると、4ビットの数を足せます。各桁は、自分の繰り上がりを左隣の桁へ渡します。繰り上がりが右から左へさざ波（リップル）のように伝わっていくので、この設計を
+              と呼びます。全加算器は、上の半加算器2つとORゲート1つでできています。1つ目の半加算器がAとBを足し、2つ目がその和に右隣の桁からの繰り上がりを足します。2つの半加算器が同時に繰り上がることはありません（1つ目が繰り上がるとその和は0なので、2つ目は繰り上がれません）。そのため、ORで繰り上がりを1つにまとめます。全加算器を4つ並べると、4ビットの数を足せます。各桁は、自分の繰り上がりを左隣の桁へ渡します。繰り上がりが右から左へさざ波（リップル）のように伝わっていくので、この設計を
               <strong>リップルキャリー加算器</strong>と呼びます。
             </>
           }

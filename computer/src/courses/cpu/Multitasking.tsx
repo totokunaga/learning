@@ -312,8 +312,8 @@ const VERDICT: Record<"thrash" | "laggy" | "good", Verdict> = {
   good: {
     icon: "👍",
     text: {
-      en: "A good balance. Little time goes to switching, and no program waits too long.",
-      ja: "ちょうどよいバランスです。切り替えに使う時間は少なく、待たされすぎるプログラムもありません。",
+      en: `A good balance for this demo. Switching costs some time, but no program waits too long. Real switches are far cheaper than the ${SWITCH_COST} ms here.`,
+      ja: `このデモでは、ちょうどよいバランスです。切り替えに少し時間を取られますが、待たされすぎるプログラムはありません。本物の切り替えは、ここでの${SWITCH_COST} msよりずっと短い時間ですみます。`,
     },
     color: "var(--good)",
   },

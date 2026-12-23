@@ -208,7 +208,7 @@ export default function TransistorLesson() {
           en={
             <>
               Follow that wire and it ends at other transistors. They connect it either to the chip's power line, at about
-              1 volt, or to ground, at 0 volts. The power line itself never switches. It holds 1 volt the whole time the
+              1 volt, or to ground, the chip's 0-volt line. The power line itself never switches. It holds 1 volt the whole time the
               chip is on, and only the connection changes. Those other transistors are controlled by their own gates,
               which are wired to still more transistors. That is how one transistor controls the next. Lesson 4 shows the
               pair of transistors that picks the line.
@@ -216,7 +216,7 @@ export default function TransistorLesson() {
           }
           ja={
             <>
-              その配線をたどると、ほかのトランジスタに行き着きます。それらのトランジスタが、この配線をチップの電源線（約1ボルト）か、グラウンド（0ボルト）のどちらかにつなぎます。電源線そのものが切りかわることはありません。チップが動いている間ずっと1ボルトのままで、変わるのはつなぎ先だけです。それらのトランジスタも自分のゲートで操られていて、そのゲートはさらに別のトランジスタにつながっています。こうして、あるトランジスタが次のトランジスタを操ります。どちらの線につなぐかを選ぶトランジスタの組は、レッスン4で紹介します。
+              その配線をたどると、ほかのトランジスタに行き着きます。それらのトランジスタが、この配線をチップの電源線（約1ボルト）か、グラウンド（チップの0ボルトの線）のどちらかにつなぎます。電源線そのものが切りかわることはありません。チップが動いている間ずっと1ボルトのままで、変わるのはつなぎ先だけです。それらのトランジスタも自分のゲートで操られていて、そのゲートはさらに別のトランジスタにつながっています。こうして、あるトランジスタが次のトランジスタを操ります。どちらの線につなぐかを選ぶトランジスタの組は、レッスン4で紹介します。
             </>
           }
         />

@@ -88,8 +88,8 @@ export default function SiliconLesson() {
       <Stage
         title={{ en: "Which material makes a good switch?", ja: "スイッチに向いている材料はどれ？" }}
         hint={{
-          en: "The switch stands for the control that tries to turn the material on and off. A good material carries current when the switch is ON and stops it when it is OFF. Pick a material and flip the switch. Then drag the temperature slider to the right. A busy CPU can reach about 100 °C.",
-          ja: "スイッチは、材料に電流を流すか止めるかを切り替えるしくみを表しています。よい材料は、スイッチがONなら電流を通し、OFFなら止めます。材料を選んでスイッチを切り替えてから、温度のスライダーを右へ動かしてみましょう。フル稼働しているCPUは、約100 °Cになることがあります。",
+          en: "The switch stands for a transistor's control, which Lesson 2 shows. A good material carries current when the switch is ON and stops it when it is OFF. Pick a material and flip the switch. Then drag the temperature slider to the right. A busy CPU can reach about 100 °C.",
+          ja: "スイッチは、レッスン2で見るトランジスタを操るしくみを表しています。よい材料は、スイッチがONなら電流を通し、OFFなら止めます。材料を選んでスイッチを切り替えてから、温度のスライダーを右へ動かしてみましょう。フル稼働しているCPUは、約100 °Cになることがあります。",
         }}
       >
         <MaterialPicker />
@@ -452,14 +452,14 @@ export default function SiliconLesson() {
           en={
             <>
               The smallest parts printed on a modern chip are only a few nanometers wide. A nanometer is a billionth of
-              a meter, and a few nanometers is only a couple dozen silicon atoms across. Chip names like "3 nm" are
+              a meter, and a few nanometers is only about 10 to 20 silicon atoms across. Chip names like "3 nm" are
               labels for a generation of chips, not the size of any part. Sizes this small are hard to picture, so zoom
               in and compare.
             </>
           }
           ja={
             <>
-              最新のチップに焼き付けられたいちばん小さな部分は、幅がわずか数ナノメートル（nm）です。1ナノメートルは10億分の1メートルで、数ナノメートルはシリコン原子が二十数個並んだほどの幅しかありません。なお、「3 nm」のようなチップの呼び名は世代を表すラベルで、どこかの部分の大きさではありません。これほど小さいと想像しにくいので、拡大して比べてみましょう。
+              最新のチップに焼き付けられたいちばん小さな部分は、幅がわずか数ナノメートル（nm）です。1ナノメートルは10億分の1メートルで、数ナノメートルは、シリコン原子が10〜20個ほど並んだ幅しかありません。なお、「3 nm」のようなチップの呼び名は世代を表すラベルで、どこかの部分の大きさではありません。これほど小さいと想像しにくいので、拡大して比べてみましょう。
             </>
           }
         />

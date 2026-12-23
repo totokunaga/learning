@@ -93,7 +93,7 @@ export default function PipelineLesson() {
           <T
             en={
               <>
-                Each load still spends 3 hours going from dirty to folded. Pipelining doesn't make one load faster. It
+                Each basket still spends 3 hours going from dirty to folded. Pipelining doesn't make one basket faster. It
                 makes the whole pile finish sooner, because washing, drying and folding all go on at the same time.
                 Engineers call the time for one item its <b>latency</b>, and the number of items finished per hour
                 the <b>throughput</b>. Pipelining raises throughput.
@@ -279,7 +279,7 @@ function LaundryStage() {
     <Stage
       title={{ en: "Laundry day", ja: "洗濯の日" }}
       hint={{
-        en: "Pick a mode and press Play, then try the other one. Both modes wash, dry and fold the same four loads. Only the schedule changes.",
+        en: "Pick a mode and press Play, then try the other one. Both modes wash, dry and fold the same four baskets. Only the schedule changes.",
         ja: "モードを選んで「再生」を押し、もう一方のモードでも試しましょう。どちらも同じ4回分の洗濯物を、洗って、乾かして、たたみます。違うのは作業の進め方だけです。",
       }}
     >
@@ -291,7 +291,7 @@ function LaundryStage() {
             play.reset();
           }}
         >
-          <T en="One load at a time" ja="1回分ずつ順番に" />
+          <T en="One basket at a time" ja="1回分ずつ順番に" />
         </ModeButton>
         <ModeButton
           on={pipelined}
@@ -317,11 +317,11 @@ function LaundryStage() {
       <div className="controls">
         <PlayControls play={play} />
         <Counter label={t({ en: "hour", ja: "時間目" })} value={play.tick === 0 ? "–" : `${hour}`} />
-        <Counter label={t({ en: "loads done", ja: "仕上がった洗濯物" })} value={`${finished} / ${LOADS.length}`} />
+        <Counter label={t({ en: "baskets done", ja: "仕上がった洗濯物" })} value={`${finished} / ${LOADS.length}`} />
       </div>
       <Compare
         rows={[
-          { label: t({ en: "One load at a time", ja: "1回分ずつ順番に" }), value: tls.off.cycles, on: !pipelined },
+          { label: t({ en: "One basket at a time", ja: "1回分ずつ順番に" }), value: tls.off.cycles, on: !pipelined },
           { label: t({ en: "Assembly line", ja: "流れ作業" }), value: tls.on.cycles, on: pipelined },
         ]}
         unit={t({ en: "hours", ja: "時間" })}
@@ -698,7 +698,7 @@ function Conveyor({
 }
 
 const GRID_LABEL: Record<"hour" | "cycle", Bi> = {
-  hour: { en: "Timeline grid. Each row is one load, and each column is one hour.", ja: "タイムラインの表。各行が1回分の洗濯物、各列が1時間です。" },
+  hour: { en: "Timeline grid. Each row is one basket, and each column is one hour.", ja: "タイムラインの表。各行が1回分の洗濯物、各列が1時間です。" },
   cycle: { en: "Timeline grid. Each row is one instruction, and each column is one cycle.", ja: "タイムラインの表。各行が1つの命令、各列が1サイクルです。" },
 };
 
