@@ -470,9 +470,9 @@ export default function FutureLesson() {
           en={
             <>
               The book ends with a step back. Much of the data that these systems move is about people, so the systems
-              decide things about people. With <strong>predictive analytics</strong>, a bank, an insurer or a parole board,
-              which decides whether a prisoner may leave prison early, uses data about past people to guess what one
-              person will do. Someone that an algorithm labels as risky can be turned down again and again, for jobs,
+              decide things about people. A parole board decides whether a prisoner may leave prison early. With
+              <strong>predictive analytics</strong>, a bank, an insurer or a parole board uses data about past people to
+              guess what one person will do. Someone that an algorithm labels as risky can be turned down again and again, for jobs,
               insurance, places to live and loans. Writing in The Atlantic in 2014, Bill
               Davidow called this an "algorithmic prison". The model learns from the past, so it repeats the biases in the
               past data. Removing a trait that the law protects, such as race, doesn't fix that, because another field
@@ -541,14 +541,14 @@ export default function FutureLesson() {
             en={
               <>
                 The EU's General Data Protection Regulation, or GDPR, has applied since 25 May 2018. It gives people a right
-                to have their personal data erased, and a right not to be subject to a decision based solely on automated
-                processing when that decision has legal or similarly significant effects on them. Fines for breaking these
+                to have their personal data erased, and a right not to have a decision that seriously affects them, such as a
+                refused loan, made by a computer alone. Fines for breaking these
                 rules can reach €20 million or 4% of a company's worldwide annual turnover, whichever is higher.
               </>
             }
             ja={
               <>
-                EUの一般データ保護規則（GDPR）は、2018年5月25日から適用されています。GDPRは、自分の個人データを消してもらう権利と、法的な影響やそれと同じくらい大きな影響のある決定を、自動処理だけで下されない権利を定めています。これらのルールに違反すると、制裁金は2,000万ユーロか、その会社の全世界での年間売上高の4%の、どちらか高いほうに達することがあります。
+                EUの一般データ保護規則（GDPR）は、2018年5月25日から適用されています。GDPRは、自分の個人データを消してもらう権利と、ローンを断られるような、自分に大きな影響のある決定を、コンピュータだけで下されない権利を定めています。これらのルールに違反すると、制裁金は2,000万ユーロか、その会社の全世界での年間売上高の4%の、どちらか高いほうに達することがあります。
               </>
             }
           />

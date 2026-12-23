@@ -192,14 +192,16 @@ export default function StreamsLesson() {
               the partitions the broker gave it. A topic with 3 partitions keeps at most 3 consumers busy, so a fourth
               one waits. Every few seconds the group <strong>commits</strong> its offsets, which means it saves them in
               the broker. When a consumer crashes, the broker gives its partitions to the others, and they start from
-              the last committed offset. Whatever the crashed consumer read after that commit gets read a second time.
+              the last committed offset. Whatever the crashed consumer read after that commit gets read a second time. The table under the scene
+              is what Kafka's own tool prints. CURRENT-OFFSET is the group's committed offset, LOG-END-OFFSET is the
+              offset the next message will get, and LAG is the difference, the messages the group has not committed yet.
             </>
           }
           ja={
             <>
               下の場面では、プロデューサが1ステップごとに、すべてのパーティションへメッセージを1件ずつ書き足します。それぞれのコンシューマは、ブローカーから割り当てられたパーティションだけを読みます。パーティションが3つのトピックで同時に働けるコンシューマは3台までなので、4台目は待つことになります。グループは数秒ごとにオフセットを
               <strong>コミット</strong>
-              します。つまり、ブローカーに保存します。コンシューマが落ちると、ブローカーはそのパーティションをほかのメンバーに割り当て直し、新しい担当は最後にコミットされたオフセットから読みはじめます。落ちたコンシューマがそのコミットのあとに読んだぶんは、もう一度読まれます。
+              します。つまり、ブローカーに保存します。コンシューマが落ちると、ブローカーはそのパーティションをほかのメンバーに割り当て直し、新しい担当は最後にコミットされたオフセットから読みはじめます。落ちたコンシューマがそのコミットのあとに読んだぶんは、もう一度読まれます。場面の下の表は、Kafkaのツールが表示するものと同じです。CURRENT-OFFSETはグループがコミットしたオフセット、LOG-END-OFFSETは次のメッセージにつくオフセット、LAGはその差で、グループがまだコミットしていないメッセージの数です。
             </>
           }
         />

@@ -136,7 +136,7 @@ export function ConsumerGroup() {
         </table>
       </div>
       <p className="streams-readout">
-        <T en="Read twice after a crash: " ja="落ちたあとに2回読まれた：" />
+        <T en="Read twice after a crash (0 if it crashed right after a commit): " ja="落ちたあとに2回読まれた（コミットの直後に落ちたら0）：" />
         <strong>{state.duplicates}</strong>
         <T en=". Deleted before anyone read them: " ja="。だれも読まないうちに消された：" />
         <strong>{state.missed}</strong>

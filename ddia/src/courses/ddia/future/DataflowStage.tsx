@@ -131,7 +131,7 @@ export default function DataflowStage() {
       </div>
       <p className="future-readout" aria-live="polite">
         {world.recent.length === 0
-          ? t({ en: "No writes yet.", ja: "まだ書き込みはありません。" })
+          ? t({ en: "No writes yet. The log starts with one entry per product.", ja: "まだ書き込みはありません。ログには、はじめから商品ごとに1件ずつ入っています。" })
           : world.recent
               .map((w) =>
                 t({
