@@ -141,14 +141,15 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                Add the line <code>name[0] = 'B';</code> to the program and run it. On Linux it usually crashes
+                Add the line <code>name[0] = 'B';</code> to the program and run it. It tries to change the first letter of{" "}
+                <code>"Ada"</code> to B. On Linux it usually crashes
                 with a segmentation fault. <code>"Ada"</code> is in read-only memory, so the write fails, and the
                 operating system stops the program.
               </>
             }
             ja={
               <>
-                このプログラムに <code>name[0] = 'B';</code> という1行を足して実行してみましょう。Linuxでは、たいていセグメンテーション違反で止まります。
+                <code>"Ada"</code> の最初の文字をBに変えようとする <code>name[0] = 'B';</code> という1行を、このプログラムに足して実行してみましょう。Linuxでは、たいていセグメンテーション違反で止まります。
                 <code>"Ada"</code> は読み取り専用のメモリにあるので、書き込みが失敗し、OSがプログラムを止めます。
               </>
             }
@@ -165,16 +166,15 @@ export default function LayoutLesson() {
             <>
               A program starts out as a file on the disk. When you run it, the operating system makes a new <Term def={GLOSSARY.process}>process</Term> with
               an empty address space. Then a part of the operating system called the{" "}
-              <strong>loader</strong> fills in the address space. The file has a header and a few parts. The file calls its parts <strong>sections</strong>, and the
-              memory map calls its parts segments. The loader copies each section to its segment, and then sets up the
-              parts the file does not contain.
+              <strong>loader</strong> fills in the address space. The file holds a header and a few parts called <strong>sections</strong>. The loader copies each section
+              into the matching segment of the memory map, and then sets up the segments the file does not contain.
             </>
           }
           ja={
             <>
               プログラムは、最初はディスクの上のファイルです。実行すると、OSは空っぽのアドレス空間を持つ新しい<Term def={GLOSSARY.process}>プロセス</Term>を作ります。それから、
               <strong>ローダ</strong>
-              と呼ばれるOSの一部が、そのアドレス空間の中身を埋めていきます。ファイルには、ヘッダといくつかの部分が入っています。ファイルの中の部分は<strong>セクション</strong>、メモリマップの中の部分はセグメントと呼びます。ローダは、それぞれのセクションを対応するセグメントに写し、そのあとでファイルに入っていない部分を用意します。
+              と呼ばれるOSの一部が、そのアドレス空間の中身を埋めていきます。ファイルには、ヘッダと、<strong>セクション</strong>と呼ばれるいくつかの部分が入っています。ローダは、各セクションをメモリマップの対応するセグメントに写します。そのあとで、ファイルに入っていないセグメントを用意します。
             </>
           }
         />

@@ -3,10 +3,16 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { readdirSync } from "node:fs";
 import { chromium } from "playwright-core";
+import { entries } from "../src/courses";
 
 const [base = "http://localhost:5180", ...ids] = process.argv.slice(2);
 if (ids.length === 0) {
   console.error("usage: bun scripts/shots.ts <base-url> <course>/<lesson-id>...");
+  process.exit(2);
+}
+const unknown = ids.filter((id) => !entries.some((e) => e.hash === id));
+if (unknown.length > 0) {
+  console.error(`no page has the id ${unknown.join(", ")}. Ids look like ${entries[0]!.hash}.`);
   process.exit(2);
 }
 

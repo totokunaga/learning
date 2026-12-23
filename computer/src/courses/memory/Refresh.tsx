@@ -59,14 +59,14 @@ export default function RefreshLesson() {
             <>
               Refresh only helps if it happens in time. Once a cell's charge falls below half, refresh reads the wrong bit
               and writes the wrong bit back at full charge. Most cells hold their charge far longer than they need to. A
-              few weak cells do not, and the refresh rule has to protect every cell. So the <Term def={GLOSSARY.ddr}>DDR4</Term> standard requires a
+              few weak cells do not, so the refresh rule is set by the weakest cells. So the <Term def={GLOSSARY.ddr}>DDR4</Term> standard requires a
               refresh of every row at least once every 64 ms. DDR5 cuts that to 32 ms. Charge leaks faster in a hot chip,
               so above 85 °C both standards cut the time in half again. This constant refreshing is why DRAM is called <em>dynamic</em> RAM.
             </>
           }
           ja={
             <>
-              リフレッシュは、間に合わなければ役に立ちません。セルの電荷が半分より下がってしまうと、リフレッシュはまちがったビットを読み、まちがったビットを満タンで書き戻します。ほとんどのセルは必要よりずっと長く電荷を保てますが、少数の弱いセルはそうではありません。リフレッシュのルールは、すべてのセルを守らなければなりません。そこで<Term def={GLOSSARY.ddr}>DDR4</Term>の規格では、すべての行を少なくとも64
+              リフレッシュは、間に合わなければ役に立ちません。セルの電荷が半分より下がってしまうと、リフレッシュはまちがったビットを読み、まちがったビットを満タンで書き戻します。ほとんどのセルは必要よりずっと長く電荷を保てますが、少数の弱いセルはそうではありません。でもリフレッシュの決まりは、いちばん弱いセルに合わせて作らなければなりません。そこで<Term def={GLOSSARY.ddr}>DDR4</Term>の規格では、すべての行を少なくとも64
               msに1回リフレッシュすると決められています。DDR5では32
               msに縮まりました。熱いチップでは電荷が速く漏れるので、85 °Cを超えると、どちらの規格でもさらに半分の時間になります。このように絶えずリフレッシュし続けることから、DRAMは
               <em>ダイナミック</em>RAM、つまり「動的な」RAMと呼ばれます。
@@ -106,7 +106,7 @@ export default function RefreshLesson() {
               An SRAM cell has no capacitor. It is a latch, like the loop in the CPU part's "How memory remembers bits"
               lesson. Here the loop is two NOT gates, each one's output wired to the other's input. The loop holds its
               bit with no refresh while the power is on. Each NOT gate is two transistors, as in the CPU part's "Logic
-              gates" lesson, so the loop uses four. Two more connect it to the bit lines, for six in all. In the diagram
+              gates" lesson, so the loop uses four. Two more connect it to the two bit lines, one for Q and one for Q̄, for six in all. In the diagram
               below, Q is the bit the cell holds. Q̄, said "Q bar", means NOT Q, the opposite value on the other side of
               the loop.
             </>
@@ -114,7 +114,7 @@ export default function RefreshLesson() {
           ja={
             <>
               CPUの中のキャッシュには、<strong>SRAM</strong>
-              （スタティックRAM）という別の種類のメモリが使われています。SRAMのセルにはコンデンサがありません。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンで見たループと同じ、ラッチの一種です。ここでは、2個のNOTゲートの出力を、それぞれもう片方の入力につないでループにしています。このループはリフレッシュなしでビットを保つので、電源が入っている間、ビットは消えません。「CPUのしくみ」の「論理ゲート」のレッスンで見たように、NOTゲートはトランジスタ2個でできているので、ループには4個使います。さらに2個がループをビット線につなぐので、全部で6個です。下の図のQは、セルが持っているビットです。Q̄（「Qバー」と読みます）はNOT Q、つまりループの反対側にある逆の値です。
+              （スタティックRAM）という別の種類のメモリが使われています。SRAMのセルにはコンデンサがありません。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンで見たループと同じ、ラッチの一種です。ここでは、2個のNOTゲートの出力を、それぞれもう片方の入力につないでループにしています。このループはリフレッシュなしでビットを保つので、電源が入っている間、ビットは消えません。「CPUのしくみ」の「論理ゲート」のレッスンで見たように、NOTゲートはトランジスタ2個でできているので、ループには4個使います。さらに2個がループを2本のビット線（Q用とQ̄用の1本ずつ）につなぐので、全部で6個です。下の図のQは、セルが持っているビットです。Q̄（「Qバー」と読みます）はNOT Q、つまりループの反対側にある逆の値です。
             </>
           }
         />
@@ -128,13 +128,13 @@ export default function RefreshLesson() {
               capacitor, so SRAM costs much more per bit. A computer keeps megabytes of fast SRAM as cache next to its
               cores, and gigabytes of cheaper DRAM as main memory. In the AMD Ryzen 5 7600 die photo from the CPU part's
               "How memory remembers bits" lesson, the striped columns between the cores are 32 MB of SRAM, used as L3 cache. Both kinds of
-              memory lose their bits soon after the power goes off.
+              memory need power. Without it, their bits fade within seconds to minutes.
             </>
           }
           ja={
             <>
               では、なぜ全部をSRAMにしないのでしょう？
-              トランジスタ6個は、トランジスタ1個とコンデンサ1個より何倍も場所をとるので、SRAMは1ビットあたりの値段がずっと高くなります。そこでコンピュータは、コアのすぐそばに速いSRAMをメガバイト単位でキャッシュとして置き、メインメモリには安いDRAMをギガバイト単位で使います。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンにあるAMD Ryzen 5 7600のダイの写真では、コアにはさまれたしま模様の列が、32 MBのSRAMでできたL3キャッシュです。どちらの種類のメモリも、電源が切れるとまもなくビットを失います。
+              トランジスタ6個は、トランジスタ1個とコンデンサ1個より何倍も場所をとるので、SRAMは1ビットあたりの値段がずっと高くなります。そこでコンピュータは、コアのすぐそばに速いSRAMをメガバイト単位でキャッシュとして置き、メインメモリには安いDRAMをギガバイト単位で使います。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンにあるAMD Ryzen 5 7600のダイの写真では、コアにはさまれたしま模様の列が、32 MBのSRAMでできたL3キャッシュです。どちらの種類のメモリも、電源がなければ、数秒から数分のうちにビットを失います。
             </>
           }
         />

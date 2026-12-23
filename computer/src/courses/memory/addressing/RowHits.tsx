@@ -52,8 +52,8 @@ function caption(run: Run, ns: number): Bi {
     const n = run.done.length;
     if (n === 0)
       return {
-        en: "No row in the bank is open. Click a row to read from it, or run one of the lists below.",
-        ja: "バンクの行はどれも閉じています。行をクリックして読み出すか、下のリストを実行しましょう。",
+        en: "No row in the bank is open. Click a row to read from it, or press one of the first two buttons.",
+        ja: "バンクの行はどれも閉じています。行をクリックして読み出すか、最初の2つのボタンのどちらかを押しましょう。",
       };
     const count = (k: AccessKind) => run.done.filter((a) => a.kind === k).length;
     return {
@@ -274,8 +274,8 @@ export function RowHits() {
     <Stage
       title={{ en: "Row hit or row miss", ja: "行ヒットか、行ミスか" }}
       hint={{
-        en: "Run both lists and compare the totals. Then click rows yourself and try to get only hits.",
-        ja: "2つのリストを両方実行して、合計の時間を比べましょう。次は自分で行をクリックして、ヒットだけを狙ってみましょう。",
+        en: "Run both lists and compare the totals. Each command takes the same time, so count how many commands each read needs. Then click rows yourself and try to get only hits.",
+        ja: "2つのリストを両方実行して、合計の時間を比べましょう。コマンド1つの時間はどれも同じなので、読み出しごとにコマンドがいくつ要るかを数えましょう。次は自分で行をクリックして、ヒットだけを狙ってみましょう。",
       }}
     >
       <div className="addressing-hits">

@@ -101,7 +101,7 @@ export default function AddressingLesson() {
         <T
           en={
             <>
-              Opening a row is the slow part. While a row stays in the row buffer, the bank can read any column of it
+              A read is quick when its row is already open. While a row stays in the row buffer, the bank can read any column of it
               without opening the row again. The memory controller controls a bank with three commands. <strong>Precharge</strong> closes the
               open row and sets the bit lines back to half voltage, ready for the next row. The row's bits were already
               written back while it was open. <strong>Activate</strong> opens a
@@ -110,7 +110,7 @@ export default function AddressingLesson() {
           }
           ja={
             <>
-              時間がかかるのは、行を開くところです。行が行バッファに入っている間は、バンクはその行のどの列でも、行を開き直さずに読めます。メモリコントローラは、3つのコマンドでバンクを制御します。
+              行がもう開いていれば、読み出しはすぐ終わります。行が行バッファに入っている間は、バンクはその行のどの列でも、行を開き直さずに読めます。メモリコントローラは、3つのコマンドでバンクを制御します。
               <strong>プリチャージ</strong>
               は、開いている行を閉じ、ビット線を半分の電圧に戻して次の行に備えます。行のビットは、開いている間にもう書き戻されています。
               <strong>アクティベート</strong>は行を開き、行バッファに写します。<strong>リード</strong>
@@ -127,7 +127,8 @@ export default function AddressingLesson() {
               row is closed, the row buffer is empty, so the bank needs Activate and then Read. If a different row is open, that is a{" "}
               <strong>row miss</strong>, and the bank needs all three. A row hit is not the cache hit from the CPU part. It
               happens inside the DRAM chip, after the CPU's caches have already missed. On a common DDR4 stick, each command takes about
-              14 nanoseconds, written 14 ns. So a miss takes about three times as long as a hit.
+              14 nanoseconds, written 14 ns. So no single command is the slow one. A miss is slow because it needs two
+              extra commands, Precharge and Activate, before the Read. It takes about three times as long as a hit.
             </>
           }
           ja={
@@ -135,7 +136,7 @@ export default function AddressingLesson() {
               ほしい行がもう開いていれば<strong>行ヒット</strong>
               で、リードだけで済みます。どの行も閉じていれば行バッファは空なので、アクティベートしてからリードします。別の行が開いていれば
               <strong>行ミス</strong>
-              で、3つのコマンドが全部必要です。行ヒットは、「CPUのしくみ」で見たキャッシュヒットとは別のものです。CPUのキャッシュがミスしたあとで、DRAMのチップの中で起きます。よくあるDDR4のスティックでは、コマンド1つに約14ナノ秒（14 ns）かかります。つまり、ミスはヒットのおよそ3倍の時間がかかります。
+              で、3つのコマンドが全部必要です。行ヒットは、「CPUのしくみ」で見たキャッシュヒットとは別のものです。CPUのキャッシュがミスしたあとで、DRAMのチップの中で起きます。よくあるDDR4のスティックでは、コマンド1つに約14ナノ秒（14 ns）かかります。どれか1つのコマンドだけが遅いわけではありません。ミスが遅いのは、リードの前にプリチャージとアクティベートの2つのコマンドがよけいに要るからです。ミスには、ヒットのおよそ3倍の時間がかかります。
             </>
           }
         />
@@ -187,7 +188,8 @@ export default function AddressingLesson() {
               One Read returns a <strong>burst</strong> of 8 transfers. Each transfer moves 64 bits, which is 8
               bytes. That makes 64 bytes, the size of one <Term def={GLOSSARY.cacheLine}>cache line</Term>.
               DDR stands for double data rate. The bus sends data on both the rising and the falling edge of the clock.
-              A DDR4-3200 stick makes 3,200 million transfers per second. 3,200 million × 8 bytes is 25.6 GB, so the
+              On a DDR4-3200 stick, the clock ticks 1,600 million times a second. With two transfers per tick, that makes
+              3,200 million transfers per second. 3,200 million × 8 bytes is 25.6 GB, so the
               stick can deliver up to 25.6 GB every second.
             </>
           }
@@ -195,7 +197,7 @@ export default function AddressingLesson() {
             <>
               リード1回で、8回の転送がひと続きになった
               <strong>バースト</strong>
-              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックは、1秒に32億回転送します。32億 × 8バイト = 25.6 GBなので、1秒あたり最大25.6 GBを届けられます。
+              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックでは、クロックが1秒に16億回刻みます。1回刻むごとに2回転送するので、1秒に32億回の転送になります。32億 × 8バイト = 25.6 GBなので、1秒あたり最大25.6 GBを届けられます。
             </>
           }
         />

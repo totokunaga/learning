@@ -62,14 +62,16 @@ export default function StackLesson() {
           en={
             <>
               When the function returns, the CPU jumps back to the return address and SP moves back up. That is called{" "}
-              <strong>popping</strong> the frame. The frame pushed last is always the first one popped.
+              <strong>popping</strong> the frame. The frame pushed last is always the first one popped, like the top
+              plate in the photos below. But in memory the pile hangs upside down. The newest frame is at the bottom, at
+              the lowest address, and SP points to it.
             </>
           }
           ja={
             <>
-              関数が戻ると、CPUは戻りアドレスへジャンプし、SPは上へ戻ります。これをフレームを
+              関数が戻ると、CPUは戻りアドレスへジャンプし、SPは上へ戻ります。これを、フレームの
               <strong>ポップ</strong>
-              すると言います。最後にプッシュしたフレームが、いつも最初にポップされます。
+              と呼びます。下の写真のいちばん上の皿と同じように、最後にプッシュしたフレームが、いつも最初にポップされます。ただし、メモリの中では、この山は上下さかさまです。いちばん新しいフレームが、いちばん下の小さいアドレスにあり、SPがそこを指しています。
             </>
           }
         />
@@ -105,7 +107,8 @@ export default function StackLesson() {
               A function can call itself. That is called <strong>recursion</strong>. Each call gets its own frame, so
               each one has its own <code>n</code>. <code>fact(4)</code> calls <code>fact(3)</code>, which calls{" "}
               <code>fact(2)</code>, down to <code>fact(1)</code>. <code>fact(1)</code> returns 1 without calling
-              anything. That line is the <strong>base case</strong>. Then the frames pop from the bottom up, and each
+              anything, because of the line <code>if (n &lt;= 1) return 1;</code>. That line is the{" "}
+              <strong>base case</strong>. Then the frames pop from the bottom up, and each
               one multiplies and returns: 1, 2, 6, 24.
             </>
           }
@@ -115,8 +118,8 @@ export default function StackLesson() {
               と言います。呼び出しごとにフレームができるので、それぞれが自分専用の <code>n</code> を持ちます。
               <code>fact(4)</code> が <code>fact(3)</code> を呼び、<code>fact(3)</code> が <code>fact(2)</code>{" "}
               を呼び、と続いて <code>fact(1)</code> まで来ます。<code>fact(1)</code>{" "}
-              は何も呼ばずに1を返します。この行を<strong>終了条件</strong>
-              と呼びます。そのあと、フレームは下から順にポップされ、それぞれがかけ算をして値を返します。1、2、6、24です。
+              は、<code>if (n &lt;= 1) return 1;</code> という行があるので、何も呼ばずに1を返します。この行を
+              <strong>終了条件</strong>と呼びます。そのあと、フレームは下から順にポップされ、それぞれがかけ算をして値を返します。1、2、6、24です。
             </>
           }
         />

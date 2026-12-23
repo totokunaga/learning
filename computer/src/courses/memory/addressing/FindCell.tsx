@@ -73,8 +73,8 @@ export function FindCell() {
     <Stage
       title={{ en: "Find a cell", ja: "セルを探す" }}
       hint={{
-        en: "Flip the address bits or click any cell, then press Read and watch the chip find it. Drag to turn the chip. This toy chip is not to scale.",
-        ja: "アドレスのビットを切り替えるか、好きなセルをクリックしましょう。次に「読み出す」を押して、チップがそのセルを探すようすを見ましょう。ドラッグすると向きを変えられます。このおもちゃのチップは、実際の比率ではありません。",
+        en: "A6 to A0 are the address bits. Flip them or click any cell, then press Read and watch the chip find it. Drag to turn the chip. This toy chip is not to scale.",
+        ja: "A6〜A0はアドレスの各ビットです。ビットを切り替えるか、好きなセルをクリックしましょう。次に「読み出す」を押して、チップがそのセルを探すようすを見ましょう。ドラッグすると向きを変えられます。このおもちゃのチップは、実際の比率ではありません。",
       }}
     >
       <Scene3D

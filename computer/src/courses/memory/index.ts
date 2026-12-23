@@ -49,7 +49,7 @@ export const lessons: readonly Lesson[] = [
         { en: "A tiny magnet that points up or down", ja: "上か下を向く小さな磁石" },
         { en: "Electric charge stored in a tiny capacitor", ja: "小さなコンデンサにためた電荷" },
         { en: "A loop of gates whose output goes back into its input", ja: "出力を入力に戻すゲートのループ" },
-        { en: "A hole burned into the silicon", ja: "シリコンに焼きつけた穴" },
+        { en: "A tiny fuse that is burned out to store a 0", ja: "0を記憶するために焼き切る小さなヒューズ" },
       ],
       answer: 1,
       explanation: {
@@ -94,10 +94,10 @@ export const lessons: readonly Lesson[] = [
         ja: "すでに開いている行から読むほうが、新しい行から読むより速いのはなぜでしょう？",
       },
       choices: [
-        { en: "Open rows are stored in the CPU", ja: "開いている行はCPUの中にあるから" },
+        { en: "An open row sits closer to the memory controller", ja: "開いている行は、メモリコントローラに近い場所にあるから" },
         { en: "The row is already copied into the row buffer, so only the column step is left", ja: "その行はもう行バッファに写されているので、残りは列を選ぶ手順だけだから" },
         { en: "The open row's cells still have full charge, so they read faster", ja: "開いている行のセルは電荷が満タンなので速く読めるから" },
-        { en: "The bus is wider for open rows", ja: "開いている行ではバスが太くなるから" },
+        { en: "The CPU's cache already holds that row", ja: "その行は、もうCPUのキャッシュに入っているから" },
       ],
       answer: 1,
       explanation: {
@@ -193,12 +193,12 @@ export const lessons: readonly Lesson[] = [
         { en: "They move to the heap", ja: "ヒープに移される" },
         { en: "They are copied into the caller's frame", ja: "呼んだ側のフレームに写される" },
         { en: "Its stack frame is popped, and the next call reuses that space", ja: "スタックフレームが取り除かれ、次に呼ばれた関数がその場所を使い回す" },
-        { en: "They stay until the program ends", ja: "プログラムが終わるまで残る" },
+        { en: "They stay reserved for that function until the program ends", ja: "プログラムが終わるまで、その関数のために確保されたまま残る" },
       ],
       answer: 2,
       explanation: {
-        en: "Returning moves the stack pointer back to where it was before the call. The old bytes are still in RAM, but the next function call writes its own frame over them.",
-        ja: "関数が戻ると、スタックポインタは呼び出す前の位置に戻ります。古いバイトはまだRAMに残っていますが、次に呼ばれた関数が、その上に自分のフレームを書き込みます。",
+        en: "Returning moves the stack pointer back to where it was before the call. The old bytes are still in RAM for a while, but the space no longer belongs to the function. The next function call writes its own frame over them.",
+        ja: "関数が戻ると、スタックポインタは呼び出す前の位置に戻ります。古いバイトはしばらくRAMに残りますが、その場所はもうその関数のものではありません。次に呼ばれた関数が、その上に自分のフレームを書き込みます。",
       },
     },
   },

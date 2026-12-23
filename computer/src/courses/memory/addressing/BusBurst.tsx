@@ -81,7 +81,7 @@ export function BusBurst() {
 
   return (
     <Stage
-      title={{ en: "Across the bus", ja: "バスを渡る" }}
+      title={{ en: "Send one read", ja: "読み出しを1回送ろう" }}
       hint={{
         en: "Press Send a read to watch one whole read, or press Step to go one step at a time.",
         ja: "「読み出しを送る」で読み出しを最後まで見られます。「1ステップ」で1つずつ進めることもできます。",

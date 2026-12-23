@@ -49,8 +49,8 @@ export function WriteNumber() {
     <Stage
       title={{ en: "Write a number", ja: "数を書き込む" }}
       hint={{
-        en: "An unsigned int is an int with no minus sign, so its 4 bytes hold 0 to 4294967295. Type a number, or press +1 until a byte goes from 0xFF to 0x00, and watch the next byte go up by one. That is a carry, like 99 + 1. Then switch the byte order and watch the bytes swap places.",
-        ja: "unsigned int は、マイナスのない int です。4バイトで0から4294967295までの数が入ります。数を入力するか、バイトが0xFFから0x00になるまで+1を押して、となりのバイトが1増えるのを見ましょう。99 + 1 のような繰り上がりです。次にバイトの順番を切り替えて、バイトが入れかわるようすを見ましょう。",
+        en: "Press +1 until a byte rolls from 0xFF to 0x00 and the next byte goes up, like the carry in 99 + 1. Then switch the byte order.",
+        ja: "バイトが0xFFから0x00に戻り、となりのバイトが1増えるまで+1を押しましょう。99 + 1 の繰り上がりと同じです。次にバイトの順番を切り替えましょう。",
       }}
     >
       <div className="bytes-number">
