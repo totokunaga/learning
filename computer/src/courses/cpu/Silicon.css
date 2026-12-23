@@ -32,3 +32,17 @@
 .si-notes span, .si-effects span { display: inline-block; width: 1.5em; text-indent: 0; font-weight: 800; }
 .si-notes .pro span, .si-effects .pro span { color: var(--good); }
 .si-notes .con span, .si-effects .con span { color: var(--bad); }
+.si-3d-electron { color: var(--electron); }
+.si-3d-warn { color: var(--warn); }
+.si-3d-bad { color: var(--bad); font-size: 1rem; }
+.si-3d-good { color: var(--good); font-size: 1rem; }
+.si-fab-big { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+.si-fab-note { font-weight: 400; color: var(--muted); }
+.si-fab-tested { color: var(--good); font-size: 1rem; }
+.si-fab-transistors { color: var(--electron); }
+.si-fab-insulation { color: var(--accent-2); }
+.si-fab-copper { color: #d08b4f; }
+.si-3d-layer { color: var(--accent-2); }
+.si-zoom-readout { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; font-family: var(--mono); font-size: .88rem; color: var(--muted); }
+.si-zoom-readout strong { color: var(--text); }
+.si-zoom-name i { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .4em; vertical-align: -.02em; }

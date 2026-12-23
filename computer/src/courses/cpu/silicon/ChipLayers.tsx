@@ -1,206 +1,9 @@
 import { useEffect, useState } from "react";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
-import { T, useT, type Bi } from "../../../i18n";
-
-type Level = { readonly y: number; readonly h: number; readonly w: number; readonly pitch: number; readonly start: number };
-type Text = { readonly name: Bi; readonly material: Bi; readonly why: Bi };
-type Shape =
-  | { readonly kind: "transistors" }
-  | { readonly kind: "contacts" }
-  | { readonly kind: "insulation" }
-  | { readonly kind: "wires"; readonly levels: readonly Level[] };
-type Layer = Text & Shape;
-
-const LAYERS: readonly Layer[] = [
-  {
-    kind: "transistors",
-    name: { en: "Transistors", ja: "トランジスタ" },
-    material: {
-      en: "Doped silicon. Each gate sits on a thin insulating layer.",
-      ja: "ドーピングしたシリコンです。それぞれのゲートは、薄い絶縁膜の上にのっています。",
-    },
-    why: {
-      en: "These are the switches. Every logic gate, adder, and register later in this course is built from them. Lesson 2 shows how one switches.",
-      ja: "これがスイッチです。このコースのあとで出てくる論理ゲート、加算器、レジスタは、すべてこれで作られています。スイッチの切りかわり方はレッスン2で学びます。",
-    },
-  },
-  {
-    kind: "contacts",
-    name: { en: "Contacts", ja: "コンタクト" },
-    material: { en: "Tungsten", ja: "タングステン" },
-    why: {
-      en: "These short vertical plugs connect each transistor to the first layer of wires. Tungsten fills narrow holes without leaving gaps, and it keeps copper away from the silicon. Copper atoms that reach the silicon would ruin the transistors.",
-      ja: "トランジスタと1層目の配線をつなぐ、短い縦の柱です。タングステンは、細い穴をすき間なく埋められます。また、銅をシリコンから遠ざけておけます。銅の原子がシリコンに入りこむと、トランジスタがだめになってしまうからです。",
-    },
-  },
-  {
-    kind: "wires",
-    name: { en: "Thin bottom wires", ja: "下の層の細い配線" },
-    material: {
-      en: "Copper, wrapped in a thin barrier that keeps copper atoms from leaving the wire",
-      ja: "銅です。銅の原子が配線の外へ出ていかないように、薄いバリア膜で包まれています。",
-    },
-    why: {
-      en: "These connect neighboring transistors into logic gates. They are the narrowest wires on the chip. On the newest chips they are less than 20 nanometers wide.",
-      ja: "隣り合うトランジスタをつないで、論理ゲートを作ります。チップの中でいちばん細い配線で、最新のチップでは幅が20ナノメートルもありません。",
-    },
-    levels: [
-      { y: 282, h: 14, w: 20, pitch: 38, start: 40 },
-      { y: 254, h: 14, w: 20, pitch: 38, start: 40 },
-      { y: 226, h: 14, w: 20, pitch: 38, start: 40 },
-    ],
-  },
-  {
-    kind: "wires",
-    name: { en: "Middle wires", ja: "中間の層の配線" },
-    material: { en: "Copper", ja: "銅" },
-    why: {
-      en: "These wider wires connect circuits in one region of the chip, such as an adder to a register. Small copper posts called vias link each layer to the next.",
-      ja: "チップの同じ区域にある回路どうし、たとえば加算器とレジスタをつなぐ、もう少し太い配線です。ビアと呼ばれる小さな銅の柱が、上下の層をつないでいます。",
-    },
-    levels: [
-      { y: 178, h: 26, w: 30, pitch: 76, start: 78 },
-      { y: 136, h: 26, w: 30, pitch: 76, start: 78 },
-    ],
-  },
-  {
-    kind: "wires",
-    name: { en: "Thick top wires", ja: "上の層の太い配線" },
-    material: {
-      en: "Copper, much wider and thicker than the bottom wires",
-      ja: "銅です。下の層の配線よりずっと太く、厚くなっています。",
-    },
-    why: {
-      en: "These long wires carry power, the clock signal, and data across the whole chip. A thicker wire has less resistance, so a signal can travel far without slowing down much.",
-      ja: "電力、クロック信号、データを、チップ全体に運ぶ長い配線です。太い配線ほど抵抗が小さいので、信号は遠くまで、あまり遅くならずに届きます。",
-    },
-    levels: [
-      { y: 76, h: 40, w: 56, pitch: 152, start: 78 },
-      { y: 22, h: 42, w: 100, pitch: 190, start: 116 },
-    ],
-  },
-  {
-    kind: "insulation",
-    name: { en: "Insulation", ja: "絶縁膜" },
-    material: {
-      en: "Silicon dioxide (SiO₂) and newer low-k materials",
-      ja: "二酸化ケイ素（SiO₂）と、新しいlow-k材料",
-    },
-    why: {
-      en: "It fills every gap around the wires and between the transistors, so each signal stays on its own wire. It also holds the wires in place. Low-k materials let a wire disturb its neighbor less, so signals switch faster.",
-      ja: "配線のまわりやトランジスタの間のすき間を、すべて埋めています。そのおかげで、信号はそれぞれ自分の配線だけを通ります。配線を支えて動かないようにする役目もあります。low-k材料を使うと、配線が隣の配線に与える影響が小さくなり、信号が速く切りかわります。",
-    },
-  },
-];
-
-type Metal = "copper" | "aluminum";
-const METALS: Record<Metal, { name: Bi; resistivity: number; color: string }> = {
-  copper: { name: { en: "Copper", ja: "銅" }, resistivity: 1.7, color: "#d08b4f" },
-  aluminum: { name: { en: "Aluminum", ja: "アルミニウム" }, resistivity: 2.7, color: "#c3c9d2" },
-};
-const COPPER_CROSS_SECONDS = 1.4;
-const PAUSE_SECONDS = 0.9;
-const crossSeconds = (metal: Metal) => (COPPER_CROSS_SECONDS * METALS[metal].resistivity) / METALS.copper.resistivity;
-
-const LEFT = 16;
-const RIGHT = 624;
-const SILICON_TOP = 334;
-const INSULATION_COLOR = "var(--accent-2)";
-const TUNGSTEN = "#9ca3af";
-const SILICON = "#8b9dc3";
-
-const wireXs = (lv: Level) =>
-  Array.from({ length: Math.floor((RIGHT - lv.start) / lv.pitch) + 1 }, (_, k) => lv.start + k * lv.pitch).filter(
-    (x) => x + lv.w / 2 <= RIGHT - 4,
-  );
-
-const ALL_LEVELS = LAYERS.flatMap((layer) => (layer.kind === "wires" ? layer.levels : []));
-
-type Via = { x: number; y: number; w: number; h: number };
-function viasBelow(upper: Level, j: number): readonly Via[] {
-  const lower = ALL_LEVELS[j - 1];
-  if (!lower) return [];
-  return wireXs(upper).flatMap((xu, k) => {
-    if ((k + j) % 3 !== 0) return [];
-    return wireXs(lower).flatMap((xl) => {
-      const from = Math.max(xu - upper.w / 2, xl - lower.w / 2);
-      const to = Math.min(xu + upper.w / 2, xl + lower.w / 2);
-      if (to - from < 12) return [];
-      const w = Math.min(upper.w, lower.w) * 0.45;
-      return [{ x: (from + to) / 2 - w / 2, y: upper.y + upper.h, w, h: lower.y - upper.y - upper.h }];
-    });
-  });
-}
-const VIAS = new Map(ALL_LEVELS.map((lv, j) => [lv, viasBelow(lv, j)]));
-
-const CONTACT_XS = wireXs(ALL_LEVELS[0]!);
-const TRANSISTORS = Array.from({ length: CONTACT_XS.length / 2 }, (_, i) => ({ source: CONTACT_XS[2 * i]!, drain: CONTACT_XS[2 * i + 1]! }));
-const TRENCHES = TRANSISTORS.slice(1).map((tr, i) => (TRANSISTORS[i]!.drain + tr.source) / 2);
-
-const SHORT = { a: 268, b: 306 } as const;
-const SHORT_SHIFT = (SHORT.b - SHORT.a - ALL_LEVELS[0]!.w) / 2;
-
-function Transistors() {
-  return (
-    <g>
-      <rect x={LEFT} y={SILICON_TOP} width={RIGHT - LEFT} height={58} fill={SILICON} />
-      {TRANSISTORS.map(({ source, drain }) => {
-        const gate = (source + drain) / 2;
-        return (
-          <g key={source}>
-            <rect x={source - 13} y={SILICON_TOP} width={26} height={14} rx={4} fill="var(--electron)" opacity={0.85} />
-            <rect x={drain - 13} y={SILICON_TOP} width={26} height={14} rx={4} fill="var(--electron)" opacity={0.85} />
-            <rect x={gate - 9} y={SILICON_TOP - 3} width={18} height={3} fill={INSULATION_COLOR} />
-            <rect x={gate - 8} y={SILICON_TOP - 16} width={16} height={13} rx={2} fill="#e2e8f0" />
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
-function Contacts() {
-  const top = ALL_LEVELS[0]!.y + ALL_LEVELS[0]!.h;
-  return (
-    <g fill={TUNGSTEN}>
-      {CONTACT_XS.map((x) => (
-        <rect key={x} x={x - 4} y={top} width={8} height={SILICON_TOP - top} />
-      ))}
-    </g>
-  );
-}
-
-function Wires({ levels, color, shorted }: { levels: readonly Level[]; color: string; shorted: boolean }) {
-  return (
-    <g fill={color} style={{ transition: "fill .4s" }}>
-      {levels.map((lv) => (
-        <g key={lv.y}>
-          {VIAS.get(lv)!.map((v) => (
-            <rect key={v.x} x={v.x} y={v.y} width={v.w} height={v.h} />
-          ))}
-          {wireXs(lv).map((x) => {
-            const role = lv === ALL_LEVELS[0] ? (x === SHORT.a ? "a" : x === SHORT.b ? "b" : null) : null;
-            const shift = shorted && role ? (role === "a" ? SHORT_SHIFT : -SHORT_SHIFT) : 0;
-            const outline = role === "a" ? "var(--accent)" : role === "b" ? (shorted ? "var(--bad)" : "var(--text)") : "none";
-            return (
-              <g key={x} stroke={outline} strokeWidth={2.5}>
-                <motion.rect
-                  y={lv.y}
-                  width={lv.w}
-                  height={lv.h}
-                  rx={2}
-                  initial={false}
-                  animate={{ x: x - lv.w / 2 + shift }}
-                  transition={{ type: "spring", stiffness: 140, damping: 16 }}
-                />
-              </g>
-            );
-          })}
-        </g>
-      ))}
-    </g>
-  );
-}
+import { Scene3D } from "../../../components/Scene3D";
+import { T, useT } from "../../../i18n";
+import { CHIP_VIEW, buildChipLayers } from "./chipLayersScene";
+import { LAYERS, METALS, PAUSE_SECONDS, crossSeconds, type Metal } from "./chipStack";
 
 const STRIP = { x0: 64, x1: 584, a: 44, b: 78, h: 14, pulse: 56 } as const;
 const MEET_X = (STRIP.x0 + STRIP.x1) / 2;
@@ -303,21 +106,12 @@ function SignalStrip({ metal, shorted }: { metal: Metal; shorted: boolean }) {
   );
 }
 
-const INSULATION = LAYERS.findIndex((layer) => layer.kind === "insulation");
-
 export function ChipLayers() {
   const t = useT();
   const [selected, setSelected] = useState(0);
   const [insulated, setInsulated] = useState(true);
   const [metal, setMetal] = useState<Metal>("copper");
   const layer = LAYERS[selected]!;
-  const color = METALS[metal].color;
-
-  const pick = (i: number) => ({
-    onClick: () => setSelected(i),
-    opacity: i === selected ? 1 : 0.45,
-    style: { cursor: "pointer", transition: "opacity .25s" },
-  });
 
   return (
     <>
@@ -328,34 +122,22 @@ export function ChipLayers() {
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 640 400" width="100%" role="img" aria-label={t({ en: `Cross-section of a chip, ${layer.name.en} selected`, ja: `チップの断面図。「${layer.name.ja}」を選択中` })}>
-        <g {...pick(INSULATION)}>
-          <motion.rect x={LEFT} y={14} width={RIGHT - LEFT} height={SILICON_TOP - 14} rx={6} fill={INSULATION_COLOR} initial={false} animate={{ opacity: insulated ? 0.28 : 0 }} />
-        </g>
-        {LAYERS.map((l, i) => {
-          if (l.kind === "insulation") return null;
-          return (
-            <g key={l.name.en} {...pick(i)}>
-              {l.kind === "transistors" ? <Transistors /> : l.kind === "contacts" ? <Contacts /> : <Wires levels={l.levels} color={color} shorted={!insulated} />}
-            </g>
-          );
-        })}
-        <g {...pick(INSULATION)}>
-          <g fill={INSULATION_COLOR} opacity={insulated ? 1 : 0} style={{ transition: "opacity .4s" }}>
-            {TRENCHES.map((x) => (
-              <rect key={x} x={x - 6} y={SILICON_TOP} width={12} height={24} />
-            ))}
-          </g>
-        </g>
-        {!insulated && (
-          <g fill="var(--warn)">
-            <circle cx={(SHORT.a + SHORT.b) / 2} cy={ALL_LEVELS[0]!.y + ALL_LEVELS[0]!.h / 2} r={7} opacity={0.9} />
-          </g>
-        )}
-        <text x={RIGHT - 8} y={388} textAnchor="end" fontSize={15} fill="#0b1020" opacity={0.75}>
-          <T en="not to scale" ja="実際の比率とは違います" />
-        </text>
-      </svg>
+      <Scene3D
+        build={buildChipLayers}
+        state={{ selected: layer.id, insulated, metal }}
+        view={CHIP_VIEW}
+        aspect={16 / 10}
+        title={{
+          en: `3D cross-section of a chip, ${layer.name.en} selected${insulated ? "" : ", insulation removed"}, ${METALS[metal].name.en.toLowerCase()} wires`,
+          ja: `チップの3D断面図。「${layer.name.ja}」を選択中${insulated ? "" : "、絶縁膜なし"}、${METALS[metal].name.ja}の配線`,
+        }}
+        labels={{
+          [layer.id]: <span className="si-3d-layer">{t(layer.name)}</span>,
+          a: "A",
+          b: <span className={insulated ? undefined : "si-3d-bad"}>B</span>,
+        }}
+        onPick={(id) => id && setSelected(LAYERS.findIndex((l) => l.id === id))}
+      />
       <SignalStrip metal={metal} shorted={!insulated} />
       <div className="controls">
         <button type="button" className={insulated ? "btn" : "btn primary"} onClick={() => setInsulated((v) => !v)} aria-pressed={!insulated}>

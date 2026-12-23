@@ -1,13 +1,16 @@
 import { useState } from "react";
-import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
+import { Scene3D } from "../../../components/Scene3D";
 import { useTicker } from "../../../components/ui";
 import { T, useT, type Bi } from "../../../i18n";
+import { DOPING_VIEW, buildDoping, type Dopant } from "./dopingScene";
+import { START_HOLES, hop } from "./lattice";
+import { useReducedMotionLive } from "./reducedMotion";
 
 type Doping = "pure" | "n" | "p";
 
 type DopingInfo = {
   label: Bi;
-  dopant: { symbol: string; color: string } | null;
+  dopant: Dopant | null;
   carrier: "electron" | "hole" | null;
   caption: { off: Bi; on: Bi };
 };
@@ -30,7 +33,7 @@ const DOPINGS: Record<Doping, DopingInfo> = {
   },
   n: {
     label: { en: "n-type (add phosphorus)", ja: "n型（リンを加える）" },
-    dopant: { symbol: "P", color: "var(--electron)" },
+    dopant: { symbol: "P", color: "electron" },
     carrier: "electron",
     caption: {
       off: {
@@ -45,7 +48,7 @@ const DOPINGS: Record<Doping, DopingInfo> = {
   },
   p: {
     label: { en: "p-type (add boron)", ja: "p型（ホウ素を加える）" },
-    dopant: { symbol: "B", color: "var(--warn)" },
+    dopant: { symbol: "B", color: "warn" },
     carrier: "hole",
     caption: {
       off: {
@@ -61,165 +64,15 @@ const DOPINGS: Record<Doping, DopingInfo> = {
 };
 const MODES: readonly Doping[] = ["pure", "n", "p"];
 
-const COLS = 8;
-const ROWS = 3;
-const S = 70;
-const OX = 75;
-const OY = 55;
-const ax = (c: number) => OX + c * S;
-const ay = (r: number) => OY + r * S;
-const SITES = [
-  { c: 1, r: 0 },
-  { c: 4, r: 1 },
-  { c: 6, r: 2 },
-] as const;
-const isSite = (c: number, r: number) => SITES.some((s) => s.c === c && s.r === r);
-const hMid = (b: number) => OX + (b - 0.5) * S;
-const vMid = (b: number) => OY + (b - 0.5) * S;
-const slotX = (b: number) => hMid(b) + 6;
-const BONDED = "var(--electron)";
-
-type Hole = { r: number; b: number; from: number | null; hop: number };
-
-const START_HOLES: readonly Hole[] = SITES.map((s) => ({ r: s.r, b: s.c + 1, from: null, hop: 0 }));
-
-function hop(holes: readonly Hole[], battery: boolean): readonly Hole[] {
-  return holes.map((h) => {
-    const dir = battery ? -1 : Math.random() < 0.5 ? -1 : 1;
-    const next = h.b + dir;
-    const b = next < 1 ? COLS - 1 : next > COLS - 1 ? 1 : next;
-    return { r: h.r, b, from: Math.abs(b - h.b) > 1 ? null : h.b, hop: h.hop + 1 };
-  });
-}
-
-const H_BONDS = Array.from({ length: ROWS }, (_, r) => Array.from({ length: COLS + 1 }, (_, b) => ({ r, b }))).flat();
-const V_BONDS = Array.from({ length: COLS }, (_, c) => Array.from({ length: ROWS + 1 }, (_, b) => ({ c, b }))).flat();
-const ATOMS = Array.from({ length: ROWS }, (_, r) => Array.from({ length: COLS }, (_, c) => ({ r, c }))).flat();
-
-function Lattice({ dopant, holes }: { dopant: DopingInfo["dopant"]; holes: readonly Hole[] }) {
-  return (
-    <g>
-      {H_BONDS.map(({ r, b }) => (
-        <line key={`h${r}-${b}`} x1={hMid(b) - S / 2} x2={hMid(b) + S / 2} y1={ay(r)} y2={ay(r)} stroke="var(--line)" strokeWidth={8} strokeLinecap="round" />
-      ))}
-      {V_BONDS.map(({ c, b }) => (
-        <line key={`v${c}-${b}`} x1={ax(c)} x2={ax(c)} y1={vMid(b) - S / 2} y2={vMid(b) + S / 2} stroke="var(--line)" strokeWidth={8} strokeLinecap="round" />
-      ))}
-      {V_BONDS.map(({ c, b }) => (
-        <g key={`ve${c}-${b}`} fill={BONDED} opacity={0.6}>
-          <circle cx={ax(c)} cy={vMid(b) - 6} r={4} />
-          <circle cx={ax(c)} cy={vMid(b) + 6} r={4} />
-        </g>
-      ))}
-      {H_BONDS.map(({ r, b }) => {
-        const empty = holes.some((h) => h.r === r && h.b === b);
-        return (
-          <g key={`he${r}-${b}`} fill={BONDED} opacity={0.6}>
-            <circle cx={hMid(b) - 6} cy={ay(r)} r={4} />
-            <motion.circle
-              cx={slotX(b)}
-              cy={ay(r)}
-              r={4}
-              initial={false}
-              animate={{ opacity: empty ? 0 : 1 }}
-              transition={{ duration: 0, delay: empty ? 0 : 0.3 }}
-            />
-          </g>
-        );
-      })}
-      {ATOMS.map(({ r, c }) => {
-        const special = dopant && isSite(c, r);
-        return (
-          <g key={`a${r}-${c}`}>
-            <circle cx={ax(c)} cy={ay(r)} r={19} fill={special ? dopant.color : "#8b9dc3"} style={{ transition: "fill .3s" }} />
-            <text x={ax(c)} y={ay(r)} dy="0.35em" textAnchor="middle" fontSize={14} fontWeight={700} fill="#0b1020">
-              {special ? dopant.symbol : "Si"}
-            </text>
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
-const DRIFT = 60;
-
-function FreeElectron({ x0, y0, seed, battery }: { x0: number; y0: number; seed: number; battery: boolean }) {
-  const x = useMotionValue(x0);
-  const y = useMotionValue(y0);
-  const reduce = useReducedMotion();
-  useAnimationFrame((time, delta) => {
-    if (reduce) return;
-    const dt = Math.min(delta, 50) / 1000;
-    const t = time / 1000;
-    let next = x.get() + ((battery ? DRIFT : 0) + 50 * Math.sin(t * 0.8 + seed)) * dt;
-    if (next > 612) next -= 584;
-    if (next < 28) next += 584;
-    x.set(next);
-    y.set(y0 + 10 * Math.sin(t * 2.1 + seed * 3));
-  });
-  return <motion.circle cx={x} cy={y} r={6.5} fill="var(--electron)" filter="url(#si-glow)" />;
-}
-
-function Holes({ holes }: { holes: readonly Hole[] }) {
-  return (
-    <g>
-      {holes.map((h) => (
-        <g key={h.r}>
-          {h.from !== null && (
-            <motion.circle
-              key={h.hop}
-              cy={ay(h.r)}
-              r={4}
-              fill={BONDED}
-              initial={{ cx: slotX(h.b), opacity: 1 }}
-              animate={{ cx: slotX(h.from), opacity: [1, 1, 0] }}
-              transition={{ duration: 0.34, ease: "easeInOut", times: [0, 0.88, 1] }}
-            />
-          )}
-          <motion.circle
-            cy={ay(h.r)}
-            r={6.5}
-            fill="var(--panel)"
-            stroke="var(--warn)"
-            strokeWidth={2.5}
-            filter="url(#si-glow)"
-            initial={false}
-            animate={{ cx: slotX(h.b) }}
-            transition={h.from === null ? { duration: 0 } : { duration: 0.3, ease: "easeInOut" }}
-          />
-        </g>
-      ))}
-    </g>
-  );
-}
-
-function Battery({ on }: { on: boolean }) {
-  return (
-    <g opacity={on ? 1 : 0.3} style={{ transition: "opacity .3s" }}>
-      <rect x={4} y={18} width={10} height={214} rx={3} fill="var(--bad)" />
-      <rect x={626} y={18} width={10} height={214} rx={3} fill="var(--good)" />
-      <text x={9} y={254} textAnchor="middle" fontSize={20} fontWeight={800} fill="var(--bad)">
-        −
-      </text>
-      <text x={631} y={254} textAnchor="middle" fontSize={20} fontWeight={800} fill="var(--good)">
-        +
-      </text>
-      <path d="M9 260 V276 H310 M330 276 H631 V260" stroke="var(--muted)" strokeWidth={2} fill="none" />
-      <line x1={312} x2={312} y1={270} y2={282} stroke="var(--muted)" strokeWidth={3} />
-      <line x1={328} x2={328} y1={264} y2={288} stroke="var(--muted)" strokeWidth={3} />
-    </g>
-  );
-}
-
 export function Doping() {
   const t = useT();
   const [mode, setMode] = useState<Doping>("pure");
   const [battery, setBattery] = useState(false);
   const [holes, setHoles] = useState(START_HOLES);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionLive();
   const info = DOPINGS[mode];
   const shownHoles = info.carrier === "hole" ? holes : [];
+  const symbol = info.dopant && <span className={`si-3d-${info.dopant.color}`}>{info.dopant.symbol}</span>;
 
   useTicker(info.carrier === "hole" && !reduce, battery ? 650 : 1100, () => setHoles((hs) => hop(hs, battery)));
 
@@ -237,24 +90,23 @@ export function Doping() {
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 640 292" width="100%" role="img" aria-label={t({ en: `${info.label.en} crystal lattice`, ja: `${info.label.ja}の結晶格子` })}>
-        <defs>
-          <filter id="si-glow" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-        <Battery on={battery} />
-        <Lattice dopant={info.dopant} holes={shownHoles} />
-        {info.carrier === "electron" &&
-          SITES.map((s, i) => (
-            <FreeElectron key={i} x0={ax(s.c) + S / 2} y0={s.r < ROWS - 1 ? ay(s.r) + S / 2 : ay(s.r) - S / 2} seed={i * 2.1} battery={battery} />
-          ))}
-        <Holes holes={shownHoles} />
-      </svg>
+      <Scene3D
+        build={buildDoping}
+        state={{ dopant: info.dopant, carrier: info.carrier, battery, holes: shownHoles }}
+        view={DOPING_VIEW}
+        title={{
+          en: `3D model of a ${info.label.en} crystal lattice, battery ${battery ? "connected" : "disconnected"}`,
+          ja: `${info.label.ja}の結晶格子の3Dモデル、電池は${battery ? "つないだ状態" : "外した状態"}`,
+        }}
+        labels={{
+          si: "Si",
+          dopant0: symbol,
+          dopant1: symbol,
+          dopant2: symbol,
+          minus: <span className="si-3d-bad">−</span>,
+          plus: <span className="si-3d-good">+</span>,
+        }}
+      />
       <div className="si-legend" aria-hidden>
         <span>
           <i className="si-dot" /> <T en="electron in a bond" ja="結合している電子" />

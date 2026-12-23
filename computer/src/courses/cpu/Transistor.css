@@ -15,3 +15,4 @@
 .tr-caption { min-height: 3.4em; margin: 12px 0 0; }
 .tr-3d-electron { color: var(--electron); }
 .tr-3d-hole { color: var(--warn); }
+.tr-3d-supply { color: var(--accent); }

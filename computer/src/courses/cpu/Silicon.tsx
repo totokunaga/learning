@@ -202,8 +202,8 @@ export default function SiliconLesson() {
       <Stage
         title={{ en: "From beach to chip in 7 steps", ja: "海辺の砂からチップまで、7つのステップ" }}
         hint={{
-          en: "Click a step, or press Next step to walk through the factory.",
-          ja: "ステップをクリックするか、「次のステップ」を押して工場を順に見て回りましょう。",
+          en: "Click a step, or press Next step to walk through the factory. Drag a model to turn it. The models are not to scale.",
+          ja: "ステップをクリックするか、「次のステップ」を押して工場を順に見て回りましょう。模型はドラッグすると回せます。大きさの比率は実物とは違います。",
         }}
       >
         <Fabrication />
@@ -302,8 +302,8 @@ export default function SiliconLesson() {
       <Stage
         title={{ en: "Silicon's crystal, up close", ja: "シリコンの結晶を間近で見る" }}
         hint={{
-          en: "Pick a kind of silicon, then connect the battery and watch what moves.",
-          ja: "シリコンの種類を選んでから電池をつなぎ、何が動くかを見てみましょう。",
+          en: "Pick a kind of silicon, then connect the battery and watch what moves. Drag the crystal to turn it. The atoms sit at their real spacing, but the balls are drawn small so you can see between them.",
+          ja: "シリコンの種類を選んでから電池をつなぎ、何が動くかを見てみましょう。結晶をドラッグすると、向きを変えられます。原子の間隔は実際のとおりですが、間が見えるように球は小さく描いています。",
         }}
       >
         <Doping />
@@ -415,8 +415,8 @@ export default function SiliconLesson() {
       <Stage
         title={{ en: "A slice through a chip", ja: "チップを切った断面" }}
         hint={{
-          en: "Click a layer to see what it is made of. Then remove the insulation or switch to aluminum, and watch the signal on wire A. This drawing has 7 wire layers, and real chips have more than 10.",
-          ja: "層をクリックすると、何でできているかがわかります。次に、絶縁膜を取り除いたり、アルミニウムに変えたりして、配線Aの信号を見てみましょう。この図の配線は7層ですが、本物のチップには10層以上あります。",
+          en: "Click a layer to see what it is made of. Then remove the insulation or switch to aluminum, and watch the signal on wire A. Drag the slice to turn it. This drawing has 7 wire layers, and real chips have more than 10. It is not to scale.",
+          ja: "層をクリックすると、何でできているかがわかります。次に、絶縁膜を取り除いたり、アルミニウムに変えたりして、配線Aの信号を見てみましょう。断面をドラッグすると、向きを変えられます。この図の配線は7層ですが、本物のチップには10層以上あります。大きさの比率は実際とは違います。",
         }}
       >
         <ChipLayers />
@@ -463,7 +463,10 @@ export default function SiliconLesson() {
       </p>
       <Stage
         title={{ en: "Zoom into a hair", ja: "髪の毛の中へズームイン" }}
-        hint={{ en: "Drag the slider, or press Dive in.", ja: "スライダーを動かすか、「もぐってみる」を押してみましょう。" }}
+        hint={{
+          en: "Drag the slider, or press Dive in. Drag the picture to turn it. Each thing sits on the one before it only so you can compare their sizes.",
+          ja: "スライダーを動かすか、「もぐってみる」を押してみましょう。絵をドラッグすると向きを変えられます。大きさを比べやすいように、それぞれを1つ前のものの上にのせています。",
+        }}
       >
         <ScaleZoom />
       </Stage>

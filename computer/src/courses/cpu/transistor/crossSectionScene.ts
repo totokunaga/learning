@@ -18,11 +18,12 @@ import {
   type Material,
   type Object3D,
 } from "three";
-import { anchor, approach, type Anchor, type Palette, type SceneModel } from "../../../components/sceneModel";
+import { anchor, approach, type Anchor, type Clock, type Palette, type SceneModel } from "../../../components/sceneModel";
 import { V_TH, channelOf, clamp01 } from "./gateCharge";
 
 export type CrossSectionState = { readonly volts: number };
-export type CrossSectionLabel = "nmos" | "body" | "source" | "drain" | "channel" | "oxide" | "gate" | "battery" | "bulb" | "minus" | "plus";
+export type TransistorLabel = "body" | "source" | "drain" | "channel" | "oxide";
+export type CrossSectionLabel = TransistorLabel | "nmos" | "gate" | "battery" | "bulb" | "minus" | "plus";
 export type CrossSectionPick = "gate";
 export type CrossSectionModel = SceneModel<CrossSectionState, CrossSectionLabel, CrossSectionPick>;
 
@@ -31,12 +32,12 @@ export type CrossSectionModel = SceneModel<CrossSectionState, CrossSectionLabel,
  * Not to scale. x runs from source to drain, y is up from the silicon's top surface, and the cut face looks toward +z.
  */
 const DEPTH = 2.4;
-const FRONT = DEPTH / 2;
+export const FRONT = DEPTH / 2;
 const BODY = { half: 5.8, bottom: -3.6 };
 const WELL = { inner: 1.76, outer: 5.2, bottom: -1.28, round: 0.32 };
 const CHANNEL = { half: WELL.inner, thick: 0.22 };
 const OXIDE = { half: WELL.inner, top: 0.24 };
-const GATE = { half: 1.48, top: 0.84 };
+export const GATE = { half: 1.48, top: 0.84 };
 const TERMINAL = { top: 1.36, ball: 1.44 };
 const WIRE = { x: 3.4, y: 2.48, r: 0.045 };
 const BATTERY = { x: -1.76, half: 0.36, r: 0.2 };
@@ -152,7 +153,10 @@ function slab(shape: Shape): BufferGeometry {
   return new ExtrudeGeometry(shape, { depth: DEPTH, bevelEnabled: false, curveSegments: 8 }).translate(0, 0, -FRONT);
 }
 
-function mesh(geometry: BufferGeometry, material: Material, x = 0, y = 0, z = 0): Mesh {
+export const standard = (color: Color, roughness = 0.7, more: Partial<MeshStandardMaterial> = {}) =>
+  Object.assign(new MeshStandardMaterial({ color, roughness }), more);
+
+export function mesh(geometry: BufferGeometry, material: Material, x = 0, y = 0, z = 0): Mesh {
   const m = new Mesh(geometry, material);
   m.position.set(x, y, z);
   return m;
@@ -166,17 +170,19 @@ function outlined(geometry: BufferGeometry, material: Material, edge: Color): Me
 }
 
 /** A wire segment from `a` to `b`, along the x or the y axis. */
-function rod(a: Vector3, b: Vector3, r: number, material: Material): Mesh {
+export function rod(a: Vector3, b: Vector3, r: number, material: Material): Mesh {
   const m = mesh(new CylinderGeometry(r, r, a.distanceTo(b), 12), material);
   m.position.lerpVectors(a, b, 0.5);
   if (a.y === b.y) m.rotation.z = Math.PI / 2;
   return m;
 }
 
-export function buildCrossSection(palette: Palette): CrossSectionModel {
+/**
+ * The transistor alone: its silicon, source, drain, oxide and gate, with the holes and free electrons inside.
+ * Both MOSFET stages draw it and wire their own circuit to it. Names its parts for tests and anchors their labels.
+ */
+export function buildTransistor(palette: Palette) {
   const root = new Group();
-  const standard = (color: Color, roughness = 0.7, more: Partial<MeshStandardMaterial> = {}) =>
-    Object.assign(new MeshStandardMaterial({ color, roughness }), more);
 
   /** Tinted like the 2D lessons: p-type in the hole color, n-type in the electron color, each outlined in its own color. */
   const body = outlined(slab(bodyShape()), standard(palette.panel2.clone().lerp(palette.warn, 0.3), 0.85), palette.warn);
@@ -209,6 +215,78 @@ export function buildCrossSection(palette: Palette): CrossSectionModel {
     gate.add(plus);
     return plus;
   });
+
+  const electron = new SphereGeometry(ELECTRON_R, 14, 10);
+  const electronMaterial = standard(palette.electron, 0.4, { emissive: palette.electron.clone(), emissiveIntensity: 0.35 });
+  const free = [...SOURCE_ELECTRONS, ...SOURCE_ELECTRONS.map(([x, y]) => [x + DRAIN_SHIFT, y] as const)].map(([x, y], i) => ({
+    mesh: mesh(electron, electronMaterial, x, y, FRONT),
+    x,
+    y,
+    period: 1.4 + 0.2 * (i % 4),
+    phase: i * 1.7,
+  }));
+  const gathered = GATHERED.map((g) => ({ ...g, mesh: mesh(electron, electronMaterial, g.x, g.deep, FRONT) }));
+
+  const holeMaterial = standard(palette.warn, 0.5, { emissive: palette.warn.clone(), emissiveIntensity: 0.25 });
+  const ring = new TorusGeometry(0.1, 0.03, 8, 20);
+  const holes = HOLES.map(([x, y]) => ({ mesh: mesh(ring, holeMaterial, x, y, FRONT), y, pushed: underGate([x, y]) }));
+
+  const named = { body, source, drain, channel, oxide, gate };
+  for (const [name, o] of Object.entries(named)) o.name = name;
+  root.add(body, source, drain, channel, oxide, gate);
+  for (const o of [...free, ...gathered, ...holes]) root.add(o.mesh);
+
+  const anchors: Record<TransistorLabel, Anchor> = {
+    body: anchor(root, 0, -3.22, FRONT),
+    source: anchor(root, -(WELL.outer + WELL.inner) / 2, -1.62, FRONT),
+    drain: anchor(root, (WELL.outer + WELL.inner) / 2, -1.62, FRONT),
+    /** On the channel itself, so the label comes and goes with it. */
+    channel: anchor(channel, 0, -0.44, FRONT),
+    oxide: anchor(root, OXIDE.half, OXIDE.top / 2, FRONT, "right"),
+  };
+
+  return {
+    root,
+    gate,
+    anchors,
+    /** Poses the transistor for `volts` on its gate. Its free electrons always jiggle, unless the student asked for reduced motion. */
+    update(volts: number, { t, dt, still }: Clock) {
+      const v = clamp01(volts);
+      const on = channelOf(v);
+      const gather = clamp01(v / V_TH);
+      const ease = (value: number, target: number) => approach(value, target, dt, still, EASE_PER_S);
+
+      channel.visible = on > 0;
+      channelMaterial.opacity = 0.35 + 0.65 * on;
+      channelMaterial.emissiveIntensity = 0.6 * on;
+
+      gateMaterial.color.lerpColors(GATE_OFF, palette.accent, v * 0.85);
+      const shown = Math.round(v * PLUS_SLOTS);
+      pluses.forEach((plus, k) => {
+        const s = ease(plus.scale.x, k < shown ? 1 : 0);
+        plus.scale.setScalar(Math.max(s, 1e-4));
+        plus.visible = s > 0;
+      });
+
+      for (const h of holes) h.mesh.position.y = ease(h.mesh.position.y, h.pushed ? h.y - HOLE_PUSH * gather : h.y);
+      gathered.forEach((g, i) => {
+        g.mesh.visible = gather > 0;
+        g.mesh.position.y = ease(g.mesh.position.y, gather >= (i + 1) / (GATHERED.length + 1) ? GATHER_TOP : g.deep);
+      });
+
+      for (const f of free) {
+        const w = still ? 0 : (2 * Math.PI * t) / f.period + f.phase;
+        f.mesh.position.set(f.x + 0.05 * Math.sin(w), f.y + 0.04 * Math.sin(1.3 * w + 1), FRONT);
+      }
+      return !still;
+    },
+  };
+}
+
+export function buildCrossSection(palette: Palette): CrossSectionModel {
+  const transistor = buildTransistor(palette);
+  const { root, gate } = transistor;
+
   const terminalMaterial = standard(palette.muted.clone(), 0.4, { metalness: 0.5 });
   const terminal = new Group();
   terminal.add(rod(new Vector3(0, GATE.top, 0), new Vector3(0, TERMINAL.top, 0), 0.035, terminalMaterial));
@@ -241,37 +319,18 @@ export function buildCrossSection(palette: Palette): CrossSectionModel {
   const halo = mesh(new SphereGeometry(BULB.r * 1.6, 24, 16), haloMaterial, BULB.x, WIRE.y, 0);
 
   const electron = new SphereGeometry(ELECTRON_R, 14, 10);
-  const electronMaterial = standard(palette.electron, 0.4, { emissive: palette.electron.clone(), emissiveIntensity: 0.35 });
-  const free = [...SOURCE_ELECTRONS, ...SOURCE_ELECTRONS.map(([x, y]) => [x + DRAIN_SHIFT, y] as const)].map(([x, y], i) => ({
-    mesh: mesh(electron, electronMaterial, x, y, FRONT),
-    x,
-    y,
-    period: 1.4 + 0.2 * (i % 4),
-    phase: i * 1.7,
-  }));
-  const gathered = GATHERED.map((g) => ({ ...g, mesh: mesh(electron, electronMaterial, g.x, g.deep, FRONT) }));
   const flowMaterial = standard(palette.electron, 0.4, { emissive: palette.electron.clone(), emissiveIntensity: 0.5, transparent: true });
   const flow = new Group();
   const flowing = Array.from({ length: FLOW_COUNT }, () => mesh(electron, flowMaterial));
   flow.add(...flowing);
 
-  const holeMaterial = standard(palette.warn, 0.5, { emissive: palette.warn.clone(), emissiveIntensity: 0.25 });
-  const ring = new TorusGeometry(0.1, 0.03, 8, 20);
-  const holes = HOLES.map(([x, y]) => ({ mesh: mesh(ring, holeMaterial, x, y, FRONT), y, pushed: underGate([x, y]) }));
-
-  const named = { body, source, drain, channel, oxide, gate, battery, bulb, current: flow };
+  const named = { battery, bulb, current: flow };
   for (const [name, o] of Object.entries(named)) o.name = name;
-  root.add(body, source, drain, channel, oxide, gate, terminal, wires, battery, bulb, halo, flow);
-  for (const o of [...free, ...gathered, ...holes]) root.add(o.mesh);
+  root.add(terminal, wires, battery, bulb, halo, flow);
 
   const anchors: Record<CrossSectionLabel, Anchor> = {
+    ...transistor.anchors,
     nmos: anchor(root, -4.6, 0.05, FRONT, "above"),
-    body: anchor(root, 0, -3.22, FRONT),
-    source: anchor(root, -(WELL.outer + WELL.inner) / 2, -1.62, FRONT),
-    drain: anchor(root, (WELL.outer + WELL.inner) / 2, -1.62, FRONT),
-    /** On the channel itself, so the label comes and goes with it. */
-    channel: anchor(channel, 0, -0.44, FRONT),
-    oxide: anchor(root, OXIDE.half, OXIDE.top / 2, FRONT, "right"),
     gate: anchor(root, 0.1, TERMINAL.ball, 0, "right"),
     battery: anchor(root, BATTERY.x, WIRE.y - BATTERY.r, 0, "below"),
     bulb: anchor(root, BULB.x, WIRE.y + BULB.r, 0, "above"),
@@ -285,37 +344,13 @@ export function buildCrossSection(palette: Palette): CrossSectionModel {
   return {
     root,
     anchors,
-    update({ volts }, { t, dt, still }) {
+    update({ volts }, clock) {
+      const moving = transistor.update(volts, clock);
       const v = clamp01(volts);
       const on = channelOf(v);
-      const gather = clamp01(v / V_TH);
-      const ease = (value: number, target: number) => approach(value, target, dt, still, EASE_PER_S);
-
-      channel.visible = on > 0;
-      channelMaterial.opacity = 0.35 + 0.65 * on;
-      channelMaterial.emissiveIntensity = 0.6 * on;
-
-      gateMaterial.color.lerpColors(GATE_OFF, palette.accent, v * 0.85);
       terminalMaterial.color.copy(v > 0 ? palette.accent : palette.muted);
-      const shown = Math.round(v * PLUS_SLOTS);
-      pluses.forEach((plus, k) => {
-        const s = ease(plus.scale.x, k < shown ? 1 : 0);
-        plus.scale.setScalar(Math.max(s, 1e-4));
-        plus.visible = s > 0;
-      });
 
-      for (const h of holes) h.mesh.position.y = ease(h.mesh.position.y, h.pushed ? h.y - HOLE_PUSH * gather : h.y);
-      gathered.forEach((g, i) => {
-        g.mesh.visible = gather > 0;
-        g.mesh.position.y = ease(g.mesh.position.y, gather >= (i + 1) / (GATHERED.length + 1) ? GATHER_TOP : g.deep);
-      });
-
-      for (const f of free) {
-        const w = still ? 0 : (2 * Math.PI * t) / f.period + f.phase;
-        f.mesh.position.set(f.x + 0.05 * Math.sin(w), f.y + 0.04 * Math.sin(1.3 * w + 1), FRONT);
-      }
-
-      if (!still) lap += dt * FLOW_PER_S * on;
+      if (!clock.still) lap += clock.dt * FLOW_PER_S * on;
       flow.visible = on > 0;
       flowMaterial.opacity = 0.4 + 0.6 * on;
       flowing.forEach((o, i) => o.position.copy(onLoop(lap + i / FLOW_COUNT, at)));
@@ -323,9 +358,7 @@ export function buildCrossSection(palette: Palette): CrossSectionModel {
       bulbMaterial.emissiveIntensity = 1.2 * on;
       halo.visible = on > 0;
       haloMaterial.opacity = 0.3 * on;
-
-      /** Free electrons always jiggle, unless the student asked for reduced motion. */
-      return !still;
+      return moving;
     },
     pick(hit) {
       for (let o: Object3D | null = hit.object; o; o = o.parent) if (o === gate) return "gate";

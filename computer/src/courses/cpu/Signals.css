@@ -12,3 +12,4 @@
 .sg-race-slider input { flex: 1; accent-color: var(--accent-2); }
 .sg-race-slider .mono { color: var(--text); white-space: nowrap; }
 .sg-race-caption { min-height: 5.2em; margin: 12px 0 0; }
+.sg-3d-voltage { color: var(--accent); }

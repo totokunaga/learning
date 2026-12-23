@@ -1,7 +1,9 @@
 import { useState } from "react";
-import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
+import { useAnimationFrame, useReducedMotion } from "motion/react";
+import { Scene3D } from "../../../components/Scene3D";
 import { T, useT, type Bi } from "../../../i18n";
-import { RAIL_VOLTS, channelOf, chargeStep, currentInto, gatePhaseOf, type GatePhase, type Rail } from "./gateCharge";
+import { GATE_DRIVER_VIEW, buildGateDriver } from "./gateDriverScene";
+import { RAIL_VOLTS, channelOf, chargeStep, gatePhaseOf, type GatePhase, type Rail } from "./gateCharge";
 
 const PHASE_TEXT: Record<GatePhase, Bi> = {
   charging: {
@@ -22,48 +24,14 @@ const PHASE_TEXT: Record<GatePhase, Bi> = {
   },
 };
 
-const PIVOT = [210, 130] as const;
-const LEVER_END: Record<Rail, readonly [number, number]> = { supply: [160, 62], ground: [160, 198] };
-const PATH: readonly (readonly [number, number])[] = [
-  [480, 168],
-  [480, 130],
-  PIVOT,
-];
-const SEGS = PATH.slice(1).map((b, i) => {
-  const a = PATH[i]!;
-  return { a, b, len: Math.hypot(b[0] - a[0], b[1] - a[1]) };
-});
-const LEN = SEGS.reduce((sum, s) => sum + s.len, 0);
-
-function pointAt(u: number): readonly [number, number] {
-  let d = (((u % 1) + 1) % 1) * LEN;
-  for (const { a, b, len } of SEGS) {
-    if (d <= len) return [a[0] + ((b[0] - a[0]) * d) / len, a[1] + ((b[1] - a[1]) * d) / len];
-    d -= len;
-  }
-  return PATH[0]!;
-}
-
-const DOTS = Array.from({ length: 10 }, (_, i) => i / 10);
-
-function WireDot({ progress, offset, visible }: { progress: MotionValue<number>; offset: number; visible: number }) {
-  const cx = useTransform(progress, (p) => pointAt(p + offset)[0]);
-  const cy = useTransform(progress, (p) => pointAt(p + offset)[1]);
-  return <motion.circle cx={cx} cy={cy} r={4} fill="var(--electron)" initial={false} animate={{ opacity: visible }} />;
-}
-
 export function GateDriver() {
   const t = useT();
   const reduce = useReducedMotion();
   const [rail, setRail] = useState<Rail>("ground");
   const [volts, setVolts] = useState(0);
-  const progress = useMotionValue(0);
 
-  const current = currentInto(volts, rail);
   const phase = gatePhaseOf(volts, rail);
-  const channel = channelOf(volts);
-  const on = channel > 0;
-  const plusCount = Math.round(volts * 5);
+  const on = channelOf(volts) > 0;
 
   useAnimationFrame((_, delta) => {
     if (phase === "on" || phase === "off") return;
@@ -71,88 +39,47 @@ export function GateDriver() {
       setVolts(RAIL_VOLTS[rail]);
       return;
     }
-    const dt = Math.min(delta, 50) / 1000;
-    setVolts((v) => chargeStep(v, rail, dt));
-    progress.set(progress.get() + dt * 0.9 * current);
+    setVolts((v) => chargeStep(v, rail, Math.min(delta, 50) / 1000));
   });
-
-  const [lx, ly] = LEVER_END[rail];
 
   return (
     <>
-      <svg
-        viewBox="0 0 640 260"
-        width="100%"
-        role="img"
-        aria-label={t({
-          en: `Gate wired to the ${rail === "supply" ? "power line" : "ground"}, gate at ${volts.toFixed(2)} volts`,
-          ja: `ゲートは${rail === "supply" ? "電源線" : "グラウンド"}につながっている、ゲート電圧 ${volts.toFixed(2)} V`,
-        })}
-      >
-        <line x1={20} x2={160} y1={52} y2={52} stroke="var(--accent)" strokeWidth={4} />
-        <line x1={160} x2={160} y1={52} y2={66} stroke="var(--accent)" strokeWidth={3} />
-        <text x={20} y={38} fontSize={13} fontWeight={700} fill="var(--accent)">
-          <T en="power line, 1 V" ja="電源線 1 V" />
-        </text>
-        <line x1={20} x2={160} y1={208} y2={208} stroke="var(--muted)" strokeWidth={4} />
-        <line x1={160} x2={160} y1={194} y2={208} stroke="var(--muted)" strokeWidth={3} />
-        <text x={20} y={232} fontSize={13} fontWeight={700} fill="var(--muted)">
-          <T en="ground, 0 V" ja="グラウンド 0 V" />
-        </text>
-
-        <motion.line
-          x1={PIVOT[0]}
-          y1={PIVOT[1]}
-          initial={false}
-          animate={{ x2: lx, y2: ly }}
-          transition={{ type: "spring", stiffness: 260, damping: 22 }}
-          stroke="var(--text)"
-          strokeWidth={4}
-          strokeLinecap="round"
-        />
-        <circle cx={PIVOT[0]} cy={PIVOT[1]} r={6} fill="var(--text)" />
-        <text x={30} y={126} fontSize={12} fill="var(--muted)">
-          <tspan x={30}>
-            <T en="other transistors" ja="ほかのトランジスタが" />
-          </tspan>
-          <tspan x={30} dy={15}>
-            <T en="pick a line" ja="線を選ぶ" />
-          </tspan>
-        </text>
-
-        <rect x={PIVOT[0]} y={125} width={276} height={10} rx={3} fill="#c2773a" />
-        <text x={340} y={116} textAnchor="middle" fontSize={12} fill="var(--muted)">
-          <T en="copper wire" ja="銅の配線" />
-        </text>
-        <rect x={474} y={130} width={12} height={38} fill="#8b95a5" />
-        <text x={494} y={152} fontSize={12} fill="var(--muted)">
-          <T en="tungsten plug" ja="タングステンの柱" />
-        </text>
-
-        <rect x={360} y={200} width={250} height={48} rx={6} fill="var(--warn)" fillOpacity={0.1} stroke="var(--warn)" strokeOpacity={0.35} />
-        <text x={485} y={238} textAnchor="middle" fontSize={12} fill="var(--warn)">
-          <T en="silicon" ja="シリコン" />
-        </text>
-        <motion.rect x={420} y={201} width={120} height={8} fill="var(--electron)" initial={false} animate={{ opacity: channel * 0.75 }} />
-        <rect x={420} y={192} width={120} height={8} fill="var(--oxide)" />
-        <text x={546} y={199} fontSize={11} fill="var(--muted)">
-          <T en="◂ oxide" ja="◂ 酸化膜" />
-        </text>
-        <rect x={420} y={168} width={120} height={24} rx={3} fill="#64748b" />
-        <rect x={420} y={168} width={120} height={24} rx={3} fill="var(--accent)" opacity={volts * 0.85} />
-        {Array.from({ length: plusCount }, (_, k) => (
-          <text key={k} x={436 + k * 22} y={186} textAnchor="middle" fontSize={15} fontWeight={800} fill="#0b1020">
-            +
-          </text>
-        ))}
-        <text x={412} y={184} textAnchor="end" fontSize={13} fontWeight={700} fill="var(--text)">
-          <T en="gate" ja="ゲート" />
-        </text>
-
-        {DOTS.map((offset) => (
-          <WireDot key={offset} progress={progress} offset={offset} visible={Math.min(1, Math.abs(current) * 3)} />
-        ))}
-      </svg>
+      <Scene3D
+        build={buildGateDriver}
+        state={{ volts, rail }}
+        view={GATE_DRIVER_VIEW}
+        title={{
+          en: `3D model of a transistor whose gate is wired to the ${rail === "supply" ? "power line" : "ground"}, gate at ${volts.toFixed(2)} volts`,
+          ja: `ゲートが${rail === "supply" ? "電源線" : "グラウンド"}につながったトランジスタの3Dモデル、ゲート電圧 ${volts.toFixed(2)} V`,
+        }}
+        labels={{
+          supply: (
+            <span className="tr-3d-supply">
+              <T en="power line, 1 V" ja="電源線 1 V" />
+            </span>
+          ),
+          ground: <T en="ground, 0 V" ja="グラウンド 0 V" />,
+          lever: <T en="other transistors pick a line" ja="ほかのトランジスタが線を選ぶ" />,
+          wire: <T en="copper wire" ja="銅の配線" />,
+          plug: <T en="tungsten plug" ja="タングステンの柱" />,
+          gate: (
+            <>
+              <T en="gate" ja="ゲート" /> {volts.toFixed(2)} V
+            </>
+          ),
+          oxide: <T en="◂ oxide" ja="◂ 酸化膜" />,
+          channel: (
+            <span className="tr-3d-electron">
+              <T en="channel" ja="チャネル" />
+            </span>
+          ),
+          body: (
+            <span className="tr-3d-hole">
+              <T en="silicon" ja="シリコン" />
+            </span>
+          ),
+        }}
+      />
 
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => setRail(rail === "supply" ? "ground" : "supply")}>

@@ -115,8 +115,8 @@ export default function SignalsLesson() {
       <Stage
         title={{ en: "A pulse traveling down a wire", ja: "配線を伝わるパルス" }}
         hint={{
-          en: "Flip the sender, or send a quick pulse, a 1 that lasts only a moment. This demo is slowed down billions of times.",
-          ja: "送信側を切り替えるか、短いパルス（一瞬だけの1）を送ってみましょう。実際より何十億倍もゆっくり見せています。",
+          en: "Flip the sender, or send a quick pulse, a 1 that lasts only a moment. This demo is slowed down billions of times, and the board is not to scale. Drag it to turn it.",
+          ja: "送信側を切り替えるか、短いパルス（一瞬だけの1）を送ってみましょう。実際より何十億倍もゆっくり見せていて、基板の大きさも実際とは違います。ドラッグすると向きを変えられます。",
         }}
       >
         <WireDemo />

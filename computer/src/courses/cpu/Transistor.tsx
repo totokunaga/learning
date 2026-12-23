@@ -244,8 +244,8 @@ export default function TransistorLesson() {
       <Stage
         title={{ en: "Charging and draining the gate", ja: "ゲートの充電と放電" }}
         hint={{
-          en: "Press the button to connect the wire to the power line or to ground, and watch when current flows. This demo is slowed down billions of times.",
-          ja: "ボタンを押して配線を電源線かグラウンドにつなぎ、電流がいつ流れるかを見てみましょう。この図は、実際より何十億倍もゆっくり動いています。",
+          en: "Press the button to connect the wire to the power line or to ground, and watch when current flows. This demo is slowed down billions of times, and it is not to scale. Drag the model to turn it.",
+          ja: "ボタンを押して配線を電源線かグラウンドにつなぎ、電流がいつ流れるかを見てみましょう。この図は、実際より何十億倍もゆっくり動いていて、大きさの比率も実際とは違います。モデルをドラッグすると、向きを変えられます。",
         }}
       >
         <GateDriver />
