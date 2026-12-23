@@ -23,7 +23,7 @@ const JUMPING = [3, 6, 1, 6, 3, 1];
 
 const KIND: Readonly<Record<AccessKind, { name: Bi; color: string }>> = {
   hit: { name: { en: "hit", ja: "ヒット" }, color: "var(--good)" },
-  empty: { name: { en: "empty", ja: "空" }, color: "var(--warn)" },
+  empty: { name: { en: "closed", ja: "閉じていた" }, color: "var(--warn)" },
   miss: { name: { en: "miss", ja: "ミス" }, color: "var(--bad)" },
 };
 
@@ -57,16 +57,16 @@ function caption(run: Run, ns: number): Bi {
       };
     const count = (k: AccessKind) => run.done.filter((a) => a.kind === k).length;
     return {
-      en: `${n} reads gave ${count("hit")} hits, ${count("empty")} empty, and ${count("miss")} misses. Total ${ns} ns.`,
-      ja: `${n}回の読み出しは、ヒット${count("hit")}回、空${count("empty")}回、ミス${count("miss")}回でした。合計 ${ns} ns です。`,
+      en: `${n} reads gave ${count("hit")} hits, ${count("empty")} with every row closed, and ${count("miss")} misses. Total ${ns} ns.`,
+      ja: `${n}回の読み出しは、ヒット${count("hit")}回、行がすべて閉じていたのが${count("empty")}回、ミス${count("miss")}回でした。合計 ${ns} ns です。`,
     };
   }
   const { row, kind } = cur.access;
   const command = cur.access.commands[cur.step]!;
   if (command === "precharge")
     return {
-      en: `Row miss. Row ${run.bank.open} is open, but this read needs row ${row}. Precharge writes row ${run.bank.open} back and closes it.`,
-      ja: `行ミスです。いま開いているのは行${run.bank.open}ですが、この読み出しには行${row}が必要です。プリチャージで行${run.bank.open}を書き戻して閉じます。`,
+      en: `Row miss. Row ${run.bank.open} is open, but this read needs row ${row}. Precharge closes row ${run.bank.open}.`,
+      ja: `行ミスです。いま開いているのは行${run.bank.open}ですが、この読み出しには行${row}が必要です。プリチャージで行${run.bank.open}を閉じます。`,
     };
   if (command === "activate")
     return {

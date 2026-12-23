@@ -38,7 +38,7 @@ export default function HeapLesson() {
               <code>malloc(n)</code> finds <code>n</code> free bytes on the heap, marks them as used, and returns their
               address. That address is a <strong>pointer</strong>. The <strong>block</strong> stays reserved until you
               pass the pointer to <code>free</code>. The toy heap below has 64 bytes and uses <em>first fit</em>. malloc
-              takes the first free hole that is big enough. If the hole is bigger than needed, malloc splits it, and the
+              takes the first hole that is big enough. A hole is a run of free bytes. If the hole is bigger than needed, malloc splits it, and the
               rest stays free. When free gives back a block next to a free hole, the two merge into one.
             </>
           }
@@ -48,7 +48,7 @@ export default function HeapLesson() {
               バイトを探し、使用中の印をつけて、そのアドレスを返します。このアドレスが<strong>ポインタ</strong>
               です。確保した<strong>ブロック</strong>は、そのポインタを <code>free</code>{" "}
               に渡すまで予約されたままです。下のおもちゃのヒープは64バイトで、<em>ファーストフィット</em>
-              という方法を使います。malloc は、十分に大きい空きの穴のうち、最初に見つかったものを使います。穴が必要より大きければ、malloc
+              という方法を使います。malloc は、十分に大きい穴のうち、最初に見つかったものを使います。穴とは、空いているバイトのひと続きのことです。穴が必要より大きければ、malloc
               はそれを分けて、残りを空きのままにします。free が空きの穴のとなりのブロックを返すと、2つはつながって1つの穴になります。
             </>
           }
@@ -128,8 +128,8 @@ export default function HeapLesson() {
           }
           ja={
             <>
-              Java、Python、JavaScriptなどの言語には、代わりに<strong>ガベージコレクション</strong>
-              のしくみがあります。どの変数からもたどり着けないブロックを見つけて、自動で解放します。昔からある方法の1つが
+              Java、Python、JavaScriptなどの言語には、代わりに<strong>ガベージコレクタ</strong>
+              があります。ガベージコレクタは、どの変数からもたどり着けないブロックを見つけて、自動で解放します。昔からある方法の1つが
               <em>マーク・アンド・スイープ</em>です。下のデモの最後で、この方法を見ることができます。
             </>
           }

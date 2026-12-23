@@ -46,7 +46,7 @@ export default function RefreshLesson() {
           ja={
             <>
               この問題を解決するのが<strong>リフレッシュ</strong>
-              です。<Term def={GLOSSARY.memoryController}>メモリコントローラ</Term>は、各チップにリフレッシュの命令をくり返し送ります。1回の命令で、何行かをリフレッシュします。行のリフレッシュは、前のレッスンの読み出しと同じしくみです。チップが行を開き、センスアンプが各ビットを検出し、満タンの電荷で書き戻します。データはチップの外に出ません。
+              です。<Term def={GLOSSARY.memoryController}>メモリコントローラ</Term>は、各チップにリフレッシュのコマンドをくり返し送ります。1回のコマンドで、何行かをリフレッシュします。行のリフレッシュは、前のレッスンの読み出しと同じしくみです。チップが行を開き、センスアンプが各ビットを検出し、満タンの電荷で書き戻します。データはチップの外に出ません。
             </>
           }
         />
@@ -103,15 +103,18 @@ export default function RefreshLesson() {
           en={
             <>
               The caches inside a CPU use a different kind of memory called <strong>SRAM</strong>, short for static RAM.
-              An SRAM cell has no capacitor. It is a latch, like the loop in the CPU part's memory lesson. Here the loop
-              is two NOT gates, each one's output wired to the other's input. The loop holds its bit with no refresh
-              while the power is on. Two more transistors connect the loop to the bit lines, for six transistors in all.
+              An SRAM cell has no capacitor. It is a latch, like the loop in the CPU part's "How memory remembers bits"
+              lesson. Here the loop is two NOT gates, each one's output wired to the other's input. The loop holds its
+              bit with no refresh while the power is on. Each NOT gate is two transistors, as in the CPU part's "Logic
+              gates" lesson, so the loop uses four. Two more connect it to the bit lines, for six in all. In the diagram
+              below, Q is the bit the cell holds. Q̄, said "Q bar", means NOT Q, the opposite value on the other side of
+              the loop.
             </>
           }
           ja={
             <>
               CPUの中のキャッシュには、<strong>SRAM</strong>
-              （スタティックRAM）という別の種類のメモリが使われています。SRAMのセルにはコンデンサがありません。「CPUのしくみ」のメモリのレッスンで見たループと同じ、ラッチの一種です。ここでは、2個のNOTゲートの出力を、それぞれもう片方の入力につないでループにしています。このループはリフレッシュなしでビットを保つので、電源が入っている間、ビットは消えません。さらに2個のトランジスタがループをビット線につなぐので、全部で6個のトランジスタを使います。
+              （スタティックRAM）という別の種類のメモリが使われています。SRAMのセルにはコンデンサがありません。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンで見たループと同じ、ラッチの一種です。ここでは、2個のNOTゲートの出力を、それぞれもう片方の入力につないでループにしています。このループはリフレッシュなしでビットを保つので、電源が入っている間、ビットは消えません。「CPUのしくみ」の「論理ゲート」のレッスンで見たように、NOTゲートはトランジスタ2個でできているので、ループには4個使います。さらに2個がループをビット線につなぐので、全部で6個です。下の図のQは、セルが持っているビットです。Q̄（「Qバー」と読みます）はNOT Q、つまりループの反対側にある逆の値です。
             </>
           }
         />
@@ -124,14 +127,14 @@ export default function RefreshLesson() {
               So why not use SRAM for everything? Six transistors take many times more space than one transistor and one
               capacitor, so SRAM costs much more per bit. A computer keeps megabytes of fast SRAM as cache next to its
               cores, and gigabytes of cheaper DRAM as main memory. In the AMD Ryzen 5 7600 die photo from the CPU part's
-              memory lesson, the striped columns between the cores are 32 MB of SRAM, used as L3 cache. Both kinds of
+              "How memory remembers bits" lesson, the striped columns between the cores are 32 MB of SRAM, used as L3 cache. Both kinds of
               memory lose their bits soon after the power goes off.
             </>
           }
           ja={
             <>
               では、なぜ全部をSRAMにしないのでしょう？
-              トランジスタ6個は、トランジスタ1個とコンデンサ1個より何倍も場所をとるので、SRAMは1ビットあたりの値段がずっと高くなります。そこでコンピュータは、コアのすぐそばに速いSRAMをメガバイト単位でキャッシュとして置き、メインメモリには安いDRAMをギガバイト単位で使います。「CPUのしくみ」のメモリのレッスンにあるAMD Ryzen 5 7600のダイの写真では、コアにはさまれたしま模様の列が、32 MBのSRAMでできたL3キャッシュです。どちらの種類のメモリも、電源が切れるとまもなくビットを失います。
+              トランジスタ6個は、トランジスタ1個とコンデンサ1個より何倍も場所をとるので、SRAMは1ビットあたりの値段がずっと高くなります。そこでコンピュータは、コアのすぐそばに速いSRAMをメガバイト単位でキャッシュとして置き、メインメモリには安いDRAMをギガバイト単位で使います。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンにあるAMD Ryzen 5 7600のダイの写真では、コアにはさまれたしま模様の列が、32 MBのSRAMでできたL3キャッシュです。どちらの種類のメモリも、電源が切れるとまもなくビットを失います。
             </>
           }
         />

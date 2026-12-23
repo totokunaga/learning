@@ -41,8 +41,8 @@ export function Recursion() {
     <Stage
       title={{ en: "Recursion and stack overflow", ja: "再帰とスタックオーバーフロー" }}
       hint={{
-        en: "Run it for a small n, then try n = 8. Then delete the base case and run it again.",
-        ja: "小さい n で実行してから、n = 8 を試しましょう。次に、終了条件を消してもう一度実行してみましょう。",
+        en: "Run it for a small n, then try n = 8, which needs one more frame than the toy stack holds. Then delete the base case and run it again.",
+        ja: "小さい n で実行してから、n = 8 を試しましょう。n = 8 では、おもちゃのスタックに入る数より、フレームが1つ多く必要です。次に、終了条件を消してもう一度実行してみましょう。",
       }}
     >
       <div className="stack-split">

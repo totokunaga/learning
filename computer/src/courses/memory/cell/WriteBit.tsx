@@ -36,8 +36,8 @@ export function WriteBit() {
     <Stage
       title={{ en: "Write a bit", ja: "ビットを書き込もう" }}
       hint={{
-        en: "Set the bit line to 1, then turn the word line on. Next, turn the word line off and flip the bit line to 0. Nothing changes until the word line is on again.",
-        ja: "ビット線を1にしてから、ワード線をONにしましょう。次にワード線をOFFにして、ビット線を0に変えてみましょう。ワード線をもう一度ONにするまで、何も変わりません。",
+        en: "The bit line is already 1. Turn the word line on and watch the capacitor fill. Then turn the word line off and flip the bit line to 0. Nothing changes until the word line is on again.",
+        ja: "ビット線はもう1になっています。ワード線をONにして、コンデンサに電荷がたまるのを見ましょう。次にワード線をOFFにして、ビット線を0に変えてみましょう。ワード線をもう一度ONにするまで、何も変わりません。",
       }}
     >
       <svg

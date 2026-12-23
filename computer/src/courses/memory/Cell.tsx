@@ -15,7 +15,7 @@ export default function CellLesson() {
             <>
               In the last lesson, we zoomed down to one cell. Now let's see how that cell stores a bit. A DRAM cell has
               only two parts. A <strong>capacitor</strong> stores electric charge, like the transistor gate in the CPU part's
-              transistor lesson. Full of charge means 1, and empty means 0. A <strong>transistor</strong> is a switch that connects the capacitor to a wire called the{" "}
+              "The transistor, a tiny switch" lesson. Full of charge means 1, and empty means 0. A <strong>transistor</strong> is a switch that connects the capacitor to a wire called the{" "}
               <strong>bit line</strong>. A second wire, the <strong>word line</strong>, turns the switch on and off.
             </>
           }
@@ -23,7 +23,7 @@ export default function CellLesson() {
             <>
               前のレッスンでは、セル1個までズームしました。今度は、そのセルがどうやってビットを記憶するのかを見ていきましょう。DRAMのセルの部品は2つだけです。
               <strong>コンデンサ</strong>
-              は電荷をためる部品で、「CPUのしくみ」のトランジスタのレッスンに出てきたゲートと同じように働きます。電荷が満タンなら1、空なら0を表します。<strong>トランジスタ</strong>
+              は電荷をためる部品で、「CPUのしくみ」の「トランジスタという小さなスイッチ」のレッスンに出てきたゲートと同じように働きます。電荷が満タンなら1、空なら0を表します。<strong>トランジスタ</strong>
               はスイッチで、コンデンサを<strong>ビット線</strong>という配線につなぎます。もう1本の配線、
               <strong>ワード線</strong>が、このスイッチをONやOFFにします。
             </>
@@ -76,14 +76,15 @@ export default function CellLesson() {
         <T
           en={
             <>
-              Reading is harder. The capacitor is tiny, and the bit line is a long wire shared by many cells. When the two
-              connect, the charge spreads out over both, so the bit line's voltage changes only a little. A circuit called
-              the <strong>sense amplifier</strong> detects that small change and turns it into a clear 0 or 1.
+              Reading is harder. The capacitor is tiny, and the bit line is a long wire shared by many cells. First the chip
+              sets the bit line to exactly half voltage. When the cell connects, its charge spreads over the capacitor and
+              the bit line, so the bit line moves only a little above or below half. A circuit called the{" "}
+              <strong>sense amplifier</strong> detects that small change and turns it into a clear 0 or 1.
             </>
           }
           ja={
             <>
-              読み出しはもっと難しい作業です。コンデンサはとても小さく、ビット線は多くのセルが共有する長い配線です。2つがつながると、電荷が両方に広がるので、ビット線の電圧は少ししか変わりません。
+              読み出しはもっと難しい作業です。コンデンサはとても小さく、ビット線は多くのセルが共有する長い配線です。まずチップは、ビット線をちょうど半分の電圧にします。セルがつながると電荷がコンデンサとビット線の両方に広がるので、ビット線の電圧は半分から少しだけ上か下にずれます。
               <strong>センスアンプ</strong>という回路がこの小さな変化を検出し、はっきりした0か1に変えます。
             </>
           }
@@ -117,12 +118,13 @@ export default function CellLesson() {
             en={
               <>
                 A chip never reads just one cell. Turning on one word line opens every cell in that row at once, thousands
-                of them. Each bit line has its own sense amplifier. The next lessons use this.
+                of them. Each bit line has its own sense amplifier. Refresh in the next lesson and reads in the
+                "Rows, columns, and the bus" lesson both work on a whole row at once.
               </>
             }
             ja={
               <>
-                チップは、セルを1個だけ読むことはありません。ワード線を1本ONにすると、その行にある何千個ものセルがいっせいに開きます。ビット線には、1本ごとに専用のセンスアンプがついています。次からのレッスンでは、このしくみを使います。
+                チップは、セルを1個だけ読むことはありません。ワード線を1本ONにすると、その行にある何千個ものセルがいっせいに開きます。ビット線には、1本ごとに専用のセンスアンプがついています。次のレッスンのリフレッシュも、「行、列、そしてバス」のレッスンの読み出しも、行をまるごと1本ずつあつかいます。
               </>
             }
           />

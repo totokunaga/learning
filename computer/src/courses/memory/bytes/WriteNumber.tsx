@@ -6,7 +6,7 @@ import { ByteCell, PLACE_COLOR } from "./ByteCell";
 import { INT_BYTES, MAX_U32, byteAt, offsetOf, parseNumber, toBytes, toHex, type Endian } from "./logic";
 
 const BASE = 100;
-const DECLARATION = "int n =";
+const DECLARATION = "unsigned int n =";
 const PRESETS: readonly { label: string; value: number }[] = [
   { label: "2026", value: 2026 },
   { label: "255", value: 255 },
@@ -49,8 +49,8 @@ export function WriteNumber() {
     <Stage
       title={{ en: "Write a number", ja: "数を書き込む" }}
       hint={{
-        en: "Type a number, or press +1 until a byte goes from 0xFF to 0x00. Then switch the byte order and watch the bytes swap places.",
-        ja: "数を入力するか、バイトが0xFFから0x00になるまで+1を押しましょう。次にバイトの順番を切り替えて、バイトが入れかわるようすを見ましょう。",
+        en: "An unsigned int is an int with no minus sign, so its 4 bytes hold 0 to 4294967295. Type a number, or press +1 until a byte goes from 0xFF to 0x00, and watch the next byte go up by one. That is a carry, like 99 + 1. Then switch the byte order and watch the bytes swap places.",
+        ja: "unsigned int は、マイナスのない int です。4バイトで0から4294967295までの数が入ります。数を入力するか、バイトが0xFFから0x00になるまで+1を押して、となりのバイトが1増えるのを見ましょう。99 + 1 のような繰り上がりです。次にバイトの順番を切り替えて、バイトが入れかわるようすを見ましょう。",
       }}
     >
       <div className="bytes-number">

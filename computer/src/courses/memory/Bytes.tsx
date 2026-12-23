@@ -15,13 +15,14 @@ export default function BytesLesson() {
           en={
             <>
               In the toy chip, each address picked one bit. Real memory gives each address a whole byte,
-              like each RAM box of the CPU part's toy CPU. A program never reads just one bit. So how do numbers and text fit
-              into a row of bytes?
+              like each RAM box of the CPU part's toy CPU. A program never reads just one bit. Even when it asks for one
+              byte, the cache fetches the whole 64-byte line that holds it, as the last lesson showed, and the CPU picks
+              that byte out of the line. So how do numbers and text fit into a row of bytes?
             </>
           }
           ja={
             <>
-              おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、「CPUのしくみ」に出てきたおもちゃのCPUのRAMの箱と同じように、アドレス1つに1バイトがまるごと割り当てられています。プログラムが1ビットだけを読むことはありません。では、数や文字列は、バイトの並びにどう収まるのでしょう？
+              おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、「CPUのしくみ」に出てきたおもちゃのCPUのRAMの箱と同じように、アドレス1つに1バイトがまるごと割り当てられています。プログラムが1ビットだけを読むことはありません。1バイトを読むときも、前のレッスンで見たように、キャッシュはそのバイトを含む64バイトのラインをまるごと読み、CPUがその中から1バイトを取り出します。では、数や文字列は、バイトの並びにどう収まるのでしょう？
             </>
           }
         />
@@ -35,15 +36,16 @@ export default function BytesLesson() {
           en={
             <>
               A byte holds a number from 0 to 255. Programmers usually write bytes in <strong>hexadecimal</strong>, or
-              base 16. Its digits are 0 to 9 and then A to F. Two hex digits make one byte, so 0x00 is 0 and 0xFF is
-              255. The 0x in front marks the number as hex. Memory is one long row of bytes numbered 0, 1, 2, and so
+              base 16. Its digits are 0 to 9 and then A to F, so A is 10 and F is 15. The 0x in front marks a number as
+              hex. One hex digit stands for exactly 4 bits, 0000 to 1111. So two hex digits make one byte. For example,
+              0x41 is 4 × 16 + 1 = 65, and 0xFF is 15 × 16 + 15 = 255. Memory is one long row of bytes numbered 0, 1, 2, and so
               on. A byte's number is its address.
             </>
           }
           ja={
             <>
               1バイトには、0から255までの数が入ります。プログラマはふつう、バイトを<strong>16進数</strong>
-              で書きます。16進数では、数字が0から9まで進んだあと、AからFが続きます。16進数の2けたで1バイトなので、0x00は0、0xFFは255です。前についている0xは、16進数だという印です。メモリは0、1、2と番号のついたバイトの長い列です。その番号がバイトのアドレスです。
+              で書きます。16進数では、数字が0から9まで進んだあと、AからFが続きます。Aは10、Fは15です。前につける0xは、16進数だという印です。16進数の1けたは、ちょうど4ビット（0000〜1111）を表します。だから2けたで1バイトです。たとえば、0x41は4 × 16 + 1 = 65、0xFFは15 × 16 + 15 = 255です。メモリは0、1、2と番号のついたバイトの長い列です。その番号がバイトのアドレスです。
             </>
           }
         />
@@ -62,7 +64,7 @@ export default function BytesLesson() {
             <>
               <Term def={GLOSSARY.cLanguage}>C言語</Term>の<Term def={GLOSSARY.int}>int</Term>は4バイトで、CPUはそれをとなり合った4つのアドレスに書き込みます。では、どのバイトが先頭に来るのでしょう？
               <strong>リトルエンディアン</strong>
-              のCPUは、いちばん下の位のバイト、つまりいちばん小さい位を受け持つバイトを、いちばん小さいアドレスに置きます。
+              のCPUは、いちばん下の位のバイトを、いちばん小さいアドレスに置きます。
               <strong>ビッグエンディアン</strong>
               のCPUは、そこにいちばん上の位のバイトを置きます。<Term def={GLOSSARY.x86}>x86</Term>やほとんどの<Term def={GLOSSARY.arm}>ARM</Term>のCPUは、リトルエンディアンです。
             </>
@@ -83,7 +85,7 @@ export default function BytesLesson() {
             }
             ja={
               <>
-                この名前は、1726年の小説『ガリバー旅行記』から来ています。物語の中では、ゆで卵をどちらの端から割るかで、2つの国が戦争をします。1980年に、コンピュータ科学者のダニー・コーエンがこの名前を借りました。インターネットの通信規約では、数をビッグエンディアンの順番で並べます。そのためリトルエンディアンのコンピュータは、<Term def={GLOSSARY.packetHeader}>パケットのヘッダ</Term>から数を読むとき、バイトを入れかえなければなりません。
+                この名前は、1726年の小説『ガリバー旅行記』から来ています。物語の中では、ゆで卵をどちらの端から割るかで、2つの国が戦争をします。1980年に、コンピュータ科学者のダニー・コーエンがこの名前を借りました。インターネットの通信プロトコルでは、数をビッグエンディアンの順番で並べます。そのためリトルエンディアンのコンピュータは、<Term def={GLOSSARY.packetHeader}>パケットのヘッダ</Term>から数を読むとき、バイトを入れかえなければなりません。
               </>
             }
           />
@@ -138,14 +140,15 @@ export default function BytesLesson() {
         <T
           en={
             <>
-              Every type in C has a fixed size. On a 64-bit machine, a <Term def={GLOSSARY.char}>char</Term> is 1 byte, an int is 4, a <Term def={GLOSSARY.double}>double</Term> is 8, and a{" "}
+              Every type in C has a fixed size. Most PCs today are 64-bit machines, which means their registers and
+              addresses are 64 bits wide. On a 64-bit machine, a <Term def={GLOSSARY.char}>char</Term> is 1 byte, an int is 4, a <Term def={GLOSSARY.double}>double</Term> is 8, and a{" "}
               <strong>pointer</strong> is 8. A pointer holds an address, and a 64-bit machine stores every address in 64
               bits.
             </>
           }
           ja={
             <>
-              C言語の型には、それぞれ決まった大きさがあります。64ビットのマシンでは、<Term def={GLOSSARY.char}>char</Term>は1バイト、intは4バイト、<Term def={GLOSSARY.double}>double</Term>は8バイト、
+              C言語の型には、それぞれ決まった大きさがあります。いまのPCの多くは64ビットのマシンです。つまり、レジスタとアドレスが64ビットの幅を持っています。64ビットのマシンでは、<Term def={GLOSSARY.char}>char</Term>は1バイト、intは4バイト、<Term def={GLOSSARY.double}>double</Term>は8バイト、
               <strong>ポインタ</strong>
               は8バイトです。ポインタにはアドレスが入っていて、64ビットのマシンはアドレスを64ビットで持つからです。
             </>

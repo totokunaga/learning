@@ -36,8 +36,8 @@ const LEVEL_TEXT: Record<ZoomLevelId, LevelText> = {
   array: {
     name: { en: "Cells inside a bank", ja: "バンクの中のセル" },
     what: {
-      en: "Word lines run across and bit lines run down. Each cell sits next to where one word line meets one bit line.",
-      ja: "ワード線が横に、ビット線が縦に走っています。セルは、ワード線とビット線が交わるところに1つずつあります。",
+      en: "Word lines run across and bit lines run down. Each cell sits next to where one word line meets one bit line. The next lesson shows what these wires and the sense amplifiers do.",
+      ja: "ワード線が横に、ビット線が縦に走っています。セルは、ワード線とビット線が交わるところに1つずつあります。これらの配線とセンスアンプのはたらきは、次のレッスンで見ます。",
     },
     fact: { en: "A bank has tens of thousands of rows of cells.", ja: "1つのバンクには、セルの行が何万本もあります。" },
   },

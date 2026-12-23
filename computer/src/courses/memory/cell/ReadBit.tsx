@@ -25,15 +25,15 @@ const PHASE_TEXT: Record<ReadPhaseId, PhaseText> = {
   share: {
     name: { en: "Open the cell", ja: "セルを開く" },
     body: {
-      en: "The word line turns on. The charge spreads over the capacitor and the bit line. The bit line holds about ten times more charge, so its voltage changes only a little. The capacitor's charge is now close to half, so it no longer holds a clear bit.",
+      en: "The word line turns on. The charge spreads over the capacitor and the bit line. The bit line can hold about ten times more charge than the cell, so its voltage changes only a little. The capacitor's charge is now close to half, so it no longer holds a clear bit.",
       ja: "ワード線がONになり、電荷がコンデンサとビット線に広がります。ビット線はセルの約10倍の電荷をためられるので、電圧は少ししか変わりません。コンデンサの電荷も半分近くになり、はっきりしたビットではなくなりました。",
     },
   },
   sense: {
     name: { en: "Sense", ja: "検出" },
     body: {
-      en: "The sense amplifier compares the bit line voltage with half. It drives a voltage above half up to 1, and a voltage below half down to 0. The chip has now read the bit.",
-      ja: "センスアンプが、ビット線の電圧を半分と比べます。半分より上なら1まで引き上げ、下なら0まで引き下げます。これでチップはビットを読み取りました。",
+      en: "The sense amplifier compares the bit line voltage with half. It pushes a voltage above half up to full voltage, a 1, and a voltage below half down to zero, a 0. The chip has now read the bit.",
+      ja: "センスアンプが、ビット線の電圧を半分と比べます。半分より上なら最大の電圧まで引き上げて1に、下なら0ボルトまで引き下げて0にします。これでチップはビットを読み取りました。",
     },
   },
   restore: {

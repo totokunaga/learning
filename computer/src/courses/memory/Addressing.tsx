@@ -15,14 +15,14 @@ export default function AddressingLesson() {
         <T
           en={
             <>
-              A DRAM cell is a capacitor where a word line crosses a bit line, and the cells are laid out in a grid. A 16
-              GB stick holds about 137 billion of them. As in the CPU part's fetch, decode, execute lesson, the CPU asks
-              for data by its address. How does the chip use one number to find one cell among billions?
+              A DRAM cell, one transistor and one capacitor, sits where a word line crosses a bit line, and the cells are
+              laid out in a grid. A 16 GB stick holds about 137 billion of them. As in the CPU part's "Fetch, decode,
+              execute" lesson, the CPU asks for data by its address. How does the chip use one number to find one cell among billions?
             </>
           }
           ja={
             <>
-              DRAMのセルは、ワード線とビット線が交わるところにあるコンデンサで、格子の形に並んでいるのでしたね。16GBのスティックには、セルが約1370億個あります。「CPUのしくみ」の「フェッチ、デコード、実行」のレッスンで見たように、CPUはアドレスでデータを要求します。チップは、たった1つの番号で、何十億ものセルから1つをどうやって見つけるのでしょう？
+              DRAMのセル（トランジスタ1個とコンデンサ1個）は、ワード線とビット線が交わるところにあり、格子の形に並んでいるのでしたね。16 GBのスティックには、セルが約1370億個あります。「CPUのしくみ」の「フェッチ、デコード、実行」のレッスンで見たように、CPUはアドレスでデータを要求します。チップは、たった1つの番号で、何十億ものセルから1つをどうやって見つけるのでしょう？
             </>
           }
         />
@@ -38,8 +38,9 @@ export default function AddressingLesson() {
               The chip never searches. It splits the address bits into groups, and each group picks one part of the chip. In our
               toy chip, the first bit picks a <strong>bank</strong>, which is one grid of cells that works on its own.
               The next 3 bits pick a <strong>row</strong> in that bank, and the last 3 bits pick a{" "}
-              <strong>column</strong> in that row. Real chips are bigger. A common DDR4 chip has 16 banks, each
-              bank has 65,536 rows, and each row holds 8,192 bits.
+              <strong>column</strong> in that row. Real chips are bigger. This lesson uses numbers for DDR4, which is
+              simpler than the DDR5 stick in the first lesson. A common DDR4 chip has 16 banks, each bank has 65,536
+              rows, and each row holds 8,192 bits.
             </>
           }
           ja={
@@ -48,7 +49,7 @@ export default function AddressingLesson() {
               <strong>バンク</strong>
               を選びます。バンクとは、それだけで独立して動くセルの格子のことです。次の3ビットがそのバンクの中の
               <strong>行</strong>を、最後の3ビットがその行の中の<strong>列</strong>
-              を選びます。本物のチップはもっと大きいです。よくあるDDR4のチップには16個のバンクがあります。1つのバンクには65,536行があり、1行には8,192ビットが入っています。
+              を選びます。本物のチップはもっと大きいです。このレッスンでは、最初のレッスンのDDR5よりしくみが単純な、DDR4の数字を使います。よくあるDDR4のチップには16個のバンクがあります。1つのバンクには65,536行があり、1行には8,192ビットが入っています。
             </>
           }
         />
@@ -102,7 +103,8 @@ export default function AddressingLesson() {
             <>
               Opening a row is the slow part. While a row stays in the row buffer, the bank can read any column of it
               without opening the row again. The memory controller controls a bank with three commands. <strong>Precharge</strong> closes the
-              open row, and the sense amplifiers write its bits back into the cells. <strong>Activate</strong> opens a
+              open row and sets the bit lines back to half voltage, ready for the next row. The row's bits were already
+              written back while it was open. <strong>Activate</strong> opens a
               row and copies it into the row buffer. <strong>Read</strong> picks a column out of the row buffer.
             </>
           }
@@ -110,7 +112,7 @@ export default function AddressingLesson() {
             <>
               時間がかかるのは、行を開くところです。行が行バッファに入っている間は、バンクはその行のどの列でも、行を開き直さずに読めます。メモリコントローラは、3つのコマンドでバンクを制御します。
               <strong>プリチャージ</strong>
-              は開いている行を閉じます。このとき、センスアンプがその行のビットをセルに書き戻します。
+              は、開いている行を閉じ、ビット線を半分の電圧に戻して次の行に備えます。行のビットは、開いている間にもう書き戻されています。
               <strong>アクティベート</strong>は行を開き、行バッファに写します。<strong>リード</strong>
               は行バッファから列を選び出します。
             </>
@@ -121,8 +123,8 @@ export default function AddressingLesson() {
         <T
           en={
             <>
-              If the row you want is already open, that is a <strong>row hit</strong>, and the bank needs only Read. If no
-              row is open, the bank is empty and needs Activate and then Read. If a different row is open, that is a{" "}
+              If the row you want is already open, that is a <strong>row hit</strong>, and the bank needs only Read. If every
+              row is closed, the row buffer is empty, so the bank needs Activate and then Read. If a different row is open, that is a{" "}
               <strong>row miss</strong>, and the bank needs all three. A row hit is not the cache hit from the CPU part. It
               happens inside the DRAM chip, after the CPU's caches have already missed. On a common DDR4 stick, each command takes about
               14 nanoseconds, written 14 ns. So a miss takes about three times as long as a hit.
@@ -131,7 +133,7 @@ export default function AddressingLesson() {
           ja={
             <>
               ほしい行がもう開いていれば<strong>行ヒット</strong>
-              で、リードだけで済みます。どの行も開いていなければバンクは空なので、アクティベートしてからリードします。別の行が開いていれば
+              で、リードだけで済みます。どの行も閉じていれば行バッファは空なので、アクティベートしてからリードします。別の行が開いていれば
               <strong>行ミス</strong>
               で、3つのコマンドが全部必要です。行ヒットは、「CPUのしくみ」で見たキャッシュヒットとは別のものです。CPUのキャッシュがミスしたあとで、DRAMのチップの中で起きます。よくあるDDR4のスティックでは、コマンド1つに約14ナノ秒（14 ns）かかります。つまり、ミスはヒットのおよそ3倍の時間がかかります。
             </>
@@ -167,13 +169,13 @@ export default function AddressingLesson() {
             <>
               The memory controller is inside the CPU chip. Copper traces in the motherboard connect it to the slots
               that hold the RAM sticks. These traces are the real version of the address bus and data bus of the CPU part's
-              toy CPU. The real address bus carries more than an address. It carries the commands and the bank, row,
-              and column numbers. The data bus has 64 wires. On a DDR4 stick with 8 chips, each chip drives 8 of those 64 wires.
+              toy CPU. The real address bus carries commands as well as the address, and it sends the address as
+              bank, row, and column numbers. The data bus has 64 wires. On a DDR4 stick with 8 chips, each chip drives 8 of those 64 wires.
             </>
           }
           ja={
             <>
-              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、「CPUのしくみ」に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスが運ぶのは、アドレスだけではありません。コマンドと、バンク・行・列の番号を運びます。データバスには64本の配線があります。チップが8個のDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
+              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、「CPUのしくみ」に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスは、アドレスに加えてコマンドも運びます。アドレスは、バンク・行・列の番号に分けて送ります。データバスには64本の配線があります。チップが8個のDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
             </>
           }
         />
@@ -185,14 +187,15 @@ export default function AddressingLesson() {
               One Read returns a <strong>burst</strong> of 8 transfers. Each transfer moves 64 bits, which is 8
               bytes. That makes 64 bytes, the size of one <Term def={GLOSSARY.cacheLine}>cache line</Term>.
               DDR stands for double data rate. The bus sends data on both the rising and the falling edge of the clock.
-              A DDR4-3200 stick makes 3,200 million transfers per second, so it can deliver up to 25.6 GB every second.
+              A DDR4-3200 stick makes 3,200 million transfers per second. 3,200 million × 8 bytes is 25.6 GB, so the
+              stick can deliver up to 25.6 GB every second.
             </>
           }
           ja={
             <>
               リード1回で、8回の転送がひと続きになった
               <strong>バースト</strong>
-              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックは1秒に32億回転送するので、1秒あたり最大25.6GBを届けられます。
+              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックは、1秒に32億回転送します。32億 × 8バイト = 25.6 GBなので、1秒あたり最大25.6 GBを届けられます。
             </>
           }
         />

@@ -75,8 +75,8 @@ const STEP_TEXT: readonly Bi[] = [
     ja: "スタックは、アドレス空間のいちばん上のあたりに置かれます。今は空っぽで、下に向かって伸びます。",
   },
   {
-    en: "Finally the CPU jumps to the program's start code, which calls main. main's frame is the first one on the stack. The program is running.",
-    ja: "最後に、CPUはプログラムの起動コードにジャンプし、起動コードが main を呼びます。main のフレームが、スタックの最初のフレームです。これでプログラムが動き出しました。",
+    en: "Finally the CPU jumps to the program's start code, which calls main. main's stack frame is the first one on the stack. The program is running.",
+    ja: "最後に、CPUはプログラムの起動コードにジャンプし、起動コードが main を呼びます。main のスタックフレームが、スタックの最初のフレームです。これでプログラムが動き出しました。",
   },
 ];
 

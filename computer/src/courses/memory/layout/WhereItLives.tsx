@@ -145,8 +145,8 @@ export function WhereItLives() {
     <Stage
       title={{ en: "Where does it go?", ja: "どこに置かれる？" }}
       hint={{
-        en: "Click each underlined name. Its chip moves to its segment and stays there.",
-        ja: "下線のついた名前を1つずつクリックしましょう。名前のチップが置き場所のセグメントに入り、そのまま残ります。",
+        en: "Click each underlined name. Its chip moves to its segment and stays there. A * written before a name where the variable is made, as in char *name, makes it a pointer. In x * x, the * means multiply.",
+        ja: "下線のついた名前を1つずつクリックしましょう。名前のチップが置き場所のセグメントに入り、そのまま残ります。char *name のように、変数を作るところで名前の前に * をつけると、その変数はポインタになります。x * x の * はかけ算です。",
       }}
     >
       <div className="layout-where" ref={boxRef}>

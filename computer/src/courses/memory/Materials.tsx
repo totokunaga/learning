@@ -38,8 +38,8 @@ export default function MaterialsLesson() {
             <>
               A RAM stick has four kinds of parts. The <strong>circuit board</strong> holds everything together. The black{" "}
               <strong><Term def={GLOSSARY.dram}>DRAM</Term> chips</strong> store the bits. The <strong>gold contacts</strong> along the bottom edge connect
-              the stick to the motherboard. A small chip called the <strong>SPD</strong> holds a record of what kind of
-              stick it is, and the computer reads that record.
+              the stick to the motherboard. A small chip called the <strong>SPD</strong>, short for serial presence detect, holds a record of
+              what kind of stick it is, and the computer reads that record.
             </>
           }
           ja={
@@ -47,7 +47,7 @@ export default function MaterialsLesson() {
               RAMスティックの部品は4種類です。<strong>基板</strong>がすべてを支えています。黒い
               <strong><Term def={GLOSSARY.dram}>DRAM</Term>チップ</strong>がビットを記憶します。下のふちに並ぶ<strong>金の端子</strong>
               が、スティックとマザーボードをつなぎます。<strong>SPD</strong>
-              という小さなチップには、これがどんな種類のスティックなのかが記録されていて、コンピュータがそれを読み取ります。
+              （シリアル・プレゼンス・ディテクト）という小さなチップには、これがどんな種類のスティックなのかが記録されていて、コンピュータがそれを読み取ります。
             </>
           }
         />
@@ -101,7 +101,7 @@ export default function MaterialsLesson() {
         <T
           en={
             <>
-              Under the black plastic of each chip is a silicon die, cut from a wafer as in the CPU part's silicon
+              Under the black plastic of each chip is a silicon die, cut from a wafer as in the CPU part's "From sand to silicon"
               lesson. One wafer holds about a thousand DRAM dies.
               Each die holds billions of tiny <strong>cells</strong> in grids. Each cell stores one bit. Zoom in step by
               step to see how small they are.
@@ -109,7 +109,7 @@ export default function MaterialsLesson() {
           }
           ja={
             <>
-              チップの黒いプラスチックの下には、シリコンのダイがあります。「CPUのしくみ」のシリコンのレッスンで見たように、ダイはウェハから切り出したものです。1枚のウェハから、DRAMのダイが約1000個とれます。ダイの上には、何十億個もの小さな
+              チップの黒いプラスチックの下には、シリコンのダイがあります。「CPUのしくみ」の「砂からシリコンへ」のレッスンで見たように、ダイはウェハから切り出したものです。1枚のウェハから、DRAMのダイが約1000個とれます。ダイの上には、何十億個もの小さな
               <strong>セル</strong>
               が格子の形に並んでいます。セル1個が1ビットを記憶します。1段ずつズームして、どれほど小さいのか見てみましょう。
             </>

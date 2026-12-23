@@ -40,19 +40,19 @@ export default function StackLesson() {
               Each call <strong>pushes</strong> a <strong>stack frame</strong>, which has nothing to do with the frames
               of RAM in the virtual memory lesson. The stack frame holds the{" "}
               <strong>return address</strong>, which is the spot in the caller to go back to, and the function's{" "}
-              <Term def={GLOSSARY.parameter}>parameters</Term> and local variables. The <Term def={GLOSSARY.compiler}>compiler</Term> often keeps a few of the variables in CPU
-              registers instead. A
-              CPU register called the <strong>stack pointer</strong>, or SP, holds the address where the stack ends.
-              Pushing a frame moves SP down.
+              <Term def={GLOSSARY.parameter}>parameters</Term> and local variables. A CPU register called the{" "}
+              <strong>stack pointer</strong>, or SP, holds the address of the newest end of the stack, the lowest
+              address in use. Pushing a frame moves SP down. The <Term def={GLOSSARY.compiler}>compiler</Term> often
+              keeps a few of the variables in CPU registers instead of the frame.
             </>
           }
           ja={
             <>
               関数を呼ぶたびに、<strong>スタックフレーム</strong>が1つ<strong>プッシュ</strong>
               されます。スタックフレームは、仮想メモリのレッスンに出てきたRAMのフレームとは別のものです。スタックフレームには、<strong>戻りアドレス</strong>
-              と、その関数の<Term def={GLOSSARY.parameter}>引数</Term>とローカル変数が入ります。戻りアドレスとは、呼んだ側のどこに戻るかを示すアドレスです。ただし、<Term def={GLOSSARY.compiler}>コンパイラ</Term>は、変数のいくつかを、フレームではなくCPUのレジスタに置くこともよくあります。CPUには
+              と、その関数の<Term def={GLOSSARY.parameter}>引数</Term>とローカル変数が入ります。戻りアドレスとは、呼んだ側のどこに戻るかを示すアドレスです。CPUには
               <strong>スタックポインタ</strong>
-              （SP）というレジスタがあり、スタックの終わりのアドレスを持っています。フレームをプッシュすると、SPは下へ動きます。
+              （SP）というレジスタがあり、スタックのいちばん新しい端、つまり使っている中でいちばん小さいアドレスを持っています。フレームをプッシュすると、SPは下へ動きます。なお、<Term def={GLOSSARY.compiler}>コンパイラ</Term>は、変数のいくつかを、フレームではなくCPUのレジスタに置くこともよくあります。
             </>
           }
         />
@@ -125,7 +125,7 @@ export default function StackLesson() {
         <T
           en={
             <>
-              The stack has a size limit. Below it, the operating system leaves memory the program may not use. If calls
+              The stack has a size limit. Below it, the operating system leaves a <strong>guard</strong>, memory the program may not use. If calls
               keep adding frames, the next frame overlaps that memory and the program crashes. That is a{" "}
               <strong>stack overflow</strong>. A missing base case is the usual cause, because then the function calls
               itself forever.
@@ -133,7 +133,7 @@ export default function StackLesson() {
           }
           ja={
             <>
-              スタックには大きさの上限があります。その下には、プログラムが使ってはいけないメモリをOSが置いています。呼び出しのたびにフレームが増え続けると、次のフレームがそのメモリに重なり、プログラムが止まります。これが
+              スタックには大きさの上限があります。その下には、プログラムが使ってはいけないメモリをOSが置いています。これを<strong>ガード</strong>と呼びます。呼び出しのたびにフレームが増え続けると、次のフレームがそのメモリに重なり、プログラムが止まります。これが
               <strong>スタックオーバーフロー</strong>
               です。よくある原因は、終了条件を書き忘れることです。そうすると、関数は自分自身を永遠に呼び続けます。
             </>
@@ -154,7 +154,7 @@ export default function StackLesson() {
             }
             ja={
               <>
-                Linuxでは、プログラムのメインスレッドのスタックは、ふつう8MBまでに制限されています。<code>fact</code>{" "}
+                Linuxでは、プログラムのメインスレッドのスタックは、ふつう8 MBまでに制限されています。<code>fact</code>{" "}
                 のフレームは数十バイトなので、いっぱいにするには1万回をはるかに超える呼び出しが必要です。このおもちゃのスタックにはフレーム8個分の場所しかないので、オーバーフローするようすを見ることができます。プログラミングの質問サイト「Stack
                 Overflow」の名前は、この現象から来ています。
               </>
