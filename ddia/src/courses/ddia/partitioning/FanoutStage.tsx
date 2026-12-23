@@ -190,8 +190,8 @@ export function FanoutStage() {
       </p>
       <p className="part-note">
         <T
-          en={`Each partition here answers slowly 1 time in ${1 / SLOW_CHANCE}, which puts the slow answers at its p99. The whole answer is slow when any partition it waits for is slow. With k partitions, that happens with a chance of 1 − 0.99^k.`}
-          ja={`ここでは、どのパーティションも${1 / SLOW_CHANCE}回に1回だけ遅く答えます。遅い答えは、そのパーティションのp99にあたります。待っているパーティションのどれか1つでも遅ければ、答え全体が遅くなります。k個に問い合わせるなら、その確率は 1 − 0.99^k です。`}
+          en={`Each partition here answers slowly 1 time in ${1 / SLOW_CHANCE}, so 99% of its answers are fast and the slowest 1% are slow. The whole answer is slow when any partition it waits for is slow. With k partitions, that happens with a chance of 1 − 0.99^k.`}
+          ja={`ここでは、どのパーティションも${1 / SLOW_CHANCE}回に1回だけ遅く答えます。つまり答えの99%は速く、いちばん遅い1%だけが遅い答えです。待っているパーティションのどれか1つでも遅ければ、答え全体が遅くなります。k個に問い合わせるなら、その確率は 1 − 0.99^k です。`}
         />
       </p>
     </div>

@@ -175,7 +175,7 @@ export function ClockStage() {
           </span>
           <strong className="mono">{Math.round(lost * 100)}%</strong>
           <span className="flt-muted">
-            <T en="of the time between syncs" ja="同期と同期のあいだの、この割合の時間" />
+            <T en="of the time between syncs" ja="同期から次の同期までの時間のうち、この割合" />
           </span>
         </div>
       </div>
@@ -193,8 +193,8 @@ export function ClockStage() {
       </div>
       <p className="flt-note">
         <T
-          en="This demo assumes that node 1's clock is exact, the drift is steady, and each sync sets node 3's clock exactly right. Real NTP leaves some error and usually slows or speeds the clock instead of jumping."
-          ja="簡単にしています。ノード1の時計は正確で、ずれる速さは一定で、同期のたびにノード3の時計はぴったり正しくなるとしています。本物のNTPでは誤差が残り、時計を跳ばすかわりに、ふつうは進み方を少し速めたり遅めたりして直します。"
+          en="This demo assumes that node 1's clock is exact, the drift is steady, and each sync sets node 3's clock exactly right. Real NTP leaves some error and usually slows or speeds the clock instead of jumping. 1,024 s is NTP's longest usual wait between checks."
+          ja="簡単にしています。ノード1の時計は正確で、ずれる速さは一定で、同期のたびにノード3の時計はぴったり正しくなるとしています。本物のNTPでは誤差が残り、時計を跳ばすかわりに、ふつうは進み方を少し速めたり遅めたりして直します。1,024秒は、NTPが時刻を確かめる間隔として、ふつう使われるいちばん長い値です。"
         />
       </p>
     </Stage>

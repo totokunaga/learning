@@ -59,7 +59,7 @@ export function LagStage() {
             </g>
           ))}
           {[0, 1, 2, 3, 4, 5, 6].map((s) => (
-            <text key={s} className="repl-tick" x={x(s * 1000)} y={H - PAD.bottom + 16} textAnchor="middle">
+            <text key={s} className="repl-tick" x={x(s * 1000)} y={H - PAD.bottom + 16} textAnchor={s === 0 ? "start" : "middle"}>
               {s} s
             </text>
           ))}

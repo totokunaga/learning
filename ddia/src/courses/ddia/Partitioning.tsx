@@ -163,13 +163,13 @@ export default function PartitioningLesson() {
               Each partition owns a continuous range of keys, so anyone who knows the boundaries knows which partition to
               ask. Keys stay sorted inside each partition, so a range read such as every user from m to r touches few
               partitions. The boundaries follow the data, not the alphabet, because some letters start far more keys than
-              others. Bigtable, HBase and MongoDB before version 2.4 use this method.
+              others. Bigtable, HBase and MongoDB's ranged sharding use this method.
             </>
           }
           ja={
             <>
               1つめの方法は<strong>キー範囲によるパーティショニング</strong>
-              で、紙の百科事典の巻の分け方と同じです。それぞれのパーティションが連続したキーの範囲を受け持つので、境目さえ知っていれば、どのパーティションに聞けばよいかわかります。パーティションの中ではキーが並べた順に入っているので、「mからrまでのユーザー全員」のような範囲読み取りは、少しのパーティションですみます。キーが多い文字と少ない文字があるので、境目はアルファベットで均等にではなく、データに合わせて決めます。Bigtable、HBase、それにバージョン2.4より前のMongoDBが、この方法を使っています。
+              で、紙の百科事典の巻の分け方と同じです。それぞれのパーティションが連続したキーの範囲を受け持つので、境目さえ知っていれば、どのパーティションに聞けばよいかわかります。パーティションの中ではキーが並べた順に入っているので、「mからrまでのユーザー全員」のような範囲読み取りは、少しのパーティションですみます。その文字で始まるキーが多い文字と、少ない文字があるので、境目はアルファベットで均等にではなく、データに合わせて決めます。Bigtable、HBase、それにMongoDBの範囲シャーディングが、この方法を使っています。
             </>
           }
         />
@@ -198,8 +198,9 @@ export default function PartitioningLesson() {
               The other method is <strong>hash partitioning</strong>. A hash function turns a key into a number that looks
               random, and the same key always gets the same number. Each partition owns a range of those numbers. Keys that
               sit next to each other in sorted order get unrelated numbers. In the first demo below, maya hashes to 51,561,
-              olga to 23,203 and priya to 860, so three names in a row land on three different partitions. Cassandra and
-              MongoDB use a hash function called MD5, and Voldemort uses the Fowler–Noll–Vo (FNV) hash. This lesson's demos
+              olga to 23,203 and priya to 860, so three names in a row land on three different partitions. MongoDB uses
+              a hash function called MD5, Cassandra uses MurmurHash3 (versions before 1.2 used MD5), and Voldemort uses the
+              Fowler–Noll–Vo (FNV) hash. This lesson's demos
               use FNV-1a, which gives a number from 0 to about 4.3 billion. The first demo keeps only its top 16 bits, a
               number from 0 to 65,535. A hash spreads keys well but throws away their order, so in MongoDB's hashed mode a
               range read goes to every partition.
@@ -208,7 +209,7 @@ export default function PartitioningLesson() {
           ja={
             <>
               もう1つの方法は<strong>ハッシュによるパーティショニング</strong>
-              です。ハッシュ関数は、キーをでたらめに見える数に変えます。同じキーなら、いつも同じ数になります。それぞれのパーティションは、この数（ハッシュ値）の範囲を受け持ちます。並べたときにとなりどうしのキーでも、ハッシュ値はばらばらです。下の1つめのデモでは、mayaのハッシュ値は51,561、olgaは23,203、priyaは860です。並んだ3つの名前が、3つの別々のパーティションに入ります。CassandraとMongoDBはMD5というハッシュ関数を、VoldemortはFowler–Noll–Vo（FNV）ハッシュを使います。このレッスンのデモはFNV-1aを使います。FNV-1aは0から約43億までの数を返し、1つめのデモではその上位16ビット、つまり0から65,535までの数だけを使います。ハッシュはキーをよく散らしますが、キーの順番は失われます。そのためMongoDBのハッシュ方式では、範囲読み取りがすべてのパーティションに送られます。
+              です。ハッシュ関数は、キーをでたらめに見える数に変えます。同じキーなら、いつも同じ数になります。それぞれのパーティションは、この数（ハッシュ値）の範囲を受け持ちます。並べたときにとなりどうしのキーでも、ハッシュ値はばらばらです。下の1つめのデモでは、mayaのハッシュ値は51,561、olgaは23,203、priyaは860です。並んだ3つの名前が、3つの別々のパーティションに入ります。MongoDBはMD5というハッシュ関数を、CassandraはMurmurHash3を、VoldemortはFowler–Noll–Vo（FNV）ハッシュを使います。Cassandraも、バージョン1.2より前はMD5を使っていました。このレッスンのデモはFNV-1aを使います。FNV-1aは0から約43億までの数を返し、1つめのデモではその上位16ビット、つまり0から65,535までの数だけを使います。ハッシュはキーをよく散らしますが、キーの順番は失われます。そのためMongoDBのハッシュ方式では、範囲読み取りがすべてのパーティションに送られます。
             </>
           }
         />
@@ -384,8 +385,8 @@ export default function PartitioningLesson() {
               ja: "ノードを足したり外したりしたあと、別のノードへ移ったキーの数 ÷ キー全体の数。N台からN + 1台にするとき、最小は新しいノードの取り分の 1 / (N + 1) です。hash mod N では、キーのおよそ N / (N + 1) が動きます。",
             },
             example: {
-              en: "From 10 to 11 nodes, hash mod N moves about 10 of every 11 keys (91%), and fixed partitions move about 1 in 11 (9%). In 2023 Notion went from 32 to 96 database machines and moved 2 of every 3 shards, the least possible when the new machines must end up with 64 of 96 shares (Notion engineering blog, July 2023).",
-              ja: "10台から11台にすると、hash mod N ではキーの約11個に10個（91%）が動き、パーティション数を固定した方式では約11個に1個（9%）です。Notionは2023年にデータベースのマシンを32台から96台に増やし、シャードの3つに2つを動かしました。新しいマシンが96のうち64の取り分を持つ必要があるので、これが最小です（Notionのエンジニアリングブログ、2023年7月）。",
+              en: "From 10 to 11 nodes, hash mod N moves about 10 of every 11 keys (91%), and fixed partitions move about 1 in 11 (9%). In 2023 Notion moved all 480 shards from 32 machines onto 96 new, smaller ones, 5 per machine. Had it kept the 32 old machines, moving 2 of every 3 shards would have been the least possible (Notion engineering blog, July 2023).",
+              ja: "10台から11台にすると、hash mod N ではキーの約11個に10個（91%）が動き、パーティション数を固定した方式では約11個に1個（9%）です。Notionは2023年に、480のシャードすべてを32台のマシンから、新しく用意した小さめのマシン96台へ、1台に5つずつ移しました。もし古い32台を使い続けていたら、動かす必要があったのは最小でシャードの3つに2つでした（Notionのエンジニアリングブログ、2023年7月）。",
             },
           },
           {
@@ -517,17 +518,17 @@ export default function PartitioningLesson() {
         <T
           en={
             <>
-              <strong>Notion, 2021 and 2023.</strong> In 2021 Notion split its Postgres database into 480 logical shards, 15
+              <strong>Notion, 2021 and 2023.</strong> In 2021 Notion split its Postgres database into 480 shards, 15
               on each of 32 machines. It partitioned by workspace ID, so the pages of one workspace stay together. The team
               chose 480 because it divides evenly by many numbers, so the cluster can grow in small steps, such as from 32
-              to 40 to 48 machines. In 2023 Notion went from 32 machines to 96. The number of shards stayed at 480, and each machine went
-              from 15 shards to 5. That is the fixed-partition strategy from the Add a node stage.
+              to 40 to 48 machines. In 2023 Notion moved every shard from the 32 machines onto 96 new, smaller ones. The number of shards stayed at
+              480, and each machine went from 15 shards to 5. That is the fixed-partition strategy from the Add a node stage.
             </>
           }
           ja={
             <>
               <strong>Notion（2021年と2023年）。</strong>
-              2021年、NotionはPostgresのデータベースを480個の論理シャードに分け、32台のマシンに15個ずつ置きました。ワークスペースIDで分けたので、1つのワークスペースのページはまとまったままです。480を選んだのは、多くの数で割り切れるからです。32台、40台、48台のように、少しずつ増やせます。2023年には、マシンを32台から96台に増やしました。シャードの数は480のままで、1台あたり15個から5個になりました。「ノードを足してみる」のステージで試した、パーティション数を固定する方式そのものです。
+              2021年、NotionはPostgresのデータベースを480個のシャードに分け、32台のマシンに15個ずつ置きました。ワークスペースIDで分けたので、1つのワークスペースのページはまとまったままです。480を選んだのは、多くの数で割り切れるからです。32台、40台、48台のように、少しずつ増やせます。2023年には、すべてのシャードを32台のマシンから、新しく用意した小さめのマシン96台へ移しました。シャードの数は480のままで、1台あたり15個から5個になりました。「ノードを足してみる」のステージで試した、パーティション数を固定する方式そのものです。
             </>
           }
         />

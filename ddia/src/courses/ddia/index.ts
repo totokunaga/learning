@@ -124,7 +124,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "Read-after-write consistency", ja: "書き込み後の読み取り一貫性" },
         { en: "Durability", ja: "永続性" },
-        { en: "Partition tolerance", ja: "分断耐性" },
+        { en: "Monotonic reads", ja: "モノトニックリード" },
         { en: "Atomicity", ja: "原子性" },
       ],
       answer: 0,

@@ -59,8 +59,8 @@ export default function TransactionsLesson() {
               The four guarantees of a transaction go by the name <strong>ACID</strong>, which Theo Härder and Andreas
               Reuter coined in 1983. <strong>Atomicity</strong> means that a transaction that fails partway leaves no trace.
               Martin Kleppmann, the author of Designing Data-Intensive Applications, suggests that "abortability" would have
-              been a better word. <strong>Consistency</strong> means that the data keeps obeying the app's rules, such as a
-              transfer never creating or destroying money. Only the app knows those rules, so this letter is really the
+              been a better word. <strong>Consistency</strong> means that the data keeps obeying the app's rules. Such a rule
+              is called an invariant, such as the rule that the two accounts above always hold $1,000 in total. Only the app knows those rules, so this letter is really the
               app's job. <strong>Isolation</strong> means that transactions running at the same time do not interfere with
               each other. <strong>Durability</strong> means that a committed write survives a crash, because the database
               first stored it on disk or copied it to other machines, as in the Replication lesson.
@@ -73,7 +73,7 @@ export default function TransactionsLesson() {
               <strong>原子性</strong>
               （Atomicity）は、途中で失敗したトランザクションが何も残さないことです。『データ指向アプリケーションデザイン』の著者マーティン・クレップマンは、「アボート可能性」と呼ぶほうがよかったと書いています。
               <strong>一貫性</strong>
-              （Consistency）は、データがアプリのルールを守り続けることです。たとえば「振り込みでお金が増えたり消えたりしない」というルールです。そのルールを知っているのはアプリだけなので、この文字は本当はアプリの仕事です。
+              （Consistency）は、データがアプリのルールを守り続けることです。このようなルールを不変条件と呼びます。たとえば「上の2つの口座の合計は、いつも1,000ドル」というルールです。そのルールを知っているのはアプリだけなので、この文字は本当はアプリの仕事です。
               <strong>分離性</strong>（Isolation）は、同時に動くトランザクションどうしが邪魔し合わないことです。
               <strong>永続性</strong>
               （Durability）は、コミットした書き込みがクラッシュしても残ることです。データベースは、先にディスクへ保存するか、「レプリケーション」のレッスンのように別のマシンへコピーしてから、コミットを伝えます。
@@ -305,7 +305,8 @@ export default function TransactionsLesson() {
               Redis really do run one transaction at a time, on one CPU core. <strong>Two-phase locking</strong> (2PL) uses
               locks. A lock is a note the database attaches to a row, saying which transaction is using it. Every read takes
               a shared lock, which other readers can share. Every write takes an exclusive lock, which only one transaction
-              can hold. A transaction keeps its locks until it ends, so readers and writers wait for each other. Two
+              can hold. To stop phantoms, 2PL also locks the search itself, such as "bookings of room 123 at noon", so a
+              transaction that would add a matching row has to wait. A transaction keeps its locks until it ends, so readers and writers wait for each other. Two
               transactions that each wait for the other are in a <strong>deadlock</strong>, and the database aborts one of
               them. <strong>Serializable snapshot isolation</strong> (SSI) lets transactions run on snapshots without waiting.
               At commit, it aborts a transaction that read data another transaction has since changed and committed.
@@ -316,7 +317,7 @@ export default function TransactionsLesson() {
               これらをすべて防げるのは、<strong>直列化可能（シリアライザブル）</strong>
               な分離だけです。作り方は3通りあります。VoltDBとRedisは、本当に1つずつ、1つのCPUコアでトランザクションを実行します。
               <strong>2相ロック</strong>
-              （2PL）は、ロックを使います。ロックとは、どのトランザクションがその行を使っているかを示す、行につける札のようなものです。読み取りは共有ロックをとります。共有ロックは、ほかの読み取りと一緒に持てます。書き込みは排他ロックをとります。排他ロックは、1つのトランザクションしか持てません。ロックはトランザクションが終わるまで持ち続けるので、読む側と書く側がおたがいを待ちます。2つのトランザクションがたがいに相手を待つ状態を
+              （2PL）は、ロックを使います。ロックとは、どのトランザクションがその行を使っているかを示す、行につける札のようなものです。読み取りは共有ロックをとります。共有ロックは、ほかの読み取りと一緒に持てます。書き込みは排他ロックをとります。排他ロックは、1つのトランザクションしか持てません。ファントムを防ぐため、2PLは「123号室の正午の予約」のような検索の条件そのものもロックします。条件に合う行を追加しようとするトランザクションは待たされます。ロックはトランザクションが終わるまで持ち続けるので、読む側と書く側がおたがいを待ちます。2つのトランザクションがたがいに相手を待つ状態を
               <strong>デッドロック</strong>
               といい、データベースは片方をアボートします。
               <strong>直列化可能スナップショット分離</strong>
@@ -402,7 +403,7 @@ export default function TransactionsLesson() {
               ),
             },
             example: {
-              en: "On RUBiS, a benchmark that imitates an auction site, PostgreSQL 9.1 aborted 0.004% of transactions under snapshot isolation, 0.03% under SSI and 0.76% under 2PL (Ports and Grittner, VLDB 2012).",
+              en: "RUBiS is a benchmark, a fixed test for comparing performance, that imitates an auction site. On it, PostgreSQL 9.1 aborted 0.004% of transactions under snapshot isolation, 0.03% under SSI and 0.76% under 2PL (Ports and Grittner, VLDB 2012).",
               ja: "オークションサイトをまねたベンチマーク（性能を比べるための決まったテスト）RUBiSで、PostgreSQL 9.1がアボートしたトランザクションは、スナップショット分離で0.004%、SSIで0.03%、2PLで0.76%でした（Ports、Grittner、VLDB 2012）。",
             },
           },
@@ -471,8 +472,8 @@ export default function TransactionsLesson() {
         <LoadTest />
         <p className="tx-note">
           <T
-            en="A simplified load. Each operation takes 1 ms, and each transaction reads 2 rows and adds 1 to one of them. An aborted client waits a random time, which grows with each abort in a row, before it retries. This demo's SSI aborts on every stale read, so it aborts more often than PostgreSQL would."
-            ja="簡単にした負荷です。1回の操作に1 msかかり、各トランザクションは2行を読んで、片方に1を足します。アボートしたクライアントは、ランダムな時間を待ってからやり直します。待つ時間は、アボートが続くたびに長くなります。このデモのSSIは古い読み取りがあれば必ずアボートするので、PostgreSQLよりアボートが多くなります。"
+            en="A simplified load. Each operation takes 1 ms, and each transaction reads 2 rows and adds 1 to one of them. An aborted client waits a random time, which grows with each abort in a row, before it retries. This demo's SSI aborts on every stale read, so it aborts more often, and commits fewer per second, than PostgreSQL would."
+            ja="簡単にした負荷です。1回の操作に1 msかかり、各トランザクションは2行を読んで、片方に1を足します。アボートしたクライアントは、ランダムな時間を待ってからやり直します。待つ時間は、アボートが続くたびに長くなります。このデモのSSIは古い読み取りがあれば必ずアボートするので、PostgreSQLよりアボートが多く、1秒あたりのコミット数も少なくなります。"
           />
         </p>
       </Stage>
@@ -487,7 +488,7 @@ export default function TransactionsLesson() {
               <strong>Bitcoin exchanges, March 2014.</strong> On March 2, an attacker sent thousands of transfer requests at
               the same moment to the Flexcoin exchange. Each request checked the balance before the others had subtracted from
               it, so the attacker could send the same coins again and again until the sending account went below zero. Flexcoin lost
-              all the bitcoins it held and shut down.
+              all the bitcoins in its online wallet and shut down.
               Two days later, the owner of Poloniex reported that about 12.3% of its bitcoins had gone the same way, through
               withdrawals sent at practically the same instant. Both are the lost update pattern: read a balance, decide,
               write. In 2017, Todd Warszawski and Peter Bailis tested 12 online shop applications that run over 2 million
@@ -497,7 +498,7 @@ export default function TransactionsLesson() {
           ja={
             <>
               <strong>ビットコイン取引所、2014年3月。</strong>
-              3月2日、攻撃者がFlexcoinという取引所に、送金のリクエストを何千件も同時に送りました。どのリクエストも、ほかのリクエストが残高を減らす前に残高を確かめたので、攻撃者は送金元の口座がマイナスになるまで、同じコインを何度も送れました。Flexcoinは持っていたビットコインをすべて失い、閉鎖しました。その2日後、Poloniexの運営者が、ほぼ同じ瞬間に送られた引き出しによって、ビットコインの約12.3%を同じように盗まれたと報告しました。どちらも「残高を読み、判断し、書く」という更新の消失のパターンです。2017年、トッド・ワルシャフスキとピーター・ベイリスは、合わせて200万以上のウェブサイトで使われている12のネットショップ用ソフトを調べ、この種の攻撃を22個見つけました。1枚のギフトカードを何度も使える、といったものです（ACIDRain、SIGMOD 2017）。
+              3月2日、攻撃者がFlexcoinという取引所に、送金のリクエストを何千件も同時に送りました。どのリクエストも、ほかのリクエストが残高を減らす前に残高を確かめたので、攻撃者は送金元の口座がマイナスになるまで、同じコインを何度も送れました。Flexcoinはオンラインのウォレット（財布）にあったビットコインをすべて失い、閉鎖しました。その2日後、Poloniexの運営者が、ほぼ同じ瞬間に送られた引き出しによって、ビットコインの約12.3%を同じように盗まれたと報告しました。どちらも「残高を読み、判断し、書く」という更新の消失のパターンです。2017年、トッド・ワルシャフスキとピーター・ベイリスは、合わせて200万以上のウェブサイトで使われている12のネットショップ用ソフトを調べ、この種の攻撃を22個見つけました。1枚のギフトカードを何度も使える、といったものです（ACIDRain、SIGMOD 2017）。
             </>
           }
         />

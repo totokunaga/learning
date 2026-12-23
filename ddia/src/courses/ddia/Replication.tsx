@@ -125,8 +125,8 @@ export default function ReplicationLesson() {
             <>
               When the leader crashes, the system needs a failover. The followers cannot tell a crashed leader from a
               slow one, so they wait until a set time passes with no reply, such as 30 seconds. This time limit is
-              called a timeout. Then they choose the follower with the most writes as the new leader, because it
-              loses the fewest. Getting every node to agree on one new leader is a problem called{" "}
+              called a timeout. Then they choose the follower with the most writes as the new leader, because
+              choosing it loses the fewest writes. Getting every node to agree on one new leader is a problem called{" "}
               <Term def={GLOSSARY.replication_consensus}>consensus</Term>. Clients then send their writes to the new
               leader. Any write the old leader never sent out is lost.
             </>
@@ -219,7 +219,7 @@ export default function ReplicationLesson() {
           en={
             <>
               Replication lag is the first number to watch. Each replica keeps its writes in order in a log, the file
-              that only grows from the Storage and retrieval lesson. A follower applies the leader's log in the same
+              from the Storage and retrieval lesson that only ever grows. A follower applies the leader's log in the same
               order, so its lag is the leader's position in the log minus the follower's. If the leader has 1,000
               writes and a follower has applied 990, the follower lags by 10 writes. Normally the lag is under a
               second. When a node is overloaded or the network has trouble, it can grow to minutes. While a follower

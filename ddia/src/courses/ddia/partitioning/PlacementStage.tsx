@@ -60,13 +60,16 @@ export function PlacementStage() {
   const last = sent > 0 ? writes[sent - 1]! : null;
   const text = TEXT[choice.workload];
   const canSpread = WORKLOADS[choice.workload].spread !== null;
+  const dated = choice.workload === "sensors" && !choice.spread;
 
   const state: PlacementSceneState = {
     writes,
     sent,
     hot,
     visited,
-    ranges: ranges.map((r) => (choice.scheme === "hash" ? { en: `hash\n${r}`, ja: `ハッシュ\n${r}` } : { en: r, ja: r })),
+    ranges: ranges.map((r) =>
+      choice.scheme === "hash" ? { en: `hash\n${r}`, ja: `ハッシュ\n${r}` } : dated ? { en: `from ${r}`, ja: `${r}〜` } : { en: r, ja: r },
+    ),
   };
 
   return (
@@ -167,8 +170,8 @@ export function PlacementStage() {
       </div>
       <p className="part-note">
         <T
-          en="Here each node holds one partition, and the key ranges were picked to fit the data already stored. Real databases keep many partitions on each node."
-          ja="ここでは、ノード1台にパーティションが1つだけあります。キーの範囲は、すでに保存されているデータに合わせて決めてあります。本物のデータベースは、1台のノードにたくさんのパーティションを置きます。"
+          en="Here each node holds one partition, and the key ranges were picked to fit the data already stored. Real databases keep many partitions on each node. A sensor key is a date and a time, so 03-04 10:30:00 means March 4 at 10:30."
+          ja="ここでは、ノード1台にパーティションが1つだけあります。キーの範囲は、すでに保存されているデータに合わせて決めてあります。本物のデータベースは、1台のノードにたくさんのパーティションを置きます。センサーのキーは日付と時刻で、03-04 10:30:00は3月4日の10時30分です。"
         />
       </p>
     </div>

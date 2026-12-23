@@ -84,8 +84,8 @@ const METRICS: readonly Metric[] = [
       ),
     },
     example: {
-      en: "etcd, the store where Kubernetes, a system that runs programs across a cluster, keeps its cluster state, waits 1,000 ms by default before it starts electing a new leader. Its tuning guide says this timeout must be at least 10 times the round-trip time between nodes.",
-      ja: "Kubernetes（クラスタ全体でプログラムを動かすシステム）がクラスタの状態を保存するetcdは、新しいリーダーを選び始めるまで、標準で1,000 ms待ちます。etcdのチューニングガイドには、このタイムアウトはノード間の往復時間の10倍以上にすること、とあります。",
+      en: "Kubernetes is a system that runs programs across a cluster. It keeps the cluster's state in a store called etcd. By default, etcd waits 1,000 ms before it starts electing a new leader. Its tuning guide says this timeout must be at least 10 times the round-trip time between nodes.",
+      ja: "Kubernetesは、クラスタ全体でプログラムを動かすシステムです。クラスタの状態は、etcdという保存先に置きます。etcdは標準で、新しいリーダーを選び始めるまで1,000 ms待ちます。etcdのチューニングガイドには、このタイムアウトはノード間の往復時間の10倍以上にすること、とあります。",
     },
   },
   {
@@ -227,7 +227,7 @@ export default function FaultsLesson() {
           }
           ja={
             <>
-              タイムアウトには時計が必要です。どのコンピュータにも時計が2つあります。時刻時計は、日付と時刻を「UTC（世界の標準時）の1970年1月1日0時からの秒数」で表します。NTPが修正するので、修正のときに過去へ跳ぶことがあります。モノトニック時計は、マシンが起動したときのような、ある時点から数えていて、けっして戻りません。NTPができるのは、進み方を最大0.05%速めたり遅めたりすることだけです。タイムアウトを測るときは、モノトニック時計を2回読んで引き算します。
+              タイムアウトには時計が必要です。どのコンピュータにも時計が2つあります。時刻時計は、日付と時刻を「UTC（世界の標準時）の1970年1月1日0時からの秒数」で表します。NTPが修正するので、修正のときに過去へ跳ぶことがあります。モノトニック時計は、マシンが起動したときのような、ある時点から数えていて、けっして戻りません。モノトニック時計に対してNTPができるのは、進み方を最大0.05%速めたり遅めたりすることだけです。タイムアウトを測るときは、モノトニック時計を2回読んで引き算します。
             </>
           }
         />
@@ -240,8 +240,8 @@ export default function FaultsLesson() {
       </p>
       <p>
         <T
-          en="Pauses break leases. Say only one client may write a file at a time. A client first gets a lease from a lock service, a server that hands out locks, and the lease runs out after 10 seconds. Client 1 checks that its lease is still valid, then freezes for 15 seconds. Its lease runs out, and client 2 gets the lease. Then client 1 wakes up and writes, sure that it still holds the lease. HBase, a database that runs on top of Hadoop's file system, once had this bug. The fix is a fencing token. With each lease, the lock service hands out a number that is one bigger than the last, such as 33 and then 34. The storage remembers the biggest token it has seen and rejects any write with a smaller one."
-          ja="一時停止は、リースのしくみを壊します。ファイルに書き込めるクライアントは一度に1つだけ、とします。クライアントはまず、ロックを配るサーバーであるロックサービスから、リースをもらいます。リースは10秒で切れます。クライアント1は、リースがまだ有効なことを確かめたあと、15秒止まります。そのあいだにリースが切れ、クライアント2がリースをもらいます。そこでクライアント1が動きだし、まだリースを持っていると信じて書き込みます。Hadoopのファイルシステムの上で動くデータベースHBaseには、実際にこのバグがありました。解決策はフェンシングトークンです。ロックサービスはリースを渡すたびに、前より1大きい番号を渡します。たとえば33の次は34です。ストレージは、それまでに見たいちばん大きいトークンを覚えておき、それより小さいトークンの書き込みを拒否します。"
+          en="Pauses break leases. Say only one client may write a file at a time. A client first gets a lease from a lock service, a server that hands out locks, and the lease runs out after 10 seconds. Client 1 checks that its lease is still valid, then freezes for 15 seconds. Its lease runs out, and client 2 gets the lease. Then client 1 wakes up and writes, sure that it still holds the lease. The database HBase once had this bug. The fix is a fencing token. With each lease, the lock service hands out a number that is one bigger than the last, such as 33 and then 34. The storage remembers the biggest token it has seen and rejects any write with a smaller one."
+          ja="一時停止は、リースのしくみを壊します。ファイルに書き込めるクライアントは一度に1つだけ、とします。クライアントはまず、ロックを配るサーバーであるロックサービスから、リースをもらいます。リースは10秒で切れます。クライアント1は、リースがまだ有効なことを確かめたあと、15秒止まります。そのあいだにリースが切れ、クライアント2がリースをもらいます。そこでクライアント1が動きだし、まだリースを持っていると信じて書き込みます。データベースのHBaseには、実際にこのバグがありました。解決策はフェンシングトークンです。ロックサービスはリースを渡すたびに、前より1大きい番号を渡します。たとえば33の次は34です。ストレージは、それまでに見たいちばん大きいトークンを覚えておき、それより小さいトークンの書き込みを拒否します。"
         />
       </p>
       <LeaseStage />
@@ -252,14 +252,14 @@ export default function FaultsLesson() {
               Fencing works only if clients are honest. A client that wants to cheat can send a made-up token. A node
               that lies, by sending false or corrupted messages, has a <b>Byzantine fault</b>. Most algorithms that
               survive liars need more than two-thirds of the nodes to work correctly, so 4 nodes can survive 1 liar.
-              Flight control computers need this, because radiation can corrupt their memory, and so do blockchains such
-              as Bitcoin, where nobody trusts anybody. A data center where one company runs every node usually doesn't.
+              Flight control computers need this, because radiation can corrupt their memory. So do blockchains such as
+              Bitcoin. A blockchain is a record of payments that many strangers keep copies of, and nobody trusts anybody. A data center where one company runs every node usually doesn't.
             </>
           }
           ja={
             <>
               フェンシングが役に立つのは、クライアントが正直なときだけです。ずるをしたいクライアントは、でたらめなトークンを送れます。うその内容や壊れた内容のメッセージを送るノードの障害を、<b>ビザンチン障害</b>
-              といいます。うそつきがいても動くアルゴリズムのほとんどは、ノードの3分の2より多くが正しく動いている必要があります。4台なら、うそつきは1台までです。放射線でメモリが壊れることのある航空機の制御コンピュータや、参加者どうしが信用し合っていないBitcoinのようなブロックチェーンには、これが必要です。1つの会社がすべてのノードを動かすデータセンターでは、ふつう必要ありません。
+              といいます。うそつきがいても動くアルゴリズムのほとんどは、ノードの3分の2より多くが正しく動いている必要があります。4台なら、うそつきは1台までです。放射線でメモリが壊れることのある航空機の制御コンピュータには、これが必要です。Bitcoinのようなブロックチェーンも同じです。ブロックチェーンは、たくさんの知らない人どうしがコピーを持ち合う支払いの記録で、だれもほかの人を信用していません。1つの会社がすべてのノードを動かすデータセンターでは、ふつう必要ありません。
             </>
           }
         />

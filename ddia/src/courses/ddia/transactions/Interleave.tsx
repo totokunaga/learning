@@ -52,7 +52,7 @@ const dollars = (v: Value): Bi => ({ en: `$${v}`, ja: `${v}ドル` });
 const TEXT: Record<ScenarioId, Text> = {
   counter: {
     chip: { en: "Counter", ja: "カウンター" },
-    rule: { en: "Both add 1 to 42, so the counter should end at 44.", ja: "2人とも42に1を足すので、カウンターは44になるはずです。" },
+    rule: { en: "Both add 1 to 42, so the counter should end at 44.", ja: "どちらも42に1を足すので、カウンターは44になるはずです。" },
     names: [
       { en: "Client 1", ja: "クライアント1" },
       { en: "Client 2", ja: "クライアント2" },
@@ -156,7 +156,7 @@ const TEXT: Record<ScenarioId, Text> = {
 const ANOMALY: Record<Anomaly, Bi> = {
   "lost-update": {
     en: "Lost update. Both clients read the same value, so the second write replaced the first one's increment.",
-    ja: "更新の消失（ロストアップデート）です。2人が同じ値を読んだので、2つめの書き込みが1つめの足し算を上書きしました。",
+    ja: "更新の消失（ロストアップデート）です。2つのクライアントが同じ値を読んだので、2つめの書き込みが1つめの足し算を上書きしました。",
   },
   "dirty-read": {
     en: "Dirty read. Alice saw part of the transfer before it committed.",
