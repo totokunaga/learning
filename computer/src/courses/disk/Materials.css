@@ -8,6 +8,7 @@
 .m3d-canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .m3d-canvas:active { cursor: grabbing; }
 .m3d-canvas.pointing { cursor: pointer; }
+.m3d-canvas > canvas { display: block; width: 100%; height: 100%; }
 .m3d-zoom { position: absolute; right: 8px; top: 8px; display: flex; flex-direction: column; gap: 4px; }
 .m3d-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 85%, transparent); color: var(--text); cursor: pointer; font-size: 1rem; line-height: 1; }
 .m3d-btn:hover { border-color: var(--accent); }

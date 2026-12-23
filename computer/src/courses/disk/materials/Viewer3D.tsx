@@ -55,7 +55,7 @@ export function Viewer3D<Id extends string>({
   const t = useT();
   const reduce = useReducedMotion();
   const wrap = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  const host = useRef<HTMLDivElement>(null);
   const parts = useRef<Map<Id, Mesh[]>>(new Map());
   const rig = useRef<Rig | null>(null);
   const live = useRef({ reduce, onSelect, selected });
@@ -65,15 +65,17 @@ export function Viewer3D<Id extends string>({
   const [zoomTip, setZoomTip] = useState(false);
 
   useEffect(() => {
-    const el = canvas.current!;
     const box = wrap.current!;
     let renderer: WebGLRenderer;
     try {
-      renderer = new WebGLRenderer({ canvas: el, antialias: true, alpha: true });
+      renderer = new WebGLRenderer({ antialias: true, alpha: true });
     } catch {
       setFailed(true);
       return;
     }
+    /** A fresh canvas each run: once its context is lost on cleanup, a canvas can never get another one. */
+    const el = renderer.domElement;
+    host.current!.appendChild(el);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
     const scene = new Scene();
@@ -188,6 +190,7 @@ export function Viewer3D<Id extends string>({
       pmrem.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
+      el.remove();
       rig.current = null;
     };
   }, [build, ids, view]);
@@ -237,7 +240,7 @@ export function Viewer3D<Id extends string>({
   });
   return (
     <div ref={wrap} className="m3d" onPointerLeave={() => setHover(null)}>
-      <canvas ref={canvas} className={hover ? "m3d-canvas pointing" : "m3d-canvas"} role="img" aria-label={t(label)} />
+      <div ref={host} className={hover ? "m3d-canvas pointing" : "m3d-canvas"} role="img" aria-label={t(label)} />
       <div className="m3d-zoom">
         <button type="button" className="m3d-btn" onClick={() => zoom(0.8)} aria-label={t({ en: "Zoom in", ja: "拡大" })}>
           +
