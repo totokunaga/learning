@@ -404,14 +404,15 @@ export default function ReplicationLesson() {
               <strong>Amazon Dynamo, 2007.</strong> Amazon's shopping cart had to accept writes even while servers or
               network links failed. The Dynamo paper, presented in October 2007 at SOSP, the Symposium on Operating
               Systems Principles, describes a store without a leader. A common setting was n = 3, r = 2, w = 2, so
-              w + r is greater than n. Over 24 hours, 99.94% of shopping cart requests saw exactly one version of the
-              cart. The names are confusing. Amazon's later cloud product DynamoDB uses a single leader.
+              w + r is greater than n. When two clients change the same cart at the same moment, Dynamo can keep both
+              versions and let the app merge them. Over 24 hours, 99.94% of shopping cart requests saw exactly one
+              version of the cart. The names are confusing. Amazon's later cloud product DynamoDB uses a single leader.
             </>
           }
           ja={
             <>
               <strong>Amazon Dynamo、2007年。</strong>
-              Amazonのショッピングカートは、サーバーや回線が故障しているあいだも、書き込みを受け付ける必要がありました。2007年10月に学会SOSP（オペレーティングシステムの原理に関するシンポジウム）で発表されたDynamoの論文は、リーダーのないデータストアを説明しています。よく使われた設定はn = 3、r = 2、w = 2で、w + rがnより大きくなっています。24時間の計測では、ショッピングカートへのリクエストの99.94%が、カートのただ1つの版だけを見ました。名前がまぎらわしいので注意しましょう。のちにAmazonが出したクラウドの製品DynamoDBは、リーダーが1台の方式を使っています。
+              Amazonのショッピングカートは、サーバーや回線が故障しているあいだも、書き込みを受け付ける必要がありました。2007年10月に学会SOSP（オペレーティングシステムの原理に関するシンポジウム）で発表されたDynamoの論文は、リーダーのないデータストアを説明しています。よく使われた設定はn = 3、r = 2、w = 2で、w + rがnより大きくなっています。2つのクライアントが同じカートを同時に変えると、Dynamoは両方の版を残し、アプリにまとめさせることがあります。24時間の計測では、ショッピングカートへのリクエストの99.94%が、カートのただ1つの版だけを見ました。名前がまぎらわしいので注意しましょう。のちにAmazonが出したクラウドの製品DynamoDBは、リーダーが1台の方式を使っています。
             </>
           }
         />

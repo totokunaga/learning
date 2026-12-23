@@ -299,17 +299,18 @@ export default function FaultsLesson() {
             <>
               Clock skew matters most when a database orders writes by their timestamps. A timestamp is the time on the
               node's own clock when the write arrived. <b>Last write wins</b> keeps the write with the biggest timestamp
-              and throws the others away. Cassandra and Riak use it. In Kleppmann's example, client A writes x = 1 on node 1. Client B then adds 1 and writes x = 2 on node 3. The two clocks
+              and throws the others away. Cassandra and Riak use it. In Kleppmann's example, client A writes x = 1 on node 1. Client B reads x = 1, adds 1 and writes x = 2 on node 3. The two clocks
               differ by less than 3 ms, yet x = 1 gets the timestamp 42.004 s and x = 2 gets 42.003 s. B wrote after A, but node 3's clock was behind
               by more than the time between the two writes. The database keeps x = 1, and B's write disappears with no
-              error. Last write wins drops a later write whenever the clocks differ by more than the time between the
-              two writes, so no amount of skew is safe for writes that come close together.
+              error. Last write wins drops a later write whenever the clock of the node that takes it is behind the first
+              node's clock by more than the time between the two writes. Two writes can come very close together, so
+              no amount of skew is always safe.
             </>
           }
           ja={
             <>
               時計のずれがいちばん問題になるのは、データベースが書き込みの順番をタイムスタンプで決めるときです。タイムスタンプとは、書き込みが届いたときにノード自身の時計が示していた時刻です。<b>後勝ち（last write wins）</b>
-              は、タイムスタンプがいちばん大きい書き込みを残し、ほかを捨てます。CassandraやRiakが使っています。クレップマンの例では、クライアントAがノード1でx = 1を書きます。次にクライアントBが1を足して、ノード3でx = 2を書きます。2つの時計の差は3 msもないのに、x = 1のタイムスタンプは42.004秒、x = 2は42.003秒になります。BはAよりあとに書きましたが、ノード3の時計は、2つの書き込みの間隔よりも大きく遅れていました。データベースはx = 1を残し、Bの書き込みはエラーも出さずに消えます。後勝ちでは、時計の差が2つの書き込みの間隔より大きいと、あとの書き込みが消えます。だから、間をおかずに続く書き込みにとって、安全なずれの大きさはありません。
+              は、タイムスタンプがいちばん大きい書き込みを残し、ほかを捨てます。CassandraやRiakが使っています。クレップマンの例では、クライアントAがノード1でx = 1を書きます。次にクライアントBがx = 1を読み、1を足して、ノード3でx = 2を書きます。2つの時計の差は3 msもないのに、x = 1のタイムスタンプは42.004秒、x = 2は42.003秒になります。BはAよりあとに書きましたが、ノード3の時計は、2つの書き込みの間隔よりも大きく遅れていました。データベースはx = 1を残し、Bの書き込みはエラーも出さずに消えます。後勝ちでは、あとの書き込みを受けたノードの時計の遅れが、最初のノードと比べて2つの書き込みの間隔より大きいと、あとの書き込みが消えます。書き込みの間隔はいくらでも短くなりうるので、いつでも安全なずれの大きさはありません。
             </>
           }
         />

@@ -4,7 +4,7 @@ import { NODES, WORKLOADS, WRITES, hotNodes, loads, readNodes, spans, writesFor,
 
 const all = (choice: Choice) => {
   const writes = writesFor(choice);
-  return { writes, loads: loads(writes, WRITES), read: readNodes(writes, WRITES) };
+  return { writes, loads: loads(writes, WRITES), read: readNodes(writes, WRITES, choice) };
 };
 
 describe("fnv1a32", () => {
@@ -23,7 +23,7 @@ describe("placing 24 writes on 4 nodes", () => {
     const hash = all({ scheme: "hash", workload: "users", spread: false });
     expect(Math.max(...hash.loads)).toBeLessThanOrEqual(7);
     expect(hotNodes(hash.loads).some(Boolean)).toBe(false);
-    expect(hash.read).toBeGreaterThanOrEqual(3);
+    expect(hash.read).toBe(NODES);
   });
 
   it("sends every timestamp key to today's partition under key ranges", () => {
@@ -63,7 +63,16 @@ describe("placing 24 writes on 4 nodes", () => {
     const writes = writesFor({ scheme: "range", workload: "sensors", spread: false });
     expect(loads(writes, 0)).toEqual([0, 0, 0, 0]);
     expect(loads(writes, 5)).toEqual([0, 0, 0, 5]);
-    expect(readNodes(writes, 0)).toBe(0);
+    expect(readNodes(writes, 0, { scheme: "range", workload: "sensors", spread: false })).toBe(0);
+  });
+
+  it("asks every node for a range read once keys are hashed, since hashing loses the order", () => {
+    for (const workload of ["users", "sensors"] as const) {
+      const choice = { scheme: "hash", workload, spread: false } as const;
+      expect(readNodes(writesFor(choice), 1, choice)).toBe(NODES);
+    }
+    const celebrity = { scheme: "hash", workload: "celebrity", spread: false } as const;
+    expect(readNodes(writesFor(celebrity), WRITES, celebrity)).toBe(1);
   });
 });
 

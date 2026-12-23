@@ -235,8 +235,8 @@ export default function PartitioningLesson() {
       <Stage
         title={{ en: "Key range or hash", ja: "キーの範囲か、ハッシュか" }}
         hint={{
-          en: "The demo starts with sensor readings split by key range. All 24 writes land on node D, a hot spot, but the range read asks only 1 node. Switch to Hash of key and watch the writes spread while the range read asks more nodes. Then go back to Key range and press Put the sensor name first. Try the other kinds of writes too.",
-          ja: "最初は、センサーの測定値をキーの範囲で分けています。24件の書き込みがすべてノードDに入り、ノードDがホットスポットになります。でも、範囲読み取りが聞くのは1台だけです。「キーのハッシュ」に切り替えると、書き込みは散らばりますが、範囲読み取りが聞くノードは増えます。次に「キーの範囲」に戻して、「センサー名を先頭に付ける」を押しましょう。ほかの種類の書き込みも試してみましょう。",
+          en: "The demo starts with sensor readings split by key range. All 24 writes land on node D, a hot spot, but the range read asks only 1 node. Switch to Hash of key and watch the writes spread while the range read now asks all 4 nodes, because hashing loses the order of the keys. Then go back to Key range and press Put the sensor name first. Try the other kinds of writes too.",
+          ja: "最初は、センサーの測定値をキーの範囲で分けています。24件の書き込みがすべてノードDに入り、ノードDがホットスポットになります。でも、範囲読み取りが聞くのは1台だけです。「キーのハッシュ」に切り替えると、書き込みは散らばりますが、範囲読み取りは4台すべてに聞くことになります。ハッシュでキーの順番が失われるからです。次に「キーの範囲」に戻して、「センサー名を先頭に付ける」を押しましょう。ほかの種類の書き込みも試してみましょう。",
         }}
       >
         <PlacementStage />
@@ -321,7 +321,7 @@ export default function PartitioningLesson() {
               there are three common designs. A client can ask any node, and that node forwards the request if it does not
               hold the key. A client can go through a routing tier, a set of servers that only forward requests. Or the
               client can keep the table itself and connect straight to the right node. Many systems keep the official table
-              in ZooKeeper, a separate service that stores small shared facts for a cluster. It tells the routing tier
+              in ZooKeeper, a separate service that stores small shared facts for a cluster, the group of nodes that run one database. It tells the routing tier
               whenever a partition moves to another node. HBase and
               SolrCloud work this way, and so did Kafka until version 4.0 replaced ZooKeeper in 2025. Cassandra and Riak
               spread changes by gossip instead, where each node passes what it hears on to a few other nodes.
@@ -331,7 +331,7 @@ export default function PartitioningLesson() {
             <>
               移したあとは、リクエストがパーティションの新しい置き場所を見つけなければなりません。これが
               <strong>リクエストのルーティング</strong>
-              で、よく使われる作り方が3つあります。1つめは、クライアントがどのノードにでも聞き、そのノードがキーを持っていなければ転送する方法です。2つめは、転送だけをするサーバーの集まり、つまりルーティング層を通す方法です。3つめは、クライアント自身が表を持っていて、正しいノードに直接つなぐ方法です。多くのシステムは、正式な表をZooKeeperに置きます。ZooKeeperは、クラスタで共有する小さな情報を保存する、独立した協調サービスです。パーティションが別のノードへ移るたびに、ルーティング層へ知らせます。HBaseとSolrCloudはこの方式で、Kafkaも、2025年のバージョン4.0でZooKeeperをやめるまではそうでした。CassandraとRiakはかわりに、ゴシップという方法で変更を広めます。各ノードが、聞いた知らせを何台かのノードに伝えていく方法です。
+              で、よく使われる作り方が3つあります。1つめは、クライアントがどのノードにでも聞き、そのノードがキーを持っていなければ転送する方法です。2つめは、転送だけをするサーバーの集まり、つまりルーティング層を通す方法です。3つめは、クライアント自身が表を持っていて、正しいノードに直接つなぐ方法です。多くのシステムは、正式な表をZooKeeperに置きます。ZooKeeperは、クラスタ（1つのデータベースを動かすノードの集まり）で共有する小さな情報を保存する、独立した協調サービスです。パーティションが別のノードへ移るたびに、ルーティング層へ知らせます。HBaseとSolrCloudはこの方式で、Kafkaも、2025年のバージョン4.0でZooKeeperをやめるまではそうでした。CassandraとRiakはかわりに、ゴシップという方法で変更を広めます。各ノードが、聞いた知らせを何台かのノードに伝えていく方法です。
             </>
           }
         />

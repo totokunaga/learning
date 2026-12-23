@@ -20,8 +20,10 @@ type Workload = {
   readonly plain: Variant;
   /** The same writes after putting something that varies at the front of each key. Null when the keys are already spread. */
   readonly spread: Variant | null;
-  /** Whether write i belongs to the range read that the stage shows. */
+  /** Whether write i belongs to the read that the stage shows. */
   readonly inRead: (i: number) => boolean;
+  /** The read asks for a range of keys. A hashed database cannot tell where a range went, so it asks every node. */
+  readonly readsRange: boolean;
 };
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -52,6 +54,7 @@ export const WORKLOADS: Record<WorkloadId, Workload> = {
       ],
     },
     spread: null,
+    readsRange: true,
     inRead: (i) => {
       const name = USERS[i % USERS.length]!;
       return name >= "m" && name < "s";
@@ -76,6 +79,7 @@ export const WORKLOADS: Record<WorkloadId, Workload> = {
         { from: "s7", label: "s7–s8" },
       ],
     },
+    readsRange: true,
     inRead: (i) => i < READ_SENSOR_WRITES,
   },
   celebrity: {
@@ -97,6 +101,7 @@ export const WORKLOADS: Record<WorkloadId, Workload> = {
         { from: "75", label: "75/…–99/…" },
       ],
     },
+    readsRange: false,
     inRead: () => true,
   },
 };
@@ -142,10 +147,16 @@ export function loads(writes: readonly Write[], sent: number): number[] {
   return out;
 }
 
-/** How many nodes the range read has to ask, given the writes stored so far. */
-export function readNodes(writes: readonly Write[], sent: number): number {
-  return new Set(writes.slice(0, sent).filter((w) => w.inRead).map((w) => w.node)).size;
+/** Which nodes the read has to ask, given the writes stored so far. */
+export function readAsks(writes: readonly Write[], sent: number, choice: Choice): boolean[] {
+  if (choice.scheme === "hash" && WORKLOADS[choice.workload].readsRange) return Array.from({ length: NODES }, () => sent > 0);
+  const asked = new Set(writes.slice(0, sent).filter((w) => w.inRead).map((w) => w.node));
+  return Array.from({ length: NODES }, (_, n) => asked.has(n));
 }
+
+/** How many nodes the read has to ask. */
+export const readNodes = (writes: readonly Write[], sent: number, choice: Choice): number =>
+  readAsks(writes, sent, choice).filter(Boolean).length;
 
 /** A node is a hot spot when it holds at least twice its even share of the writes. */
 export const HOT_FACTOR = 2;

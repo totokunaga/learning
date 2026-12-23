@@ -90,8 +90,8 @@ export function RebalanceStage() {
       {cluster.strategy === "modN" ? (
         <p className="part-route mono">
           <T
-            en={`Routing rule: node = hash(key) mod ${cluster.nodes}. For ${EXAMPLE.name}, ${EXAMPLE.hash.toLocaleString("en")} mod ${cluster.nodes} = ${EXAMPLE.hash % cluster.nodes}, so node ${NODE_LETTERS[EXAMPLE.hash % cluster.nodes]}.`}
-            ja={`ルーティングの規則：ノード = hash(key) mod ${cluster.nodes}。${EXAMPLE.name}なら${EXAMPLE.hash.toLocaleString("en")} mod ${cluster.nodes} = ${EXAMPLE.hash % cluster.nodes}なので、ノード${NODE_LETTERS[EXAMPLE.hash % cluster.nodes]}です。`}
+            en={`Routing rule: node = hash(key) mod ${cluster.nodes}, counting nodes from A = 0. For ${EXAMPLE.name}, ${EXAMPLE.hash.toLocaleString("en")} mod ${cluster.nodes} = ${EXAMPLE.hash % cluster.nodes}, so node ${NODE_LETTERS[EXAMPLE.hash % cluster.nodes]}.`}
+            ja={`ルーティングの規則：ノード = hash(key) mod ${cluster.nodes}（ノードはA = 0から数えます）。${EXAMPLE.name}なら${EXAMPLE.hash.toLocaleString("en")} mod ${cluster.nodes} = ${EXAMPLE.hash % cluster.nodes}なので、ノード${NODE_LETTERS[EXAMPLE.hash % cluster.nodes]}です。`}
           />
         </p>
       ) : (
