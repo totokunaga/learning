@@ -1,0 +1,39 @@
+import type { Course, Page, Quiz } from "./types";
+import { lessons as cpuLessons } from "./cpu";
+import { challenges as cpuChallenges } from "./cpu/pages";
+import { lessons as memoryLessons } from "./memory";
+import { lessons as diskLessons } from "./disk";
+
+/** The courses in the order a student takes them. Each one builds on the courses before it. */
+export const courses: readonly Course[] = [
+  { id: "cpu", title: { en: "Inside the CPU", ja: "CPUのしくみ" }, lessons: cpuLessons, challenges: cpuChallenges },
+  { id: "memory", title: { en: "Inside RAM", ja: "RAMのしくみ" }, lessons: memoryLessons, challenges: [] },
+  { id: "disk", title: { en: "Inside the Disk Drive", ja: "ディスクのしくみ" }, lessons: diskLessons, challenges: [] },
+];
+
+/** One page in the deck, with its place inside its course. */
+export type Entry = {
+  course: Course;
+  page: Page;
+  quiz: Quiz | null;
+  /** The URL hash, `<course>/<page>`. */
+  hash: string;
+  place: { kind: "lesson" | "challenge"; n: number; of: number };
+};
+
+export const entries: readonly Entry[] = courses.flatMap((course) => [
+  ...course.lessons.map((page, i) => ({
+    course,
+    page,
+    quiz: page.quiz,
+    hash: `${course.id}/${page.id}`,
+    place: { kind: "lesson" as const, n: i + 1, of: course.lessons.length },
+  })),
+  ...course.challenges.map((page, i) => ({
+    course,
+    page,
+    quiz: null,
+    hash: `${course.id}/${page.id}`,
+    place: { kind: "challenge" as const, n: i + 1, of: course.challenges.length },
+  })),
+]);

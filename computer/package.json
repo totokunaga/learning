@@ -1,0 +1,34 @@
+{
+  "name": "computer-lessons",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "vitest run && bun scripts/i18n-lint.ts",
+    "preview": "vite preview",
+    "photos": "for g in materials logic cpu physical addressing program hardware flash system; do bun scripts/photos.ts fetch $g || exit 1; done",
+    "lint:i18n": "bun scripts/i18n-lint.ts",
+    "shots": "bun scripts/shots.ts"
+  },
+  "dependencies": {
+    "motion": "^12.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "~5.9.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from "react";
+import { animate, useReducedMotion } from "motion/react";
+import { T, useT } from "../../../i18n";
+import { readTrack, signalAt, writeTrack, type Bit } from "./track";
+import { Head, TrackStrip, xOf } from "./TrackSvg";
+
+const SECONDS_PER_REGION = 0.5;
+const TRACE = { y: 288, amp: 36 } as const;
+const DECODE_Y = 356;
+/** A bit is known once the head is this far past the start of its region. */
+const DECODE_LAG = 0.3;
+
+export function ReadDemo({ written }: { written: readonly Bit[] }) {
+  const t = useT();
+  const reduce = useReducedMotion();
+  const regions = writeTrack(written);
+  const { pulses, bits } = readTrack(regions);
+  const [headX, setHeadX] = useState<number | null>(null);
+  const run = useRef<{ stop: () => void } | null>(null);
+  useEffect(() => () => run.current?.stop(), []);
+
+  const end = regions.length;
+  const read = () => {
+    run.current?.stop();
+    if (reduce) return setHeadX(end);
+    run.current = animate(0, end, { duration: end * SECONDS_PER_REGION, ease: "linear", onUpdate: setHeadX });
+  };
+  const x = headX ?? 0;
+  const done = headX === end;
+  const decoded = bits.map((b, i) => (x >= i + 1 + DECODE_LAG ? b : null));
+
+  const samples = Math.round(x / 0.02);
+  const trace = Array.from({ length: samples + 1 }, (_, k) => {
+    const u = (k / Math.max(samples, 1)) * x;
+    return `${k ? "L" : "M"}${xOf(u).toFixed(1)} ${(TRACE.y - TRACE.amp * signalAt(pulses, u)).toFixed(1)}`;
+  }).join(" ");
+
+  return (
+    <>
+      <svg viewBox="0 0 640 376" width="100%" role="img" aria-label={t({ en: `Read signal of the track, decoded bits ${decoded.map((b) => b ?? "?").join("")}`, ja: `トラックの読み出し信号。読み取ったビット ${decoded.map((b) => b ?? "?").join("")}` })}>
+        <TrackStrip regions={regions} flipsUpTo={x} />
+        <Head x={x} kind="read" />
+
+        <text x={xOf(0)} y={TRACE.y - TRACE.amp - 14} fontSize={16} fill="var(--muted)">
+          <T en="read head signal" ja="読み出しヘッドの信号" />
+        </text>
+        <line x1={xOf(0)} x2={xOf(end)} y1={TRACE.y} y2={TRACE.y} stroke="var(--line)" strokeWidth={1.5} />
+        {regions.slice(1).map((_, i) => (
+          <line key={i} x1={xOf(i + 1)} x2={xOf(i + 1)} y1={TRACE.y - TRACE.amp - 4} y2={TRACE.y + TRACE.amp + 4} stroke="var(--line)" strokeDasharray="3 4" />
+        ))}
+        {samples > 0 && <path d={trace} fill="none" stroke="var(--accent)" strokeWidth={3} strokeLinejoin="round" />}
+
+        {decoded.map((b, i) => (
+          <g key={i} opacity={b === null ? 0.25 : 1}>
+            <rect x={xOf(i + 1) + 8} y={DECODE_Y - 22} width={44} height={32} rx={8} fill={b === 1 ? "var(--warn)" : "var(--panel-2)"} fillOpacity={b === 1 ? 0.25 : 1} stroke={b === 1 ? "var(--warn)" : "var(--line)"} />
+            <text x={xOf(i + 1.5)} y={DECODE_Y + 1} textAnchor="middle" fontSize={21} fontWeight={800} fill={b === 1 ? "var(--warn)" : "var(--text)"} className="mono">
+              {b ?? "?"}
+            </text>
+          </g>
+        ))}
+      </svg>
+      <div className="controls">
+        <button type="button" className="btn primary" onClick={read} disabled={headX !== null && !done}>
+          {done ? <T en="Read again" ja="もう一度読む" /> : <T en="Read the track" ja="トラックを読む" />}
+        </button>
+      </div>
+      <p className="mag-status" aria-live="polite">
+        {done
+          ? t({
+              en: `Read ${bits.join("")}. A pulse means 1 and no pulse means 0, so these are the bits that were written.`,
+              ja: `${bits.join("")} と読み取りました。パルスがあれば1、なければ0なので、書き込んだビットと同じです。`,
+            })
+          : headX === null
+            ? t({ en: "Press the button to send the read head along the track.", ja: "ボタンを押して、読み出しヘッドをトラックに沿って動かしましょう。" })
+            : t({ en: "Reading. Watch for a pulse at each flip.", ja: "読み出し中です。反転するところでパルスが出るのを見てみましょう。" })}
+      </p>
+    </>
+  );
+}

@@ -1,6 +1,6 @@
 # Interactive courses
 
-Each folder is one course on any subject: science, history, culture, languages, or anything else. A course is a TypeScript React app built with Vite, Bun, and `motion`. `cpu/` is the reference implementation, so copy its shell to start a new course. Do not copy its subject matter or its computer science assumptions.
+Each folder is one course on any subject: science, history, culture, languages, or anything else. A course is a TypeScript React app built with Vite, Bun, and `motion`. `computer/` is the reference implementation, so copy its shell to start a new course. It holds three courses (CPU, memory, disk) in one app, in order, so each one builds on the ones before it. Do not copy its subject matter or its computer science assumptions. Older folders keep their lessons in `src/lessons/` instead of `src/courses/<course>/`.
 
 Write for an introductory student of the subject unless the user names another audience.
 
@@ -20,19 +20,19 @@ Write for an introductory student of the subject unless the user names another a
 
 	```sh
 	mkdir <course> && cd <course>
-	cp ../cpu/{package.json,tsconfig.json,vite.config.ts,index.html,.gitignore,I18N.md} .
-	mkdir -p src/components src/lessons src/photos/manifest src/photos/generated scripts public/photos
-	cp ../cpu/src/{main.tsx,App.tsx,i18n.tsx,styles.css} src/
-	cp ../cpu/src/components/*.tsx src/components/
-	cp ../cpu/src/lessons/types.ts src/lessons/
-	cp ../cpu/src/photos/{index.ts,types.ts,photos.test.ts} src/photos/
-	cp ../cpu/scripts/{photos.ts,i18n-lint.ts} scripts/
+	cp ../computer/{package.json,tsconfig.json,vite.config.ts,index.html,.gitignore,I18N.md} .
+	mkdir -p src/components src/courses/<course> src/photos/manifest src/photos/generated scripts public/photos
+	cp ../computer/src/{main.tsx,App.tsx,i18n.tsx,theme.ts,styles.css,glossary.ts} src/
+	cp ../computer/src/components/*.tsx src/components/
+	cp ../computer/src/courses/{types.ts,index.ts,courses.test.ts} src/courses/
+	cp ../computer/src/photos/{index.ts,types.ts,photos.test.ts} src/photos/
+	cp ../computer/scripts/{photos.ts,i18n-lint.ts,shots.ts} scripts/
 	```
 
 2. Rename the course in `package.json`, `index.html`, and the brand and page title in `App.tsx`.
-3. Create one photo manifest per worker group in `src/photos/manifest/<group>.ts` and an empty `src/photos/generated/<group>.json`. Replace the `cpu/` group names in `src/photos/index.ts` and in the `photos` script in `package.json`.
-4. Write `src/lessons/index.ts` with every lesson's title, tagline, icon, and quiz in both languages. Point each `Body` at a placeholder file.
-5. Replace the glossary in `I18N.md`.
+3. Create one photo manifest per worker group in `src/photos/manifest/<group>.ts` and an empty `src/photos/generated/<group>.json`. Replace the `computer/` group names in `src/photos/index.ts` and in the `photos` script in `package.json`.
+4. List the course in `src/courses/index.ts`. With one course, the sidebar shows no course headings. Write `src/courses/<course>/index.ts` with every lesson's title, tagline, icon, and quiz in both languages. Point each `Body` at a placeholder file.
+5. Replace the glossary in `I18N.md` and empty `src/glossary.ts`.
 6. Run `bun install` and the checks below, then commit before lesson work starts.
 
 When a third course copies this shell, move the shared files into one package.
@@ -44,15 +44,15 @@ When a third course copies this shell, move the shared files into one package.
 	- History: a timeline the student scrubs, a map whose borders change by year, or a chain of causes and effects to step through.
 	- Culture: a side-by-side comparison of practices, or an artifact to explore by clicking its parts.
 	- Languages: a sentence builder, a conjugation table, or a sound and script matcher.
-	- Computing: a step-by-step machine, such as the toy CPU in `cpu/`.
-- Name the data shape before writing JSX. Put each demo's logic in a pure function or typed table in `src/lessons/<topic>/*.ts`, such as `simulate(input) → Frame[]` or `readonly Event[]` sorted by date. Views only render state.
+	- Computing: a step-by-step machine, such as the toy CPU in `computer/src/courses/cpu/`.
+- Name the data shape before writing JSX. Put each demo's logic in a pure function or typed table in `src/courses/<course>/<topic>/*.ts`, such as `simulate(input) → Frame[]` or `readonly Event[]` sorted by date. Views only render state.
 - Drive sequences from typed tables (`readonly Step[]`, `Record<Kind, Info>`) and one index or value.
 - Test the logic with vitest next to it. Assert what a student sees, such as final results and invariants.
 - Animate with SVG and `motion`. Wrap each lesson in `<MotionConfig reducedMotion="user">`.
-- Prefix lesson CSS classes and keep them in `src/lessons/<Lesson>.css`.
+- Prefix lesson CSS classes and keep them in `src/courses/<course>/<Lesson>.css`.
 - Give buttons, bars, chips, toggles, and panels flat colors such as `var(--accent)`, not gradients. A gradient may stand for data, such as a red-to-green meter or hatching that marks a state.
 - Use `Stage`, `Callout`, `useTicker`, and `RealPhotos` from `src/components/`. `BitSwitch` is specific to computing.
-- Explain each term where it first appears. If the prose uses a term before any lesson explains it, wrap that first use in `<Term def={GLOSSARY.<key>}>` in both languages and add the definition to `src/lessons/glossary.ts`. Keep `Term` out of `Stage`s, because their `overflow: hidden` clips the pop-up.
+- Explain each term where it first appears. If the prose uses a term before any lesson explains it, wrap that first use in `<Term def={GLOSSARY.<key>}>` in both languages and add the definition to `src/glossary.ts`. Keep `Term` out of `Stage`s, because their `overflow: hidden` clips the pop-up.
 
 ## Get the facts right
 

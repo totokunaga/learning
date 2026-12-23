@@ -1,0 +1,207 @@
+import { MotionConfig } from "motion/react";
+import { Callout } from "../../components/ui";
+import { RealPhotos } from "../../components/RealPhotos";
+import { T } from "../../i18n";
+import { BusBurst } from "./addressing/BusBurst";
+import { FindCell } from "./addressing/FindCell";
+import { RowHits } from "./addressing/RowHits";
+import "./Addressing.css";
+
+export default function AddressingLesson() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <p>
+        <T
+          en={
+            <>
+              A DRAM cell is a capacitor where a word line crosses a bit line, and the cells are laid out in a grid. A 16
+              GB stick holds about 137 billion of them. The CPU requests data with a number called an{" "}
+              <strong>address</strong>. How does the chip use one number to find one cell among billions?
+            </>
+          }
+          ja={
+            <>
+              DRAMのセルは、ワード線とビット線が交わるところにあるコンデンサで、格子の形に並んでいるのでしたね。16GBのスティックには、セルが約1370億個あります。CPUは、
+              <strong>アドレス</strong>
+              という番号でデータを要求します。チップは、たった1つの番号で、何十億ものセルから1つをどうやって見つけるのでしょう？
+            </>
+          }
+        />
+      </p>
+
+      <h2>
+        <T en="Splitting the address" ja="アドレスを分ける" />
+      </h2>
+      <p>
+        <T
+          en={
+            <>
+              The chip never searches. It splits the address bits into groups, and each group picks one part of the chip. In our
+              toy chip, the first bit picks a <strong>bank</strong>, which is one grid of cells that works on its own.
+              The next 3 bits pick a <strong>row</strong> in that bank, and the last 3 bits pick a{" "}
+              <strong>column</strong> in that row. Real chips are bigger. A common DDR4 chip has 16 banks, each
+              bank has 65,536 rows, and each row holds 8,192 bits.
+            </>
+          }
+          ja={
+            <>
+              チップは、セルを1つずつ探したりしません。アドレスのビットをいくつかのグループに分け、グループごとにチップの一部分を1つ選びます。このおもちゃのチップでは、最初の1ビットが
+              <strong>バンク</strong>
+              を選びます。バンクとは、それだけで独立して動くセルの格子のことです。次の3ビットがそのバンクの中の
+              <strong>行</strong>を、最後の3ビットがその行の中の<strong>列</strong>
+              を選びます。本物のチップはもっと大きいです。よくあるDDR4のチップには16個のバンクがあります。1つのバンクには65,536行があり、1行には8,192ビットが入っています。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              A read takes two steps. First the <strong>row decoder</strong> uses the row bits to pick one word line, and
+              every cell in that row connects to its bit line at the same time. The sense amplifiers read all of those
+              bits and hold them. This line of sense amplifiers is called the <strong>row buffer</strong>. Then the
+              column bits pick bits out of the row buffer.
+            </>
+          }
+          ja={
+            <>
+              読み出しは2段階です。まず<strong>行デコーダ</strong>
+              が行のビットを使って1本のワード線を選び、その行のセルが全部いっせいにビット線につながります。センスアンプがそのビットをすべて読み取り、保持します。このセンスアンプの並びを
+              <strong>行バッファ</strong>と呼びます。次に、列のビットが行バッファの中から目的のビットを選び出します。
+            </>
+          }
+        />
+      </p>
+      <FindCell />
+      <Callout kind="analogy">
+        <p>
+          <T
+            en={
+              <>
+                Picture a library. The bank is a room, the row is a shelf, and the column is one book on the shelf. The
+                library has a rule. You must carry the whole shelf to your desk before you can take a book. Once the shelf
+                is on your desk, grabbing another book from it is quick. A book from a different shelf means carrying
+                this shelf back and fetching the other one.
+              </>
+            }
+            ja={
+              <>
+                図書館を思い浮かべてください。バンクは部屋、行は本棚の1段、列はその段にある1冊の本です。この図書館には、本を1冊取るには、まずその段をまるごと机まで運ばなければならない、というきまりがあります。段がいったん机の上にあれば、そこから別の本を取るのはすぐです。でも別の段の本がほしいときは、いまの段を棚に戻してから、別の段を運んでこなければなりません。
+              </>
+            }
+          />
+        </p>
+      </Callout>
+
+      <h2>
+        <T en="Row hits and row misses" ja="行ヒットと行ミス" />
+      </h2>
+      <p>
+        <T
+          en={
+            <>
+              Opening a row is the slow part. While a row stays in the row buffer, the bank can read any column of it
+              without opening the row again. The memory controller controls a bank with three commands. <strong>Precharge</strong> closes the
+              open row, and the sense amplifiers write its bits back into the cells. <strong>Activate</strong> opens a
+              row and copies it into the row buffer. <strong>Read</strong> picks a column out of the row buffer.
+            </>
+          }
+          ja={
+            <>
+              時間がかかるのは、行を開くところです。行が行バッファに入っている間は、バンクはその行のどの列でも、行を開き直さずに読めます。メモリコントローラは、3つのコマンドでバンクを制御します。
+              <strong>プリチャージ</strong>
+              は開いている行を閉じます。このとき、センスアンプがその行のビットをセルに書き戻します。
+              <strong>アクティベート</strong>は行を開き、行バッファに写します。<strong>リード</strong>
+              は行バッファから列を選び出します。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              If the row you want is already open, that is a <strong>row hit</strong>, and the bank needs only Read. If no
+              row is open, the bank is empty and needs Activate and then Read. If a different row is open, that is a{" "}
+              <strong>row miss</strong>, and the bank needs all three. On a common DDR4 stick, each command takes about
+              14 nanoseconds, written 14 ns. So a miss takes about three times as long as a hit.
+            </>
+          }
+          ja={
+            <>
+              ほしい行がもう開いていれば<strong>行ヒット</strong>
+              で、リードだけで済みます。どの行も開いていなければバンクは空なので、アクティベートしてからリードします。別の行が開いていれば
+              <strong>行ミス</strong>
+              で、3つのコマンドが全部必要です。よくあるDDR4のスティックでは、コマンド1つに約14ナノ秒（14 ns）かかります。つまり、ミスはヒットのおよそ3倍の時間がかかります。
+            </>
+          }
+        />
+      </p>
+      <RowHits />
+      <Callout kind="fact">
+        <p>
+          <T
+            en={
+              <>
+                Memory controllers leave rows open on purpose. They also reorder waiting requests so that reads to the
+                same row go one after another. A program that reads an array in order gets mostly row hits. A program that
+                reads addresses scattered across RAM gets many misses and runs slower.
+              </>
+            }
+            ja={
+              <>
+                メモリコントローラは、わざと行を開いたままにしておきます。さらに、待っている要求の順番を並べかえて、同じ行への読み出しが続けて来るようにします。配列を先頭から順番に読むプログラムは、ほとんどが行ヒットになります。RAMのあちこちのアドレスを読むプログラムはミスが多くなり、遅くなります。
+              </>
+            }
+          />
+        </p>
+      </Callout>
+
+      <h2>
+        <T en="Across the bus" ja="バスを渡る" />
+      </h2>
+      <p>
+        <T
+          en={
+            <>
+              The memory controller is inside the CPU chip. Copper traces in the motherboard connect it to the slots
+              that hold the RAM sticks. One group of wires, the <strong>address bus</strong>, carries the commands and
+              the bank, row, and column numbers. Another 64 wires, the <strong>data bus</strong>, carry the data. On a
+              DDR4 stick with 8 chips, each chip drives 8 of those 64 wires.
+            </>
+          }
+          ja={
+            <>
+              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。配線の1つのグループは
+              <strong>アドレスバス</strong>
+              で、コマンドと、バンク・行・列の番号を運びます。別の64本の配線は<strong>データバス</strong>
+              で、データを運びます。チップが8個のDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              One Read returns a <strong>burst</strong> of 8 transfers. Each transfer moves 64 bits, which is 8
+              bytes. That makes 64 bytes, the size of one cache line in the CPU.
+              DDR stands for double data rate. The bus sends data on both the rising and the falling edge of the clock.
+              A DDR4-3200 stick makes 3,200 million transfers per second, so it can deliver up to 25.6 GB every second.
+            </>
+          }
+          ja={
+            <>
+              リード1回で、8回の転送がひと続きになった
+              <strong>バースト</strong>
+              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これはCPUのキャッシュライン1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックは1秒に32億回転送するので、1秒あたり最大25.6GBを届けられます。
+            </>
+          }
+        />
+      </p>
+      <BusBurst />
+      <RealPhotos ids={["motherboard-cpu-and-dimm-slots", "dimm-modules-installed", "dimm-slots-empty"]} />
+    </MotionConfig>
+  );
+}
