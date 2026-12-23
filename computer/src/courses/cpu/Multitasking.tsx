@@ -338,8 +338,8 @@ function SingleCoreStage() {
     <Stage
       title={{ en: "One core, four programs", ja: "1つのコアに4つのプログラム" }}
       hint={{
-        en: "Press Play, then drag the time slice slider. Make slices tiny and watch the time lost to switching rise. Make them huge and watch the longest wait grow.",
-        ja: "「再生」を押してから、タイムスライスのスライダーを動かしましょう。スライスをとても短くすると切り替えに使われた時間が増え、とても長くすると最長の待ち時間が増えるようすを見てみましょう。",
+        en: "Press Play, then drag the time slice slider. Make slices tiny and watch the time lost to switching rise. Make them huge and watch the longest wait grow. The sections below explain the register tags, the striped blocks, and the ⏰ 📨 💤 icons, so come back to this demo as you read.",
+        ja: "「再生」を押してから、タイムスライスのスライダーを動かしましょう。スライスをとても短くすると切り替えに使われた時間が増え、とても長くすると最長の待ち時間が増えるようすを見てみましょう。レジスタの札、しま模様のブロック、⏰📨💤の意味は、このあとの節で説明します。読みながらこのデモに戻ってきましょう。",
       }}
     >
       <SchedulerView group="one" processes={APPS} events={events} cores={1} axisEnd={axisEnd} />

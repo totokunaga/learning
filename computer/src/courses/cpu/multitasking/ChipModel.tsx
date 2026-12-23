@@ -61,8 +61,8 @@ const INFO: Record<PartId, PartInfo> = {
       ja: "シリコン。大きさは12.5 × 9.7mmで、銅の配線があります。TSMCの6nmプロセスで作られています。",
     },
     purpose: {
-      en: "Connects the cores to everything else. It holds the memory controller for the DDR5 RAM, 28 PCIe lanes for the graphics card and SSDs, and a small built-in GPU.",
-      ja: "コアと、コンピュータのほかの部分をつなぎます。DDR5メモリを制御するメモリコントローラ、グラフィックボードやSSDとつながる28本のPCIeレーン、小さな内蔵GPUを持っています。",
+      en: "Connects the cores to everything else. It holds the circuit that talks to RAM, connections for the graphics card and SSDs, and a small graphics processor.",
+      ja: "コアと、コンピュータのほかの部分をつなぎます。RAMとやりとりする回路、グラフィックボードやSSDとの接続、小さな画像処理用の回路を持っています。",
     },
     swatch: "#122531",
   },
@@ -223,8 +223,8 @@ export default function ChipModelStage() {
     <Stage
       title={{ en: "A modern CPU, taken apart", ja: "いまのCPUを分解してみよう" }}
       hint={{
-        en: "Drag to turn the chip, and scroll or pinch to zoom. Hover over or tap a part to see what it is. Turn the chip over to see the gold pads underneath.",
-        ja: "ドラッグでチップを回し、スクロールやピンチで拡大・縮小できます。部品にカーソルを合わせるかタップすると、説明が出ます。裏返すと、金色のパッドが見えます。",
+        en: "Drag to turn the chip, and scroll or pinch to zoom. Hover over or tap a part to see what it is. Use Pull apart to separate the layers. Turn the chip over to see the gold pads underneath.",
+        ja: "ドラッグでチップを回し、スクロールやピンチで拡大・縮小できます。部品にカーソルを合わせるかタップすると、説明が出ます。「分解」で層を引き離せます。裏返すと、金色のパッドが見えます。",
       }}
     >
       <div

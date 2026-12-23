@@ -25,7 +25,7 @@ export const LAYERS: readonly Layer[] = [
     },
     why: {
       en: "These are the switches. Every logic gate, adder, and register later in this course is built from them. Lesson 2 shows how one switches.",
-      ja: "これがスイッチです。このコースのあとで出てくる論理ゲート、加算器、レジスタは、すべてこれで作られています。スイッチの切りかわり方はレッスン2で学びます。",
+      ja: "これがスイッチです。このコースのあとで出てくる論理ゲート、加算器、レジスタは、すべてこれで作られています。スイッチの切り替わり方はレッスン2で学びます。",
     },
   },
   {
@@ -97,7 +97,7 @@ export const LAYERS: readonly Layer[] = [
     },
     why: {
       en: "It fills every gap around the wires and between the transistors, so each signal stays on its own wire. It also holds the wires in place. Low-k materials let a wire disturb its neighbor less, so signals switch faster.",
-      ja: "配線のまわりやトランジスタの間のすき間を、すべて埋めています。そのおかげで、信号はそれぞれ自分の配線だけを通ります。配線を支えて動かないようにする役目もあります。low-k材料を使うと、配線が隣の配線に与える影響が小さくなり、信号が速く切りかわります。",
+      ja: "配線のまわりやトランジスタの間のすき間を、すべて埋めています。そのおかげで、信号はそれぞれ自分の配線だけを通ります。配線を支えて動かないようにする役目もあります。low-k材料を使うと、配線が隣の配線に与える影響が小さくなり、信号が速く切り替わります。",
     },
   },
 ];

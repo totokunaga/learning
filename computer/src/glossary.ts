@@ -12,7 +12,7 @@ export const GLOSSARY = {
   },
   transistor: {
     en: "A tiny switch made of silicon, with no moving parts. A voltage turns it on or off, and a CPU holds billions of them.",
-    ja: "シリコンでできた、動く部品のない小さなスイッチです。電圧でONとOFFが切りかわり、CPUには何十億個も入っています。",
+    ja: "シリコンでできた、動く部品のない小さなスイッチです。電圧でONとOFFが切り替わり、CPUには何十億個も入っています。",
   },
   transistorGate: {
     en: "The control part of a transistor. The voltage on the gate decides whether current can flow through the transistor.",
@@ -20,7 +20,7 @@ export const GLOSSARY = {
   },
   lowK: {
     en: "An insulator that lets a wire disturb its neighbors less than silicon dioxide does, so signals switch faster. The k is the number that measures this effect.",
-    ja: "二酸化ケイ素よりも、配線が隣の配線に与える影響が小さい絶縁体です。kはその影響の大きさを表す数で、小さいほど信号が速く切りかわります。",
+    ja: "二酸化ケイ素よりも、配線が隣の配線に与える影響が小さい絶縁体です。kはその影響の大きさを表す数で、小さいほど信号が速く切り替わります。",
   },
   nanometer: {
     en: "A billionth of a meter, written nm. A human hair is about 80,000 nanometers wide.",
@@ -203,8 +203,8 @@ export const GLOSSARY = {
     ja: "フラッシュのチップが一度に読み書きするビットのまとまりで、いまのチップでは約16 KBです。「RAMのしくみ」で出てきた仮想メモリのページとは別のものです。",
   },
   microsecond: {
-    en: "Short for microsecond, a millionth of a second. One µs is 1,000 ns.",
-    ja: "マイクロ秒の略で、100万分の1秒です。1 µsは1,000 nsです。",
+    en: "µs is short for microsecond, a millionth of a second. One µs is 1,000 ns.",
+    ja: "µsはマイクロ秒の略で、100万分の1秒です。1 µsは1,000 nsです。",
   },
   cylinder: {
     en: "The tracks at the same distance from the center on every platter surface. The heads move together, so they are always over the same cylinder.",

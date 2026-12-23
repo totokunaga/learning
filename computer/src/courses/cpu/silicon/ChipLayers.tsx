@@ -168,8 +168,8 @@ export function ChipLayers() {
             />
           ) : (
             <T
-              en={`Aluminum wires. Aluminum's resistivity is 2.7 µΩ·cm and copper's is 1.7, so the same pulse takes about ${(METALS.aluminum.resistivity / METALS.copper.resistivity).toFixed(1)} times as long to cross. The dashed box shows where a pulse on copper would be.`}
-              ja={`アルミニウムの配線です。アルミニウムの抵抗率は2.7 µΩ·cm、銅は1.7 µΩ·cmです。そのため、同じパルスが端まで届くのに約${(METALS.aluminum.resistivity / METALS.copper.resistivity).toFixed(1)}倍の時間がかかります。点線の枠は、銅の配線ならパルスがどこまで進んでいるかを表しています。`}
+              en={`Aluminum wires. Aluminum's resistivity is 2.7 µΩ·cm and copper's is 1.7, so in this simple model the same pulse takes about ${(METALS.aluminum.resistivity / METALS.copper.resistivity).toFixed(1)} times as long to cross. The dashed box shows where a pulse on copper would be.`}
+              ja={`アルミニウムの配線です。アルミニウムの抵抗率は2.7 µΩ·cm、銅は1.7 µΩ·cmです。そのため、この単純なモデルでは、同じパルスが端まで届くのに約${(METALS.aluminum.resistivity / METALS.copper.resistivity).toFixed(1)}倍の時間がかかります。点線の枠は、銅の配線ならパルスがどこまで進んでいるかを表しています。`}
             />
           )}
         </li>

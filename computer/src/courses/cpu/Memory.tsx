@@ -103,7 +103,7 @@ export default function MemoryLesson() {
           en={
             <>
               While E is 1, every change of D gets through, but a CPU needs to keep only the value D had at one instant.
-              Here is why. A register's output often feeds back into its own input, for example in a counter that adds
+              Here is why. A circuit's output often feeds back into its own input, for example in a counter that adds
               1 to itself on every tick. If the latch stayed open, the new value would loop around and get 1 added
               again and again until E fell. The "Why the edge matters" tab below shows this.
             </>
@@ -111,7 +111,7 @@ export default function MemoryLesson() {
           ja={
             <>
               Eが1の間は、Dの変化がすべて通り抜けてしまいます。でもCPUに必要なのは、ある一瞬のDの値だけを取っておくことです。
-              なぜでしょうか。レジスタの出力は、自分の入力へ戻ってくることがよくあります。たとえば、ティックごとに自分に1を足すカウンタです。ラッチが開いたままだと、新しい値がぐるっと回って、Eが0になるまで何度も1が足されてしまいます。下の「立ち上がりが大事なわけ」タブで試してみましょう。
+              なぜでしょうか。回路の出力が、自分の入力へ戻ってくることがよくあります。たとえば、ティックごとに自分に1を足すカウンタです。ラッチが開いたままだと、新しい値がぐるっと回って、Eが0になるまで何度も1が足されてしまいます。下の「立ち上がりが大事なわけ」タブで試してみましょう。
             </>
           }
         />
@@ -272,7 +272,7 @@ export default function MemoryLesson() {
               value again soon, the cache returns the copy in a few cycles. That is a <strong>cache hit</strong>. If the
               value isn't in the cache, the CPU has to wait for RAM. That is a <strong>cache miss</strong>. Programs
               reuse the same data all the time, for example in a loop that goes over the same list again and again. So
-              most loads end up as hits.
+              most reads (loads) end up as hits.
             </>
           }
           ja={

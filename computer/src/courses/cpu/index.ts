@@ -142,7 +142,7 @@ export const lessons = [
           ja: "RAMから読むのは遅いので、最近使ったデータをコアの近くに置いておくため",
         },
         { en: "To keep data safe when the power goes off", ja: "電源を切ってもデータを残しておくため" },
-        { en: "To store the operating system", ja: "OSを保存するため" },
+        { en: "To store your files", ja: "ファイルを保存するため" },
       ],
       answer: 1,
       explanation: {

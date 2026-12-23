@@ -98,7 +98,8 @@ export default function GatesLesson() {
               Choosing between the two takes a second kind of transistor. Both kinds appeared in Lesson 2. An{" "}
               <strong>nMOS</strong> transistor turns on when its gate is 1. A <strong>pMOS</strong> transistor is its
               mirror image and turns on when its gate is 0. Two nMOS on the same input would turn on and off together.
-              At 1, both would connect the power line straight to ground. At 0, the output would touch neither line.
+              At 1, both would connect the power line straight to ground. At 0, the output would touch neither line. A wire that touches neither line has no set voltage, so the
+              next gate could read it as 0 or 1.
               With one of each, every input turns on exactly one of the pair, so the output always connects to one
               line.
             </>
@@ -109,7 +110,7 @@ export default function GatesLesson() {
               <strong>nMOS</strong>
               トランジスタは、ゲートが1のときにONになります。
               <strong>pMOS</strong>
-              トランジスタはその逆で、ゲートが0のときにONになります。同じ入力にnMOSを2個つなぐと、2個は同時にONになり、同時にOFFになってしまいます。入力が1なら電源線とグラウンドが直接つながり、0なら出力がどちらの線にもつながりません。nMOSとpMOSを1個ずつ使えば、どんな入力でも、組のうちちょうど1個だけがONになります。だから出力は、いつもどちらか1本の線につながります。
+              トランジスタはその逆で、ゲートが0のときにONになります。同じ入力にnMOSを2個つなぐと、2個は同時にONになり、同時にOFFになってしまいます。入力が1なら電源線とグラウンドが直接つながり、0なら出力がどちらの線にもつながりません。どちらにもつながっていない配線は電圧が決まらないので、次のゲートが0と読むか1と読むかわかりません。nMOSとpMOSを1個ずつ使えば、どんな入力でも、組のうちちょうど1個だけがONになります。だから出力は、いつもどちらか1本の線につながります。
             </>
           }
         />

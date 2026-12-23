@@ -402,13 +402,13 @@ export default function SiliconLesson() {
                 connect them into circuits. On the newest chips, the thinnest wires are less than 20{" "}
                 <Term def={GLOSSARY.nanometer}>nanometers</Term> wide.
                 Chips were wired with aluminum until IBM introduced copper wiring in 1997. Copper has about 37% less
-                resistance than aluminum, so signals travel faster and the wires heat up less.
+                resistance than aluminum (it resists current less), so signals travel faster and the wires heat up less.
               </>
             }
             ja={
               <>
                 <strong>銅の配線。</strong>
-                トランジスタの上には10層以上の銅の配線が重なっていて、トランジスタどうしをつないで回路を作ります。最新のチップでは、いちばん細い配線の幅は20<Term def={GLOSSARY.nanometer}>ナノメートル</Term>もありません。1997年にIBMが銅の配線を使い始めるまで、チップの配線はアルミニウムでした。銅はアルミニウムより抵抗が約37%小さいので、信号が速く伝わり、配線もあまり熱くなりません。
+                トランジスタの上には10層以上の銅の配線が重なっていて、トランジスタどうしをつないで回路を作ります。最新のチップでは、いちばん細い配線の幅は20<Term def={GLOSSARY.nanometer}>ナノメートル</Term>もありません。1997年にIBMが銅の配線を使い始めるまで、チップの配線はアルミニウムでした。銅はアルミニウムより抵抗（電流の流れにくさ）が約37%小さいので、信号が速く伝わり、配線もあまり熱くなりません。
               </>
             }
           />
@@ -467,8 +467,8 @@ export default function SiliconLesson() {
       <Stage
         title={{ en: "Zoom into a hair", ja: "髪の毛の中へズームイン" }}
         hint={{
-          en: "Drag the slider, or press Dive in. Drag the picture to turn it. Each thing sits on the one before it only so you can compare their sizes.",
-          ja: "スライダーを動かすか、「もぐってみる」を押してみましょう。絵をドラッグすると向きを変えられます。大きさを比べやすいように、それぞれを1つ前のものの上にのせています。",
+          en: "Drag the slider, or press Dive in. Notice that the smallest transistor part is smaller than a virus and only about 25 atoms wide. Drag the picture to turn it. Each thing sits on the one before it only so you can compare their sizes.",
+          ja: "スライダーを動かすか、「もぐってみる」を押してみましょう。トランジスタの最小部分はウイルスより小さく、原子25個分ほどの幅しかないことに注目しましょう。絵をドラッグすると向きを変えられます。大きさを比べやすいように、それぞれを1つ前のものの上にのせています。",
         }}
       >
         <ScaleZoom />

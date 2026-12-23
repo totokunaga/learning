@@ -103,13 +103,13 @@ export default function SignalsLesson() {
             <>
               When one end of a wire switches from 0 to 1, the far end doesn't change at the same instant. The change
               travels down the wire as a wave. On a circuit board, it moves at a good fraction of the speed of light,
-              which is fast but not instant. Wires inside a chip are far thinner, and signals move along them more
+              which is fast but not instant. Wires inside a chip are far thinner, so they resist current more, and signals move along them more
               slowly.
             </>
           }
           ja={
             <>
-              配線の片方の端が0から1に切り替わっても、反対側の端は同じ瞬間には変わりません。変化は波として配線を伝わっていきます。回路基板の上では、その速さは光の速さの何割にもなります。速いのですが、一瞬ではありません。チップの中の配線はずっと細いので、信号はもっとゆっくり進みます。
+              配線の片方の端が0から1に切り替わっても、反対側の端は同じ瞬間には変わりません。変化は波として配線を伝わっていきます。回路基板の上では、その速さは光の速さの何割にもなります。速いのですが、一瞬ではありません。チップの中の配線はずっと細いので電流が流れにくく、信号はもっとゆっくり進みます。
             </>
           }
         />
@@ -117,8 +117,8 @@ export default function SignalsLesson() {
       <Stage
         title={{ en: "A pulse traveling down a wire", ja: "配線を伝わるパルス" }}
         hint={{
-          en: "Flip the sender, or send a quick pulse, a 1 that lasts only a moment. This demo is slowed down billions of times, and the board is not to scale. Drag it to turn it.",
-          ja: "送信側を切り替えるか、短いパルス（一瞬だけの1）を送ってみましょう。実際より何十億倍もゆっくり見せていて、基板の大きさも実際とは違います。ドラッグすると向きを変えられます。",
+          en: "Flip the sender, or send a quick pulse, a 1 that lasts only a moment. Watch the receiver: it changes only when the wave reaches the far end. This demo is slowed down billions of times, and the board is not to scale. Drag it to turn it.",
+          ja: "送信側を切り替えるか、短いパルス（一瞬だけの1）を送ってみましょう。受信側は、波が反対側の端に届いてはじめて変わることに注目しましょう。実際より何十億倍もゆっくり見せていて、基板の大きさも実際とは違います。ドラッグすると向きを変えられます。",
         }}
       >
         <WireDemo />

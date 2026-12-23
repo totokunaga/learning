@@ -154,8 +154,8 @@ export default function PipelineLesson() {
       </ul>
       <p>
         <T
-          en="Each stage has its own hardware, so up to four different instructions can be inside the pipeline at once, one per stage. This CPU is a little bigger than the toy CPU. It has six registers, R1 to R6, instead of A and B. LOAD R1 ← a copies a number from memory into R1, and a, b, c, and d name numbers in memory. ADD and SUB name all three registers they use, so ADD R5 ← R1+R2 puts R1 + R2 into R5. In the grid below, each row is one instruction and each column is one clock cycle."
-          ja="ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。このCPUは、おもちゃのCPUより少し大きなものです。レジスタはAとBの2個ではなく、R1〜R6の6個あります。LOAD R1 ← a は、メモリにある数をR1にコピーします。a、b、c、dは、メモリの中の数の名前です。ADDとSUBは、使う3つのレジスタをすべて指定します。たとえば ADD R5 ← R1+R2 は、R1 + R2 の答えをR5に入れます。下の表では、各行が1つの命令、各列がクロックの1サイクルです。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write）の頭文字です。"
+          en="Each stage has its own hardware, so up to four different instructions can be inside the pipeline at once, one per stage. This CPU is a little bigger than the toy CPU. It has six registers, R1 to R6, instead of A and B. LOAD R1 ← a copies a number from memory into R1, and a, b, c, and d name numbers in memory. ADD and SUB name all three registers they use, so ADD R5 ← R1+R2 puts R1 + R2 into R5. In the grid below, each row is one instruction and each column is one clock cycle, or one tick."
+          ja="ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。このCPUは、おもちゃのCPUより少し大きなものです。レジスタはAとBの2個ではなく、R1〜R6の6個あります。LOAD R1 ← a は、メモリにある数をR1にコピーします。a、b、c、dは、メモリの中の数の名前です。ADDとSUBは、使う3つのレジスタをすべて指定します。たとえば ADD R5 ← R1+R2 は、R1 + R2 の答えをR5に入れます。下の表では、各行が1つの命令、各列がクロックの1サイクル（1ティック）です。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write）の頭文字です。"
         />
       </p>
 

@@ -90,7 +90,7 @@ const VIEWS: readonly View[] = [
     label: { en: "1. Cross-section", ja: "1. 断面図" },
     caption: {
       en: "This is what is physically there: two n-type islands in p-type silicon, a thin oxide, and a gate on top.",
-      ja: "実際にあるものをそのまま描いた図です。p型シリコンの中にn型の島が2つあり、その上に薄い酸化膜とゲートが載っています。",
+      ja: "実際にあるものをそのまま描いた図です。p型シリコンの中にn型の島が2つあり、その上に薄い酸化膜とゲートがのっています。",
     },
     Device: PhysicalDevice,
   },
