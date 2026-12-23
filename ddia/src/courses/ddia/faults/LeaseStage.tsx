@@ -97,8 +97,8 @@ export function LeaseStage() {
     <Stage
       title={{ en: "A lease, a long pause and a fencing token", ja: "リースと長い一時停止とフェンシングトークン" }}
       hint={{
-        en: "Play it with a 15 s pause and no fencing, then turn fencing on. Find the longest pause that is still safe without fencing.",
-        ja: "まず15秒の一時停止とフェンシングなしで再生し、次にフェンシングをオンにしてみましょう。フェンシングなしでも安全な、いちばん長い一時停止はどれでしょう？",
+        en: "The demo plays once with a 15 s pause and no fencing. Watch client 1's late write corrupt the file. Then tick Storage checks fencing tokens and watch the storage reject token 33. Last, untick it and slide the pause shorter. What is the longest pause that is still safe without fencing?",
+        ja: "デモは最初に、15秒の一時停止とフェンシングなしで1回再生されます。クライアント1の遅れた書き込みが、ファイルを壊すのを見ましょう。次に「ストレージがフェンシングトークンを確かめる」にチェックを入れて、ストレージがトークン33を拒否するのを見ます。最後にチェックを外し、一時停止を短くしていきましょう。フェンシングなしでも安全な、いちばん長い一時停止はどれでしょう？",
       }}
     >
       <div ref={box}>
@@ -135,7 +135,7 @@ export function LeaseStage() {
           <T en="Storage checks fencing tokens" ja="ストレージがフェンシングトークンを確かめる" />
         </label>
         <button type="button" className="btn primary" onClick={() => (running ? setRunning(false) : now >= run.endS ? replay() : setRunning(true))}>
-          {running ? <T en="Pause" ja="一時停止" /> : now >= run.endS ? <T en="Replay" ja="もう一度" /> : <T en="Play" ja="再生" />}
+          {running ? <T en="Stop" ja="止める" /> : now >= run.endS ? <T en="Replay" ja="もう一度" /> : <T en="Play" ja="再生" />}
         </button>
       </div>
       <label className="flt-scrub">

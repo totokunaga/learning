@@ -97,8 +97,8 @@ export function ClockStage() {
     <Stage
       title={{ en: "How far a clock drifts", ja: "時計はどこまでずれるか" }}
       hint={{
-        en: "Change the drift and how often NTP corrects the clock, then drag across the chart to pick when the two writes happen.",
-        ja: "ずれの速さと、NTPが時計を直す間隔を変えてから、グラフの上をドラッグして2つの書き込みが起きる時刻を選んでみましょう。",
+        en: "Drag across the chart to pick when the two writes happen. In the red area, node 3's clock is more than 3 ms behind, so B's write is lost. Then lower the drift to 100 ppm and watch the red area disappear. Last, pick once a day and watch it grow.",
+        ja: "グラフの上をドラッグして、2つの書き込みが起きる時刻を選びましょう。赤い部分では、ノード3の時計が3 msを超えて遅れているので、Bの書き込みが消えます。次に、ずれる速さを100 ppmまで下げると、赤い部分が消えます。最後に「1日に1回」を選ぶと、赤い部分が広がります。",
       }}
     >
       <svg
@@ -171,11 +171,11 @@ export function ClockStage() {
         </div>
         <div className="flt-tile">
           <span className="flt-tile-key">
-            <T en="Increments lost" ja="消える書き込み" />
+            <T en="B's write lost" ja="Bの書き込みが消える" />
           </span>
           <strong className="mono">{Math.round(lost * 100)}%</strong>
           <span className="flt-muted">
-            <T en="of moments in each interval" ja="同期の間隔のうち、この割合の時間" />
+            <T en="of the time between syncs" ja="同期と同期のあいだの、この割合の時間" />
           </span>
         </div>
       </div>

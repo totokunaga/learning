@@ -16,8 +16,8 @@ export default function ReplicationLesson() {
       </h2>
       <p>
         <T
-          en="Picture a photo-sharing app whose whole database sits on one server. If that server's disk dies, every photo is gone. While the server restarts to install a security patch, nobody can log in. Users on the other side of the world wait for every request to cross an ocean. And one machine can answer only so many requests per second."
-          ja="写真を共有するアプリがあって、そのデータベースがまるごと1台のサーバーに入っているとします。サーバーのディスクが壊れたら、写真はすべて消えます。セキュリティの更新のためにサーバーを再起動しているあいだは、だれもログインできません。地球の反対側のユーザーは、リクエストのたびに海の向こうまで待たされます。それに、1台のマシンが1秒間に答えられるリクエストの数には限りがあります。"
+          en="Picture a photo-sharing app whose whole database sits on one server. If that server's disk dies, every photo is gone. While the server restarts to install a security update, nobody can log in. Users on the other side of the world wait while each request crosses an ocean and back. And one machine can answer only a limited number of requests per second."
+          ja="写真を共有するアプリがあって、そのデータベースがまるごと1台のサーバーに入っているとします。サーバーのディスクが壊れたら、写真はすべて消えます。セキュリティの更新のためにサーバーを再起動しているあいだは、だれもログインできません。地球の反対側にいるユーザーは、リクエストが海を越えて往復するのを毎回待つことになります。それに、1台のマシンが1秒間に答えられるリクエストの数には限りがあります。"
         />
       </p>
       <p>
@@ -90,15 +90,15 @@ export default function ReplicationLesson() {
           {
             term: { en: "Failover", ja: "フェイルオーバー" },
             def: {
-              en: "After the leader fails, a follower is promoted to be the new leader, and clients and the other followers switch to it.",
+              en: "When the leader fails, the system promotes a follower to be the new leader. Clients and the other followers then switch to it.",
               ja: "リーダーが故障したとき、フォロワーの1台を新しいリーダーに昇格させ、クライアントとほかのフォロワーをそちらに切り替えること。",
             },
           },
           {
             term: { en: "Quorum", ja: "クォーラム" },
             def: {
-              en: "How many replicas must answer before a read or write counts. With n replicas, writes wait for w and reads for r. If w + r > n, every read reaches a replica that has the latest write.",
-              ja: "読み取りや書き込みが成立するのに必要な、返事をするレプリカの数。レプリカがn台なら、書き込みはw台、読み取りはr台の返事を待ちます。w + r > nなら、どの読み取りも、最新の書き込みを持つレプリカに必ずたどり着きます。",
+              en: "How many replicas must answer before a read or write counts. With n replicas, writes wait for w answers and reads for r. If w + r is greater than n, every read reaches a replica that has the latest write.",
+              ja: "定足数のこと。読み取りや書き込みが成立するのに必要な、返事をするレプリカの数です。レプリカがn台なら、書き込みはw台、読み取りはr台の返事を待ちます。w + rがnより大きければ、どの読み取りも、最新の書き込みを持つレプリカに必ずたどり着きます。",
             },
           },
         ]}
@@ -115,8 +115,8 @@ export default function ReplicationLesson() {
       </p>
       <p>
         <T
-          en={`The leader has to decide when to tell the client "done". With synchronous replication, it waits for the follower's answer first, so every confirmed write exists on at least two nodes. The cost is that if that follower stops answering, the leader cannot confirm any write until it comes back. With asynchronous replication, the leader answers at once. Writes stay fast, but if the leader dies before a write leaves it, the write is gone even though the client was told it succeeded. Many databases make one follower synchronous and the rest asynchronous, a setup called semi-synchronous.`}
-          ja="リーダーは、クライアントにいつ「完了」と伝えるかを決めなければなりません。同期レプリケーションでは、先にフォロワーの返事を待ちます。だから、完了した書き込みは必ず2台以上のノードにあります。そのかわり、そのフォロワーが返事をしなくなると、もどってくるまで、リーダーは書き込みを1件も完了できません。非同期レプリケーションでは、リーダーはすぐに答えます。書き込みは速いままですが、書き込みを送り出す前にリーダーが壊れると、クライアントには「成功」と伝えたのに、その書き込みは消えてしまいます。多くのデータベースは、フォロワーの1台だけを同期にして、残りを非同期にします。これを準同期（セミシンクロナス）と呼びます。"
+          en={`The leader has to decide when to tell the client "done". Once the client hears "done", the write is confirmed. With synchronous replication, the leader waits for the follower's answer first, so every confirmed write exists on at least two nodes. The cost is that if that follower stops answering, the leader cannot confirm any write until it answers again. With asynchronous replication, the leader answers at once. Writes stay fast, but if the leader dies before a write leaves it, the write is gone even though the client was told it succeeded. Many databases make one follower synchronous and the rest asynchronous, a setup called semi-synchronous.`}
+          ja="リーダーは、クライアントにいつ「完了」と伝えるかを決めなければなりません。クライアントが「完了」を受け取った書き込みを、完了済みの書き込みと呼びます。同期レプリケーションでは、リーダーは先にフォロワーの返事を待ちます。だから、完了済みの書き込みは必ず2台以上のノードにあります。そのかわり、そのフォロワーが返事をしなくなると、また返事をするまで、リーダーは書き込みを1件も完了できません。非同期レプリケーションでは、リーダーはすぐに答えます。書き込みは速いままですが、書き込みを送り出す前にリーダーが壊れると、クライアントには「成功」と伝えたのに、その書き込みは消えてしまいます。多くのデータベースは、フォロワーの1台だけを同期にして、残りを非同期にします。これを準同期（セミシンクロナス）と呼びます。"
         />
       </p>
       <p>
@@ -124,17 +124,18 @@ export default function ReplicationLesson() {
           en={
             <>
               When the leader crashes, the system needs a failover. The followers cannot tell a crashed leader from a
-              slow one, so they wait for a timeout, such as 30 seconds without a reply. Then they choose the follower
-              with the most writes as the new leader, because it loses the fewest. Getting every node to agree on one
-              new leader is a problem called <Term def={GLOSSARY.replication_consensus}>consensus</Term>. Clients
-              then send their writes to the new leader. Any write the old leader never sent out is lost.
+              slow one, so they wait until a set time passes with no reply, such as 30 seconds. This time limit is
+              called a timeout. Then they choose the follower with the most writes as the new leader, because it
+              loses the fewest. Getting every node to agree on one new leader is a problem called{" "}
+              <Term def={GLOSSARY.replication_consensus}>consensus</Term>. Clients then send their writes to the new
+              leader. Any write the old leader never sent out is lost.
             </>
           }
           ja={
             <>
-              リーダーが停止したら、システムはフェイルオーバーを行います。フォロワーには、リーダーが停止したのか、遅いだけなのか、区別がつきません。そこで、たとえば30秒間返事がない、というタイムアウトを待ちます。それから、書き込みをいちばん多く持っているフォロワーを新しいリーダーに選びます。失う書き込みがいちばん少ないからです。すべてのノードを1台の新しいリーダーで一致させることは、
+              リーダーが停止したら、システムはフェイルオーバーを行います。フォロワーには、リーダーが停止したのか、遅いだけなのか、区別がつきません。そこで、返事がないまま決まった時間（たとえば30秒）が過ぎるのを待ちます。この待ち時間の上限をタイムアウトといいます。それから、書き込みをいちばん多く持っているフォロワーを新しいリーダーに選びます。失う書き込みがいちばん少ないからです。どのノードを新しいリーダーにするかで、すべてのノードの意見をそろえる問題を
               <Term def={GLOSSARY.replication_consensus}>合意</Term>
-              と呼ばれる問題です。そのあと、クライアントは新しいリーダーに書き込みを送ります。古いリーダーが送り出さなかった書き込みは失われます。
+              といいます。そのあと、クライアントは新しいリーダーに書き込みを送ります。古いリーダーが送り出さなかった書き込みは失われます。
             </>
           }
         />
@@ -142,15 +143,15 @@ export default function ReplicationLesson() {
       <Stage
         title={{ en: "A leader and two followers", ja: "1台のリーダーと2台のフォロワー" }}
         hint={{
-          en: "Press Write a few times with B on Sync, then on Async, and compare how long each write takes. Cut a follower's link, write, and reconnect it to watch it catch up. To lose data, set both followers to Async, cut both links, write twice, crash the leader, and reconnect B.",
-          ja: "Bを「同期」にしたときと「非同期」にしたときで「書き込む」を何回か押して、かかる時間を比べましょう。フォロワーの回線を切って書き込み、つなぎ直すと、追いつくようすが見られます。データを失わせるには、両方のフォロワーを「非同期」にして両方の回線を切り、2回書き込んでからリーダーを止めて、Bの回線をつなぎます。",
+          en: `Press Write while B is on Sync. Then switch B to Async and press Write again. Watch "Last write took" drop from 1.8 s to 0.8 s. Next, cut a follower's link, write, and reconnect it. Watch its log catch up. To lose data, set B to Async, cut both links, write twice, crash the leader, and reconnect B. Watch "Confirmed writes lost" go up.`,
+          ja: "Bが「同期」のまま「書き込む」を押しましょう。次にBを「非同期」にして、もう一度押します。「最後の書き込みにかかった時間」が1.8 sから0.8 sに減ります。続いて、フォロワーの回線を切って書き込み、回線をつなぎ直しましょう。ログが追いつくようすが見えます。データが消える場面を見るには、Bを「非同期」にして両方の回線を切り、2回書き込んでから、リーダーを止めてBの回線をつなぎます。「消えた完了済みの書き込み」が増えます。",
         }}
       >
         <LeaderStage />
         <p className="repl-note">
           <T
-            en="The demo runs the network thousands of times slower than a real one so you can follow each packet. Between two machines in one data center, a round trip takes about half a millisecond."
-            ja="このデモでは、パケットを目で追えるように、ネットワークを本物の何千倍も遅くしています。同じデータセンターの中の2台のマシンなら、往復にかかる時間は約0.5ミリ秒です。"
+            en="The demo runs the network thousands of times slower than a real one so you can follow each message. Between two machines in one data center, a message there and back takes about half a millisecond."
+            ja="このデモでは、メッセージを1つずつ目で追えるように、ネットワークを本物の何千倍も遅くしています。同じデータセンターの中の2台のマシンなら、メッセージの往復にかかる時間は約0.5ミリ秒です。"
           />
         </p>
       </Stage>
@@ -178,21 +179,27 @@ export default function ReplicationLesson() {
       </Callout>
       <p>
         <T
-          en="Amazon's Dynamo database, described in a 2007 paper, has no leader at all. The client sends each write to all n replicas at once, and the write counts once w of them have stored it. A read also goes to all n replicas, waits for r answers, and keeps the newest version among them. Each value carries a version number, so the client can tell which answer is newest. If w + r is greater than n, the replicas that stored the write and the replicas that answered the read share at least one node, so the read sees the newest version. A common choice is n = 3 or 5, with w and r each a majority, such as w = r = 3 when n = 5."
-          ja="2007年の論文で発表されたAmazonのデータベース、Dynamoには、リーダーがいません。クライアントは、書き込みをn台のレプリカすべてに同時に送り、そのうちw台が保存したら、書き込みは成立です。読み取りもn台すべてに送り、r台の返事を待って、その中でいちばん新しい版を選びます。値にはそれぞれ版の番号がついているので、どの返事が新しいかがわかります。w + rがnより大きければ、書き込みを保存したレプリカと、読み取りに答えたレプリカは、少なくとも1台が重なります。だから、読み取りは最新版を受け取れます。よく使われるのは、nを3か5にして、wとrをそれぞれ過半数にする設定です。たとえばn = 5なら、w = r = 3です。"
+          en="Amazon's Dynamo database, described in a 2007 paper, has no leader at all. The client sends each write to all n replicas at once, and the write counts once w of them have stored it. A read also goes to all n replicas, waits for r answers, and keeps the newest version among them. Each value carries a version number, so the client can tell which answer is newest."
+          ja="2007年の論文で発表されたAmazonのデータベース、Dynamoには、リーダーがいません。クライアントは、書き込みをn台のレプリカすべてに同時に送り、そのうちw台が保存したら、書き込みは成立です。読み取りもn台すべてに送り、r台の返事を待って、その中でいちばん新しい版を選びます。値にはそれぞれ版の番号がついているので、どの返事が新しいかがわかります。"
         />
       </p>
       <p>
         <T
-          en="When a read finds a replica with an old version, the client writes the newest version back to it. This is called read repair. Riak, Cassandra and Voldemort copied Dynamo's design, so databases without a leader are also called Dynamo-style."
-          ja="読み取りで古い版を持つレプリカが見つかったら、クライアントは最新版をそのレプリカに書き戻します。これを読み取り修復（リードリペア）といいます。Riak、Cassandra、VoldemortはDynamoの設計をまねたので、リーダーのないデータベースはDynamo型とも呼ばれます。"
+          en="Take n = 5 and w = r = 3. A write reaches at least 3 replicas, so at most 2 missed it. A read hears from 3 replicas. At most 2 of them can be ones that missed the write, so at least 1 has the new version. In general, if w + r is greater than n, the replicas that stored the write and the replicas that answered the read share at least one replica, and the read sees the newest version. A common choice is n = 3 or n = 5, with w and r each more than half of n."
+          ja="n = 5、w = r = 3で考えてみましょう。書き込みは3台以上に保存されるので、受け取りそこねたレプリカは多くても2台です。読み取りは3台から返事をもらいます。そのうち、書き込みを受け取りそこねたものは多くても2台なので、少なくとも1台は新しい版を持っています。一般に、w + rがnより大きければ、書き込みを保存したレプリカと、読み取りに答えたレプリカは、少なくとも1台が重なります。だから、読み取りは最新版を受け取れます。よく使われるのは、nを3か5にして、wとrをそれぞれnの半分より多くする設定です。"
+        />
+      </p>
+      <p>
+        <T
+          en="A replica that missed a write is stale, which means its copy is out of date. When a read finds a stale replica, the client writes the newest version back to it. This is called read repair. Riak, Cassandra and Voldemort copied Dynamo's design, so databases without a leader are also called Dynamo-style."
+          ja="書き込みを受け取りそこねたレプリカのコピーは、古いままです。読み取りでこうした古い版を持つレプリカが見つかったら、クライアントは最新版をそのレプリカに書き戻します。これを読み取り修復（リードリペア）といいます。Riak、Cassandra、VoldemortはDynamoの設計をまねたので、リーダーのないデータベースはDynamo型とも呼ばれます。"
         />
       </p>
       <Stage
         title={{ en: "Quorums on a ring of five replicas", ja: "5台のレプリカの輪でクォーラムを試す" }}
         hint={{
-          en: "Write a new version, then read. Tap a replica to take it down or bring it back. Then set w = 2 and r = 2, so w + r is not greater than 5, and read until you get a stale version.",
-          ja: "新しい版を書き込んでから、読み取りましょう。レプリカをタップすると、止めたり動かしたりできます。次にw = 2、r = 2にしましょう。w + rが5を超えない設定です。古い版が返ってくるまで読み取ってみましょう。",
+          en: "Press Write a new version, then Read, and see which replicas answer. Click a replica to stop it or start it again. Then set w = 2 and r = 2, so w + r = 4 is not greater than 5. Write and read in turns until a read returns an old version.",
+          ja: "「新しい版を書き込む」を押してから「読み取る」を押し、どのレプリカが答えるかを見ましょう。レプリカをクリックすると、止めたり動かしたりできます。次にw = 2、r = 2にしましょう。w + r = 4で、5を超えません。書き込みと読み取りを交互にくり返して、古い版が返ってくるのを待ちましょう。",
         }}
       >
         <QuorumStage />
@@ -211,16 +218,18 @@ export default function ReplicationLesson() {
         <T
           en={
             <>
-              Replication lag is the first number to watch. A follower applies writes in the leader's order, so its
-              lag is the leader's position in the log minus the follower's. Normally it is under a second. When a node
-              is overloaded or the network has trouble, it can grow to minutes. While a follower lags, it returns old
-              data. If writes stop, the followers catch up after a while. This is called{" "}
+              Replication lag is the first number to watch. Each replica keeps its writes in order in a log, the file
+              that only grows from the Storage and retrieval lesson. A follower applies the leader's log in the same
+              order, so its lag is the leader's position in the log minus the follower's. If the leader has 1,000
+              writes and a follower has applied 990, the follower lags by 10 writes. Normally the lag is under a
+              second. When a node is overloaded or the network has trouble, it can grow to minutes. While a follower
+              lags, it returns old data. If writes stop, the followers catch up after a while. This is called{" "}
               <strong>eventual consistency</strong>, and "eventually" comes with no time limit.
             </>
           }
           ja={
             <>
-              まず見るべき数字は、レプリケーションラグです。フォロワーはリーダーと同じ順番で書き込みを反映するので、ラグは、リーダーのログの位置からフォロワーの位置を引いた値になります。ふだんは1秒もかかりません。でも、ノードが過負荷になったり、ネットワークに問題があったりすると、何分にも伸びることがあります。遅れているあいだ、フォロワーは古いデータを返します。書き込みが止まれば、しばらくしてフォロワーは追いつきます。これを
+              まず見るべき数字は、レプリケーションラグです。どのレプリカも、書き込みを順番どおりにログに記録します。ログは「ストレージと検索」のレッスンで見た、伸びるだけのファイルです。フォロワーはリーダーのログを同じ順番で反映するので、ラグは、リーダーのログの位置からフォロワーの位置を引いた値になります。リーダーに書き込みが1,000件あり、フォロワーが990件まで反映したなら、ラグは10件です。ラグはふだん1秒もありません。でも、ノードが過負荷になったり、ネットワークに問題があったりすると、何分にも伸びることがあります。遅れているあいだ、フォロワーは古いデータを返します。書き込みが止まれば、しばらくしてフォロワーは追いつきます。これを
               <strong>結果整合性</strong>
               といいます。「しばらく」が何秒なのかは決まっていません。
             </>
@@ -250,8 +259,8 @@ export default function ReplicationLesson() {
               ),
             },
             example: {
-              en: "Most databases apply a write on their followers in under a second, but under heavy load or network trouble the lag can reach several minutes (Kleppmann, 2017).",
-              ja: "多くのデータベースは、1秒もかからずにフォロワーに書き込みを反映します。でも、負荷が高いときやネットワークに問題があるときは、ラグが数分に達することもあります（Kleppmann、2017年）。",
+              en: "Most databases apply a write on their followers in under a second, but under heavy load or network trouble the lag can reach several minutes (Kleppmann, Designing Data-Intensive Applications, 2017).",
+              ja: "多くのデータベースは、1秒もかからずにフォロワーに書き込みを反映します。でも、負荷が高いときやネットワークに問題があるときは、ラグが数分に達することもあります（Kleppmann『データ指向アプリケーションデザイン』、2017年）。",
             },
           },
           {
@@ -268,8 +277,8 @@ export default function ReplicationLesson() {
           {
             name: { en: "Writes at risk in a failover", ja: "フェイルオーバーで失われうる書き込み" },
             how: {
-              en: "Writes the client was told succeeded that no follower has yet. With asynchronous replication, that is about the write rate times the lag. The stage above counts them as confirmed writes lost.",
-              ja: "クライアントには「成功」と伝えたのに、まだどのフォロワーにも届いていない書き込み。非同期レプリケーションなら、だいたい「1秒あたりの書き込み数 × ラグの秒数」です。上のステージでは「消えた完了済みの書き込み」として数えています。",
+              en: `Writes the client was told succeeded that no follower has yet. With asynchronous replication, that is about the write rate times the lag. At 500 writes per second and 2 seconds of lag, about 1,000 writes are at risk. The first stage counts them as "Confirmed writes lost".`,
+              ja: "クライアントには「成功」と伝えたのに、まだどのフォロワーにも届いていない書き込み。非同期レプリケーションなら、だいたい「1秒あたりの書き込み数 × ラグの秒数」です。1秒に500件書き込み、ラグが2秒なら、約1,000件が失われるおそれがあります。1つめのステージでは「消えた完了済みの書き込み」として数えています。",
             },
             example: {
               en: "In GitHub's October 2018 failover, one of its busiest databases had 954 writes in the window that its two data centers disagreed about, and GitHub had to reconcile them.",
@@ -279,12 +288,12 @@ export default function ReplicationLesson() {
           {
             name: { en: "Chance of a stale read", ja: "古いデータを読む確率" },
             how: {
-              en: "The share of reads that return an older version than the latest write, as a function of the time since the write. Bailis and colleagues' PBS method predicts it from n, r, w and measured network delays.",
-              ja: "最新の書き込みより古い版を返す読み取りの割合を、書き込みからの時間ごとに表したもの。Bailisらが考えたPBSという方法では、n、r、wと、実際に測ったネットワークの遅れから予測します。",
+              en: "The share of reads that return an older version than the latest write, for each amount of time since the write. A method by Bailis and colleagues, Probabilistically Bounded Staleness (PBS), predicts it from n, r, w and measured network delays.",
+              ja: "最新の書き込みより古い版を返す読み取りの割合を、書き込みからの時間ごとに表したもの。Bailisらが考えたPBS（確率的に上限のある古さ）という方法では、n、r、wと、実際に測ったネットワークの遅れから予測します。",
             },
             example: {
-              en: "From delays measured on LinkedIn's Voldemort with n = 3, r = 1, w = 1, PBS predicts a 99.9% chance of reading the latest value 1.85 ms after a write on SSDs, and 45.5 ms after it on spinning disks (Bailis et al., 2012).",
-              ja: "n = 3、r = 1、w = 1で動かしたLinkedInのVoldemortで測った遅れから、PBSで計算すると、書き込みの1.85ミリ秒後に最新の値を読む確率が99.9%になります（SSDの場合）。回転するディスクでは45.5ミリ秒かかります（Bailisら、2012年）。",
+              en: "From delays measured on LinkedIn's Voldemort with n = 3, r = 1, w = 1, PBS predicts a 99.9% chance of reading the latest value 1.85 ms after a write on SSDs, and 45.5 ms after it on hard disks (Bailis et al., 2012).",
+              ja: "n = 3、r = 1、w = 1で動かしたLinkedInのVoldemortで測った遅れから、PBSで計算すると、SSDなら書き込みの1.85ミリ秒後に、最新の値を読む確率が99.9%になります。ハードディスクでは45.5ミリ秒後です（Bailisら、2012年）。",
             },
           },
         ]}
@@ -299,8 +308,9 @@ export default function ReplicationLesson() {
               Another bug comes from reading twice from different followers. The first read reaches a fresh follower
               and shows a new comment. The second reaches a lagging one, and the comment disappears.{" "}
               <strong>Monotonic reads</strong> promise that one user never sees time go backward like this. One way to
-              keep that promise is to send all of a user's reads to the same replica, chosen from a hash of the user
-              ID.
+              keep that promise is to send all of a user's reads to the same replica. The system can pick that
+              replica from a hash of the user ID. A hash is a number computed from the ID, and the same user always
+              gets the same number.
             </>
           }
           ja={
@@ -309,7 +319,7 @@ export default function ReplicationLesson() {
               <strong>書き込み後の読み取り一貫性</strong>
               （read-your-writes）といいます。別々のフォロワーから2回読むことで起きる不具合もあります。1回目は新しいフォロワーから読んで新しいコメントが見え、2回目は遅れているフォロワーから読んで、そのコメントが消えます。
               <strong>モノトニックリード</strong>
-              は、1人のユーザーにとって、このように時間が巻きもどることはない、という保証です。守る方法の1つは、ユーザーIDのハッシュでレプリカを決めて、そのユーザーの読み取りをいつも同じレプリカに送ることです。
+              （単調な読み取り）は、1人のユーザーにとって、このように時間が巻きもどることはない、という保証です。守る方法の1つは、そのユーザーの読み取りをいつも同じレプリカに送ることです。レプリカは、ユーザーIDのハッシュで決められます。ハッシュとは、IDから計算した数のことで、同じユーザーならいつも同じ数になります。
             </>
           }
         />
@@ -317,15 +327,15 @@ export default function ReplicationLesson() {
       <Stage
         title={{ en: "Reload after posting a comment", ja: "コメントを投稿して再読み込みする" }}
         hint={{
-          en: "Drag across the chart or move the sliders, and watch the share of users who miss their own comment. Then read each user's own comments from the leader.",
-          ja: "グラフの上をドラッグするか、スライダーを動かして、自分のコメントが見えないユーザーの割合を見ましょう。そのあと、自分のコメントをリーダーから読む設定にしてみましょう。",
+          en: "Drag across the chart to change when the user reloads. Each red square is a user who misses their own comment. Then move the lag slider and watch the curve shift. Last, tick the box to read each user's own comments from the leader, and watch the red squares disappear.",
+          ja: "グラフの上をドラッグして、ユーザーが再読み込みするまでの時間を変えましょう。赤い四角は、自分のコメントが見えなかったユーザーです。次に、ラグのスライダーを動かして、曲線がずれるのを見ましょう。最後に、「自分のコメントはリーダーから読む」にチェックを入れると、赤い四角が消えます。",
         }}
       >
         <LagStage />
         <p className="repl-note">
           <T
-            en="The demo picks each reload's lag at random from an exponential distribution. Most lags are short and a few are long."
-            ja="このデモでは、再読み込みごとのラグを指数分布からランダムに選んでいます。ほとんどのラグは短く、ごく一部が長くなります。"
+            en="The demo picks each reload's lag at random. Most lags are short and a few are long, a pattern called an exponential distribution."
+            ja="このデモでは、再読み込みごとのラグをランダムに選んでいます。ほとんどのラグは短く、ごく一部が長くなります。このような散らばり方を指数分布といいます。"
           />
         </p>
       </Stage>
@@ -345,17 +355,19 @@ export default function ReplicationLesson() {
         <T
           en={
             <>
-              <strong>GitHub, 11 September 2012.</strong> GitHub's MySQL setup promoted a follower that its
-              operations team already knew was out of date. The new leader gave new rows ids that the old leader had
-              already used. GitHub's Redis store kept data under those ids, so it now pointed at the wrong rows. For
-              seven minutes, 16 private repositories were visible to people who were not their collaborators. The ids
-              repeated because the failover chose a lagging follower.
+              <strong>GitHub, 11 September 2012.</strong> GitHub's MySQL setup promoted a follower to leader,
+              although its operations team already knew that follower was out of date. MySQL gives each new row the
+              next number from a counter as its ID. The new leader's counter was behind, so it gave new rows IDs that
+              the old leader had already used. GitHub also kept data in Redis, a second database, under those IDs, so
+              that data now pointed at the wrong rows. For seven minutes, 16 private repositories were visible to
+              people who were not their collaborators. The IDs repeated because the failover chose a lagging
+              follower.
             </>
           }
           ja={
             <>
               <strong>GitHub、2012年9月11日。</strong>
-              GitHubのMySQLは、運用チームがすでに「遅れている」と判断していたフォロワーを、リーダーに昇格させてしまいました。新しいリーダーは、古いリーダーがすでに使った行のIDを、新しい行にもう一度割り当てました。GitHubのRedisはそのIDでデータを管理していたので、ちがう行を指すようになりました。7分間、16個の非公開リポジトリが、共同作業者ではない人から見える状態になりました。IDが重なったのは、フェイルオーバーが遅れたフォロワーを選んだからです。
+              GitHubのMySQLは、あるフォロワーをリーダーに昇格させました。運用チームは、そのフォロワーが遅れていることをすでに知っていました。MySQLは、新しい行にカウンターの次の番号をIDとしてつけます。新しいリーダーのカウンターは遅れていたので、古いリーダーがすでに使ったIDを、新しい行にもう一度つけてしまいました。GitHubは、もう1つのデータベースRedisにも、このIDを使ってデータを置いていました。そのデータが、ちがう行を指すようになったのです。7分間、16個の非公開リポジトリが、共同作業者ではない人から見える状態になりました。IDが重なったのは、フェイルオーバーが遅れたフォロワーを選んだからです。
             </>
           }
         />
@@ -390,16 +402,16 @@ export default function ReplicationLesson() {
           en={
             <>
               <strong>Amazon Dynamo, 2007.</strong> Amazon's shopping cart had to accept writes even while servers or
-              network links failed. The Dynamo paper, presented at the SOSP conference in October 2007, describes a
-              store without a leader. A common setting was n = 3, r = 2, w = 2, so w + r is greater than n. Over 24
-              hours, 99.94% of shopping cart requests saw exactly one version of the cart. Confusingly, Kleppmann notes
-              that Amazon's later cloud product DynamoDB uses a single leader.
+              network links failed. The Dynamo paper, presented in October 2007 at SOSP, the Symposium on Operating
+              Systems Principles, describes a store without a leader. A common setting was n = 3, r = 2, w = 2, so
+              w + r is greater than n. Over 24 hours, 99.94% of shopping cart requests saw exactly one version of the
+              cart. The names are confusing. Amazon's later cloud product DynamoDB uses a single leader.
             </>
           }
           ja={
             <>
               <strong>Amazon Dynamo、2007年。</strong>
-              Amazonのショッピングカートは、サーバーや回線が故障しているあいだも、書き込みを受け付ける必要がありました。2007年10月の学会SOSPで発表されたDynamoの論文は、リーダーのないデータストアを説明しています。よく使われた設定はn = 3、r = 2、w = 2で、w + rがnより大きくなっています。24時間の計測では、ショッピングカートへのリクエストの99.94%が、カートのただ1つの版だけを見ました。まぎらわしいことに、Kleppmannによれば、のちにAmazonが出したクラウドの製品DynamoDBは、リーダーが1台の方式を使っています。
+              Amazonのショッピングカートは、サーバーや回線が故障しているあいだも、書き込みを受け付ける必要がありました。2007年10月に学会SOSP（オペレーティングシステムの原理に関するシンポジウム）で発表されたDynamoの論文は、リーダーのないデータストアを説明しています。よく使われた設定はn = 3、r = 2、w = 2で、w + rがnより大きくなっています。24時間の計測では、ショッピングカートへのリクエストの99.94%が、カートのただ1つの版だけを見ました。名前がまぎらわしいので注意しましょう。のちにAmazonが出したクラウドの製品DynamoDBは、リーダーが1台の方式を使っています。
             </>
           }
         />

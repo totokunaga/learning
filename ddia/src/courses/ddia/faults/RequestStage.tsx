@@ -103,8 +103,8 @@ export function RequestStage() {
     <Stage
       title={{ en: "A request into the dark", ja: "暗闇へのリクエスト" }}
       hint={{
-        en: 'Pick what goes wrong and watch A\'s countdown. Then turn on "Only what A sees" and compare the cases. Drag the timeout to see which replies it catches.',
-        ja: "何が起きるかを選んで、Aのカウントダウンを見てみましょう。次に「Aに見えるものだけ」をオンにして、それぞれを比べてみましょう。タイムアウトを動かすと、どの返事が間に合うかが変わります。",
+        en: "Click a button such as Reply lost and watch A's countdown. Then tick Only what A sees and click every button in turn. Unless nothing goes wrong, A sees the same silence each time. Last, drag the timeout to 900 ms. The three slow cases now get their reply in time.",
+        ja: "「返事が消える」などのボタンを押して、Aのカウントダウンを見ましょう。次に「Aに見えるものだけ」にチェックを入れ、ボタンを1つずつ全部押します。「何も起きない」以外は、Aに見えるのはいつも同じ沈黙です。最後に、タイムアウトを900 msまで動かしましょう。遅れた3つの場合でも、返事が間に合うようになります。",
       }}
     >
       <div ref={box}>
@@ -167,7 +167,7 @@ export function RequestStage() {
       </div>
       <p className="flt-note">
         <T
-          en="This demo has one switch and runs in slow motion so you can watch. Inside one datacenter, a real round trip takes about 0.5 ms."
+          en="This demo simplifies. It has one switch and runs in slow motion so you can watch. Inside one data center, a real round trip takes about 0.5 ms."
           ja="簡単にしています。スイッチは1台だけで、目で追えるように時間をゆっくりにしています。本物のデータセンターの中では、往復にかかる時間は約0.5 msです。"
         />
       </p>

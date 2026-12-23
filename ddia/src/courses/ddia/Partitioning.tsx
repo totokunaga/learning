@@ -33,7 +33,8 @@ export default function PartitioningLesson() {
           en={
             <>
               Partitioning splits the data into pieces called <strong>partitions</strong>, also known as shards. Each record
-              belongs to exactly one partition, and each partition acts like a small database of its own. With the
+              has a key, such as a user ID or a username, and the key decides which partition the record belongs to. Each
+              record belongs to exactly one partition, and each partition acts like a small database of its own. With the
               partitions on different nodes, 10 nodes can in theory store 10 times as much data and handle 10 times as many
               reads and writes as one node. In practice, each partition is also replicated. Its leader sits on one node and
               its followers on others, so one node can be the leader for some partitions and a follower for others.
@@ -41,8 +42,8 @@ export default function PartitioningLesson() {
           }
           ja={
             <>
-              パーティショニングは、データを<strong>パーティション</strong>
-              （シャードとも呼びます）という部分に分けます。どのレコードも、ちょうど1つのパーティションに属します。それぞれのパーティションは、小さな独立したデータベースのようにふるまいます。パーティションを別々のノードに置けば、理屈の上では10台のノードで、1台の10倍のデータを保存し、10倍の読み書きをさばけます。実際には、それぞれのパーティションもレプリケーションします。リーダーを1台のノードに、フォロワーを別のノードに置くので、1台のノードが、あるパーティションではリーダー、別のパーティションではフォロワーになります。
+              パーティショニング（分割）は、データを<strong>パーティション</strong>
+              （シャードとも呼びます）という部分に分けます。どのレコードにも、ユーザーIDやユーザー名のようなキーがあり、キーによって、レコードがどのパーティションに入るかが決まります。どのレコードも、ちょうど1つのパーティションに属します。それぞれのパーティションは、小さな独立したデータベースのようにふるまいます。パーティションを別々のノードに置けば、理屈の上では10台のノードで、1台の10倍のデータを保存し、10倍の読み書きをさばけます。実際には、それぞれのパーティションもレプリケーションします。リーダーを1台のノードに、フォロワーを別のノードに置くので、1台のノードが、あるパーティションではリーダー、別のパーティションではフォロワーになります。
             </>
           }
         />
@@ -195,17 +196,19 @@ export default function PartitioningLesson() {
           en={
             <>
               The other method is <strong>hash partitioning</strong>. A hash function turns a key into a number that looks
-              random. Change one letter of the key and the number jumps somewhere else, so neighboring keys land on different
-              partitions, and each partition owns a range of hash values. Cassandra and MongoDB use MD5, and Voldemort uses
-              the Fowler–Noll–Vo (FNV) hash. This lesson's demos use the top 16 bits of FNV-1a, a number from 0 to 65,535. A
-              hash spreads keys well but throws away their order, so in MongoDB's hashed mode a range read goes to every
-              partition.
+              random, and the same key always gets the same number. Each partition owns a range of those numbers. Keys that
+              sit next to each other in sorted order get unrelated numbers. In the first demo below, maya hashes to 51,561,
+              olga to 23,203 and priya to 860, so three names in a row land on three different partitions. Cassandra and
+              MongoDB use a hash function called MD5, and Voldemort uses the Fowler–Noll–Vo (FNV) hash. This lesson's demos
+              use FNV-1a, which gives a number from 0 to about 4.3 billion. The first demo keeps only its top 16 bits, a
+              number from 0 to 65,535. A hash spreads keys well but throws away their order, so in MongoDB's hashed mode a
+              range read goes to every partition.
             </>
           }
           ja={
             <>
               もう1つの方法は<strong>ハッシュによるパーティショニング</strong>
-              です。ハッシュ関数は、キーをでたらめに見える数に変えます。キーを1文字変えるだけで数は別の場所へ飛ぶので、となりどうしのキーも別々のパーティションに入ります。それぞれのパーティションは、ハッシュ値の範囲を受け持ちます。CassandraとMongoDBはMD5を、VoldemortはFowler–Noll–Vo（FNV）ハッシュを使います。このレッスンのデモでは、FNV-1aの上位16ビット、つまり0から65,535までの数を使います。ハッシュはキーをよく散らしますが、キーの順番は失われます。そのためMongoDBのハッシュ方式では、範囲読み取りがすべてのパーティションに送られます。
+              です。ハッシュ関数は、キーをでたらめに見える数に変えます。同じキーなら、いつも同じ数になります。それぞれのパーティションは、この数（ハッシュ値）の範囲を受け持ちます。並べたときにとなりどうしのキーでも、ハッシュ値はばらばらです。下の1つめのデモでは、mayaのハッシュ値は51,561、olgaは23,203、priyaは860です。並んだ3つの名前が、3つの別々のパーティションに入ります。CassandraとMongoDBはMD5というハッシュ関数を、VoldemortはFowler–Noll–Vo（FNV）ハッシュを使います。このレッスンのデモはFNV-1aを使います。FNV-1aは0から約43億までの数を返し、1つめのデモではその上位16ビット、つまり0から65,535までの数だけを使います。ハッシュはキーをよく散らしますが、キーの順番は失われます。そのためMongoDBのハッシュ方式では、範囲読み取りがすべてのパーティションに送られます。
             </>
           }
         />
@@ -231,8 +234,8 @@ export default function PartitioningLesson() {
       <Stage
         title={{ en: "Key range or hash", ja: "キーの範囲か、ハッシュか" }}
         hint={{
-          en: "Pick a kind of writes, then switch between key range and hash. Watch which node fills up and how many nodes the range read asks. Then press the button that changes the key.",
-          ja: "書き込みの種類を選んでから、キーの範囲とハッシュを切り替えてみましょう。どのノードがいっぱいになるか、範囲読み取りが何台に聞くかを見てください。それから、キーを変えるボタンも押してみましょう。",
+          en: "The demo starts with sensor readings split by key range. All 24 writes land on node D, a hot spot, but the range read asks only 1 node. Switch to Hash of key and watch the writes spread while the range read asks more nodes. Then go back to Key range and press Put the sensor name first. Try the other kinds of writes too.",
+          ja: "最初は、センサーの測定値をキーの範囲で分けています。24件の書き込みがすべてノードDに入り、ノードDがホットスポットになります。でも、範囲読み取りが聞くのは1台だけです。「キーのハッシュ」に切り替えると、書き込みは散らばりますが、範囲読み取りが聞くノードは増えます。次に「キーの範囲」に戻して、「センサー名を先頭に付ける」を押しましょう。ほかの種類の書き込みも試してみましょう。",
         }}
       >
         <PlacementStage />
@@ -265,15 +268,16 @@ export default function PartitioningLesson() {
         <T
           en={
             <>
-              The obvious rule, node = hash(key) mod N, fails the last test. Take a key whose hash is 123456. With 10 nodes
-              it lives on node 6, because 123456 mod 10 = 6. Add an eleventh node and it moves to node 3, because 123456 mod
-              11 = 3. Most other keys move too, so nearly the whole dataset crosses the network.
+              The obvious rule, node = hash(key) mod N, fails the last test. Here N is the number of nodes, and mod gives
+              the remainder after division. Take a key whose hash is 123456. With 10 nodes it lives on node 6, because
+              123456 ÷ 10 leaves a remainder of 6. Add an eleventh node and it moves to node 3, because 123456 mod 11 = 3.
+              Most other keys move too, so nearly the whole dataset crosses the network.
             </>
           }
           ja={
             <>
-              すぐ思いつく規則「ノード = hash(key) mod N」は、最後の条件を満たせません。ハッシュが123456のキーを考えます。ノードが10台なら、123456
-              mod 10 = 6 なので、ノード6に入ります。11台目を足すと、123456 mod 11 = 3
+              すぐ思いつく規則「ノード = hash(key) mod N」は、最後の条件を満たせません。Nはノードの台数で、modは割り算の余りを求める計算です。ハッシュが123456のキーを考えます。ノードが10台なら、123456
+              ÷ 10 の余りは6なので、ノード6に入ります。11台目を足すと、123456 mod 11 = 3
               なので、ノード3へ移ります。ほかのキーもほとんどが移るので、データのほぼ全体がネットワークを渡ります。
             </>
           }
@@ -301,8 +305,8 @@ export default function PartitioningLesson() {
       <Stage
         title={{ en: "Add a node", ja: "ノードを足してみる" }}
         hint={{
-          en: "Start with hash(key) mod N and add a node. Count the orange keys. Then switch to fixed partitions and add a node again.",
-          ja: "まず hash(key) mod N のままノードを1台足して、オレンジ色のキーを数えてみましょう。次に「パーティション数を固定」に切り替えて、もう一度ノードを足してみましょう。",
+          en: "Press Add a node while hash(key) mod N is on. The orange keys moved, and the line under the buttons counts them. Then switch to Fixed partitions and add a node again. Compare how many keys move each time.",
+          ja: "「hash(key) mod Nで決める」のまま「ノードを1台増やす」を押しましょう。オレンジ色のキーが移動したキーで、ボタンの下の文がその数を数えます。次に「パーティション数を固定」に切り替えて、もう一度ノードを増やします。動いたキーの数を比べましょう。",
         }}
       >
         <RebalanceStage />
@@ -314,9 +318,10 @@ export default function PartitioningLesson() {
             <>
               After a move, requests have to find the partition's new home. That is <strong>request routing</strong>, and
               there are three common designs. A client can ask any node, and that node forwards the request if it does not
-              hold the key. A client can go through a routing tier that only forwards requests. Or the client can keep the
-              table itself and connect straight to the right node. Many systems keep the official table in ZooKeeper, a
-              separate coordination service that tells the routing tier whenever a partition changes owner. HBase and
+              hold the key. A client can go through a routing tier, a set of servers that only forward requests. Or the
+              client can keep the table itself and connect straight to the right node. Many systems keep the official table
+              in ZooKeeper, a separate service that stores small shared facts for a cluster. It tells the routing tier
+              whenever a partition moves to another node. HBase and
               SolrCloud work this way, and so did Kafka until version 4.0 replaced ZooKeeper in 2025. Cassandra and Riak
               spread changes by gossip instead, where each node passes what it hears on to a few other nodes.
             </>
@@ -325,7 +330,7 @@ export default function PartitioningLesson() {
             <>
               移したあとは、リクエストがパーティションの新しい置き場所を見つけなければなりません。これが
               <strong>リクエストのルーティング</strong>
-              で、よく使われる作り方が3つあります。1つめは、クライアントがどのノードにでも聞き、そのノードがキーを持っていなければ転送する方法です。2つめは、転送だけをするルーティング層を通す方法です。3つめは、クライアント自身が表を持っていて、正しいノードに直接つなぐ方法です。多くのシステムは、正式な表をZooKeeperに置きます。ZooKeeperは独立した調整用のサービスで、パーティションの持ち主が変わるたびにルーティング層へ知らせます。HBaseとSolrCloudはこの方式で、Kafkaも、2025年のバージョン4.0でZooKeeperをやめるまではそうでした。CassandraとRiakはかわりに、ゴシップという方法で変更を広めます。各ノードが、聞いた知らせを何台かのノードに伝えていく方法です。
+              で、よく使われる作り方が3つあります。1つめは、クライアントがどのノードにでも聞き、そのノードがキーを持っていなければ転送する方法です。2つめは、転送だけをするサーバーの集まり、つまりルーティング層を通す方法です。3つめは、クライアント自身が表を持っていて、正しいノードに直接つなぐ方法です。多くのシステムは、正式な表をZooKeeperに置きます。ZooKeeperは、クラスタで共有する小さな情報を保存する、独立した協調サービスです。パーティションが別のノードへ移るたびに、ルーティング層へ知らせます。HBaseとSolrCloudはこの方式で、Kafkaも、2025年のバージョン4.0でZooKeeperをやめるまではそうでした。CassandraとRiakはかわりに、ゴシップという方法で変更を広めます。各ノードが、聞いた知らせを何台かのノードに伝えていく方法です。
             </>
           }
         />
@@ -333,8 +338,8 @@ export default function PartitioningLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="Automatic rebalancing can make an outage worse. Suppose one node is overloaded and answers slowly. The other nodes decide it is dead and start moving its partitions away. The copying adds load to that node, to the others and to the network, which can turn into a cascading failure. For this reason Couchbase, Riak and Voldemort propose a new assignment and wait for an administrator to approve it."
-            ja="自動のリバランシングは、障害を悪化させることがあります。1台のノードが混みすぎて、返事が遅くなったとします。ほかのノードはそのノードが死んだと判断し、パーティションをよそへ移し始めます。するとコピーの作業が、そのノードにも、ほかのノードにも、ネットワークにも負荷をかけ、連鎖的な故障につながることがあります。そのためCouchbase、Riak、Voldemortは、新しい割り当てを提案するだけにして、管理者が承認するまで待ちます。"
+            en="Automatic rebalancing can make an outage worse. Suppose one node is overloaded and answers slowly. The other nodes decide it is dead and start moving its partitions away. The copying adds load to that node, to the others and to the network. That can cause a cascading failure, where each failure causes the next. For this reason Couchbase, Riak and Voldemort propose a new assignment and wait for an administrator to approve it."
+            ja="自動のリバランシングは、障害を悪化させることがあります。1台のノードが混みすぎて、返事が遅くなったとします。ほかのノードはそのノードが死んだと判断し、パーティションをよそへ移し始めます。するとコピーの作業が、そのノードにも、ほかのノードにも、ネットワークにも負荷をかけます。その結果、1つの故障が次の故障を呼ぶ、連鎖的な故障になることがあります。そのためCouchbase、Riak、Voldemortは、新しい割り当てを提案するだけにして、管理者が承認するまで待ちます。"
           />
         </p>
       </Callout>
@@ -368,8 +373,8 @@ export default function PartitioningLesson() {
               ),
             },
             example: {
-              en: "DynamoDB gives each partition at most 3,000 read units and 1,000 write units per second. One write unit is one write of up to 1 KB per second, so one key written more than 1,000 times a second is throttled however idle the rest of the table is (AWS DynamoDB Developer Guide).",
-              ja: "DynamoDBは、1つのパーティションに1秒あたり最大3,000読み取りユニットと1,000書き込みユニットを割り当てます。1書き込みユニットは、1 KBまでの書き込み1秒に1回分です。だから1秒に1,000回より多く書かれるキーは、テーブルのほかの部分がどれだけ空いていても制限されます（AWS DynamoDB開発者ガイド）。",
+              en: "DynamoDB gives each partition at most 3,000 read units and 1,000 write units per second. One write unit is one write of up to 1 KB per second, so DynamoDB slows down or refuses writes to one key written more than 1,000 times a second, however idle the rest of the table is (AWS DynamoDB Developer Guide).",
+              ja: "DynamoDBは、1つのパーティションに1秒あたり最大3,000読み取りユニットと1,000書き込みユニットを割り当てます。1書き込みユニットは、1 KBまでの書き込み1秒に1回分です。だから1秒に1,000回より多く書かれるキーへの書き込みは、テーブルのほかの部分がどれだけ空いていても、遅らされたり断られたりします（AWS DynamoDB開発者ガイド）。",
             },
           },
           {
@@ -425,14 +430,14 @@ export default function PartitioningLesson() {
               partition indexes only its own cars. A new listing touches one partition, but a search has to ask every
               partition and merge the answers, which is called scatter/gather. With a global index, the index itself is
               split by term, such as color:red, so a search asks one partition. A new listing then has to update the car's
-              partition plus the partitions for its color and its make.
+              partition plus the partitions for its color and its make, the company that built it, such as Honda.
             </>
           }
           ja={
             <>
               ファンアウトがいちばん効いてくるのは、キー以外のもので探すときです。出品IDでパーティションを分けた中古車サイトで赤い車を探すには、色の
               <strong>セカンダリインデックス</strong>
-              が必要です。ローカルインデックスでは、それぞれのパーティションが自分の車だけをインデックスします。新しい出品は1つのパーティションですみますが、検索はすべてのパーティションに聞いて答えをまとめなければなりません。これをスキャッター・ギャザーと呼びます。グローバルインデックスでは、インデックス自体が「color:red」のような語（term）ごとに分けられるので、検索は1つのパーティションに聞くだけですみます。そのかわり新しい出品では、車のパーティションに加えて、色と車種のパーティションも更新しなければなりません。
+              が必要です。ローカルインデックスでは、それぞれのパーティションが自分の車だけをインデックスします。新しい出品は1つのパーティションですみますが、検索はすべてのパーティションに聞いて答えをまとめなければなりません。これをスキャッター・ギャザーと呼びます。グローバルインデックスでは、インデックス自体が「color:red」のような語（term）ごとに分けられるので、検索は1つのパーティションに聞くだけですみます。そのかわり新しい出品では、車のパーティションに加えて、色とメーカー（Hondaなど）のパーティションも更新しなければなりません。
             </>
           }
         />
@@ -441,8 +446,8 @@ export default function PartitioningLesson() {
         <T
           en={
             <>
-              Keeping a global index exactly in step would need all those partitions to change together as one unit, so
-              most databases update it a moment later, asynchronously. DynamoDB says its global secondary indexes catch up
+              Keeping a global index exactly up to date would need all those partitions to change together as one unit,
+              so most databases update it a moment later, asynchronously. DynamoDB says its global secondary indexes catch up
               within a fraction of a second in normal conditions. MongoDB, Cassandra, Elasticsearch and SolrCloud use local
               indexes.
             </>
@@ -457,8 +462,8 @@ export default function PartitioningLesson() {
       <Stage
         title={{ en: "Find the red cars", ja: "赤い車を探す" }}
         hint={{
-          en: "Keep the local index and slide the partitions up. Watch the chance of a slow search climb. Then switch to the global index and try listing a car.",
-          ja: "ローカルインデックスのままパーティション数を増やして、検索が遅くなる確率が上がるのを見てみましょう。次にグローバルインデックスに切り替えて、車の出品も試してみましょう。",
+          en: "With Local index and Search for red cars, drag the Partitions slider to the right. Watch the chance of a slow answer climb, because the search asks every partition. Then switch to Global index. The search now asks one partition, but List a red Honda asks up to three.",
+          ja: "「ローカルインデックス」と「赤い車を検索する」のまま、パーティション数のスライダーを右へ動かしましょう。検索がすべてのパーティションに聞くので、答えが遅くなる確率が上がっていきます。次に「グローバルインデックス」に切り替えます。検索が聞くのは1つのパーティションだけになりますが、「赤いHondaを出品する」は最大3つに聞きます。",
         }}
       >
         <FanoutStage />
@@ -471,15 +476,16 @@ export default function PartitioningLesson() {
         <T
           en={
             <>
-              <strong>Twitter, 2010.</strong> In September 2010, Mashable reported that 3% of Twitter's servers were
-              dedicated to Justin Bieber. The book uses the report as its example of a hot key. One celebrity's tweet sends
+              <strong>Twitter, 2010.</strong> In September 2010, the news site Mashable reported that 3% of Twitter's
+              servers were set aside for Justin Bieber. Martin Kleppmann's book Designing Data-Intensive Applications uses the
+              report as its example of a hot key. One celebrity's tweet sends
               a burst of reads and writes to one user ID, and hashing that ID always picks the same partition.
             </>
           }
           ja={
             <>
               <strong>Twitter（2010年）。</strong>
-              2010年9月、Mashableは、Twitterのサーバーの3%がジャスティン・ビーバーのために使われていると報じました。この本は、この記事をホットなキーの例として挙げています。有名人の1回のツイートが、1つのユーザーIDに読み書きを集中させます。そのIDをハッシュしても、選ばれるパーティションはいつも同じです。
+              2010年9月、ニュースサイトのMashableは、Twitterのサーバーの3%がジャスティン・ビーバーのために使われていると報じました。マーティン・クレップマン（Martin Kleppmann）の本『データ指向アプリケーションデザイン』は、この記事をホットなキーの例として挙げています。有名人の1回のツイートが、1つのユーザーIDに読み書きを集中させます。そのIDをハッシュしても、選ばれるパーティションはいつも同じです。
             </>
           }
         />
@@ -489,19 +495,19 @@ export default function PartitioningLesson() {
         <T
           en={
             <>
-              <strong>Discord, 2017 to 2023.</strong> Discord stores messages under a partition key made of the channel and
-              a bucket, a fixed window of about 10 days. Inside a partition, messages are sorted by ID, which grows with
+              <strong>Discord, 2017 to 2023.</strong> Discord picks each message's partition by a key made of two parts,
+              the channel and a bucket. A bucket is a fixed window of about 10 days. Inside a partition, messages are sorted by ID, which grows with
               time, so loading a channel's recent history reads one partition. This is a compound key. One part of the key
               picks the partition, and the rest sets the order inside it. Busy channels on large servers still became hot
               partitions. By early 2022 the cluster had grown to 177 Cassandra nodes. Discord moved the messages to 72
-              ScyllaDB nodes in May 2022 and put a service in front that merges identical requests for the same rows into
+              nodes of ScyllaDB, a database compatible with Cassandra, in May 2022 and put a service in front that merges identical requests for the same rows into
               one query. Reading old messages went from a p99 between 40 and 125 ms to 15 ms.
             </>
           }
           ja={
             <>
               <strong>Discord（2017〜2023年）。</strong>
-              Discordは、チャンネルとバケットを組み合わせたものをパーティションキーにして、メッセージを保存しています。バケットは約10日間という決まった期間です。パーティションの中では、時間とともに大きくなるIDの順にメッセージが並ぶので、あるチャンネルの最近の履歴は1つのパーティションを読むだけで取れます。これが複合キーです。キーの一部がパーティションを決め、残りがその中の順番を決めます。それでも、大きなサーバーのにぎやかなチャンネルはホットなパーティションになりました。2022年のはじめには、クラスタはCassandraのノード177台にまで増えていました。Discordは2022年5月にメッセージをScyllaDBのノード72台へ移し、同じ行への同じリクエストを1回の問い合わせにまとめるサービスを手前に置きました。古いメッセージを読むときのp99は、40〜125
+              Discordは、チャンネルとバケットの2つを組み合わせたキーで、メッセージのパーティションを決めています。バケットは約10日間という決まった期間です。パーティションの中では、時間とともに大きくなるIDの順にメッセージが並ぶので、あるチャンネルの最近の履歴は1つのパーティションを読むだけで取れます。これが複合キーです。キーの一部がパーティションを決め、残りがその中の順番を決めます。それでも、大きなサーバーのにぎやかなチャンネルはホットなパーティションになりました。2022年のはじめには、クラスタはCassandraのノード177台にまで増えていました。Discordは2022年5月に、Cassandra互換のデータベースScyllaDBのノード72台へメッセージを移し、同じ行への同じリクエストを1回の問い合わせにまとめるサービスを手前に置きました。古いメッセージを読むときのp99は、40〜125
               msから15 msになりました。
             </>
           }
@@ -511,10 +517,10 @@ export default function PartitioningLesson() {
         <T
           en={
             <>
-              <strong>Notion, 2021 and 2023.</strong> In 2021 Notion split its Postgres database into 480 logical shards on
-              32 machines, 15 on each. It partitioned by workspace ID, so the pages of one workspace stay together. The team
-              chose 480 because many numbers divide it, so the cluster can grow in small steps, such as from 32 to 40 to 48
-              machines. In 2023 Notion went from 32 machines to 96. The number of shards stayed at 480, and each machine went
+              <strong>Notion, 2021 and 2023.</strong> In 2021 Notion split its Postgres database into 480 logical shards, 15
+              on each of 32 machines. It partitioned by workspace ID, so the pages of one workspace stay together. The team
+              chose 480 because it divides evenly by many numbers, so the cluster can grow in small steps, such as from 32
+              to 40 to 48 machines. In 2023 Notion went from 32 machines to 96. The number of shards stayed at 480, and each machine went
               from 15 shards to 5. That is the fixed-partition strategy from the Add a node stage.
             </>
           }

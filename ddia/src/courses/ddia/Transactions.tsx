@@ -18,14 +18,15 @@ export default function TransactionsLesson() {
         <T
           en={
             <>
-              A bank app moves $100 from account 2 to account 1. That takes two writes: take $100 from one row, then add
-              $100 to the other. If the server crashes between the two writes, $100 is gone. If another request reads both
-              rows between the writes, it sees $900 instead of $1,000.
+              A bank app moves $100 from account 2 to account 1. Each account starts with $500, so together they hold
+              $1,000. The move takes two writes. First the app takes $100 from account 2, then it adds $100 to account 1.
+              If the server crashes between the two writes, $100 is gone. If another request reads both accounts between
+              the writes, it sees $900 instead of $1,000.
             </>
           }
           ja={
             <>
-              銀行のアプリが、口座2から口座1へ100ドルを移します。書き込みは2回です。片方の行から100ドルを引き、もう片方の行に100ドルを足します。2回の書き込みのあいだにサーバーが落ちると、100ドルが消えます。そのあいだに別のリクエストが両方の行を読むと、1,000ドルではなく900ドルに見えます。
+              銀行のアプリが、口座2から口座1へ100ドルを移します。どちらの口座にも最初は500ドルずつ、合わせて1,000ドルあります。書き込みは2回です。まず口座2から100ドルを引き、次に口座1に100ドルを足します。2回の書き込みのあいだにサーバーが落ちると、100ドルが消えます。そのあいだに別のリクエストが両方の口座を読むと、合計は1,000ドルではなく900ドルに見えます。
             </>
           }
         />
@@ -34,19 +35,19 @@ export default function TransactionsLesson() {
         <T
           en={
             <>
-              A <strong>transaction</strong> groups several reads and writes into one unit (book p. 222). Either all of its
-              writes take effect, which is called a <strong>commit</strong>, or none of them do, which is called an{" "}
+              A <strong>transaction</strong> groups several reads and writes into one unit. Either all of its writes take
+              effect, which is called a <strong>commit</strong>, or none of them do, which is called an{" "}
               <strong>abort</strong>. After an abort, the app can run the transaction again without doing half of it twice.
               IBM's System R introduced this style of transaction in 1975, and MySQL, PostgreSQL, Oracle and SQL Server still
-              work much the same way (p. 222).
+              work much the same way.
             </>
           }
           ja={
             <>
               <strong>トランザクション</strong>
-              は、いくつかの読み書きを1つのまとまりにします（本書222ページ）。書き込みが全部反映されるか（
-              <strong>コミット</strong>）、1つも反映されないか（<strong>アボート</strong>
-              ）のどちらかです。アボートしたあとは、半分だけ二重に実行してしまう心配なしに、アプリがもう一度実行できます。この形のトランザクションは1975年にIBMのSystem Rが始めたもので、MySQL、PostgreSQL、Oracle、SQL Serverもほぼ同じしくみで動いています（222ページ）。
+              は、いくつかの読み書きを1つのまとまりにします。書き込みは、全部反映されるか、1つも反映されないかのどちらかです。全部反映されることを
+              <strong>コミット</strong>、1つも反映されないことを<strong>アボート</strong>
+              といいます。アボートしたあとは、半分だけ二重に実行してしまう心配なしに、アプリがもう一度実行できます。この形のトランザクションは1975年にIBMのSystem Rが始めたもので、MySQL、PostgreSQL、Oracle、SQL Serverもほぼ同じしくみで動いています。
             </>
           }
         />
@@ -55,27 +56,27 @@ export default function TransactionsLesson() {
         <T
           en={
             <>
-              Its guarantees go by the name <strong>ACID</strong>, which Theo Härder and Andreas Reuter coined in 1983 (p.
-              223). <strong>Atomicity</strong> means that a transaction that fails partway leaves no trace. The book suggests
-              that "abortability" would have been a better word (p. 224). <strong>Consistency</strong> means that the data
-              keeps obeying the app's rules, such as debits and credits balancing. Only the app knows those rules, so this
-              letter is really the app's job (p. 225). <strong>Isolation</strong> means that transactions running at the same
-              time do not interfere with each other. <strong>Durability</strong> means that a committed write survives a
-              crash, because the database first stored it on disk or copied it to other machines, as in the Replication
-              lesson (p. 226).
+              The four guarantees of a transaction go by the name <strong>ACID</strong>, which Theo Härder and Andreas
+              Reuter coined in 1983. <strong>Atomicity</strong> means that a transaction that fails partway leaves no trace.
+              Martin Kleppmann, the author of Designing Data-Intensive Applications, suggests that "abortability" would have
+              been a better word. <strong>Consistency</strong> means that the data keeps obeying the app's rules, such as a
+              transfer never creating or destroying money. Only the app knows those rules, so this letter is really the
+              app's job. <strong>Isolation</strong> means that transactions running at the same time do not interfere with
+              each other. <strong>Durability</strong> means that a committed write survives a crash, because the database
+              first stored it on disk or copied it to other machines, as in the Replication lesson.
             </>
           }
           ja={
             <>
-              トランザクションの保証は<strong>ACID</strong>
-              とよばれます。1983年にテオ・ヘルダーとアンドレアス・ロイターが名づけました（223ページ）。
+              トランザクションの4つの保証を、まとめて<strong>ACID</strong>
+              と呼びます。1983年にテオ・ヘルダーとアンドレアス・ロイターが名づけました。
               <strong>原子性</strong>
-              （Atomicity）は、途中で失敗したトランザクションが何も残さないことです。本書は「アボート可能性」とよぶほうがよかったと書いています（224ページ）。
+              （Atomicity）は、途中で失敗したトランザクションが何も残さないことです。『データ指向アプリケーションデザイン』の著者マーティン・クレップマンは、「アボート可能性」と呼ぶほうがよかったと書いています。
               <strong>一貫性</strong>
-              （Consistency）は、データがアプリのルール、たとえば「借方と貸方がつりあう」を守り続けることです。そのルールを知っているのはアプリだけなので、この文字は本当はアプリの仕事です（225ページ）。
+              （Consistency）は、データがアプリのルールを守り続けることです。たとえば「振り込みでお金が増えたり消えたりしない」というルールです。そのルールを知っているのはアプリだけなので、この文字は本当はアプリの仕事です。
               <strong>分離性</strong>（Isolation）は、同時に動くトランザクションどうしが邪魔し合わないことです。
               <strong>永続性</strong>
-              （Durability）は、コミットした書き込みがクラッシュしても残ることです。データベースは、先にディスクへ保存するか、「レプリケーション」のレッスンのように別のマシンへコピーしてから、コミットを伝えます（226ページ）。
+              （Durability）は、コミットした書き込みがクラッシュしても残ることです。データベースは、先にディスクへ保存するか、「レプリケーション」のレッスンのように別のマシンへコピーしてから、コミットを伝えます。
             </>
           }
         />
@@ -124,7 +125,7 @@ export default function TransactionsLesson() {
           {
             term: { en: "Isolation level", ja: "分離レベル" },
             def: {
-              en: "How strictly a database keeps concurrent transactions apart. Weaker levels run faster but let some race conditions through.",
+              en: "How strictly a database keeps apart transactions that run at the same time. Weaker levels run faster but let some race conditions through.",
               ja: "同時に動くトランザクションを、データベースがどれだけ厳しく分けるかの度合いです。弱いレベルほど速く動きますが、一部の競合状態を通してしまいます。",
             },
           },
@@ -146,14 +147,15 @@ export default function TransactionsLesson() {
           en={
             <>
               How does a database undo half a transaction after a crash? Before it changes the data, it appends every change
-              to a log on disk, the kind of log the Storage and retrieval lesson described (p. 230). The commit is one more
-              entry in that log. When the machine restarts, the database reads the log. It keeps the writes of transactions
-              whose commit entry is there and throws away the rest. This demo shrinks recovery to that one rule.
+              to a log on disk, the kind of log the Storage and retrieval lesson described. The commit is one more entry in
+              that log. When the machine restarts, the database reads the log. It keeps the writes of transactions whose
+              commit entry is there and throws away the rest. Real recovery has more steps, but this demo uses only that one
+              rule.
             </>
           }
           ja={
             <>
-              クラッシュのあと、データベースはどうやって途中までのトランザクションを取り消すのでしょう。データを変える前に、すべての変更をディスク上のログに書き足しておきます。「ストレージと検索」のレッスンで出てきたログです（230ページ）。コミットも、そのログの1行です。マシンが再起動すると、データベースはログを読み、コミットの行があるトランザクションの書き込みだけを残して、ほかは捨てます。このデモでは、復旧をこの1つのルールにまで小さくしています。
+              クラッシュのあと、データベースはどうやって途中までのトランザクションを取り消すのでしょう。データを変える前に、すべての変更をディスク上のログに書き足しておきます。「ストレージと検索」のレッスンで出てきたログです。コミットも、そのログの1行です。マシンが再起動すると、データベースはログを読み、コミットの行があるトランザクションの書き込みだけを残して、ほかは捨てます。本物の復旧にはもっと手順がありますが、このデモではこの1つのルールだけを使います。
             </>
           }
         />
@@ -161,8 +163,8 @@ export default function TransactionsLesson() {
       <Stage
         title={{ en: "Pull the plug", ja: "電源を抜く" }}
         hint={{
-          en: "Step through the transfer and pull the plug between the two writes. Then switch to two separate writes and pull it at the same point.",
-          ja: "振り込みを1ステップずつ進め、2回の書き込みのあいだで電源を抜いてみましょう。次に「別々の2回の書き込み」に切りかえて、同じところで抜いてみましょう。",
+          en: "Press Next step once, then Pull the plug. The restart undoes the half-done transfer, because the log has no commit for it. Then press Start over, switch to Two separate writes, press Next step twice, and pull the plug. Watch $100 vanish.",
+          ja: "「次へ」を1回押してから、「電源を抜く」を押しましょう。ログにコミットがないので、再起動すると途中までの振り込みが取り消されます。次に「最初から」を押して「別々の2回の書き込み」に切りかえ、「次へ」を2回押してから電源を抜きます。100ドルが消えるのを見てください。",
         }}
       >
         <Crash />
@@ -175,12 +177,12 @@ export default function TransactionsLesson() {
               <>
                 An abort makes a retry safe for the database, and only for the database. If the transaction also sent an
                 email, the retry sends it again. If the network drops the database's reply to a commit, the app cannot tell
-                whether the transaction committed, and a retry may run it twice (p. 232).
+                whether the transaction committed, and a retry may run it twice.
               </>
             }
             ja={
               <>
-                アボートのおかげで安全にやり直せるのは、データベースの中だけです。トランザクションがメールも送っていたら、やり直すとメールがもう一度送られます。コミットへの返事がネットワークで消えると、アプリにはコミットできたかどうかがわからず、やり直すと2回実行されるかもしれません（232ページ）。
+                アボートのおかげで安全にやり直せるのは、データベースの中だけです。トランザクションがメールも送っていたら、やり直すとメールがもう一度送られます。コミットへの返事がネットワークで消えると、アプリにはコミットできたかどうかがわからず、やり直すと2回実行されるかもしれません。
               </>
             }
           />
@@ -191,15 +193,16 @@ export default function TransactionsLesson() {
         <T
           en={
             <>
-              Crashes are one danger. The other is two clients at once. Two transactions that touch different rows can run
-              side by side safely. Trouble starts when one reads or writes a row that another is changing (p. 233). Running
-              one transaction at a time would avoid all of it, but most databases overlap transactions for speed. They offer a
-              choice of isolation levels instead, and each level stops some race conditions and allows others (p. 233).
+              Crashes are one danger. The other is two clients working at the same time. Two transactions that touch
+              different rows can run side by side safely. Trouble starts when one reads or writes a row that another is
+              changing. Running one transaction at a time would avoid all of it, but most databases run transactions at the
+              same time for speed. Instead, they offer a choice of isolation levels. Each level stops some race conditions
+              and allows others.
             </>
           }
           ja={
             <>
-              クラッシュは危険の1つです。もう1つは、2つのクライアントが同時に動くことです。別々の行にふれる2つのトランザクションなら、並べて動かしても安全です。困るのは、別のトランザクションが変えている最中の行を、読んだり書いたりするときです（233ページ）。トランザクションを1つずつ実行すればすべて避けられますが、多くのデータベースは速さのためにトランザクションを重ねて動かします。そのかわりに分離レベルを選べるようにしていて、レベルごとに防げる競合状態と防げない競合状態があります（233ページ）。
+              クラッシュは危険の1つです。もう1つは、2つのクライアントが同時に動くことです。別々の行にふれる2つのトランザクションなら、並べて動かしても安全です。困るのは、別のトランザクションが変えている最中の行を、読んだり書いたりするときです。トランザクションを1つずつ実行すればすべて避けられますが、多くのデータベースは速さのためにトランザクションを同時に動かします。そのかわりに分離レベルを選べるようにしていて、レベルごとに防げる競合状態と防げない競合状態があります。
             </>
           }
         />
@@ -208,21 +211,23 @@ export default function TransactionsLesson() {
         <T
           en={
             <>
-              <strong>Read committed</strong> rules out two things (p. 234). A <strong>dirty read</strong> is reading another
+              <strong>Read committed</strong> rules out two things. A <strong>dirty read</strong> is reading another
               transaction's write before it commits. A <strong>dirty write</strong> is overwriting that write before it
-              commits. If Alice and Bob buy the same used car at once, dirty writes could give Bob the car and Alice the
-              invoice (p. 235). Read committed is the default in PostgreSQL, Oracle and SQL Server (p. 236).{" "}
-              <strong>Read uncommitted</strong> is weaker still, because it allows dirty reads (p. 234).
+              commits. Here is why dirty writes are bad. Alice and Bob try to buy the same used car at the same time. Each
+              purchase takes two writes, one to the car's listing to name the buyer and one to the invoice. With dirty
+              writes, Bob's write to the listing can overwrite Alice's, while Alice's write to the invoice overwrites Bob's.
+              Bob gets the car and Alice gets the bill. Read committed is the default in PostgreSQL, Oracle and SQL Server.{" "}
+              <strong>Read uncommitted</strong> is weaker still, because it allows dirty reads.
             </>
           }
           ja={
             <>
               <strong>リードコミッテッド</strong>
-              は、2つのことを禁止します（234ページ）。
+              （read committed）は、名前のとおりコミット済みのデータだけを読むレベルで、2つのことを禁止します。
               <strong>ダーティリード</strong>は、別のトランザクションの書き込みを、コミット前に読むことです。
               <strong>ダーティライト</strong>
-              は、その書き込みをコミット前に上書きすることです。アリスとボブが同じ中古車を同時に買うと、ダーティライトのせいで、車はボブに、請求書はアリスに行くことがあります（235ページ）。リードコミッテッドは、PostgreSQL、Oracle、SQL Serverの標準の設定です（236ページ）。
-              <strong>リードアンコミッテッド</strong>はさらに弱く、ダーティリードを許します（234ページ）。
+              は、その書き込みをコミット前に上書きすることです。ダーティライトが困る例を見ましょう。アリスとボブが、同じ中古車を同時に買おうとします。買うには書き込みが2回必要です。出品情報に買い手の名前を書くことと、請求書を書くことです。ダーティライトを許すと、出品情報ではボブの書き込みがアリスのものを上書きし、請求書ではアリスの書き込みがボブのものを上書きすることがあります。すると、車はボブのものになり、請求書はアリスに届きます。リードコミッテッドは、PostgreSQL、Oracle、SQL Serverの標準の設定です。
+              <strong>リードアンコミッテッド</strong>（read uncommitted）はさらに弱く、ダーティリードを許します。
             </>
           }
         />
@@ -231,22 +236,23 @@ export default function TransactionsLesson() {
         <T
           en={
             <>
-              Read committed still allows <strong>read skew</strong>. Alice reads account 1 before the transfer and account 2
-              after it, and sees $900 (p. 237). <strong>Snapshot isolation</strong> fixes this. Each transaction reads from a
-              snapshot, a frozen view of the data that had committed when it started (p. 238). The database keeps several
-              versions of each row, so old snapshots stay readable. This is <strong>MVCC</strong>, multi-version concurrency
-              control (p. 239). PostgreSQL and MySQL call this level "repeatable read", and Oracle calls it "serializable"
-              (p. 242).
+              Read committed still allows <strong>read skew</strong>. Say Alice owns the two accounts from the start of this
+              lesson, with $500 in each. She reads account 1 before the transfer and sees $500. She reads account 2 after
+              the transfer took $100 from it and sees $400. Her total looks like $900. <strong>Snapshot isolation</strong>{" "}
+              fixes this. Each transaction reads from a snapshot, a frozen view of the data that had committed when the
+              transaction started. The database keeps several versions of each row, so old snapshots stay readable. This is{" "}
+              <strong>MVCC</strong>, multi-version concurrency control, where concurrency means several things running at the
+              same time. PostgreSQL and MySQL call this level "repeatable read", and Oracle calls it "serializable".
             </>
           }
           ja={
             <>
               リードコミッテッドでも、<strong>読み取りスキュー</strong>
-              は起こります。アリスが口座1を振り込みの前に、口座2を後に読むと、900ドルに見えます（237ページ）。これを直すのが
+              は起こります。最初に出てきた2つの口座を、アリスが持っているとします。どちらも500ドルです。アリスは、振り込みの前に口座1を読んで500ドルを見ます。振り込みで100ドル引かれたあとに口座2を読んで、400ドルを見ます。合計は900ドルに見えます。これを直すのが
               <strong>スナップショット分離</strong>
-              です。各トランザクションは、始まった時点でコミット済みだったデータを凍らせた「スナップショット」から読みます（238ページ）。古いスナップショットも読めるように、データベースは1つの行の版をいくつも持っておきます。これを
+              です。各トランザクションは、始まった時点でコミット済みだったデータを凍らせたもの、つまりスナップショットから読みます。古いスナップショットも読めるように、データベースは1つの行の版をいくつも持っておきます。これを
               <strong>MVCC</strong>
-              （多版同時実行制御）といいます（239ページ）。PostgreSQLとMySQLはこのレベルを「リピータブルリード」、Oracleは「シリアライザブル」とよんでいます（242ページ）。
+              （multi-version concurrency control、多版同時実行制御）といいます。PostgreSQLとMySQLはこのレベルを「リピータブルリード」、Oracleは「シリアライザブル」と呼んでいます。
             </>
           }
         />
@@ -256,21 +262,20 @@ export default function TransactionsLesson() {
           en={
             <>
               Two problems remain. A <strong>lost update</strong> happens when two transactions each read a value, change it
-              and write it back, so the second write erases the first (p. 243). PostgreSQL's repeatable read notices this and
-              aborts one of them, and MySQL's does not (p. 245). <strong>Write skew</strong> happens when two transactions
-              read the same rows, decide something, and then write different rows. The book's example is two doctors who both
-              leave a shift that needs at least one of them (p. 246). When the decision rests on a search for rows that do not
-              exist yet, such as bookings of a meeting room, the new row that changes the other's search result is called a{" "}
-              <strong>phantom</strong> (p. 250).
+              and write it back, so the second write erases the first. Two clients read a counter at 42, each adds 1, and the
+              counter ends at 43 instead of 44. PostgreSQL's repeatable read notices this and aborts one of them, and MySQL's
+              does not. <strong>Write skew</strong> happens when two transactions read the same rows, make a decision, and
+              then write different rows. Kleppmann's example is a hospital that needs at least one doctor on call. Alice and
+              Bob are both on call, and both ask to leave at the same time. Each transaction sees 2 doctors on call, so each
+              takes its own doctor off. Neither write touches the other's row, yet nobody is left on call.
             </>
           }
           ja={
             <>
               まだ2つの問題が残ります。<strong>更新の消失（ロストアップデート）</strong>
-              は、2つのトランザクションがそれぞれ値を読み、変えて、書き戻すときに起こります。2つめの書き込みが1つめを消してしまいます（243ページ）。PostgreSQLのリピータブルリードはこれに気づいて片方をアボートしますが、MySQLのものは気づきません（245ページ）。
+              は、2つのトランザクションがそれぞれ値を読み、変えて、書き戻すときに起こります。2つめの書き込みが1つめを消してしまいます。たとえば、2つのクライアントがカウンターの42を読み、それぞれ1を足すと、カウンターは44ではなく43になります。PostgreSQLのリピータブルリードはこれに気づいて片方をアボートしますが、MySQLのリピータブルリードは気づきません。
               <strong>書き込みスキュー</strong>
-              は、2つのトランザクションが同じ行を読んで判断し、それぞれ別の行に書くときに起こります。本書の例は、少なくとも1人は必要な当直から、医師が2人とも抜けてしまう場面です（246ページ）。判断のもとが、まだ存在しない行の検索（会議室の予約など）のとき、相手の検索結果を変えてしまう新しい行を
-              <strong>ファントム</strong>とよびます（250ページ）。
+              は、2つのトランザクションが同じ行を読んで判断し、それぞれ別の行に書くときに起こります。クレップマンの例は、当直の医師が少なくとも1人は必要な病院です。アリスとボブの2人が当直中で、2人が同時に抜けたいと申し出ます。どちらのトランザクションも当直が2人いるのを見て、それぞれ自分を当直から外します。どちらの書き込みも相手の行にはふれていないのに、当直はだれもいなくなります。
             </>
           }
         />
@@ -279,26 +284,43 @@ export default function TransactionsLesson() {
         <T
           en={
             <>
-              Only <strong>serializable</strong> isolation stops all of these (p. 251). Databases build it in three ways.
-              VoltDB and Redis literally run one transaction at a time, on one CPU core (p. 253).{" "}
-              <strong>Two-phase locking</strong> (2PL) makes every read take a shared lock and every write take an exclusive
-              lock, and keeps both until the end of the transaction, so readers and writers wait for each other (p. 257). Two
+              Write skew can also come from rows that do not exist yet. Alice and Bob both try to book the same meeting room
+              for noon. Each transaction searches for a noon booking, finds none, and adds one. Each new row would have
+              changed the other's search result. A row like that is called a <strong>phantom</strong>.
+            </>
+          }
+          ja={
+            <>
+              書き込みスキューは、まだ存在しない行からも起こります。アリスとボブが、同じ会議室を正午に予約しようとします。どちらのトランザクションも正午の予約を探し、1件もないので、予約を1件追加します。追加したそれぞれの行は、相手の検索結果を変えるはずのものでした。このような行を
+              <strong>ファントム</strong>（幽霊）と呼びます。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Only <strong>serializable</strong> isolation stops all of these. Databases build it in three ways. VoltDB and
+              Redis really do run one transaction at a time, on one CPU core. <strong>Two-phase locking</strong> (2PL) uses
+              locks. A lock is a note the database attaches to a row, saying which transaction is using it. Every read takes
+              a shared lock, which other readers can share. Every write takes an exclusive lock, which only one transaction
+              can hold. A transaction keeps its locks until it ends, so readers and writers wait for each other. Two
               transactions that each wait for the other are in a <strong>deadlock</strong>, and the database aborts one of
-              them (p. 258). <strong>Serializable snapshot isolation</strong> (SSI) lets transactions run on snapshots without
-              waiting. At commit, it aborts a transaction that read data another transaction has since changed and committed
-              (p. 261).
+              them. <strong>Serializable snapshot isolation</strong> (SSI) lets transactions run on snapshots without waiting.
+              At commit, it aborts a transaction that read data another transaction has since changed and committed.
             </>
           }
           ja={
             <>
               これらをすべて防げるのは、<strong>直列化可能（シリアライザブル）</strong>
-              な分離だけです（251ページ）。作り方は3通りあります。VoltDBとRedisは、本当に1つずつ、1つのCPUコアでトランザクションを実行します（253ページ）。
+              な分離だけです。作り方は3通りあります。VoltDBとRedisは、本当に1つずつ、1つのCPUコアでトランザクションを実行します。
               <strong>2相ロック</strong>
-              （2PL）は、読み取りに共有ロック、書き込みに排他ロックをとらせ、どちらもトランザクションの終わりまで持たせます。だから読む側と書く側がおたがいを待ちます（257ページ）。2つのトランザクションがたがいに相手を待つ状態を
+              （2PL）は、ロックを使います。ロックとは、どのトランザクションがその行を使っているかを示す、行につける札のようなものです。読み取りは共有ロックをとります。共有ロックは、ほかの読み取りと一緒に持てます。書き込みは排他ロックをとります。排他ロックは、1つのトランザクションしか持てません。ロックはトランザクションが終わるまで持ち続けるので、読む側と書く側がおたがいを待ちます。2つのトランザクションがたがいに相手を待つ状態を
               <strong>デッドロック</strong>
-              といい、データベースは片方をアボートします（258ページ）。
+              といい、データベースは片方をアボートします。
               <strong>直列化可能スナップショット分離</strong>
-              （SSI）は、トランザクションを待たせずにスナップショットの上で進めます。そしてコミットのときに、読んだデータがそのあいだに別のトランザクションに変えられてコミットされていたら、アボートします（261ページ）。
+              （SSI）は、トランザクションを待たせずにスナップショットの上で進めます。そしてコミットのときに、読んだデータがそのあいだに別のトランザクションに変えられてコミットされていたら、アボートします。
             </>
           }
         />
@@ -306,15 +328,15 @@ export default function TransactionsLesson() {
       <Stage
         title={{ en: "Two transactions at once", ja: "2つのトランザクションを同時に" }}
         hint={{
-          en: "Pick a scenario and a level, then press the two Next step buttons in any order and try to break the rule. Switch to a serializable level and replay the same order. Drag the scene to turn it.",
-          ja: "場面と分離レベルを選び、2つの「次へ」ボタンを好きな順に押して、ルールを破ってみましょう。直列化可能なレベルに切りかえると、同じ順番がもう一度再生されます。場面はドラッグで回せます。",
+          en: "Start with Counter at Read committed. Press Next step under T1, then under T2, and keep taking turns until both finish. The counter ends at 43, a lost update. Then pick Serializable: 2PL or Serializable: SSI. The same clicks replay, and now one transaction waits or aborts. Try the other scenarios too, and drag the 3D view to turn it.",
+          ja: "まず「カウンター」と「リードコミッテッド」のまま、T1の「次へ」、T2の「次へ」と交互に押し、両方が終わるまで続けましょう。カウンターは43で終わります。更新の消失です。次に「直列化可能：2PL」か「直列化可能：SSI」を選ぶと、同じ押し方がもう一度再生され、今度は片方が待つかアボートします。ほかの場面も試しましょう。3Dの図はドラッグで回せます。",
         }}
       >
         <Interleave />
         <p className="tx-note">
           <T
-            en="This demo simplifies. Real databases look for a deadlock only after a lock wait passes a timeout, and PostgreSQL's SSI aborts fewer transactions than this check does (pp. 258, 265). Snapshot isolation here behaves like PostgreSQL's. MySQL's would let the lost update through (p. 245)."
-            ja="このデモは単純にしてあります。本物のデータベースは、ロック待ちが一定時間を超えてからデッドロックを探します。PostgreSQLのSSIは、このデモのチェックよりアボートが少なくなります（258、265ページ）。ここのスナップショット分離はPostgreSQLと同じ動きです。MySQLなら、更新の消失を見逃します（245ページ）。"
+            en="This demo simplifies. Real databases look for a deadlock only after a lock wait passes a timeout, and PostgreSQL's SSI aborts fewer transactions than this check does. Snapshot isolation here behaves like PostgreSQL's. MySQL's would let the lost update through."
+            ja="このデモは単純にしてあります。本物のデータベースは、ロック待ちが一定時間を超えてからデッドロックを探します。PostgreSQLのSSIは、このデモのチェックよりアボートが少なくなります。ここのスナップショット分離はPostgreSQLと同じ動きです。MySQLなら、更新の消失を見逃します。"
           />
         </p>
       </Stage>
@@ -325,14 +347,14 @@ export default function TransactionsLesson() {
               <>
                 Two-phase locking is not two-phase commit. 2PL keeps transactions apart on one database.{" "}
                 <Term def={GLOSSARY.transactions_twoPhaseCommit}>Two-phase commit</Term> gets several machines to commit one
-                transaction together, and the Consistency and consensus lesson covers it (p. 257).
+                transaction together, and the Consistency and consensus lesson covers it.
               </>
             }
             ja={
               <>
                 2相ロックと2相コミットは別のものです。2PLは、1つのデータベースの中でトランザクションどうしを分けます。
                 <Term def={GLOSSARY.transactions_twoPhaseCommit}>2相コミット</Term>
-                は、何台ものマシンに1つのトランザクションをそろってコミットさせるもので、「一貫性と合意」のレッスンで扱います（257ページ）。
+                は、何台ものマシンに1つのトランザクションをそろってコミットさせるもので、「一貫性と合意」のレッスンで扱います。
               </>
             }
           />
@@ -380,8 +402,8 @@ export default function TransactionsLesson() {
               ),
             },
             example: {
-              en: "On the RUBiS auction benchmark, PostgreSQL 9.1 aborted 0.004% of transactions under snapshot isolation, 0.03% under SSI and 0.76% under 2PL (Ports and Grittner, VLDB 2012).",
-              ja: "オークションサイトをまねたベンチマークRUBiSで、PostgreSQL 9.1がアボートしたトランザクションは、スナップショット分離で0.004%、SSIで0.03%、2PLで0.76%でした（Ports、Grittner、VLDB 2012）。",
+              en: "On RUBiS, a benchmark that imitates an auction site, PostgreSQL 9.1 aborted 0.004% of transactions under snapshot isolation, 0.03% under SSI and 0.76% under 2PL (Ports and Grittner, VLDB 2012).",
+              ja: "オークションサイトをまねたベンチマーク（性能を比べるための決まったテスト）RUBiSで、PostgreSQL 9.1がアボートしたトランザクションは、スナップショット分離で0.004%、SSIで0.03%、2PLで0.76%でした（Ports、Grittner、VLDB 2012）。",
             },
           },
           {
@@ -429,8 +451,8 @@ export default function TransactionsLesson() {
           {
             name: { en: "Anomalies a test finds", ja: "テストで見つかる異常" },
             how: {
-              en: "Run transactions in chosen or random orders and check the results, as the stage above does. Hermitage runs fixed orders. Jepsen's checker, Elle, searches the history of a random run for cycles of transactions that depend on each other.",
-              ja: "上のステージのように、トランザクションを決めた順番やランダムな順番で動かし、結果を調べます。Hermitageは決まった順番で動かします。JepsenのチェッカーElleは、ランダムな実行の履歴から、たがいに依存し合うトランザクションの輪を探します。",
+              en: "An anomaly is a wrong result that a race condition causes, such as a lost update. Run transactions in chosen or random orders and check the results, as the stage above does. Hermitage runs fixed orders. Jepsen, a project that tests databases for such bugs, has a checker called Elle. It searches the history of a random run for cycles of transactions that depend on each other.",
+              ja: "異常とは、更新の消失のように、競合状態が引き起こすまちがった結果のことです。上のステージのように、トランザクションを決めた順番やランダムな順番で動かし、結果を調べます。Hermitageは決まった順番で動かします。データベースのこうしたバグを調べるプロジェクトJepsenには、Elleというチェッカーがあります。Elleは、ランダムな実行の履歴から、たがいに依存し合うトランザクションの輪を探します。",
             },
             example: {
               en: "Jepsen found about 140 write-skew-type cycles (G2-item) per minute under PostgreSQL 12.3's repeatable read, and 6 in a two-minute run under serializable, where none should exist (Jepsen, June 2020).",
@@ -442,15 +464,15 @@ export default function TransactionsLesson() {
       <Stage
         title={{ en: "A load test", ja: "負荷テスト" }}
         hint={{
-          en: "Add clients and shrink the number of rows they share. Watch which cost grows at each level.",
-          ja: "クライアントを増やし、共有する行の数を減らしてみましょう。レベルごとに、どのコストがふくらむかを見てください。",
+          en: "Drag Clients at once to 2 and Rows they share to 100. Every level looks fine. Then drag them to 16 clients and 2 rows, and watch which red bar grows at each level.",
+          ja: "「同時に動くクライアント」を2に、「共有する行の数」を100にしましょう。どのレベルも問題なく見えます。次に、クライアントを16、行を2にして、レベルごとにどの赤い棒がのびるかを見てください。",
         }}
       >
         <LoadTest />
         <p className="tx-note">
           <T
-            en="A toy load. Each operation takes 1 ms, each transaction reads 2 rows and adds 1 to one of them, and an aborted client waits a random, growing time before it retries (p. 232). Its SSI aborts on every stale read, so it aborts more often than PostgreSQL would."
-            ja="おもちゃの負荷です。1回の操作に1 msかかり、各トランザクションは2行を読んで、片方に1を足します。アボートしたクライアントは、ランダムで少しずつ長くなる時間を待ってからやり直します（232ページ）。このSSIは古い読み取りがあれば必ずアボートするので、PostgreSQLよりアボートが多くなります。"
+            en="A simplified load. Each operation takes 1 ms, and each transaction reads 2 rows and adds 1 to one of them. An aborted client waits a random time, which grows with each abort in a row, before it retries. This demo's SSI aborts on every stale read, so it aborts more often than PostgreSQL would."
+            ja="簡単にした負荷です。1回の操作に1 msかかり、各トランザクションは2行を読んで、片方に1を足します。アボートしたクライアントは、ランダムな時間を待ってからやり直します。待つ時間は、アボートが続くたびに長くなります。このデモのSSIは古い読み取りがあれば必ずアボートするので、PostgreSQLよりアボートが多くなります。"
           />
         </p>
       </Stage>
@@ -462,21 +484,20 @@ export default function TransactionsLesson() {
         <T
           en={
             <>
-              <strong>Bitcoin exchanges, March 2014.</strong> On March 2, an attacker sent thousands of simultaneous transfer
-              requests to the Flexcoin exchange. Each request checked the balance before the others had subtracted from it, so
-              the attacker could send the same coins again and again until the sending account was overdrawn. Flexcoin lost
+              <strong>Bitcoin exchanges, March 2014.</strong> On March 2, an attacker sent thousands of transfer requests at
+              the same moment to the Flexcoin exchange. Each request checked the balance before the others had subtracted from
+              it, so the attacker could send the same coins again and again until the sending account went below zero. Flexcoin lost
               all the bitcoins it held and shut down.
               Two days later, the owner of Poloniex reported that about 12.3% of its bitcoins had gone the same way, through
               withdrawals sent at practically the same instant. Both are the lost update pattern: read a balance, decide,
-              write. In 2017, Todd Warszawski and Peter Bailis tested 12 e-commerce applications that run over 2 million
-              websites and found 22 attacks of this kind, such as spending one gift card many times (ACIDRain, SIGMOD 2017;
-              book p. 233).
+              write. In 2017, Todd Warszawski and Peter Bailis tested 12 online shop applications that run over 2 million
+              websites and found 22 attacks of this kind, such as spending one gift card many times (ACIDRain, SIGMOD 2017).
             </>
           }
           ja={
             <>
               <strong>ビットコイン取引所、2014年3月。</strong>
-              3月2日、攻撃者がFlexcoinという取引所に、送金のリクエストを何千件も同時に送りました。どのリクエストも、ほかのリクエストが残高を減らす前に残高を確かめたので、攻撃者は送金元の口座がマイナスになるまで、同じコインを何度も送れました。Flexcoinは持っていたビットコインをすべて失い、閉鎖しました。その2日後、Poloniexの運営者が、ほぼ同じ瞬間に送られた引き出しによって、ビットコインの約12.3%を同じように盗まれたと報告しました。どちらも「残高を読み、判断し、書く」という更新の消失のパターンです。2017年、トッド・ワルシャフスキとピーター・ベイリスは、合わせて200万以上のウェブサイトで使われている12のネットショップ用ソフトを調べ、この種の攻撃を22個見つけました。1枚のギフトカードを何度も使える、といったものです（ACIDRain、SIGMOD 2017。本書233ページ）。
+              3月2日、攻撃者がFlexcoinという取引所に、送金のリクエストを何千件も同時に送りました。どのリクエストも、ほかのリクエストが残高を減らす前に残高を確かめたので、攻撃者は送金元の口座がマイナスになるまで、同じコインを何度も送れました。Flexcoinは持っていたビットコインをすべて失い、閉鎖しました。その2日後、Poloniexの運営者が、ほぼ同じ瞬間に送られた引き出しによって、ビットコインの約12.3%を同じように盗まれたと報告しました。どちらも「残高を読み、判断し、書く」という更新の消失のパターンです。2017年、トッド・ワルシャフスキとピーター・ベイリスは、合わせて200万以上のウェブサイトで使われている12のネットショップ用ソフトを調べ、この種の攻撃を22個見つけました。1枚のギフトカードを何度も使える、といったものです（ACIDRain、SIGMOD 2017）。
             </>
           }
         />
@@ -486,8 +507,7 @@ export default function TransactionsLesson() {
           en={
             <>
               <strong>PostgreSQL's serializable level, 2011 to 2020.</strong> Until 2011, asking PostgreSQL for serializable
-              gave snapshot isolation. Version 9.1, released on September 12, 2011, made it truly serializable with SSI (p.
-              261). On the RUBiS benchmark, SSI served 422 requests per second against 435 for snapshot isolation, and 2PL
+              gave snapshot isolation. Version 9.1, released on September 12, 2011, made it truly serializable with SSI. On the RUBiS benchmark, SSI served 422 requests per second against 435 for snapshot isolation, and 2PL
               managed 208, slowed by lock waits and the occasional deadlock (Ports and Grittner, VLDB 2012). The code still had
               a bug. In June 2020, Jepsen's random tests caught PostgreSQL 12.3's serializable level allowing write skew on
               newly inserted rows, and the developers patched it for the August 2020 releases.
@@ -496,7 +516,7 @@ export default function TransactionsLesson() {
           ja={
             <>
               <strong>PostgreSQLの直列化可能レベル、2011年から2020年。</strong>
-              2011年まで、PostgreSQLに直列化可能を頼むと、実際にはスナップショット分離になっていました。2011年9月12日に出たバージョン9.1で、SSIによって本当に直列化可能になりました（261ページ）。RUBiSベンチマークでは、スナップショット分離の毎秒435件に対して、SSIは422件を処理しました。2PLは、ロック待ちとときどき起こるデッドロックのせいで、208件にとどまりました（Ports、Grittner、VLDB 2012）。それでもコードにはバグがありました。2020年6月、Jepsenのランダムなテストが、PostgreSQL 12.3の直列化可能レベルで、新しく挿入された行について書き込みスキューが起こるのを見つけ、開発者は2020年8月のリリースで修正しました。
+              2011年まで、PostgreSQLに直列化可能を頼むと、実際にはスナップショット分離になっていました。2011年9月12日に出たバージョン9.1で、SSIによって本当に直列化可能になりました。RUBiSベンチマークでは、スナップショット分離の毎秒435件に対して、SSIは422件を処理しました。2PLは、ロック待ちとときどき起こるデッドロックのせいで、208件にとどまりました（Ports、Grittner、VLDB 2012）。それでもコードにはバグがありました。2020年6月、Jepsenのランダムなテストが、PostgreSQL 12.3の直列化可能レベルで、新しく挿入された行について書き込みスキューが起こるのを見つけ、開発者は2020年8月のリリースで修正しました。
             </>
           }
         />
@@ -509,13 +529,13 @@ export default function TransactionsLesson() {
               tests that runs the same race conditions against several databases. Its table now checks 10 kinds of anomaly. It
               showed that the name of a level does not tell you what it prevents. Oracle's "serializable" allows write skew,
               because it is really snapshot isolation. MySQL's default, "repeatable read", allows lost updates, while
-              PostgreSQL's "repeatable read" stops them. IBM DB2 uses "repeatable read" to mean serializable (p. 242).
+              PostgreSQL's "repeatable read" stops them. IBM DB2 uses "repeatable read" to mean serializable.
             </>
           }
           ja={
             <>
               <strong>Hermitageのテスト、2014年。</strong>
-              2014年11月、マーティン・クレップマンは、同じ競合状態をいくつものデータベースで起こすテスト集Hermitageを公開しました。いまの結果表は10種類の異常を調べています。そこからわかったのは、レベルの名前を見ても、何を防ぐのかはわからないということです。Oracleの「シリアライザブル」は実はスナップショット分離なので、書き込みスキューを許します。MySQLの標準の「リピータブルリード」は更新の消失を許しますが、PostgreSQLの「リピータブルリード」は防ぎます。IBMのDB2は「リピータブルリード」を直列化可能の意味で使っています（242ページ）。
+              2014年11月、マーティン・クレップマンは、同じ競合状態をいくつものデータベースで起こすテスト集Hermitageを公開しました。いまの結果表は10種類の異常を調べています。そこからわかったのは、レベルの名前を見ても、何を防ぐのかはわからないということです。Oracleの「シリアライザブル」は実はスナップショット分離なので、書き込みスキューを許します。MySQLの標準の「リピータブルリード」は更新の消失を許しますが、PostgreSQLの「リピータブルリード」は防ぎます。IBMのDB2は「リピータブルリード」を直列化可能の意味で使っています。
             </>
           }
         />

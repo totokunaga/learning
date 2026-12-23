@@ -24,8 +24,8 @@ export const photos = [
     file: "File:WernerVogels.JPG",
     alt: { en: "Portrait of Werner Vogels wearing a conference lanyard", ja: "会議用のストラップを首にかけたヴァーナー・ボーガスの肖像" },
     caption: {
-      en: "Werner Vogels, Amazon's CTO, at AWS Summit 2013. He is one of the authors of the 2007 Dynamo paper, and he made the term eventual consistency widely known.",
-      ja: "AmazonのCTO、ヴァーナー・ボーガス（AWS Summit 2013）。2007年のDynamoの論文の著者の1人で、「結果整合性」という言葉を広めた人でもあります。",
+      en: "Werner Vogels, Amazon's chief technology officer (CTO), at AWS Summit 2013. He is one of the authors of the 2007 Dynamo paper, and he made the term eventual consistency widely known.",
+      ja: "Amazonの最高技術責任者（CTO）、ヴァーナー・ボーガス（AWS Summit 2013）。2007年に発表されたDynamo論文の著者の1人で、「結果整合性」という言葉を広めた人でもあります。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];

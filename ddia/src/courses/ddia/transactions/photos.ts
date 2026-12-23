@@ -24,8 +24,8 @@ export const photos = [
     file: "File:Berlin Buzzwords 2014 - Day 2 - Martin Kleppmann.jpg",
     alt: { en: "Martin Kleppmann giving a talk on stage", ja: "ステージで講演するマーティン・クレップマン" },
     caption: {
-      en: "Martin Kleppmann, the book's author, speaking at the Berlin Buzzwords conference in 2014, the year he published Hermitage.",
-      ja: "本書の著者マーティン・クレップマン。2014年、カンファレンスBerlin Buzzwordsでの講演です。Hermitageを公開したのも同じ年でした。",
+      en: "Martin Kleppmann, the author of Designing Data-Intensive Applications, speaking at the Berlin Buzzwords conference in 2014, the year he published Hermitage.",
+      ja: "『データ指向アプリケーションデザイン』の著者マーティン・クレップマン。2014年、カンファレンスBerlin Buzzwordsでの講演です。Hermitageを公開したのも同じ年でした。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];

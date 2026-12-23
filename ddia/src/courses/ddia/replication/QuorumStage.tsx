@@ -17,8 +17,8 @@ function result(q: Quorum): Bi | null {
         ja: `動いているレプリカは${op.sent.length}台で、w = ${q.w}より少ないので、書き込みは失敗します。`,
       };
     return {
-      en: `Write v${op.version} succeeded. Replicas ${names(op.stored)} answered first and stored it. The others are slower and still hold an older version.`,
-      ja: `v${op.version}の書き込みは成功しました。最初に返事をしたレプリカ${names(op.stored)}が保存しました。ほかのレプリカは遅れていて、まだ古い版を持っています。`,
+      en: `Write v${op.version} succeeded. Replicas ${names(op.stored)} answered first and stored it. The others are slower and still hold an older version. Now press Read.`,
+      ja: `v${op.version}の書き込みは成功しました。最初に返事をしたレプリカ${names(op.stored)}が保存しました。ほかのレプリカは遅れていて、まだ古い版を持っています。次は「読み取る」を押しましょう。`,
     };
   }
   if (!op.ok)
@@ -107,15 +107,15 @@ export function QuorumStage() {
         </div>
         <div>
           <span>
-            <T en="Writes survive" ja="書き込みが耐えられる停止" />
+            <T en="Writes still work with" ja="書き込みできる停止台数" />
           </span>
-          <b>{t({ en: `${N - q.w} down`, ja: `${N - q.w}台まで` })}</b>
+          <b>{t({ en: `up to ${N - q.w} down`, ja: `${N - q.w}台まで` })}</b>
         </div>
         <div>
           <span>
-            <T en="Reads survive" ja="読み取りが耐えられる停止" />
+            <T en="Reads still work with" ja="読み取りできる停止台数" />
           </span>
-          <b>{t({ en: `${N - q.r} down`, ja: `${N - q.r}台まで` })}</b>
+          <b>{t({ en: `up to ${N - q.r} down`, ja: `${N - q.r}台まで` })}</b>
         </div>
         <div className={!canWrite(q) || !canRead(q) ? "bad" : ""}>
           <span>
@@ -131,12 +131,12 @@ export function QuorumStage() {
           ? t(res)
           : ok
             ? t({
-                en: "Every read group shares at least one replica with every write group, so a read always reaches the latest version.",
-                ja: "どの読み取りのグループも、書き込みのグループと必ず1台以上のレプリカを共有するので、読み取りはいつも最新版にたどり着きます。",
+                en: `w + r = ${q.w + q.r} is greater than n = ${N}. The ${q.w} replicas that store a write and the ${q.r} that answer a read always share at least one replica, so every read gets the latest version. Press Write a new version to start.`,
+                ja: `w + r = ${q.w + q.r}で、n = ${N}より大きくなっています。書き込みを保存する${q.w}台と、読み取りに答える${q.r}台は必ず1台以上重なるので、読み取りはいつも最新版を受け取れます。「新しい版を書き込む」を押して始めましょう。`,
               })
             : t({
-                en: "A read group and a write group can miss each other now. Write, then read a few times, and look for a stale read.",
-                ja: "いまは、読み取りのグループと書き込みのグループが重ならないことがあります。書き込んでから何度か読み取って、古いデータを読む場面を探しましょう。",
+                en: `w + r = ${q.w + q.r} is not greater than n = ${N}. The ${q.r} replicas that answer a read may all be ones that missed the last write. Write, then read a few times, and look for a stale read.`,
+                ja: `w + r = ${q.w + q.r}で、n = ${N}を超えていません。読み取りに答える${q.r}台が、どれも最新の書き込みを受け取りそこねたレプリカかもしれません。書き込んでから何度か読み取って、古いデータを読む場面を探しましょう。`,
               })}
       </p>
     </div>

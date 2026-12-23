@@ -38,13 +38,17 @@ function status(s: Sim): Bi {
       ja: `${name(dead)}が停止しました。フォロワーには何も届かないので、${TIMEOUT_MS / 1000}秒のタイムアウトを待ってから新しいリーダーを選びます。`,
     };
   }
-  if (s.leader === null) return { en: "No node can reach the others, so there is no leader.", ja: "ほかのノードと通信できるノードがないので、リーダーがいません。" };
+  if (s.leader === null)
+    return {
+      en: "No follower can reach the others, so none can become the new leader. Reconnect a follower.",
+      ja: "どのフォロワーもほかと通信できないので、新しいリーダーになれません。フォロワーの回線をつなぎましょう。",
+    };
   const blocked = blockers(s);
   if (blocked.length > 0) {
     const w = s.waiting[0]!.write;
     const who = blocked.map(name);
     return {
-      en: `Write ${w} is on the leader, but the leader waits for ${list(who, "en")}, its synchronous follower, to answer before it tells the client.`,
+      en: `Write ${w} is on the leader. The leader waits for an answer from ${list(who, "en")}, its synchronous follower, before it tells the client "done".`,
       ja: `書き込み${w}はリーダーにあります。でもリーダーは、同期フォロワーの${list(who, "ja")}から返事が来るまで、クライアントに「完了」と伝えません。`,
     };
   }
@@ -96,7 +100,7 @@ export function LeaderStage() {
         height={380}
         onPick={(pick) => pick?.startsWith("node-") && toggleLink(Number(pick.slice(5)) as NodeId)}
       />
-      <ul className="repl-key" aria-label={t({ en: "Packet colors", ja: "パケットの色" })}>
+      <ul className="repl-key" aria-label={t({ en: "Message colors", ja: "メッセージの色" })}>
         {KEY.map((k) => (
           <li key={k.kind} className={`repl-key-${k.kind}`}>
             {t(k.label)}
@@ -135,7 +139,7 @@ export function LeaderStage() {
                 </span>
                 {n.up && !isLeader && behind !== null && (
                   <span className={behind > 0 ? "repl-lag behind" : "repl-lag"}>
-                    {t({ en: `lag ${behind}`, ja: `ラグ ${behind}` })}
+                    {t({ en: `lag ${behind} ${behind === 1 ? "write" : "writes"}`, ja: `ラグ ${behind}件` })}
                   </span>
                 )}
               </div>

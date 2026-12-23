@@ -9,7 +9,7 @@ export const photos = [
       ja: "背表紙に見出し語の範囲が印刷された、ブリタニカ百科事典の巻が並ぶ棚",
     },
     caption: {
-      en: "The Britannica on a shelf in the Deutsches Museum library, 2023. The 12 Micropaedia volumes with red labels split the alphabet into key ranges. Volume 1 runs from A-ak to Bayes, and volume 12 from Trudeau to Zywiec. The two index volumes split it into A–K and L–Z.",
+      en: "The Britannica on a shelf in the Deutsches Museum library, 2023. The 12 Micropaedia volumes of short articles, with red labels, split the alphabet into key ranges. Volume 1 runs from A-ak to Bayes, and volume 12 from Trudeau to Zywiec. The two index volumes split it into A–K and L–Z.",
       ja: "ドイツ博物館の図書館の棚にあるブリタニカ百科事典（2023年）。赤いラベルの小項目編12巻は、アルファベットをキーの範囲で分けています。第1巻は「A-ak」から「Bayes」まで、第12巻は「Trudeau」から「Zywiec」までです。2巻の索引は「A–K」と「L–Z」に分かれています。",
     },
   },
@@ -30,8 +30,8 @@ export const photos = [
     file: "File:Justin Bieber 2010 2 (cropped).jpg",
     alt: { en: "Justin Bieber in 2010", ja: "2010年のジャスティン・ビーバー" },
     caption: {
-      en: "Justin Bieber at the White House Easter Egg Roll in April 2010. In September of that year, Mashable reported that 3% of Twitter's servers were dedicated to him.",
-      ja: "2010年4月、ホワイトハウスのイースターエッグロールでのジャスティン・ビーバー。同じ年の9月、Mashableは、Twitterのサーバーの3%が彼のために使われていると報じました。",
+      en: "Justin Bieber at the White House Easter Egg Roll in April 2010. In September of that year, the news site Mashable reported that 3% of Twitter's servers were set aside for him.",
+      ja: "2010年4月、ホワイトハウスのイースターエッグロールでのジャスティン・ビーバー。同じ年の9月、ニュースサイトのMashableは、Twitterのサーバーの3%が彼のために使われていると報じました。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];
