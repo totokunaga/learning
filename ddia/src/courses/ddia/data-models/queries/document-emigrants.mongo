@@ -1,0 +1,7 @@
+function inside(place, goal) {
+  for (let p = place; p; p = db.places.findOne({ _id: p }).within)
+    if (p === goal) return true;
+  return false;
+}
+db.people.find().toArray().filter((person) =>
+  inside(person.born_in, "usa") && inside(person.lives_in, "europe"));

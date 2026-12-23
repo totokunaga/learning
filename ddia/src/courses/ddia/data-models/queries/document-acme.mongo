@@ -1,0 +1,1 @@
+db.people.find({ "jobs.org": "Acme" })

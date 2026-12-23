@@ -1,0 +1,28 @@
+.rel-row { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.rel-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.rel-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.rel-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.rel-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.rel-readout { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: .95rem; }
+.rel-readout b { font-size: 1.1rem; }
+.rel-warn { color: var(--warn); }
+.rel-bad { color: var(--bad); }
+.rel-slider { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 12px 0 4px; font-size: .95rem; }
+.rel-slider input { flex: 1 1 200px; min-width: 0; accent-color: var(--accent); }
+.rel-caption { margin: 12px 0 0; }
+.rel-note { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }
+
+.rel-cost { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .92rem; }
+.rel-cost th, .rel-cost td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: right; }
+.rel-cost thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+.rel-cost tbody th { text-align: left; font-weight: 500; }
+.rel-cost td { width: 5.5em; font-size: 1.05rem; }
+.rel-cost tr.on { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+.rel-chart { width: 100%; margin-top: 4px; }
+.rel-grid { stroke: var(--line); stroke-width: 1; }
+.rel-tick { fill: var(--muted); font-size: 12px; }
+.rel-bar { fill: var(--accent); }
+.rel-bar.slow { fill: var(--warn); }
+.rel-mark { stroke: var(--accent-2); stroke-width: 2; stroke-dasharray: 5 4; }
+.rel-mark-label { fill: var(--accent-2); font-size: 14px; font-weight: 700; }
