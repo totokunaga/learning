@@ -40,7 +40,7 @@ export default function FtlLesson() {
             <>
               The operating system asks for data by logical block address, or LBA, a number that starts from 0. A
               logical block is a piece of the operating system's data, not an erase block. The operating system expects
-              block 7 to stay block 7. Inside the SSD, though, every rewrite goes to a new page. So the
+              that whatever it last wrote to block 7 comes back when it reads block 7. Inside the SSD, though, every rewrite goes to a new page. So the
               controller keeps a <strong>mapping table</strong>. The table has one entry for each logical block, and
               the entry says which physical page holds that block now. Every write changes one entry. A real page holds several 4 KB logical blocks. To keep the demos simple, one
               logical block fills one page.
@@ -48,7 +48,7 @@ export default function FtlLesson() {
           }
           ja={
             <>
-              OSは、論理ブロックアドレス（LBA）という、0から始まる番号を使って、データの読み書きを頼みます。論理ブロックはOSが扱うデータのひとかたまりで、消去ブロックとは別のものです。OSは、ブロック7はずっとブロック7のままだと思っています。ところがSSDの中では、書き直すたびに新しいページに書かれます。そこでコントローラは
+              OSは、論理ブロックアドレス（LBA）という、0から始まる番号を使って、データの読み書きを頼みます。論理ブロックはOSが扱うデータのひとかたまりで、消去ブロックとは別のものです。OSは、ブロック7に書いたデータは、いつでもブロック7を読めば返ってくると考えています。ところがSSDの中では、書き直すたびに新しいページに書かれます。そこでコントローラは
               <strong>対応表</strong>
               を持っています。論理ブロック1つにつき1つの項目があり、いまどの物理ページに入っているかを記録しています。書き込むたびに、項目が1つ書き換わります。本物のページには4 KBの論理ブロックがいくつも入ります。この図では簡単にするため、論理ブロック1つがページ1つに入るものとしています。
             </>
@@ -114,14 +114,14 @@ export default function FtlLesson() {
               the computer asked to write is the <strong>write amplification</strong>. A value of 2 means every byte
               the computer saves is written to flash twice. SSDs keep a <strong>spare area</strong> of flash that the
               computer can't see. With a bigger spare area, free blocks run out later, so each block waits longer
-              before garbage collection picks it. By then, more of its pages have gone invalid, so there are fewer valid pages to copy.
+              before garbage collection picks it. By then, more of its pages have gone invalid, so there are fewer valid pages to copy, and write amplification stays lower.
             </>
           }
           ja={
             <>
               この写す作業は、コンピュータが頼んでいない書き込みです。フラッシュへの書き込みの量を、コンピュータからの書き込みの量で割ったものを
               <strong>書き込み増幅</strong>
-              といいます。2なら、コンピュータが保存した1バイトが、フラッシュには2回書かれるということです。SSDは、コンピュータからは見えない<strong>予備の領域</strong>をフラッシュの中に持っています。予備の領域が大きいほど、空きブロックがなくなるのが遅くなるので、それぞれのブロックはガベージコレクションに選ばれるまで長く待ちます。そのあいだに無効なページが増えるので、写す有効なページは少なくなります。
+              といいます。2なら、コンピュータが保存した1バイトが、フラッシュには2回書かれるということです。SSDは、コンピュータからは見えない<strong>予備の領域</strong>をフラッシュの中に持っています。予備の領域が大きいほど、空きブロックがなくなるのが遅くなるので、それぞれのブロックはガベージコレクションに選ばれるまで長く待ちます。そのあいだに無効なページが増えるので、写す有効なページは少なくなり、書き込み増幅も小さくなります。
             </>
           }
         />
@@ -162,13 +162,13 @@ export default function FtlLesson() {
               <strong>Wear leveling</strong> spreads the erases out. When the controller needs a free block, it takes
               the one erased the fewest times. Some blocks hold cold data, which is data that never changes, such as
               old photos. Those blocks are almost never erased. When one of them has far fewer erases than the most-worn
-              block, the controller moves its data to another block and erases it. Then that block can take new writes.
+              block, the controller moves its data to a block that has been erased many times, then erases the little-used block. The worn block now holds data that never changes, so it rests, and the fresh block takes the new writes.
             </>
           }
           ja={
             <>
               <strong>ウェアレベリング</strong>
-              は、消去の回数をならすしくみです。コントローラは空きブロックが必要になると、消去回数がいちばん少ないものを選びます。ブロックの中には、古い写真のような、まったく変わらないデータが入ったものもあります。そうしたブロックは、ほとんど消去されません。その消去回数が、いちばんすり減ったブロックよりずっと少なくなると、コントローラはデータを別のブロックへ動かして、そのブロックを消去します。すると、そのブロックにまた新しいデータを書けるようになります。
+              は、消去の回数をならすしくみです。コントローラは空きブロックが必要になると、消去回数がいちばん少ないものを選びます。ブロックの中には、古い写真のような、まったく変わらないデータが入ったものもあります。そうしたブロックは、ほとんど消去されません。その消去回数が、いちばんすり減ったブロックよりずっと少なくなると、コントローラはそのデータを消去回数の多いブロックへ動かしてから、あまり使われていなかったブロックを消去します。すり減ったブロックには変わらないデータが入るので、そのブロックは休めます。新しい書き込みは、まだすり減っていないブロックが引き受けます。
             </>
           }
         />

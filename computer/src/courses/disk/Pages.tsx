@@ -126,8 +126,8 @@ export default function PagesLesson() {
       <Stage
         title={{ en: "From one cell to one package", ja: "1つのセルから1つのパッケージまで" }}
         hint={{
-          en: "Zoom out one step at a time. Notice how much bigger a block is than a page. The sizes count in 1024s: 1 MiB is 1024² bytes and 1 GiB is 1024³ bytes. The 3D drawing is a schematic and not to scale. A real chip has far more cells, layers, and blocks.",
-          ja: "1段階ずつズームアウトしてみましょう。ブロックがページよりどれだけ大きいかに注目しましょう。大きさは1024ずつで数えていて、1 MiBは1024²バイト、1 GiBは1024³バイトです。3Dの図は模式図で、実際の縮尺ではありません。本物のチップには、もっとずっと多くのセル・層・ブロックがあります。",
+          en: "Zoom out one step at a time. Notice how much bigger a block is than a page. The sizes count in 1024s: 16 KB here is 16 × 1024 bytes, 1 MiB is 1024² bytes and 1 GiB is 1024³ bytes. The 3D drawing is a schematic and not to scale. A real chip has far more cells, layers, and blocks.",
+          ja: "1段階ずつズームアウトしてみましょう。ブロックがページよりどれだけ大きいかに注目しましょう。大きさは1024倍ごとに単位が上がります。ここでの16 KBは16×1024バイト、1 MiBは1024²バイト、1 GiBは1024³バイトです。3Dの図は模式図で、実際の縮尺ではありません。本物のチップには、もっとずっと多くのセル・層・ブロックがあります。",
         }}
       >
         <SizeLadder />

@@ -23,8 +23,8 @@ const SEEK_SCALE = (SEEK.averageMs - SEEK.oneTrackMs) / MEAN_SQRT_DISTANCE;
 export const seekMs = (strokeFraction: number) =>
   strokeFraction === 0 ? 0 : SEEK.oneTrackMs + SEEK_SCALE * Math.sqrt(Math.abs(strokeFraction));
 
-/** Reading one 4 KB block once it is under the head, at a typical desktop rate of about 128 MB/s. */
-export const TRANSFER = { bytes: 4096, bytesPerSecond: 128e6 } as const;
+/** Reading one 4 KB block once it is under the head, at a typical desktop rate of about 200 MB/s. */
+export const TRANSFER = { bytes: 4096, bytesPerSecond: 200e6 } as const;
 export const transferMs = (bytes: number = TRANSFER.bytes) => (bytes / TRANSFER.bytesPerSecond) * 1000;
 
 /* The drawing: a platter seen from above, with an arm that swings around a pivot. x runs right and y runs toward the student, and angles are in degrees clockwise from +x. */

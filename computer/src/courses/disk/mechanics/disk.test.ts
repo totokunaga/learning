@@ -133,7 +133,7 @@ describe("one read", () => {
       expect(a.rotationMs).toBeLessThan(turnMs(7200));
       expect(a.transferMs).toBeLessThan(0.05);
     }
-    expect(transferMs()).toBeCloseTo(0.032, 3);
+    expect(transferMs()).toBeCloseTo(0.0205, 4);
   });
 });
 

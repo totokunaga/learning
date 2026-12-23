@@ -24,8 +24,8 @@ export default function FlashCellLesson() {
           }
           ja={
             <>
-              SSDには、プラッタもヘッドもありません。SSDは、ビットを<strong>NANDフラッシュ</strong>
-              というチップのセルに記録します。セルの中に電子を閉じこめるか、空のままにしておくかで、ビットを表します。この名前は、セルのつなぎ方から来ています。たくさんのセルが1列につながっていて、NANDゲートの中で直列に並ぶトランジスタに似ているからです。フラッシュが論理ゲートでできているわけではありません。このレッスンでは、セルを1つ開いて、電子がどう入り、どう出ていき、チップがそれをどう読むのかを見ていきます。
+              SSDには、プラッタもヘッドもありません。ビットは、<strong>NANDフラッシュ</strong>
+              というチップのセルに記録されます。セルの中に電子を閉じこめるか、空のままにしておくかで、ビットを表します。この名前は、セルのつなぎ方から来ています。たくさんのセルが1列につながっていて、NANDゲートの中で直列に並ぶトランジスタに似ているからです。フラッシュが論理ゲートでできているわけではありません。このレッスンでは、セルを1つ開いて、電子がどう入り、どう出ていき、チップがそれをどう読むのかを見ていきます。
             </>
           }
         />
@@ -184,7 +184,7 @@ export default function FlashCellLesson() {
             }
             ja={
               <>
-                消去したセルは1と読まれます。なので、消去したばかりの<Term def={GLOSSARY.flashPage}>ページ</Term>は全部が1、つまりバイト <code>0xFF</code>
+                消去したセルは1と読まれるので、消去したばかりの<Term def={GLOSSARY.flashPage}>ページ</Term>は全部が1、つまりバイト <code>0xFF</code>
                 のくり返しになります。書き込みでできるのは、1を0にすることだけです。0を1にもどすには、消去するしかありません。
               </>
             }
@@ -219,7 +219,7 @@ export default function FlashCellLesson() {
           en={
             <>
               Cells programmed to the same level don't land on exactly the same voltage, so each level is a small range.
-              The chip can use only a fixed range of threshold voltages, called the window. Every level has to fit in
+              The chip can use only a fixed range of threshold voltages, set by its design and called the window. Every level has to fit in
               this window, so as the levels multiply, the gaps between them shrink. A cell that loses a few electrons can drift into a
               neighboring level and read wrong. To hit such narrow levels, the chip uses
               smaller pulses and more of them, so programming is slower. The cells also wear out after fewer program and
@@ -228,7 +228,7 @@ export default function FlashCellLesson() {
           }
           ja={
             <>
-              同じレベルに書き込んだセルでも、しきい値電圧はぴったり同じにはならず、少し幅をもって散らばります。チップが使えるしきい値電圧の範囲は決まっていて、この範囲をウィンドウとよびます。どのレベルもこのウィンドウの中に入れなければならないので、レベルが増えるほど、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、書き込みと消去を少ない回数くり返しただけで、セルがすり減ってしまいます。
+              同じレベルに書き込んだセルでも、しきい値電圧はぴったり同じにはならず、少し幅をもって散らばります。チップが使えるしきい値電圧の範囲はチップの設計で決まっていて、この範囲をウィンドウとよびます。どのレベルもこのウィンドウの中に入れなければならないので、レベルが増えるほど、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、書き込みと消去を少ない回数くり返しただけで、セルがすり減ってしまいます。
             </>
           }
         />

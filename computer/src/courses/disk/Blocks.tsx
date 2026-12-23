@@ -35,7 +35,7 @@ export default function BlocksLesson() {
           en={
             <>
               To the operating system, a drive is a row of equal-sized blocks numbered 0, 1, 2, and so on. Each number is
-              the block's logical block address, or LBA, from the lesson on the flash translation layer. The operating
+              the block's logical block address, or LBA, from the lesson "The flash translation layer." The operating
               system says "read block 1000" or "write
               these bytes to block 52", and the drive does the rest.
             </>
@@ -104,7 +104,7 @@ export default function BlocksLesson() {
               A <strong>sector</strong> is the smallest piece an HDD can read or write. On an HDD, each logical block
               is usually one sector, so the block size is the sector size. For decades a sector held 512
               bytes. Around 2010, drive makers moved to 4096-byte sectors. Besides its data, every sector carries a gap,
-              a mark the head syncs on, and error-correcting code. One 4096-byte sector needs those extras once. Eight
+              a mark that shows the head where the sector starts, and error-correcting code. One 4096-byte sector needs those extras once. Eight
               512-byte sectors need them eight times. Many 4096-byte drives still report 512-byte blocks so that old
               software keeps working.
             </>
@@ -112,7 +112,7 @@ export default function BlocksLesson() {
           ja={
             <>
               <strong>セクタ</strong>
-              は、HDDが読み書きできるいちばん小さな単位です。HDDでは、ふつう論理ブロック1つがセクタ1つにあたります。つまり、ブロックの大きさはセクタの大きさです。何十年もの間、1セクタは512バイトでした。2010年ごろ、ドライブのメーカーは4096バイトのセクタに切りかえました。どのセクタにも、データのほかに、すき間と、ヘッドがタイミングを合わせるための印と、誤り訂正符号がついています。4096バイトのセクタ1個なら、この余分な部分は1回分ですみます。512バイトのセクタ8個では、8回分が必要です。4096バイトのセクタのドライブでも、古いソフトウェアのために512バイトのブロックとして見せるものが多くあります。
+              は、HDDが読み書きできるいちばん小さな単位です。HDDでは、ふつう論理ブロック1つがセクタ1つにあたります。つまり、ブロックの大きさはセクタの大きさです。何十年もの間、1セクタは512バイトでした。2010年ごろ、ドライブのメーカーは4096バイトのセクタに切りかえました。どのセクタにも、データのほかに、すき間と、セクタの始まりをヘッドに知らせる印と、誤り訂正符号がついています。4096バイトのセクタ1個なら、この余分な部分は1回分ですみます。512バイトのセクタ8個では、8回分が必要です。4096バイトのセクタのドライブでも、古いソフトウェアのために512バイトのブロックとして見せるものが多くあります。
             </>
           }
         />
@@ -128,7 +128,7 @@ export default function BlocksLesson() {
           }
           ja={
             <>
-              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは、箱に書く容量を1000の累乗で数えます。なので、1 GBは1,000,000,000バイトです。Windowsなど多くのプログラムは、代わりに1024で割ります。そのため、1 TBのドライブは約931 GBと表示されます。バイトがなくなったわけではありません。数える単位がちがうだけです。
+              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは、箱に書く容量を1000の累乗で数えます。つまり、1 GBは1,000,000,000バイトです。Windowsなど多くのプログラムは、代わりに1024で割ります。そのため、1 TBのドライブは約931 GBと表示されます。バイトがなくなったわけではありません。数える単位がちがうだけです。
             </>
           }
         />
@@ -144,7 +144,7 @@ export default function BlocksLesson() {
           }
           ja={
             <>
-              単位について2つ補足します。このレッスンのページやブロックのKBは、「RAMのしくみ」と同じく1,024バイトです。なので、4 KBのブロックは4,096バイトです。1024を使う単位の正式な名前は、KiB、GiBです。1 GiBは1024³バイトで、1 GBより約7%大きくなります。
+              単位について2つ補足します。このコースのページやブロックのKBは、「RAMのしくみ」と同じく1,024バイトです。つまり、4 KBのブロックは4,096バイトです。1024を使う単位の正式な名前は、KiB、GiBです。1 GiBは1024³バイトで、1 GBより約7%大きくなります。
             </>
           }
         />

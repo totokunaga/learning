@@ -84,14 +84,14 @@ export default function MechanicsLesson() {
           en={
             <>
               The timer uses numbers from a typical desktop drive. A seek to the next track takes under 1 ms, and an
-              average seek takes about 9 ms. Reading 4 KB takes about 0.03 ms. In an average read, more than 99% of the
+              average seek takes about 9 ms. Reading 4 KB takes about 0.02 ms. In an average read, more than 99% of the
               time goes to moving and waiting.
             </>
           }
           ja={
             <>
               タイマーは、ふつうのデスクトップ用ドライブの数値を使っています。となりのトラックへのシークは 1 ms
-              未満、平均的なシークは約 9 ms です。4 KB を読むのにかかるのは、約 0.03 ms です。平均的な読み出しでは、時間の99%以上が、動くことと待つことに使われます。
+              未満、平均的なシークは約 9 ms です。4 KB を読むのにかかるのは、約 0.02 ms です。平均的な読み出しでは、時間の99%以上が、動くことと待つことに使われます。
             </>
           }
         />
@@ -155,7 +155,7 @@ export default function MechanicsLesson() {
               回るプラッタは、表面の薄い空気の層をいっしょに引きずって動かします。スライダの表面は、この動く空気で浮き上がるような形にほられています。このしくみを
               <strong>空気軸受け</strong>
               といいます。ヘッドとプラッタのすき間が<strong>浮上量</strong>で、いまのドライブではわずか 3 nm
-              ほどです。そのとき、7200 RPMで回る3.5インチのプラッタのふちは、時速120 km以上で動いています。「CPUのしくみ」の「砂からシリコンへ」のレッスンでは、髪の毛からシリコン原子まで拡大しました。下の拡大も髪の毛から始まりますが、行き着く先はこのすき間です。
+              ほどです。しかも、7200 RPMで回る3.5インチのプラッタのふちは、時速120 km以上で動いています。「CPUのしくみ」の「砂からシリコンへ」のレッスンでは、髪の毛からシリコン原子まで拡大しました。下の拡大も髪の毛から始まりますが、行き着く先はこのすき間です。
             </>
           }
         />

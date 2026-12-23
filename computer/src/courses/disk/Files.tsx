@@ -62,13 +62,13 @@ export default function FilesLesson() {
               A careful file system marks the blocks used and writes the data first. It writes the inode and the
               directory entry, the records that point to the data, last. If the power fails
               halfway, the file system may leave a block marked used that no file owns. It never leaves a name that
-              points at blocks it has not written yet. Opening such a name would show leftover bytes from some old
+              points at blocks it has not written yet. If it did, opening that name would show leftover bytes from some old
               file.
             </>
           }
           ja={
             <>
-              注意深いファイルシステムは、まずブロックを使用中にしてデータを書き、データを指す記録（inodeとディレクトリ）を最後に書きます。途中で電源が切れると、だれのものでもない使用中のブロックが残ることはあります。それでも、まだ書いていないブロックを指す名前が残ることはありません。そんな名前を開くと、昔のファイルの残りのバイトが見えてしまいます。
+              安全な順番で書くファイルシステムは、まずブロックを使用中にしてデータを書き、データを指す記録（inodeとディレクトリ）を最後に書きます。途中で電源が切れると、だれのものでもない使用中のブロックが残ることはあります。それでも、まだ書いていないブロックを指す名前が残ることはありません。もし残ったら、その名前を開くと、昔のファイルの残りのバイトが見えてしまいます。
             </>
           }
         />
@@ -174,8 +174,8 @@ export default function FilesLesson() {
         <T
           en={
             <>
-              For an HDD, every gap between pieces means a seek and a wait for the platter, as in the lesson on spin and
-              seek. An SSD looks up each block in its mapping table, so scattered pieces cost it almost nothing. File
+              For an HDD, every gap between pieces means a seek and a wait for the platter, as in the lesson "Spin and
+              seek." An SSD looks up each block in its mapping table, so scattered pieces cost it almost nothing. File
               systems such as ext4 reserve free blocks after a growing file, but files still fragment over time.
               Fragmentation is worst on a nearly full drive.
             </>

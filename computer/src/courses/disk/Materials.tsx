@@ -129,7 +129,7 @@ export default function MaterialsLesson() {
             <>
               Open an SSD and you find no moving parts, only a circuit board covered in chips. A common shape today is{" "}
               <strong>M.2</strong>, a bare board 22 mm wide that plugs straight into the motherboard. Most of the board
-              is <strong>NAND flash</strong> packages, which hold the bits. A <strong>controller</strong> chip runs the
+              is <strong>NAND flash</strong> packages, the chips that hold the bits. The lesson "Trapping electrons" opens one. A <strong>controller</strong> chip runs the
               whole drive. It is the drive's own processor, not the memory controller from Inside RAM. Many SSDs also
               have a DRAM chip that holds a mapping table of where each piece of data is.
             </>
@@ -139,7 +139,7 @@ export default function MaterialsLesson() {
               SSDを開けても、動く部品はひとつもありません。あるのは、チップがのった基板だけです。いまよく使われる形が
               <strong>M.2</strong>
               で、幅22 mmのむき出しの基板を、マザーボードに直接差しこみます。基板の大部分をしめるのが、ビットを持つ
-              <strong>NANDフラッシュ</strong>のパッケージです。<strong>コントローラ</strong>
+              <strong>NANDフラッシュ</strong>のパッケージです。その中は「電子を閉じこめる」のレッスンで見ます。<strong>コントローラ</strong>
               のチップがドライブ全体を動かします。これはドライブ専用のプロセッサで、「RAMのしくみ」で出てきたメモリコントローラとは別のものです。多くのSSDには、どのデータがどこにあるかをまとめた対応表を置く、DRAMのチップもついています。
             </>
           }

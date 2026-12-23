@@ -63,7 +63,7 @@ export function Ladder() {
                 <motion.div className="sp-rung-bar" initial={false} animate={{ width: `${Math.max(0.4, Math.min(1, share) * 100)}%` }} transition={{ type: "spring", stiffness: 90, damping: 18 }} />
                 <span className="sp-rung-value mono">
                   {realTime(ns)}
-                  {share > 1.05 && <em>{t({ en: ` · ${Math.round(share).toLocaleString("en-US")}× past the edge`, ja: ` ・ 端の${Math.round(share).toLocaleString("en-US")}倍先` })}</em>}
+                  {share > 1.05 && <em>{t({ en: ` · ${Math.round(share).toLocaleString("en-US")}× past the edge`, ja: ` ・ 表示幅の${Math.round(share).toLocaleString("en-US")}倍の長さ` })}</em>}
                 </span>
               </div>
               <span className="sp-rung-human">{t(UNIT[human.unit])(human.n)}</span>
@@ -80,10 +80,10 @@ export function Ladder() {
         ) : fit === "sata" ? (
           t({
             en: `At SSD scale, the two SSDs are close. Both use the same kind of flash, and the flash read takes most of the time. The HDD bar would run ${Math.round(LATENCY_NS.hdd / LATENCY_NS.sata)} times past the edge.`,
-            ja: `SSDの目盛りでは、2つのSSDはほとんど同じです。どちらも同じ種類のフラッシュを使い、時間のほとんどはフラッシュの読み出しにかかるからです。HDDのバーは、端の${Math.round(LATENCY_NS.hdd / LATENCY_NS.sata)}倍先までのびます。`,
+            ja: `SSDの目盛りでは、2つのSSDはほとんど同じです。どちらも同じ種類のフラッシュを使い、時間のほとんどはフラッシュの読み出しにかかるからです。HDDのバーは、表示幅の${Math.round(LATENCY_NS.hdd / LATENCY_NS.sata)}倍の長さになります。`,
           })
         ) : (
-          <T en="At RAM scale, even the fastest SSD bar runs hundreds of times past the edge." ja="RAMの目盛りでは、いちばん速いSSDのバーでさえ、端の何百倍も先までのびます。" />
+          <T en="At RAM scale, even the fastest SSD bar runs hundreds of times past the edge." ja="RAMの目盛りでは、いちばん速いSSDのバーでさえ、表示幅の何百倍もの長さになります。" />
         )}
       </p>
     </>

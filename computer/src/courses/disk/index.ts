@@ -24,7 +24,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "Inside the aluminum or glass itself", ja: "アルミニウムやガラスそのものの中" },
         { en: "In a thin magnetic film on the surface", ja: "表面をおおう、薄い磁性の膜の中" },
-        { en: "In tiny holes punched through the disk", ja: "円盤にあけた小さな穴" },
+        { en: "In the carbon layer on top", ja: "表面の炭素の層の中" },
         { en: "In the circuit board under the platter", ja: "プラッタの下の基板の中" },
       ],
       answer: 1,
