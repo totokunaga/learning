@@ -7,8 +7,12 @@ export function Stage({ title, children, hint }: { title: Bi; children: ReactNod
   return (
     <section className="stage">
       <div className="stage-title">{t(title)}</div>
+      {hint && (
+        <p className="stage-hint">
+          <span className="stage-hint-label">{t({ en: "Try it", ja: "やってみよう" })}</span> {t(hint)}
+        </p>
+      )}
       {children}
-      {hint && <p className="stage-hint">👆 {t(hint)}</p>}
     </section>
   );
 }

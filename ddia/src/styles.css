@@ -77,7 +77,8 @@ article h2 { margin-top: 2em; }
 
 .stage { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 22px 0; overflow: hidden; }
 .stage-title { font-weight: 700; color: var(--accent-2); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
-.stage-hint { color: var(--muted); font-size: .9rem; margin: 12px 0 0; }
+.stage-hint { color: var(--text); font-size: .92rem; margin: -4px 0 14px; line-height: 1.55; }
+.stage-hint-label { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: .75rem; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; }
 .stage svg { display: block; max-width: 100%; height: auto; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px; }
 
