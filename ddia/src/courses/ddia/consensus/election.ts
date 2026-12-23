@@ -153,15 +153,22 @@ function write(c: Cluster, lead: number): Step {
   let nodes = replace(c.nodes, lead, { log });
   const messages: Message[] = [];
   const copies = [lead];
-  let higher: number | null = null;
+  // A follower that knows a later epoch rejects the append. The leader then steps down, and the demo
+  // keeps every log as it was, so no follower holds an entry that its old leader dropped.
+  const terms = others(lead).filter((j) => reaches(c, lead, j)).map((j) => c.nodes[j]!.term);
+  const newest = Math.max(me.term, ...terms);
+  const higher = newest > me.term ? newest : null;
   for (const j of others(lead)) {
     const delivered = reaches(c, lead, j);
     messages.push({ from: lead, to: j, kind: "append", leg: 0, delivered });
     if (!delivered) continue;
     const f = nodes[j]!;
     if (f.term > me.term) {
-      higher = Math.max(higher ?? 0, f.term);
       messages.push({ from: j, to: lead, kind: "reject", leg: 1, delivered: true });
+      continue;
+    }
+    if (higher !== null) {
+      messages.push({ from: j, to: lead, kind: "ack", leg: 1, delivered: true });
       continue;
     }
     // The follower takes the leader's log as its own, which drops any entries that never committed.
@@ -176,7 +183,7 @@ function write(c: Cluster, lead: number): Step {
     copies.push(j);
   }
   if (higher !== null) {
-    nodes = replace(nodes, lead, { term: higher, votedFor: null, leader: null, log: me.log });
+    nodes = replace(c.nodes, lead, { term: higher, votedFor: null, leader: null });
     return { cluster: { ...c, nodes }, outcome: { kind: "stepped-down", node: lead, term: higher }, messages };
   }
   if (copies.length < MAJORITY) {

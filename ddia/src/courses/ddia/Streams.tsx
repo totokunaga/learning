@@ -357,7 +357,7 @@ export default function StreamsLesson() {
             },
           },
           {
-            name: { en: "End-to-end latency (ms)", ja: "端から端までのレイテンシ（ms）" },
+            name: { en: "End-to-end latency (ms)", ja: "エンドツーエンドのレイテンシ（ms）" },
             how: {
               en: 'The time a consumer receives a message minus the time the producer sent it, given as percentiles as in the "Reliable, scalable, maintainable" lesson.',
               ja: "コンシューマがメッセージを受け取った時刻から、プロデューサが送った時刻を引いたものです。「信頼性・スケーラビリティ・保守性」のレッスンと同じように、パーセンタイルで表します。",

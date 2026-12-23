@@ -212,7 +212,7 @@ export function Factory() {
               <div className="batch-reducer-head">
                 <strong className="mono">r{r}</strong>
                 <span className="batch-reducer-load">
-                  {t({ en: `${job.load[r]} values`, ja: `値${job.load[r]}個` })}
+                  {t({ en: `will get ${job.load[r]} values`, ja: `受け取る値${job.load[r]}個` })}
                 </span>
                 <span className={`batch-reducer-state ${s.kind}`}>
                   {s.kind === "waiting"

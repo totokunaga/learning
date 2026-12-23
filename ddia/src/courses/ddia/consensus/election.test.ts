@@ -47,6 +47,13 @@ describe("leader election and majority writes", () => {
     expect(currentLeader(cluster)).toBe(2);
   });
 
+  it("leaves every log as it was when a stale leader's write is rejected", () => {
+    const before = run([{ kind: "cut" }, { kind: "write", node: 0 }, { kind: "elect", node: 2 }, { kind: "heal" }]).cluster;
+    const s = step(before, { kind: "write", node: 0 });
+    expect(s.outcome).toEqual({ kind: "stepped-down", node: 0, term: 2 });
+    expect(s.cluster.nodes.map((n) => values(n.log))).toEqual(before.nodes.map((n) => values(n.log)));
+  });
+
   it("leaves no leader when the new leader crashes, while the cut-off old leader still believes it leads", () => {
     const { cluster } = run([{ kind: "cut" }, { kind: "elect", node: 2 }, { kind: "crash", node: 2 }]);
     expect(currentLeader(cluster)).toBeNull();

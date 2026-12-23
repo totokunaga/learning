@@ -179,8 +179,8 @@ export default function BatchLesson() {
               <code>uniq</code> only has to compare each line with the one before it. When the data does not fit in
               memory, GNU <code>sort</code> writes sorted chunks to disk and merges them, like the LSM-tree in the
               "Storage and retrieval" lesson. So the same line of commands works on gigabytes of log. In 2014 Adam
-              Drake ran a pipeline like this on a laptop at about 270 MB/s. An earlier Hadoop job on 7 machines had
-              processed the same kind of data at about 1.14 MB/s, so the laptop was more than 200 times faster.
+              Drake ran a pipeline like this on a laptop at about 270 MB/s. An earlier job on 7 machines running Hadoop, a
+              many-machine system that this lesson turns to next, had processed the same kind of data at about 1.14 MB/s, so the laptop was more than 200 times faster.
             </>
           }
           ja={
@@ -188,7 +188,7 @@ export default function BatchLesson() {
               むずかしいところは<code>sort</code>がやっています。同じ行をとなり合わせにするので、
               <code>uniq</code>
               は1つ前の行とくらべるだけですみます。データがメモリに入りきらないとき、GNUの<code>sort</code>
-              は、並べ替えたかたまりをディスクに書き、あとでマージします。「ストレージと検索」のレッスンのLSMツリーと同じやり方です。だから同じ1行のコマンドで、何GBものログを処理できます。2014年にAdam Drakeは、ノートパソコンでこのようなパイプラインを約270 MB/sで動かしました。それ以前に7台のマシンで動かしたHadoopのジョブは、同じ種類のデータを約1.14 MB/sで処理していました。ノートパソコンのほうが200倍以上速かったのです。
+              は、並べ替えたかたまりをディスクに書き、あとでマージします。「ストレージと検索」のレッスンのLSMツリーと同じやり方です。だから同じ1行のコマンドで、何GBものログを処理できます。2014年にAdam Drakeは、ノートパソコンでこのようなパイプラインを約270 MB/sで動かしました。それ以前に、このあと見るたくさんのマシンで動くシステムHadoopを使い、7台で動かしたジョブは、同じ種類のデータを約1.14 MB/sで処理していました。ノートパソコンのほうが200倍以上速かったのです。
             </>
           }
         />
@@ -199,7 +199,7 @@ export default function BatchLesson() {
             <>
               One machine is not enough when the log no longer fits on its disks, or the job would take days.
               MapReduce runs the same steps on many machines. The input sits in a distributed filesystem such as HDFS,
-              the Hadoop Distributed File System. HDFS splits each file into blocks and keeps copies of each block on
+              the Hadoop Distributed File System. Hadoop is an open-source version of MapReduce. HDFS splits each file into blocks and keeps copies of each block on
               several machines, as in the replication lesson. The job is split into tasks, and each task runs on one
               machine. There is one map task per block. The scheduler, the part that picks a machine for each task, tries
               to start it on a machine that already stores that block, so the input does not cross the network. The{" "}
@@ -209,7 +209,7 @@ export default function BatchLesson() {
           }
           ja={
             <>
-              ログがディスクに入りきらなくなったり、ジョブに何日もかかったりすると、1台では足りません。MapReduceは、同じ手順をたくさんのマシンで動かします。入力はHDFS（Hadoop Distributed File System）のような分散ファイルシステムに置かれます。HDFSはファイルをブロックに分け、「レプリケーション」のレッスンのように、ブロックごとのコピーを何台かのマシンに置きます。ジョブはタスクに分かれ、1つのタスクは1台のマシンで動きます。mapのタスクは、ブロック1つにつき1つです。タスクを動かすマシンを選ぶスケジューラは、そのブロックをすでに持っているマシンでタスクを始めようとします。だから入力はネットワークを通らずにすみます。
+              ログがディスクに入りきらなくなったり、ジョブに何日もかかったりすると、1台では足りません。MapReduceは、同じ手順をたくさんのマシンで動かします。入力はHDFS（Hadoop Distributed File System）のような分散ファイルシステムに置かれます。Hadoopは、MapReduceのオープンソース版です。HDFSはファイルをブロックに分け、「レプリケーション」のレッスンのように、ブロックごとのコピーを何台かのマシンに置きます。ジョブはタスクに分かれ、1つのタスクは1台のマシンで動きます。mapのタスクは、ブロック1つにつき1つです。タスクを動かすマシンを選ぶスケジューラは、そのブロックをすでに持っているマシンでタスクを始めようとします。だから入力はネットワークを通らずにすみます。
               <strong>mapper</strong>は<code>awk</code>
               の役をします。記録を1件ずつ読み、キーと値の組を出します。ここではページと、数字の1です。
             </>

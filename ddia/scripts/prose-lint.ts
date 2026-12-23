@@ -56,6 +56,18 @@ function lint(file: string): Problem[] {
           const from = Math.max(0, (m.index ?? 0) - 30);
           out.push({ at: `${file.replace(ROOT, "")}:${line}`, rule: `${lang}/${r.id}`, fix: r.fix, text: text.slice(from, from + 70).replace(/\s+/g, " ") });
         }
+    if ((ts.isJsxElement(node) || ts.isJsxFragment(node)) && branch(node) === "en") {
+      const kids = node.children;
+      const isTag = (k: ts.Node | undefined) => !!k && (ts.isJsxElement(k) || ts.isJsxSelfClosingElement(k));
+      kids.forEach((k, i) => {
+        if (!ts.isJsxText(k) || k.containsOnlyTriviaWhiteSpaces) return;
+        const glued = (isTag(kids[i + 1]) && /[\w,.;:)!?]\s*\n\s*$/.test(k.text)) || (isTag(kids[i - 1]) && /^\s*\n\s*[\w(]/.test(k.text));
+        if (glued) {
+          const line = src.getLineAndCharacterOfPosition(k.getStart()).line + 1;
+          out.push({ at: `${file.replace(ROOT, "")}:${line}`, rule: "en/jsx-lost-space", fix: 'JSX drops this line break; add {" "}', text: k.text.trim().slice(-50) });
+        }
+      });
+    }
     ts.forEachChild(node, visit);
   };
   visit(src);

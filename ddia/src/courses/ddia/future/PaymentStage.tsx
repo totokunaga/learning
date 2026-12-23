@@ -12,7 +12,7 @@ const PHONE_TEXT: Readonly<Record<Phone, Bi>> = {
   idle: { en: "Ready to pay", ja: "支払いの準備ができています" },
   waiting: { en: "Waiting for the server's reply…", ja: "サーバーの応答を待っています…" },
   timedOut: { en: "No reply before the timeout. The phone can't tell whether the payment went through.", ja: "タイムアウトまでに応答がありません。支払いが済んだのかどうか、スマートフォンにはわかりません。" },
-  paid: { en: "The phone says the payment went through.", ja: "スマートフォンには「支払い完了」と表示されています。" },
+  paid: { en: "Says the payment went through.", ja: "「支払い完了」と表示されています。" },
 };
 
 export default function PaymentStage() {
@@ -105,10 +105,17 @@ export default function PaymentStage() {
         </div>
       </div>
       <p className="future-note">
-        {t({
-          en: "The database runs the transfer as one transaction, as in the transactions lesson. That keeps the two balances in step, but it can't stop a second transaction that the retry starts.",
-          ja: "データベースは送金を1つのトランザクションとして実行します（「トランザクション」のレッスン）。2つの残高のつじつまは合いますが、やり直しが始める2つ目のトランザクションは止められません。",
-        })}
+        {t(
+          scenario.useId
+            ? {
+                en: "When a retry arrives with an operation ID that the database has already saved, the database aborts the retry's transaction and no money moves. The server answers the retry with the saved result of the first attempt, so the phone shows that the payment went through.",
+                ja: "やり直しが、データベースに保存ずみの操作IDを持ってくると、データベースはそのトランザクションを中止し、お金は動きません。サーバーは最初の試みで保存した結果をやり直しへの応答として返すので、スマートフォンには支払い完了と表示されます。",
+              }
+            : {
+                en: "The database runs the transfer as one transaction, as in the transactions lesson. That keeps the two balances in step, but it can't stop a second transaction that the retry starts.",
+                ja: "データベースは送金を1つのトランザクションとして実行します（「トランザクション」のレッスン）。2つの残高のつじつまは合いますが、やり直しが始める2つ目のトランザクションは止められません。",
+              },
+        )}
       </p>
     </Stage>
   );

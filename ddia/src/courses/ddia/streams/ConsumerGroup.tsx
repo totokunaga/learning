@@ -35,7 +35,7 @@ export function ConsumerGroup() {
         view={VIEW}
         height={narrow ? 270 : 400}
         label={{
-          en: "Three rows of blocks, one per partition, each block a message with its offset. A producer on the right appends to every row. Consumers in front each point at the partitions they read.",
+          en: "Three rows of blocks, one per partition, each block one message. A producer on the right appends to every row. Consumers in front each point at the partitions they read.",
           ja: "パーティションごとに1列、計3列のブロックがあり、ブロック1つが1件のメッセージです。右のプロデューサが各列の末尾に書き足し、手前のコンシューマが、自分の読むパーティションを指しています。",
         }}
         onPick={(id) => id && setPicked(id as ConsumerId)}

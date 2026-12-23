@@ -305,7 +305,7 @@ export default function ConsensusLesson() {
             <>
               Real systems decide a long sequence of values, not just one. If every node receives the same messages in
               the same order, the result is called <strong>total order broadcast</strong>, and it is what replication
-              needs. The logical clocks from the faults lesson, counters that only go up, can order events, but a node
+              needs. The logical clocks from the lesson "The trouble with distributed systems", counters that only go up, can order events, but a node
               can't tell from them alone whether an earlier message is still on its way. Total order broadcast fixes
               this by having the nodes agree on each next position, which is a consensus problem. Replicas that apply the same writes in the same order stay identical. Most applications don't run
               a consensus algorithm themselves. They use a <strong>coordination service</strong> such as ZooKeeper or
@@ -319,7 +319,7 @@ export default function ConsensusLesson() {
             <>
               実際のシステムが決めるのは、1つの値ではなく、長く続く値の列です。すべてのノードが同じメッセージを同じ順番で受け取るしくみを
               <strong>全順序ブロードキャスト</strong>
-              といい、これこそがレプリケーションに必要なものです。「分散システムの難しさ」のレッスンに出てきた論理時計、つまり増えるだけのカウンターでも、イベントに順番はつけられます。ただし、それだけでは、もっと前の番号のメッセージがまだ届く途中かどうかが、ノードにはわかりません。全順序ブロードキャストは、次の位置に何を置くかをノードどうしで合意して、この問題を解きます。これは合意の問題です。同じ書き込みを同じ順番で適用したレプリカは、まったく同じ状態になります。たいていのアプリケーションは、合意アルゴリズムを自分では動かしません。かわりにZooKeeperやetcdのような
+              といい、これこそがレプリケーションに必要なものです。「分散システムの難しさ」のレッスンに出てきた論理時計、つまり増えるだけのカウンターでも、イベントに順番はつけられます。ただし、それだけでは、もっと前の番号のメッセージがまだ届く途中かどうかが、ノードにはわかりません。全順序ブロードキャストは、次の位置に何を置くかをノードどうしで決めて、この問題を解きます。つまり、これは合意の問題です。同じ書き込みを同じ順番で適用したレプリカは、まったく同じ状態になります。たいていのアプリケーションは、合意アルゴリズムを自分では動かしません。かわりにZooKeeperやetcdのような
               <strong>協調サービス</strong>
               を使います。協調サービスはふつう3台か5台で動き、ほかのたくさんのプログラムにロックやリーダー選出の機能を提供します。たくさんのマシンでプログラムを動かすしくみであるKubernetesは、クラスタのデータをすべてetcdに保存しています。「レプリケーション」のレッスンに出てきたメッセージのシステムKafkaは、長くZooKeeperを使っていました。2025年3月のバージョン4.0でZooKeeperは取り除かれ、いまのKafkaはRaftで動く自前のクラスタだけを使います。
             </>
@@ -452,7 +452,7 @@ export default function ConsensusLesson() {
               <strong>Jepsen tests MongoDB, April 2015.</strong> Kyle Kingsbury's Jepsen tool split a five-node MongoDB
               2.6.7 cluster in two while clients read and wrote one document with MongoDB's strictest settings. The old
               primary, MongoDB's word for the leader, was on the minority side. It kept answering reads for a few seconds after the majority side had elected a
-              new one. A checker called Knossos searched for one order of operations that explained every result and
+              new one. A checker called Knossos searched for one order of operations, as a single copy would run them, that explained every result and
               found none, so the reads weren't linearizable. MongoDB later added a read setting named "linearizable" in
               version 3.4.
             </>
@@ -460,7 +460,7 @@ export default function ConsensusLesson() {
           ja={
             <>
               <strong>JepsenによるMongoDBの検証（2015年4月）。</strong>
-              カイル・キングズベリーの検証ツールJepsenは、5台のMongoDB 2.6.7のクラスタを2つに分断し、そのあいだにクライアントが1つのドキュメントを読み書きしました。設定はMongoDBで最も厳しいものです。古いプライマリ（MongoDBでのリーダーの呼び名）は少数側に残りました。このプライマリは、多数側が新しいプライマリを選んだあとも、数秒のあいだ読み取りに答え続けました。Knossosというチェッカーが、すべての結果を説明できる操作の順番を探しましたが、見つかりませんでした。つまり読み取りは線形化可能ではありませんでした。のちにMongoDBは、バージョン3.4で「linearizable」という読み取りの設定を加えました。
+              カイル・キングズベリーの検証ツールJepsenは、5台のMongoDB 2.6.7のクラスタを2つに分断し、そのあいだにクライアントが1つのドキュメントを読み書きしました。設定はMongoDBで最も厳しいものです。古いプライマリ（MongoDBでのリーダーの呼び名）は少数側に残りました。このプライマリは、多数側が新しいプライマリを選んだあとも、数秒のあいだ読み取りに答え続けました。Knossosというチェッカーが、コピーが1つしかないときのような1列の操作の順番で、すべての結果を説明できるものを探しましたが、見つかりませんでした。つまり読み取りは線形化可能ではありませんでした。のちにMongoDBは、バージョン3.4で「linearizable」という読み取りの設定を加えました。
             </>
           }
         />

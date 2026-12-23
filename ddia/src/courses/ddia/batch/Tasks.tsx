@@ -71,7 +71,7 @@ export function Tasks() {
     <div className="batch-pills" role="group" aria-label={t(title)}>
       <span className="batch-pills-label">{t(title)}</span>
       {items.map(({ flag, label }) => (
-        <button key={flag} type="button" aria-pressed={setup[flag]} className={setup[flag] ? "batch-pill on" : "batch-pill"} onClick={() => toggle(flag)}>
+        <button key={flag} type="button" aria-pressed={setup[flag]} disabled={flag === "splitHotKey" && !setup.hotKey} className={setup[flag] ? "batch-pill on" : "batch-pill"} onClick={() => toggle(flag)}>
           {t(label)}
         </button>
       ))}

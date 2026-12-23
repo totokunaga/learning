@@ -470,7 +470,7 @@ export default function FutureLesson() {
           en={
             <>
               The book ends with a step back. Much of the data that these systems move is about people, so the systems
-              decide things about people. A parole board decides whether a prisoner may leave prison early. With
+              decide things about people. A parole board decides whether a prisoner may leave prison early. With{" "}
               <strong>predictive analytics</strong>, a bank, an insurer or a parole board uses data about past people to
               guess what one person will do. Someone that an algorithm labels as risky can be turned down again and again, for jobs,
               insurance, places to live and loans. Writing in The Atlantic in 2014, Bill
