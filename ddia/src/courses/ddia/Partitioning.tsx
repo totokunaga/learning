@@ -375,7 +375,7 @@ export default function PartitioningLesson() {
             },
             example: {
               en: "DynamoDB gives each partition at most 3,000 read units and 1,000 write units per second. One write unit is one write of up to 1 KB per second, so DynamoDB slows down or refuses writes to one key written more than 1,000 times a second, however idle the rest of the table is (AWS DynamoDB Developer Guide).",
-              ja: "DynamoDBは、1つのパーティションに1秒あたり最大3,000読み取りユニットと1,000書き込みユニットを割り当てます。1書き込みユニットは、1 KBまでの書き込み1秒に1回分です。だから1秒に1,000回より多く書かれるキーへの書き込みは、テーブルのほかの部分がどれだけ空いていても、遅らされたり断られたりします（AWS DynamoDB開発者ガイド）。",
+              ja: "DynamoDBは、1つのパーティションに1秒あたり最大3,000読み取りユニットと1,000書き込みユニットを割り当てます。1書き込みユニットで、1 KBまでの書き込みを1秒に1回できます。だから1秒に1,000回より多く書かれるキーへの書き込みは、テーブルのほかの部分がどれだけ空いていても、遅らされたり断られたりします（AWS DynamoDB開発者ガイド）。",
             },
           },
           {

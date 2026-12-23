@@ -214,8 +214,8 @@ export default function TransactionsLesson() {
               <strong>Read committed</strong> rules out two things. A <strong>dirty read</strong> is reading another
               transaction's write before it commits. A <strong>dirty write</strong> is overwriting that write before it
               commits. Here is why dirty writes are bad. Alice and Bob try to buy the same used car at the same time. Each
-              purchase takes two writes, one to the car's listing to name the buyer and one to the invoice. With dirty
-              writes, Bob's write to the listing can overwrite Alice's, while Alice's write to the invoice overwrites Bob's.
+              purchase takes two writes, one to the car's listing to name the buyer and one to the bill. With dirty
+              writes, Bob's write to the listing can overwrite Alice's, while Alice's write to the bill overwrites Bob's.
               Bob gets the car and Alice gets the bill. Read committed is the default in PostgreSQL, Oracle and SQL Server.{" "}
               <strong>Read uncommitted</strong> is weaker still, because it allows dirty reads.
             </>
@@ -263,7 +263,7 @@ export default function TransactionsLesson() {
             <>
               Two problems remain. A <strong>lost update</strong> happens when two transactions each read a value, change it
               and write it back, so the second write erases the first. Two clients read a counter at 42, each adds 1, and the
-              counter ends at 43 instead of 44. PostgreSQL's repeatable read notices this and aborts one of them, and MySQL's
+              counter ends at 43 instead of 44. PostgreSQL's repeatable read notices this and aborts one of them, but MySQL's
               does not. <strong>Write skew</strong> happens when two transactions read the same rows, make a decision, and
               then write different rows. Kleppmann's example is a hospital that needs at least one doctor on call. Alice and
               Bob are both on call, and both ask to leave at the same time. Each transaction sees 2 doctors on call, so each
@@ -452,8 +452,8 @@ export default function TransactionsLesson() {
           {
             name: { en: "Anomalies a test finds", ja: "テストで見つかる異常" },
             how: {
-              en: "An anomaly is a wrong result that a race condition causes, such as a lost update. Run transactions in chosen or random orders and check the results, as the stage above does. Hermitage runs fixed orders. Jepsen, a project that tests databases for such bugs, has a checker called Elle. It searches the history of a random run for cycles of transactions that depend on each other.",
-              ja: "異常とは、更新の消失のように、競合状態が引き起こすまちがった結果のことです。上のステージのように、トランザクションを決めた順番やランダムな順番で動かし、結果を調べます。Hermitageは決まった順番で動かします。データベースのこうしたバグを調べるプロジェクトJepsenには、Elleというチェッカーがあります。Elleは、ランダムな実行の履歴から、たがいに依存し合うトランザクションの輪を探します。",
+              en: "An anomaly is a wrong result that a race condition causes, such as a lost update. Run transactions in chosen or random orders and check the results, as the stage above does. Hermitage, a set of tests that Kleppmann wrote, runs fixed orders. Jepsen, a project that tests databases for such bugs, has a checker called Elle. It searches the history of a random run for cycles of transactions that depend on each other.",
+              ja: "異常とは、更新の消失のように、競合状態が引き起こすまちがった結果のことです。上のステージのように、トランザクションを決めた順番やランダムな順番で動かし、結果を調べます。Kleppmannが作ったテスト集Hermitageは、決まった順番で動かします。データベースのこうしたバグを調べるプロジェクトJepsenには、Elleというチェッカーがあります。Elleは、ランダムな実行の履歴から、たがいに依存し合うトランザクションの輪を探します。",
             },
             example: {
               en: "Jepsen found about 140 write-skew-type cycles (G2-item) per minute under PostgreSQL 12.3's repeatable read, and 6 in a two-minute run under serializable, where none should exist (Jepsen, June 2020).",

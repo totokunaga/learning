@@ -182,7 +182,7 @@ export function LeaderStage() {
       <div className="repl-meters">
         <div>
           <span>
-            <T en="Confirmed writes" ja="完了した書き込み" />
+            <T en="Confirmed writes" ja="完了済みの書き込み" />
           </span>
           <b>
             {sim.confirmed.length} / {MAX_WRITES}

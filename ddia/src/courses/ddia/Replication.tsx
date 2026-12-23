@@ -143,8 +143,8 @@ export default function ReplicationLesson() {
       <Stage
         title={{ en: "A leader and two followers", ja: "1台のリーダーと2台のフォロワー" }}
         hint={{
-          en: `Press Write while B is on Sync. Then switch B to Async and press Write again. Watch "Last write took" drop from 1.8 s to 0.8 s. Next, cut a follower's link, write, and reconnect it. Watch its log catch up. To lose data, set B to Async, cut both links, write twice, crash the leader, and reconnect B. Watch "Confirmed writes lost" go up.`,
-          ja: "Bが「同期」のまま「書き込む」を押しましょう。次にBを「非同期」にして、もう一度押します。「最後の書き込みにかかった時間」が1.8 sから0.8 sに減ります。続いて、フォロワーの回線を切って書き込み、回線をつなぎ直しましょう。ログが追いつくようすが見えます。データが消える場面を見るには、Bを「非同期」にして両方の回線を切り、2回書き込んでから、リーダーを止めてBの回線をつなぎます。「消えた完了済みの書き込み」が増えます。",
+          en: `Press Write while B is on Sync. Then switch B to Async and press Write again. Watch "Last write took" drop from 1.8 s to 0.8 s. Next, cut a follower's link, write, and reconnect it. Watch its log catch up. To lose data, set B to Async, cut both links, write twice, wait until "Confirmed writes" has gone up by 2, crash the leader, and reconnect B. Watch "Confirmed writes lost" go up.`,
+          ja: "Bが「同期」のまま「書き込む」を押しましょう。次にBを「非同期」にして、もう一度押します。「最後の書き込みにかかった時間」が1.8 sから0.8 sに減ります。続いて、フォロワーの回線を切って書き込み、回線をつなぎ直しましょう。ログが追いつくようすが見えます。データが消える場面を見るには、Bを「非同期」にして両方の回線を切り、2回書き込みます。「完了済みの書き込み」が2つ増えるのを待ってから、リーダーを止めてBの回線をつなぎます。「消えた完了済みの書き込み」が増えます。",
         }}
       >
         <LeaderStage />
@@ -282,7 +282,7 @@ export default function ReplicationLesson() {
             },
             example: {
               en: "In GitHub's October 2018 failover, one of its busiest databases had 954 writes in the window that its two data centers disagreed about, and GitHub had to compare and merge them by hand.",
-              ja: "2018年10月のGitHubのフェイルオーバーでは、いちばん忙しいデータベースの1つで、2つのデータセンターの中身が食いちがった時間帯に954件の書き込みがあり、GitHubはそれを突き合わせる必要がありました。",
+              ja: "2018年10月のGitHubのフェイルオーバーでは、いちばん忙しいデータベースの1つで、2つのデータセンターの中身が食いちがった時間帯に954件の書き込みがあり、GitHubはそれを手作業で突き合わせてまとめる必要がありました。",
             },
           },
           {

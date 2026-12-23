@@ -107,13 +107,13 @@ export function QuorumStage() {
         </div>
         <div>
           <span>
-            <T en="Writes still work with" ja="書き込みできる停止台数" />
+            <T en="Writes still work with" ja="停止しても書き込める台数" />
           </span>
           <b>{t({ en: `up to ${N - q.w} down`, ja: `${N - q.w}台まで` })}</b>
         </div>
         <div>
           <span>
-            <T en="Reads still work with" ja="読み取りできる停止台数" />
+            <T en="Reads still work with" ja="停止しても読み取れる台数" />
           </span>
           <b>{t({ en: `up to ${N - q.r} down`, ja: `${N - q.r}台まで` })}</b>
         </div>
