@@ -74,8 +74,8 @@ export default function DataflowStage() {
     <Stage
       title={{ en: "One log, many derived systems", ja: "1本のログと、たくさんの派生システム" }}
       hint={{
-        en: "Make some writes and watch each reader's marker move along the log. Corrupt the cache, then audit to find it, then rebuild it from the log. Then switch to dual writes and press the race button.",
-        ja: "何回か書き込んで、それぞれの読み手の印がログの上を進むようすを見てみましょう。キャッシュを壊し、監査で見つけ、ログから作り直してみましょう。次に二重書き込みに切り替えて、競争のボタンを押してみましょう。",
+        en: "Press Client A writes a few times and watch each reader's marker move along the log. Then corrupt the cache, press Audit all to find the damage, and rebuild the cache from the log. Last, switch to Dual writes, press Race, then Audit all. Some stores now disagree with the database, and there is no log to rebuild them from.",
+        ja: "「クライアントAが書く」を何回か押して、それぞれの読み手の印がログの上を進むようすを見ましょう。次にキャッシュを壊し、「すべて監査する」でそれを見つけ、ログから作り直します。最後に「二重書き込み」に切り替えて「競争」を押し、また「すべて監査する」を押します。データベースと食いちがうストアができますが、作り直すためのログがありません。",
       }}
     >
       <div className="future-seg" role="group" aria-label={t({ en: "How the systems stay in sync", ja: "システムを同期させる方法" })}>

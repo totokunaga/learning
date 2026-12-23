@@ -197,7 +197,7 @@ export default function StreamsLesson() {
           }
           ja={
             <>
-              下の場面では、プロデューサが1ステップごとに、すべてのパーティションへメッセージを1件ずつ書き足します。それぞれのコンシューマは、ブローカーから割り当てられたパーティションだけを読みます。パーティションが3つのトピックで同時に働けるコンシューマは3台までなので、4台めは待つことになります。グループは数秒ごとにオフセットを
+              下の場面では、プロデューサが1ステップごとに、すべてのパーティションへメッセージを1件ずつ書き足します。それぞれのコンシューマは、ブローカーから割り当てられたパーティションだけを読みます。パーティションが3つのトピックで同時に働けるコンシューマは3台までなので、4台目は待つことになります。グループは数秒ごとにオフセットを
               <strong>コミット</strong>
               します。つまり、ブローカーに保存します。コンシューマが落ちると、ブローカーはそのパーティションをほかのメンバーに割り当て直し、新しい担当は最後にコミットされたオフセットから読みはじめます。落ちたコンシューマがそのコミットのあとに読んだぶんは、もう一度読まれます。
             </>
@@ -278,10 +278,13 @@ export default function StreamsLesson() {
           en={
             <>
               A log-based broker makes it easy to see how far behind each consumer group is. That number is the{" "}
-              <strong>consumer lag</strong>, how many messages the group still has to process in a partition. It is the log-end offset, which is the offset the next
-              message will get, minus the group's committed offset. Lag that stays near zero means the consumer keeps up.
-              Lag that keeps growing means the consumer is slower than the producer. Sooner or later the broker deletes
-              old messages the consumer has not read yet, and they are gone. Teams set an alert on lag, so that a person
+              <strong>consumer lag</strong>, how many messages the group still has to process in a partition. Say the
+              producer has written messages 0 to 99 to a partition, so the next message will get offset 100. The group
+              has committed offset 60, so it has handled messages 0 to 59. Its lag is 100 − 60 = 40 messages. In general,
+              lag is the log-end offset, the offset the next message will get, minus the group's committed offset. Lag
+              that stays near zero means the consumer keeps up. Lag that keeps growing means the consumer is slower than
+              the producer. If that goes on long enough, the broker deletes old messages the consumer has not read yet,
+              and they are gone. Teams set an alert on lag, so that a person
               can fix a slow consumer long before that happens.
             </>
           }
@@ -289,7 +292,7 @@ export default function StreamsLesson() {
             <>
               ログベースのブローカーでは、それぞれのコンシューマグループがどれだけ遅れているかが、かんたんにわかります。その数を
               <strong>コンシューマラグ</strong>
-              といいます。コンシューマグループが1つのパーティションで、あと何件のメッセージを処理しなければならないかを表す数です。ログの末尾のオフセット（次のメッセージにつく番号）から、グループがコミットしたオフセットを引いて求めます。ラグがほぼ0のままなら、コンシューマは追いついています。ラグが増えつづけるなら、コンシューマはプロデューサより遅いということです。いずれブローカーは、コンシューマがまだ読んでいない古いメッセージを消してしまい、そのメッセージは二度と読めなくなります。そこで運用チームはラグに警報を設定し、そうなるずっと前に、人が遅いコンシューマを直せるようにします。
+              といいます。コンシューマグループが1つのパーティションで、あと何件のメッセージを処理しなければならないかを表す数です。たとえば、プロデューサがあるパーティションにメッセージ0〜99を書いたとします。次のメッセージにつくオフセットは100です。グループがコミットしたオフセットが60なら、処理し終えたのはメッセージ0〜59です。ラグは100 − 60 = 40件です。一般には、ログの末尾のオフセット（次のメッセージにつく番号）から、グループがコミットしたオフセットを引いて求めます。ラグがほぼ0のままなら、コンシューマは追いついています。ラグが増えつづけるなら、コンシューマはプロデューサより遅いということです。いずれブローカーは、コンシューマがまだ読んでいない古いメッセージを消してしまい、そのメッセージは二度と読めなくなります。そこで運用チームはラグに警報を設定し、そうなるずっと前に、人が遅いコンシューマを直せるようにします。
             </>
           }
         />
@@ -325,8 +328,8 @@ export default function StreamsLesson() {
               ja: "ラグ ÷（処理の速さ − 書き込みの速さ）。コンシューマがプロデューサより速くなければ、いつまでも追いつきません。",
             },
             example: {
-              en: "In Jay Kreps's 2014 benchmark at LinkedIn, one consumer read 940,521 messages per second. With producers adding 500,000 per second, it would clear a lag of 10 million in about 23 seconds.",
-              ja: "ジェイ・クレプスが2014年にLinkedInで行ったベンチマークでは、1台のコンシューマが毎秒940,521件を読みました。プロデューサが毎秒500,000件を書き足していても、1,000万件のラグを約23秒で解消できる計算です。",
+              en: "In Jay Kreps's 2014 benchmark at LinkedIn, one consumer read 940,521 messages per second. With producers adding 500,000 per second, it would clear a lag of 10 million in 10,000,000 ÷ (940,521 − 500,000), about 23 seconds.",
+              ja: "ジェイ・クレプスが2014年にLinkedInで行ったベンチマークでは、1台のコンシューマが毎秒940,521件を読みました。プロデューサが毎秒500,000件を書き足していても、10,000,000 ÷（940,521 − 500,000）で、1,000万件のラグを約23秒で解消できる計算です。",
             },
           },
           {
@@ -347,8 +350,8 @@ export default function StreamsLesson() {
               ),
             },
             example: {
-              en: "Kafka keeps messages for 168 hours, 7 days, by default. In the book's example, a 6 TB disk written at 150 MB/s holds about 11 hours of messages.",
-              ja: "Kafkaの初期設定では168時間、つまり7日間です。本の例では、6 TBのディスクに150 MB/sで書きつづけると、約11時間分のメッセージがたまります。",
+              en: "Kafka keeps messages for 168 hours, 7 days, by default. In the book's example, a 6 TB disk written at 150 MB/s fills in 6 TB ÷ 150 MB/s = 40,000 s, so it holds about 11 hours of messages.",
+              ja: "Kafkaの初期設定では168時間、つまり7日間です。本の例では、6 TBのディスクに150 MB/sで書きつづけると、6 TB ÷ 150 MB/s = 40,000秒でいっぱいになります。つまり、約11時間分のメッセージを残せます。",
             },
           },
           {
@@ -424,7 +427,8 @@ export default function StreamsLesson() {
             <>
               A related design, <strong>event sourcing</strong>, goes one step further. The app itself writes events
               such as "seat 12A reserved" to a log that nobody edits. It builds the current state, such as which seats
-              are free, by replaying those events, the way a bookkeeper adds up a ledger.
+              are free, by replaying those events, reading them again from the first one. A bookkeeper adds up a ledger
+              the same way.
             </>
           }
           ja={
@@ -447,14 +451,15 @@ export default function StreamsLesson() {
               sent the message again and the log held two copies. Kafka 0.11 made the producer idempotent. Each batch
               of messages carries a sequence number, and the broker drops a batch it has already stored. Transactions
               let a stream job commit its output and its consumer offsets together, all or nothing. For 1 KB messages
-              and transactions of 100 ms, Confluent measured a 3% drop in producer throughput.
+              and transactions of 100 ms, Confluent, the company that Kafka's creators founded, measured a 3% drop in
+              producer throughput.
             </>
           }
           ja={
             <>
               <strong>Kafka 0.11のexactly-once（2017年6月）。</strong>
               2011年の論文が約束していたのは、「少なくとも1回は届く」ことだけでした。コンシューマが落ちると、いくつかのメッセージが2回届くことがあり、重複を取りのぞくのはそれぞれのアプリの仕事でした。プロデューサにも同じ問題がありました。ブローカーがメッセージを保存したのに返事が消えると、プロデューサは同じメッセージをもう一度送り、ログに2つ残ります。Kafka
-              0.11は、プロデューサを冪等にしました。メッセージのまとまりにはそれぞれ通し番号がつき、ブローカーはすでに保存したまとまりを捨てます。さらにトランザクションを使うと、ストリーム処理のジョブは、出力とコンシューマのオフセットをまとめて、全部か何もなしかでコミットできます。1 KBのメッセージで、トランザクションが100 msの場合、Confluentの測定ではプロデューサのスループットの低下は3%でした。
+              0.11は、プロデューサを冪等にしました。メッセージのまとまりにはそれぞれ通し番号がつき、ブローカーはすでに保存したまとまりを捨てます。さらにトランザクションを使うと、ストリーム処理のジョブは、出力とコンシューマのオフセットをまとめて、全部か何もなしかでコミットできます。1 KBのメッセージで、トランザクションが100 msの場合、Kafkaを作った人たちが起こした会社Confluentの測定では、プロデューサのスループットの低下は3%でした。
             </>
           }
         />

@@ -23,15 +23,15 @@ export default function BatchLesson() {
               its five most visited pages and a list of products to suggest to each customer. A{" "}
               <strong>batch job</strong> reads all of yesterday's log at once, runs for minutes or hours, and writes
               its answers to new files. It is judged by throughput, a term from the "Reliable, scalable, maintainable"
-              lesson. For a batch job, throughput is how much input it gets through per hour. Stream processing, the next lesson,
-              sits between the two. It handles each new log line seconds after it arrives.
+              lesson. For a batch job, throughput is how much input it processes per hour. Stream processing, the next
+              lesson, sits between the two. It handles each new log line seconds after it arrives.
             </>
           }
           ja={
             <>
               ここまでのレッスンは、オンラインのシステムの話でした。人がページを開くなどのリクエストを送り、答えを待ちます。だからシステムは応答時間で評価されます。でも、だれも待っていない仕事もたくさんあります。ある店のWebサーバーは、ページを1つ返すたびに、ログファイルに1行書きます。店は毎晩、いちばんよく見られたページ5つと、客ごとにすすめる商品のリストを知りたいとします。
               <strong>バッチジョブ</strong>
-              は、昨日のログをまとめて全部読み、数分から数時間かけて動き、答えを新しいファイルに書き出します。評価の物差しは、「信頼性・スケーラビリティ・保守性」のレッスンで出てきたスループットです。ここでは、1時間にどれだけの入力を処理できるかです。次のレッスンのストリーム処理は、その中間にあたり、新しいログの行を届いてから数秒で処理します。
+              は、昨日のログをまとめて全部読み、数分から数時間かけて動き、答えを新しいファイルに書き出します。評価の物差しは、「信頼性・スケーラビリティ・保守性」のレッスンで出てきたスループットです。バッチジョブなら、1時間にどれだけの入力を処理できるかです。次のレッスンのストリーム処理は、その中間にあたります。新しいログの行を、届いてから数秒で処理します。
             </>
           }
         />
@@ -146,15 +146,16 @@ export default function BatchLesson() {
         <T
           en={
             <>
-              On one computer, six Unix commands joined by pipes find the top pages. A pipe, the <code>|</code> sign,
-              connects one program's output to the next program's input. Every program here reads and writes plain
+              On one computer, six Unix commands joined by pipes find the top pages. Unix commands are small programs
+              that come with Linux and macOS. A pipe, the <code>|</code> sign, connects one program's output to the next
+              program's input. Every program here reads and writes plain
               lines of text, so any of them can feed any other. Each tool does one small thing, and the pipe chains
               them into a job.
             </>
           }
           ja={
             <>
-              1台のコンピュータなら、パイプでつないだ6つのUnixコマンドで、いちばん見られたページがわかります。パイプ（
+              1台のコンピュータなら、パイプでつないだ6つのUnixコマンドで、いちばん見られたページがわかります。Unixコマンドは、LinuxやmacOSに入っている小さなプログラムです。パイプ（
               <code>|</code>
               の記号）は、あるプログラムの出力を、次のプログラムの入力につなぎます。ここのプログラムはどれも、ふつうのテキストの行を読み書きするので、どれの出力でもほかのどれにでも渡せます。1つ1つの道具は小さな仕事しかしませんが、パイプでつなぐと1つのジョブになります。
             </>
@@ -164,8 +165,8 @@ export default function BatchLesson() {
       <Stage
         title={{ en: "A pipeline on one machine", ja: "1台のマシンでのパイプライン" }}
         hint={{
-          en: "Step through the commands and watch the lines move. Then switch to counting visitors. The log itself never changes.",
-          ja: "コマンドを1つずつ進めて、行の動きを見てみましょう。次に、訪問者を数えるほうに切りかえてみましょう。ログそのものは変わりません。",
+          en: "Press Next command to run one more command at a time. Watch the 12 log lines shrink to the 3 most visited pages. Then switch to Visitors ($1) and step through again. The log itself never changes.",
+          ja: "「次のコマンド」を押すたびに、コマンドが1つずつ増えます。12行のログが、いちばん見られた3ページに縮んでいく様子を見ましょう。次に「訪問者（$1）」に切りかえて、もう一度進めてみましょう。ログそのものは変わりません。",
         }}
       >
         <Pipeline />
@@ -179,7 +180,7 @@ export default function BatchLesson() {
               memory, GNU <code>sort</code> writes sorted chunks to disk and merges them, like the LSM-tree in the
               "Storage and retrieval" lesson. So the same line of commands works on gigabytes of log. In 2014 Adam
               Drake ran a pipeline like this on a laptop at about 270 MB/s. An earlier Hadoop job on 7 machines had
-              processed the same kind of data at about 1.14 MB/s.
+              processed the same kind of data at about 1.14 MB/s, so the laptop was more than 200 times faster.
             </>
           }
           ja={
@@ -187,7 +188,7 @@ export default function BatchLesson() {
               むずかしいところは<code>sort</code>がやっています。同じ行をとなり合わせにするので、
               <code>uniq</code>
               は1つ前の行とくらべるだけですみます。データがメモリに入りきらないとき、GNUの<code>sort</code>
-              は、並べ替えたかたまりをディスクに書き、あとでマージします。「ストレージと検索」のレッスンのLSMツリーと同じやり方です。だから同じ1行のコマンドで、何GBものログを処理できます。2014年にAdam Drakeは、ノートパソコンでこのようなパイプラインを約270 MB/sで動かしました。それ以前に7台のマシンで動かしたHadoopのジョブは、同じ種類のデータを約1.14 MB/sで処理していました。
+              は、並べ替えたかたまりをディスクに書き、あとでマージします。「ストレージと検索」のレッスンのLSMツリーと同じやり方です。だから同じ1行のコマンドで、何GBものログを処理できます。2014年にAdam Drakeは、ノートパソコンでこのようなパイプラインを約270 MB/sで動かしました。それ以前に7台のマシンで動かしたHadoopのジョブは、同じ種類のデータを約1.14 MB/sで処理していました。ノートパソコンのほうが200倍以上速かったのです。
             </>
           }
         />
@@ -197,16 +198,18 @@ export default function BatchLesson() {
           en={
             <>
               One machine is not enough when the log no longer fits on its disks, or the job would take days.
-              MapReduce runs the same steps on many machines. The input sits in a distributed filesystem such as
-              HDFS, which keeps copies of each block on several machines, as in the replication lesson. The job runs
-              one map task per block, and the scheduler tries to start it on a machine that already stores that
-              block, so the input does not cross the network. The <strong>mapper</strong> does the job of{" "}
-              <code>awk</code>. It reads each record and emits a key-value pair, here the page and the number 1.
+              MapReduce runs the same steps on many machines. The input sits in a distributed filesystem such as HDFS,
+              the Hadoop Distributed File System. HDFS splits each file into blocks and keeps copies of each block on
+              several machines, as in the replication lesson. The job is split into tasks, and each task runs on one
+              machine. There is one map task per block. The scheduler, the part that picks a machine for each task, tries
+              to start it on a machine that already stores that block, so the input does not cross the network. The{" "}
+              <strong>mapper</strong> does the job of <code>awk</code>. It reads each record and outputs a key-value
+              pair, here the page and the number 1.
             </>
           }
           ja={
             <>
-              ログがディスクに入りきらなくなったり、ジョブに何日もかかったりすると、1台では足りません。MapReduceは、同じ手順をたくさんのマシンで動かします。入力はHDFSのような分散ファイルシステムに置かれ、「レプリケーション」のレッスンのように、ブロックごとのコピーが何台かのマシンにあります。ジョブはブロック1つにつきmapのタスクを1つ動かします。スケジューラは、そのブロックをすでに持っているマシンでタスクを始めようとするので、入力はネットワークを通らずにすみます。
+              ログがディスクに入りきらなくなったり、ジョブに何日もかかったりすると、1台では足りません。MapReduceは、同じ手順をたくさんのマシンで動かします。入力はHDFS（Hadoop Distributed File System）のような分散ファイルシステムに置かれます。HDFSはファイルをブロックに分け、「レプリケーション」のレッスンのように、ブロックごとのコピーを何台かのマシンに置きます。ジョブはタスクに分かれ、1つのタスクは1台のマシンで動きます。mapのタスクは、ブロック1つにつき1つです。タスクを動かすマシンを選ぶスケジューラは、そのブロックをすでに持っているマシンでタスクを始めようとします。だから入力はネットワークを通らずにすみます。
               <strong>mapper</strong>は<code>awk</code>
               の役をします。記録を1件ずつ読み、キーと値の組を出します。ここではページと、数字の1です。
             </>
@@ -217,10 +220,12 @@ export default function BatchLesson() {
         <T
           en={
             <>
-              Next comes the shuffle. Each mapper files its pairs into one bin per reducer. It picks the bin with{" "}
+              Next comes the shuffle. Each mapper puts its pairs into one bin per reducer. It picks the bin with{" "}
               <code>hash(key) mod R</code>, where a hash function turns the key into a number and R is the number of
-              reducers. The partitioning lesson split a database the same way. Each reducer copies its bin from every
-              mapper and merges them in key order, so all the pairs for one page arrive together. The{" "}
+              reducers. For example, if the hash of /home is 472 and R is 3, then 472 mod 3 = 1, so /home goes to bin 1.
+              The partitioning lesson showed that this rule moves most keys when the number of nodes changes. A
+              MapReduce job fixes R before it starts, so that problem does not come up here. Each reducer copies its
+              bin from every mapper and merges them in key order, so all the pairs for one page arrive together. The{" "}
               <strong>reducer</strong> then does the job of <code>uniq -c</code> and writes one output file. The job
               is done only when its last reducer is done.
             </>
@@ -229,7 +234,7 @@ export default function BatchLesson() {
             <>
               次がシャッフルです。mapperは、組をreducerごとの箱に分けて入れます。箱は
               <code>hash(key) mod R</code>
-              で選びます。ハッシュ関数はキーを数に変える関数で、Rはreducerの数です。「パーティショニング」のレッスンでデータベースを分けたのと同じやり方です。reducerは、すべてのmapperから自分の箱をコピーし、キーの順にマージします。だから1つのページの組は、すべてそろって届きます。
+              で選びます。ハッシュ関数はキーを数に変える関数で、Rはreducerの数です。たとえば/homeのハッシュが472で、Rが3なら、472 mod 3 = 1なので、/homeは箱1に入ります。「パーティショニング」のレッスンでは、この規則だとノードの数が変わったときにほとんどのキーが動いてしまうことを見ました。MapReduceのジョブでは、Rは始める前に決まって変わらないので、ここではその問題は起きません。reducerは、すべてのmapperから自分の箱をコピーし、キーの順にマージします。だから1つのページの組は、すべてそろって届きます。
               <strong>reducer</strong>は<code>uniq -c</code>
               の役をして、出力ファイルを1つ書きます。ジョブが終わるのは、最後のreducerが終わったときです。
             </>
@@ -239,8 +244,8 @@ export default function BatchLesson() {
       <Stage
         title={{ en: "The MapReduce factory floor", ja: "MapReduceの工場" }}
         hint={{
-          en: "Run the map, the shuffle and the reduce one at a time. Tap a cube or a page to follow it. Then switch to the skewed input and try 3 and 4 reducers.",
-          ja: "map、シャッフル、reduceを1つずつ実行してみましょう。立方体かページをタップすると、その行き先を追えます。次に入力を「偏りあり」にして、reducerを3台と4台で比べてみましょう。",
+          en: "Press the run button three times, for the map, the shuffle and the reduce. Tap a page below the floor to follow its cubes to one reducer. Then switch the input to Skewed and compare 3 and 4 reducers. Watch one reducer keep working after the others are done.",
+          ja: "実行ボタンを3回押して、map、シャッフル、reduceを順に動かしましょう。下のページをタップすると、その立方体がどのreducerへ行くかを追えます。次に入力を「偏りあり」にして、reducerを3台と4台で比べてみましょう。1台のreducerだけが、ほかが終わったあとも働き続けます。",
         }}
       >
         <Factory />
@@ -249,16 +254,17 @@ export default function BatchLesson() {
         <T
           en={
             <>
-              In the skewed input, one page went viral and has 14 of the 24 visits. Every visit to it goes to the same
-              reducer. With 3 reducers, that one gets 16 values and the others get 4 each, and the job waits for it. This uneven
-              split is called skew, and a key with far more records than the rest is a hot key. A fourth reducer does
+              In the skewed input, one page, /viral, suddenly became popular and has 14 of the 24 visits. Every visit to
+              it goes to the same reducer. With 3 reducers, that one gets 16 values and the others get 4 each, and the
+              job waits for it. The partitioning lesson called this uneven split skew. A key with far more records than
+              the rest is a hot key. A fourth reducer does
               not help, because all 14 pairs still share one key. One fix sends the hot key's records to several
               reducers at random, then adds up their partial counts in a second, small job.
             </>
           }
           ja={
             <>
-              「偏りあり」の入力では、1つのページが話題になり、24回の訪問のうち14回をしめています。このページへの訪問はすべて同じreducerに行きます。reducerが3台なら、そのreducerだけ値が16個、ほかは4個ずつになり、ジョブはそれを待つことになります。このような不均等な分かれ方を偏り（スキュー）とよび、ほかよりずっと多くの記録を持つキーをホットキーとよびます。reducerを4台にしても役に立ちません。14個の組はどれも同じキーを持っているからです。対策の1つは、ホットキーの記録をいくつかのreducerにランダムに送り、それぞれの途中の数を2つ目の小さなジョブで足し合わせることです。
+              「偏りあり」の入力では、/viralというページが急に話題になり、24回の訪問のうち14回をしめています。このページへの訪問はすべて同じreducerに行きます。reducerが3台なら、そのreducerだけ値が16個、ほかは4個ずつになり、ジョブはそれを待つことになります。このような不均等な分かれ方を、「パーティショニング」のレッスンでは偏り（スキュー）とよびました。ほかよりずっと多くの記録を持つキーは、ホットキーとよびます。reducerを4台にしても役に立ちません。14個の組はどれも同じキーを持っているからです。対策の1つは、ホットキーの記録をいくつかのreducerにランダムに送り、それぞれの途中の数を2つ目の小さなジョブで足し合わせることです。
             </>
           }
         />
@@ -270,15 +276,16 @@ export default function BatchLesson() {
             en={
               <>
                 Google runs MapReduce tasks at low priority on the same machines as its online services. An hour-long
-                task there has about a 5% chance of being stopped to make room for a more important process. With 100
-                tasks of 10 minutes each, the chance that at least one is stopped is over 50%. MapReduce reruns a
+                task there has about a 5% chance of being stopped to make room for a more important process. A
+                10-minute task has about a sixth of that risk, under 1%. But with 100 such tasks, the chance that at
+                least one is stopped is over 50%. MapReduce reruns a
                 stopped task on another machine. That is safe because the input never changes and the framework
                 throws away the failed task's output.
               </>
             }
             ja={
               <>
-                Googleでは、MapReduceのタスクを、オンラインのサービスと同じマシンで、低い優先度で動かしています。そこで1時間かかるタスクは、もっと大事なプロセスに場所をゆずるために止められる確率が約5%あります。10分のタスクが100個あると、少なくとも1つが止められる確率は50%をこえます。MapReduceは止められたタスクを別のマシンでやり直します。入力は変わらず、失敗したタスクの出力は捨てられるので、やり直しても安全です。
+                Googleでは、MapReduceのタスクを、オンラインのサービスと同じマシンで、低い優先度で動かしています。そこで1時間かかるタスクは、もっと大事なプロセスに場所をゆずるために止められる確率が約5%あります。10分のタスクなら、その約6分の1で、1%未満です。それでも10分のタスクが100個あると、少なくとも1つが止められる確率は50%をこえます。MapReduceは止められたタスクを別のマシンでやり直します。入力は変わらず、失敗したタスクの出力は捨てられるので、やり直しても安全です。
               </>
             }
           />
@@ -292,7 +299,7 @@ export default function BatchLesson() {
         <T
           en={
             <>
-              A batch job's main number is its job time, how long it takes to get through its input. The last task
+              A batch job's main number is its job time, how long it takes to process all its input. The last task
               to finish sets it, not the average one. A <strong>straggler</strong> is a task that runs far longer
               than the rest. The 2004 MapReduce paper names causes such as a disk whose reads slowed from 30 MB/s to
               1 MB/s, or other work competing for the same machine. Its fix is backup tasks. Near the end of a job,
@@ -358,8 +365,8 @@ export default function BatchLesson() {
       <Stage
         title={{ en: "The slowest task sets the job time", ja: "最も遅いタスクがジョブ時間を決める" }}
         hint={{
-          en: "Turn on one problem at a time, then try each fix. Which fix helps the slow machine, and which helps the hot key?",
-          ja: "問題を1つずつオンにして、それぞれの対策を試してみましょう。遅いマシンに効くのはどちらの対策で、ホットキーに効くのはどちらでしょう？",
+          en: "Slow machine is on. Press Backup tasks and watch the dashed job-done line move left. Then turn off Slow machine, turn on Hot key, and try each fix again. Which fix helps which problem?",
+          ja: "いまは「遅いマシン」がオンです。「バックアップタスク」を押して、点線の「ジョブ完了」が左へ動くのを見ましょう。次に「遅いマシン」をオフ、「ホットキー」をオンにして、もう一度それぞれの対策を試します。どの対策がどの問題に効くでしょう？",
         }}
       >
         <Tasks />
@@ -396,9 +403,10 @@ export default function BatchLesson() {
           en={
             <>
               <strong>MapReduce at Google, 2004.</strong> Jeffrey Dean and Sanjay Ghemawat described MapReduce at
-              the OSDI conference in December 2004. At the time, more than 1,000 MapReduce jobs ran on Google's
-              clusters every day. The system that builds Google's web search index from more than 20 TB of crawled
-              pages ran as a chain of 5 to 10 MapReduce jobs. The paper's sort test shows this lesson's straggler
+              OSDI, the Symposium on Operating Systems Design and Implementation, in December 2004. At the time, more
+              than 1,000 MapReduce jobs ran on Google's clusters every day. Google's web crawler downloads pages from
+              across the web. The system that builds Google's search index from more than 20 TB of those pages ran as a
+              chain of 5 to 10 MapReduce jobs. The paper's sort test shows this lesson's straggler
               problem. With backup tasks turned off, 5 slow reduce tasks out of 4,000 made the whole job 44% longer.
               Google later moved its indexing off MapReduce to a system that updates the index in small steps.
             </>
@@ -406,7 +414,7 @@ export default function BatchLesson() {
           ja={
             <>
               <strong>GoogleでのMapReduce、2004年。</strong>
-              ジェフリー・ディーンとサンジェイ・ゲマワットは、2004年12月のOSDIという学会でMapReduceを発表しました。そのころGoogleのクラスタでは、1日に1,000を超えるMapReduceのジョブが動いていました。クロールした20 TB以上のページからGoogleのWeb検索のインデックスを作るシステムは、5〜10個のMapReduceのジョブをつないだものでした。論文の並べ替えのテストには、このレッスンのストラグラーの問題が出てきます。バックアップタスクを止めると、4,000個のうちたった5個の遅いreduceタスクのせいで、ジョブ全体が44%長くかかりました。Googleはのちに、インデックスづくりをMapReduceから、インデックスを少しずつ更新するシステムに移しました。
+              ジェフリー・ディーンとサンジェイ・ゲマワットは、2004年12月のOSDI（Symposium on Operating Systems Design and Implementation）という学会でMapReduceを発表しました。そのころGoogleのクラスタでは、1日に1,000を超えるMapReduceのジョブが動いていました。GoogleのWebクローラーは、Web中のページをダウンロードします。そうして集めた20 TB以上のページからGoogleの検索インデックスを作るシステムは、5〜10個のMapReduceのジョブをつないだものでした。論文の並べ替えのテストには、このレッスンのストラグラーの問題が出てきます。バックアップタスクを止めると、4,000個のうちたった5個の遅いreduceタスクのせいで、ジョブ全体が44%長くかかりました。Googleはのちに、インデックスづくりをMapReduceから、インデックスを少しずつ更新するシステムに移しました。
             </>
           }
         />

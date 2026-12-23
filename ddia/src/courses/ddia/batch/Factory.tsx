@@ -243,8 +243,8 @@ export function Factory() {
       </div>
       <p className="batch-note">
         <T
-          en="Simplified: one tick is the time to handle one record, and every machine works at the same speed. The real shuffle starts copying as soon as each mapper finishes."
-          ja="簡単にしています。1 tickは記録1件を扱う時間で、どのマシンも同じ速さで働きます。本物のシャッフルは、mapperが1台終わるごとにすぐコピーを始めます。"
+          en="The hash here is a toy you can check by hand. It adds up the character codes of the page name, so /home is 47 + 104 + 111 + 109 + 101 = 472. Real systems use stronger hashes. The demo is also simplified in time. One tick is the time to handle one record, and every machine works at the same speed. The real shuffle starts copying as soon as each mapper finishes."
+          ja="ここでのハッシュは、手で確かめられるおもちゃです。ページ名の文字コードを足し合わせるので、/homeなら47 + 104 + 111 + 109 + 101 = 472です。本物のシステムは、もっと強いハッシュを使います。時間も簡単にしています。1 tickは記録1件を扱う時間で、どのマシンも同じ速さで働きます。本物のシャッフルは、mapperが1台終わるごとにすぐコピーを始めます。"
         />
       </p>
     </div>

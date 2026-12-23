@@ -25,8 +25,8 @@ export function ConsumerGroup() {
     <Stage
       title={{ en: "A consumer group reads a partitioned log", ja: "コンシューマグループが、パーティションに分かれたログを読む" }}
       hint={{
-        en: "Add a consumer and watch the partitions change hands. Tap a consumer, then crash it or slow it down, and watch the LAG column.",
-        ja: "コンシューマを足して、パーティションの持ち主が変わるのを見てみましょう。コンシューマをタップして、落としたり遅くしたりすると、LAGの列がどう変わるでしょう？",
+        en: "Press Add a consumer and watch the CONSUMER column change. Then pick a consumer and crash it or slow it down. Watch the LAG column grow, and after a crash, count the messages read twice.",
+        ja: "「コンシューマを足す」を押して、CONSUMERの列が変わるのを見ましょう。次にコンシューマを選んで、落としたり遅くしたりします。LAGの列が増えていくのを見てください。落としたあとは、2回読まれたメッセージも数えましょう。",
       }}
     >
       <ThreeView

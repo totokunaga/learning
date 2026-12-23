@@ -20,13 +20,14 @@ export default function FutureLesson() {
               Picture a small online shop. It keeps its products in a database. Customers search by keyword, so the shop
               also runs a search index, which finds records by the words in them. Product pages must load fast, so it
               keeps a cache, a copy of data held close at hand for quick reads. The owners count sales in an analytics
-              store. That makes four systems that hold the same facts. No single product does all four jobs well, so most
+              store, a database built for adding up large amounts of data. That makes four systems that hold the same
+              facts. No single product does all four jobs well, so most
               real applications combine several tools.
             </>
           }
           ja={
             <>
-              小さなネットショップを考えてみましょう。商品はデータベースに入っています。お客さんはキーワードで探すので、お店は検索インデックスも動かしています。検索インデックスは、言葉からレコードを見つけるためのしくみです。商品ページはすばやく出したいので、キャッシュも持っています。キャッシュは、すぐ読めるように手元に置いたデータのコピーです。売り上げは、分析用のストアで集計します。同じ事実を持つシステムが4つあることになります。4つの仕事をどれもうまくこなせる製品はないので、たいていのアプリケーションは、いくつもの道具を組み合わせています。
+              小さなネットショップを考えてみましょう。商品はデータベースに入っています。お客さんはキーワードで探すので、お店は検索インデックスも動かしています。検索インデックスは、言葉からレコードを見つけるためのしくみです。商品ページはすばやく出したいので、キャッシュも持っています。キャッシュは、すぐ読めるように手元に置いたデータのコピーです。売り上げは、大量のデータを集計するためのデータベースである分析用のストアで数えます。同じ事実を持つシステムが4つあることになります。4つの仕事をどれもうまくこなせる製品はないので、たいていのアプリケーションは、いくつもの道具を組み合わせています。
             </>
           }
         />
@@ -38,14 +39,14 @@ export default function FutureLesson() {
               The hard part is keeping the four in agreement. The book's answer builds on the last three lessons. Choose
               one system of record, as in the batch processing lesson, and send every write there first. The database
               records each change in its log, and change data capture from the stream processing lesson carries that log
-              to the other systems. The log puts all writes in one total order, as in the consistency and consensus
-              lesson. Every derived system applies the same entries in the same order, so they all reach the same
+              to the other systems. The log puts all writes in one total order, a single sequence that every reader
+              sees the same way, as in the consistency and consensus lesson. Every derived system applies the same entries in the same order, so they all reach the same
               answer. If one of them breaks, you throw it away and replay the log to build it again.
             </>
           }
           ja={
             <>
-              むずかしいのは、4つの中身をそろえておくことです。本の答えは、これまでの3つのレッスンの上に立っています。「バッチ処理」のレッスンで見た記録のシステムを1つ決め、すべての書き込みをまずそこへ送ります。データベースは変更をログに記録し、「ストリーム処理」のレッスンで見た変更データキャプチャが、そのログをほかのシステムへ運びます。ログは、すべての書き込みを1つの全順序に並べます（「一貫性と合意」のレッスン）。派生システムはどれも同じ項目を同じ順に適用するので、同じ答えにたどり着きます。どれかがこわれたら、捨ててログを最初から読み直せば、作り直せます。
+              むずかしいのは、4つの中身をそろえておくことです。本の答えは、これまでの3つのレッスンの上に立っています。「バッチ処理」のレッスンで見た記録のシステムを1つ決め、すべての書き込みをまずそこへ送ります。データベースは変更をログに記録し、「ストリーム処理」のレッスンで見た変更データキャプチャが、そのログをほかのシステムへ運びます。ログは、「一貫性と合意」のレッスンで見たように、すべての書き込みを1つの全順序に並べます。全順序とは、どの読み手から見ても同じになる1本の順番です。派生システムはどれも同じ項目を同じ順に適用するので、同じ答えにたどり着きます。どれかがこわれたら、捨ててログを最初から読み直せば、作り直せます。
             </>
           }
         />
@@ -54,8 +55,8 @@ export default function FutureLesson() {
         <T
           en={
             <>
-              A database already works this way on the inside. When you run <code>CREATE INDEX</code>, it reads the whole
-              table, builds the index, and from then on updates it with every write. An index is derived data that the
+              A database already works this way on the inside. When you run the SQL command <code>CREATE INDEX</code>, it
+              reads the whole table, builds the index, and from then on updates it with every write. An index is derived data that the
               database keeps up to date for you. Martin Kleppmann, the book's author, suggests seeing all of a company's
               systems as one large database. Its indexes are separate products on separate machines, joined by logs. Jay
               Kreps, who worked on Kafka at LinkedIn, called this <strong>unbundling the database</strong>.
@@ -63,8 +64,8 @@ export default function FutureLesson() {
           }
           ja={
             <>
-              データベースは、中ではもともとこう動いています。<code>CREATE INDEX</code>
-              を実行すると、データベースは表全体を読んでインデックスを作り、そのあとは書き込みのたびに更新します。インデックスは、データベースが代わりに最新に保ってくれる派生データです。本の著者Martin
+              データベースは、中ではもともとこう動いています。SQLの<code>CREATE INDEX</code>
+              というコマンドを実行すると、データベースは表全体を読んでインデックスを作り、そのあとは書き込みのたびに更新します。インデックスは、データベースが代わりに最新に保ってくれる派生データです。本の著者Martin
               Kleppmannは、会社のすべてのシステムを、1つの大きなデータベースとして見ることを勧めています。そのインデックスにあたるものが、別々の製品として別々のマシンで動き、ログでつながっている、という見方です。LinkedInでKafkaを作ったJay
               Krepsは、これを<strong>データベースのアンバンドル</strong>（ばらすこと）と呼びました。
             </>
@@ -113,8 +114,8 @@ export default function FutureLesson() {
           {
             term: { en: "Auditing", ja: "監査" },
             def: {
-              en: "Checking that data is still correct. One way is to rerun a derivation on the log and compare the result with what a store holds.",
-              ja: "データがいまも正しいかを確かめることです。たとえば、ログから派生をもう一度計算して、ストアの中身と比べます。",
+              en: "Checking that data is still correct. One way is to run the computation that built a store again on the log, and compare the result with what the store holds.",
+              ja: "データがいまも正しいかを確かめることです。たとえば、ストアを作った計算をログからもう一度行い、結果をストアの中身と比べます。",
             },
           },
           {
@@ -127,8 +128,8 @@ export default function FutureLesson() {
           {
             term: { en: "End-to-end argument", ja: "エンドツーエンド原理" },
             def: {
-              en: "A guarantee such as \"this payment happens once\" can only be made complete by the programs at the two ends of a path. Layers in between, such as TCP, make problems rarer but cannot rule them out.",
-              ja: "「この支払いは1回だけ行われる」のような保証を完全に作れるのは、道のりの両端にあるプログラムだけだ、という考え方です。TCPのような途中の層は、問題を減らせても、なくすことはできません。",
+              en: "A guarantee such as \"this payment happens once\" can only be made complete by the programs at the two ends of a path. Layers in between, such as the network protocol TCP, make problems rarer but cannot rule them out.",
+              ja: "「この支払いは1回だけ行われる」のような保証を完全に作れるのは、道のりの両端にあるプログラムだけだ、という考え方です。ネットワークのプロトコル（通信の決まりごと）であるTCPのような途中の層は、問題を減らせても、なくすことはできません。",
             },
           },
           {
@@ -175,9 +176,9 @@ export default function FutureLesson() {
             <>
               The demo shows two kinds of trouble, and they behave differently. A reader that falls behind shows old data
               for a while, then catches up. Kleppmann calls that a problem of <strong>timeliness</strong>. A cache with
-              wrong values, or two stores that saw a race in different orders, stay wrong however long you wait. That is a
-              problem of <strong>integrity</strong>. He argues that most applications can live with late data but not
-              with wrong data. A card statement that doesn't show yesterday's purchase yet is normal. A statement whose
+              wrong values, or two stores that applied the same two writes in different orders, stay wrong however long you
+              wait. That is a problem of <strong>integrity</strong>. He argues that most applications can accept late
+              data but not wrong data. A card statement that doesn't show yesterday's purchase yet is normal. A statement whose
               total doesn't add up is a serious bug.
             </>
           }
@@ -185,7 +186,7 @@ export default function FutureLesson() {
             <>
               デモには2種類のトラブルが出てきて、ふるまいがちがいます。遅れた読み手は、しばらく古いデータを見せますが、やがて追いつきます。Kleppmannはこれを
               <strong>適時性</strong>
-              の問題と呼びます。まちがった値を持つキャッシュや、競争を別々の順で受け取った2つのストアは、どれだけ待っても直りません。こちらは
+              の問題と呼びます。まちがった値を持つキャッシュや、同じ2つの書き込みを別々の順で適用した2つのストアは、どれだけ待っても直りません。こちらは
               <strong>整合性</strong>
               の問題です。Kleppmannは、たいていのアプリケーションは遅いデータには耐えられても、まちがったデータには耐えられないと主張しています。クレジットカードの明細に昨日の買い物がまだ載っていないのは、ふつうのことです。明細の合計が合わないのは、深刻なバグです。
             </>
@@ -197,9 +198,10 @@ export default function FutureLesson() {
           en={
             <>
               Nothing raises an alarm when data goes wrong, so someone has to check. That check is called{" "}
-              <strong>auditing</strong>. With a log it is simple. Rerun the derivation on the log entries a store has read,
-              and compare the result with what the store holds. The demo's audit button does exactly that. Large storage
-              systems such as HDFS and Amazon S3 do the same with their disks. Background processes keep reading files
+              <strong>auditing</strong>. With a log it is simple. Take the log entries a store has read, run the
+              computation that built the store again, and compare the result with what the store holds. The demo's Audit
+              all button does exactly that. Large storage systems such as HDFS and Amazon S3, Amazon's file storage
+              service, do the same with their disks. Background processes keep reading files
               back and comparing them with other copies.
             </>
           }
@@ -207,7 +209,7 @@ export default function FutureLesson() {
             <>
               データがまちがっても、警報が鳴るわけではないので、だれかが確かめる必要があります。これを
               <strong>監査</strong>
-              といいます。ログがあれば、やり方は単純です。ストアが読んだところまでのログで派生をもう一度計算し、ストアの中身と比べます。デモの「すべて監査する」ボタンは、これを行っています。HDFSやAmazon
+              といいます。ログがあれば、やり方は単純です。ストアが読んだところまでのログを使って、そのストアを作った計算をもう一度行い、結果をストアの中身と比べます。デモの「すべて監査する」ボタンは、これを行っています。HDFSや、Amazonのファイル保存サービスであるAmazon
               S3のような大きなストレージシステムは、ディスクに対して同じことをしています。裏で動くプロセスが、ファイルを読み返しては、ほかのコピーと比べ続けています。
             </>
           }
@@ -255,18 +257,19 @@ export default function FutureLesson() {
         <T
           en={
             <>
-              The layers in between don't prevent this. TCP removes duplicate packets, but only inside one connection, and
-              the retry opens a new one. The fix has to span the whole path. The phone makes an{" "}
-              <strong>operation ID</strong> once per payment and sends it with every attempt. The database keeps a table of
-              the IDs it has run, with a uniqueness constraint on the ID column. It records the ID and moves the money in
+              The layers in between don't prevent this. TCP, the protocol that carries most web requests and resends lost
+              packets, removes duplicate packets. But it does so only inside one connection, and the retry opens a new
+              one. The fix has to span the whole path. The phone makes an <strong>operation ID</strong> once per payment
+              and sends it with every attempt. The database keeps a table of the IDs it has run. A uniqueness constraint
+              on the ID column, a rule that no two rows may have the same ID, guards it. It records the ID and moves the money in
               the same transaction. A second attempt with the same ID breaks the constraint, so it changes nothing.
             </>
           }
           ja={
             <>
-              途中の層は、これを防げません。TCPは重複したパケットを取りのぞきますが、それは1本の接続の中だけで、やり直しは新しい接続を開きます。解決策は、道のり全体にまたがる必要があります。スマートフォンは支払い1回につき1つの
+              途中の層は、これを防げません。TCPは、多くのWebのリクエストを運び、消えたパケットを送り直すプロトコルです。TCPは重複したパケットを取りのぞきますが、それは1本の接続の中だけで、やり直しは新しい接続を開きます。解決策は、道のり全体にまたがる必要があります。スマートフォンは支払い1回につき1つの
               <strong>操作ID</strong>
-              を作り、試すたびにそれを送ります。データベースは、実行したIDの表を持ち、ID列に一意制約をかけます。IDの記録とお金の移動は、同じトランザクションで行います。同じIDの2回目は制約に引っかかるので、何も変えません。
+              を作り、試すたびにそれを送ります。データベースは、実行したIDの表を持ちます。そしてID列に、同じIDの行を2つ置けないという一意制約をかけます。IDの記録とお金の移動は、同じトランザクションで行います。同じIDの2回目は制約に引っかかるので、何も変えません。
             </>
           }
         />
@@ -331,8 +334,8 @@ export default function FutureLesson() {
               ),
             },
             example: {
-              en: "A purchase made in the last 24 hours may not appear on a card statement yet, and customers accept that (Kleppmann, p. 525).",
-              ja: "直近24時間の買い物はカードの明細にまだ載らないことがありますが、利用者はそれを受け入れています（Kleppmann、525ページ）。",
+              en: "A purchase made in the last 24 hours may not appear on a card statement yet, and customers accept that (Kleppmann).",
+              ja: "直近24時間の買い物はカードの明細にまだ載らないことがありますが、利用者はそれを受け入れています（Kleppmann）。",
             },
           },
           {
@@ -396,17 +399,17 @@ export default function FutureLesson() {
             <>
               <strong>LinkedIn and "The Log", 2013.</strong> In December 2013 Jay Kreps published an essay called "The Log"
               on LinkedIn's engineering blog. LinkedIn had dozens of data systems, and data flowed both into and out of
-              many of them. A separate pipeline for every pair grows with the square of the number of systems. Ten systems
-              would need 90 one-way pipelines. LinkedIn built Kafka to be one central log that every system writes to and
+              many of them. Connecting every pair with its own pipeline needs a lot of pipelines. Ten systems would need
+              10 × 9 = 90 one-way pipelines, and the number grows with the square of the number of systems. LinkedIn built Kafka to be one central log that every system writes to and
               reads from, so a new system needs one connection. By then LinkedIn wrote over 60 billion unique messages a
               day through Kafka. The same essay describes unbundling the database.
             </>
           }
           ja={
             <>
-              <strong>LinkedInと「The Log」（2013年）</strong>
+              <strong>LinkedInと「The Log」（2013年）。</strong>
               2013年12月、Jay KrepsはLinkedInの技術ブログに「The
-              Log」という文章を書きました。LinkedInにはデータシステムが何十もあり、その多くは、データの入り口でもあり出口でもありました。すべての組をそれぞれ専用のパイプラインでつなぐと、その数はシステムの数の2乗のように増えます。10個のシステムなら、一方向のパイプラインが90本必要です。LinkedInはKafkaを、すべてのシステムが書き込み、読み出す1本の中央のログとして作りました。新しいシステムは、1本つなぐだけで済みます。当時LinkedInは、Kafkaを通して1日に600億件を超える一意のメッセージを書き込んでいました。データベースのアンバンドルを説明したのも、この文章です。
+              Log」という文章を書きました。LinkedInにはデータシステムが何十もあり、その多くは、データの入り口でもあり出口でもありました。すべての組をそれぞれ専用のパイプラインでつなぐと、たくさんのパイプラインが要ります。10個のシステムなら、一方向のパイプラインが10 × 9 = 90本必要で、その数はシステムの数の2乗のように増えます。LinkedInはKafkaを、すべてのシステムが書き込み、読み出す1本の中央のログとして作りました。新しいシステムは、1本つなぐだけで済みます。当時LinkedInは、Kafkaを通して1日に600億件を超える一意のメッセージを書き込んでいました。データベースのアンバンドルを説明したのも、この文章です。
             </>
           }
         />
@@ -419,18 +422,19 @@ export default function FutureLesson() {
               <strong>Stripe's idempotency keys.</strong> Stripe, a company that processes card payments for online shops,
               builds the operation ID into its public API. A client adds an <code>Idempotency-Key</code> header to a POST
               request and sends the same key with every retry. In version 1 of the API, Stripe saves the status code and
-              body of the first request with a key and returns them to every retry, even when the first answer was a 500
-              error. Stripe suggests random UUIDs as keys and allows up to 255 characters. It removes a key once the key is
+              body of the first request with a key and returns them to every retry. It does this even when the first
+              answer was a 500 error, the code for a failure inside the server. Stripe suggests random UUIDs, universally
+              unique identifiers, as keys and allows up to 255 characters. It removes a key once the key is
               at least 24 hours old, and after that the same key counts as a new request.
             </>
           }
           ja={
             <>
-              <strong>Stripeの冪等キー</strong>
+              <strong>Stripeの冪等キー。</strong>
               ネットショップのカード決済を処理する会社Stripeは、操作IDを公開APIに組みこんでいます。クライアントはPOSTリクエストに
               <code>Idempotency-Key</code>
-              というヘッダーを付け、やり直すときも同じキーを送ります。APIのバージョン1では、Stripeはそのキーで来た最初のリクエストのステータスコードと本文を保存し、やり直しにはそれを返します。最初の答えが500エラーでも同じです。Stripeはキーにランダムな
-              UUIDを使うよう勧めていて、長さは255文字までです。キーは24時間以上たつと消され、そのあとは同じキーでも新しいリクエストとして扱われます。
+              というヘッダーを付け、やり直すときも同じキーを送ります。APIのバージョン1では、Stripeはそのキーで来た最初のリクエストのステータスコードと本文を保存し、やり直しにはそれを返します。最初の答えが500エラー（サーバーの中で失敗したことを表すコード）でも同じです。Stripeはキーにランダムな
+              UUID（universally unique identifier、世界で一意な識別子）を使うよう勧めていて、長さは255文字までです。キーは24時間以上たつと消され、そのあとは同じキーでも新しいリクエストとして扱われます。
             </>
           }
         />
@@ -449,7 +453,7 @@ export default function FutureLesson() {
           }
           ja={
             <>
-              <strong>自分のディスクを確かめるHDFS</strong>
+              <strong>自分のディスクを確かめるHDFS。</strong>
               「バッチ処理」のレッスンで見た分散ファイルシステムHDFSは、どのブロックも何台かのマシンに置き、1台のディスクを信用しません。それぞれのマシンでは、ブロックスキャナが保存されたブロックを裏で読み返し、読み手が出会う前にこわれたデータを見つけます。標準の設定では、それぞれのブロックをおよそ504時間、つまり3週間に1回読みます。こわれたコピーが見つかると、マシンはそれを報告し、HDFSが正しいコピーから新しいコピーを作ります。ストレージシステムに組みこまれた監査であり、Kleppmannの言う「信頼せよ、されど確認せよ」のやり方です。
             </>
           }
@@ -465,20 +469,21 @@ export default function FutureLesson() {
           en={
             <>
               The book ends with a step back. Much of the data that these systems move is about people, so the systems
-              decide things about people. With <strong>predictive analytics</strong>, a bank, an insurer or a parole board
-              uses data about past people to guess what one person will do. Someone that an algorithm labels as risky can
-              be turned down again and again, for jobs, insurance, flats and loans. Writing in The Atlantic in 2014, Bill
+              decide things about people. With <strong>predictive analytics</strong>, a bank, an insurer or a parole board,
+              which decides whether a prisoner may leave prison early, uses data about past people to guess what one
+              person will do. Someone that an algorithm labels as risky can be turned down again and again, for jobs,
+              insurance, places to live and loans. Writing in The Atlantic in 2014, Bill
               Davidow called this an "algorithmic prison". The model learns from the past, so it repeats the biases in the
-              past data. Removing a protected trait such as race doesn't fix that, because
-              another field can stand in for it. In a segregated city a postal code can predict race closely.
+              past data. Removing a trait that the law protects, such as race, doesn't fix that, because another field
+              can take its place. In a city where groups live apart, a postal code can predict race closely.
             </>
           }
           ja={
             <>
               本は最後に、一歩下がって全体を見直します。こうしたシステムが運ぶデータの多くは人についてのものなので、システムは人について何かを決めることになります。
               <strong>予測分析</strong>
-              では、銀行や保険会社や仮釈放の審査会が、過去の人々のデータから、ある1人がこれから何をするかを推測します。アルゴリズムに「危ない」と判定された人は、仕事でも、保険でも、部屋探しでも、ローンでも、何度も断られることがあります。Bill
-              Davidowは2014年にThe Atlanticの記事で、これを「アルゴリズムの牢獄」と呼びました。モデルは過去から学ぶので、過去のデータにある偏りをくり返します。人種のような守られるべき属性を入力から消しても、別のフィールドがその代わりになってしまうので、解決しません。住む地域が分かれている都市では、郵便番号から人種がかなり当てられてしまいます。
+              では、銀行や保険会社、そして受刑者を早めに出所させるかを決める仮釈放の審査会が、過去の人々のデータから、ある1人がこれから何をするかを推測します。アルゴリズムに「危ない」と判定された人は、仕事でも、保険でも、部屋探しでも、ローンでも、何度も断られることがあります。Bill
+              Davidowは2014年にThe Atlanticの記事で、これを「アルゴリズムの牢獄」と呼びました。モデルは過去から学ぶので、過去のデータにある偏りをくり返します。人種のように法律で守られた属性を入力から消しても、別のフィールドがその代わりになってしまうので、解決しません。住む地域が分かれている都市では、郵便番号から人種がかなり当てられてしまいます。
             </>
           }
         />
@@ -518,7 +523,7 @@ export default function FutureLesson() {
               people can follow what a privacy policy allows, and when skipping a popular service cuts them off from
               friends or work. He also treats stored personal data as a hazard as well as an asset, because it can leak or
               fall into the wrong hands. His practical advice is to collect less and to delete data once it is no longer
-              needed. That cuts against keeping every log entry forever, so a log of personal data needs a way to remove
+              needed. That conflicts with keeping every log entry forever, so a log of personal data needs a way to remove
               one person's entries.
             </>
           }

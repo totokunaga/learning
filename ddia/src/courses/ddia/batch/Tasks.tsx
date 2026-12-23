@@ -48,7 +48,7 @@ function story(s: Setup, jobEnd: number): Bi {
       ja: `タスク${SLOW_MACHINE}は、ほかより${SLOW_FACTOR}倍遅いマシンで動いています。`,
     });
   if (s.backups && s.slowMachine)
-    parts.push({ en: "Its backup copy runs on a healthy machine and wins.", ja: "そのバックアップのコピーは健全なマシンで動き、先に終わります。" });
+    parts.push({ en: "Its backup copy runs on a healthy machine and finishes first.", ja: "そのバックアップのコピーは正常なマシンで動き、先に終わります。" });
   if (s.backups && s.hotKey && !split)
     parts.push({
       en: "The backup of the hot task has the same work, so it never catches up. Backups do not fix skew.",
@@ -187,8 +187,8 @@ export function Tasks() {
       </p>
       <p className="batch-note">
         <T
-          en={`Simplified: 8 reduce tasks on 8 machines, and backups start when the first machine runs out of work. The slow machine here is ${SLOW_FACTOR} times slower. The MapReduce paper's example, a bad disk, read at 1 MB/s instead of 30 MB/s.`}
-          ja={`簡単にしています。8台のマシンで8個のreduceタスクを動かし、最初のマシンの仕事がなくなった時点でバックアップを始めます。ここでの遅いマシンは${SLOW_FACTOR}倍遅いだけですが、MapReduceの論文の例では、こわれかけたディスクが30 MB/sではなく1 MB/sで読んでいました。`}
+          en={`This demo is simplified. It runs 8 reduce tasks on 8 machines, and backups start when the first machine runs out of work. The slow machine here is ${SLOW_FACTOR} times slower. The MapReduce paper's example, a bad disk, read at 1 MB/s instead of 30 MB/s.`}
+          ja={`このデモは簡単にしています。8台のマシンで8個のreduceタスクを動かし、最初のマシンの仕事がなくなった時点でバックアップを始めます。ここでの遅いマシンは${SLOW_FACTOR}倍遅いだけですが、MapReduceの論文の例では、こわれかけたディスクが30 MB/sではなく1 MB/sで読んでいました。`}
         />
       </p>
     </div>

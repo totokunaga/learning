@@ -55,8 +55,8 @@ export default function RetriesStage() {
     <Stage
       title={{ en: "Double charges per 1,000 payments", ja: "支払い1,000件あたりの二重請求" }}
       hint={{
-        en: "Drag the timeout and the packet loss. A short timeout gives up on slow replies and retries payments that already went through. A long one still can't save a reply that was lost.",
-        ja: "タイムアウトとパケットの損失率を動かしてみましょう。タイムアウトが短いと、遅いだけの応答をあきらめて、すでに済んだ支払いをやり直します。長くしても、消えた応答は取り戻せません。",
+        en: "Drag the timeout slider, then the packet loss slider, and watch the no-ID line. A short timeout gives up on slow replies and retries payments that already went through. A long one still can't save a reply that was lost. The with-ID line stays at 0.",
+        ja: "タイムアウトのスライダーを動かし、次にパケットの損失のスライダーを動かして、「操作IDなし」の線を見てみましょう。タイムアウトが短いと、遅いだけの応答をあきらめて、すでに済んだ支払いをやり直します。長くしても、消えた応答は取り戻せません。「操作IDあり」の線は0のままです。",
       }}
     >
       <div ref={box.ref}>

@@ -9,7 +9,7 @@ import { FLIGHT_MS, buildRing, type Flight, type RingState } from "./ringScene";
 const name = (i: number) => `N${i + 1}`;
 
 function describe(o: Outcome | null, c: Cluster): Bi {
-  if (!o) return { en: "N1 leads epoch 1. Pick a node, then act on it.", ja: "N1がエポック1のリーダーです。ノードを選んでから、操作してみましょう。" };
+  if (!o) return { en: "N1 leads epoch 1. Pick a node, then press a button below to act on it.", ja: "N1がエポック1のリーダーです。ノードを選んでから、下のボタンで操作しましょう。" };
   switch (o.kind) {
     case "elected":
       return {

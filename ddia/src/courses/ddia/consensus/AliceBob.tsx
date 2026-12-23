@@ -3,10 +3,10 @@ import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
 import { ALICE, HAS_SCORE_AT, REPLICAS, ROUND_TRIP_MS, TIMELINE_MS, verdict, type Answer, type Replica } from "./linear";
 
-const ROW: Record<Replica, Bi> = {
-  leader: { en: "Leader, far away", ja: "遠くのリーダー" },
-  fresh: { en: "Follower A", ja: "フォロワーA" },
-  lagging: { en: "Follower B, 4 s behind", ja: "フォロワーB（4秒遅れ）" },
+const ROW: Record<Replica, { readonly name: Bi; readonly note: Bi }> = {
+  leader: { name: { en: "Leader", ja: "リーダー" }, note: { en: "far away", ja: "遠い" } },
+  fresh: { name: { en: "Follower A", ja: "フォロワーA" }, note: { en: "up to date", ja: "最新" } },
+  lagging: { name: { en: "Follower B", ja: "フォロワーB" }, note: { en: "4 s behind", ja: "4秒遅れ" } },
 };
 
 const CHIP: Record<Replica, Bi> = {
@@ -34,7 +34,10 @@ export function AliceBob() {
       <div className="consensus-lin-chart">
         {REPLICAS.map((r) => (
           <div key={r} className="consensus-lin-row">
-            <div className="consensus-lin-label">{t(ROW[r])}</div>
+            <div className="consensus-lin-label">
+              {t(ROW[r].name)}
+              <small>{t(ROW[r].note)}</small>
+            </div>
             <div className="consensus-lin-track">
               <div className="consensus-lin-old" style={{ width: pct(HAS_SCORE_AT[r]) }} />
               <div className="consensus-lin-new" style={{ left: pct(HAS_SCORE_AT[r]) }} />
@@ -113,13 +116,13 @@ export function AliceBob() {
       <dl className="consensus-lin-result" aria-live="polite">
         <div>
           <dt>
-            <T en="Alice sees, at 1.0 s" ja="アリスが見る画面（1.0秒）" />
+            <T en="Alice sees, at 1.0 s" ja="アリスの画面（1.0秒）" />
           </dt>
           <dd>{t(ANSWER[v.alice])}</dd>
         </div>
         <div>
           <dt>
-            <T en="Bob sees" ja="ボブが見る画面" />
+            <T en="Bob sees" ja="ボブの画面" />
           </dt>
           <dd className={v.bob}>{t(ANSWER[v.bob])}</dd>
         </div>

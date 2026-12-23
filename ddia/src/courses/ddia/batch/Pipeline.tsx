@@ -16,7 +16,7 @@ const CODE: Record<Command, (f: Field) => string> = {
 const ROLE: Record<Command, { what: Bi; mr: Bi }> = {
   cat: { what: { en: "Read the log, one line per request.", ja: "ログを読みます。1行が1回のリクエストです。" }, mr: { en: "input", ja: "入力" } },
   awk: {
-    what: { en: "Keep only one field of each line.", ja: "各行から1つの欄だけを取り出します。" },
+    what: { en: "Keep only one field of each line, the part marked in the log.", ja: "各行から、ログで色をつけた欄だけを取り出します。" },
     mr: { en: "map", ja: "mapの役" },
   },
   sort: {

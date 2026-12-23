@@ -37,8 +37,8 @@ export default function PaymentStage() {
     <Stage
       title={{ en: "A payment that times out", ja: "タイムアウトした支払い" }}
       hint={{
-        en: "Press Pay. The reply gets lost on a weak signal, so the phone times out. Press Try again and count the coins. Then turn on the operation ID, start over, and do the same.",
-        ja: "「払う」を押しましょう。電波が弱く応答が消えるので、スマートフォンはタイムアウトします。「もう一度」を押して、コインの数を確かめましょう。次に操作IDをオンにして、最初から同じことをしてみましょう。",
+        en: "Press Pay $11. The reply gets lost on a weak signal, so the phone times out. Press Try again and watch Money moved. Then check Send an operation ID, which starts over, and do the same.",
+        ja: "「$11を払う」を押しましょう。電波が弱く応答が消えるので、スマートフォンはタイムアウトします。「もう一度」を押して、「動いたお金」を見てください。次に「操作IDを送る」にチェックを入れると最初からになるので、同じことをしてみましょう。",
       }}
     >
       <div ref={box.ref}>
@@ -107,7 +107,7 @@ export default function PaymentStage() {
       <p className="future-note">
         {t({
           en: "The database runs the transfer as one transaction, as in the transactions lesson. That keeps the two balances in step, but it can't stop a second transaction that the retry starts.",
-          ja: "データベースは送金を1つのトランザクションとして実行します（「トランザクション」のレッスン）。2つの残高のつじつまは合いますが、やり直しが始める2つめのトランザクションは止められません。",
+          ja: "データベースは送金を1つのトランザクションとして実行します（「トランザクション」のレッスン）。2つの残高のつじつまは合いますが、やり直しが始める2つ目のトランザクションは止められません。",
         })}
       </p>
     </Stage>

@@ -250,7 +250,7 @@ export const lessons: readonly Lesson[] = [
       answer: 1,
       explanation: {
         en: "Mappers emit key-value pairs. The shuffle partitions them by key, sorts them, and copies each partition to one reducer. A reducer then sees all the values for a key together, for example every visit to one URL, and can count them.",
-        ja: "mapperは、キーと値の組を出力します。シャッフルは、それをキーごとに分けて並べ替え、それぞれの分け前を1つのreducerにコピーします。するとreducerは、1つのキーの値（たとえば、あるURLへのすべての訪問）をまとめて受け取れるので、数を数えられます。",
+        ja: "mapperは、キーと値の組を出力します。シャッフルは、それをキーで分けて並べ替え、分けたものをそれぞれ1つのreducerにコピーします。するとreducerは、1つのキーの値（たとえば、あるURLへのすべての訪問）をまとめて受け取れるので、数を数えられます。",
       },
     },
   },

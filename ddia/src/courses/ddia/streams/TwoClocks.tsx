@@ -27,8 +27,8 @@ export function TwoClocks() {
     <Stage
       title={{ en: "Events per minute, by two clocks", ja: "1分ごとのイベント数を、2つの時計で数える" }}
       hint={{
-        en: "Switch to event time and see what happens to 10:07. Then raise the wait until nothing is dropped, and see how late each count becomes.",
-        ja: "イベント時刻に切り替えて、10:07がどうなるか見てみましょう。次に、捨てられるイベントがなくなるまで待ち時間を増やして、それぞれの数が出るのがどれだけ遅くなるかを確かめましょう。",
+        en: "By processing time, the 10:07 bin is the tallest, because the phone sent all the events from its time offline at once. Press By event time and watch the spike go away and the late events get dropped. Then drag the wait slider until nothing is dropped, and see how late each count becomes.",
+        ja: "処理時刻で数えると、10:07の箱がいちばん高くなります。スマホが、オフラインのあいだのイベントをまとめて送ったからです。「イベント時刻で数える」を押すと、山が消え、遅れたイベントが捨てられます。次に、捨てられるイベントがなくなるまで待ち時間のスライダーを動かし、それぞれの数が出るのがどれだけ遅くなるかを確かめましょう。",
       }}
     >
       <ThreeView

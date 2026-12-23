@@ -39,7 +39,7 @@ function Slider({ label, value, min, max, step, onChange }: { label: string; val
     <label className="streams-slider">
       <span>{label}</span>
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
-      <span className="streams-slider-value">{t({ en: `${fmt(value)}/s`, ja: `毎秒${fmt(value)}件` })}</span>
+      <span className="streams-slider-value">{t({ en: `${fmt(value)} messages/s`, ja: `毎秒${fmt(value)}件` })}</span>
     </label>
   );
 }
@@ -88,8 +88,8 @@ export function LagChart() {
     <Stage
       title={{ en: "Consumer lag during a restart", ja: "再起動のあいだのコンシューマラグ" }}
       hint={{
-        en: "Press Play. Then set the consume rate below the produce rate, or close to it, and watch how long the consumer takes to catch up.",
-        ja: "「再生」を押してみましょう。次に、処理の速さを書き込みの速さより遅く、または同じくらいにして、追いつくまでにかかる時間を見てみましょう。",
+        en: "Press Play. Watch the lag climb while the consumer is down, then fall after it restarts. Then drag the consumer's rate close to the producer's rate, or below it. Watch Back to zero grow, or turn to Never.",
+        ja: "「再生」を押しましょう。コンシューマが止まっているあいだラグが増え、再起動すると減っていきます。次に、コンシューマの速さをプロデューサの速さに近づけるか、それより遅くしてみましょう。「ゼロに戻るまで」の時間が長くなるか、「戻らない」になります。",
       }}
     >
       <div className="controls streams-rates">
