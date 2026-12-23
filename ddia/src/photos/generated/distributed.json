@@ -1,1 +1,132 @@
-[]
+[
+  {
+    "id": "replication-server-room",
+    "src": "photos/replication-server-room.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Florian Hirzinger - www.fh-ap.com",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:CERN_Server_03.jpg"
+  },
+  {
+    "id": "replication-datacenter",
+    "src": "photos/replication-datacenter.jpg",
+    "width": 960,
+    "height": 540,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Chad Davis",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Google_Data_Center,_Council_Bluffs_Iowa_(49062863796).jpg"
+  },
+  {
+    "id": "replication-vogels",
+    "src": "photos/replication-vogels.jpg",
+    "width": 960,
+    "height": 1322,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:WernerVogels.JPG"
+  },
+  {
+    "id": "partitioning-micropaedia",
+    "src": "photos/partitioning-micropaedia.jpg",
+    "width": 960,
+    "height": 532,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Burkhard Mücke",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Britannica_Micropedia_1.jpg"
+  },
+  {
+    "id": "partitioning-servers-16",
+    "src": "photos/partitioning-servers-16.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "VGrigas (WMF)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers_2015-16.jpg"
+  },
+  {
+    "id": "partitioning-bieber",
+    "src": "photos/partitioning-bieber.jpg",
+    "width": 908,
+    "height": 1211,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Daniel Ogren at https://www.flickr.com/photos/fast50",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Justin_Bieber_2010_2_(cropped).jpg"
+  },
+  {
+    "id": "transactions-atm",
+    "src": "photos/transactions-atm.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Vyacheslav Argenberg",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Koh_Chang,_Thailand,_ATM.jpg"
+  },
+  {
+    "id": "transactions-pager",
+    "src": "photos/transactions-pager.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "author": "Kevster",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:P2000_Pager.JPG"
+  },
+  {
+    "id": "transactions-kleppmann",
+    "src": "photos/transactions-kleppmann.jpg",
+    "width": 960,
+    "height": 638,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Plain Schwarz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Berlin_Buzzwords_2014_-_Day_2_-_Martin_Kleppmann.jpg"
+  },
+  {
+    "id": "faults-switch-rack",
+    "src": "photos/faults-switch-rack.jpg",
+    "width": 960,
+    "height": 641,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Shixart1985",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Network_switches_arranged_in_a_server_rack_with_visible_LED_lights_indicating_connection_status_and_power_levels.jpg"
+  },
+  {
+    "id": "faults-quartz",
+    "src": "photos/faults-quartz.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "DustyDingo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arduino_crystal-1.jpg"
+  },
+  {
+    "id": "faults-leap-second",
+    "src": "photos/faults-leap-second.png",
+    "width": 684,
+    "height": 359,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "US Government / NIST",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leapsecond2016.png"
+  },
+  {
+    "id": "faults-atomic-clock",
+    "src": "photos/faults-atomic-clock.jpg",
+    "width": 960,
+    "height": 646,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "halfrain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Atomic_Clock_(14800007809).jpg"
+  }
+]
