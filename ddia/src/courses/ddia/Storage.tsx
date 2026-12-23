@@ -99,7 +99,7 @@ export default function StorageLesson() {
         <T
           en={
             <>
-              The book starts with the smallest database it can, two functions for the Bash shell.{" "}
+              The book starts with the smallest database it can, two functions for the Bash shell, the command line of Linux and macOS.{" "}
               <code>db_set 42 Tokyo</code> adds the line <code>42,Tokyo</code> to the end of a file. Each line is a
               key, the name you look the data up by, and a value, the data stored under it, like one entry in a Python
               dictionary. <code>db_get 42</code> searches the whole file for the last line with the key 42. It needs
@@ -111,7 +111,7 @@ export default function StorageLesson() {
           }
           ja={
             <>
-              本は、考えられるいちばん小さなデータベースから始めます。Bashというシェルで書いた関数2つです。
+              本は、考えられるいちばん小さなデータベースから始めます。LinuxやmacOSのコマンドラインであるBashシェルで書いた、関数2つです。
               <code>db_set 42 Tokyo</code>は、ファイルの末尾に<code>42,Tokyo</code>
               という1行を足します。1行は、キー（データを探すときの名前）と値（そこにしまうデータ）の組で、Pythonの辞書の1項目と同じです。
               <code>db_get 42</code>は、ファイル全体から、キーが42の最後の行を探します。最後の行を探すのは、

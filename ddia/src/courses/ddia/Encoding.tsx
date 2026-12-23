@@ -354,8 +354,8 @@ export default function EncodingLesson() {
         <T
           en={
             <>
-              <strong>LinkedIn's Espresso, 2015.</strong> LinkedIn described its document database Espresso publicly
-              in January 2015. Espresso stores its records in Avro. Every record keeps the version of the schema it was
+              <strong>LinkedIn's Espresso, 2015.</strong> LinkedIn described its document database Espresso in a
+              January 2015 blog post. Espresso stores its records in Avro. Every record keeps the version of the schema it was
               written with. To read a record, the code looks up that version, matches its fields by name against its own
               schema, skips fields it does not know, and fills in defaults for missing ones. Using Avro's rules for changing schemas, the database can read a five-year-old record next
               to one written a moment ago. Rewriting every old record each time the schema changes would be slow and
@@ -365,7 +365,7 @@ export default function EncodingLesson() {
           ja={
             <>
               <strong>LinkedInのEspresso、2015年。</strong>
-              LinkedInは2015年1月に、ドキュメントデータベースEspressoを公に紹介しました。Espressoは、レコードをAvroで保存しています。どのレコードも、書いたときのスキーマの版を覚えています。レコードを読むときは、コードがその版を調べ、自分のスキーマとフィールドを名前で照らし合わせます。知らないフィールドは読み飛ばし、足りないフィールドには既定値を入れます。こうして、Avroのスキーマ変更の決まりを使えば、5年前のレコードも、いま書いたレコードも並べて読めます。スキーマを変えるたびに古いレコードを全部書きなおすのは、大きなデータでは時間もお金もかかるので、たいていのデータベースはそれを避けます。
+              LinkedInは2015年1月のブログ記事で、ドキュメントデータベースEspressoを紹介しました。Espressoは、レコードをAvroで保存しています。どのレコードも、書いたときのスキーマの版を覚えています。レコードを読むときは、コードがその版を調べ、自分のスキーマとフィールドを名前で照らし合わせます。知らないフィールドは読み飛ばし、足りないフィールドには既定値を入れます。こうして、Avroのスキーマ変更の決まりを使えば、5年前のレコードも、いま書いたレコードも並べて読めます。スキーマを変えるたびに古いレコードを全部書きなおすのは、大きなデータでは時間もお金もかかるので、たいていのデータベースはそれを避けます。
             </>
           }
         />

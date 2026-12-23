@@ -43,7 +43,6 @@ export function Amplification() {
   // One scale per metric across every choice, so a bar's length means the same thing as the student switches.
   const max = (id: keyof Measured) => Math.max(...[...all.values()].flatMap((m) => [m.lsm[id], m.btree[id]]));
   const lsmWins = now.lsm.writeAmp < now.btree.writeAmp;
-  const lsmReadsLess = now.lsm.checksPerRead < now.btree.checksPerRead - 0.05;
 
   return (
     <>
@@ -90,15 +89,10 @@ export function Amplification() {
                 ja: `キーが${keys}個だと、${WRITES.toLocaleString("en-US")}回の書き込みは同じ少数のキーを何度も上書きします。コンパクションが古い版を捨てるので、LSMツリーがディスクに書く量は、書き込みのたびにページ全体を書きなおすB-treeより少なくなります。`,
               }
             : {
-                en: `With ${keys} keys, level 1 grows large, and each compaction copies all of it again. Now the LSM-tree writes more than the B-tree. The winner depends on the workload, which is why benchmarks of the two give mixed results.`,
-                ja: `キーが${keys}個だとレベル1が大きくなり、コンパクションのたびにその全部をもう一度コピーします。今度はLSMツリーのほうがB-treeより多く書きます。勝ち負けは作業の中身で決まるので、2つを比べたベンチマークの結果はまちまちになります。`,
+                en: `With ${keys} keys, the write and read bars turn the other way from 8 or 16 keys. The reason is this demo's small size. This LSM-tree has only two levels, so each compaction copies all of level 1 again. This B-tree's pages hold only 3 keys, so rewriting a page costs little, but the tree grows several levels deep and each read follows a long path. A real B-tree page holds hundreds of keys and is rewritten whole for every write, and a real read stays 3 or 4 pages deep. So a real LSM-tree often writes less than a B-tree. Compaction still costs more as the data grows, which is one reason benchmarks of the two give mixed results.`,
+                ja: `キーが${keys}個だと、書き込みと読み取りの棒は、8個や16個のときと逆になります。理由は、このデモが小さいことです。このLSMツリーはレベルが2つしかないので、コンパクションのたびにレベル1の全部をもう一度コピーします。このB-treeのページにはキーが3つしか入らないので、ページを書きなおすコストは小さいのですが、木が何段も深くなり、読み取りは長い道をたどります。本物のB-treeのページには数百のキーが入り、書き込みのたびにページ全体を書きなおします。読み取りは3〜4ページの深さですみます。だから本物のLSMツリーは、B-treeより書く量が少ないことがよくあります。それでもデータが増えるとコンパクションのコストは大きくなるので、2つを比べたベンチマークの結果はまちまちになります。`,
               },
         )}
-        {lsmReadsLess &&
-          t({
-            en: " The read bars favor the LSM-tree here only because this B-tree's pages hold 3 keys, so it grows several levels deep, while this LSM-tree has just two levels. A real B-tree page holds hundreds of keys, so a read stays 3 or 4 pages deep, and its top pages sit in memory.",
-            ja: "ここで読み取りの棒がLSMツリーに有利なのは、このB-treeのページにキーが3つしか入らず何段も深くなるのに、このLSMツリーはレベルが2つしかないからです。本物のB-treeのページには数百のキーが入るので、読み取りは3〜4ページの深さですみ、上のほうのページはメモリにあります。",
-          })}
       </p>
       <p className="st-note">
         <T
