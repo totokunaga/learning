@@ -73,7 +73,7 @@ export default function TransactionsLesson() {
               <strong>原子性</strong>
               （Atomicity）は、途中で失敗したトランザクションが何も残さないことです。『データ指向アプリケーションデザイン』の著者マーティン・クレップマンは、「アボート可能性」と呼ぶほうがよかったと書いています。
               <strong>一貫性</strong>
-              （Consistency）は、データがアプリのルールを守り続けることです。このようなルールを不変条件と呼びます。たとえば「上の2つの口座の合計は、いつも1,000ドル」というルールです。そのルールを知っているのはアプリだけなので、この文字は本当はアプリの仕事です。
+              （Consistency）は、データがアプリのルールを守り続けることです。このようなルールを不変条件と呼びます。たとえば「上の2つの口座の合計は、いつも1,000ドル」というルールです。そのルールを知っているのはアプリだけなので、Cが表す保証は、本当はアプリの仕事です。
               <strong>分離性</strong>（Isolation）は、同時に動くトランザクションどうしが邪魔し合わないことです。
               <strong>永続性</strong>
               （Durability）は、コミットした書き込みがクラッシュしても残ることです。データベースは、先にディスクへ保存するか、「レプリケーション」のレッスンのように別のマシンへコピーしてから、コミットを伝えます。
@@ -413,13 +413,13 @@ export default function TransactionsLesson() {
               en: (
                 <>
                   Committed transactions per second, the throughput of the Reliable, scalable, maintainable lesson.{" "}
-                  <code>pgbench</code> prints it as tps.
+                  <code>pgbench</code> prints it as tps, short for transactions per second.
                 </>
               ),
               ja: (
                 <>
                   1秒あたりにコミットされたトランザクションの数で、「信頼性・スケーラビリティ・保守性」のレッスンのスループットです。
-                  <code>pgbench</code>はtpsとして表示します。
+                  <code>pgbench</code>はtps（transactions per second、1秒あたりのトランザクション数）として表示します。
                 </>
               ),
             },

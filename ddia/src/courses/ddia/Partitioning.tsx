@@ -169,7 +169,7 @@ export default function PartitioningLesson() {
           ja={
             <>
               1つめの方法は<strong>キー範囲によるパーティショニング</strong>
-              で、紙の百科事典の巻の分け方と同じです。それぞれのパーティションが連続したキーの範囲を受け持つので、境目さえ知っていれば、どのパーティションに聞けばよいかわかります。パーティションの中ではキーが並べた順に入っているので、「mからrまでのユーザー全員」のような範囲読み取りは、少しのパーティションですみます。その文字で始まるキーが多い文字と、少ない文字があるので、境目はアルファベットで均等にではなく、データに合わせて決めます。Bigtable、HBase、それにMongoDBの範囲シャーディングが、この方法を使っています。
+              で、紙の百科事典の巻の分け方と同じです。それぞれのパーティションが連続したキーの範囲を受け持つので、境目さえ知っていれば、どのパーティションに聞けばよいかわかります。パーティションの中ではキーが並べた順に入っているので、「mからrまでのユーザー全員」のような範囲読み取りは、少しのパーティションですみます。キーの頭文字には、多いものと少ないものがあるので、境目はアルファベットで均等にではなく、データに合わせて決めます。Bigtable、HBase、それにMongoDBの範囲シャーディングが、この方法を使っています。
             </>
           }
         />
@@ -297,7 +297,7 @@ export default function PartitioningLesson() {
           }
           ja={
             <>
-              よく使われる解決策は、最初からノードよりずっと多いパーティションを作っておくことです。たとえば10台のノードに1,000個のパーティションを作り、1台に約100個ずつ置きます。キーがどのパーティションに入るかは、ずっと変わりません。ノードが加わると、新しいノードはほかのノードからパーティションを丸ごと少しずつもらい、また均等になったところで止めます。動くのは、そのパーティションだけです。Riak、Elasticsearch、Couchbase、Voldemortがこの方式です。キー範囲で分けるデータベースは、かわりに、データが増えるたびにパーティションを作ることが多いです。HBaseは、パーティションが10
+              よく使われる解決策は、最初からノードよりずっと多いパーティションを作っておくことです。たとえば10台のノードに1,000個のパーティションを作り、1台に約100個ずつ置きます。キーがどのパーティションに入るかは、ずっと変わりません。ノードが加わると、新しいノードはほかのノードからパーティションをいくつか丸ごともらい、また均等になったところで止めます。動くのは、そのパーティションだけです。Riak、Elasticsearch、Couchbase、Voldemortがこの方式です。キー範囲で分けるデータベースは、かわりに、データが増えるたびにパーティションを作ることが多いです。HBaseは、パーティションが10
               GBを超えると2つに分けます。
             </>
           }
@@ -385,8 +385,8 @@ export default function PartitioningLesson() {
               ja: "ノードを足したり外したりしたあと、別のノードへ移ったキーの数 ÷ キー全体の数。N台からN + 1台にするとき、最小は新しいノードの取り分の 1 / (N + 1) です。hash mod N では、キーのおよそ N / (N + 1) が動きます。",
             },
             example: {
-              en: "From 10 to 11 nodes, hash mod N moves about 10 of every 11 keys (91%), and fixed partitions move about 1 in 11 (9%). In 2023 Notion moved all 480 shards from 32 machines onto 96 new, smaller ones, 5 per machine. Had it kept the 32 old machines, moving 2 of every 3 shards would have been the least possible (Notion engineering blog, July 2023).",
-              ja: "10台から11台にすると、hash mod N ではキーの約11個に10個（91%）が動き、パーティション数を固定した方式では約11個に1個（9%）です。Notionは2023年に、480のシャードすべてを32台のマシンから、新しく用意した小さめのマシン96台へ、1台に5つずつ移しました。もし古い32台を使い続けていたら、動かす必要があったのは最小でシャードの3つに2つでした（Notionのエンジニアリングブログ、2023年7月）。",
+              en: "From 10 to 11 nodes, hash mod N moves about 10 of every 11 keys (91%), and fixed partitions move about 1 in 11 (9%). In 2023 Notion moved all 480 shards from 32 machines onto 96 new, smaller ones, 5 per machine. If Notion had kept its 32 old machines and added 64 new ones, at least 2 of every 3 shards would still have had to move, because the new machines' fair share is 64 of 96 (Notion engineering blog, July 2023).",
+              ja: "10台から11台にすると、hash mod N ではキーの約11個に10個（91%）が動き、パーティション数を固定した方式では約11個に1個（9%）です。Notionは2023年に、480のシャードすべてを32台のマシンから、新しく用意した小さめのマシン96台へ、1台に5つずつ移しました。もし古い32台を残して新しいマシンを64台足していたとしても、96台のうち64台分が新しいマシンの取り分なので、少なくともシャードの3つに2つは動かす必要がありました（Notionのエンジニアリングブログ、2023年7月）。",
             },
           },
           {
@@ -499,8 +499,8 @@ export default function PartitioningLesson() {
               <strong>Discord, 2017 to 2023.</strong> Discord picks each message's partition by a key made of two parts,
               the channel and a bucket. A bucket is a fixed window of about 10 days. Inside a partition, messages are sorted by ID, which grows with
               time, so loading a channel's recent history reads one partition. This is a compound key. One part of the key
-              picks the partition, and the rest sets the order inside it. Busy channels on large servers still became hot
-              partitions. By early 2022 the cluster had grown to 177 Cassandra nodes. Discord moved the messages to 72
+              picks the partition, and the rest sets the order inside it. Busy channels in large Discord communities, which Discord calls servers, still
+              became hot partitions. By early 2022 the cluster had grown to 177 Cassandra nodes. Discord moved the messages to 72
               nodes of ScyllaDB, a database compatible with Cassandra, in May 2022 and put a service in front that merges identical requests for the same rows into
               one query. Reading old messages went from a p99 between 40 and 125 ms to 15 ms.
             </>
@@ -508,7 +508,7 @@ export default function PartitioningLesson() {
           ja={
             <>
               <strong>Discord（2017〜2023年）。</strong>
-              Discordは、チャンネルとバケットの2つを組み合わせたキーで、メッセージのパーティションを決めています。バケットは約10日間という決まった期間です。パーティションの中では、時間とともに大きくなるIDの順にメッセージが並ぶので、あるチャンネルの最近の履歴は1つのパーティションを読むだけで取れます。これが複合キーです。キーの一部がパーティションを決め、残りがその中の順番を決めます。それでも、大きなサーバーのにぎやかなチャンネルはホットなパーティションになりました。2022年のはじめには、クラスタはCassandraのノード177台にまで増えていました。Discordは2022年5月に、Cassandra互換のデータベースScyllaDBのノード72台へメッセージを移し、同じ行への同じリクエストを1回の問い合わせにまとめるサービスを手前に置きました。古いメッセージを読むときのp99は、40〜125
+              Discordは、チャンネルとバケットの2つを組み合わせたキーで、メッセージのパーティションを決めています。バケットは約10日間という決まった期間です。パーティションの中では、時間とともに大きくなるIDの順にメッセージが並ぶので、あるチャンネルの最近の履歴は1つのパーティションを読むだけで取れます。これが複合キーです。キーの一部がパーティションを決め、残りがその中の順番を決めます。それでも、大きなコミュニティ（Discordでは「サーバー」と呼びます）のにぎやかなチャンネルは、ホットなパーティションになりました。2022年のはじめには、クラスタはCassandraのノード177台にまで増えていました。Discordは2022年5月に、Cassandra互換のデータベースScyllaDBのノード72台へメッセージを移し、同じ行への同じリクエストを1回の問い合わせにまとめるサービスを手前に置きました。古いメッセージを読むときのp99は、40〜125
               msから15 msになりました。
             </>
           }

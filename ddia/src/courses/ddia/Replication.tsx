@@ -355,8 +355,8 @@ export default function ReplicationLesson() {
         <T
           en={
             <>
-              <strong>GitHub, 11 September 2012.</strong> GitHub's MySQL setup promoted a follower to leader,
-              although its operations team already knew that follower was out of date. MySQL gives each new row the
+              <strong>GitHub, 11 September 2012.</strong> GitHub's automatic failover promoted a MySQL follower to leader,
+              but that follower was out of date. MySQL gives each new row the
               next number from a counter as its ID. The new leader's counter was behind, so it gave new rows IDs that
               the old leader had already used. GitHub also kept data in Redis, a second database, under those IDs, so
               that data now pointed at the wrong rows. For seven minutes, 16 private repositories were visible to
@@ -367,7 +367,7 @@ export default function ReplicationLesson() {
           ja={
             <>
               <strong>GitHub、2012年9月11日。</strong>
-              GitHubのMySQLは、あるフォロワーをリーダーに昇格させました。運用チームは、そのフォロワーが遅れていることをすでに知っていました。MySQLは、新しい行にカウンターの次の番号をIDとしてつけます。新しいリーダーのカウンターは遅れていたので、古いリーダーがすでに使ったIDを、新しい行にもう一度つけてしまいました。GitHubは、もう1つのデータベースRedisにも、このIDを使ってデータを置いていました。そのデータが、ちがう行を指すようになったのです。7分間、16個の非公開リポジトリが、共同作業者ではない人から見える状態になりました。IDが重なったのは、フェイルオーバーが遅れたフォロワーを選んだからです。
+              GitHubの自動フェイルオーバーが、MySQLのあるフォロワーをリーダーに昇格させました。ところが、そのフォロワーは遅れていました。MySQLは、新しい行にカウンターの次の番号をIDとしてつけます。新しいリーダーのカウンターは遅れていたので、古いリーダーがすでに使ったIDを、新しい行にもう一度つけてしまいました。GitHubは、もう1つのデータベースRedisにも、このIDを使ってデータを置いていました。そのデータが、ちがう行を指すようになったのです。7分間、16個の非公開リポジトリが、共同作業者ではない人から見える状態になりました。IDが重なったのは、フェイルオーバーが遅れたフォロワーを選んだからです。
             </>
           }
         />

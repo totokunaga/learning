@@ -177,8 +177,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "Each user read, changed and wrote the value, and the second write overwrote the first. One increment was lost. An atomic operation such as UPDATE counters SET value = value + 1 prevents it, and so do a lock on the row or serializable isolation.",
-        ja: "2人とも「読む、変える、書く」を行い、2つめの書き込みが1つめを上書きしました。1回分の足し算が消えています。「value = value + 1」を1つの命令で行う原子的な操作を使うと防げます。行のロックや、直列化可能（シリアライザブル）な分離レベルでも防げます。",
+        en: "Each user read, changed and wrote the value, and the second write overwrote the first. One increment was lost. A lock on the row or serializable isolation prevents it. So does an atomic operation such as UPDATE counters SET value = value + 1, which reads and writes in one step.",
+        ja: "2人とも「読む、変える、書く」を行い、2つ目の書き込みが1つ目を上書きしました。1回分の足し算が消えています。行のロックや、直列化可能（シリアライザブル）な分離レベルを使うと防げます。読んで書くまでを1つの命令で行う「value = value + 1」のような原子的な操作でも防げます。",
       },
     },
   },

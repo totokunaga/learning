@@ -253,7 +253,7 @@ export default function FaultsLesson() {
               that lies, by sending false or corrupted messages, has a <b>Byzantine fault</b>. Most algorithms that
               survive liars need more than two-thirds of the nodes to work correctly, so 4 nodes can survive 1 liar.
               Flight control computers need this, because radiation can corrupt their memory. So do blockchains such as
-              Bitcoin. A blockchain is a record of payments that many strangers keep copies of, and nobody trusts anybody. A data center where one company runs every node usually doesn't.
+              Bitcoin. A blockchain is a record of payments that many strangers keep copies of, and nobody trusts anybody. A data center where one company runs every node usually doesn't need this protection.
             </>
           }
           ja={
@@ -351,7 +351,7 @@ export default function FaultsLesson() {
           <p>
             <T
               en="A leap second made time run backward on Cloudflare's servers. A leap second is an extra second added to UTC to keep it in step with the Earth's rotation, so the last minute of 2016 had 61 seconds. Cloudflare's DNS (Domain Name System) servers, which turn names like example.com into addresses, timed other servers' answers with time.Now() from the Go programming language, a reading of the time-of-day clock. When the clock stepped back for the leap second, one duration came out negative, and the code that picks a server at random failed on the negative number. At the peak, about 0.2% of the DNS queries to Cloudflare were affected, until a fix reached every server at 06:45 UTC."
-              ja="うるう秒のせいで、Cloudflareのサーバーでは時間が逆に流れました。うるう秒は、UTCを地球の自転に合わせるために足される1秒です。そのため2016年の最後の1分は61秒ありました。CloudflareのDNSサーバーは、example.comのような名前をアドレスに変えるサーバーです。DNSは「ドメインネームシステム」の略です。このDNSサーバーは、ほかのサーバーが答えるまでの時間を、プログラミング言語Goのtime.Now()で測っていました。これは時刻時計の読みです。うるう秒で時計が1秒戻ったとき、ある所要時間がマイナスになり、サーバーをくじで選ぶコードがそのマイナスの数で失敗しました。いちばん多いときで、CloudflareへのDNS問い合わせの約0.2%が影響を受け、06:45 UTCに修正が全サーバーに行きわたるまで続きました。"
+              ja="うるう秒のせいで、Cloudflareのサーバーでは時間が逆に流れました。うるう秒は、UTCを地球の自転に合わせるために足される1秒です。そのため2016年の最後の1分は61秒ありました。CloudflareのDNSサーバーは、example.comのような名前をアドレスに変えるサーバーです。DNSは「ドメインネームシステム」の略です。このDNSサーバーは、ほかのサーバーが答えるまでの時間を、プログラミング言語Goのtime.Now()で測っていました。これは時刻時計の読みです。うるう秒で時計が1秒戻ったとき、ある所要時間がマイナスになり、サーバーをランダムに選ぶコードがそのマイナスの数で失敗しました。いちばん多いときで、CloudflareへのDNS問い合わせの約0.2%が影響を受け、06:45 UTCに修正が全サーバーに行きわたるまで続きました。"
             />
           </p>
           <p className="flt-case-idea">
