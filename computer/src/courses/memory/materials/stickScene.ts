@@ -23,7 +23,7 @@ const TARGET = new THREE.Vector3(STICK_MM.w / 2, 9, -4);
 const VIEW = { fov: 22, distance: 275, azimuth: 0.4, polar: 1.02 };
 const TURN = { azimuth: 0.95, minPolar: 0.9, maxPolar: 1.75 };
 /** While a part is picked, every other part fades: it turns see-through and loses most of its color. The picked part keeps its own look. */
-const FADED = { opacity: 0.2, saturation: 0.15 };
+const FADED = { opacity: 0.55, saturation: 0.15 };
 const fadeOf = (id: PartId, picked: PartId | null) => (isFaded(id, picked) ? 1 : 0);
 const EASE_PER_S = 7;
 const CLICK_SLOP_PX = 5;

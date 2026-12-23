@@ -24,7 +24,7 @@
 .materials-labels { pointer-events: none; opacity: 0; transition: opacity .25s; }
 .materials-labels.shown { opacity: 1; transition-delay: .35s; }
 .materials-label { position: absolute; top: 0; left: 0; white-space: nowrap; transition: opacity .25s; font-size: .8rem; font-weight: 700; line-height: 1.4; padding: 1px 8px; border-radius: 99px; color: var(--text); background: color-mix(in srgb, var(--panel) 80%, transparent); border: 1px solid var(--line); }
-.materials-label.dim { opacity: .35; }
+.materials-label.dim { opacity: .5; }
 .materials-stick-note { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
 @media (max-width: 560px) { .materials-label { font-size: .7rem; padding: 0 6px; } }
 @media (prefers-reduced-motion: reduce) { .materials-labels.shown { transition-delay: 0s; } }
