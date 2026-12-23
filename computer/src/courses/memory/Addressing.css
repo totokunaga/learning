@@ -1,6 +1,3 @@
-.addressing-cell { cursor: pointer; }
-.addressing-cell:hover rect { stroke: var(--text); }
-
 .addressing-bits { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin-top: 14px; }
 .addressing-field { border: 1px solid; border-radius: 12px; padding: 6px 8px 8px; }
 .addressing-field-name { font-size: .8rem; font-weight: 700; margin-bottom: 4px; }
@@ -22,6 +19,7 @@
 .addressing-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .addressing-legend strong { color: var(--text); font-weight: 700; }
 
-.addressing-banks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
-.addressing-bank-svg { flex: 1 1 320px; max-width: 400px; min-width: 0; }
+.addressing-3d-bank { color: var(--warn); }
+.addressing-3d-row { color: var(--accent); }
+.addressing-3d-col { color: var(--accent-2); }
 :lang(ja) .addressing-status { word-break: auto-phrase; }

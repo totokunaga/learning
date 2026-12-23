@@ -124,8 +124,8 @@ export default function PagesLesson() {
       <Stage
         title={{ en: "From one cell to one package", ja: "1つのセルから1つのパッケージまで" }}
         hint={{
-          en: "Zoom out one step at a time. Notice how much bigger a block is than a page.",
-          ja: "1段階ずつズームアウトしてみましょう。ブロックがページよりどれだけ大きいかに注目しましょう。",
+          en: "Zoom out one step at a time. Notice how much bigger a block is than a page. The 3D drawing is schematic and not to scale: a real chip has far more cells, layers, and blocks.",
+          ja: "1段階ずつズームアウトしてみましょう。ブロックがページよりどれだけ大きいかに注目しましょう。3Dの図は模式図で、実際の縮尺ではありません。本物のチップには、もっとずっと多くのセル・層・ブロックがあります。",
         }}
       >
         <SizeLadder />

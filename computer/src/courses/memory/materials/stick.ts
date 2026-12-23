@@ -77,33 +77,19 @@ export function fingerXs(strip: Box3): number[] {
   );
 }
 
-/** A box in the flat zoom pictures, in ZOOM_VIEW units. */
-export type Box = { x: number; y: number; w: number; h: number };
-
-export function contains(outer: Box, inner: Box): boolean {
-  return inner.x >= outer.x && inner.y >= outer.y && inner.x + inner.w <= outer.x + outer.w && inner.y + inner.h <= outer.y + outer.h;
-}
-
 export type ZoomLevelId = "stick" | "chip" | "die" | "array" | "cell";
 
 /** A real size and how sure the number is: "about 1 cm", "under 50 nm". */
 export type Size = { nm: number; bound: "about" | "under" };
 
-export type ZoomLevel = {
-  id: ZoomLevelId;
-  size: Size;
-  /** The spot the next level zooms into, in ZOOM_VIEW units. The last level has none. */
-  focus: Box | null;
-};
-
-export const ZOOM_VIEW = { w: 640, h: 300 } as const;
+export type ZoomLevel = { id: ZoomLevelId; size: Size };
 
 export const ZOOM_LEVELS: readonly ZoomLevel[] = [
-  { id: "stick", size: { nm: 133_000_000, bound: "about" }, focus: { x: 212, y: 128, w: 44, h: 50 } },
-  { id: "chip", size: { nm: 10_000_000, bound: "about" }, focus: { x: 214, y: 92, w: 212, h: 116 } },
-  { id: "die", size: { nm: 10_000_000, bound: "about" }, focus: { x: 152, y: 100, w: 34, h: 26 } },
-  { id: "array", size: { nm: 1_000, bound: "under" }, focus: { x: 290, y: 128, w: 56, h: 44 } },
-  { id: "cell", size: { nm: 100, bound: "under" }, focus: null },
+  { id: "stick", size: { nm: 133_000_000, bound: "about" } },
+  { id: "chip", size: { nm: 10_000_000, bound: "about" } },
+  { id: "die", size: { nm: 10_000_000, bound: "about" } },
+  { id: "array", size: { nm: 1_000, bound: "under" } },
+  { id: "cell", size: { nm: 100, bound: "under" } },
 ];
 
 /** Picks the unit a ruler would use: "133 mm", "1 cm", "1 µm", "50 nm". */

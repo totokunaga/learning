@@ -55,6 +55,10 @@ export function rowBits(bank: number, row: number): readonly Bit[] {
 
 export type CellRead = { at: CellAddress; rowBuffer: readonly Bit[]; bit: Bit };
 
+/** The steps of one read, in order: pick an address, choose the bank, open the row, copy it to the row buffer, pick the column, and send the bit out. */
+export const READ_STEPS = ["pick", "bank", "row", "copy", "column", "done"] as const;
+export type ReadStep = (typeof READ_STEPS)[number];
+
 /** Opening the row copies all of its bits into the row buffer. The column then picks one of them. */
 export function readCell(address: number): CellRead {
   const at = splitAddress(address);

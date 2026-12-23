@@ -1,6 +1,9 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+import { Scene3D } from "../../../components/Scene3D";
+import type { View } from "../../../components/sceneModel";
 import { T, useT, type Bi } from "../../../i18n";
+import { buildLadder, type LadderLabel } from "./ladderScene";
 
 const KB = 1024;
 const MB = KB * 1024;
@@ -65,13 +68,41 @@ const LOG_MIN = Math.log10(0.1);
 const LOG_MAX = Math.log10(RUNGS.at(-1)!.bytes);
 const widthOf = (bytes: number) => `${((Math.log10(bytes) - LOG_MIN) / (LOG_MAX - LOG_MIN)) * 100}%`;
 
+/**
+ * What each picture names: the newest rung, and the rung below it, marked inside it.
+ * In TLC every cell holds 3 bits, one for each of the 3 pages that share its word line.
+ */
+const LABELS: Record<LadderLabel, Bi> = {
+  pageSelf: { en: "Page: one bit from each cell on this word line", ja: "ページ：このワード線のセル1つにつき1ビット" },
+  pageChild: { en: "Cell: 3 bits", ja: "セル：3ビット" },
+  blockSelf: { en: "Block", ja: "ブロック" },
+  blockChild: { en: "One word line: 3 pages in TLC", ja: "ワード線1本：TLCでは3ページ" },
+  planeSelf: { en: "Plane", ja: "プレーン" },
+  planeChild: { en: "Block", ja: "ブロック" },
+  dieSelf: { en: "Die", ja: "ダイ" },
+  dieChild: { en: "Plane", ja: "プレーン" },
+  packageSelf: { en: "Package", ja: "パッケージ" },
+  packageChild: { en: "Die", ja: "ダイ" },
+};
+
+const VIEW: View = { azimuth: 28, elevation: 30 };
+
 export function SizeLadder() {
   const t = useT();
   const [shown, setShown] = useState(2);
   const more = shown < RUNGS.length;
 
+  const newest = RUNGS[shown - 1]!;
+
   return (
     <>
+      <Scene3D
+        build={buildLadder}
+        state={{ rung: shown - 1 }}
+        view={VIEW}
+        title={{ en: `3D drawing of one ${newest.name.en.toLowerCase()} of a flash chip`, ja: `フラッシュのチップの${newest.name.ja}1つの3D図` }}
+        labels={Object.fromEntries(Object.entries(LABELS).map(([id, text]) => [id, t(text)]))}
+      />
       <ol className="pg-ladder" data-testid="pg-ladder">
         {RUNGS.slice(0, shown).map((r, i) => (
           <motion.li key={i} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>

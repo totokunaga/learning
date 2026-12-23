@@ -5,8 +5,6 @@ import {
   PART_IDS,
   STICK_MM,
   ZOOM_LEVELS,
-  ZOOM_VIEW,
-  contains,
   fingerXs,
   formatNm,
   isFaded,
@@ -102,12 +100,6 @@ describe("zooming in", () => {
 
   it("never gets bigger on the way down", () => {
     ZOOM_LEVELS.slice(1).forEach((level, i) => expect(level.size.nm).toBeLessThanOrEqual(ZOOM_LEVELS[i]!.size.nm));
-  });
-
-  it("marks a spot to zoom into on every level but the last, inside the picture", () => {
-    const view = { x: 0, y: 0, w: ZOOM_VIEW.w, h: ZOOM_VIEW.h };
-    ZOOM_LEVELS.slice(0, -1).forEach((level) => expect(level.focus && contains(view, level.focus), level.id).toBe(true));
-    expect(ZOOM_LEVELS.at(-1)!.focus).toBeNull();
   });
 
   it("writes each size the way a ruler would", () => {

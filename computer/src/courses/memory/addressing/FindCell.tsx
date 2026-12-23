@@ -1,23 +1,10 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { Scene3D } from "../../../components/Scene3D";
+import type { View } from "../../../components/sceneModel";
 import { BitSwitch, Stage, useTicker } from "../../../components/ui";
-import { useT, type Bi } from "../../../i18n";
-import {
-  BANKS,
-  COLS,
-  FIELDS,
-  ROWS,
-  addressBits,
-  flipBit,
-  joinAddress,
-  readCell,
-  storedBit,
-  type CellRead,
-  type Field,
-} from "./logic";
-
-const PHASES = ["pick", "bank", "row", "copy", "column", "done"] as const;
-type Phase = (typeof PHASES)[number];
+import { T, useT, type Bi } from "../../../i18n";
+import { buildFindCell } from "./findCellScene";
+import { COLS, FIELDS, READ_STEPS, addressBits, flipBit, readCell, type CellRead, type Field, type ReadStep } from "./logic";
 
 export const FIELD_NAME: Readonly<Record<Field, Bi>> = {
   bank: { en: "Bank", ja: "バンク" },
@@ -30,7 +17,7 @@ export const FIELD_COLOR: Readonly<Record<Field, string>> = {
   col: "var(--accent-2)",
 };
 
-const CAPTION: Readonly<Record<Phase, (r: CellRead, bits: string) => Bi>> = {
+const CAPTION: Readonly<Record<ReadStep, (r: CellRead, bits: string) => Bi>> = {
   pick: (_, bits) => ({
     en: `In binary this address is ${bits}. The first bit picks the bank, the next 3 pick the row, and the last 3 pick the column. Press Read.`,
     ja: `このアドレスは2進数で ${bits} です。最初の1ビットがバンクを、次の3ビットが行を、最後の3ビットが列を選びます。「読み出す」を押しましょう。`,
@@ -57,241 +44,26 @@ const CAPTION: Readonly<Record<Phase, (r: CellRead, bits: string) => Bi>> = {
   }),
 };
 
-const CELL_W = 22;
-const CELL_H = 20;
-const PITCH_X = 26;
-const PITCH_Y = 24;
-const LABEL_W = 100;
-const DECODER_W = 24;
-const GRID_W = COLS * PITCH_X - (PITCH_X - CELL_W);
-const BANK_W = DECODER_W + 8 + GRID_W;
-const cellX = (c: number) => LABEL_W + DECODER_W + 8 + c * PITCH_X;
-const GRID_Y = 48;
-const cellY = (r: number) => GRID_Y + r * PITCH_Y;
-const GRID_BOTTOM = cellY(ROWS) - (PITCH_Y - CELL_H);
-const BUFFER_Y = 254;
-const OUT_Y = 322;
-const WIDTH = LABEL_W + BANK_W + 10;
-const HEIGHT = 344;
-
-const charge = (bit: 0 | 1) =>
-  bit ? "color-mix(in srgb, var(--electron) 45%, var(--panel))" : "color-mix(in srgb, var(--off) 70%, var(--panel))";
-
-type BankProps = { bank: number; read: CellRead; address: number; step: number; onPick: (address: number) => void };
-
-function BankSvg({ bank, read, address, step, onPick }: BankProps) {
-  const t = useT();
-  const reached = (p: Phase) => step >= PHASES.indexOf(p);
-  const { at } = read;
-  const chosen = bank === at.bank;
-  const active = (p: Phase) => chosen && reached(p);
-  const colCenter = cellX(at.col) + CELL_W / 2;
-  const label = (y: number, text: Bi) => (
-    <text x={LABEL_W - 10} y={y} textAnchor="end" fontSize={13} style={{ fill: "var(--muted)" }}>
-      {t(text)}
-    </text>
-  );
-
-  return (
-    <svg
-      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      className="addressing-bank-svg"
-      role="img"
-      aria-label={t({
-        en: `Bank ${bank}: ${ROWS} rows of ${COLS} cells, a row decoder, and a row buffer.${chosen ? ` Reading row ${at.row}, column ${at.col}.` : ""}`,
-        ja: `バンク${bank}：${COLS}個のセルが${ROWS}行、行デコーダ、行バッファ。${chosen ? `行${at.row}、列${at.col}を読み出し中。` : ""}`,
-      })}
-    >
-      <motion.g animate={{ opacity: reached("bank") && !chosen ? 0.3 : 1 }} transition={{ duration: 0.4 }}>
-        {label(GRID_Y + 14, { en: "row decoder", ja: "行デコーダ" })}
-        {label(BUFFER_Y + 16, { en: "row buffer", ja: "行バッファ" })}
-        {label(BUFFER_Y + 46, { en: "column select", ja: "列の選択" })}
-        {label(OUT_Y + 5, { en: "bit out", ja: "出力ビット" })}
-        <text
-          x={LABEL_W + BANK_W / 2}
-          y={18}
-          textAnchor="middle"
-          fontSize={15}
-          fontWeight={800}
-          style={{ fill: active("bank") ? FIELD_COLOR.bank : "var(--text)" }}
-        >
-          {t({ en: `Bank ${bank}`, ja: `バンク${bank}` })}
-        </text>
-        <rect
-          x={LABEL_W - 6}
-          y={26}
-          width={BANK_W + 12}
-          height={GRID_BOTTOM - 20}
-          rx={10}
-          strokeWidth={active("bank") ? 2.5 : 1}
-          style={{ fill: "none", stroke: active("bank") ? FIELD_COLOR.bank : "var(--line)" }}
-        />
-        {Array.from({ length: COLS }, (_, c) => (
-          <text key={c} x={cellX(c) + CELL_W / 2} y={41} textAnchor="middle" fontSize={10} style={{ fill: "var(--muted)" }}>
-            {c}
-          </text>
-        ))}
-        <rect
-          x={LABEL_W}
-          y={GRID_Y - 2}
-          width={DECODER_W}
-          height={GRID_BOTTOM - GRID_Y + 4}
-          rx={5}
-          style={{ fill: "var(--panel-2)", stroke: "var(--line)" }}
-        />
-        {Array.from({ length: ROWS }, (_, r) => {
-          const lit = r === at.row && active("row");
-          return (
-            <g key={r}>
-              <rect x={LABEL_W + 2} y={cellY(r)} width={DECODER_W - 4} height={CELL_H} rx={4} style={{ fill: lit ? FIELD_COLOR.row : "transparent" }} />
-              <text
-                x={LABEL_W + DECODER_W / 2}
-                y={cellY(r) + 14}
-                textAnchor="middle"
-                fontSize={11}
-                fontWeight={lit ? 800 : 400}
-                style={{ fill: lit ? "var(--bg)" : "var(--muted)", fontFamily: "var(--mono)" }}
-              >
-                {r}
-              </text>
-              {lit && (
-                <g style={{ stroke: FIELD_COLOR.row }}>
-                  <motion.line
-                    x1={LABEL_W + DECODER_W}
-                    x2={cellX(COLS - 1) + CELL_W + 2}
-                    y1={cellY(r) + CELL_H / 2}
-                    y2={cellY(r) + CELL_H / 2}
-                    strokeWidth={3}
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 0.5 }}
-                  />
-                </g>
-              )}
-              {Array.from({ length: COLS }, (_, c) => {
-                const bit = storedBit({ bank, row: r, col: c });
-                const target = chosen && r === at.row && c === at.col;
-                const inRow = r === at.row && active("row");
-                return (
-                  <g key={c} className="addressing-cell" onClick={() => onPick(joinAddress({ bank, row: r, col: c }))}>
-                    <rect
-                      x={cellX(c)}
-                      y={cellY(r)}
-                      width={CELL_W}
-                      height={CELL_H}
-                      rx={4}
-                      strokeWidth={target ? 2.5 : inRow ? 2 : 1}
-                      strokeDasharray={target && !reached("column") ? "4 3" : undefined}
-                      style={{ fill: charge(bit), stroke: target ? FIELD_COLOR.col : inRow ? FIELD_COLOR.row : "var(--line)" }}
-                    />
-                    <text
-                      x={cellX(c) + CELL_W / 2}
-                      y={cellY(r) + 14}
-                      textAnchor="middle"
-                      fontSize={11}
-                      style={{ fill: bit ? "var(--text)" : "var(--muted)", fontFamily: "var(--mono)" }}
-                    >
-                      {bit}
-                    </text>
-                  </g>
-                );
-              })}
-            </g>
-          );
-        })}
-        {read.rowBuffer.map((bit, c) => {
-          const filled = active("copy");
-          const picked = c === at.col && active("column");
-          return (
-            <motion.g key={c} animate={{ opacity: active("column") && !picked ? 0.35 : 1 }}>
-              <rect
-                x={cellX(c)}
-                y={BUFFER_Y}
-                width={CELL_W}
-                height={24}
-                rx={4}
-                strokeWidth={picked ? 2.5 : 1}
-                strokeDasharray={filled ? undefined : "3 3"}
-                style={{ fill: filled ? charge(bit) : "transparent", stroke: picked ? FIELD_COLOR.col : "var(--line)" }}
-              />
-              {filled && (
-                <motion.text
-                  x={cellX(c) + CELL_W / 2}
-                  y={BUFFER_Y + 17}
-                  textAnchor="middle"
-                  fontSize={13}
-                  fontWeight={700}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.6 }}
-                  style={{ fontFamily: "var(--mono)" }}
-                >
-                  <tspan style={{ fill: "var(--text)" }}>{bit}</tspan>
-                </motion.text>
-              )}
-            </motion.g>
-          );
-        })}
-      </motion.g>
-
-      {chosen && PHASES[step] === "copy" && (
-        <g style={{ fill: "color-mix(in srgb, var(--electron) 60%, transparent)" }}>
-          {read.rowBuffer.map((_, c) => (
-            <motion.rect
-              key={`${address}-${c}`}
-              x={cellX(c) + 4}
-              y={cellY(at.row) + 4}
-              width={CELL_W - 8}
-              height={CELL_H - 8}
-              rx={3}
-              initial={{ y: 0, opacity: 1 }}
-              animate={{ y: BUFFER_Y - cellY(at.row) + 2, opacity: 0.2 }}
-              transition={{ duration: 0.6, delay: c * 0.03, ease: "easeIn" }}
-            />
-          ))}
-        </g>
-      )}
-      {active("column") && (
-        <g style={{ stroke: FIELD_COLOR.col, fill: FIELD_COLOR.col }}>
-          <motion.path
-            d={`M${colCenter} ${BUFFER_Y + 26} V${OUT_Y - 18}`}
-            strokeWidth={3}
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 0.4 }}
-          />
-          <path d={`M${colCenter - 6} ${BUFFER_Y + 40} l6 8 l6 -8 z`} strokeWidth={0} />
-        </g>
-      )}
-      {active("done") && (
-        <g style={{ fill: "var(--panel-2)", stroke: FIELD_COLOR.col }}>
-          <motion.circle cx={colCenter} cy={OUT_Y} r={16} strokeWidth={3} initial={{ scale: 0.4 }} animate={{ scale: 1 }} />
-          <text
-            x={colCenter}
-            y={OUT_Y + 6}
-            textAnchor="middle"
-            fontSize={17}
-            fontWeight={800}
-            strokeWidth={0}
-            style={{ fill: "var(--text)", fontFamily: "var(--mono)" }}
-          >
-            {read.bit}
-          </text>
-        </g>
-      )}
-    </svg>
-  );
-}
+const VIEW: View = { azimuth: 0, elevation: 52 };
 
 export function FindCell() {
   const t = useT();
   const [address, setAddress] = useState(0b1_010_011);
   const [step, setStep] = useState(0);
-  const running = step > 0 && step < PHASES.length - 1;
-  useTicker(running, 1100, () => setStep((s) => Math.min(s + 1, PHASES.length - 1)));
+  const running = step > 0 && step < READ_STEPS.length - 1;
+  useTicker(running, 1100, () => setStep((s) => Math.min(s + 1, READ_STEPS.length - 1)));
 
   const read = readCell(address);
+  const { at } = read;
   const bits = addressBits(address);
+  const phase = READ_STEPS[step]!;
+  const bitOut = t({ en: `bit out: ${read.bit}`, ja: `出力ビット：${read.bit}` });
+  const bankName = (bank: number) => (
+    <span className={bank === at.bank && step >= READ_STEPS.indexOf("bank") ? "addressing-3d-bank" : undefined}>
+      {t({ en: `Bank ${bank}`, ja: `バンク${bank}` })}
+    </span>
+  );
+
   const choose = (a: number) => {
     setAddress(a);
     setStep(0);
@@ -301,14 +73,40 @@ export function FindCell() {
     <Stage
       title={{ en: "Find a cell", ja: "セルを探す" }}
       hint={{
-        en: "Flip the address bits or click any cell, then press Read and watch the chip find it.",
-        ja: "アドレスのビットを切り替えるか、好きなセルをクリックしましょう。次に「読み出す」を押して、チップがそのセルを探すようすを見ましょう。",
+        en: "Flip the address bits or click any cell, then press Read and watch the chip find it. Drag to turn the chip. This toy chip is not to scale.",
+        ja: "アドレスのビットを切り替えるか、好きなセルをクリックしましょう。次に「読み出す」を押して、チップがそのセルを探すようすを見ましょう。ドラッグすると向きを変えられます。このおもちゃのチップは、実際の比率ではありません。",
       }}
     >
-      <div className="addressing-banks">
-        {Array.from({ length: BANKS }, (_, b) => (
-          <BankSvg key={b} bank={b} read={read} address={address} step={step} onPick={choose} />
-        ))}
+      <Scene3D
+        build={buildFindCell}
+        state={{ address, step }}
+        view={VIEW}
+        aspect={1.9}
+        title={{
+          en: `3D model of the toy chip: 2 banks of 8 rows of ${COLS} cells, each with a row decoder and a row buffer. Reading bank ${at.bank}, row ${at.row}, column ${at.col}.`,
+          ja: `おもちゃのチップの3Dモデル：${COLS}個のセルが8行並んだバンクが2つ。それぞれに行デコーダと行バッファがあります。バンク${at.bank}、行${at.row}、列${at.col}を読み出し中。`,
+        }}
+        labels={{
+          bank0: bankName(0),
+          bank1: bankName(1),
+          decoder: <T en="row decoder" ja="行デコーダ" />,
+          row: <span className="addressing-3d-row">{t({ en: `row ${at.row}`, ja: `行${at.row}` })}</span>,
+          buffer: <T en="row buffer" ja="行バッファ" />,
+          col: <span className="addressing-3d-col">{t({ en: `column ${at.col}`, ja: `列${at.col}` })}</span>,
+          outLeft: bitOut,
+          outRight: bitOut,
+        }}
+        onPick={(id) => id !== null && choose(Number(id))}
+      />
+      <div className="addressing-legend">
+        <span>
+          <i style={{ background: "var(--electron)" }} />
+          {t({ en: "charge stored = 1", ja: "電荷あり = 1" })}
+        </span>
+        <span>
+          <i style={{ background: "var(--off)" }} />
+          {t({ en: "no charge = 0", ja: "電荷なし = 0" })}
+        </span>
       </div>
 
       <div className="addressing-bits">
@@ -338,7 +136,7 @@ export function FindCell() {
         </button>
       </div>
       <p className="addressing-status" aria-live="polite">
-        {t(CAPTION[PHASES[step]!](read, bits.map((b) => b.bit).join("")))}
+        {t(CAPTION[phase](read, bits.map((b) => b.bit).join("")))}
       </p>
     </Stage>
   );

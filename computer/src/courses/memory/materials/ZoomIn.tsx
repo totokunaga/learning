@@ -1,8 +1,10 @@
-import { useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { useState } from "react";
+import { Scene3D } from "../../../components/Scene3D";
+import type { View } from "../../../components/sceneModel";
 import { Stage } from "../../../components/ui";
 import { T, useT, type Bi } from "../../../i18n";
-import { ZOOM_LEVELS, ZOOM_VIEW, formatNm, type Box, type Size, type ZoomLevelId } from "./stick";
+import { ZOOM_LEVELS, formatNm, type Size, type ZoomLevelId } from "./stick";
+import { buildZoom } from "./zoomScene";
 
 type LevelText = { name: Bi; what: Bi; fact: Bi };
 
@@ -57,296 +59,52 @@ const SIZE_WORD: Record<Size["bound"], Bi<(s: string) => string>> = {
   under: { en: (s) => `under ${s}`, ja: (s) => `${s}未満` },
 };
 
-const W = ZOOM_VIEW.w;
-const H = ZOOM_VIEW.h;
-const FILL = { stick: "#1d6b45", chip: "#1c1c22", die: "#5d6d96", bank: "#8193bf", gold: "#e3b341" } as const;
-
-function Frame({ children }: { children: ReactNode }) {
-  return (
-    <>
-      <rect width={W} height={H} fill="var(--bg)" />
-      {children}
-    </>
-  );
-}
-
-function Tag({ x, y, children, anchor = "start" }: { x: number; y: number; children: ReactNode; anchor?: "start" | "middle" | "end" }) {
-  return (
-    <text x={x} y={y} textAnchor={anchor} fontSize={13} fontWeight={700} fill="var(--muted)">
-      {children}
-    </text>
-  );
-}
-
-const STICK_CHIPS = [124, 170, 216, 262, 342, 388, 434, 480];
-
-function StickLevel() {
-  const fingers = Array.from({ length: 84 }, (_, i) => 112 + i * 5).filter((x) => x + 3 < 281 || x > 291);
-  return (
-    <Frame>
-      <path d="M104 100 H536 V201 H291 V186 H281 V201 H104 Z" fill={FILL.stick} />
-      <g fill={FILL.gold}>
-        {fingers.map((x) => (
-          <rect key={x} x={x} y={185} width={3} height={16} />
-        ))}
-      </g>
-      {STICK_CHIPS.map((x) => (
-        <rect key={x} x={x} y={132} width={36} height={42} rx={2} fill={FILL.chip} stroke="#3a3a46" />
-      ))}
-      <rect x={306} y={142} width={20} height={14} rx={2} fill={FILL.chip} stroke="#3a3a46" />
-      <g stroke="var(--muted)" strokeWidth={1.5}>
-        <path d="M104 78 H536 M104 72 V84 M536 72 V84" />
-      </g>
-      <Tag x={320} y={66} anchor="middle">
-        133 mm
-      </Tag>
-    </Frame>
-  );
-}
-
-function ChipLevel() {
-  const t = useT();
-  return (
-    <Frame>
-      <rect x={170} y={50} width={300} height={200} rx={10} fill={FILL.chip} stroke="#4b4b58" strokeWidth={2} />
-      <rect x={214} y={92} width={212} height={116} rx={3} fill={FILL.die} opacity={0.9} />
-      <g stroke="#9fb0d8" strokeOpacity={0.35}>
-        {[0, 1, 2, 3, 4, 5, 6].map((i) => (
-          <path key={i} d={`M${230 + i * 30} 100 V200`} />
-        ))}
-      </g>
-      <path d="M160 72 H176" stroke="var(--muted)" />
-      <Tag x={154} y={77} anchor="end">
-        {t({ en: "epoxy plastic", ja: "エポキシ樹脂" })}
-      </Tag>
-      <path d="M420 150 H486" stroke="var(--muted)" />
-      <Tag x={492} y={155}>
-        {t({ en: "silicon die", ja: "シリコンのダイ" })}
-      </Tag>
-    </Frame>
-  );
-}
-
-const BANK = { x0: 82, w: 54.25, gap: 6, h: 37, rows: [52, 95, 168, 211] } as const;
-
-function DieLevel() {
-  const t = useT();
-  return (
-    <Frame>
-      <defs>
-        <pattern id="materials-bank-lines" width={4} height={4} patternUnits="userSpaceOnUse">
-          <path d="M0 2 H4" stroke="#5d6d96" strokeWidth={1} />
-        </pattern>
-      </defs>
-      <rect x={70} y={40} width={500} height={220} rx={4} fill={FILL.die} />
-      {BANK.rows.flatMap((y) =>
-        Array.from({ length: 8 }, (_, c) => {
-          const x = BANK.x0 + c * (BANK.w + BANK.gap);
-          return (
-            <g key={`${y}-${c}`}>
-              <rect x={x} y={y} width={BANK.w} height={BANK.h} fill={FILL.bank} />
-              <rect x={x} y={y} width={BANK.w} height={BANK.h} fill="url(#materials-bank-lines)" />
-              <rect x={x} y={y + BANK.h - 5} width={BANK.w} height={5} fill="#4a587d" />
-            </g>
-          );
-        }),
-      )}
-      <rect x={82} y={138} width={476} height={24} fill="#46557c" />
-      <g fill="#c9ced9">
-        {Array.from({ length: 10 }, (_, i) => (
-          <rect key={i} x={92 + i * 12} y={147} width={6} height={6} />
-        ))}
-        {Array.from({ length: 10 }, (_, i) => (
-          <rect key={i} x={430 + i * 12} y={147} width={6} height={6} />
-        ))}
-      </g>
-      <text x={320} y={154} textAnchor="middle" fontSize={11} fontWeight={700} fill="#e6ebff">
-        {t({ en: "control circuits and pads", ja: "制御回路とパッド" })}
-      </text>
-      <Tag x={320} y={28} anchor="middle">
-        {t({ en: "32 banks", ja: "32個のバンク" })}
-      </Tag>
-    </Frame>
-  );
-}
-
-const BIT_XS = Array.from({ length: 8 }, (_, i) => 40 + 64 * i);
-const WORD_YS = Array.from({ length: 5 }, (_, j) => 50 + 50 * j);
-const charged = (i: number, j: number) => (i * 7 + j * 3) % 5 < 3;
-
-function ArrayLevel() {
-  const t = useT();
-  return (
-    <Frame>
-      <g stroke="var(--electron)" strokeWidth={3} strokeOpacity={0.8}>
-        {BIT_XS.map((x) => (
-          <path key={x} d={`M${x} 24 V266`} />
-        ))}
-      </g>
-      <g stroke="var(--accent-2)" strokeWidth={3} strokeOpacity={0.8}>
-        {WORD_YS.map((y) => (
-          <path key={y} d={`M20 ${y} H548`} />
-        ))}
-      </g>
-      {BIT_XS.flatMap((x, i) =>
-        WORD_YS.map((y, j) => (
-          <g key={`${i}-${j}`}>
-            <rect x={x + 4} y={y - 5} width={13} height={10} rx={2} fill="var(--muted)" />
-            <path d={`M${x + 17} ${y} H${x + 21}`} stroke="var(--muted)" strokeWidth={2} />
-            <circle cx={x + 32} cy={y} r={11} fill={charged(i, j) ? "var(--accent)" : "var(--off)"} stroke="var(--bg)" strokeWidth={2} />
-          </g>
-        )),
-      )}
-      <rect x={20} y={268} width={528} height={22} rx={4} fill="var(--line)" />
-      <text x={284} y={283} textAnchor="middle" fontSize={12} fontWeight={700} fill="var(--text)">
-        {t({ en: "sense amplifiers", ja: "センスアンプ" })}
-      </text>
-      <Tag x={556} y={WORD_YS[0]! + 5}>
-        {t({ en: "word line", ja: "ワード線" })}
-      </Tag>
-      <Tag x={BIT_XS[0]! + 6} y={18}>
-        {t({ en: "bit line", ja: "ビット線" })}
-      </Tag>
-    </Frame>
-  );
-}
-
-function CellLevel() {
-  const t = useT();
-  return (
-    <Frame>
-      <path d="M60 70 H600" stroke="var(--accent-2)" strokeWidth={5} />
-      <path d="M150 36 V290" stroke="var(--electron)" strokeWidth={5} />
-      <path d="M225 70 V138" stroke="var(--accent-2)" strokeWidth={4} />
-      <rect x={196} y={138} width={58} height={10} rx={2} fill="var(--accent-2)" />
-      <path d="M150 172 H196 M254 172 H330" stroke="var(--muted)" strokeWidth={4} />
-      <rect x={190} y={156} width={70} height={30} rx={6} fill="var(--line)" stroke="var(--muted)" strokeWidth={2} />
-      <rect x={330} y={96} width={64} height={178} rx={12} fill="var(--off)" stroke="var(--muted)" strokeWidth={2} />
-      <rect x={336} y={130} width={52} height={138} rx={8} fill="var(--accent)" opacity={0.85} />
-      <g fill="var(--bg)" fontSize={18} fontWeight={800} textAnchor="middle">
-        {[160, 200, 240].map((y) => (
-          <text key={y} x={362} y={y}>
-            +
-          </text>
-        ))}
-      </g>
-      <Tag x={66} y={60}>
-        {t({ en: "word line", ja: "ワード線" })}
-      </Tag>
-      <Tag x={160} y={286}>
-        {t({ en: "bit line", ja: "ビット線" })}
-      </Tag>
-      <Tag x={225} y={212} anchor="middle">
-        {t({ en: "transistor", ja: "トランジスタ" })}
-      </Tag>
-      <Tag x={408} y={180}>
-        {t({ en: "capacitor", ja: "コンデンサ" })}
-      </Tag>
-      <Tag x={408} y={198}>
-        {t({ en: "full of charge = 1", ja: "電荷が満タン = 1" })}
-      </Tag>
-    </Frame>
-  );
-}
-
-const DRAWINGS: Record<ZoomLevelId, () => ReactNode> = {
-  stick: StickLevel,
-  chip: ChipLevel,
-  die: DieLevel,
-  array: ArrayLevel,
-  cell: CellLevel,
-};
-
-/** A move between two levels zooms around the spot marked on the bigger one. */
-type Move = { dir: 1 | -1; k: number; ox: number; oy: number };
-
-function moveBetween(from: number, to: number): Move {
-  const outer = ZOOM_LEVELS[Math.min(from, to)]!.focus!;
-  return {
-    dir: to > from ? 1 : -1,
-    k: W / outer.w,
-    ox: (outer.x + outer.w / 2) / W,
-    oy: (outer.y + outer.h / 2) / H,
-  };
-}
-
-const zoomVariants = {
-  enter: (m: Move) => ({ scale: m.dir > 0 ? 1 / m.k : m.k, opacity: 0, originX: m.ox, originY: m.oy }),
-  shown: { scale: 1, opacity: 1 },
-  exit: (m: Move) => ({ scale: m.dir > 0 ? m.k : 1 / m.k, opacity: 0, originX: m.ox, originY: m.oy }),
-};
-
-function FocusMark({ box }: { box: Box }) {
-  return (
-    <motion.rect
-      x={box.x - 4}
-      y={box.y - 4}
-      width={box.w + 8}
-      height={box.h + 8}
-      rx={6}
-      fill="none"
-      stroke="var(--warn)"
-      strokeWidth={2.5}
-      strokeDasharray="5 4"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: [0, 1, 0.5, 1] }}
-      transition={{ delay: 0.5, duration: 1.4 }}
-    />
-  );
-}
+const VIEW: View = { azimuth: 12, elevation: 42, orbit: { azimuth: 40, elevation: [15, 80] } };
 
 export function ZoomIn() {
   const t = useT();
   const [level, setLevel] = useState(0);
-  const [move, setMove] = useState<Move>(() => moveBetween(0, 1));
   const current = ZOOM_LEVELS[level]!;
-  const Drawing = DRAWINGS[current.id];
   const text = LEVEL_TEXT[current.id];
   const last = ZOOM_LEVELS.length - 1;
-
-  const go = (to: number) => {
-    if (to === level || to < 0 || to > last) return;
-    setMove(moveBetween(level, to));
-    setLevel(to);
-  };
+  const go = (to: number) => setLevel(Math.min(last, Math.max(0, to)));
 
   return (
     <Stage
       title={{ en: "Zoom in", ja: "ズームしてみよう" }}
       hint={{
-        en: 'Press "Zoom in" to enlarge the yellow box. Keep zooming until you reach one cell.',
-        ja: "「ズームイン」を押すと、黄色い枠の中が拡大されます。セル1個まで進んでみましょう。",
+        en: 'Press "Zoom in", or click the outlined box, to enlarge what is inside it. Keep zooming until you reach one cell. Drag to turn the model. Only the stick is drawn to scale.',
+        ja: "「ズームイン」を押すか、色のついた枠をクリックすると、枠の中が拡大されます。セル1個まで進んでみましょう。ドラッグすると向きを変えられます。実際の比率で描いているのはスティックだけです。",
       }}
     >
-      <svg
-        viewBox={`0 0 ${W} ${H}`}
-        width={W}
-        role="img"
-        aria-label={t({ en: `Zoom level: ${text.name.en}`, ja: `ズームの段階：${text.name.ja}` })}
-        className="materials-zoom"
-      >
-        <defs>
-          <clipPath id="materials-zoom-clip">
-            <rect width={W} height={H} rx={10} />
-          </clipPath>
-        </defs>
-        <g clipPath="url(#materials-zoom-clip)">
-          <AnimatePresence initial={false} custom={move}>
-            <motion.g
-              key={current.id}
-              custom={move}
-              variants={zoomVariants}
-              initial="enter"
-              animate="shown"
-              exit="exit"
-              transition={{ duration: 0.9, ease: [0.4, 0, 0.2, 1] }}
-            >
-              <Drawing />
-              {current.focus && <FocusMark box={current.focus} />}
-            </motion.g>
-          </AnimatePresence>
-        </g>
-      </svg>
+      <Scene3D
+        build={buildZoom}
+        state={{ level }}
+        view={VIEW}
+        aspect={2}
+        title={{ en: `3D model, zoom level: ${text.name.en}`, ja: `3Dモデル、ズームの段階：${text.name.ja}` }}
+        labels={{
+          length: "133 mm",
+          epoxy: <T en="epoxy plastic" ja="エポキシ樹脂" />,
+          die: <T en="silicon die" ja="シリコンのダイ" />,
+          banks: <T en="32 banks" ja="32個のバンク" />,
+          pads: <T en="control circuits and pads" ja="制御回路とパッド" />,
+          wordLine: <T en="word line" ja="ワード線" />,
+          bitLine: <T en="bit line" ja="ビット線" />,
+          senseAmps: <T en="sense amplifiers" ja="センスアンプ" />,
+          cellWordLine: <T en="word line" ja="ワード線" />,
+          cellBitLine: <T en="bit line" ja="ビット線" />,
+          transistor: <T en="transistor" ja="トランジスタ" />,
+          capacitor: (
+            <>
+              <T en="capacitor" ja="コンデンサ" />
+              <br />
+              <T en="full of charge = 1" ja="電荷が満タン = 1" />
+            </>
+          ),
+        }}
+        onPick={(id) => id === "focus" && go(level + 1)}
+      />
 
       <div className="materials-levels" role="group" aria-label={t({ en: "Zoom levels", ja: "ズームの段階" })}>
         {ZOOM_LEVELS.map((l, i) => (

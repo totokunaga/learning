@@ -146,8 +146,8 @@ export default function FlashCellLesson() {
       <Stage
         title={{ en: "One flash cell, sliced open", ja: "フラッシュのセルを1つ切って中を見る" }}
         hint={{
-          en: "Program the cell, unplug it, then read it. Then erase it and read again.",
-          ja: "セルに書き込み、電源を切ってから、読み出してみましょう。次に消去して、もう一度読み出してみましょう。",
+          en: "Program the cell, unplug it, then read it. Then erase it and read again. Drag the model to turn it. It is not to scale: the real tunnel oxide is only a few nanometers thick.",
+          ja: "セルに書き込み、電源を切ってから、読み出してみましょう。次に消去して、もう一度読み出してみましょう。モデルをドラッグすると、向きを変えられます。大きさの比率は実際とちがいます。本物のトンネル酸化膜の厚さは、数ナノメートルしかありません。",
         }}
       >
         <CellSection />
@@ -282,8 +282,8 @@ export default function FlashCellLesson() {
       <Stage
         title={{ en: "Layers of cells on one chip", ja: "1つのチップに重なるセルの層" }}
         hint={{
-          en: "Step through the layer counts. Each layer adds one cell to every column.",
-          ja: "層の数を順に切りかえてみましょう。1層増えるごとに、どの列にもセルが1つ増えます。",
+          en: "Step through the layer counts. Each layer adds one cell to every column. Drag the stack to turn it. It is drawn the same height for every count, so it is not to scale.",
+          ja: "層の数を順に切りかえてみましょう。1層増えるごとに、どの列にもセルが1つ増えます。積み重ねをドラッグすると、向きを変えられます。どの層の数でも同じ高さで描いているので、実際の縮尺ではありません。",
         }}
       >
         <Layers />
