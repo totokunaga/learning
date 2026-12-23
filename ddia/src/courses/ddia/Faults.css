@@ -43,3 +43,5 @@
 .flt-case p + p { margin-top: 8px; }
 .flt-case-idea { color: var(--muted); font-size: .92rem; }
 :lang(ja) .flt-case h3 { word-break: auto-phrase; }
+
+.flt-y-title { color: var(--muted); font-size: .85rem; font-weight: 600; margin: 4px 0 4px; }

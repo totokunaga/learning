@@ -281,7 +281,7 @@ export default function ReplicationLesson() {
               ja: "クライアントには「成功」と伝えたのに、まだどのフォロワーにも届いていない書き込み。非同期レプリケーションなら、だいたい「1秒あたりの書き込み数 × ラグの秒数」です。1秒に500件書き込み、ラグが2秒なら、約1,000件が失われるおそれがあります。1つめのステージでは「消えた完了済みの書き込み」として数えています。",
             },
             example: {
-              en: "In GitHub's October 2018 failover, one of its busiest databases had 954 writes in the window that its two data centers disagreed about, and GitHub had to reconcile them.",
+              en: "In GitHub's October 2018 failover, one of its busiest databases had 954 writes in the window that its two data centers disagreed about, and GitHub had to compare and merge them by hand.",
               ja: "2018年10月のGitHubのフェイルオーバーでは、いちばん忙しいデータベースの1つで、2つのデータセンターの中身が食いちがった時間帯に954件の書き込みがあり、GitHubはそれを突き合わせる必要がありました。",
             },
           },

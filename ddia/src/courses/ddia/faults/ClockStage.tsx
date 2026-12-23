@@ -97,10 +97,13 @@ export function ClockStage() {
     <Stage
       title={{ en: "How far a clock drifts", ja: "時計はどこまでずれるか" }}
       hint={{
-        en: "Drag across the chart to pick when the two writes happen. In the red area, node 3's clock is more than 3 ms behind, so B's write is lost. Then lower the drift to 100 ppm and watch the red area disappear. Last, pick once a day and watch it grow.",
-        ja: "グラフの上をドラッグして、2つの書き込みが起きる時刻を選びましょう。赤い部分では、ノード3の時計が3 msを超えて遅れているので、Bの書き込みが消えます。次に、ずれる速さを100 ppmまで下げると、赤い部分が消えます。最後に「1日に1回」を選ぶと、赤い部分が広がります。",
+        en: "Drag across the chart to pick when the two writes happen. Here B writes 3 ms after A. In the red area, node 3's clock is more than those 3 ms behind, so B's write gets the smaller timestamp and is lost. Then lower the drift to 100 ppm, which keeps the clock at most 3 ms behind, and watch the red area disappear. Last, pick once a day and watch it grow.",
+        ja: "グラフの上をドラッグして、2つの書き込みが起きる時刻を選びましょう。ここでは、BはAの3 ms後に書きます。赤い部分では、ノード3の時計がその3 msより大きく遅れているので、Bの書き込みのタイムスタンプのほうが小さくなり、消えます。次に、ずれる速さを100 ppmまで下げましょう。遅れが3 msを超えなくなり、赤い部分が消えます。最後に「1日に1回」を選ぶと、赤い部分が広がります。",
       }}
     >
+      <div className="flt-y-title">
+        {t({ en: "How far node 3's clock is behind node 1", ja: "ノード3の時計がノード1より遅れている量" })}
+      </div>
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="flt-chart"

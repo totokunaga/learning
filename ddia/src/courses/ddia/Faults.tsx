@@ -74,12 +74,12 @@ const METRICS: readonly Metric[] = [
         <>
           The round-trip time is how long a message takes to reach another node and come back. <code>ping</code> prints
           each round trip in ms. Collect round trips for days on many machines, read the p99 and p99.9 as in the
-          Reliable, scalable, maintainable lesson, and set the timeout well above that tail.
+          Reliable, scalable, maintainable lesson, and set the timeout well above those slowest round trips.
         </>
       ),
       ja: (
         <>
-          往復時間は、メッセージがほかのノードに届いて戻ってくるまでの時間です。<code>ping</code>は1回ごとの往復時間をmsで表示します。何日分も、たくさんのマシンで集めて、「信頼性・スケーラビリティ・保守性」のレッスンのようにp99やp99.9を読み、タイムアウトはそのテールより十分長くします。
+          往復時間は、メッセージがほかのノードに届いて戻ってくるまでの時間です。<code>ping</code>は1回ごとの往復時間をmsで表示します。何日分も、たくさんのマシンで集めて、「信頼性・スケーラビリティ・保守性」のレッスンのようにp99やp99.9を読み、タイムアウトはそのいちばん遅い往復より十分長くします。
         </>
       ),
     },
@@ -300,14 +300,16 @@ export default function FaultsLesson() {
               Clock skew matters most when a database orders writes by their timestamps. A timestamp is the time on the
               node's own clock when the write arrived. <b>Last write wins</b> keeps the write with the biggest timestamp
               and throws the others away. Cassandra and Riak use it. In Kleppmann's example, client A writes x = 1 on node 1. Client B then adds 1 and writes x = 2 on node 3. The two clocks
-              differ by less than 3 ms, yet x = 1 gets the timestamp 42.004 s and x = 2 gets 42.003 s. The database keeps
-              x = 1, and B's write disappears with no error.
+              differ by less than 3 ms, yet x = 1 gets the timestamp 42.004 s and x = 2 gets 42.003 s. B wrote after A, but node 3's clock was behind
+              by more than the time between the two writes. The database keeps x = 1, and B's write disappears with no
+              error. Last write wins drops a later write whenever the clocks differ by more than the time between the
+              two writes, so no amount of skew is safe for writes that come close together.
             </>
           }
           ja={
             <>
               時計のずれがいちばん問題になるのは、データベースが書き込みの順番をタイムスタンプで決めるときです。タイムスタンプとは、書き込みが届いたときにノード自身の時計が示していた時刻です。<b>後勝ち（last write wins）</b>
-              は、タイムスタンプがいちばん大きい書き込みを残し、ほかを捨てます。CassandraやRiakが使っています。クレップマンの例では、クライアントAがノード1でx = 1を書きます。次にクライアントBが1を足して、ノード3でx = 2を書きます。2つの時計の差は3 msもないのに、x = 1のタイムスタンプは42.004秒、x = 2は42.003秒になります。データベースはx = 1を残し、Bの書き込みはエラーも出さずに消えます。
+              は、タイムスタンプがいちばん大きい書き込みを残し、ほかを捨てます。CassandraやRiakが使っています。クレップマンの例では、クライアントAがノード1でx = 1を書きます。次にクライアントBが1を足して、ノード3でx = 2を書きます。2つの時計の差は3 msもないのに、x = 1のタイムスタンプは42.004秒、x = 2は42.003秒になります。BはAよりあとに書きましたが、ノード3の時計は、2つの書き込みの間隔よりも大きく遅れていました。データベースはx = 1を残し、Bの書き込みはエラーも出さずに消えます。後勝ちでは、時計の差が2つの書き込みの間隔より大きいと、あとの書き込みが消えます。だから、間をおかずに続く書き込みにとって、安全なずれの大きさはありません。
             </>
           }
         />

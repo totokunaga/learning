@@ -518,7 +518,7 @@ export default function PartitioningLesson() {
         <T
           en={
             <>
-              <strong>Notion, 2021 and 2023.</strong> In 2021 Notion split its Postgres database into 480 shards, 15
+              <strong>Notion, 2021 and 2023.</strong> In 2021 Notion split its PostgreSQL database into 480 shards, 15
               on each of 32 machines. It partitioned by workspace ID, so the pages of one workspace stay together. The team
               chose 480 because it divides evenly by many numbers, so the cluster can grow in small steps, such as from 32
               to 40 to 48 machines. In 2023 Notion moved every shard from the 32 machines onto 96 new, smaller ones. The number of shards stayed at
@@ -528,7 +528,7 @@ export default function PartitioningLesson() {
           ja={
             <>
               <strong>Notion（2021年と2023年）。</strong>
-              2021年、NotionはPostgresのデータベースを480個のシャードに分け、32台のマシンに15個ずつ置きました。ワークスペースIDで分けたので、1つのワークスペースのページはまとまったままです。480を選んだのは、多くの数で割り切れるからです。32台、40台、48台のように、少しずつ増やせます。2023年には、すべてのシャードを32台のマシンから、新しく用意した小さめのマシン96台へ移しました。シャードの数は480のままで、1台あたり15個から5個になりました。「ノードを足してみる」のステージで試した、パーティション数を固定する方式そのものです。
+              2021年、NotionはPostgreSQLのデータベースを480個のシャードに分け、32台のマシンに15個ずつ置きました。ワークスペースIDで分けたので、1つのワークスペースのページはまとまったままです。480を選んだのは、多くの数で割り切れるからです。32台、40台、48台のように、少しずつ増やせます。2023年には、すべてのシャードを32台のマシンから、新しく用意した小さめのマシン96台へ移しました。シャードの数は480のままで、1台あたり15個から5個になりました。「ノードを足してみる」のステージで試した、パーティション数を固定する方式そのものです。
             </>
           }
         />

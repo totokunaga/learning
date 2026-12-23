@@ -465,8 +465,8 @@ export default function TransactionsLesson() {
       <Stage
         title={{ en: "A load test", ja: "負荷テスト" }}
         hint={{
-          en: "Drag Clients at once to 2 and Rows they share to 100. Every level looks fine. Then drag them to 16 clients and 2 rows, and watch which red bar grows at each level.",
-          ja: "「同時に動くクライアント」を2に、「共有する行の数」を100にしましょう。どのレベルも問題なく見えます。次に、クライアントを16、行を2にして、レベルごとにどの赤い棒がのびるかを見てください。",
+          en: "Drag Clients at once to 2 and Rows they share to 100. Every level looks nearly fine. Then drag them to 16 clients and 2 rows, and watch which red bar grows at each level.",
+          ja: "「同時に動くクライアント」を2に、「共有する行の数」を100にしましょう。どのレベルもほぼ問題なく見えます。次に、クライアントを16、行を2にして、レベルごとにどの赤い棒がのびるかを見てください。",
         }}
       >
         <LoadTest />
