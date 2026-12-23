@@ -36,7 +36,7 @@ export default function VirtualLesson() {
         <T
           en={
             <>
-              So every address a program uses is a <strong>virtual address</strong>. The operating system gives each
+              To prevent this, every address a program uses is a <strong>virtual address</strong>. The operating system gives each
               program its own <strong>page table</strong>, a table that maps virtual addresses to physical ones. Each
               entry in the page table covers a range of addresses called a <strong>page</strong>. On a typical PC a page
               is 4 KB, which is 4,096 bytes, and RAM is divided into <strong>frames</strong> of the same size.
@@ -44,7 +44,7 @@ export default function VirtualLesson() {
           }
           ja={
             <>
-              そこで、プログラムが使うアドレスはすべて<strong>仮想アドレス</strong>
+              これを防ぐため、プログラムが使うアドレスはすべて<strong>仮想アドレス</strong>
               になっています。OSは、プログラムごとに専用の<strong>ページテーブル</strong>
               を用意します。これは、仮想アドレスを物理アドレスに対応させる表です。ページテーブルの1つの項目は、<strong>ページ</strong>
               と呼ばれるひと続きのアドレスに対応します。ふつうのPCでは、1ページは4 KB、つまり4,096バイトです。RAMも同じ大きさの
@@ -122,17 +122,16 @@ export default function VirtualLesson() {
           en={
             <>
               If the page was never given to the program, the OS has nothing to load. It stops the program with a{" "}
-              <strong>segmentation fault</strong>, which Windows calls an access violation. The OS never maps the program's page 0 to any frame. (Page 0 is a virtual page, so it has nothing to do with
-              frame 0.) A
-              null pointer is a pointer set to 0 to mean it points to nothing. So a program that reads memory through a
-              null pointer crashes right away.
+              <strong>segmentation fault</strong>, which Windows calls an access violation. A null pointer is a pointer set to 0, meaning it points to nothing. To catch bugs that use one, the OS
+              never maps page 0 of a program to any frame. (Page 0 is a virtual page, so frame 0 is unaffected.) So a
+              program that reads memory through a null pointer crashes right away.
             </>
           }
           ja={
             <>
               そのページが一度もプログラムに割り当てられていなければ、OSには読み込むものがありません。OSは
               <strong>セグメンテーション違反</strong>
-              としてプログラムを止めます。Windowsでは、これをアクセス違反と呼びます。OSは、プログラムのページ0をどのフレームにも対応させません。ページ0は仮想ページなので、フレーム0とは関係ありません。ヌルポインタとは、何も指していないことを表すために0を入れたポインタです。だから、ヌルポインタを通してメモリを読むプログラムは、すぐに止まります。
+              としてプログラムを止めます。Windowsでは、これをアクセス違反と呼びます。ヌルポインタとは、何も指していないことを表すために0を入れたポインタです。これを使うバグを見つけるため、OSはプログラムのページ0をどのフレームにも対応させません（ページ0は仮想ページなので、フレーム0とは関係ありません）。だから、ヌルポインタを通してメモリを読むプログラムは、すぐに止まります。
             </>
           }
         />

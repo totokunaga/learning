@@ -10,12 +10,12 @@ const CAPTION: Readonly<Record<BusStep["kind"] | "idle", (beat: number) => Bi>> 
     ja: `CPUがRAMから${LINE_BYTES}バイトを必要としています。「読み出しを送る」を押しましょう。`,
   }),
   activate: () => ({
-    en: "The memory controller sends ACTIVATE with a bank and a row number. Every chip on the stick opens that row.",
-    ja: "メモリコントローラが、バンクと行の番号をつけてACTIVATEを送ります。スティックのチップがすべて、その行を開きます。",
+    en: "The memory controller sends Activate with a bank and a row number. Every chip on the stick opens that row.",
+    ja: "メモリコントローラが、バンクと行の番号をつけてアクティベートを送ります。スティックのチップがすべて、その行を開きます。",
   }),
   read: () => ({
-    en: "Then it sends READ with a column number.",
-    ja: "続けて、列の番号をつけてREADを送ります。",
+    en: "Then it sends Read with a column number.",
+    ja: "続けて、列の番号をつけてリードを送ります。",
   }),
   wait: () => ({
     en: `The chips need about ${COMMAND_NS.read} ns to get the first bits onto the data bus.`,
@@ -146,8 +146,8 @@ export function BusBurst() {
         {(kind === "activate" || kind === "read") && (
           <motion.g key={kind} initial={{ x: CPU_RIGHT + 4 }} animate={{ x: CONTACTS_X - 96 }} transition={{ duration: 0.9, ease: "easeInOut" }}>
             <rect x={0} y={CMD_Y - 13} width={92} height={26} rx={6} style={{ fill: "var(--accent-2)" }} />
-            <text x={46} y={CMD_Y + 5} textAnchor="middle" fontSize={13} fontWeight={800} style={{ fill: "var(--bg)", fontFamily: "var(--mono)" }}>
-              {kind === "activate" ? "ACTIVATE" : "READ"}
+            <text x={46} y={CMD_Y + 5} textAnchor="middle" fontSize={12} fontWeight={800} style={{ fill: "var(--bg)", fontFamily: "var(--mono)" }}>
+              {t(kind === "activate" ? { en: "Activate", ja: "アクティベート" } : { en: "Read", ja: "リード" })}
             </text>
           </motion.g>
         )}

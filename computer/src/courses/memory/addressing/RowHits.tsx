@@ -274,8 +274,8 @@ export function RowHits() {
     <Stage
       title={{ en: "Row hit or row miss", ja: "行ヒットか、行ミスか" }}
       hint={{
-        en: "Run both lists and compare the totals. Each command takes the same time, so count how many commands each read needs. Then click rows yourself and try to get only hits.",
-        ja: "2つのリストを両方実行して、合計の時間を比べましょう。コマンド1つの時間はどれも同じなので、読み出しごとにコマンドがいくつ要るかを数えましょう。次は自分で行をクリックして、ヒットだけを狙ってみましょう。",
+        en: 'Press "6 reads in row 3", then press "6 reads that change rows", and compare the totals. Each command takes the same time, so count how many commands each read needs. Then click rows yourself and try to get only hits.',
+        ja: "「行3から6回読む」を押し、次に「行を変えながら6回読む」を押して、合計の時間を比べましょう。コマンド1つの時間はどれも同じなので、読み出しごとにコマンドがいくつ要るかを数えましょう。次は自分で行をクリックして、ヒットだけを狙ってみましょう。",
       }}
     >
       <div className="addressing-hits">

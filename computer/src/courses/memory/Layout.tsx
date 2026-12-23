@@ -92,7 +92,7 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                <strong>heap</strong>: blocks the program asks for with <Term def={GLOSSARY.malloc}><code>malloc</code></Term>. It grows up.
+                <strong>heap</strong>: blocks the program asks for with <Term def={GLOSSARY.malloc}><code>malloc</code></Term>. It grows toward higher addresses.
               </>
             }
             ja={
@@ -141,15 +141,15 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                If you added the line <code>name[0] = 'B';</code>, which changes the first letter of{" "}
-                <code>"Ada"</code> to B, the program would usually crash on Linux
+                If you added the line <code>name[0] = 'B';</code>, which changes <code>name[0]</code>, the first letter of{" "}
+                <code>"Ada"</code>, to B, the program would usually crash on Linux
                 with a segmentation fault. <code>"Ada"</code> is in read-only memory, so the write fails, and the
                 operating system stops the program.
               </>
             }
             ja={
               <>
-                <code>"Ada"</code> の最初の文字をBに変える <code>name[0] = 'B';</code> という1行を足すと、Linuxでは、たいていセグメンテーション違反で止まります。
+                <code>"Ada"</code> の最初の文字 <code>name[0]</code> をBに変える <code>name[0] = 'B';</code> という1行を足すと、Linuxでは、たいていセグメンテーション違反で止まります。
                 <code>"Ada"</code> は読み取り専用のメモリにあるので、書き込みが失敗し、OSがプログラムを止めます。
               </>
             }

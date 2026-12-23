@@ -100,18 +100,18 @@ export default function BytesLesson() {
         <T
           en={
             <>
-              Memory can only hold numbers, so each letter gets a number. <strong>ASCII</strong>, a code from 1963,
+              Memory can only hold numbers, so each letter gets a number. <strong>ASCII</strong>, a code first published in 1963,
               numbers 128 characters. A is 65, a is 97, the digit 0 is 48, and a space is 32. In C, a string is the
-              bytes of its characters in a row, followed by one byte of 0 called the <strong>null terminator</strong>.
+              bytes of its characters in a row, followed by one byte of 0 called the <strong>null terminator</strong>. C writes this byte as <code>\0</code>.
               A program finds the end of the text by looking for that 0.
             </>
           }
           ja={
             <>
-              メモリに入れられるのは数だけなので、文字にはそれぞれ番号がついています。1963年に作られた
+              メモリに入れられるのは数だけなので、文字にはそれぞれ番号がついています。1963年に初めて発表された
               <strong>ASCII</strong>
               は、128個の文字に番号をつけた決まりです。Aは65、aは97、数字の0は48、空白は32です。C言語の文字列は、文字のバイトを順に並べ、最後に0のバイトを1つつけたものです。この0を
-              <strong>ヌル終端</strong>と呼びます。プログラムはこの0を探して、文字列がどこで終わるかを知ります。
+              <strong>ヌル終端</strong>と呼びます。C言語ではこのバイトを <code>\0</code> と書きます。プログラムはこの0を探して、文字列がどこで終わるかを知ります。
             </>
           }
         />

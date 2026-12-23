@@ -36,12 +36,12 @@ function say(e: SandboxEvent): Bi {
     case "malloc-fail":
       if (e.free < e.size)
         return {
-          en: `malloc(${e.size}) returns NULL. Only ${e.free} bytes are free.`,
-          ja: `malloc(${e.size}) は NULL を返します。空きが${e.free}バイトしかありません。`,
+          en: `malloc(${e.size}) returns NULL (the null pointer, 0). Only ${e.free} bytes are free.`,
+          ja: `malloc(${e.size}) は NULL（ヌルポインタ、つまり0）を返します。空きが${e.free}バイトしかありません。`,
         };
       return {
-        en: `malloc(${e.size}) returns NULL! ${e.free} bytes are free in total, but the biggest hole is only ${e.largest} bytes. A block must be in one piece. That is fragmentation.`,
-        ja: `malloc(${e.size}) は NULL を返します！ 空きは全部で${e.free}バイトあるのに、いちばん大きい穴は${e.largest}バイトしかありません。ブロックは1つながりでなければなりません。これが断片化です。`,
+        en: `malloc(${e.size}) returns NULL (the null pointer, 0)! ${e.free} bytes are free in total, but the biggest hole is only ${e.largest} bytes. A block must be in one piece. That is fragmentation.`,
+        ja: `malloc(${e.size}) は NULL（ヌルポインタ、つまり0）を返します！ 空きは全部で${e.free}バイトあるのに、いちばん大きい穴は${e.largest}バイトしかありません。ブロックは1つながりでなければなりません。これが断片化です。`,
       };
     case "free": {
       const merge: Bi =

@@ -49,8 +49,8 @@ export function WriteNumber() {
     <Stage
       title={{ en: "Write a number", ja: "数を書き込む" }}
       hint={{
-        en: "Press +1 until a byte rolls from 0xFF to 0x00 and the next byte goes up, like the carry in 99 + 1. Then switch the byte order.",
-        ja: "バイトが0xFFから0x00に戻り、となりのバイトが1増えるまで+1を押しましょう。99 + 1 の繰り上がりと同じです。次にバイトの順番を切り替えましょう。",
+        en: "Press 255, then +1. Watch the lowest byte roll from 0xFF to 0x00 while the next byte goes up, like the carry in 99 + 1. Then switch the byte order.",
+        ja: "「255」を押してから +1 を押しましょう。いちばん下の位のバイトが0xFFから0x00に戻り、となりのバイトが1増えます。99 + 1 の繰り上がりと同じです。次にバイトの順番を切り替えましょう。",
       }}
     >
       <div className="bytes-number">

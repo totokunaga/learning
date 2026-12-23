@@ -40,7 +40,7 @@ export default function AddressingLesson() {
               The next 3 bits pick a <strong>row</strong> in that bank, and the last 3 bits pick a{" "}
               <strong>column</strong> in that row. Real chips are bigger. This lesson uses numbers for DDR4, which is
               simpler than the DDR5 stick in the first lesson. A common DDR4 chip has 16 banks, each bank has 65,536
-              rows, and each row holds 8,192 bits.
+              rows, and each row holds 8,192 bits. That makes 8 Gbit, or 1 GB, per chip.
             </>
           }
           ja={
@@ -49,7 +49,7 @@ export default function AddressingLesson() {
               <strong>バンク</strong>
               を選びます。バンクとは、それだけで独立して動くセルの格子のことです。次の3ビットがそのバンクの中の
               <strong>行</strong>を、最後の3ビットがその行の中の<strong>列</strong>
-              を選びます。本物のチップはもっと大きいです。このレッスンでは、最初のレッスンのDDR5よりしくみが単純な、DDR4の数字を使います。よくあるDDR4のチップには16個のバンクがあります。1つのバンクには65,536行があり、1行には8,192ビットが入っています。
+              を選びます。本物のチップはもっと大きいです。このレッスンでは、最初のレッスンのDDR5よりしくみが単純な、DDR4の数字を使います。よくあるDDR4のチップには16個のバンクがあります。1つのバンクには65,536行があり、1行には8,192ビットが入っています。チップ1個で8ギガビット、つまり1 GBです。
             </>
           }
         />
@@ -125,10 +125,7 @@ export default function AddressingLesson() {
             <>
               If the row you want is already open, that is a <strong>row hit</strong>, and the bank needs only Read. If every
               row is closed, the row buffer is empty, so the bank needs Activate and then Read. If a different row is open, that is a{" "}
-              <strong>row miss</strong>, and the bank needs all three. A row hit is not the cache hit from the CPU part. It
-              happens inside the DRAM chip, after the CPU's caches have already missed. On a common DDR4 stick, each command takes about
-              14 nanoseconds, written 14 ns. So no single command is the slow one. A miss is slow because it needs two
-              extra commands, Precharge and Activate, before the Read. It takes about three times as long as a hit.
+              <strong>row miss</strong>, and the bank needs all three.
             </>
           }
           ja={
@@ -136,7 +133,24 @@ export default function AddressingLesson() {
               ほしい行がもう開いていれば<strong>行ヒット</strong>
               で、リードだけで済みます。どの行も閉じていれば行バッファは空なので、アクティベートしてからリードします。別の行が開いていれば
               <strong>行ミス</strong>
-              で、3つのコマンドが全部必要です。行ヒットは、「CPUのしくみ」で見たキャッシュヒットとは別のものです。CPUのキャッシュがミスしたあとで、DRAMのチップの中で起きます。よくあるDDR4のスティックでは、コマンド1つに約14ナノ秒（14 ns）かかります。どれか1つのコマンドだけが遅いわけではありません。ミスが遅いのは、リードの前にプリチャージとアクティベートの2つのコマンドがよけいに要るからです。ミスには、ヒットのおよそ3倍の時間がかかります。
+              で、3つのコマンドが全部必要です。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              On a common DDR4 stick, each command takes about 14 nanoseconds, written 14 ns. So no single command is the
+              slow one. A miss is slow because it needs two extra commands, Precharge and Activate, before the Read. It
+              takes about three times as long as a hit. A row hit is not the cache hit from the CPU part. It happens
+              inside the DRAM chip, after the CPU's caches have already missed.
+            </>
+          }
+          ja={
+            <>
+              よくあるDDR4のスティックでは、コマンド1つに約14ナノ秒（14 ns）かかります。どれか1つのコマンドだけが遅いわけではありません。ミスが遅いのは、リードの前にプリチャージとアクティベートの2つのコマンドがよけいに要るからです。ミスには、ヒットのおよそ3倍の時間がかかります。なお、行ヒットは、「CPUのしくみ」で見たキャッシュヒットとは別のものです。CPUのキャッシュがミスしたあとで、DRAMのチップの中で起きます。
             </>
           }
         />
@@ -171,12 +185,12 @@ export default function AddressingLesson() {
               The memory controller is inside the CPU chip. Copper traces in the motherboard connect it to the slots
               that hold the RAM sticks. These traces are the real version of the address bus and data bus of the CPU part's
               toy CPU. The real address bus carries commands as well as the address, and it sends the address as
-              bank, row, and column numbers. The data bus has 64 wires. On a DDR4 stick with 8 chips, each chip drives 8 of those 64 wires.
+              bank, row, and column numbers. The data bus has 64 wires. On a DDR4 stick with 8 of these chips, 8 GB in all, each chip drives 8 of those 64 wires.
             </>
           }
           ja={
             <>
-              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、「CPUのしくみ」に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスは、アドレスに加えてコマンドも運びます。アドレスは、バンク・行・列の番号に分けて送ります。データバスには64本の配線があります。チップが8個のDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
+              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、「CPUのしくみ」に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスは、アドレスに加えてコマンドも運びます。アドレスは、バンク・行・列の番号に分けて送ります。データバスには64本の配線があります。このチップが8個のっている、全部で8 GBのDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
             </>
           }
         />
