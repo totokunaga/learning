@@ -1,0 +1,94 @@
+.consensus-note { color: var(--muted); font-size: .85rem; margin: 12px 0 0; }
+
+/* Chips shared by the stages */
+.consensus-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.consensus-chips-label { color: var(--muted); font-size: .85rem; margin-right: 4px; }
+.consensus-chip { border: 1px solid var(--line); background: var(--panel-2); border-radius: 99px; padding: 4px 12px; cursor: pointer; font-size: .88rem; transition: background .2s, border-color .2s, color .2s; }
+.consensus-chip:hover { border-color: var(--accent); }
+.consensus-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+
+/* Alice and Bob */
+.consensus-lin-chart { display: grid; gap: 6px; }
+.consensus-lin-row { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 10px; align-items: center; }
+.consensus-lin-label { font-size: .85rem; line-height: 1.3; }
+.consensus-lin-track { position: relative; height: 34px; border-radius: 8px; overflow: visible; }
+.consensus-lin-track.bare { height: 18px; }
+.consensus-lin-old { position: absolute; left: 0; top: 6px; bottom: 6px; border-radius: 6px 0 0 6px; background: repeating-linear-gradient(135deg, var(--off) 0 6px, transparent 6px 12px); border: 1px solid var(--line); }
+.consensus-lin-new { position: absolute; right: 0; top: 6px; bottom: 6px; border-radius: 0 6px 6px 0; background: color-mix(in srgb, var(--accent) 35%, var(--panel)); border: 1px solid var(--accent); }
+.consensus-lin-dot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 3px solid var(--panel); z-index: 1; }
+.consensus-lin-dot > span { position: absolute; bottom: 100%; left: 50%; translate: -50% -2px; font-size: .75rem; font-weight: 700; white-space: nowrap; padding: 0 5px; border-radius: 6px; background: var(--panel); }
+.consensus-lin-dot.alice { background: var(--accent-2); }
+.consensus-lin-dot.alice > span { color: var(--accent-2); }
+.consensus-lin-dot.bob { background: var(--warn); }
+.consensus-lin-dot.bob > span { color: var(--warn); }
+.consensus-lin-dot.bob.playing { background: var(--bad); }
+.consensus-lin-dot.bob.playing > span { color: var(--bad); }
+.consensus-lin-tick { position: absolute; top: 0; translate: -50% 0; font-family: var(--mono); font-size: .72rem; color: var(--muted); white-space: nowrap; }
+.consensus-lin-tick:first-child { translate: 0 0; }
+.consensus-lin-tick:last-child { translate: -100% 0; }
+.consensus-lin-axis-note { margin: 4px 0 0; color: var(--muted); font-size: .8rem; }
+.consensus-lin-key { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 0; padding: 0; font-size: .8rem; color: var(--muted); }
+.consensus-lin-key li { display: inline-flex; align-items: center; gap: 6px; }
+.consensus-lin-key li::before { content: ""; width: 18px; height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+.consensus-lin-key .old::before { background: repeating-linear-gradient(135deg, var(--off) 0 4px, transparent 4px 8px); }
+.consensus-lin-key .new::before { background: color-mix(in srgb, var(--accent) 35%, var(--panel)); border-color: var(--accent); }
+.consensus-lin-controls { display: grid; gap: 12px; margin-top: 16px; }
+.consensus-slider { display: grid; gap: 4px; font-size: .9rem; }
+.consensus-slider input { width: 100%; accent-color: var(--accent); }
+.consensus-lin-result { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 14px 0 0; }
+.consensus-lin-result > div { padding: 8px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+.consensus-lin-result dt { color: var(--muted); font-size: .78rem; }
+.consensus-lin-result dd { margin: 0; font-weight: 700; }
+.consensus-lin-result dd.playing { color: var(--bad); }
+.consensus-verdict { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); }
+.consensus-verdict.ok { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--panel)); }
+.consensus-verdict.bad { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
+
+/* The 3D ring */
+.consensus-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.consensus-pick { min-width: 52px; padding: 6px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel-2); cursor: pointer; font-family: var(--mono); font-weight: 700; transition: border-color .2s, background .2s; }
+.consensus-pick.leader { border-color: var(--accent); }
+.consensus-pick.down { opacity: .5; text-decoration: line-through; }
+.consensus-pick.on { background: color-mix(in srgb, var(--accent-2) 25%, var(--panel)); border-color: var(--accent-2); }
+.consensus-status { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+.consensus-outcome { margin: 0; min-height: 3.2em; }
+.consensus-facts { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; color: var(--muted); font-size: .85rem; font-family: var(--mono); }
+.consensus-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 10px 0 0; padding: 0; font-size: .8rem; color: var(--muted); }
+.consensus-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.consensus-legend li::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; }
+.consensus-legend .leader::before { background: var(--accent); }
+.consensus-legend .follower::before { background: var(--muted); }
+.consensus-legend .lost::before { background: var(--warn); }
+.consensus-legend .down::before { background: var(--off); }
+.consensus-legend .entry::before { border-radius: 2px; background: var(--electron); }
+
+/* Commit time */
+.consensus-commit-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 14px; }
+.consensus-commit-stats > div { display: flex; flex-direction: column; padding: 8px 12px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
+.consensus-commit-stats span { color: var(--muted); font-size: .78rem; }
+.consensus-commit-stats b { font-family: var(--mono); font-size: 1.15rem; }
+.consensus-commit-stats .time b { color: var(--accent); }
+.consensus-commit-stats .time.stuck b { color: var(--bad); }
+.consensus-commit-rows { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
+.consensus-commit-row { width: 100%; display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 10px; align-items: center; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); text-align: left; }
+button.consensus-commit-row { cursor: pointer; transition: border-color .2s, opacity .2s; }
+button.consensus-commit-row:hover { border-color: var(--accent-2); }
+.consensus-commit-row.leader { border-color: var(--accent); }
+.consensus-commit-row.down { opacity: .55; }
+.consensus-commit-row.down .consensus-commit-name { text-decoration: line-through; }
+.consensus-commit-name { font-size: .9rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+.consensus-commit-name small { color: var(--accent); font-weight: 700; }
+.consensus-commit-bar { position: relative; height: 22px; display: flex; align-items: center; }
+.consensus-commit-fill { position: absolute; left: 0; top: 3px; bottom: 3px; border-radius: 5px; background: var(--off); }
+.consensus-commit-row.counted .consensus-commit-fill { background: var(--accent); }
+.consensus-commit-row.down .consensus-commit-fill { background: transparent; border: 1px dashed var(--line); }
+.consensus-commit-ms { position: relative; margin-left: 6px; font-family: var(--mono); font-size: .78rem; padding: 0 4px; border-radius: 4px; background: color-mix(in srgb, var(--panel) 80%, transparent); }
+.consensus-commit-note { margin: 12px 0 0; min-height: 3em; font-size: .95rem; }
+
+@media (max-width: 560px) {
+  .consensus-lin-row { grid-template-columns: 5.6rem minmax(0, 1fr); gap: 8px; }
+  .consensus-lin-label { font-size: .75rem; }
+  .consensus-commit-row { grid-template-columns: 6.2rem minmax(0, 1fr); }
+}
+.consensus-code { overflow-wrap: anywhere; font-size: .85em; }
+.consensus-stale { color: var(--warn); }

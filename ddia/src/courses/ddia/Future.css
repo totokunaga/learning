@@ -1,0 +1,56 @@
+.future-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+.future-seg-option { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 9px; cursor: pointer; font-size: .92rem; transition: background .2s, color .2s; }
+.future-seg-option.on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.future-seg-option:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+.future-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: .85rem; color: var(--muted); }
+.future-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.future-swatch { flex: none; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--future-tint, var(--muted)); }
+
+.future-readout { margin: 10px 0 0; font-size: .92rem; min-height: 1.6em; }
+.future-note { margin: 12px 0 0; font-size: .82rem; color: var(--muted); }
+
+.future-stores { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 14px; }
+.future-store { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; text-align: left; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; transition: border-color .2s; }
+.future-store:hover { border-color: var(--future-tint); }
+.future-store.on { border-color: var(--future-tint); box-shadow: inset 0 0 0 1px var(--future-tint); }
+.future-store:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.future-store-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.future-store-role { font-size: .8rem; color: var(--muted); }
+.future-store-status { font-size: .88rem; }
+.future-store-audit { font-size: .85rem; font-weight: 700; }
+.future-store-audit.good { color: var(--good); }
+.future-store-audit.bad { color: var(--bad); }
+
+.future-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: .95rem; }
+.future-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.future-ledger { display: grid; gap: 6px; margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--panel-2); font-size: .92rem; }
+.future-key { font-weight: 700; color: var(--accent-2); margin-right: 4px; }
+.future-sep { display: inline-block; width: 18px; }
+.future-bad { color: var(--bad); }
+.future-id { display: inline-block; margin: 0 6px 2px 0; padding: 1px 6px; border-radius: 6px; background: var(--accent); color: var(--on-accent); font-size: .82rem; }
+
+.future-chart { width: 100%; touch-action: pan-y; }
+.future-grid { stroke: var(--line); stroke-width: 1; }
+.future-tick { fill: var(--muted); font-size: 12px; }
+.future-axis { fill: var(--text); font-size: 13px; }
+.future-end { fill: var(--text); font-size: 13px; font-weight: 600; }
+.future-line { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.future-line.bad { stroke: var(--bad); }
+.future-line.good { stroke: var(--good); }
+.future-dot { stroke: var(--panel); stroke-width: 2; }
+.future-dot.bad { fill: var(--bad); }
+.future-marker { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.future-crosshair { stroke: var(--muted); stroke-width: 1; }
+.future-tip { fill: var(--panel); stroke: var(--line); }
+.future-tip-text { fill: var(--text); font-size: 12px; }
+
+.future-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 20px; margin-top: 12px; }
+.future-slider { display: flex; flex-direction: column; gap: 4px; font-size: .92rem; }
+.future-slider input { width: 100%; accent-color: var(--accent); }
+
+.future-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.future-figure { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--panel-2); }
+.future-figure-label { font-size: .82rem; color: var(--muted); }
+.future-figure-value { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }

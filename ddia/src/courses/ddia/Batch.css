@@ -1,0 +1,74 @@
+.batch-pickers { display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 12px 0 4px; }
+.batch-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.batch-pills-label { color: var(--muted); font-size: .85rem; margin-right: 4px; }
+.batch-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.batch-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.batch-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.batch-note { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+.batch-caption { min-height: 3em; margin: 10px 0 0; }
+
+/* The Unix pipeline */
+.batch-cmds { list-style: none; margin: 4px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 0; align-items: stretch; }
+.batch-cmds li { display: flex; align-items: center; }
+.batch-cmd { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); border-radius: 8px; padding: 5px 9px; cursor: pointer; transition: border-color .2s, background .2s; }
+.batch-cmd code { font-size: .85rem; white-space: nowrap; }
+.batch-cmd:hover { border-color: var(--accent); }
+.batch-cmd.past { color: var(--muted); }
+.batch-cmd.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
+.batch-cmd-role { font-size: .7rem; font-weight: 700; color: var(--accent-2); text-transform: uppercase; letter-spacing: .05em; }
+:lang(ja) .batch-cmd-role { text-transform: none; letter-spacing: 0; }
+.batch-pipe-bar { font-family: var(--mono); color: var(--muted); padding: 0 6px; }
+.batch-out { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.batch-out-head { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .88rem; margin-bottom: 6px; }
+.batch-out-count { flex: none; }
+.batch-out-lines { list-style: none; margin: 0; padding: 0; min-height: calc(12 * 1.55em); font-size: .85rem; line-height: 1.55; }
+.batch-out-lines li { white-space: pre; overflow: hidden; text-overflow: ellipsis; }
+.batch-field { color: var(--warn); font-weight: 700; }
+
+/* The MapReduce factory */
+.batch-run .steady { display: inline-grid; vertical-align: bottom; }
+.batch-clock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 10px; }
+.batch-clock-tick { font-size: 1.2rem; font-weight: 800; color: var(--accent); min-width: 6.5ch; font-variant-numeric: tabular-nums; }
+.batch-clock-phase { font-weight: 700; }
+.batch-clock-sum { color: var(--muted); font-size: .9rem; }
+.batch-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; margin-top: 6px; }
+.batch-key { display: flex; flex-direction: column; gap: 1px; text-align: left; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); border-radius: 8px; padding: 5px 9px; cursor: pointer; transition: opacity .2s, border-color .2s; }
+.batch-key:hover { border-color: var(--accent-2); }
+.batch-key.on { border-color: var(--text); }
+.batch-key.dim { opacity: .45; }
+.batch-swatch { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; }
+.batch-key-name { display: flex; align-items: center; font-size: .88rem; font-weight: 700; }
+.batch-key-hash { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+.batch-reducers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; margin-top: 10px; }
+.batch-reducer { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.batch-reducer-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; font-size: .88rem; }
+.batch-reducer-load { color: var(--muted); }
+.batch-reducer-state { margin-left: auto; color: var(--muted); }
+.batch-reducer-state.working { color: var(--accent); font-weight: 700; }
+.batch-reducer-state.done { color: var(--good); font-weight: 700; }
+.batch-reducer-bar { height: 6px; border-radius: 99px; background: var(--off); overflow: hidden; margin: 6px 0; }
+.batch-reducer-bar span { display: block; height: 100%; background: var(--accent-2); transition: width .3s; }
+.batch-reducer-file { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: .8rem; }
+.batch-reducer-name { width: 100%; color: var(--muted); }
+.batch-reducer-empty { color: var(--muted); }
+
+/* The task timeline */
+.stage .batch-gantt { display: block; width: 100%; max-width: 620px; height: auto; margin: 8px auto 0; }
+.batch-gantt-tick { font-size: 10px; fill: var(--muted); }
+.batch-gantt-label { font-size: 11px; fill: var(--text); }
+.batch-gantt-label.unused { fill: var(--muted); opacity: .5; }
+.batch-gantt-done { font-size: 11px; font-weight: 700; fill: var(--text); }
+.batch-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; font-size: .8rem; color: var(--muted); margin-top: 6px; }
+.batch-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.batch-legend i { display: inline-block; width: 14px; height: 9px; border-radius: 2px; }
+.batch-legend-hatch { border: 1px solid var(--muted); background: repeating-linear-gradient(45deg, var(--muted) 0 2px, transparent 2px 5px); }
+.batch-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 8px; margin-top: 12px; }
+.batch-readout { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; }
+.batch-readout-name { color: var(--muted); font-size: .82rem; }
+.batch-readout-value { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+/* The chart scales down on phones, so its text starts larger there. */
+@media (max-width: 560px) {
+  .batch-gantt-label { font-size: 14px; }
+  .batch-gantt-tick { font-size: 12px; }
+  .batch-gantt-done { font-size: 13px; }
+}

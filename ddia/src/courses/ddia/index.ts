@@ -225,8 +225,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "A majority of 5 is 3. With 2 nodes down, the remaining 3 still form a majority. With 3 down, only 2 remain, which is not a majority, so no leader can be elected. In general, 2f + 1 nodes tolerate f failures. Two majorities always share at least one node, so two leaders can never both win.",
-        ja: "5台の過半数は3台です。2台が故障しても、残りの3台で過半数になります。3台が故障すると残りは2台で、過半数にならないのでリーダーを選べません。一般に、2f + 1台のノードがあれば、f台の故障に耐えられます。2つの過半数は必ず1台以上のノードを共有するので、リーダーが2人同時に当選することはありません。",
+        en: "A majority of 5 is 3. With 2 nodes down, the remaining 3 still form a majority. With 3 down, only 2 remain, which is not a majority, so no leader can be elected. In general, 2f + 1 nodes tolerate f failures. Two majorities always share at least one node, so two leaders can never both win the same epoch.",
+        ja: "5台の過半数は3台です。2台が故障しても、残りの3台で過半数になります。3台が故障すると残りは2台で、過半数にならないのでリーダーを選べません。一般に、2f + 1台のノードがあれば、f台の故障に耐えられます。2つの過半数は必ず1台以上のノードを共有するので、同じエポックでリーダーが2人当選することはありません。",
       },
     },
   },
@@ -244,7 +244,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "The input files are deleted", ja: "入力ファイルが削除される" },
         { en: "The shuffle sorts the pairs by key and sends all values for one key to the same reducer", ja: "シャッフルが、組をキーで並べ替え、同じキーの値をすべて同じreducerに送る" },
-        { en: "Every mapper sends its output to every user", ja: "すべてのmapperが、出力をすべてのユーザーに送る" },
+        { en: "Each reducer reads the original input files again", ja: "それぞれのreducerが、元の入力ファイルをもう一度読む" },
         { en: "The job waits for a human to approve it", ja: "ジョブが人の承認を待つ" },
       ],
       answer: 1,
