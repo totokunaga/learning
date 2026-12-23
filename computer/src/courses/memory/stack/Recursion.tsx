@@ -33,8 +33,8 @@ export function Recursion() {
   };
 
   const start: Bi = {
-    en: `Press Run to call fact(${n}). Our toy stack has ${CAPACITY} slots. Each fact frame takes 2.`,
-    ja: `「実行」を押して fact(${n}) を呼びましょう。このおもちゃのスタックには${CAPACITY}個の枠があり、fact のフレームは1つで2個使います。`,
+    en: `Press Run to call fact(${n}). Our toy stack has ${CAPACITY} slots. main's frame takes 2, and each fact frame takes 2 more.`,
+    ja: `「実行」を押して fact(${n}) を呼びましょう。このおもちゃのスタックには${CAPACITY}個の枠があります。main のフレームが2個、fact のフレームも1つで2個使います。`,
   };
 
   return (

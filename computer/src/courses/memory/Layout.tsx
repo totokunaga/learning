@@ -13,14 +13,14 @@ export default function LayoutLesson() {
         <T
           en={
             <>
-              In the last lesson, every program got its own virtual address space. That space is huge, and a program uses
+              In the last lesson, every program got its own set of virtual addresses, called its address space. That space is huge, and a program uses
               only a few parts of it. Each part holds one kind of thing. Once you know which part holds what, you can look
               at a line of C and say where its bytes will be.
             </>
           }
           ja={
             <>
-              前のレッスンで、どのプログラムも自分専用の仮想アドレス空間を持つことを学びました。この空間はとても広く、プログラムが使うのはそのうちのいくつかの部分だけです。部分ごとに、入れるものの種類が決まっています。どの部分に何が入るかがわかれば、C言語の1行を見て、そのバイトがどこに置かれるかを言えるようになります。
+              前のレッスンで、どのプログラムも自分専用の仮想アドレスを持つことを学びました。この仮想アドレスの範囲全体を、アドレス空間と呼びます。アドレス空間はとても広く、プログラムが使うのはそのうちのいくつかの部分だけです。部分ごとに、入れるものの種類が決まっています。どの部分に何が入るかがわかれば、C言語の1行を見て、そのバイトがどこに置かれるかを言えるようになります。
             </>
           }
         />
@@ -141,15 +141,15 @@ export default function LayoutLesson() {
           <T
             en={
               <>
-                Add the line <code>name[0] = 'B';</code> to the program and run it. It tries to change the first letter of{" "}
-                <code>"Ada"</code> to B. On Linux it usually crashes
+                If you added the line <code>name[0] = 'B';</code>, which changes the first letter of{" "}
+                <code>"Ada"</code> to B, the program would usually crash on Linux
                 with a segmentation fault. <code>"Ada"</code> is in read-only memory, so the write fails, and the
                 operating system stops the program.
               </>
             }
             ja={
               <>
-                <code>"Ada"</code> の最初の文字をBに変えようとする <code>name[0] = 'B';</code> という1行を、このプログラムに足して実行してみましょう。Linuxでは、たいていセグメンテーション違反で止まります。
+                <code>"Ada"</code> の最初の文字をBに変える <code>name[0] = 'B';</code> という1行を足すと、Linuxでは、たいていセグメンテーション違反で止まります。
                 <code>"Ada"</code> は読み取り専用のメモリにあるので、書き込みが失敗し、OSがプログラムを止めます。
               </>
             }

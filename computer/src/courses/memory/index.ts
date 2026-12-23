@@ -192,7 +192,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "They move to the heap", ja: "ヒープに移される" },
         { en: "They are copied into the caller's frame", ja: "呼んだ側のフレームに写される" },
-        { en: "Its stack frame is popped, and the next call reuses that space", ja: "スタックフレームが取り除かれ、次に呼ばれた関数がその場所を使い回す" },
+        { en: "They are popped with the stack frame, and the next call reuses that space", ja: "スタックフレームといっしょに取り除かれ、次に呼ばれた関数がその場所を使い回す" },
         { en: "They stay reserved for that function until the program ends", ja: "プログラムが終わるまで、その関数のために確保されたまま残る" },
       ],
       answer: 2,

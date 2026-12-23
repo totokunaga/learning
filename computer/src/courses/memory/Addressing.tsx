@@ -79,7 +79,7 @@ export default function AddressingLesson() {
           <T
             en={
               <>
-                Picture a library. The bank is a room, the row is a shelf, and the column is one book on the shelf. The
+                Picture a library. This time the library is one DRAM chip. The bank is a room, the row is a shelf, and the column is one book on the shelf. The
                 library has a rule. You must carry the whole shelf to your desk before you can take a book. Once the shelf
                 is on your desk, grabbing another book from it is quick. A book from a different shelf means carrying
                 this shelf back and fetching the other one.
@@ -87,7 +87,7 @@ export default function AddressingLesson() {
             }
             ja={
               <>
-                図書館を思い浮かべてください。バンクは部屋、行は本棚の1段、列はその段にある1冊の本です。この図書館には、本を1冊取るには、まずその段をまるごと机まで運ばなければならない、というきまりがあります。段がいったん机の上にあれば、そこから別の本を取るのはすぐです。でも別の段の本がほしいときは、いまの段を棚に戻してから、別の段を運んでこなければなりません。
+                図書館を思い浮かべてください。今度は、図書館がDRAMチップ1個です。バンクは部屋、行は本棚の1段、列はその段にある1冊の本です。この図書館には、本を1冊取るには、まずその段をまるごと机まで運ばなければならない、というきまりがあります。段がいったん机の上にあれば、そこから別の本を取るのはすぐです。でも別の段の本がほしいときは、いまの段を棚に戻してから、別の段を運んでこなければなりません。
               </>
             }
           />
@@ -197,7 +197,7 @@ export default function AddressingLesson() {
             <>
               リード1回で、8回の転送がひと続きになった
               <strong>バースト</strong>
-              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックでは、クロックが1秒に16億回刻みます。1回刻むごとに2回転送するので、1秒に32億回の転送になります。32億 × 8バイト = 25.6 GBなので、1秒あたり最大25.6 GBを届けられます。
+              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これは<Term def={GLOSSARY.cacheLine}>キャッシュライン</Term>1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックでは、クロックは1秒に16億回ティックします。1ティックごとに2回転送するので、1秒に32億回の転送になります。32億 × 8バイト = 25.6 GBなので、1秒あたり最大25.6 GBを届けられます。
             </>
           }
         />

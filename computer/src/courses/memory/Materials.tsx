@@ -36,7 +36,7 @@ export default function MaterialsLesson() {
         <T
           en={
             <>
-              A RAM stick has four kinds of parts. The <strong>circuit board</strong> holds everything together. The black{" "}
+              A RAM stick has four main kinds of parts. The <strong>circuit board</strong> holds everything together. The black{" "}
               <strong><Term def={GLOSSARY.dram}>DRAM</Term> chips</strong> store the bits. The <strong>gold contacts</strong> along the bottom edge connect
               the stick to the motherboard. A small chip called the <strong>SPD</strong>, short for serial presence detect, holds a record of
               what kind of stick it is, and the computer reads that record.
@@ -44,7 +44,7 @@ export default function MaterialsLesson() {
           }
           ja={
             <>
-              RAMスティックの部品は4種類です。<strong>基板</strong>がすべてを支えています。黒い
+              RAMスティックのおもな部品は4種類です。<strong>基板</strong>がすべてを支えています。黒い
               <strong><Term def={GLOSSARY.dram}>DRAM</Term>チップ</strong>がビットを記憶します。下のふちに並ぶ<strong>金の端子</strong>
               が、スティックとマザーボードをつなぎます。<strong>SPD</strong>
               （シリアル・プレゼンス・ディテクト）という小さなチップには、これがどんな種類のスティックなのかが記録されていて、コンピュータがそれを読み取ります。
@@ -82,12 +82,12 @@ export default function MaterialsLesson() {
             en={
               <>
                 The board, the copper, and the gold do not store a single bit. They only carry power and signals. Every bit
-                on the stick is stored in the silicon inside the black chips.
+                your programs use is stored in the silicon inside the black DRAM chips.
               </>
             }
             ja={
               <>
-                基板も銅も金も、ビットは1つも記憶していません。電気と信号を運んでいるだけです。スティックのビットは、すべて黒いチップの中のシリコンに記憶されています。
+                基板も銅も金も、ビットは1つも記憶していません。電気と信号を運んでいるだけです。プログラムが使うビットは、すべて黒いDRAMチップの中のシリコンに記憶されています。
               </>
             }
           />

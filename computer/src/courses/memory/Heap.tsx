@@ -80,14 +80,14 @@ export default function HeapLesson() {
             en={
               <>
                 Real <Term def={GLOSSARY.allocator}>allocators</Term> keep a few bytes of bookkeeping, such as the block's size, next to each block. They also
-                round sizes up. When the heap runs out, malloc asks the operating system for more pages. It returns NULL
+                round sizes up. When the heap runs out, malloc asks the operating system for more pages. It returns NULL, the null pointer from the virtual memory lesson,
                 only if it cannot get them.
               </>
             }
             ja={
               <>
                 本物の<Term def={GLOSSARY.allocator}>メモリアロケータ</Term>（メモリを確保するしくみ）は、ブロックの大きさなどの管理用の情報を、それぞれのブロックのとなりに数バイト置いています。大きさも切りのよい数に切り上げます。ヒープが足りなくなると、malloc
-                はOSにページを追加してもらいます。追加できなかったときだけ、NULL を返します。
+                はOSにページを追加してもらいます。追加できなかったときだけ、NULL（仮想メモリのレッスンで見たヌルポインタ）を返します。
               </>
             }
           />
@@ -121,14 +121,14 @@ export default function HeapLesson() {
         <T
           en={
             <>
-              Languages such as Java, Python, and JavaScript have a <strong>garbage collector</strong> instead. It finds
+              Languages such as Java and JavaScript have a <strong>garbage collector</strong> instead. It finds
               the blocks that no variable can reach and frees them for you. One classic way is <em>mark and sweep</em>.
               The end of the demo below shows it.
             </>
           }
           ja={
             <>
-              Java、Python、JavaScriptなどの言語には、代わりに<strong>ガベージコレクタ</strong>
+              JavaやJavaScriptなどの言語には、代わりに<strong>ガベージコレクタ</strong>
               があります。ガベージコレクタは、どの変数からもたどり着けないブロックを見つけて、自動で解放します。昔からある方法の1つが
               <em>マーク・アンド・スイープ</em>です。下のデモの最後で、この方法を見ることができます。
             </>

@@ -42,8 +42,8 @@ const DECLARATION: Readonly<Record<CType, { code: string; sizeof: string; value:
     value: N_ADDRESS,
     color: "var(--warn)",
     note: {
-      en: `Eight bytes, because a 64-bit machine stores every address in 64 bits. This pointer holds ${toHex(N_ADDRESS, 12)}, the address where n is stored. The 2 highest bytes are 0, because today's PCs use only the low 48 bits of an address.`,
-      ja: `8バイトです。64ビットのマシンは、アドレスを64ビットで持つからです。このポインタには、nが置かれているアドレス ${toHex(N_ADDRESS, 12)} が入っています。いちばん上の位の2バイトが0なのは、いまのPCがアドレスの下48ビットしか使わないからです。`,
+      en: `Eight bytes, because a 64-bit machine stores every address in 64 bits. This pointer holds ${toHex(N_ADDRESS, 12)}, the address where n is stored. The 2 highest bytes are 0, because most of today's PCs use only the low 48 bits of an address.`,
+      ja: `8バイトです。64ビットのマシンは、アドレスを64ビットで持つからです。このポインタには、nが置かれているアドレス ${toHex(N_ADDRESS, 12)} が入っています。いちばん上の位の2バイトが0なのは、いまのPCの多くがアドレスの下48ビットしか使わないからです。`,
     },
   },
 };

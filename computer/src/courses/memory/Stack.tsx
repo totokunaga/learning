@@ -150,15 +150,15 @@ export default function StackLesson() {
             en={
               <>
                 On Linux, the stack of a program's main thread is usually limited to 8 MB. A frame of{" "}
-                <code>fact</code> takes a few dozen bytes, so it would take well over ten thousand calls to fill it. Our
-                toy stack has room for only 8 frames, so you can watch it overflow. The question and answer site Stack
+                <code>fact</code> takes a few dozen bytes, so it would take more than a hundred thousand calls to fill it.
+                Our toy stack has room for only 8 frames, main's and seven of fact's, so you can watch it overflow. The question and answer site Stack
                 Overflow is named after this crash.
               </>
             }
             ja={
               <>
                 Linuxでは、プログラムのメインスレッドのスタックは、ふつう8 MBまでに制限されています。<code>fact</code>{" "}
-                のフレームは数十バイトなので、いっぱいにするには1万回をはるかに超える呼び出しが必要です。このおもちゃのスタックにはフレーム8個分の場所しかないので、オーバーフローするようすを見ることができます。プログラミングの質問サイト「Stack
+                のフレームは数十バイトなので、いっぱいにするには10万回を超える呼び出しが必要です。このおもちゃのスタックには、main のフレームと fact のフレーム7個分、合わせて8個分の場所しかないので、オーバーフローするようすを見ることができます。プログラミングの質問サイト「Stack
                 Overflow」の名前は、この現象から来ています。
               </>
             }
