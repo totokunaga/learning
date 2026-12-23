@@ -80,7 +80,7 @@ export default function GatesLesson() {
             <>
               The lamp circuits above are a model. In a chip, a logic gate's output is a wire that leads to the transistor
               gates of the next logic gate. That wire must connect to either the power line, at 1 volt, or ground, at 0
-              volts. Choosing between the two takes a second kind of transistor. Both kinds appeared in lesson 2. An{" "}
+              volts. Choosing between the two takes a second kind of transistor. Both kinds appeared in Lesson 2. An{" "}
               <strong>nMOS</strong> transistor turns on when its gate is 1. A <strong>pMOS</strong> transistor is its
               mirror image and turns on when its gate is 0. Two nMOS on the same input would turn on and off together.
               With one of each, every input turns on exactly one of the pair, so the output always connects to one

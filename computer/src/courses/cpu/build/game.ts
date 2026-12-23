@@ -203,7 +203,7 @@ export const STEPS: readonly Step[] = [
       ja: "数の各ビットは、それぞれ別の配線を伝わります。配線の長さはまちまちで、短い配線のビットが先に届きます。受け手が、送られた数を正しく読めるようにするにはどうしますか？",
     },
     answer: {
-      label: { en: "Add a clock that ticks at a steady rate", ja: "一定の速さでティックするクロックを加える" },
+      label: { en: "Add a clock that ticks at a steady rate", ja: "一定の速さでティックを刻むクロックを加える" },
       why: {
         en: "On every tick, each part reads its inputs and updates its output. The new outputs then have a whole tick, until the next one, to arrive. A tick must last longer than a signal takes on the slowest path.",
         ja: "ティックのたびに、各部品は入力を読み取って、出力を更新します。新しい出力が届くまでに、次のティックまで丸1ティック分の時間があります。1ティックは、いちばん遅い経路を信号が伝わる時間よりも長くなければなりません。",

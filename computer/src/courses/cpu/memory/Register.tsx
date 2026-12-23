@@ -140,17 +140,17 @@ function status(write: boolean, data: readonly boolean[], stored: readonly boole
   if (last === true)
     return {
       en: `The clock ticked with WRITE = 1. All 8 flip-flops stored their input bit at the same instant, so the register now holds ${held}.`,
-      ja: `WRITE = 1 でクロックがティックしました。8個のフリップフロップが同じ瞬間にそれぞれの入力ビットを記憶したので、レジスタはいま${held}を持っています。`,
+      ja: `WRITE = 1 でティックが来ました。8個のフリップフロップが同じ瞬間にそれぞれの入力ビットを記憶したので、レジスタはいま${held}を持っています。`,
     };
   if (last === false)
     return input === held
       ? {
           en: `The clock ticked with WRITE = 0. Each flip-flop took its own Q back, so the register still holds ${held}.`,
-          ja: `WRITE = 0 でクロックがティックしました。どのフリップフロップも自分のQを取り込み直したので、レジスタは${held}のままです。`,
+          ja: `WRITE = 0 でティックが来ました。どのフリップフロップも自分のQを取り込み直したので、レジスタは${held}のままです。`,
         }
       : {
           en: `The clock ticked with WRITE = 0. Each flip-flop took its own Q back, so the register still holds ${held}, even though the inputs say ${input}.`,
-          ja: `WRITE = 0 でクロックがティックしました。どのフリップフロップも自分のQを取り込み直したので、入力が${input}でも、レジスタは${held}のままです。`,
+          ja: `WRITE = 0 でティックが来ました。どのフリップフロップも自分のQを取り込み直したので、入力が${input}でも、レジスタは${held}のままです。`,
         };
   if (write)
     return {
@@ -187,7 +187,7 @@ export function Register() {
       title={{ en: "A register: 8 flip-flops on one clock", ja: "レジスタ：1本のクロックを共有する8個のフリップフロップ" }}
       hint={{
         en: "Flip some input bits and tick the clock. Then switch WRITE to 0, flip the inputs again, and tick once more. The register keeps its value.",
-        ja: "入力のビットをいくつか切り替えて、クロックを1ティック進めましょう。次にWRITEを0にしてから入力を変え、もう一度ティックすると、レジスタは値を保ちます。",
+        ja: "入力のビットをいくつか切り替えて、クロックを1ティック進めましょう。次にWRITEを0にしてから入力を変え、もう一度ティックを進めると、レジスタは値を保ちます。",
       }}
     >
       <svg viewBox="0 0 600 206" width={600} role="group" aria-label={t({ en: `Register holding ${fromBits(stored)}`, ja: `${fromBits(stored)}を持っているレジスタ` })}>

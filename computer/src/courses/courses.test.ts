@@ -1,7 +1,20 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { courses, entries } from ".";
 
 describe("course deck", () => {
+  it("points every in-lesson link at a page that exists", () => {
+    const files = readdirSync(__dirname, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx"));
+    const hashes = new Set(entries.map((e) => e.hash));
+    const broken = files.flatMap((f) =>
+      [...readFileSync(join(__dirname, f), "utf8").matchAll(/href="#([^"]*)"/g)]
+        .filter((m) => !hashes.has(m[1] ?? ""))
+        .map((m) => `${f} → #${m[1]}`),
+    );
+    expect(broken).toEqual([]);
+  });
+
   it("gives every page its own hash", () => {
     expect(new Set(entries.map((e) => e.hash)).size).toBe(entries.length);
   });

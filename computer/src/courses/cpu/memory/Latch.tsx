@@ -95,8 +95,8 @@ export function Latch() {
     <Stage
       title={{ en: "A latch: a loop that remembers one bit", ja: "ラッチ：1ビットを覚えるループ" }}
       hint={{
-        en: "Press Set and wait for the button's color to go back to normal. Q stays at 1. Press Reset to clear it to 0.",
-        ja: "「セット」を押して、ボタンの色が元に戻るまで待ちましょう。Qは1のままです。「リセット」を押すと0に戻ります。",
+        en: "Press Set and wait for the button's color to go back to normal (that means S is back at 0). Q stays at 1. Press Reset to clear it to 0.",
+        ja: "「セット」を押して、ボタンの色が元に戻るまで待ちましょう（Sが0に戻ったしるしです）。Qは1のままです。「リセット」を押すと0に戻ります。",
       }}
     >
       <svg

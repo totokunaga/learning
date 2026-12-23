@@ -54,7 +54,7 @@ export default function SignalsLesson() {
             <>
               Real wires are noisy. Nearby wires, heat, and the power supply all push the voltage up and down a little.
               So a chip never needs an exact value. Anything above a high threshold reads as 1, and anything below a
-              low threshold reads as 0. These two thresholds are not the transistor's threshold voltage from lesson 2.
+              low threshold reads as 0. These two thresholds are not the transistor's threshold voltage from Lesson 2.
               Circuits are designed to keep the voltage out of the band in between.
             </>
           }
@@ -131,17 +131,36 @@ export default function SignalsLesson() {
         <T
           en={
             <>
-              A number travels on several wires at once, one per bit, and those wires rarely have the same length. With
-              two wires you can send four numbers. 0 is 00, 1 is 01, 2 is 10, and 3 is 11. The left digit counts 2s and
-              the right digit counts 1s, so 11 means 2 + 1. <a href="#adder">Lesson 5</a> explains this way of writing
-              numbers, called binary. Below, a sender counts 0, 1, 2, 3 on two wires. The 2s bit takes a long path and
-              the 1s bit takes a short one. The times are in <Term def={GLOSSARY.nanosecond}>nanoseconds</Term> (ns).
-              First, watch what happens if the receiver reads the wires the moment either one changes.
+              A number travels on several wires at once, one per bit, and those wires rarely have the same length.
+              Below, a sender counts 0, 1, 2, 3 on two wires. In binary these are 00, 01, 10, and 11, where the left
+              digit counts 2s and the right digit counts 1s (<a href="#cpu/adder">Lesson 5</a> explains binary). The 2s bit
+              takes a long path and the 1s bit a short one. The times are in{" "}
+              <Term def={GLOSSARY.nanosecond}>nanoseconds</Term> (ns). First, watch what happens if the receiver reads
+              the wires the moment either one changes.
             </>
           }
           ja={
             <>
-              数は、ビットごとに1本ずつ、何本かの配線で同時に送られます。その配線の長さがそろうことはめったにありません。2本の配線で、4つの数を送れます。0は00、1は01、2は10、3は11です。左の桁は2の位、右の桁は1の位を表すので、11は2 + 1です。この数の書き方（2進数）は、<a href="#adder">レッスン5</a>でくわしく学びます。下の図では、送信側が2本の配線で0、1、2、3と数えます。2の位のビットは長い経路を、1の位のビットは短い経路を通ります。時間の単位は<Term def={GLOSSARY.nanosecond}>ナノ秒</Term>（ns）です。まずは、どちらかの配線が変わった瞬間に受信側が読み取ると、どうなるかを見てみましょう。
+              数は、ビットごとに1本ずつ、何本かの配線で同時に送られます。その配線の長さがそろうことはめったにありません。下の図では、送信側が2本の配線で0、1、2、3と数えます。2進数で書くと00、01、10、11で、左の桁が2の位、右の桁が1の位です（2進数は<a href="#cpu/adder">レッスン5</a>でくわしく学びます）。2の位のビットは長い経路を、1の位のビットは短い経路を通ります。時間の単位は<Term def={GLOSSARY.nanosecond}>ナノ秒</Term>（ns）です。まずは、どちらかの配線が変わった瞬間に受信側が読み取ると、どうなるかを見てみましょう。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Then try the fix, a <strong>clock</strong>. A clock is one signal that flips between 0 and 1 at a steady
+              rate and reaches every part of the chip. Each rise from 0 to 1 is a <strong>tick</strong>. Every part
+              reads its inputs only on a tick. The slider sets how long one tick lasts.
+            </>
+          }
+          ja={
+            <>
+              次に、解決策の<strong>クロック</strong>
+              を試します。クロックは、一定のリズムで0と1を行き来する1本の信号で、チップのすみずみまで届きます。クロックが0から1に上がる瞬間を
+              <strong>ティック</strong>
+              と呼びます。各部分は、ティックのときだけ入力を読みます。スライダーで、1ティックの長さを変えられます。
             </>
           }
         />
@@ -159,19 +178,14 @@ export default function SignalsLesson() {
         <T
           en={
             <>
-              The fix is a <strong>clock</strong>, one signal that flips between 0 and 1 at a steady rate and reaches
-              every part of the chip. Each rise from 0 to 1 is a <strong>tick</strong>. On every tick, each part of the chip
-              reads its inputs and updates its output. The new outputs then have a whole tick, until the next one, to
+              On every tick, each part of the chip reads its inputs and updates its output. The new outputs then have a whole tick, until the next one, to
               travel and settle. A tick must last longer than a signal takes on the slowest path, so the slowest path sets how
               fast a chip can run.
             </>
           }
           ja={
             <>
-              そこで使うのが<strong>クロック</strong>
-              です。クロックは、一定のリズムで0と1を行き来する1本の信号で、チップのすみずみまで届きます。クロックが0から1に上がる瞬間を
-              <strong>ティック</strong>
-              と呼びます。ティックのたびに、チップの各部分は入力を読み取って、出力を更新します。新しい出力が伝わって落ち着くまでに、次のティックまで丸1ティック分の時間があります。1ティックは、いちばん遅い経路を信号が通る時間より長くなければなりません。そのため、いちばん遅い経路がチップの速さの上限を決めます。
+              ティックのたびに、チップの各部分は入力を読み取って、出力を更新します。新しい出力は、次のティックまでの丸1ティックの間に、伝わって落ち着けばよいのです。1ティックは、いちばん遅い経路を信号が通る時間より長くなければなりません。そのため、いちばん遅い経路がチップの速さの上限を決めます。
             </>
           }
         />
@@ -202,7 +216,7 @@ export default function SignalsLesson() {
           }
           ja={
             <>
-              クロックの速さは、1秒あたりのティック数を表すヘルツ（Hz）という単位で測ります。1ギガヘルツ（GHz）は1秒に10億ティックなので、3 GHzのCPUは1秒間に3,000,000,000回ティックします。
+              クロックの速さは、1秒あたりのティック数を表すヘルツ（Hz）という単位で測ります。1ギガヘルツ（GHz）は1秒に10億ティックなので、3 GHzのCPUは1秒間に3,000,000,000ティックあります。
             </>
           }
         />

@@ -103,9 +103,12 @@ export default function MemoryLesson() {
           en={
             <>
               While E is 1, every change of D gets through, but a CPU needs to keep only the value D had at one instant.
+              Here is why. A register's output often feeds back into its own input, for example when the CPU adds B to
+              A and stores the sum back in A. If the latch stayed open, the new sum would loop around and be added
+              again and again until E fell. The "Why the edge matters" tab below shows this.
               A <strong>flip-flop</strong> is two D latches in a row that take turns. While the clock is 0, the first
               latch follows D and the second holds Q. When the clock rises to 1, the first latch freezes the value D had
-              at that instant, and the second passes it on to Q. That rise is a tick from lesson 3, also called the{" "}
+              at that instant, and the second passes it on to Q. That rise is a tick from Lesson 3, also called the{" "}
               <strong>rising edge</strong>. Q then ignores D until the next rising edge. To make the latches take
               turns, the first latch's E gets NOT CLK and the second's gets CLK.
             </>
@@ -113,6 +116,7 @@ export default function MemoryLesson() {
           ja={
             <>
               Eが1の間は、Dの変化がすべて通り抜けてしまいます。でもCPUに必要なのは、ある一瞬のDの値だけを取っておくことです。
+              わけはこうです。レジスタの出力は、自分の入力へ戻ってくることがよくあります。たとえば、AにBを足して、その和をまたAにしまう場合です。ラッチが開いたままだと、新しい和がぐるっと回って、Eが0になるまで何度も足されてしまいます。下の「立ち上がりが大事なわけ」タブで試してみましょう。
               <strong>フリップフロップ</strong>
               は、交代で働く2つのDラッチです。クロックが0の間、1つ目のラッチはDに従い、2つ目はQを保ちます。クロックが1に上がると、1つ目はその瞬間のDの値で止まり、2つ目がその値をQへ渡します。この瞬間が、レッスン3で見たティックです。
               <strong>クロックの立ち上がり</strong>
@@ -176,7 +180,7 @@ export default function MemoryLesson() {
           ja={
             <>
               さらに、各ビットには<strong>マルチプレクサ</strong>
-              という小さな<Term def={GLOSSARY.selector}>セレクタ</Term>がついています。WRITEが1のとき、セレクタは入力ビットをフリップフロップへ通します。WRITEが0のときはフリップフロップ自身のQを戻すので、ティックしても同じビットがもう一度記憶されるだけです。
+              という小さな<Term def={GLOSSARY.selector}>セレクタ</Term>がついています。WRITEが1のとき、セレクタは入力ビットをフリップフロップへ通します。WRITEが0のときはフリップフロップ自身のQを戻すので、ティックが来ても同じビットがもう一度記憶されるだけです。
             </>
           }
         />

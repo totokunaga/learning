@@ -32,14 +32,14 @@ export default function SiliconLesson() {
         <T
           en={
             <>
-              A CPU is a flat square of silicon a little smaller than a postage stamp. Silicon is the same element you
+              A CPU is a flat square of silicon about the size of a fingernail. Silicon is the same element you
               find in ordinary beach sand. Turning sand into a working chip takes a factory about three months and
               hundreds of steps. Let's follow that journey.
             </>
           }
           ja={
             <>
-              CPUは、切手より少し小さい、平らで四角いシリコンの板です。シリコンは、ふつうの海辺の砂に含まれているのと同じ元素です。砂から実際に動くチップを作るには、工場で約3か月、数百もの工程がかかります。その道のりをたどってみましょう。
+              CPUは、指の爪くらいの大きさの、平らで四角いシリコンの板です。シリコンは、ふつうの海辺の砂に含まれているのと同じ元素です。砂から実際に動くチップを作るには、工場で約3か月、数百もの工程がかかります。その道のりをたどってみましょう。
             </>
           }
         />
@@ -69,7 +69,7 @@ export default function SiliconLesson() {
         <T
           en={
             <>
-              Heat matters too. In a crystal like silicon, neighboring atoms hold on to each other by sharing
+              The answer starts with heat. In a crystal like silicon, neighboring atoms hold on to each other by sharing
               electrons, and each of these links is called a bond. Heat gives some electrons enough energy to break
               free of their bonds, and a free electron can carry current even when the switch is OFF. The{" "}
               <strong>band gap</strong> is the energy an electron needs to break free. A material with a small band gap
@@ -78,7 +78,7 @@ export default function SiliconLesson() {
           }
           ja={
             <>
-              熱も関係します。シリコンのような結晶では、隣り合う原子どうしが電子を分け合ってつながっています。このつながりを結合と呼びます。熱をもらった電子の一部は、結合から抜け出して自由になります。自由になった電子は、スイッチがOFFでも電流を運んでしまいます。電子が結合から抜け出すのに必要なエネルギーを
+              答えのかぎは熱です。シリコンのような結晶では、隣り合う原子どうしが電子を分け合ってつながっています。このつながりを結合と呼びます。熱をもらった電子の一部は、結合から抜け出して自由になります。自由になった電子は、スイッチがOFFでも電流を運んでしまいます。電子が結合から抜け出すのに必要なエネルギーを
               <strong>バンドギャップ</strong>
               と呼びます。バンドギャップが小さい材料は、熱くなると電流が漏れます。
             </>
@@ -104,7 +104,7 @@ export default function SiliconLesson() {
               <>
                 <strong>It switches, and it stays OFF when hot.</strong> Silicon is a semiconductor, so after{" "}
                 <JumpTo id="si-crystal">doping</JumpTo>, a <Term def={GLOSSARY.voltage}>voltage</Term> can turn it
-                on and off. <a href="#transistor">Lesson 2</a> shows how. Its band gap of 1.12{" "}
+                on and off. <a href="#cpu/transistor">Lesson 2</a> shows how. Its band gap of 1.12{" "}
                 <Term def={GLOSSARY.electronVolt}>eV</Term> is big enough that its{" "}
                 <Term def={GLOSSARY.transistor}>transistors</Term> still switch off in a hot CPU.
               </>
@@ -114,7 +114,7 @@ export default function SiliconLesson() {
                 <strong>切り替えができて、熱くてもOFFのままでいられる。</strong>
                 シリコンは半導体なので、<JumpTo id="si-crystal">ドーピング</JumpTo>
                 をしておけば、<Term def={GLOSSARY.voltage}>電圧</Term>でONとOFFを切り替えられます。そのしくみは
-                <a href="#transistor">レッスン2</a>で学びます。バンドギャップは1.12{" "}
+                <a href="#cpu/transistor">レッスン2</a>で学びます。バンドギャップは1.12{" "}
                 <Term def={GLOSSARY.electronVolt}>eV</Term>と十分に大きいので、CPUが熱くなっても
                 <Term def={GLOSSARY.transistor}>トランジスタ</Term>をOFFにできます。
               </>
@@ -346,13 +346,13 @@ export default function SiliconLesson() {
         <T
           en={
             <>
-              A finished chip is built in layers from three ingredients. They are the same three that the masks print
-              in step 5 of the journey above.
+              A finished chip is built in layers from three ingredients. Step 5 of the journey above printed these
+              layers one at a time.
             </>
           }
           ja={
             <>
-              完成したチップは、3つの要素を層のように積み重ねてできています。上の「チップができるまで」のステップ5で、マスクを使って焼き付けていたのと同じ3つです。
+              完成したチップは、3つの要素を層のように積み重ねてできています。上の「チップができるまで」のステップ5では、これらの層を1枚ずつ焼き付けていました。
             </>
           }
         />
@@ -363,14 +363,14 @@ export default function SiliconLesson() {
             en={
               <>
                 <strong>Transistors.</strong> These are the switches, made of doped silicon in the bottom layer. A modern
-                CPU has billions of them. <a href="#transistor">Lesson 2</a> shows how one works.
+                CPU has billions of them. <a href="#cpu/transistor">Lesson 2</a> shows how one works.
               </>
             }
             ja={
               <>
                 <strong>トランジスタ。</strong>
                 いちばん下の層にある、ドーピングしたシリコンでできたスイッチです。最新のCPUには何十億個もあります。しくみは
-                <a href="#transistor">レッスン2</a>で学びます。
+                <a href="#cpu/transistor">レッスン2</a>で学びます。
               </>
             }
           />

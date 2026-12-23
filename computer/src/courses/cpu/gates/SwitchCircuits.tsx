@@ -76,8 +76,8 @@ const CIRCUITS: readonly Circuit[] = [
     wiring: { en: "Shortcut", ja: "近道" },
     gate: "NOT",
     explain: {
-      en: "Here the switch is a shortcut around the lamp. Turn A on and the current flows through the switch instead of the lamp. So when A is on, the lamp is off, and when A is off, the lamp is on. That is NOT. The resistor keeps the current small, so the shortcut is not a short circuit.",
-      ja: "ここでは、スイッチがランプをよけて通る近道になっています。AをONにすると、電流はランプではなくスイッチのほうを流れます。つまり、AがONならランプは消え、AがOFFならランプはつきます。これがNOTです。抵抗が電流を小さく抑えるので、近道がショートになることはありません。",
+      en: "Here the switch is a shortcut around the lamp. Turn A on and the current flows through the switch instead of the lamp. So when A is on, the lamp is off, and when A is off, the lamp is on. That is NOT. The resistor, a part that limits current, keeps the current small, so the power line never connects straight to ground.",
+      ja: "ここでは、スイッチがランプをよけて通る近道になっています。AをONにすると、電流はランプではなくスイッチのほうを流れます。つまり、AがONならランプは消え、AがOFFならランプはつきます。これがNOTです。抵抗（電流を小さくおさえる部品）があるので、電源線がグラウンドに直接つながることはありません。",
     },
     segments: [
       { d: "M50 100 V40 H120", live: always },

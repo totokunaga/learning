@@ -170,7 +170,7 @@ export default function CpuCycleLesson() {
         </li>
         <li>
           <T
-            en={<><b>ALU (arithmetic logic unit)</b>: does the math. It is not a register. It is built from gates and adders like the one in lesson 5, so it stores nothing and works out an answer from whatever is on its inputs right now.</>}
+            en={<><b>ALU (arithmetic logic unit)</b>: does the math. It is not a register. It is built from gates and adders like the one in Lesson 5, so it stores nothing and works out an answer from whatever is on its inputs right now.</>}
             ja={<><b>ALU（算術論理演算装置）</b>：計算をする部分です。レジスタではありません。ゲートと、レッスン5で見たような加算器でできているので、何も記憶せず、いま入力に来ている値から答えを出します。</>}
           />
         </li>
@@ -280,7 +280,7 @@ export default function CpuCycleLesson() {
             }
             ja={
               <>
-                このおもちゃのCPUは、1つの命令に5〜8ティックかかります。本物のコアは1秒間に何十億回もティックし、1回のティックでいくつもの命令を完了させることができます。そのための工夫は2つあります。まず、別々の命令のステップを重ねて同時に進めます。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
+                このおもちゃのCPUは、1つの命令に5〜8ティックかかります。本物のコアでは1秒間に何十億ものティックがあり、1回のティックでいくつもの命令を完了させることができます。そのための工夫は2つあります。まず、別々の命令のステップを重ねて同時に進めます。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
               </>
             }
           />

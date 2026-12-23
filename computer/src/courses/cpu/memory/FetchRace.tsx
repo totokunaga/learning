@@ -37,10 +37,10 @@ export function FetchRace() {
 
   return (
     <Stage
-      title={{ en: "The fetch race", ja: "フェッチ競争" }}
+      title={{ en: "Race to the data", ja: "データまでの競争" }}
       hint={{
-        en: "Press the button. The CPU asks every level for a value at the same moment. Getting a value from memory is called a fetch.",
-        ja: "ボタンを押すと、CPUがすべての階層へ同時に値を取りに行きます。メモリから値を取ってくることを「フェッチ」といいます。",
+        en: "Press the button. The CPU asks every level for a value at the same moment. Reading a value from memory is called a load.",
+        ja: "ボタンを押すと、CPUがすべての階層へ同時に値を取りに行きます。メモリから値を読み込むことを「ロード」といいます。",
       }}
     >
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", marginBottom: 12 }}>
@@ -132,7 +132,7 @@ export function FetchRace() {
       </div>
       <div className="controls">
         <button className="btn primary" onClick={() => setStartedAt(performance.now())} disabled={running}>
-          🏁 {over ? t({ en: "Race again", ja: "もう一度" }) : t({ en: "Fetch a value!", ja: "値をフェッチ！" })}
+          🏁 {over ? t({ en: "Race again", ja: "もう一度" }) : t({ en: "Load a value!", ja: "値をロード！" })}
         </button>
         {over && (
           <span style={{ color: "var(--warn)" }}>

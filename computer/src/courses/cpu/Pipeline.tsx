@@ -178,7 +178,7 @@ export default function PipelineLesson() {
           }
           ja={
             <>
-              パイプラインがいっぱいのまま進めるのは、どの命令も、使う値が間に合っているときだけです。前の命令がまだ書き込んでいない結果を必要とする命令は、待つしかありません。このように、パイプラインの流れをじゃまするものを<b>ハザード</b>と呼びます。上の<b>データハザード</b>を試してみましょう。⏸のマスは、結果を待っている命令です。このように待つことを<b>ストール</b>と呼びます。ストールすると、待っている命令より先のステージに空きの枠ができて、パイプラインを流れていきます。この空きの枠を<b>バブル</b>と呼びます。
+              パイプラインがいっぱいのまま進めるのは、どの命令も、使う値が間に合っているときだけです。前の命令がまだ書き込んでいない結果を必要とする命令は、待つしかありません。このように、パイプラインの流れをじゃまするものを<b>ハザード</b>と呼びます。上の<b>データハザード</b>を試してみましょう。⏸のマスは、結果を待っている命令です。このように待つことを<b>ストール</b>と呼びます。ストールすると、待っている命令の前に空きの枠ができます。この枠は、命令と同じようにパイプラインを流れていきます。この空きの枠を<b>バブル</b>と呼びます。
             </>
           }
         />
@@ -188,12 +188,13 @@ export default function PipelineLesson() {
           en={
             <>
               Jumps stall the pipeline too. Another name for a jump is a <b>branch</b>. Until a jump has executed, the CPU doesn't know which instruction comes
-              next, so it can't fetch anything. Try <b>Jump</b> and watch the Fetch stage sit empty.
+              next, so it can't fetch anything. That is true even when the jump lands on the next line, as it does here.
+              Try <b>Jump</b> and watch the Fetch stage sit empty.
             </>
           }
           ja={
             <>
-              ジャンプもパイプラインを止めます。ジャンプは<b>分岐</b>とも呼ばれます。ジャンプ命令の実行が終わるまで、CPUは次にどの命令が来るのかわからないので、何もフェッチできません。<b>ジャンプ</b>を選んで、フェッチのステージが空のままになるところを見てみましょう。
+              ジャンプもパイプラインを止めます。ジャンプは<b>分岐</b>とも呼ばれます。ジャンプ命令の実行が終わるまで、CPUは次にどの命令が来るのかわからないので、何もフェッチできません。ここでの例のように飛び先がすぐ次の命令でも、ジャンプを実行するまでCPUにはそれがわかりません。<b>ジャンプ</b>を選んで、フェッチのステージが空のままになるところを見てみましょう。
             </>
           }
         />
@@ -222,13 +223,13 @@ export default function PipelineLesson() {
           <T
             en={
               <>
-                Each instruction still needs 4 cycles from start to finish. Once the pipeline is full, watch the{" "}
+                When nothing stalls, each instruction still needs 4 cycles from start to finish. Once the pipeline is full, watch the{" "}
                 <b>Done</b> tray. How often does a new instruction arrive there?
               </>
             }
             ja={
               <>
-                1つの命令が始まってから終わるまでには、やはり4サイクルかかります。パイプラインがいっぱいになったら、<b>完了</b>の箱を見てください。新しい命令は、どれくらいの間隔で届くでしょう？
+                ストールがなければ、1つの命令が始まってから終わるまでには、やはり4サイクルかかります。パイプラインがいっぱいになったら、<b>完了</b>の箱を見てください。新しい命令は、どれくらいの間隔で届くでしょう？
               </>
             }
           />

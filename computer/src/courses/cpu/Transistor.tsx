@@ -22,7 +22,7 @@ export default function TransistorLesson() {
           }
           ja={
             <>
-              トランジスタは、動く部品のないスイッチです。指でレバーを押す代わりに、小さな電圧でONとOFFを切り替えます。ノートパソコンのCPUは、このスイッチを数百億個もつなぎ合わせたものです。そのうち最もよく動くスイッチは、1秒間に何十億回も切りかわります。このコースの残りはすべて、そのつなぎ方の話です。
+              トランジスタは、動く部品のないスイッチです。指でレバーを押す代わりに、小さな電圧でONとOFFを切り替えます。ノートパソコンのCPUは、このスイッチを数百億個もつなぎ合わせたものです。そのうちいちばん忙しいスイッチは、1秒間に何十億回も切りかわります。このコースの残りはすべて、そのつなぎ方の話です。
             </>
           }
         />
@@ -227,7 +227,7 @@ export default function TransistorLesson() {
             <>
               The oxide stops current from passing through the gate into the silicon. The gate and the silicon under it
               act as a <strong>capacitor</strong>, two conductors with an insulator between them. Connect the wire to the
-              power line and electrons flow off the gate until the gate reaches 1 volt. Then the current stops, and the gate
+              power line and electrons flow off the gate, leaving it positively charged, until it reaches 1 volt. Then the current stops, and the gate
               stays charged. Connect the wire to ground and electrons flow back until the gate is at 0 volts. The gate
               needs a short burst of current each time it flips and almost none while it holds still.
             </>
@@ -236,7 +236,7 @@ export default function TransistorLesson() {
             <>
               酸化膜があるので、電流はゲートを通り抜けてシリコンへ流れることはできません。ゲートとその下のシリコンは、2つの導体の間に絶縁体をはさんだ
               <strong>コンデンサ</strong>
-              として働きます。配線を電源線につなぐと、ゲートが1ボルトになるまで電子がゲートから流れ出ます。そこで電流は止まり、ゲートは充電されたままになります。配線をグラウンドにつなぐと、ゲートが0ボルトになるまで電子が戻ってきます。ゲートが電流を使うのは切りかわる瞬間だけで、じっとしている間はほとんど使いません。
+              として働きます。配線を電源線につなぐと、電子がゲートから流れ出て、ゲートはプラスに帯電します。ゲートが1ボルトになると電流は止まり、ゲートは充電されたままになります。配線をグラウンドにつなぐと、ゲートが0ボルトになるまで電子が戻ってきます。ゲートが電流を使うのは切りかわる瞬間だけで、じっとしている間はほとんど使いません。
             </>
           }
         />

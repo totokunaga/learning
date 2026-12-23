@@ -100,7 +100,7 @@ export default function MultitaskingLesson() {
         <T
           en={
             <>
-              A program never has to give up the CPU on its own. A small <b>timer</b> circuit sends the core an{" "}
+              The OS doesn't wait for a program to hand the CPU back. A small <b>timer</b> circuit sends the core an{" "}
               <b>interrupt</b> when the time slice is up. An interrupt is a signal that makes the CPU stop the current
               program and jump into the OS. The OS then picks which program runs next. The core shows ⏰ when this
               happens. Devices send interrupts too. When the disk or the network delivers data, it sends an interrupt,
@@ -109,7 +109,7 @@ export default function MultitaskingLesson() {
           }
           ja={
             <>
-              プログラムが自分からCPUを手放す必要はありません。タイムスライスが終わると、小さな<b>タイマー</b>回路がコアに<b>割り込み</b>を送ります。割り込みとは、CPUにいまのプログラムを止めさせ、OSへジャンプさせる信号です。そのあとOSが、次にどのプログラムを動かすかを選びます。このとき、コアには⏰が表示されます。割り込みを送るのは、タイマーだけではありません。ディスクやネットワークも、データを届けると割り込みを送ります。すると、待っていたプログラムが順番待ちの列に戻ります。そのカードには📨が表示されます。
+              OSは、プログラムが自分からCPUを返すのを待ちません。タイムスライスが終わると、小さな<b>タイマー</b>回路がコアに<b>割り込み</b>を送ります。割り込みとは、CPUにいまのプログラムを止めさせ、OSへジャンプさせる信号です。そのあとOSが、次にどのプログラムを動かすかを選びます。このとき、コアには⏰が表示されます。割り込みを送るのは、タイマーだけではありません。ディスクやネットワークも、データを届けると割り込みを送ります。すると、待っていたプログラムが順番待ちの列に戻ります。そのカードには📨が表示されます。
             </>
           }
         />
@@ -237,7 +237,7 @@ export default function MultitaskingLesson() {
           ja={
             <>
               自分のCPUが、こなしきれないほどの仕事をかかえているかどうかは、どうすればわかるのでしょう？
-              Windowsならタスクマネージャー（Ctrl+Shift+Escで開きます）、Macならアクティビティモニタを開いて、<b>CPU使用率</b>を見てみましょう。CPU使用率は、コアが何もせずに待つのではなく、プログラムを実行していた時間の割合です。使用率が高いだけなら問題ありません。コアがむだなく働いているというだけです。CPUが<b>過負荷</b>なのは、すぐに動けるスレッドがコアの数より多く、いくつかが列に並んで待っているときです。上のデモの⏳のカードがそうです。このとき、どのプログラムも壊れていないのに、アプリの動きが遅く感じられます。
+              Windowsならタスクマネージャー（Ctrl+Shift+Escで開きます）、Macならアクティビティモニタを開いて、<b>CPU使用率</b>を見てみましょう。CPU使用率は、コアがプログラムを実行していた時間の割合です。残りは、何もせずに待っていた時間です。使用率が高いだけなら問題ありません。コアがむだなく働いているというだけです。CPUが<b>過負荷</b>なのは、すぐに動けるスレッドがコアの数より多く、いくつかが列に並んで待っているときです。上のデモの⏳のカードがそうです。このとき、どのプログラムも壊れていないのに、アプリの動きが遅く感じられます。
             </>
           }
         />
@@ -272,7 +272,7 @@ export default function MultitaskingLesson() {
           }
           ja={
             <>
-              もう1つ、まちがえやすい点があります。アクティビティモニタや<Term def={GLOSSARY.top}><code>top</code></Term>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。コアは、OSが表示するとおりに数えます。たとえば、OSが数えるコアが8個で、1つのプログラムが100%、全体の使用率が12%ほどだとします。このとき、CPUは過負荷ではありません。そのプログラムにはスレッドが1つしかないので、8個のうち1個のコアしか使えないのです。
+              もう1つ、まちがえやすい点があります。アクティビティモニタや<Term def={GLOSSARY.top}><code>top</code></Term>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。コアの数は、OSが表示する数を使います。たとえば、OSが数えるコアが8個で、1つのプログラムが100%、全体の使用率が12%ほどだとします。このとき、CPUは過負荷ではありません。そのプログラムにはスレッドが1つしかないので、8個のうち1個のコアしか使えないのです。
             </>
           }
         />
@@ -338,8 +338,8 @@ function SingleCoreStage() {
     <Stage
       title={{ en: "One core, four programs", ja: "1つのコアに4つのプログラム" }}
       hint={{
-        en: "Press Play, then drag the time slice slider and compare the numbers.",
-        ja: "「再生」を押してから、タイムスライスのスライダーを動かして、数字を比べてみましょう。",
+        en: "Press Play, then drag the time slice slider. Make slices tiny and watch the time lost to switching rise. Make them huge and watch the longest wait grow.",
+        ja: "「再生」を押してから、タイムスライスのスライダーを動かしましょう。スライスをとても短くすると切り替えに使われた時間が増え、とても長くすると最長の待ち時間が増えるようすを見てみましょう。",
       }}
     >
       <SchedulerView group="one" processes={APPS} events={events} cores={1} axisEnd={axisEnd} />
@@ -495,7 +495,7 @@ function MultiCoreStage() {
                     background: on ? "var(--accent)" : "var(--muted)",
                   }}
                 >
-                  {t({ en: `all done at ${e.end} ms`, ja: `完了まで ${e.end} ms` })}
+                  {t({ en: `all done at ${e.end} ms`, ja: `${e.end} msで完了` })}
                 </motion.div>
               </div>
             </div>
