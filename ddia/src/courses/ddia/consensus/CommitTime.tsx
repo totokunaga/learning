@@ -114,7 +114,7 @@ export function CommitTime() {
           ) : (
             <T
               en={`The leader counts itself and waits for the ${c.acks} nearest working ${c.acks === 1 ? "follower" : "followers"}. The slowest of them, ${SITE[c.slowest]!.en}, sets the time.`}
-              ja={`リーダーは自分の1票に加えて、近くで動いているフォロワー${c.acks}台の返事を待ちます。その中でいちばん遠い${SITE[c.slowest]!.ja}が、待ち時間を決めます。`}
+              ja={`リーダーは自分の1票に加えて、動いているフォロワーのうち、近い${c.acks}台の返事を待ちます。その中でいちばん遠い${SITE[c.slowest]!.ja}が、待ち時間を決めます。`}
             />
           )
         ) : (

@@ -126,7 +126,7 @@ export function Factory() {
       />
 
       <div className="batch-clock" aria-live="polite">
-        <span className="batch-clock-tick mono">{t({ en: `Tick ${tick}`, ja: `${tick} tick目` })}</span>
+        <span className="batch-clock-tick mono">{t({ en: `Tick ${tick}`, ja: `${tick}ティック目` })}</span>
         <span className="batch-clock-phase">
           <Steady all={Object.values(PHASE).map((p) => t(p))}>{t(PHASE[phase])}</Steady>
         </span>
@@ -134,7 +134,7 @@ export function Factory() {
           <span className="batch-clock-sum">
             {t({
               en: `Job time ${job.end} ticks: map ${job.mapEnd}, shuffle ${job.shuffleEnd - job.mapEnd}, reduce ${job.end - job.shuffleEnd}.`,
-              ja: `ジョブ時間は${job.end} tick。map ${job.mapEnd}、シャッフル ${job.shuffleEnd - job.mapEnd}、reduce ${job.end - job.shuffleEnd}です。`,
+              ja: `ジョブ時間は${job.end}ティック。map ${job.mapEnd}、シャッフル ${job.shuffleEnd - job.mapEnd}、reduce ${job.end - job.shuffleEnd}です。`,
             })}
           </span>
         )}
@@ -219,7 +219,7 @@ export function Factory() {
                     ? t({ en: "waiting", ja: "待機中" })
                     : s.kind === "working"
                       ? t({ en: `${s.left} left`, ja: `残り${s.left}個` })
-                      : t({ en: `done at tick ${s.at}`, ja: `tick ${s.at}で完了` })}
+                      : t({ en: `done at tick ${s.at}`, ja: `${s.at}ティック目で完了` })}
                 </span>
               </div>
               <div className="batch-reducer-bar" aria-hidden>
@@ -244,7 +244,7 @@ export function Factory() {
       <p className="batch-note">
         <T
           en="The hash here is a toy you can check by hand. It adds up the character codes of the page name, so /home is 47 + 104 + 111 + 109 + 101 = 472. Real systems use stronger hashes. The demo is also simplified in time. One tick is the time to handle one record, and every machine works at the same speed. The real shuffle starts copying as soon as each mapper finishes."
-          ja="ここでのハッシュは、手で確かめられるおもちゃです。ページ名の文字コードを足し合わせるので、/homeなら47 + 104 + 111 + 109 + 101 = 472です。本物のシステムは、もっと強いハッシュを使います。時間も簡単にしています。1 tickは記録1件を扱う時間で、どのマシンも同じ速さで働きます。本物のシャッフルは、mapperが1台終わるごとにすぐコピーを始めます。"
+          ja="ここでのハッシュは、手で確かめられるおもちゃです。ページ名の文字コードを足し合わせるので、/homeなら47 + 104 + 111 + 109 + 101 = 472です。本物のシステムは、もっと強いハッシュを使います。時間も簡単にしています。1ティックは記録1件を扱う時間で、どのマシンも同じ速さで働きます。本物のシャッフルは、mapperが1台終わるごとにすぐコピーを始めます。"
         />
       </p>
     </div>

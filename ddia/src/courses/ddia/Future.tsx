@@ -261,7 +261,7 @@ export default function FutureLesson() {
               packets, removes duplicate packets. But it does so only inside one connection, and the retry opens a new
               one. The fix has to span the whole path. The phone makes an <strong>operation ID</strong> once per payment
               and sends it with every attempt. The database keeps a table of the IDs it has run. A uniqueness constraint
-              on the ID column, a rule that no two rows may have the same ID, guards it. It records the ID and moves the money in
+              on the ID column, a rule that no two rows may have the same ID, guards it. The database records the ID and moves the money in
               the same transaction. A second attempt with the same ID breaks the constraint, so the database aborts that transaction and no money moves.
             </>
           }
@@ -367,8 +367,8 @@ export default function FutureLesson() {
               ja: "派生を計算し直して比べたときに食いちがうレコードの数や、確認に失敗した保存ブロックの数です。それぞれのレコードがどのくらいの間隔で確認されるかも記録します。",
             },
             example: {
-              en: "By default, an HDFS DataNode's block scanner reads each block it stores about once every 504 hours, which is 3 weeks (Hadoop's hdfs-default.xml).",
-              ja: "標準の設定では、HDFSのDataNodeのブロックスキャナは、保存しているそれぞれのブロックを約504時間、つまり3週間に1回読み返します（Hadoopのhdfs-default.xml）。",
+              en: "By default, the block scanner on each HDFS machine reads each block it stores about once every 504 hours, which is 3 weeks (Hadoop's hdfs-default.xml).",
+              ja: "標準の設定では、HDFSの各マシンにあるブロックスキャナは、保存しているそれぞれのブロックを約504時間、つまり3週間に1回読み返します（Hadoopのhdfs-default.xml）。",
             },
           },
         ]}
@@ -420,7 +420,7 @@ export default function FutureLesson() {
           en={
             <>
               <strong>Stripe's idempotency keys.</strong> Stripe, a company that processes card payments for online shops,
-              builds the operation ID into its public API. A POST request is a web request that asks the server to do
+              builds the operation ID into its public API, the requests other programs can send it. A POST request is a web request that asks the server to do
               something, such as take a payment. Each request carries headers, short named fields sent along with its
               body. A client adds an <code>Idempotency-Key</code> header to a POST request and sends the same key with every retry. In version 1 of the API, Stripe saves the status code and
               body of the first request with a key and returns them to every retry. It does this even when the first
@@ -432,7 +432,7 @@ export default function FutureLesson() {
           ja={
             <>
               <strong>Stripeの冪等キー。</strong>
-              ネットショップのカード決済を処理する会社Stripeは、操作IDを公開APIに組みこんでいます。POSTリクエストは、支払いのように、サーバーに何かをさせるためのWebのリクエストです。リクエストには、本文といっしょに送る名前つきの短い項目が付いていて、これをヘッダーといいます。クライアントはPOSTリクエストに
+              ネットショップのカード決済を処理する会社Stripeは、操作IDを公開API、つまりほかのプログラムが送れるリクエストの決まりに組みこんでいます。POSTリクエストは、支払いのように、サーバーに何かをさせるためのWebのリクエストです。リクエストには、本文といっしょに送る名前つきの短い項目が付いていて、これをヘッダーといいます。クライアントはPOSTリクエストに
               <code>Idempotency-Key</code>
               というヘッダーを付け、やり直すときも同じキーを送ります。APIのバージョン1では、Stripeはそのキーで来た最初のリクエストのステータスコードと本文を保存し、やり直しにはそれを返します。最初の答えが500エラー（サーバーの中で失敗したことを表すコード）でも同じです。Stripeはキーにランダムな
               UUID（universally unique identifier、世界で一意な識別子）を使うよう勧めていて、長さは255文字までです。キーは24時間以上たつと消され、そのあとは同じキーでも新しいリクエストとして扱われます。

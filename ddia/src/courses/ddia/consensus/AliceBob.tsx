@@ -136,8 +136,8 @@ export function AliceBob() {
       <p className={v.linearizable ? "consensus-verdict ok" : "consensus-verdict bad"}>
         {v.linearizable ? (
           <T
-            en="Linearizable. Bob's answer is at least as new as Alice's, as if there were only one copy."
-            ja="線形化可能です。ボブの答えはアリスの答えと同じか、それより新しく、コピーが1つしかないかのように見えます。"
+            en="These two reads look linearizable. Bob's answer is at least as new as Alice's, as if there were only one copy. A lagging follower could still break this on another try."
+            ja="この2つの読み取りは線形化可能に見えます。ボブの答えはアリスの答えと同じか、それより新しく、コピーが1つしかないかのように見えます。ただし遅れたフォロワーがあるかぎり、別のタイミングでは破れることがあります。"
           />
         ) : (
           <T

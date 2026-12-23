@@ -213,7 +213,7 @@ export default function StreamsLesson() {
                 Reading a message twice does no harm if processing it twice gives the same result as processing it
                 once. Such an operation is <strong>idempotent</strong>. Setting a user's email address is idempotent.
                 Adding 1 to a counter is not. A consumer can make its counter safe by saving, next to the count, the
-                offset of the last message it added. When a message comes in with an offset at or below that number, it
+                offset of the last message it added from each partition. When a message comes in with an offset at or below that number, it
                 skips the message. Each message then counts once, even when it is read twice. Stream systems call this{" "}
                 <strong>exactly-once</strong> processing, although "effectively once" describes it better.
               </>
@@ -222,7 +222,7 @@ export default function StreamsLesson() {
               <>
                 同じメッセージを2回処理しても、1回のときと結果が同じなら、2回読んでも困りません。こうした操作を
                 <strong>冪等（べきとう）</strong>
-                といいます。ユーザーのメールアドレスを設定するのは冪等ですが、カウンターに1を足すのは冪等ではありません。カウンターを安全にするには、数といっしょに、最後に足したメッセージのオフセットを保存します。そのオフセット以下のメッセージが来たら、足さずに飛ばします。こうすると、2回読まれたメッセージも1回だけ数えられます。ストリーム処理の世界では、これを
+                といいます。ユーザーのメールアドレスを設定するのは冪等ですが、カウンターに1を足すのは冪等ではありません。カウンターを安全にするには、数といっしょに、パーティションごとに、最後に足したメッセージのオフセットを保存します。そのオフセット以下のメッセージが来たら、足さずに飛ばします。こうすると、2回読まれたメッセージも1回だけ数えられます。ストリーム処理の世界では、これを
                 <strong>exactly-once</strong>
                 （ちょうど1回）の処理と呼びます。ただし実際には、「1回だけ処理した場合と同じ結果になる」という意味です。
               </>

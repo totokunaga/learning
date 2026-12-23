@@ -305,7 +305,9 @@ export default function ConsensusLesson() {
             <>
               Real systems decide a long sequence of values, not just one. If every node receives the same messages in
               the same order, the result is called <strong>total order broadcast</strong>, and it is what replication
-              needs. Replicas that apply the same writes in the same order stay identical. Most applications don't run
+              needs. The logical clocks from the faults lesson, counters that only go up, can order events, but a node
+              can't tell from them alone whether an earlier message is still on its way. Total order broadcast fixes
+              this by having the nodes agree on each next position, which is a consensus problem. Replicas that apply the same writes in the same order stay identical. Most applications don't run
               a consensus algorithm themselves. They use a <strong>coordination service</strong> such as ZooKeeper or
               etcd. It usually runs on 3 or 5 nodes and offers locks and leader election to many other programs.
               Kubernetes, a system that runs programs across many machines, keeps all its cluster data in etcd. Kafka,
@@ -317,7 +319,7 @@ export default function ConsensusLesson() {
             <>
               実際のシステムが決めるのは、1つの値ではなく、長く続く値の列です。すべてのノードが同じメッセージを同じ順番で受け取るしくみを
               <strong>全順序ブロードキャスト</strong>
-              といい、これこそがレプリケーションに必要なものです。同じ書き込みを同じ順番で適用したレプリカは、まったく同じ状態になります。たいていのアプリケーションは、合意アルゴリズムを自分では動かしません。かわりにZooKeeperやetcdのような
+              といい、これこそがレプリケーションに必要なものです。「分散システムの難しさ」のレッスンに出てきた論理時計、つまり増えるだけのカウンターでも、イベントに順番はつけられます。ただし、それだけでは、もっと前の番号のメッセージがまだ届く途中かどうかが、ノードにはわかりません。全順序ブロードキャストは、次の位置に何を置くかをノードどうしで合意して、この問題を解きます。これは合意の問題です。同じ書き込みを同じ順番で適用したレプリカは、まったく同じ状態になります。たいていのアプリケーションは、合意アルゴリズムを自分では動かしません。かわりにZooKeeperやetcdのような
               <strong>協調サービス</strong>
               を使います。協調サービスはふつう3台か5台で動き、ほかのたくさんのプログラムにロックやリーダー選出の機能を提供します。たくさんのマシンでプログラムを動かすしくみであるKubernetesは、クラスタのデータをすべてetcdに保存しています。「レプリケーション」のレッスンに出てきたメッセージのシステムKafkaは、長くZooKeeperを使っていました。2025年3月のバージョン4.0でZooKeeperは取り除かれ、いまのKafkaはRaftで動く自前のクラスタだけを使います。
             </>
@@ -469,7 +471,7 @@ export default function ConsensusLesson() {
             <>
               <strong>Cloudflare, 2 November 2020.</strong> One network switch partly failed for about six minutes. In a
               three-node etcd cluster, one node could still reach the other follower but couldn't reliably reach the
-              leader. It kept starting elections, and the votes kept splitting. While the nodes voted, etcd took no writes. Database clusters that relied on etcd
+              leader. It kept starting elections, and leadership kept changing hands. While the nodes voted, etcd took no writes. Database clusters that relied on etcd
               failed over, and Cloudflare's API and dashboard were degraded for 6 hours and 33 minutes. The book warns
               about exactly this case. With one unreliable link, Raft can keep holding elections and make no progress.
             </>
@@ -477,7 +479,7 @@ export default function ConsensusLesson() {
           ja={
             <>
               <strong>Cloudflare（2020年11月2日）。</strong>
-              ネットワークスイッチ1台が、約6分間、一部だけ故障しました。3台のetcdクラスタで、1台のノードが、もう1台のフォロワーには届くのに、リーダーには安定して届かなくなりました。このノードが選挙を始め続け、票は割れ続けました。投票のあいだ、etcdは書き込みを受けつけませんでした。etcdに頼っていたデータベースのクラスタがフェイルオーバーし、CloudflareのAPIとダッシュボードは6時間33分にわたって不調になりました。本は、まさにこの場合について警告しています。当てにならないリンクが1本あるだけで、Raftは選挙をくり返し、何も進まなくなることがあるのです。
+              ネットワークスイッチ1台が、約6分間、一部だけ故障しました。3台のetcdクラスタで、1台のノードが、もう1台のフォロワーには届くのに、リーダーには安定して届かなくなりました。このノードが選挙を始め続け、リーダーが何度も入れ替わりました。投票のあいだ、etcdは書き込みを受けつけませんでした。etcdに頼っていたデータベースのクラスタがフェイルオーバーし、CloudflareのAPIとダッシュボードは6時間33分にわたって不調になりました。本は、まさにこの場合について警告しています。当てにならないリンクが1本あるだけで、Raftは選挙をくり返し、何も進まなくなることがあるのです。
             </>
           }
         />
