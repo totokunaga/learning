@@ -99,8 +99,8 @@ export default function MechanicsLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en={<>To seek that fast, the <Term def={GLOSSARY.voiceCoil}>voice coil</Term> pushes the head with an acceleration of up to 550 g, 550 times the pull of Earth's gravity.</>}
-            ja={<>これほど速くシークするために、<Term def={GLOSSARY.voiceCoil}>ボイスコイル</Term>はヘッドを最大 550 g、つまり地球の重力の550倍の加速度で動かします。</>}
+            en={<>To seek that fast, the <Term def={GLOSSARY.voiceCoil}>voice coil</Term> speeds the arm up and brakes it again, all within a few milliseconds. Then it has to stop the head right on one narrow track.</>}
+            ja={<>これほど速くシークするために、<Term def={GLOSSARY.voiceCoil}>ボイスコイル</Term>はアームを加速させ、またブレーキをかけて止めます。これを数ミリ秒のうちに行います。そのうえで、ヘッドを細いトラック1本の真上にぴたりと止めなければなりません。</>}
           />
         </p>
       </Callout>
@@ -146,7 +146,7 @@ export default function MechanicsLesson() {
               The spinning platter drags a thin layer of air along with it. The face of the slider is shaped so that this
               moving air lifts it, a design called an <strong>air bearing</strong>. The gap between head and platter is the{" "}
               <strong>flying height</strong>, and in modern drives it is as small as 3 nm. Meanwhile the edge of a
-              3.5-inch platter at 7200 RPM moves at over 120 km/h. The CPU part's silicon lesson zoomed from a hair down
+              3.5-inch platter at 7200 RPM moves at over 120 km/h. The lesson "From sand to silicon" in Inside the CPU zoomed from a hair down
               to a silicon atom. The zoom below also starts at a hair, but it ends at this gap.
             </>
           }

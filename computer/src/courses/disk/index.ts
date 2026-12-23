@@ -48,7 +48,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "A battery inside keeps the platters charged", ja: "中の電池がプラッタに電気をため続けるから" },
         { en: "The magnetized regions keep pointing the same way with no power", ja: "磁化した領域は、電源がなくても同じ向きを向いたままだから" },
-        { en: "The platters keep spinning for years", ja: "プラッタが何年も回り続けるから" },
+        { en: "The head keeps a weak current on the platter even when unplugged", ja: "電源を抜いても、ヘッドが弱い電流を流し続けるから" },
         { en: "The data is copied to RAM before shutdown", ja: "電源を切る前に、データをRAMに写すから" },
       ],
       answer: 1,
@@ -97,7 +97,7 @@ export const lessons: readonly Lesson[] = [
         { en: "A tiny magnet that points up or down", ja: "上か下を向く小さな磁石" },
         { en: "Electrons trapped in a layer wrapped in insulator", ja: "絶縁体に包まれた層に閉じこめた電子" },
         { en: "A capacitor that must be refreshed every 64 ms", ja: "64ミリ秒ごとにリフレッシュが必要なコンデンサ" },
-        { en: "A spinning disk inside the chip", ja: "チップの中で回る円盤" },
+        { en: "Charge in a capacitor, like a DRAM cell, but one that leaks much more slowly", ja: "DRAMのようなコンデンサの電荷。ただし漏れがずっと遅い" },
       ],
       answer: 1,
       explanation: {
@@ -143,7 +143,7 @@ export const lessons: readonly Lesson[] = [
       },
       choices: [
         { en: "Each block survives only a limited number of erase cycles", ja: "どのブロックも、消去できる回数に限りがあるから" },
-        { en: "Spreading writes makes the files smaller", ja: "書き込みを散らすと、ファイルが小さくなるから" },
+        { en: "Erasing one block makes its neighbors slower to read", ja: "1つのブロックを消去すると、となりのブロックの読み出しが遅くなるから" },
         { en: "The operating system asks for it", ja: "OSがそうするように頼むから" },
         { en: "Blocks near the edge of the chip are faster", ja: "チップの端にあるブロックのほうが速いから" },
       ],
@@ -192,7 +192,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "The drive fills them with zeros", ja: "ドライブがゼロで埋める" },
         { en: "The file system marks them free, and the old bytes stay until something overwrites them", ja: "ファイルシステムが空きとして記録し、古いバイトは上書きされるまで残る" },
-        { en: "The blocks are removed from the drive", ja: "ブロックがドライブから取りのぞかれる" },
+        { en: "The file system writes zeros over the blocks right away", ja: "ファイルシステムがすぐにブロックをゼロで上書きする" },
         { en: "The file moves to RAM", ja: "ファイルがRAMに移る" },
       ],
       answer: 1,

@@ -16,14 +16,16 @@ export default function FlashCellLesson() {
           en={
             <>
               An SSD has no platters and no heads. It stores each bit in a cell on a <strong>NAND flash</strong> chip
-              by trapping electrons in the cell or by leaving it empty. This lesson opens one cell and shows how
+              by trapping electrons in the cell or by leaving it empty. The name comes from how the cells are wired.
+              Many cells sit in a chain, like the transistors wired in series inside a NAND gate. Flash is not built
+              from logic gates. This lesson opens one cell and shows how
               electrons get in, how they get out, and how the chip reads them.
             </>
           }
           ja={
             <>
-              SSDには、プラッタもヘッドもありません。ビットは、<strong>NANDフラッシュ</strong>
-              というチップのセルに記録します。セルの中に電子を閉じこめるか、空のままにしておくかで、ビットを表します。このレッスンでは、セルを1つ開いて、電子がどう入り、どう出ていき、チップがそれをどう読むのかを見ていきます。
+              SSDには、プラッタもヘッドもありません。SSDは、ビットを<strong>NANDフラッシュ</strong>
+              というチップのセルに記録します。セルの中に電子を閉じこめるか、空のままにしておくかで、ビットを表します。この名前は、セルのつなぎ方から来ています。たくさんのセルが1列につながっていて、NANDゲートの中で直列に並ぶトランジスタに似ているからです。フラッシュが論理ゲートでできているわけではありません。このレッスンでは、セルを1つ開いて、電子がどう入り、どう出ていき、チップがそれをどう読むのかを見ていきます。
             </>
           }
         />
@@ -58,16 +60,15 @@ export default function FlashCellLesson() {
             en={
               <>
                 <strong>Floating gate or charge trap.</strong> The layer that holds electrons. Insulator surrounds it on
-                every side, so an electron that gets in has no wire to leave by. Older cells use a floating gate of
-                polysilicon, which conducts. Most 3D NAND made today uses a charge trap layer of silicon nitride, which
-                is an insulator. Electrons that get in stick to defects in the nitride and cannot move.
+                every side, so an electron that gets in has no wire to leave by. Older cells use a floating gate, a piece
+                of silicon that conducts. Most chips made today use a charge trap, an insulating layer where electrons
+                get stuck in place. In this lesson, both hold electrons the same way.
               </>
             }
             ja={
               <>
                 <strong>浮遊ゲートまたは電荷トラップ。</strong>
-                電子をためておく層です。まわりをすべて絶縁体に囲まれているので、中に入った電子には出ていくための配線がありません。古いセルは、電気を通すポリシリコンでできた浮遊ゲートを使います。いま作られている3D
-                NANDのほとんどは、絶縁体である窒化シリコンの電荷トラップ層を使います。入った電子は窒化シリコンの中の欠陥にとらえられ、動けなくなります。
+                電子をためておく層です。まわりをすべて絶縁体に囲まれているので、中に入った電子には出ていくための配線がありません。古いセルは、電気を通すシリコンでできた浮遊ゲートを使います。いまのチップの多くは、電荷トラップを使います。電荷トラップは絶縁体の層で、入った電子はその場にとらえられます。このレッスンでは、どちらも同じように電子をためるものと考えてかまいません。
               </>
             }
           />
@@ -129,7 +130,7 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              The CPU part's transistor lesson showed that a transistor turns on once its gate voltage passes the
+              The lesson "The transistor, a tiny switch" in Inside the CPU showed that a transistor turns on once its gate voltage passes the
               threshold voltage. The negative charge of the trapped electrons cancels part of the gate voltage, so they
               raise the cell's threshold voltage. To read the cell, the chip puts a read voltage on the gate and checks
               whether current flows. The read voltage is between the threshold voltage of an erased cell and that of a
@@ -146,8 +147,8 @@ export default function FlashCellLesson() {
       <Stage
         title={{ en: "One flash cell, sliced open", ja: "フラッシュのセルを1つ切って中を見る" }}
         hint={{
-          en: "Program the cell, unplug it, then read it. Then erase it and read again. Drag the model to turn it. It is not to scale. In a real floating gate cell, the tunnel oxide is only about 10 nanometers thick.",
-          ja: "セルに書き込み、電源を切ってから、読み出してみましょう。次に消去して、もう一度読み出してみましょう。モデルをドラッグすると、向きを変えられます。大きさの比率は実際とちがいます。本物の浮遊ゲートのセルでは、トンネル酸化膜の厚さは約10ナノメートルしかありません。",
+          en: "Program the cell, unplug it, then read it. Then erase it and read again. Drag the model to turn it. It is not to scale.",
+          ja: "セルに書き込み、電源を切ってから、読み出してみましょう。次に消去して、もう一度読み出してみましょう。モデルをドラッグすると、向きを変えられます。大きさの比率は実際とちがいます。",
         }}
       >
         <CellSection />
@@ -156,7 +157,7 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              How long do the electrons stay? In the RAM part's refresh lesson, a DRAM cell leaked its charge so fast
+              How long do the electrons stay? In the lesson "Leaks and refresh" in Inside RAM, a DRAM cell leaked its charge so fast
               that every row needed a refresh at least every 64 ms. A flash cell keeps its electrons for a year or more
               with no power and no refresh. The <Term def={GLOSSARY.jedec}>JEDEC</Term> standard for SSDs asks a <Term def={GLOSSARY.clientSsd}>client SSD</Term> that has used up its rated
               writes to keep its data for 1 year with the power off at 30 °C. A fresh SLC chip from Micron is rated for
@@ -200,14 +201,15 @@ export default function FlashCellLesson() {
           en={
             <>
               The charge doesn't have to be all or nothing. If the chip programs a cell in short pulses and checks the
-              cell after each one, it can stop at one of several levels. Four levels store 2 bits, 8 levels store 3 bits, and 16 levels store 4
-              bits. These cells are called MLC (the name is older than TLC), TLC, and QLC, and a cell with one bit is SLC. To read a cell with more
-              levels, the chip tries more read voltages.
+              cell after each one, it can stop at one of several levels. Four levels store 2 bits, 8 levels store 3
+              bits, and 16 levels store 4 bits. A cell with one bit is SLC, for single-level cell. Cells with 2, 3, and
+              4 bits are MLC, TLC, and QLC, for multi-, triple-, and quad-level cell. MLC got its general name before
+              TLC existed, so it now means 2 bits. To read a cell with more levels, the chip tries more read voltages.
             </>
           }
           ja={
             <>
-              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4つなら2ビット、8つなら3ビット、16個なら4ビットを記録できます。このようなセルをMLC（TLCより前からある名前です）、TLC、QLCとよび、1ビットのセルをSLCとよびます。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
+              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4個なら2ビット、8個なら3ビット、16個なら4ビットを記録できます。1ビットのセルをSLC（シングルレベルセル）とよびます。2、3、4ビットのセルは、MLC、TLC、QLC（マルチ、トリプル、クアッドレベルセル）です。MLCは、TLCが生まれる前につけられた名前なので、いまでは2ビットのセルを指します。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
             </>
           }
         />
@@ -233,8 +235,8 @@ export default function FlashCellLesson() {
       <Stage
         title={{ en: "Squeezing more levels into one cell", ja: "1つのセルに、もっと多くのレベルをつめこむ" }}
         hint={{
-          en: "Go from SLC to QLC. Each hump shows where the threshold voltages of many cells at one level fall. The window stays the same width while the levels multiply.",
-          ja: "SLCからQLCまで切りかえてみましょう。山の1つ1つは、同じレベルにある多くのセルのしきい値電圧が、どのあたりに集まるかを表します。ウィンドウの幅は同じままで、レベルの数だけが増えていきます。",
+          en: "Go from SLC to QLC. Each hump shows where the threshold voltages of many cells at one level fall. The box is the window. It stays the same width while the levels multiply.",
+          ja: "SLCからQLCまで切りかえてみましょう。山の1つ1つは、同じレベルにある多くのセルのしきい値電圧が、どのあたりに集まるかを表します。枠がウィンドウです。幅は同じままで、レベルの数だけが増えていきます。",
         }}
       >
         <LevelWindow />

@@ -37,13 +37,14 @@ export default function SpeedLesson() {
               An HDD spends its time on three things. A <strong>seek</strong> moves the head to the right track,
               about 9 ms on average for a desktop drive. Then the head waits for the sector to come around, 4.2 ms on
               average at 7200 RPM. Then it reads, at about 200 MB/s. When the HDD reads blocks in order, it seeks and
-              waits for the platter once. When it reads scattered blocks, it seeks and waits for every block.
+              waits for the platter once. When it reads scattered blocks, it seeks and waits for every block. Reading blocks in order is a
+              <strong>sequential read</strong>, and reading scattered blocks is a <strong>random read</strong>.
             </>
           }
           ja={
             <>
               HDDが時間を使うのは3つのことです。まず<strong>シーク</strong>
-              でヘッドを目的のトラックへ動かします。デスクトップ用のドライブなら平均で約9 msです。次に、セクタが回ってくるのを待ちます。7200 RPMなら平均4.2 msです。最後に、約200 MB/sの速さで読みます。順番に読めば、シークと回転待ちは1回ですみます。ばらばらのブロックを読むと、ブロックごとに毎回かかります。
+              でヘッドを目的のトラックへ動かします。デスクトップ用のドライブなら平均で約9 msです。次に、セクタが回ってくるのを待ちます。7200 RPMなら平均4.2 msです。最後に、約200 MB/sの速さで読みます。順番に読めば、シークと回転待ちは1回ですみます。ばらばらのブロックを読むと、ブロックごとに毎回かかります。順番に読むことを<strong>シーケンシャル読み出し</strong>、ばらばらに読むことを<strong>ランダム読み出し</strong>といいます。
             </>
           }
         />
@@ -54,14 +55,14 @@ export default function SpeedLesson() {
             <>
               An SSD has no moving parts. In this race, each of its 16 flash chips reads a 16 KB page in 45 µs. In the
               scattered race, the program asks for one block, waits for it, then asks for the next. So only one chip is
-              busy at a time, and this fast NVMe SSD reads about 22,000 scattered blocks per second. In order, the drive
-              knows which blocks come next, so it keeps all 16 chips busy at once. When a program queues many scattered
+              busy at a time, and this fast NVMe SSD reads about 22,000 scattered blocks per second. In order, the program
+              can ask for a long run of blocks in one request, so the drive spreads it over all 16 chips at once. When a program queues many scattered
               reads, as NVMe allows, the SSD can keep many chips busy too.
             </>
           }
           ja={
             <>
-              SSDには動く部品がありません。このレースのSSDでは、16枚のフラッシュチップがそれぞれ16 KBのページを45 µsで読みます。ばらばらのレースでは、プログラムがブロックを1つ頼み、届くのを待ってから次を頼みます。そのため、働くチップは一度に1枚だけで、この速いNVMe SSDでも、ばらばらのブロックを1秒に約22,000個しか読めません。順番に読むときは、次に何を読むかがわかっているので、16枚すべてを同時に働かせられます。NVMeではたくさんの読み出しをまとめて頼めます。プログラムがそうすれば、ばらばらの読み出しでも多くのチップを同時に働かせられます。
+              SSDには動く部品がありません。このレースのSSDでは、16枚のフラッシュチップがそれぞれ16 KBのページを45 µsで読みます。ばらばらのレースでは、プログラムがブロックを1つ頼み、届くのを待ってから次を頼みます。そのため、働くチップは一度に1枚だけで、この速いNVMe SSDでも、ばらばらのブロックを1秒に約22,000個しか読めません。順番に読むときは、プログラムがつながったブロックをまとめて1回で頼めるので、ドライブは16枚すべてを同時に働かせられます。NVMeではたくさんの読み出しをまとめて頼めます。プログラムがそうすれば、ばらばらの読み出しでも多くのチップを同時に働かせられます。
             </>
           }
         />
@@ -105,9 +106,9 @@ export default function SpeedLesson() {
               A drive's latency is the time one read takes, from the request to the data. This ladder starts at RAM,
               about 100 ns per read, and goes down to the HDD. SSDs answer in tens of microseconds, hundreds of times
               slower than RAM. An HDD needs about 13 ms per scattered read, hundreds of times slower again. The numbers
-              are so far apart that a single bar cannot show them all. The CPU part's lesson on pipelining used
-              latency for the time one job takes, and its lesson on how memory remembers bits lined up the same
-              hierarchy from registers down to the SSD.
+              are so far apart that a single bar cannot show them all. The lesson "Pipelining" in Inside the CPU
+              used latency for the time one job takes. The lesson "How memory remembers bits" lined up these same
+              levels, from registers down to the SSD.
             </>
           }
           ja={
@@ -134,16 +135,16 @@ export default function SpeedLesson() {
         <T
           en={
             <>
-              Drive makers print two kinds of speed. One is throughput, which the same pipelining lesson counted as
-              items finished per unit of time. For a drive, it is how many bytes per second the drive moves when it reads one
-              big file in order. The other is <strong>IOPS</strong>, input/output operations per second. It is how many
+              Drive makers print two kinds of speed. One is throughput: how many bytes per second the drive moves
+              when it reads one big file in order. The lesson "Pipelining" used the same word for jobs finished per
+              second. The other is <strong>IOPS</strong>, input/output operations per second. It is how many
               separate small reads or writes the drive finishes each second. For an SSD, throughput depends on the link
               and the number of chips. IOPS depends on how long each read waits and how many reads the drive can work on at once.
             </>
           }
           ja={
             <>
-              ドライブのメーカーは、2種類の速さを書いています。1つはスループットです。同じ「パイプライン」のレッスンでは、一定時間あたりに仕上がる数をスループットとよびました。ドライブでは、大きなファイル1つを順番に読むときに、1秒に何バイト運べるかです。もう1つは
+              ドライブのメーカーは、2種類の速さを書いています。1つはスループットで、大きなファイル1つを順番に読むとき、1秒に何バイト運べるかです。「パイプライン」のレッスンでも、1秒あたりに仕上がる仕事の数をこの言葉でよびました。もう1つは
               <strong>IOPS</strong>
               （1秒あたりの入出力の回数）で、小さな読み書きを1秒に何回終えられるかです。SSDのスループットは接続とチップの数で決まり、IOPSは、読み出し1回ごとの待ち時間と、一度にいくつの読み出しを進められるかで決まります。
             </>

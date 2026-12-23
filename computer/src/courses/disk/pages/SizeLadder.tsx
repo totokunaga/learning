@@ -48,8 +48,8 @@ const RUNGS: readonly Rung[] = [
     size: { en: "64 GB", ja: "64 GB" },
     times: "× 4",
     note: {
-      en: "4 planes on one piece of silicon. It is sold as 512 Gbit, or 512 gigabits, which is 64 GB at 8 bits per byte. The 4 planes add up to about 72 GB, because the die keeps spare blocks to replace ones that go bad. Newer dies hold 1 or 2 Tbit.",
-      ja: "4つのプレーンが1枚のシリコンに乗っています。512 Gbit（ギガビット）として売られていて、1バイトは8ビットなので 64 GB です。4つのプレーンを足すと約 72 GB になるのは、だめになったブロックの代わりに使う予備のブロックがあるからです。新しいダイは 1 Tbit や 2 Tbit です。",
+      en: "4 planes on one piece of silicon. It is sold as 512 Gbit, or 512 gigabits, which is 64 GB at 8 bits per byte. The 4 planes add up to about 71 GB, more than the label. Some blocks are bad when the die leaves the factory, and more go bad with use. The die is rated to keep at least 1,912 of its 2,016 blocks good for its whole life. Newer dies hold 1 or 2 Tbit.",
+      ja: "4つのプレーンが1枚のシリコンに乗っています。512 Gbit（ギガビット）として売られていて、1バイトは8ビットなので 64 GB です。4つのプレーンを足すと約 71 GB で、表示より多くなります。工場を出たときから使えないブロックがあり、使ううちにだめになるブロックも増えます。このダイは、2,016 個のブロックのうち少なくとも 1,912 個を、使える期間のあいだずっと使える状態に保つとされています。新しいダイは 1 Tbit や 2 Tbit です。",
     },
   },
   {

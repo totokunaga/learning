@@ -130,7 +130,7 @@ export default function MaterialsLesson() {
               Open an SSD and you find no moving parts, only a circuit board covered in chips. A common shape today is{" "}
               <strong>M.2</strong>, a bare board 22 mm wide that plugs straight into the motherboard. Most of the board
               is <strong>NAND flash</strong> packages, which hold the bits. A <strong>controller</strong> chip runs the
-              whole drive. It is the drive's own processor, not the memory controller from the RAM part. Many SSDs also
+              whole drive. It is the drive's own processor, not the memory controller from Inside RAM. Many SSDs also
               have a DRAM chip that holds a mapping table of where each piece of data is.
             </>
           }

@@ -80,14 +80,14 @@ export default function BlocksLesson() {
             en={
               <>
                 The same LBA always gives back the same data. The drive never tells the operating system where that
-                data sits. Early PCs named the <Term def={GLOSSARY.cylinder}>cylinder</Term>, head, and sector themselves. By the mid-1990s, LBA had replaced
+                data sits. Early PCs named the <Term def={GLOSSARY.cylinder}>cylinder</Term>, the head (which platter surface), and the sector themselves. By the mid-1990s, LBA had replaced
                 that scheme. Because the drive hides the location, you can swap an HDD for an SSD and the operating
                 system works the same.
               </>
             }
             ja={
               <>
-                同じLBAを指定すれば、いつも同じデータが返ってきます。データがどこにあるかを、ドライブはOSに教えません。昔のパソコンは、<Term def={GLOSSARY.cylinder}>シリンダ</Term>・ヘッド・セクタの番号をOS側で指定していました。1990年代の半ばまでに、このやり方はLBAに置きかわりました。ドライブが場所を隠しているので、HDDをSSDに取りかえても、OSは同じように動きます。
+                同じLBAを指定すれば、いつも同じデータが返ってきます。データがどこにあるかを、ドライブはOSに教えません。昔のパソコンは、<Term def={GLOSSARY.cylinder}>シリンダ</Term>・ヘッド（どのプラッタの面か）・セクタの番号をOS側で指定していました。1990年代の半ばまでに、このやり方はLBAに置きかわりました。ドライブが場所を隠しているので、HDDをSSDに取りかえても、OSは同じように動きます。
               </>
             }
           />
@@ -101,16 +101,18 @@ export default function BlocksLesson() {
         <T
           en={
             <>
-              A <strong>sector</strong> is the smallest piece an HDD can read or write. For decades a sector held 512
+              A <strong>sector</strong> is the smallest piece an HDD can read or write. On an HDD, each logical block
+              is usually one sector, so the block size is the sector size. For decades a sector held 512
               bytes. Around 2010, drive makers moved to 4096-byte sectors. Besides its data, every sector carries a gap,
               a mark the head syncs on, and error-correcting code. One 4096-byte sector needs those extras once. Eight
-              512-byte sectors need them eight times.
+              512-byte sectors need them eight times. Many 4096-byte drives still report 512-byte blocks so that old
+              software keeps working.
             </>
           }
           ja={
             <>
               <strong>セクタ</strong>
-              は、HDDが読み書きできるいちばん小さな単位です。何十年もの間、1セクタは512バイトでした。2010年ごろ、ドライブのメーカーは4096バイトのセクタに切りかえました。どのセクタにも、データのほかに、すき間と、ヘッドがタイミングを合わせるための印と、誤り訂正符号がついています。4096バイトのセクタ1個なら、この余分な部分は1回分ですみます。512バイトのセクタ8個では、8回分が必要です。
+              は、HDDが読み書きできるいちばん小さな単位です。HDDでは、ふつう論理ブロック1つがセクタ1つにあたります。つまり、ブロックの大きさはセクタの大きさです。何十年もの間、1セクタは512バイトでした。2010年ごろ、ドライブのメーカーは4096バイトのセクタに切りかえました。どのセクタにも、データのほかに、すき間と、ヘッドがタイミングを合わせるための印と、誤り訂正符号がついています。4096バイトのセクタ1個なら、この余分な部分は1回分ですみます。512バイトのセクタ8個では、8回分が必要です。4096バイトのセクタのドライブでも、古いソフトウェアのために512バイトのブロックとして見せるものが多くあります。
             </>
           }
         />
@@ -120,16 +122,29 @@ export default function BlocksLesson() {
           en={
             <>
               A drive's size is its block count times its block size. Drive makers count the size on the box in powers
-              of 1000, so 1 GB is 1,000,000,000 bytes. The RAM part counted in powers of 1024 instead, because 1024 is a
-              round number in binary. The page and block sizes in these disk lessons count that way too, so a 4 KB
-              block is 4,096 bytes. Windows and many other programs divide a drive's size by 1024 too, so a 1 TB drive
-              shows as about 931 GB. Strictly, 1024 bytes is a kibibyte, or KiB, and 1024³ bytes is a gibibyte, or
-              GiB, about 7% more than a GB.
+              of 1000, so 1 GB is 1,000,000,000 bytes. Windows and many other programs divide by 1024 instead, so a 1
+              TB drive shows as about 931 GB. No bytes are missing. The two just count in different units.
             </>
           }
           ja={
             <>
-              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは箱に書く容量を1000の累乗で数えるので、1 GBは1,000,000,000バイトです。「RAMのしくみ」では、代わりに1024の累乗で数えました。2進数では1024がきりのいい数だからです。ディスクのレッスンに出てくるページやブロックの大きさも同じ数え方なので、4 KBのブロックは4,096バイトです。Windowsなど多くのプログラムもドライブの容量を1024で割るので、1 TBのドライブは約931 GBと表示されます。正しくは、1024バイトはキビバイト（KiB）、1024³バイトはギビバイト（GiB）とよび、1 GiBは1 GBより約7%大きくなります。
+              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは、箱に書く容量を1000の累乗で数えます。なので、1 GBは1,000,000,000バイトです。Windowsなど多くのプログラムは、代わりに1024で割ります。そのため、1 TBのドライブは約931 GBと表示されます。バイトがなくなったわけではありません。数える単位がちがうだけです。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Two notes on units. In these lessons, KB for pages and blocks means 1,024 bytes, as in Inside RAM, so a 4
+              KB block is 4,096 bytes. The strict names for the 1024 units are KiB and GiB. 1 GiB is 1024³ bytes, about
+              7% more than 1 GB.
+            </>
+          }
+          ja={
+            <>
+              単位について2つ補足します。このレッスンのページやブロックのKBは、「RAMのしくみ」と同じく1,024バイトです。なので、4 KBのブロックは4,096バイトです。1024を使う単位の正式な名前は、KiB、GiBです。1 GiBは1024³バイトで、1 GBより約7%大きくなります。
             </>
           }
         />

@@ -62,8 +62,8 @@ function resultText(found: number, drive: Drive): Bi {
     };
   return drive === "ssd"
     ? {
-        en: "Nothing is left. TRIM told the SSD the blocks were free, and garbage collection erased them.",
-        ja: "何も残っていません。TRIMでSSDにブロックが空いたことを伝え、ガベージコレクションが消去しました。",
+        en: "Nothing is left. TRIM told the SSD the blocks were free, and garbage collection later erased them.",
+        ja: "何も残っていません。TRIMでSSDにブロックが空いたことを伝え、しばらくしてガベージコレクションが消去しました。",
       }
     : { en: "Nothing is left. New files reused every block.", ja: "何も残っていません。新しいファイルがすべてのブロックを使いました。" };
 }

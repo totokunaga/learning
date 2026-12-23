@@ -42,14 +42,15 @@ export default function FtlLesson() {
               logical block is a piece of the operating system's data, not an erase block. The operating system expects
               block 7 to stay block 7. Inside the SSD, though, every rewrite goes to a new page. So the
               controller keeps a <strong>mapping table</strong>. The table has one entry for each logical block, and
-              the entry says which physical page holds that block now. Every write changes one entry. In these demos, one logical block fills one page.
+              the entry says which physical page holds that block now. Every write changes one entry. A real page holds several 4 KB logical blocks. To keep the demos simple, one
+              logical block fills one page.
             </>
           }
           ja={
             <>
               OSは、論理ブロックアドレス（LBA）という、0から始まる番号を使って、データの読み書きを頼みます。論理ブロックはOSが扱うデータのひとかたまりで、消去ブロックとは別のものです。OSは、ブロック7はずっとブロック7のままだと思っています。ところがSSDの中では、書き直すたびに新しいページに書かれます。そこでコントローラは
               <strong>対応表</strong>
-              を持っています。論理ブロック1つにつき1つの項目があり、いまどの物理ページに入っているかを記録しています。書き込むたびに、項目が1つ書き換わります。この図では、論理ブロック1つがページ1つに入るものとしています。
+              を持っています。論理ブロック1つにつき1つの項目があり、いまどの物理ページに入っているかを記録しています。書き込むたびに、項目が1つ書き換わります。本物のページには4 KBの論理ブロックがいくつも入ります。この図では簡単にするため、論理ブロック1つがページ1つに入るものとしています。
             </>
           }
         />
@@ -93,7 +94,7 @@ export default function FtlLesson() {
               Rewrites use up free pages. When few free erase blocks are left, the controller runs{" "}
               <strong>garbage collection</strong>. It picks the erase block with the most invalid pages, copies that
               block's valid pages into free pages elsewhere, updates the table, and erases the block. The idea is like
-              the garbage collector in the RAM part's heap lesson, but this one frees flash blocks, not heap memory.
+              the garbage collector in the lesson "The heap" in Inside RAM, but this one frees flash blocks, not heap memory.
             </>
           }
           ja={

@@ -112,7 +112,7 @@ export default function PagesLesson() {
               A flash chip is built in steps. Each step is many copies of the step before it. Here are the steps in one
               real chip, Micron's B17A, a 512 Gbit TLC die. In a TLC chip, the cells on one word line hold 3 pages,
               because each cell holds 3 bits. A word line is the wire that links the control gates of one row of cells,
-              much like the word line in the RAM part's capacitor lesson.
+              much like the word line in the lesson "One bit, one capacitor" in Inside RAM.
             </>
           }
           ja={

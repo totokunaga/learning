@@ -61,13 +61,14 @@ export default function FilesLesson() {
               A careful file system marks the blocks used and writes the data first. It writes the inode and the
               directory entry, the records that point to the data, last. If the power fails
               halfway, the file system may leave a block marked used that no file owns. It never leaves a name that
-              points at blocks it has not written yet. Real file systems such as ext4 and NTFS use 4096-byte blocks by
+              points at blocks it has not written yet. Opening such a name would show leftover bytes from some old
+              file. Real file systems such as ext4 and NTFS use 4096-byte blocks by
               default.
             </>
           }
           ja={
             <>
-              注意深いファイルシステムは、まずブロックを使用中にしてデータを書き、データを指す記録（inodeとディレクトリ）を最後に書きます。途中で電源が切れると、だれのものでもない使用中のブロックが残ることはあります。それでも、まだ書いていないブロックを指す名前が残ることはありません。ext4やNTFSのような本物のファイルシステムは、ふつう4096バイトのブロックを使います。
+              注意深いファイルシステムは、まずブロックを使用中にしてデータを書き、データを指す記録（inodeとディレクトリ）を最後に書きます。途中で電源が切れると、だれのものでもない使用中のブロックが残ることはあります。それでも、まだ書いていないブロックを指す名前が残ることはありません。そんな名前を開くと、昔のファイルの残りのバイトが見えてしまいます。ext4やNTFSのような本物のファイルシステムは、ふつう4096バイトのブロックを使います。
             </>
           }
         />
@@ -156,8 +157,8 @@ export default function FilesLesson() {
             <>
               The file system picks free blocks each time a file grows. When two files grow at the same time, their
               blocks alternate along the drive. Each file ends up in many separate pieces, and each piece is a run of
-              blocks called an <strong>extent</strong>. This is <strong>fragmentation</strong>. The RAM part's heap
-              lesson used the same word for free memory split into holes too small to use. Here, one file is split into
+              blocks called an <strong>extent</strong>. This is <strong>fragmentation</strong>. The lesson "The heap" in Inside
+              RAM used the same word for free memory split into holes too small to use. Here, one file is split into
               pieces.
             </>
           }

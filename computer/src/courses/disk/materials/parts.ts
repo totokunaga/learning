@@ -107,14 +107,14 @@ export const SSD: Record<SsdPart, PartInfo> = {
       ja: "小さなプロセッサが入ったシリコンのチップです。ドライブ専用のプログラム（ファームウェア）を動かします。",
     },
     job: {
-      en: "It exchanges data with the computer through the edge connector, decides which flash page each piece of data goes to, fixes bit errors, and spreads the wear evenly over the cells.",
-      ja: "端子を通してコンピュータとやりとりし、それぞれのデータをフラッシュのどのページに置くか決め、ビットの誤りを直し、セルがかたよってすり減らないようにします。",
+      en: "It exchanges data with the computer through the edge connector, decides where in the flash each piece of data goes, fixes bit errors, and spreads the wear evenly over the cells.",
+      ja: "端子を通してコンピュータとやりとりし、それぞれのデータをフラッシュのどこに置くか決め、ビットの誤りを直し、セルがかたよってすり減らないようにします。",
     },
   },
   dram: {
     name: { en: "DRAM cache", ja: "DRAMキャッシュ" },
     material: {
-      en: "It is a DRAM chip, the same kind of memory as the RAM sticks in the RAM part. Like them, it loses everything it holds when the power goes off.",
+      en: "It is a DRAM chip, the same kind of memory as the RAM sticks in Inside RAM. Like them, it loses everything it holds when the power goes off.",
       ja: "DRAMのチップで、「RAMのしくみ」で見たRAMスティックと同じ種類のメモリです。RAMと同じで、電源が切れると中身はすべて消えます。",
     },
     job: {
