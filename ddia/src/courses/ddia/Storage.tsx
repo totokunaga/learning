@@ -197,15 +197,15 @@ export default function StorageLesson() {
               everywhere, less than ten years later. It is still the standard index in almost every relational
               database. A B-tree splits the disk into fixed-size pages, traditionally 4 KB each, and reads or writes
               one page at a time. Each page covers a range of keys. Say the root page, the page at the top, holds the
-              keys 100, 200 and 300. Each gap between those keys points to a child page, such as one for the keys from
-              200 to 300. To find key 251, the engine reads the root, follows the pointer between 200 and 300, and
+              keys 100, 200 and 300. The three keys split the key range into four parts: below 100, 100 to
+              200, 200 to 300, and above 300. Each part points to a child page. To find key 251, the engine reads the root, follows the pointer between 200 and 300, and
               repeats on each child until it reaches the page that holds 251.
             </>
           }
           ja={
             <>
               <strong>B-tree</strong>
-              のほうが古い方式です。1970年に発表され、10年たたないうちに「どこにでもある」と呼ばれました。今もほとんどのリレーショナルデータベースで標準のインデックスです。B-treeは、ディスクを決まった大きさのページ（昔からの大きさは4KB）に分け、1ページずつ読み書きします。各ページは、キーの範囲を受けもちます。たとえば、いちばん上の根のページに、キー100、200、300があるとします。キーとキーのあいだはそれぞれ子のページを指していて、たとえば200から300までのキーを受けもつ子があります。キー251を探すときは、根を読み、200と300のあいだの子へ進み、251のあるページに着くまでこれをくり返します。
+              のほうが古い方式です。1970年に発表され、10年たたないうちに「どこにでもある」と呼ばれました。今もほとんどのリレーショナルデータベースで標準のインデックスです。B-treeは、ディスクを決まった大きさのページ（昔からの大きさは4KB）に分け、1ページずつ読み書きします。各ページは、キーの範囲を受けもちます。たとえば、いちばん上の根のページに、キー100、200、300があるとします。この3つのキーは、キーの範囲を100未満、100〜200、200〜300、300より上の4つに分けます。そのそれぞれが、子のページを指しています。キー251を探すときは、根を読み、200と300のあいだの子へ進み、251のあるページに着くまでこれをくり返します。
             </>
           }
         />
@@ -252,8 +252,8 @@ export default function StorageLesson() {
       </h2>
       <p>
         <T
-          en="Both engines do more disk work than the app asks for. An LSM-tree writes each value again every time compaction merges it, and a B-tree writes a whole page to change one key. Disks write one long run of bytes much faster than many small writes scattered over the disk. So a common guideline says LSM-trees, which write in long runs, are faster for writes, and B-trees are faster for reads. Speed tests, called benchmarks, often give mixed results. The answer depends on the workload, the mix of reads and writes an app makes, so test with your own data. Three numbers describe the cost."
-          ja="どちらのエンジンも、アプリが頼んだより多くディスクを使います。LSMツリーはコンパクションでマージするたびに同じ値をもう一度書き、B-treeはキー1つを変えるのにページ全体を書きます。ディスクは、ばらばらの場所への小さな書き込みをたくさんするより、ひと続きの長いバイトの列を書くほうがずっと速く書けます。だから、よく言われる目安は「長い列で書くLSMツリーは書き込みが速く、B-treeは読み取りが速い」です。ただ、ベンチマーク（速さを比べる試験）の結果は、まちまちなことがよくあります。答えは、アプリがどんな読み書きをどれだけするかで変わるからです。自分のデータで試しましょう。コストは次の3つの数で表せます。"
+          en="Both engines do more disk work than the app asks for. An LSM-tree writes each value again every time compaction merges it, and a B-tree writes a whole page to change one key. Disks write one long run of bytes much faster than many small writes scattered over the disk. So a common guideline says LSM-trees, which write in long runs, are faster for writes, and B-trees are faster for reads. A B-tree read follows one path of pages, while an LSM-tree read may have to check the memtable and several SSTables. Speed tests, called benchmarks, often give mixed results. The answer depends on the workload, the mix of reads and writes an app makes, so test with your own data. Three numbers describe the cost."
+          ja="どちらのエンジンも、アプリが頼んだより多くディスクを使います。LSMツリーはコンパクションでマージするたびに同じ値をもう一度書き、B-treeはキー1つを変えるのにページ全体を書きます。ディスクは、ばらばらの場所への小さな書き込みをたくさんするより、ひと続きの長いバイトの列を書くほうがずっと速く書けます。だから、よく言われる目安は「長い列で書くLSMツリーは書き込みが速く、B-treeは読み取りが速い」です。B-treeの読み取りはページの道を1本たどるだけですが、LSMツリーの読み取りはmemtableといくつものSSTableを調べることがあります。ただ、ベンチマーク（速さを比べる試験）の結果は、まちまちなことがよくあります。答えは、アプリがどんな読み書きをどれだけするかで変わるからです。自分のデータで試しましょう。コストは次の3つの数で表せます。"
         />
       </p>
       <Metrics
