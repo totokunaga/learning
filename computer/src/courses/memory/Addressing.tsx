@@ -15,15 +15,13 @@ export default function AddressingLesson() {
           en={
             <>
               A DRAM cell is a capacitor where a word line crosses a bit line, and the cells are laid out in a grid. A 16
-              GB stick holds about 137 billion of them. The CPU requests data with a number called an{" "}
-              <strong>address</strong>. How does the chip use one number to find one cell among billions?
+              GB stick holds about 137 billion of them. As in the CPU part's fetch, decode, execute lesson, the CPU asks
+              for data by its address. How does the chip use one number to find one cell among billions?
             </>
           }
           ja={
             <>
-              DRAMのセルは、ワード線とビット線が交わるところにあるコンデンサで、格子の形に並んでいるのでしたね。16GBのスティックには、セルが約1370億個あります。CPUは、
-              <strong>アドレス</strong>
-              という番号でデータを要求します。チップは、たった1つの番号で、何十億ものセルから1つをどうやって見つけるのでしょう？
+              DRAMのセルは、ワード線とビット線が交わるところにあるコンデンサで、格子の形に並んでいるのでしたね。16GBのスティックには、セルが約1370億個あります。CPU編の「フェッチ、デコード、実行」のレッスンで見たように、CPUはアドレスでデータを要求します。チップは、たった1つの番号で、何十億ものセルから1つをどうやって見つけるのでしょう？
             </>
           }
         />
@@ -124,7 +122,8 @@ export default function AddressingLesson() {
             <>
               If the row you want is already open, that is a <strong>row hit</strong>, and the bank needs only Read. If no
               row is open, the bank is empty and needs Activate and then Read. If a different row is open, that is a{" "}
-              <strong>row miss</strong>, and the bank needs all three. On a common DDR4 stick, each command takes about
+              <strong>row miss</strong>, and the bank needs all three. A row hit is not the cache hit from the CPU part. It
+              happens inside the DRAM chip, after the CPU's caches have already missed. On a common DDR4 stick, each command takes about
               14 nanoseconds, written 14 ns. So a miss takes about three times as long as a hit.
             </>
           }
@@ -133,7 +132,7 @@ export default function AddressingLesson() {
               ほしい行がもう開いていれば<strong>行ヒット</strong>
               で、リードだけで済みます。どの行も開いていなければバンクは空なので、アクティベートしてからリードします。別の行が開いていれば
               <strong>行ミス</strong>
-              で、3つのコマンドが全部必要です。よくあるDDR4のスティックでは、コマンド1つに約14ナノ秒（14 ns）かかります。つまり、ミスはヒットのおよそ3倍の時間がかかります。
+              で、3つのコマンドが全部必要です。行ヒットは、CPU編で見たキャッシュヒットとは別のものです。CPUのキャッシュがミスしたあとで、DRAMのチップの中で起きます。よくあるDDR4のスティックでは、コマンド1つに約14ナノ秒（14 ns）かかります。つまり、ミスはヒットのおよそ3倍の時間がかかります。
             </>
           }
         />
@@ -166,17 +165,14 @@ export default function AddressingLesson() {
           en={
             <>
               The memory controller is inside the CPU chip. Copper traces in the motherboard connect it to the slots
-              that hold the RAM sticks. One group of wires, the <strong>address bus</strong>, carries the commands and
-              the bank, row, and column numbers. Another 64 wires, the <strong>data bus</strong>, carry the data. On a
-              DDR4 stick with 8 chips, each chip drives 8 of those 64 wires.
+              that hold the RAM sticks. These traces are the real version of the address bus and data bus of the CPU part's
+              toy CPU. The real address bus carries more than an address. It carries the commands and the bank, row,
+              and column numbers. The data bus has 64 wires. On a DDR4 stick with 8 chips, each chip drives 8 of those 64 wires.
             </>
           }
           ja={
             <>
-              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。配線の1つのグループは
-              <strong>アドレスバス</strong>
-              で、コマンドと、バンク・行・列の番号を運びます。別の64本の配線は<strong>データバス</strong>
-              で、データを運びます。チップが8個のDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
+              メモリコントローラは、CPUのチップの中にあります。マザーボードの中の銅の配線パターンが、メモリコントローラと、RAMスティックをさすスロットをつないでいます。この配線が、CPU編に出てきたおもちゃのCPUのアドレスバスとデータバスの本物版です。本物のアドレスバスが運ぶのは、アドレスだけではありません。コマンドと、バンク・行・列の番号を運びます。データバスには64本の配線があります。チップが8個のDDR4のスティックでは、チップ1個が64本のうち8本を受け持ちます。
             </>
           }
         />
@@ -186,7 +182,7 @@ export default function AddressingLesson() {
           en={
             <>
               One Read returns a <strong>burst</strong> of 8 transfers. Each transfer moves 64 bits, which is 8
-              bytes. That makes 64 bytes, the size of one cache line in the CPU.
+              bytes. That makes 64 bytes, the size of one cache line. A cache line is the unit the CPU's caches copy from RAM.
               DDR stands for double data rate. The bus sends data on both the rising and the falling edge of the clock.
               A DDR4-3200 stick makes 3,200 million transfers per second, so it can deliver up to 25.6 GB every second.
             </>
@@ -195,7 +191,7 @@ export default function AddressingLesson() {
             <>
               リード1回で、8回の転送がひと続きになった
               <strong>バースト</strong>
-              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これはCPUのキャッシュライン1本分の大きさです。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックは1秒に32億回転送するので、1秒あたり最大25.6GBを届けられます。
+              が返ってきます。1回の転送で64ビット、つまり8バイトが動くので、合わせて64バイトです。これはキャッシュライン1本分の大きさです。キャッシュラインとは、CPUのキャッシュがRAMからデータを写すときの単位です。DDRは「ダブルデータレート」の略です。バスは、クロックが上がるときと下がるときの両方でデータを送ります。DDR4-3200のスティックは1秒に32億回転送するので、1秒あたり最大25.6GBを届けられます。
             </>
           }
         />

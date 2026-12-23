@@ -23,8 +23,8 @@ const PART_TEXT: Record<PartId, PartText> = {
   chips: {
     name: { en: "DRAM chips", ja: "DRAMチップ" },
     madeOf: {
-      en: "A thin piece of silicon, called a die, sealed in black epoxy plastic. Tiny balls of solder underneath join each chip to the copper in the board.",
-      ja: "ダイと呼ばれる薄いシリコンの板を、黒いエポキシ樹脂で包んだものです。チップの裏にある小さなはんだの粒が、チップを基板の銅につないでいます。",
+      en: "A thin silicon die sealed in black epoxy plastic. Tiny balls of solder underneath join each chip to the copper in the board.",
+      ja: "薄いシリコンのダイを、黒いエポキシ樹脂で包んだものです。チップの裏にある小さなはんだの粒が、チップを基板の銅につないでいます。",
     },
     job: {
       en: "The die stores the bits. This stick has eight chips of 2 GB each, 16 GB in all.",

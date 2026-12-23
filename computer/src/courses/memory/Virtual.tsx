@@ -12,14 +12,15 @@ export default function VirtualLesson() {
         <T
           en={
             <>
-              Your computer runs many programs at once, and they all share one RAM. Suppose each program used{" "}
+              As the CPU part's multitasking lesson showed, your computer runs many programs at once. They all share
+              one RAM. Suppose each program used{" "}
               <strong>physical addresses</strong>, the real byte numbers of RAM. Then two programs could write over each
               other's data. A bug in a game could crash your browser, or read the passwords stored in it.
             </>
           }
           ja={
             <>
-              コンピュータはたくさんのプログラムを同時に動かしていて、どれも1つのRAMを分け合っています。もし、どのプログラムも
+              CPU編のマルチタスクのレッスンで見たように、コンピュータはたくさんのプログラムを同時に動かしていて、どれも1つのRAMを分け合っています。もし、どのプログラムも
               <strong>物理アドレス</strong>
               、つまりRAMの本当のバイトの番号を使っていたらどうなるでしょう。2つのプログラムが、おたがいのデータを上書きしてしまうかもしれません。ゲームのバグがブラウザを止めてしまったり、ブラウザに保存したパスワードを読んでしまったりするかもしれません。
             </>
@@ -34,8 +35,8 @@ export default function VirtualLesson() {
         <T
           en={
             <>
-              So every address a program uses is a <strong>virtual address</strong>. The operating system, or OS, gives
-              each program its own <strong>page table</strong>, a table that maps virtual addresses to physical ones. Each
+              So every address a program uses is a <strong>virtual address</strong>. The operating system gives each
+              program its own <strong>page table</strong>, a table that maps virtual addresses to physical ones. Each
               entry in the page table covers a range of addresses called a <strong>page</strong>. On a typical PC a page
               is 4 KB, which is 4,096 bytes, and RAM is divided into <strong>frames</strong> of the same size.
             </>
@@ -43,7 +44,7 @@ export default function VirtualLesson() {
           ja={
             <>
               そこで、プログラムが使うアドレスはすべて<strong>仮想アドレス</strong>
-              になっています。OS（オペレーティングシステム）は、プログラムごとに専用の<strong>ページテーブル</strong>
+              になっています。OSは、プログラムごとに専用の<strong>ページテーブル</strong>
               を用意します。これは、仮想アドレスを物理アドレスに対応させる表です。ページテーブルの1つの項目は、<strong>ページ</strong>
               と呼ばれるひと続きのアドレスに対応します。ふつうのPCでは、1ページは4KB、つまり4,096バイトです。RAMも同じ大きさの
               <strong>フレーム</strong>に区切られています。

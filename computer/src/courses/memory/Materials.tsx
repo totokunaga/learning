@@ -100,18 +100,15 @@ export default function MaterialsLesson() {
         <T
           en={
             <>
-              Under the black plastic of each chip is a thin slab of silicon called a <strong>die</strong>. Factories make
-              about a thousand dies at once on a round silicon <strong>wafer</strong> 300 mm across, then cut the wafer
-              apart.
+              Under the black plastic of each chip is a silicon die, cut from a wafer as in the CPU part's silicon
+              lesson. One wafer holds about a thousand DRAM dies.
               Each die holds billions of tiny <strong>cells</strong> in grids. Each cell stores one bit. Zoom in step by
               step to see how small they are.
             </>
           }
           ja={
             <>
-              チップの黒いプラスチックの下には、<strong>ダイ</strong>
-              と呼ばれる薄いシリコンの板があります。工場では、直径300 mmの丸いシリコンの<strong>ウェハ</strong>
-              の上に約1000個のダイをまとめて作り、あとでウェハを切り分けます。ダイの上には、何十億個もの小さな
+              チップの黒いプラスチックの下には、シリコンのダイがあります。CPU編のシリコンのレッスンで見たように、ダイはウェハから切り出したものです。1枚のウェハから、DRAMのダイが約1000個とれます。ダイの上には、何十億個もの小さな
               <strong>セル</strong>
               が格子の形に並んでいます。セル1個が1ビットを記憶します。1段ずつズームして、どれほど小さいのか見てみましょう。
             </>

@@ -116,7 +116,7 @@ function SramCell({ q, qBar }: { q: Bit; qBar: Bit }) {
           {t({ en: "word line", ja: "ワード線" })}
         </text>
         <text x={150} y={110} textAnchor="middle">
-          {t({ en: "2 inverters", ja: "インバータ2個" })}
+          {t({ en: "2 NOT gates", ja: "NOTゲート2個" })}
         </text>
         <text x={150} y={190} textAnchor="middle">
           {t({ en: "6 transistors in all", ja: "トランジスタは全部で6個" })}
@@ -137,7 +137,7 @@ const COMPARE: readonly Row[] = [
   {
     label: { en: "Holds the bit as", ja: "ビットの持ち方" },
     dram: { en: "charge, which leaks", ja: "漏れていく電荷" },
-    sram: { en: "a loop of two inverters", ja: "2個のインバータのループ" },
+    sram: { en: "a loop of two NOT gates", ja: "2個のNOTゲートのループ" },
   },
   {
     label: { en: "Needs refresh", ja: "リフレッシュ" },

@@ -102,19 +102,15 @@ export default function RefreshLesson() {
           en={
             <>
               The caches inside a CPU use a different kind of memory called <strong>SRAM</strong>, short for static RAM.
-              An SRAM cell has no capacitor. It is two <strong>inverters</strong> wired in a loop. An inverter is a NOT
-              gate. Each inverter's output connects to the other's input. If one side is 1, the other side becomes 0. That
-              0 keeps the first side at 1. The loop keeps its state with no refresh, so the bit stays while the power is
-              on. Two more
-              transistors connect the loop to the bit lines, for six transistors in all.
+              An SRAM cell has no capacitor. It is a latch, like the loop in the CPU part's memory lesson. Here the loop
+              is two NOT gates, each one's output wired to the other's input. The loop holds its bit with no refresh
+              while the power is on. Two more transistors connect the loop to the bit lines, for six transistors in all.
             </>
           }
           ja={
             <>
               CPUの中のキャッシュには、<strong>SRAM</strong>
-              （スタティックRAM）という別の種類のメモリが使われています。SRAMのセルにはコンデンサがありません。
-              <strong>インバータ</strong>
-              2個を、ループの形につないだものです。インバータはNOTゲートのことです。片方のインバータの出力が、もう片方の入力になっています。片側が1なら反対側は0になり、その0が最初の側を1に保ちます。このループはリフレッシュなしで状態を保つので、電源が入っている間、ビットは消えません。さらに2個のトランジスタがループをビット線につなぐので、全部で6個のトランジスタを使います。
+              （スタティックRAM）という別の種類のメモリが使われています。SRAMのセルにはコンデンサがありません。CPU編のメモリのレッスンで見たループと同じ、ラッチの一種です。ここでは、2個のNOTゲートの出力を、それぞれもう片方の入力につないでループにしています。このループはリフレッシュなしでビットを保つので、電源が入っている間、ビットは消えません。さらに2個のトランジスタがループをビット線につなぐので、全部で6個のトランジスタを使います。
             </>
           }
         />
@@ -126,19 +122,20 @@ export default function RefreshLesson() {
             <>
               So why not use SRAM for everything? Six transistors take many times more space than one transistor and one
               capacitor, so SRAM costs much more per bit. A computer keeps megabytes of fast SRAM as cache next to its
-              cores, and gigabytes of cheaper DRAM as main memory. Both kinds lose their bits soon after the power goes
-              off.
+              cores, and gigabytes of cheaper DRAM as main memory. In the AMD Ryzen 5 7600 die photo from the CPU part's
+              memory lesson, the striped columns between the cores are 32 MB of SRAM, used as L3 cache. Both kinds of
+              memory lose their bits soon after the power goes off.
             </>
           }
           ja={
             <>
               では、なぜ全部をSRAMにしないのでしょう？
-              トランジスタ6個は、トランジスタ1個とコンデンサ1個より何倍も場所をとるので、SRAMは1ビットあたりの値段がずっと高くなります。そこでコンピュータは、コアのすぐそばに速いSRAMをメガバイト単位でキャッシュとして置き、メインメモリには安いDRAMをギガバイト単位で使います。どちらの種類も、電源が切れるとまもなくビットを失います。
+              トランジスタ6個は、トランジスタ1個とコンデンサ1個より何倍も場所をとるので、SRAMは1ビットあたりの値段がずっと高くなります。そこでコンピュータは、コアのすぐそばに速いSRAMをメガバイト単位でキャッシュとして置き、メインメモリには安いDRAMをギガバイト単位で使います。CPU編のメモリのレッスンにあるAMD Ryzen 5 7600のダイの写真では、コアにはさまれたしま模様の列が、32 MBのSRAMでできたL3キャッシュです。どちらの種類のメモリも、電源が切れるとまもなくビットを失います。
             </>
           }
         />
       </p>
-      <RealPhotos ids={["cpu-die-cache", "sram-probes"]} />
+      <RealPhotos ids={["sram-probes"]} />
       <Callout kind="idea">
         <p>
           <T

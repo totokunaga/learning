@@ -70,16 +70,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:MT4C1024-HD.jpg"
   },
   {
-    "id": "cpu-die-cache",
-    "src": "photos/cpu-die-cache.jpg",
-    "width": 960,
-    "height": 620,
-    "license": "CC0",
-    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "author": "FritzchensFritz",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen_5_7600@100-000001015_BQ_2246SUY_9LS4795W20142_DSCx14_CCD_poly@5xBF.jpg"
-  },
-  {
     "id": "sram-probes",
     "src": "photos/sram-probes.jpg",
     "width": 960,

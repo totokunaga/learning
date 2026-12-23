@@ -86,18 +86,6 @@ export const photos = [
     },
   },
   {
-    id: "cpu-die-cache",
-    file: "File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen 5 7600@100-000001015 BQ 2246SUY 9LS4795W20142 DSCx14 CCD poly@5xBF.jpg",
-    alt: {
-      en: "Microscope photo of a rectangular blue silicon die with busy circuit blocks at the left and right sides and even stripes in the middle",
-      ja: "長方形の青いシリコンダイの顕微鏡写真。左右には細かい回路のブロックがあり、真ん中には均一なしま模様が並んでいる",
-    },
-    caption: {
-      en: "The core chip of an AMD Ryzen 5 7600 under a microscope. The cores sit along the left and right sides. The evenly striped columns in the middle are its 32 MB L3 cache, made of SRAM.",
-      ja: "AMD Ryzen 5 7600のコアが入ったチップを顕微鏡で見たところです。コアは左右に並んでいます。真ん中の均一なしま模様の列は32 MBのL3キャッシュで、SRAMでできています。",
-    },
-  },
-  {
     id: "sram-probes",
     file: "File:Eight nanoprobes in a vacuum-based SEM nanoprober tool.jpg",
     alt: {

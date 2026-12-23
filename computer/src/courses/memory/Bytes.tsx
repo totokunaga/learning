@@ -13,16 +13,14 @@ export default function BytesLesson() {
         <T
           en={
             <>
-              In the toy chip, each address picked one bit. Real memory gives each address a whole{" "}
-              <strong>byte</strong>, which is 8 bits. A program never reads just one bit. So how do numbers and text fit
+              In the toy chip, each address picked one bit. Real memory gives each address a whole byte,
+              like each RAM box of the CPU part's toy CPU. A program never reads just one bit. So how do numbers and text fit
               into a row of bytes?
             </>
           }
           ja={
             <>
-              おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、アドレス1つに
-              <strong>バイト</strong>
-              、つまり8ビットがまるごと割り当てられています。プログラムが1ビットだけを読むことはありません。では、数や文字列は、バイトの並びにどう収まるのでしょう？
+              おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、CPU編に出てきたおもちゃのCPUのRAMの箱と同じように、アドレス1つに1バイトがまるごと割り当てられています。プログラムが1ビットだけを読むことはありません。では、数や文字列は、バイトの並びにどう収まるのでしょう？
             </>
           }
         />

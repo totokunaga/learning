@@ -14,8 +14,8 @@ export default function CellLesson() {
           en={
             <>
               In the last lesson, we zoomed down to one cell. Now let's see how that cell stores a bit. A DRAM cell has
-              only two parts. A <strong>capacitor</strong> is a tiny part that stores electric charge. Full of charge means 1, and
-              empty means 0. A <strong>transistor</strong> is a switch that connects the capacitor to a wire called the{" "}
+              only two parts. A <strong>capacitor</strong> stores electric charge, like the transistor gate in the CPU part's
+              transistor lesson. Full of charge means 1, and empty means 0. A <strong>transistor</strong> is a switch that connects the capacitor to a wire called the{" "}
               <strong>bit line</strong>. A second wire, the <strong>word line</strong>, turns the switch on and off.
             </>
           }
@@ -23,7 +23,7 @@ export default function CellLesson() {
             <>
               前のレッスンでは、セル1個までズームしました。今度は、そのセルがどうやってビットを記憶するのかを見ていきましょう。DRAMのセルの部品は2つだけです。
               <strong>コンデンサ</strong>
-              は、電荷をためる小さな部品です。電荷が満タンなら1、空なら0を表します。<strong>トランジスタ</strong>
+              は電荷をためる部品で、CPU編のトランジスタのレッスンに出てきたゲートと同じように働きます。電荷が満タンなら1、空なら0を表します。<strong>トランジスタ</strong>
               はスイッチで、コンデンサを<strong>ビット線</strong>という配線につなぎます。もう1本の配線、
               <strong>ワード線</strong>が、このスイッチをONやOFFにします。
             </>
@@ -38,14 +38,14 @@ export default function CellLesson() {
         <T
           en={
             <>
-              To write, the chip first puts the bit on the bit line. A high voltage means 1 and a low voltage means 0. Then
-              it turns the word line on. The transistor connects the capacitor to the bit line. Charge flows until the
+              To write, the chip first puts the bit on the bit line as a high or low voltage. Then it turns the word line
+              on. The transistor connects the capacitor to the bit line. Charge flows until the
               capacitor's voltage matches the bit line's. When the word line turns off, the charge stays in the capacitor.
             </>
           }
           ja={
             <>
-              書き込むときは、まずチップがビット線にビットをのせます。電圧が高ければ1、低ければ0です。次にワード線をONにします。トランジスタがコンデンサとビット線をつなぎます。コンデンサの電圧がビット線と同じになるまで、電荷が流れます。ワード線をOFFにすると、電荷はコンデンサの中に残ります。
+              書き込むときは、まずチップがビット線に、ビットを高い電圧か低い電圧としてのせます。次にワード線をONにします。トランジスタがコンデンサとビット線をつなぎます。コンデンサの電圧がビット線と同じになるまで、電荷が流れます。ワード線をOFFにすると、電荷はコンデンサの中に残ります。
             </>
           }
         />

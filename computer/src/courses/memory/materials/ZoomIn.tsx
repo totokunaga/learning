@@ -26,8 +26,8 @@ const LEVEL_TEXT: Record<ZoomLevelId, LevelText> = {
   die: {
     name: { en: "The silicon die", ja: "シリコンのダイ" },
     what: {
-      en: "The die is split into 32 blocks called banks. The strip in the middle holds the circuits that connect the banks to the outside.",
-      ja: "ダイは、バンクと呼ばれる32個のブロックに分かれています。真ん中の帯には、バンクを外部とつなぐ回路があります。",
+      en: "The die is split into 32 parts called banks. The strip in the middle holds the circuits that connect the banks to the outside.",
+      ja: "ダイは、バンクと呼ばれる32個の部分に分かれています。真ん中の帯には、バンクを外部とつなぐ回路があります。",
     },
     fact: { en: "One die holds about 17 billion cells.", ja: "ダイ1枚に、約170億個のセルがあります。" },
   },

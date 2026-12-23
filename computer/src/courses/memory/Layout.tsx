@@ -48,12 +48,13 @@ export default function LayoutLesson() {
             en={
               <>
                 <strong>text</strong>: the machine code of every function, plus constants such as string literals.
-                It is read-only.
+                Machine code is a program's instructions stored as binary numbers, as in the CPU part's fetch, decode,
+                execute lesson. The text segment is read-only.
               </>
             }
             ja={
               <>
-                <strong>テキスト</strong>：すべての関数の機械語と、文字列リテラルなどの定数です。読み取り専用です。
+                <strong>テキスト</strong>：すべての関数の機械語と、文字列リテラルなどの定数です。機械語とは、CPU編の「フェッチ、デコード、実行」のレッスンで見たように、2進数で表した命令のことです。テキストセグメントは読み取り専用です。
               </>
             }
           />
@@ -161,16 +162,17 @@ export default function LayoutLesson() {
           en={
             <>
               A program starts out as a file on the disk. When you run it, the operating system makes a new process with
-              an empty address space. Then a part of the operating system called the <strong>loader</strong> fills it
-              in. The file has a header and a few sections. The loader copies each section to its segment, and then sets
+              an empty address space. A process is a running program, like each of the programs that shared a core in
+              the CPU part's multitasking lesson. Then a part of the operating system called the{" "}
+              <strong>loader</strong> fills in the address space. The file has a header and a few sections. The loader copies each section to its segment, and then sets
               up the parts the file does not contain.
             </>
           }
           ja={
             <>
-              プログラムは、最初はディスクの上のファイルです。実行すると、OSは空っぽのアドレス空間を持つ新しいプロセスを作ります。それから、
+              プログラムは、最初はディスクの上のファイルです。実行すると、OSは空っぽのアドレス空間を持つ新しいプロセスを作ります。プロセスとは実行中のプログラムのことで、CPU編のマルチタスクのレッスンで1つのコアを分け合っていたプログラムの1つ1つがそうです。それから、
               <strong>ローダ</strong>
-              と呼ばれるOSの一部が、その中身を埋めていきます。ファイルには、ヘッダといくつかのセクションが入っています。ローダは、それぞれのセクションを対応するセグメントに写し、そのあとでファイルに入っていない部分を用意します。
+              と呼ばれるOSの一部が、そのアドレス空間の中身を埋めていきます。ファイルには、ヘッダといくつかのセクションが入っています。ローダは、それぞれのセクションを対応するセグメントに写し、そのあとでファイルに入っていない部分を用意します。
             </>
           }
         />
