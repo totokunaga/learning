@@ -48,10 +48,10 @@ When a third course copies this shell, move the shared files into one package.
 - Name the data shape before writing JSX. Put each demo's logic in a pure function or typed table in `src/courses/<course>/<topic>/*.ts`, such as `simulate(input) → Frame[]` or `readonly Event[]` sorted by date. Views only render state.
 - Drive sequences from typed tables (`readonly Step[]`, `Record<Kind, Info>`) and one index or value.
 - Test the logic with vitest next to it. Assert what a student sees, such as final results and invariants.
-- Animate with SVG and `motion`. Wrap each lesson in `<MotionConfig reducedMotion="user">`.
+- Draw a physical object, such as a transistor cut open, a chip's layers, or a disk platter, in three.js with `Scene3D` from `src/components/`. Put its builder in a pure `<topic>/xScene.ts` with a headless vitest, and check it with `bun scripts/scene3d-check.ts`. Draw diagrams, circuits, tables, timelines, and charts in SVG with `motion`. Wrap each lesson in `<MotionConfig reducedMotion="user">`.
 - Prefix lesson CSS classes and keep them in `src/courses/<course>/<Lesson>.css`.
 - Give buttons, bars, chips, toggles, and panels flat colors such as `var(--accent)`, not gradients. A gradient may stand for data, such as a red-to-green meter or hatching that marks a state.
-- Use `Stage`, `Callout`, `useTicker`, and `RealPhotos` from `src/components/`. `BitSwitch` is specific to computing.
+- Use `Stage`, `Callout`, `useTicker`, `Scene3D`, and `RealPhotos` from `src/components/`. `BitSwitch` is specific to computing.
 - Explain each term where it first appears. If the prose uses a term before any lesson explains it, wrap that first use in `<Term def={GLOSSARY.<key>}>` in both languages and add the definition to `src/glossary.ts`. Keep `Term` out of `Stage`s, because their `overflow: hidden` clips the pop-up.
 
 ## Get the facts right

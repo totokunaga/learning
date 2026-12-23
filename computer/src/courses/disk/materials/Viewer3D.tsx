@@ -163,7 +163,7 @@ export function Viewer3D<Id extends string>({
       controls.update();
       renderer.render(scene, camera);
     };
-    const seen = new IntersectionObserver(([entry]) => renderer.setAnimationLoop(entry!.isIntersecting ? frame : null));
+    const seen = new IntersectionObserver((entries) => renderer.setAnimationLoop(entries.at(-1)!.isIntersecting ? frame : null));
     seen.observe(box);
     frame(0);
 

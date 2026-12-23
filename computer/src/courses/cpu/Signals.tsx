@@ -208,14 +208,14 @@ export default function SignalsLesson() {
           <T
             en={
               <>
-                At 3 GHz, one tick lasts a third of a nanosecond. In that time, light travels only about 10 cm, roughly
+                At 3 GHz, one tick lasts a third of a <Term def={GLOSSARY.nanosecond}>nanosecond</Term>. In that time, light travels only about 10 cm, roughly
                 the width of your hand. Electrical signals in a chip are slower than light, so designers keep the wires
                 on the slowest paths short.
               </>
             }
             ja={
               <>
-                3 GHzでは、1ティックは3分の1ナノ秒しかありません。その間に光が進むのはわずか約10 cm、手のひらの幅くらいです。チップの中の電気信号は光より遅いので、設計者は、いちばん遅い経路の配線をできるだけ短くします。
+                3 GHzでは、1ティックは3分の1<Term def={GLOSSARY.nanosecond}>ナノ秒</Term>しかありません。その間に光が進むのはわずか約10 cm、手のひらの幅くらいです。チップの中の電気信号は光より遅いので、設計者は、いちばん遅い経路の配線をできるだけ短くします。
               </>
             }
           />

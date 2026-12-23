@@ -1,6 +1,7 @@
 import { lazy, Suspense, useMemo, useState, type ReactNode } from "react";
 import { LayoutGroup, motion, MotionConfig } from "motion/react";
-import { Callout, Stage, Steady, useTicker } from "../../components/ui";
+import { Callout, Stage, Steady, Term, useTicker } from "../../components/ui";
+import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T, useT, type Bi } from "../../i18n";
 import "./Multitasking.css";
@@ -245,19 +246,19 @@ export default function MultitaskingLesson() {
         <T
           en={
             <>
-              On a Mac or Linux, the <code>uptime</code> command prints the <b>load average</b>. It is the average
+              On a Mac or <Term def={GLOSSARY.linux}>Linux</Term>, the <code>uptime</code> command prints the <b>load average</b>. It is the average
               number of threads that were running or waiting for a core over the last 1, 5, and 15 minutes. Compare it
-              with the number of cores the OS reports, where SMT counts each core twice. A load below that number means
+              with the number of cores the OS reports, where simultaneous multithreading counts each core twice. A load below that number means
               threads rarely wait. A load well above it means the CPU is overloaded. Linux also counts threads waiting
               for the disk, so on Linux a high load can mean slow storage instead. Watch for one more trap. In Activity
-              Monitor and in <code>top</code>, 100% for one program means one whole core. If one program sits at 100% on an
+              Monitor and in <Term def={GLOSSARY.top}><code>top</code></Term>, 100% for one program means one whole core. If one program sits at 100% on an
               8-core chip while total usage is about 12%, the CPU isn't overloaded. That program has only one thread,
               so it can use only one core.
             </>
           }
           ja={
             <>
-              MacやLinuxでは、<code>uptime</code>コマンドで<b>ロードアベレージ</b>を表示できます。これは、直前の1分、5分、15分の間に、実行中だったスレッドと、コアを待っていたスレッドの数の平均です。この値を、OSが表示するコアの数と比べます。SMTがあるときは、1つのコアを2つと数えます。コアの数より小さければ、スレッドはほとんど待っていません。コアの数を大きく超えていれば、CPUは過負荷です。Linuxはディスクを待っているスレッドも数に入れるので、Linuxでロードアベレージが高いときは、CPUではなくストレージが遅いだけのこともあります。もう1つ、まちがえやすい点があります。アクティビティモニタや<code>top</code>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。8コアのチップで1つのプログラムが100%なのに、全体の使用率が12%ほどなら、CPUは過負荷ではありません。そのプログラムにはスレッドが1つしかないので、コアを1つしか使えないのです。
+              Macや<Term def={GLOSSARY.linux}>Linux</Term>では、<code>uptime</code>コマンドで<b>ロードアベレージ</b>を表示できます。これは、直前の1分、5分、15分の間に、実行中だったスレッドと、コアを待っていたスレッドの数の平均です。この値を、OSが表示するコアの数と比べます。同時マルチスレッディングがあるときは、1つのコアを2つと数えます。コアの数より小さければ、スレッドはほとんど待っていません。コアの数を大きく超えていれば、CPUは過負荷です。Linuxはディスクを待っているスレッドも数に入れるので、Linuxでロードアベレージが高いときは、CPUではなくストレージが遅いだけのこともあります。もう1つ、まちがえやすい点があります。アクティビティモニタや<Term def={GLOSSARY.top}><code>top</code></Term>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。8コアのチップで1つのプログラムが100%なのに、全体の使用率が12%ほどなら、CPUは過負荷ではありません。そのプログラムにはスレッドが1つしかないので、コアを1つしか使えないのです。
             </>
           }
         />

@@ -218,4 +218,16 @@ export const GLOSSARY = {
     en: "An operating system first built at Bell Labs in 1969. Linux and macOS follow its design.",
     ja: "1969年にベル研究所で作られはじめたOSです。LinuxやmacOSは、その設計を受け継いでいます。",
   },
+  nanosecond: {
+    en: "A billionth of a second, written ns. Light travels about 30 cm in one nanosecond.",
+    ja: "10億分の1秒で、nsと書きます。光は1ナノ秒に約30 cm進みます。",
+  },
+  linux: {
+    en: "A free operating system. It runs most web servers, and Android phones are built on it.",
+    ja: "無料で使えるOSです。ほとんどのWebサーバーで動いていて、AndroidのスマートフォンもLinuxをもとに作られています。",
+  },
+  top: {
+    en: "A program that lists the running programs and how much CPU and memory each one uses, updated every few seconds. macOS has the same kind of list in Activity Monitor.",
+    ja: "動いているプログラムと、それぞれが使っているCPUとメモリの量を一覧にし、数秒ごとに更新するプログラムです。macOSでは、アクティビティモニタが同じような一覧を表示します。",
+  },
 } as const satisfies Record<string, Bi>;
