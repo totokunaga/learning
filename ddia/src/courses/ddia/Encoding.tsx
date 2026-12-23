@@ -98,7 +98,7 @@ export default function EncodingLesson() {
             <>
               The book uses one small record throughout: a person with the userName <code>Martin</code>, the
               favoriteNumber <code>1337</code>, and the interests <code>daydreaming</code> and <code>hacking</code>.
-              Written as JSON without spaces, it takes 81 bytes. Of those, 37 spell out the field names and 10 are
+              Written as JSON without spaces, it takes 81 bytes. Of those, 37 are the field names with their quotes and 10 are
               punctuation. JSON is easy to read and every language supports it, but it has gaps. It cannot tell an
               integer from a decimal number, and it has no type for raw bytes, such as the bytes of an image.
             </>
@@ -107,7 +107,7 @@ export default function EncodingLesson() {
             <>
               本はずっと1つの小さなレコードを使います。userNameが<code>Martin</code>、favoriteNumberが
               <code>1337</code>、interestsが<code>daydreaming</code>と<code>hacking</code>
-              の人です。空白なしのJSONで書くと81バイトになります。そのうち37バイトはフィールド名で、10バイトは記号です。JSONは読みやすく、どの言語でも使えますが、穴もあります。整数と小数の区別がなく、画像のバイトのような生のバイトを入れる型もありません。
+              の人です。空白なしのJSONで書くと81バイトになります。そのうち37バイトは引用符つきのフィールド名で、10バイトは記号です。JSONは読みやすく、どの言語でも使えますが、穴もあります。整数と小数の区別がなく、画像のバイトのような生のバイトを入れる型もありません。
             </>
           }
         />
@@ -186,14 +186,14 @@ export default function EncodingLesson() {
               Old code that reads a new record meets tag 4, does not know it, and skips it. New code that reads an old
               record finds no tag 4 and fills in a default value. That leads to a few rules. A new field must be
               optional, meaning a record may leave it out, or it must have a default value. Only an optional field may
-              be removed. A tag number must never change or be reused. One trap remains even when you follow the
+              be removed, because old code rejects a record that leaves out a field it requires. A tag number must never change or be reused. One trap remains even when you follow the
               rules. If old code decodes a record into its own objects and writes it back, a field
               it never knew about can silently vanish.
             </>
           }
           ja={
             <>
-              フィールドタグがあれば、これに対処できます。たとえば、スキーマのバージョン2が、新しいタグ4でphotoURLというフィールドを足したとします。新しいレコードを読んだ古いコードは、タグ4に出会っても知らないので、読み飛ばします。古いレコードを読んだ新しいコードは、タグ4が見つからないので、既定値を入れます。そこから、いくつかの決まりが生まれます。新しいフィールドは任意（レコードに入っていなくてもよい）にするか、既定値を持たせます。消してよいのは任意のフィールドだけです。タグ番号は決して変えず、使いまわしもしません。決まりを守っても、落とし穴が1つ残ります。古いコードがレコードを自分のオブジェクトにデコードしてから書きもどすと、知らなかったフィールドが黙って消えることがあるのです。
+              フィールドタグがあれば、これに対処できます。たとえば、スキーマのバージョン2が、新しいタグ4でphotoURLというフィールドを足したとします。新しいレコードを読んだ古いコードは、タグ4に出会っても知らないので、読み飛ばします。古いレコードを読んだ新しいコードは、タグ4が見つからないので、既定値を入れます。そこから、いくつかの決まりが生まれます。新しいフィールドは任意（レコードに入っていなくてもよい）にするか、既定値を持たせます。消してよいのは任意のフィールドだけです。古いコードは、必須のフィールドがないレコードをはねてしまうからです。タグ番号は決して変えず、使いまわしもしません。決まりを守っても、落とし穴が1つ残ります。古いコードがレコードを自分のオブジェクトにデコードしてから書きもどすと、知らなかったフィールドが黙って消えることがあるのです。
             </>
           }
         />
@@ -282,8 +282,8 @@ export default function EncodingLesson() {
               ),
             },
             example: {
-              en: "Twitter identifies each post with a 64-bit number, beyond what JavaScript can hold exactly. So its JSON API sends every ID twice, once as a number and once as a string of decimal digits.",
-              ja: "Twitterは、投稿を64ビットの数で識別しています。これはJavaScriptが正確に持てる範囲を超えます。そのため、JSONのAPIは、どのIDも、数として1回、10進数の文字列として1回の、合わせて2回送ります。",
+              en: "Twitter identifies each post with a 64-bit number, beyond what JavaScript can hold exactly. So its JSON API, the interface that other programs call over the web, sends every ID twice, once as a number and once as a string of decimal digits.",
+              ja: "Twitterは、投稿を64ビットの数で識別しています。これはJavaScriptが正確に持てる範囲を超えます。そのため、JSONのAPI（ほかのプログラムがウェブ越しに呼び出す窓口）は、どのIDも、数として1回、10進数の文字列として1回の、合わせて2回送ります。",
             },
           },
         ]}

@@ -108,10 +108,10 @@ export function DiskFarm() {
       <p className="rel-caption">
         {t({
           en: bugHit
-            ? `On day ${bugDay}, the update stopped every disk at once. All the copies of each item broke together, so ${copies === 1 ? "one copy" : "three copies"} could not save any data. Faults that hit every machine at once are why redundancy alone is not enough.`
+            ? `On day ${bugDay}, the buggy update wrote bad data over every disk at once. Every copy of each item was damaged together, so ${copies === 1 ? "one copy" : "three copies"} could not save any data. Faults that hit every machine at once are why redundancy alone is not enough.`
             : `Expected: ${fmt(Math.round(perYear))} disk faults a year, about ${faultsPerDay(disks, mttf).toFixed(2)} a day. ${copies === 1 ? "With one copy, every fault is a failure. The data on that disk is gone." : "With three copies, a fault is covered unless all three disks holding an item break before the first one is replaced."}`,
           ja: bugHit
-            ? `${bugDay}日目に、更新のバグですべてのディスクが一度に止まりました。どのデータもコピーがすべて同時に壊れたので、${copies === 1 ? "コピー1つ" : "コピー3つ"}ではデータを守れませんでした。全部のマシンを同時に襲う障害には、冗長化だけでは足りません。`
+            ? `${bugDay}日目に、バグ入りの更新が、すべてのディスクのデータを一度に壊しました。どのデータもコピーがすべて同時に壊れたので、${copies === 1 ? "コピー1つ" : "コピー3つ"}ではデータを守れませんでした。全部のマシンを同時に襲う障害には、冗長化だけでは足りません。`
             : `予想される障害は1年に${fmt(Math.round(perYear))}回、1日あたり約${faultsPerDay(disks, mttf).toFixed(2)}回です。${copies === 1 ? "コピーが1つなら、障害はすべて故障になります。そのディスクのデータは消えてしまいます。" : "コピーが3つなら、1台目を取りかえる前に、同じデータを持つ3台がすべて壊れないかぎり、障害は故障になりません。"}`,
         })}
       </p>

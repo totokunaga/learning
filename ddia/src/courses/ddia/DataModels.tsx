@@ -133,7 +133,7 @@ export default function DataModelsLesson() {
           }
           ja={
             <>
-              下の図では、ルーシー、アラン、メイの3人を、それぞれの形で保存しています。どの形にも、安く答えられる問いがあります。履歴書を1つ表示するなら、ドキュメントは1つ読むだけですが、表ならいくつもの表から行を読みます。ある会社で働いた人をたずねると、たくさんの履歴書にまたがります。人と会社は多対多の関係です。1人が多くの会社で働き、1つの会社には多くの人がいます。表やグラフなら、<Term def={GLOSSARY.foundations_index}>インデックス</Term>を使ってこの問いに答えられます。アメリカ生まれの人をたずねるのは、見た目より難しい問いです。ルーシーの履歴書には、生まれた場所がアイダホ州と書いてあります。だからデータベースは、アイダホ州がアメリカの中にあることを知っていなければなりません。
+              下の図では、ルーシー、アラン、メイの3人を、それぞれの形で保存しています。どの形にも、少ない手間で答えられる問いがあります。履歴書を1つ表示するなら、ドキュメントは1つ読むだけですが、表ならいくつもの表から行を読みます。ある会社で働いた人をたずねると、たくさんの履歴書にまたがります。人と会社は多対多の関係です。1人が多くの会社で働き、1つの会社には多くの人がいます。表やグラフなら、<Term def={GLOSSARY.foundations_index}>インデックス</Term>を使ってこの問いに答えられます。アメリカ生まれの人をたずねるのは、見た目より難しい問いです。ルーシーの履歴書には、生まれた場所がアイダホ州と書いてあります。だからデータベースは、アイダホ州がアメリカの中にあることを知っていなければなりません。
             </>
           }
         />
@@ -151,7 +151,7 @@ export default function DataModelsLesson() {
         <T
           en={
             <>
-              The SQL and Cypher queries above say what result to return, not how to find it. They are{" "}
+              The SQL and Cypher queries in the stage (pick Relational or Graph to see them) say what result to return, not how to find it. They are{" "}
               <strong>declarative</strong>. A part of the database called the query optimizer decides which index to
               use and in which order to visit the records. The document version of the place question is ordinary code
               with a loop. It is imperative, which means it lists the steps in order, so the database cannot reorder
@@ -160,7 +160,7 @@ export default function DataModelsLesson() {
           }
           ja={
             <>
-              上のSQLとCypherのクエリは、どうやって探すかではなく、どんな結果を返すかを書いています。これが
+              ステージのSQLとCypherのクエリ（「リレーショナル」か「グラフ」を選ぶと見えます）は、どうやって探すかではなく、どんな結果を返すかを書いています。これが
               <strong>宣言的</strong>
               な書き方です。どのインデックスを使い、どの順でレコードを見るかは、データベースの中のクエリオプティマイザ（手順を決める部分）が決めます。場所の問いのドキュメント版は、ループを使ったふつうのコードです。これは命令的な書き方、つまり手順を順番に書いたものなので、データベースは手順を並べかえたり速くしたりできません。
             </>

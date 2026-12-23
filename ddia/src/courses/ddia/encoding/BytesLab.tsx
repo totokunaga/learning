@@ -153,10 +153,25 @@ export function BytesLab() {
               {t({ en: `Byte ${picked! + 1} of ${bytes.length}`, ja: `${bytes.length}バイト中${picked! + 1}バイトめ` })} · 0x{hex(pick.value)}
             </b>{" "}
             {t(describe(pick))}
+            {format === "avro" && (pick.role === "length" || pick.detail === "branch") && (
+              <>
+                {" "}
+                {t({
+                  en: `Avro writes each count as twice its value (zigzag encoding), so 0x${hex(pick.value)} means ${pick.value / 2}.`,
+                  ja: `Avroは数を2倍にして書く（ジグザグ符号化）ので、0x${hex(pick.value)}は${pick.value / 2}を表します。`,
+                })}
+              </>
+            )}
           </>
         ) : (
           t(ABOUT[format])
         )}
+      </p>
+      <p className="enc-note">
+        {t({
+          en: "Cubes that are not letters show the byte's value in hexadecimal (base 16), so 0c is 12.",
+          ja: "文字でない立方体は、バイトの値を16進数で表示しています。たとえば0cは12です。",
+        })}
       </p>
     </>
   );

@@ -132,7 +132,7 @@ export default function StorageLesson() {
               question such as "all keys from 1000 to 1999" means looking up each key one at a time. Sorting the data
               by key solves both problems. In a sorted file, a range of keys sits side by side, so one read finds them
               all. The index also needs only one key for every few kilobytes of the file, because the keys in between
-              are in order. But writes arrive in any order, and inserting a line into the middle of a sorted file
+              are in order. A read jumps to the nearest indexed key before the one it wants and scans forward. But writes arrive in any order, and inserting a line into the middle of a sorted file
               means rewriting the file. So the engine sorts new writes in memory first and writes each sorted batch
               out in one pass. That idea leads to the LSM-tree.
             </>
@@ -140,7 +140,7 @@ export default function StorageLesson() {
           ja={
             <>
               読み取りを速くするのが<strong>インデックス</strong>
-              です。いちばん単純なのは、メモリ上のハッシュマップ（Pythonの辞書のようなもの）です。キーごとに、その最新の値がファイルの何バイト目にあるかを覚えておきます。Riakというデータベースの標準のストレージエンジンBitcaskは、この方式です。速いのですが、すべてのキーがメモリに収まる必要があります。また、「1000から1999までのキー全部」のような問いでは、キーを1つずつ探すことになります。データをキーの順に並べておけば、両方とも解決します。並べたファイルでは、範囲内のキーが隣りあっているので、1回でまとめて読めます。インデックスも、ファイルの数キロバイトごとに1つのキーを覚えるだけで済みます。あいだのキーは順に並んでいるからです。ただし書き込みはキーの順に届くとはかぎらず、並べたファイルの途中に1行足すにはファイルを書きなおす必要があります。そこで、新しい書き込みはまずメモリの中で並べ、並んだまとまりを1回で書き出します。この考えがLSMツリーにつながります。
+              です。いちばん単純なのは、メモリ上のハッシュマップ（Pythonの辞書のようなもの）です。キーごとに、その最新の値がファイルの何バイト目にあるかを覚えておきます。Riakというデータベースの標準のストレージエンジンBitcaskは、この方式です。速いのですが、すべてのキーがメモリに収まる必要があります。また、「1000から1999までのキー全部」のような問いでは、キーを1つずつ探すことになります。データをキーの順に並べておけば、両方とも解決します。並べたファイルでは、範囲内のキーが隣りあっているので、1回でまとめて読めます。インデックスも、ファイルの数キロバイトごとに1つのキーを覚えるだけで済みます。あいだのキーは順に並んでいるからです。読み取りは、ほしいキーの手前にあるいちばん近いインデックスのキーに飛び、そこから先へ順に読みます。ただし書き込みはキーの順に届くとはかぎらず、並べたファイルの途中に1行足すにはファイルを書きなおす必要があります。そこで、新しい書き込みはまずメモリの中で並べ、並んだまとまりを1回で書き出します。この考えがLSMツリーにつながります。
             </>
           }
         />
@@ -252,8 +252,8 @@ export default function StorageLesson() {
       </h2>
       <p>
         <T
-          en="Both engines do more disk work than the app asks for. An LSM-tree writes each value again every time compaction merges it, and a B-tree writes a whole page to change one key. A common guideline says LSM-trees are faster for writes and B-trees are faster for reads. Speed tests, called benchmarks, often disagree with it. The answer depends on the workload, the mix of reads and writes an app makes, so test with your own data. Three numbers describe the cost."
-          ja="どちらのエンジンも、アプリが頼んだより多くディスクを使います。LSMツリーはコンパクションでマージするたびに同じ値をもう一度書き、B-treeはキー1つを変えるのにページ全体を書きます。よく言われる目安は「書き込みはLSMツリーが速く、読み取りはB-treeが速い」です。ただ、ベンチマーク（速さを比べる試験）の結果は、この目安とよく食いちがいます。答えは、アプリがどんな読み書きをどれだけするかで変わるからです。自分のデータで試しましょう。コストは次の3つの数で表せます。"
+          en="Both engines do more disk work than the app asks for. An LSM-tree writes each value again every time compaction merges it, and a B-tree writes a whole page to change one key. Disks write one long run of bytes much faster than many small writes scattered over the disk. So a common guideline says LSM-trees, which write in long runs, are faster for writes, and B-trees are faster for reads. Speed tests, called benchmarks, often disagree with it. The answer depends on the workload, the mix of reads and writes an app makes, so test with your own data. Three numbers describe the cost."
+          ja="どちらのエンジンも、アプリが頼んだより多くディスクを使います。LSMツリーはコンパクションでマージするたびに同じ値をもう一度書き、B-treeはキー1つを変えるのにページ全体を書きます。ディスクは、ばらばらの場所への小さな書き込みをたくさんするより、ひと続きの長いバイトの列を書くほうがずっと速く書けます。だから、よく言われる目安は「長い列で書くLSMツリーは書き込みが速く、B-treeは読み取りが速い」です。ただ、ベンチマーク（速さを比べる試験）の結果は、この目安とよく食いちがいます。答えは、アプリがどんな読み書きをどれだけするかで変わるからです。自分のデータで試しましょう。コストは次の3つの数で表せます。"
         />
       </p>
       <Metrics

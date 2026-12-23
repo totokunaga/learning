@@ -142,7 +142,7 @@ export default function ReliabilityLesson() {
               The usual fix is <strong>redundancy</strong>, which means keeping copies of every piece of data on
               different disks. One broken disk is then a fault that no user notices. Copies help only when faults are{" "}
               <strong>independent</strong>, so that one disk breaking does not make another break. A software bug is
-              different. Every machine runs the same code, so one bug can stop all of them on the same day.
+              different. Every machine runs the same code, so one bug can stop all of them, or damage their data, on the same day.
             </>
           }
           ja={
@@ -150,7 +150,7 @@ export default function ReliabilityLesson() {
               ふつうの対策は<strong>冗長化</strong>
               です。すべてのデータのコピーを、別々のディスクに置いておきます。すると、1台のディスクが壊れても、利用者のだれも気づかない障害ですみます。ただしコピーが役に立つのは、障害が
               <strong>独立</strong>
-              しているとき、つまり1台が壊れても、ほかが一緒に壊れるわけではないときだけです。ソフトウェアのバグはちがいます。どのマシンも同じコードを動かしているので、1つのバグで、すべてのマシンが同じ日に止まることがあります。
+              しているとき、つまり1台が壊れても、ほかが一緒に壊れるわけではないときだけです。ソフトウェアのバグはちがいます。どのマシンも同じコードを動かしているので、1つのバグで、すべてのマシンが同じ日に止まったり、データを壊したりすることがあります。
             </>
           }
         />
@@ -239,14 +239,15 @@ export default function ReliabilityLesson() {
             <>
               Twitter first built timelines at read time, and the database could not keep up with the reads. It
               switched to copying posts at post time, because timelines were opened about 65 times as often as people
-              posted. Then celebrities became the expensive case, so Twitter moved to the hybrid. The load parameter
+              posted. Then celebrities became the expensive case, so Twitter moved to a hybrid. Most posts are copied at post time, but celebrity posts are fetched when a
+              timeline is opened. The load parameter
               that decided all this was the number of followers per user. On average a post reached 75 followers,
               but some accounts had over 30 million.
             </>
           }
           ja={
             <>
-              Twitterは最初、読むときにタイムラインを組み立てていましたが、データベースが読み取りに追いつきませんでした。そこで、投稿のときにコピーする方式に切り替えました。タイムラインが開かれる回数は、投稿の約65倍だったからです。すると今度は有名人の投稿が重くなったので、組み合わせの方式に移りました。これを決めたのは、1人あたりのフォロワー数という負荷のパラメータです。1件の投稿が届くフォロワーは平均75人でしたが、3,000万人を超えるフォロワーを持つアカウントもありました。
+              Twitterは最初、読むときにタイムラインを組み立てていましたが、データベースが読み取りに追いつきませんでした。そこで、投稿のときにコピーする方式に切り替えました。タイムラインが開かれる回数は、投稿の約65倍だったからです。すると今度は有名人の投稿が重くなったので、組み合わせの方式に移りました。ほとんどの投稿は投稿のときにコピーし、有名人の投稿だけはタイムラインを開いたときに取ってきます。これを決めたのは、1人あたりのフォロワー数という負荷のパラメータです。1件の投稿が届くフォロワーは平均75人でしたが、3,000万人を超えるフォロワーを持つアカウントもありました。
             </>
           }
         />
@@ -330,8 +331,8 @@ export default function ReliabilityLesson() {
               ja: "1日あたりの予想される障害の数 = 部品の数 ÷ 日数で表したMTTF。ハードウェアの警告や修理の記録から本当の障害の数を数えて、比べます。",
             },
             example: {
-              en: "Hard disks have an MTTF of about 10 to 50 years, so a cluster of 10,000 disks loses about one disk a day.",
-              ja: "ハードディスクのMTTFは約10〜50年なので、10,000台のクラスタでは1日に約1台が壊れます。",
+              en: "Hard disks have an MTTF of about 10 to 50 years, so a cluster of 10,000 disks loses about one disk a day at a 30-year MTTF.",
+              ja: "ハードディスクのMTTFは約10〜50年なので、MTTFが30年なら、10,000台のクラスタでは1日に約1台が壊れます。",
             },
           },
           {
