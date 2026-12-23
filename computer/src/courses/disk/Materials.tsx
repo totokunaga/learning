@@ -168,13 +168,13 @@ export default function MaterialsLesson() {
               Both drives keep data with the power off, but for different physical reasons. An HDD stores bits as
               magnetism in the film on its platters. Its head can sense only the bits right under it, so the drive
               needs moving parts to bring the head to the right spot. An SSD stores bits as electric charge in cells.
-              Wires run to every cell, so it can reach any cell without moving anything. The moving parts make an HDD
+              It reaches every cell through wires, without moving anything. The moving parts make an HDD
               slower than an SSD and easier to damage with a bump.
             </>
           }
           ja={
             <>
-              どちらのドライブも電源なしでデータを持ち続けますが、その物理的なしくみはちがいます。HDDは、プラッタの膜の磁気としてビットを記録します。ヘッドが感じとれるのは、真下にあるビットだけです。そのため、目的の場所までヘッドを運ぶ、動く部品が必要です。SSDは、セルの中の電荷としてビットを記録します。どのセルにも配線がつながっているので、何も動かさずにどのセルにも届きます。動く部品があるので、HDDはSSDより遅く、衝撃でこわれやすいのです。
+              どちらのドライブも電源なしでデータを持ち続けますが、その物理的なしくみはちがいます。HDDは、プラッタの膜の磁気としてビットを記録します。ヘッドが感じとれるのは、真下にあるビットだけです。そのため、目的の場所までヘッドを運ぶ、動く部品が必要です。SSDは、セルの中の電荷としてビットを記録します。どのセルにも配線を通じて届くので、何も動かす必要がありません。動く部品があるので、HDDはSSDより遅く、衝撃でこわれやすいのです。
             </>
           }
         />

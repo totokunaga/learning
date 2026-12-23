@@ -60,7 +60,7 @@ export default function BlocksLesson() {
           }
           ja={
             <>
-              ドライブの中のコントローラが、それぞれのLBAを物理的な場所に変えます。HDDは計算で求めます。下の図では簡単にして、プラッタの1つの面のいちばん外側から始め、トラックを1本ずつ内側へ、セクタを数えていきます。本物のドライブは、プラッタの面も切りかえながら数えます。外側のトラックほど長いので、たくさんのセクタが入ります。SSDは、フラッシュ変換層の対応表で番号を調べます。
+              ドライブの中のコントローラが、それぞれのLBAを物理的な場所に変えます。HDDは計算で求めます。下の図では簡単にして、プラッタの1つの面のいちばん外側のトラックからセクタを数えはじめ、1本ずつ内側のトラックへ進みます。本物のドライブは、プラッタの面も切りかえながら数えます。外側のトラックほど長いので、たくさんのセクタが入ります。SSDは、フラッシュ変換層の対応表で番号を調べます。
             </>
           }
         />
@@ -80,14 +80,14 @@ export default function BlocksLesson() {
             en={
               <>
                 The same LBA always gives back the same data. The drive never tells the operating system where that
-                data sits. On early PCs, the operating system named the <Term def={GLOSSARY.cylinder}>cylinder</Term>, the head (which platter surface), and the sector itself. By the mid-1990s, LBA had replaced
+                data sits. On early PCs, the operating system named the <Term def={GLOSSARY.cylinder}>cylinder</Term>, the head (which platter surface), and the sector itself. By the mid-1990s, LBA had begun replacing
                 that scheme. Because the drive hides the location, you can swap an HDD for an SSD and the operating
                 system works the same.
               </>
             }
             ja={
               <>
-                同じLBAを指定すれば、いつも同じデータが返ってきます。データがどこにあるかを、ドライブはOSに教えません。昔のパソコンは、<Term def={GLOSSARY.cylinder}>シリンダ</Term>・ヘッド（どのプラッタの面か）・セクタの番号をOS側で指定していました。1990年代の半ばまでに、このやり方はLBAに置きかわりました。ドライブが場所を隠しているので、HDDをSSDに取りかえても、OSは同じように動きます。
+                同じLBAを指定すれば、いつも同じデータが返ってきます。データがどこにあるかを、ドライブはOSに教えません。昔のパソコンは、<Term def={GLOSSARY.cylinder}>シリンダ</Term>・ヘッド（どのプラッタの面か）・セクタの番号をOS側で指定していました。1990年代の半ばには、このやり方はLBAに置きかわりはじめました。ドライブが場所を隠しているので、HDDをSSDに取りかえても、OSは同じように動きます。
               </>
             }
           />

@@ -66,19 +66,19 @@ export const lessons: readonly Lesson[] = [
     Body: MechanicsLesson,
     quiz: {
       question: {
-        en: "A platter spins at 7200 RPM. The head is on the right track. On average, how long does it wait for the right sector to come under it?",
-        ja: "プラッタが 7200 RPM で回っています。ヘッドはもう目的のトラックの上にあります。目的のセクタがヘッドの下に来るまで、平均でどれくらい待つでしょう？",
+        en: "The head is already on the right track. On average, it waits half a turn for the right sector to come under it. Why half a turn?",
+        ja: "ヘッドはもう目的のトラックの上にあります。目的のセクタがヘッドの下に来るまで、平均で半回転待ちます。なぜ半回転なのでしょう？",
       },
       choices: [
-        { en: "About 0.04 ms", ja: "約 0.04 ms" },
-        { en: "About 4.2 ms", ja: "約 4.2 ms" },
-        { en: "About 8.3 ms", ja: "約 8.3 ms" },
-        { en: "About 120 ms", ja: "約 120 ms" },
+        { en: "The platter spins faster while the head waits", ja: "ヘッドが待っている間は、プラッタが速く回るから" },
+        { en: "The sector could be anywhere on the track, so on average it is half a turn away", ja: "セクタはトラックのどこにあってもおかしくないので、平均すると半回転先にあるから" },
+        { en: "The head reads only half of each sector", ja: "ヘッドは、セクタの半分だけを読むから" },
+        { en: "Each sector is stored twice, on opposite sides of the track", ja: "どのセクタも、トラックの反対側にもう1つ記録されているから" },
       ],
       answer: 1,
       explanation: {
-        en: "7200 turns per minute is 120 turns per second, so one turn takes 8.3 ms. The sector is equally likely to be anywhere on the track, so on average the head waits half a turn, about 4.2 ms.",
-        ja: "1分に7200回転は、1秒に120回転です。1回転には 8.3 ms かかります。目的のセクタはトラックのどこにある可能性も同じなので、平均すると半回転、約 4.2 ms 待つことになります。",
+        en: "The sector is equally likely to be anywhere on the track. Sometimes it is just arriving, and sometimes it has just passed and needs almost a full turn. On average the head waits half a turn. At 7200 RPM one turn takes 8.3 ms, so that is about 4.2 ms.",
+        ja: "目的のセクタは、トラックのどこにある可能性も同じです。ちょうど来るところのこともあれば、通りすぎたばかりで、ほぼ1回転待つこともあります。平均すると、待つのは半回転です。7200 RPM では1回転に 8.3 ms かかるので、約 4.2 ms になります。",
       },
     },
   },
@@ -120,7 +120,7 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "It rewrites the page in place", ja: "そのページをその場で書き換える" },
         { en: "It writes the new data to an empty page and marks the old page invalid", ja: "新しいデータを空のページに書き、古いページを無効にする" },
-        { en: "It erases the whole drive first", ja: "まずドライブ全体を消す" },
+        { en: "It erases the page's block, then writes the page again", ja: "そのページのブロックを消去してから、ページを書き直す" },
         { en: "It refuses, because flash is read-only", ja: "フラッシュは読み出し専用なので、変更できない" },
       ],
       answer: 1,
@@ -217,7 +217,7 @@ export const lessons: readonly Lesson[] = [
         { en: "SSDs store data in a more compressed form", ja: "SSDはデータをより強く圧縮しているから" },
         { en: "An SSD has no head to move and no platter to wait for", ja: "SSDには、動かすヘッドも、回ってくるのを待つプラッタもないから" },
         { en: "An SSD's link carries more bytes per second", ja: "SSDの接続のほうが、1秒に多くのバイトを運べるから" },
-        { en: "An SSD reads many chips at once even for a single request", ja: "SSDは、1回の読み出しでも何枚ものチップを同時に読むから" },
+        { en: "An SSD reads all 16 chips at once even for one small block", ja: "SSDは、小さなブロック1つを読むときでも16枚のチップを同時に読むから" },
       ],
       answer: 1,
       explanation: {

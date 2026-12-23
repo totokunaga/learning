@@ -57,12 +57,12 @@ export default function SpeedLesson() {
               scattered race, the program asks for one block, waits for it, then asks for the next. So only one chip is
               busy at a time, and this fast NVMe SSD reads about 22,000 scattered blocks per second. In order, the program
               can ask for a long run of blocks in one request, so the drive spreads it over all 16 chips at once. When a program queues many scattered
-              reads, as NVMe allows, the SSD can keep many chips busy too.
+              reads, as NVMe allows on a large scale, the SSD can keep many chips busy too.
             </>
           }
           ja={
             <>
-              SSDには動く部品がありません。このレースのSSDでは、16枚のフラッシュチップがそれぞれ16 KBのページを45 µsで読みます。ばらばらのレースでは、プログラムがブロックを1つ頼み、届くのを待ってから次を頼みます。そのため、働くチップは一度に1枚だけで、この速いNVMe SSDでも、ばらばらのブロックを1秒に約22,000個しか読めません。順番に読むときは、プログラムがつながったブロックをまとめて1回で頼めるので、ドライブは16枚すべてを同時に働かせられます。NVMeではたくさんの読み出しをまとめて頼めます。プログラムがそうすれば、ばらばらの読み出しでも多くのチップを同時に働かせられます。
+              SSDには動く部品がありません。このレースのSSDでは、16枚のフラッシュチップがそれぞれ16 KBのページを45 µsで読みます。ばらばらのレースでは、プログラムがブロックを1つ頼み、届くのを待ってから次を頼みます。そのため、働くチップは一度に1枚だけで、この速いNVMe SSDでも、ばらばらのブロックを1秒に約22,000個しか読めません。順番に読むときは、プログラムがつながったブロックをまとめて1回で頼めるので、ドライブは16枚すべてを同時に働かせられます。NVMeでは、大量の読み出しをまとめて頼めます。プログラムがそうすれば、ばらばらの読み出しでも多くのチップを同時に働かせられます。
             </>
           }
         />
@@ -103,7 +103,7 @@ export default function SpeedLesson() {
         <T
           en={
             <>
-              A drive's latency is the time one read takes, from the request to the data. This ladder starts at RAM,
+              Latency is the time one read takes, from the request to the data. This ladder starts at RAM,
               about 100 ns per read, and goes down to the HDD. SSDs answer in tens of microseconds, hundreds of times
               slower than RAM. An HDD needs about 13 ms per scattered read, hundreds of times slower again. The numbers
               are so far apart that a single bar cannot show them all. The lesson "Pipelining" in Inside the CPU
@@ -113,7 +113,7 @@ export default function SpeedLesson() {
           }
           ja={
             <>
-              ドライブのレイテンシとは、1回の読み出しを頼んでから、データが届くまでの時間です。このはしごは、約100 nsのRAMから始まり、HDDまで下りていきます。SSDは数十マイクロ秒で、RAMの数百倍の時間がかかります。HDDは、ばらばらの読み出し1回に約13 msかかり、そこからさらに数百倍です。数字がかけはなれているので、1本のバーではすべてを表せません。「CPUのしくみ」の「パイプライン」のレッスンでは、1つの仕事にかかる時間をレイテンシとよびました。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンでは、同じ階層をレジスタからSSDまで並べました。
+              レイテンシとは、1回の読み出しを頼んでから、データが届くまでの時間です。このはしごは、約100 nsのRAMから始まり、HDDまで下りていきます。SSDは数十マイクロ秒で、RAMの数百倍の時間がかかります。HDDは、ばらばらの読み出し1回に約13 msかかり、そこからさらに数百倍です。数字がかけはなれているので、1本のバーではすべてを表せません。「CPUのしくみ」の「パイプライン」のレッスンでは、1つの仕事にかかる時間をレイテンシとよびました。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンでは、同じ階層をレジスタからSSDまで並べました。
             </>
           }
         />
@@ -136,15 +136,15 @@ export default function SpeedLesson() {
           en={
             <>
               Drive makers print two kinds of speed. One is throughput: how many bytes per second the drive moves
-              when it reads one big file in order. The lesson "Pipelining" used the same word for jobs finished per
-              second. The other is <strong>IOPS</strong>, input/output operations per second. It is how many
+              when it reads one big file in order. The lesson "Pipelining" in Inside the CPU used the same word for jobs finished per
+              unit of time. The other is <strong>IOPS</strong>, input/output operations per second. It is how many
               separate small reads or writes the drive finishes each second. For an SSD, throughput depends on the link
               and the number of chips. IOPS depends on how long each read waits and how many reads the drive can work on at once.
             </>
           }
           ja={
             <>
-              ドライブのメーカーは、2種類の速さを書いています。1つはスループットで、大きなファイル1つを順番に読むとき、1秒に何バイト運べるかです。「パイプライン」のレッスンでも、1秒あたりに仕上がる仕事の数をこの言葉でよびました。もう1つは
+              ドライブのメーカーは、2種類の速さを書いています。1つはスループットで、大きなファイル1つを順番に読むとき、1秒に何バイト運べるかです。「CPUのしくみ」の「パイプライン」のレッスンでも、一定の時間あたりに仕上がる仕事の数をこの言葉でよびました。もう1つは
               <strong>IOPS</strong>
               （1秒あたりの入出力の回数）で、小さな読み書きを1秒に何回終えられるかです。SSDのスループットは接続とチップの数で決まり、IOPSは、読み出し1回ごとの待ち時間と、一度にいくつの読み出しを進められるかで決まります。
             </>

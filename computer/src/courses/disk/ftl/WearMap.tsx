@@ -116,8 +116,8 @@ export function WearMap() {
                 ja: `ウェアレベリングなしでは、${erasesOf(race.off).filter((e) => e === 0).length} 個のブロックが一度も消去されず、いちばんすり減ったブロックは ${Math.max(...erasesOf(race.off))} 回消去されました。ウェアレベリングありでは、どのブロックもほぼ同じ回数で、いちばんすり減ったブロックでも ${Math.max(...erasesOf(race.on))} 回です。写真を動かすのにも書き込みが必要なので、書き込み増幅は大きくなります。`,
               }
             : {
-                en: "64 logical blocks are in use. 48 hold photos that never change. The other 16 hold one file that gets saved again and again. Darker red means more erases.",
-                ja: "論理ブロックを64個使っています。48個には、変わらない写真が入っています。残りの16個には、何度も保存し直すファイルが1つ入っています。赤が濃いほど、消去の回数が多いことを表します。",
+                en: "Each square is one erase block, and its number is how many times it was erased. 64 logical blocks are in use. 48 hold photos that never change. The other 16 hold one file that gets saved again and again. Darker red means more erases.",
+                ja: "四角の1つ1つが消去ブロックで、数字はそのブロックを消去した回数です。論理ブロックを64個使っています。48個には、変わらない写真が入っています。残りの16個には、何度も保存し直すファイルが1つ入っています。赤が濃いほど、消去の回数が多いことを表します。",
               },
         )}
       </p>

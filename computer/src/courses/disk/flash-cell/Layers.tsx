@@ -54,7 +54,7 @@ export function Layers() {
             <T en="one layer of cells, side by side" ja="横に並んだ1層のセル" />
           ) : (
             <span className="fc-3d-float">
-              <T en="channel holes: one cell per layer" ja="チャネルの穴：1層ごとに1つのセル" />
+              <T en="channel holes: one cell per layer" ja="チャネルの穴：1層に1セル" />
             </span>
           ),
           wafer: <T en="silicon wafer" ja="シリコンウェハ" />,

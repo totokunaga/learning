@@ -62,13 +62,13 @@ export default function FlashCellLesson() {
                 <strong>Floating gate or charge trap.</strong> The layer that holds electrons. Insulator surrounds it on
                 every side, so an electron that gets in has no wire to leave by. Older cells use a floating gate, a piece
                 of silicon that conducts. Most chips made today use a charge trap, an insulating layer where electrons
-                get stuck in place. In this lesson, both hold electrons the same way.
+                get stuck in place. In this lesson, both hold electrons the same way. (Another insulator separates it from the control gate.)
               </>
             }
             ja={
               <>
                 <strong>浮遊ゲートまたは電荷トラップ。</strong>
-                電子をためておく層です。まわりをすべて絶縁体に囲まれているので、中に入った電子には出ていくための配線がありません。古いセルは、電気を通すシリコンでできた浮遊ゲートを使います。いまのチップの多くは、電荷トラップを使います。電荷トラップは絶縁体の層で、入った電子はその場にとらえられます。このレッスンでは、どちらも同じように電子をためるものと考えてかまいません。
+                電子をためておく層です。まわりをすべて絶縁体に囲まれているので、中に入った電子には出ていくための配線がありません。古いセルは、電気を通すシリコンでできた浮遊ゲートを使います。いまのチップの多くは、電荷トラップを使います。電荷トラップは絶縁体の層で、入った電子はその場にとらえられます。このレッスンでは、どちらも同じように電子をためるものと考えてかまいません。（制御ゲートとの間も、別の絶縁体でへだてられています。）
               </>
             }
           />
@@ -167,7 +167,7 @@ export default function FlashCellLesson() {
           ja={
             <>
               電子はどれくらいの間とどまるのでしょう。「RAMのしくみ」の「漏れとリフレッシュ」のレッスンでは、DRAMのセルの電荷がすぐに漏れるので、すべての行を少なくとも64
-              msに1回リフレッシュしていました。フラッシュのセルは、電源もリフレッシュもなしで、1年以上電子を保ちます。SSDの規格を決めている<Term def={GLOSSARY.jedec}>JEDEC</Term>は、<Term def={GLOSSARY.clientSsd}>パソコン用のSSD</Term>に対して、決められた量を書き終えたあとでも、電源を切った状態で
+              msに1回リフレッシュしていました。フラッシュのセルは、電源もリフレッシュもなしで、1年以上電子を保ちます。SSDの規格を決めている<Term def={GLOSSARY.jedec}>JEDEC</Term>は、<Term def={GLOSSARY.clientSsd}>パソコン用のSSD</Term>に対して、メーカーが保証する書き込み量を使い切ったあとでも、電源を切った状態で
               30 °C のとき1年間データを保つことを求めています。1つのセルに1ビットだけを記録する、新品のMicronのチップ（SLC。次の節で説明します）は、10年もつとされています。
             </>
           }
@@ -223,12 +223,12 @@ export default function FlashCellLesson() {
               this window, so as the levels multiply, the gaps between them shrink. A cell that loses a few electrons can drift into a
               neighboring level and read wrong. To hit such narrow levels, the chip uses
               smaller pulses and more of them, so programming is slower. The cells also wear out after fewer program and
-              erase cycles.
+              erase cycles, because a little damage to the oxide is enough to blur such narrow levels.
             </>
           }
           ja={
             <>
-              同じレベルに書き込んだセルでも、しきい値電圧はぴったり同じにはならず、少し幅をもって散らばります。チップが使えるしきい値電圧の範囲はチップの設計で決まっていて、この範囲をウィンドウとよびます。どのレベルもこのウィンドウの中に入れなければならないので、レベルが増えるほど、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、書き込みと消去を少ない回数くり返しただけで、セルがすり減ってしまいます。
+              同じレベルに書き込んだセルでも、しきい値電圧はぴったり同じにはならず、少し幅をもって散らばります。チップが使えるしきい値電圧の範囲はチップの設計で決まっていて、この範囲をウィンドウとよびます。どのレベルもこのウィンドウの中に入れなければならないので、レベルが増えるほど、レベルどうしのすきまはせまくなります。電子が少しぬけただけで、セルがとなりのレベルにずれて、読み間違いが起きることがあります。せまいレベルに合わせるために、チップはより小さなパルスをより多くかけるので、書き込みに時間がかかります。また、酸化膜が少し傷むだけでせまいレベルの区別がつかなくなるので、書き込みと消去を少ない回数くり返しただけで使えなくなります。
             </>
           }
         />

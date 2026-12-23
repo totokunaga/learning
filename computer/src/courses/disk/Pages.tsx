@@ -159,8 +159,8 @@ export default function PagesLesson() {
           en={
             <>
               The numbers below come from <em>Operating Systems: Three Easy Pieces</em>, a free textbook. Newer 3D chips
-              are in the same range. A 2021 study by Park and others at the ASPLOS conference measured a 48-layer TLC chip at about 90 <Term def={GLOSSARY.microsecond}>µs</Term> per read, 700 µs per
-              program, and 5 ms per erase.
+              are in the same range. A 2021 study by Park and others at the ASPLOS conference gives about 90 <Term def={GLOSSARY.microsecond}>µs</Term> per read, 700 µs per
+              program, and 5 ms per erase for the 48-layer TLC chips it tested.
             </>
           }
           ja={
