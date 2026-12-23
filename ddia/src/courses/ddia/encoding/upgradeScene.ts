@@ -30,6 +30,8 @@ export function badge(change: Change, outcome: Outcome): Bi {
       return { en: `no ${field}`, ja: `${field}が見えない` };
     case "error":
       return { en: `error: no ${field}`, ja: `エラー：${field}がない` };
+    case "gone":
+      return { en: `${field} gone`, ja: `${field}はもうない` };
   }
 }
 

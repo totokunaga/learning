@@ -29,9 +29,11 @@ export type Outcome =
   /** The field is there under a tag number the reader does not know, so the reader sees no value. */
   | "missing"
   /** New code refused a record that lacks a required field. */
-  | "error";
+  | "error"
+  /** An earlier rewrite dropped the value this reader wants, so it is gone for good. */
+  | "gone";
 
-export const BAD: ReadonlySet<Outcome> = new Set(["lost", "missing", "error"]);
+export const BAD: ReadonlySet<Outcome> = new Set(["lost", "missing", "error", "gone"]);
 
 export type StoredRecord = {
   readonly id: number;
@@ -90,9 +92,10 @@ export type Options = { readonly change: Change; readonly keepUnknown: boolean }
 
 /** How code of version `v` fares reading `r`. */
 function decode(change: Change, v: Version, r: StoredRecord): Outcome {
-  if (change === "changeTag") return r.numberTag === NUMBER_TAG[v] ? "ok" : "missing";
+  if (change === "changeTag") return r.numberTag === null ? "gone" : r.numberTag === NUMBER_TAG[v] ? "ok" : "missing";
   if (v === 1) return r.photo ? "ignored" : "ok";
   if (r.photo) return "ok";
+  if (r.damaged) return "gone";
   return change === "addRequired" ? "error" : "default";
 }
 
@@ -107,7 +110,7 @@ const fresh = (change: Change, id: number, v: Version): StoredRecord => ({
 /** Reads `r`, changes another field, and writes the whole record back as version `v` understands it. */
 function rewrite(o: Options, v: Version, r: StoredRecord): { record: StoredRecord; outcome: Outcome } {
   const read = decode(o.change, v, r);
-  if (read === "error") return { record: r, outcome: "error" };
+  if (read === "error" || read === "gone") return { record: r, outcome: read };
   if (o.change === "changeTag") {
     // The reader saw no number, so it writes none back. Keeping unknown fields saves the old copy.
     if (read === "missing") {
@@ -153,7 +156,7 @@ export type Snapshot = {
 /** The system after the first `shown` requests. */
 export function replay(o: Options, shown: number): Snapshot {
   const records = oldRecords(o.change);
-  const counts: Record<Outcome, number> = { ok: 0, ignored: 0, default: 0, kept: 0, lost: 0, missing: 0, error: 0 };
+  const counts: Record<Outcome, number> = { ok: 0, ignored: 0, default: 0, kept: 0, lost: 0, missing: 0, error: 0, gone: 0 };
   let last: Request | null = null;
   SCRIPT.slice(0, shown).forEach((p, index) => {
     last = { ...apply(o, records, p), index };

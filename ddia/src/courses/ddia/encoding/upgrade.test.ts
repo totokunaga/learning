@@ -43,6 +43,18 @@ describe("a rolling upgrade", () => {
     expect(got.some((r) => r.version === 2 && r.outcome === "missing")).toBe(true);
   });
 
+  it("never calls a read of a record that lost its value a success", () => {
+    for (const change of ["addOptional", "changeTag"] as const) {
+      const got = rollingUpgrade({ change, keepUnknown: false });
+      const lostAt = got.findIndex((r) => r.outcome === "lost");
+      expect(lostAt).toBeGreaterThanOrEqual(0);
+      const record = got[lostAt]!.record;
+      const later = got.slice(lostAt + 1).filter((r) => r.record === record && r.version === 2);
+      expect(later.length).toBeGreaterThan(0);
+      for (const r of later) expect(r.outcome).toBe("gone");
+    }
+  });
+
   it("counts every request once", () => {
     const s = replay({ change: "changeTag", keepUnknown: false }, REQUESTS);
     expect(Object.values(s.counts).reduce((a, b) => a + b, 0)).toBe(REQUESTS);

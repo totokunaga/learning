@@ -51,13 +51,23 @@ function story(r: Request, change: Change): Bi {
       en: `It did not understand ${field} but carried those bytes along unchanged, so nothing was lost.`,
       ja: `${field}の意味はわかりませんでしたが、そのバイトをそのまま持ちはこんだので、何も消えていません。`,
     },
-    lost: {
-      en: `It decoded the record into its own objects, which have no place for ${field}, so writing them back dropped the value. This is the trap the book warns about.`,
-      ja: `レコードを自分のオブジェクトにデコードしましたが、そこには${field}の置き場がないので、書きもどすと値が消えました。本が注意している落とし穴です。`,
-    },
+    lost:
+      change === "changeTag"
+        ? {
+            en: `It looked for ${field} under its own tag number, found nothing, and wrote the record back without the value stored under the other tag. This is the trap the book warns about.`,
+            ja: `自分のタグ番号で${field}を探しても見つからず、別のタグの下にあった値を持たないまま、レコードを書きもどしました。本が注意している落とし穴です。`,
+          }
+        : {
+            en: `It decoded the record into its own objects, which have no place for ${field}, so writing them back dropped the value. This is the trap the book warns about.`,
+            ja: `レコードを自分のオブジェクトにデコードしましたが、そこには${field}の置き場がないので、書きもどすと値が消えました。本が注意している落とし穴です。`,
+          },
     missing: {
       en: `It looks for ${field} under its own tag number and finds nothing there. The value is stored, under a tag this code does not know.`,
       ja: `自分の知っているタグ番号で${field}を探しても、何も見つかりません。値は保存されていますが、このコードの知らないタグの下にあります。`,
+    },
+    gone: {
+      en: `An earlier rewrite by old code dropped this record's ${field}, so the reader finds no value. The data is gone for good.`,
+      ja: `前に古いコードが書きもどしたときに、このレコードの${field}が消えたので、読む側には値が見つかりません。データはもう戻りません。`,
     },
     error: {
       en: `The record was written before ${field} existed, and v2 requires it. Old records stay in the database after the upgrade, so this keeps failing.`,

@@ -17,9 +17,9 @@ export default function ReliabilityLesson() {
             <>
               Think of a photo-sharing app. Most of its work is storing photos, finding them again, and sending them
               to people. It does little heavy computing. Martin Kleppmann's book "Designing Data-Intensive
-              Applications" (2017) calls such an app <strong>data-intensive</strong>. It calls the databases,{" "}
+              Applications" (2017) calls such an app <strong>data-intensive</strong>. The app is built from databases,{" "}
               <Term def={GLOSSARY.foundations_cache}>caches</Term>, and{" "}
-              <Term def={GLOSSARY.foundations_queue}>queues</Term> that the app is built from{" "}
+              <Term def={GLOSSARY.foundations_queue}>queues</Term>. The book calls these parts{" "}
               <strong>data systems</strong>. This course follows that book, with one lesson for each of its 12 chapters, in order.
             </>
           }
@@ -331,8 +331,8 @@ export default function ReliabilityLesson() {
               ja: "1日あたりの予想される障害の数 = 部品の数 ÷ 日数で表したMTTF。ハードウェアの警告や修理の記録から本当の障害の数を数えて、比べます。",
             },
             example: {
-              en: "Hard disks have an MTTF of about 10 to 50 years, so a cluster of 10,000 disks loses about one disk a day at a 30-year MTTF.",
-              ja: "ハードディスクのMTTFは約10〜50年なので、MTTFが30年なら、10,000台のクラスタでは1日に約1台が壊れます。",
+              en: "Hard disks have an MTTF of about 10 to 50 years, so a cluster of 10,000 disks loses about 0.9 disks a day at a 30-year MTTF.",
+              ja: "ハードディスクのMTTFは約10〜50年なので、MTTFが30年なら、10,000台のクラスタでは1日に約0.9台が壊れます。",
             },
           },
           {
