@@ -261,8 +261,8 @@ export default function EncodingLesson() {
               ),
             },
             example: {
-              en: "Confluent Schema Registry, used with Kafka, a system that passes messages between programs, checks BACKWARD compatibility by default. Programs that read with the new schema must be able to read data written with the previous one (Confluent documentation).",
-              ja: "プログラムのあいだでメッセージを受けわたすシステムKafkaと組みあわせて使う、ConfluentのSchema Registryは、標準でBACKWARD（後方）互換性を検査します。新しいスキーマを使う読み手が、1つ前のスキーマで書いたデータを読めなければなりません（Confluentのドキュメント）。",
+              en: "The Schema Registry from the company Confluent, used with Kafka, a system that passes messages between programs, checks BACKWARD compatibility by default. Programs that read with the new schema must be able to read data written with the previous one (Confluent documentation).",
+              ja: "プログラムのあいだでメッセージを受けわたすシステムKafkaと組みあわせて使う、Confluentという会社のSchema Registryは、標準でBACKWARD（後方）互換性を検査します。新しいスキーマを使う読み手が、1つ前のスキーマで書いたデータを読めなければなりません（Confluentのドキュメント）。",
             },
           },
           {

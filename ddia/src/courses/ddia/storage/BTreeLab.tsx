@@ -129,7 +129,7 @@ export function BTreeLab() {
 }
 
 function story(last: Last | null, full: boolean, levels: number) {
-  if (full)
+  if (full && (!last || last.kind === "insert"))
     return {
       en: `The tree holds ${MAX_KEYS} keys, as many as this view shows. Look up or update keys, or reset to grow it again.`,
       ja: `木にはこの図で見せられる最大の${MAX_KEYS}個のキーが入りました。検索や更新を試すか、リセットしてもう一度育てましょう。`,

@@ -157,8 +157,8 @@ export function BytesLab() {
               <>
                 {" "}
                 {t({
-                  en: `Avro writes each count as twice its value (zigzag encoding), so 0x${hex(pick.value)} means ${pick.value / 2}.`,
-                  ja: `Avroは数を2倍にして書く（ジグザグ符号化）ので、0x${hex(pick.value)}は${pick.value / 2}を表します。`,
+                  en: `Avro writes each count or choice number as twice its value (zigzag encoding), so 0x${hex(pick.value)} means ${pick.value / 2}.`,
+                  ja: `Avroは数や選択の番号を2倍にして書く（ジグザグ符号化）ので、0x${hex(pick.value)}は${pick.value / 2}を表します。`,
                 })}
               </>
             )}

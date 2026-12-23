@@ -125,15 +125,15 @@ export default function DataModelsLesson() {
               The stage below stores three people, Lucy, Alain and Mei, in each shape. Each shape answers some
               questions cheaply. Showing one résumé reads one document, but rows from several tables. Asking who worked
               at one company crosses many résumés. People and companies are many-to-many. One person can work at many
-              companies, and one company has many people. Tables and graphs answer this question with an{" "}
-              <Term def={GLOSSARY.foundations_index}>index</Term>. Asking who was born in the United States is harder
+              companies, and one company has many people. Tables answer this question with an{" "}
+              <Term def={GLOSSARY.foundations_index}>index</Term>, and a graph by following the company's edges. Asking who was born in the United States is harder
               than it looks. Lucy's résumé says she was born in Idaho, so the database has to know that Idaho is inside
               the United States.
             </>
           }
           ja={
             <>
-              下の図では、ルーシー、アラン、メイの3人を、それぞれの形で保存しています。どの形にも、少ない手間で答えられる問いがあります。履歴書を1つ表示するなら、ドキュメントは1つ読むだけですが、表ならいくつもの表から行を読みます。ある会社で働いた人をたずねる問いは、たくさんの履歴書にまたがります。人と会社は多対多の関係です。1人が多くの会社で働き、1つの会社には多くの人がいます。表やグラフなら、<Term def={GLOSSARY.foundations_index}>インデックス</Term>を使ってこの問いに答えられます。アメリカ生まれの人をたずねるのは、見た目より難しい問いです。ルーシーの履歴書には、生まれた場所がアイダホ州と書いてあります。だからデータベースは、アイダホ州がアメリカの中にあることを知っていなければなりません。
+              下の図では、ルーシー、アラン、メイの3人を、それぞれの形で保存しています。どの形にも、少ない手間で答えられる問いがあります。履歴書を1つ表示するなら、ドキュメントは1つ読むだけですが、表ならいくつもの表から行を読みます。ある会社で働いた人をたずねる問いは、たくさんの履歴書にまたがります。人と会社は多対多の関係です。1人が多くの会社で働き、1つの会社には多くの人がいます。表なら<Term def={GLOSSARY.foundations_index}>インデックス</Term>を使い、グラフならその会社の辺をたどって、この問いに答えられます。アメリカ生まれの人をたずねるのは、見た目より難しい問いです。ルーシーの履歴書には、生まれた場所がアイダホ州と書いてあります。だからデータベースは、アイダホ州がアメリカの中にあることを知っていなければなりません。
             </>
           }
         />

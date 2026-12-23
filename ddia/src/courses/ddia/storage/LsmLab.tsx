@@ -107,8 +107,8 @@ function writeStory(lsm: Lsm, event: Event | null) {
   const k = event?.key;
   if (!event)
     return {
-      en: `This LSM-tree has already taken ${lsm.stats.userWrites} writes. They filled ${lsm.l0.length} memtables, which went to disk as level-0 tables, and ${n} versions wait in the memtable. Each cube is one version of a key. An orange cube holds a value. A red cube is a tombstone, the marker a delete writes.`,
-      ja: `このLSMツリーには、すでに${lsm.stats.userWrites}回の書き込みがありました。いっぱいになったmemtableが${lsm.l0.length}回、レベル0の表としてディスクに書き出され、memtableには${n}つの版が残っています。立方体1つが、キーの1つの版です。オレンジの立方体は値を持ちます。赤い立方体はトゥームストーン（墓石）で、削除が書く印です。`,
+      en: `This LSM-tree has already taken ${lsm.stats.userWrites} writes. They filled ${lsm.l0.length} memtables, which went to disk as level-0 tables, and ${n} versions wait in the memtable. Each cube is one version of a key. An orange cube holds a value. A red cube marked ✕ is a tombstone, the marker a delete writes.`,
+      ja: `このLSMツリーには、すでに${lsm.stats.userWrites}回の書き込みがありました。いっぱいになったmemtableが${lsm.l0.length}回、レベル0の表としてディスクに書き出され、memtableには${n}個の版が残っています。立方体1つが、キーの1つの版です。オレンジの立方体は値を持ちます。✕のついた赤い立方体はトゥームストーン（墓石）で、削除が書く印です。`,
     };
   if (event.kind === "compact")
     return {
@@ -148,11 +148,11 @@ function readStory(key: number, r: ReadResult) {
     };
   const path = {
     en: `The read checked the memtable, then the tables from newest to oldest. It read ${read} ${read === 1 ? "table" : "tables"} from disk.`,
-    ja: `読み取りはまずmemtableを調べ、次に新しい表から古い表へ進みました。ディスクから読んだ表は${read}つです。`,
+    ja: `読み取りはまずmemtableを調べ、次に新しい表から古い表へ進みました。ディスクから読んだ表は${read}個です。`,
   };
   if (skipped === 0) return { en: `${answer.en} ${path.en}`, ja: `${answer.ja}${path.ja}` };
   return {
     en: `${answer.en} ${path.en} It skipped ${skipped} more, because their Bloom filters, small summaries kept in memory, said the key was not there.`,
-    ja: `${answer.ja}${path.ja}ほかの${skipped}つは、メモリに置いた小さな要約であるブルームフィルタが「このキーはない」と答えたので飛ばしました。`,
+    ja: `${answer.ja}${path.ja}ほかの${skipped}個は、メモリに置いた小さな要約であるブルームフィルタが「このキーはない」と答えたので飛ばしました。`,
   };
 }

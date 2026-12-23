@@ -171,7 +171,7 @@ export function UpgradeLab() {
       </p>
       <p className="enc-note">
         <T
-          en="Simplified: real rollouts send thousands of requests while each server restarts, and real systems check schemas before they deploy. The requests here follow a fixed script so that every pairing of old and new code shows up."
+          en="Simplified: real rolling upgrades send thousands of requests while each server restarts, and real systems check schemas before they deploy. The requests here follow a fixed script so that every pairing of old and new code shows up."
           ja="この図は単純にしています。本物のロールアウトでは、各サーバーが再起動するあいだに何千ものリクエストが届き、本物のシステムはデプロイ前にスキーマを確かめます。ここのリクエストは、古いコードと新しいコードのすべての組み合わせが出てくるように、決まった台本どおりに届きます。"
         />
       </p>
