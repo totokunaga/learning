@@ -8,6 +8,8 @@ const JAPANESE = /[\u3040-\u30ff\u4e00-\u9fff]/;
 const CSS_VALUE = /var\(--|color-mix\(|-gradient\(|\b\d*\.?\d+(px|rem|em|ms|s|%|deg|fr)\b/;
 const PROPER_NOUNS = new Set(["Wikimedia Commons"]);
 const isProse = (text: string) => PROSE.test(text) && !JAPANESE.test(text) && !PROPER_NOUNS.has(text.trim());
+/** Three.js shader chunks are GLSL source, not prose. */
+const GLSL = /#include </;
 const SENTENCE = /[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}/;
 const TEXT_ATTRS = new Set(["aria-label", "alt", "title", "placeholder"]);
 
@@ -71,7 +73,7 @@ function lint(file: string): Problem[] {
       if (en !== undefined && en === ja && isProse(en)) report(node, "untranslated-pair", en);
     }
 
-    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && !CSS_VALUE.test(node.text) && branch(node) !== "en" && !exempt(node))
+    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && !CSS_VALUE.test(node.text) && !GLSL.test(node.text) && branch(node) !== "en" && !exempt(node))
       report(node, branch(node) === "ja" ? "english-in-ja" : "english-sentence", node.text);
 
     ts.forEachChild(node, visit);

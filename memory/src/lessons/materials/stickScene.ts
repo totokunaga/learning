@@ -22,19 +22,21 @@ type Events = { pick(id: PartId | null): void; frame(): void };
 const TARGET = new THREE.Vector3(STICK_MM.w / 2, 9, -4);
 const VIEW = { fov: 22, distance: 275, azimuth: 0.4, polar: 1.02 };
 const TURN = { azimuth: 0.95, minPolar: 0.9, maxPolar: 1.75 };
-/** A picked part turns teal: its color moves partway to teal, and it glows a little so dark chips change too. */
-const HIGHLIGHT = { color: new THREE.Color("#5eead4"), mix: 0.55, glow: 0.3 };
-/** How opaque a part is while another part is picked. */
-const FADED_OPACITY = 0.2;
-const opacityOf = (id: PartId, picked: PartId | null) => (isFaded(id, picked) ? FADED_OPACITY : 1);
+/** While a part is picked, every other part fades: it turns see-through and loses most of its color. The picked part keeps its own look. */
+const FADED = { opacity: 0.2, saturation: 0.15 };
+const fadeOf = (id: PartId, picked: PartId | null) => (isFaded(id, picked) ? 1 : 0);
 const EASE_PER_S = 7;
 const CLICK_SLOP_PX = 5;
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/** How faded each material is, from 0 (as built) to 1 (fully faded). The shader reads it to pull the color toward gray. */
+const fadeUniform = new WeakMap<THREE.Material, { value: number }>();
+
 /** A faded material blends and stops writing depth, so it never hides the opaque picked part behind it. */
-function setOpacity(m: THREE.MeshStandardMaterial, opacity: number) {
-  m.opacity = opacity;
-  const faded = opacity < 1;
+function setFade(m: THREE.MeshStandardMaterial, fade: number) {
+  fadeUniform.get(m)!.value = fade;
+  m.opacity = 1 - fade * (1 - FADED.opacity);
+  const faded = fade > 0;
   if (m.transparent === faded) return;
   m.transparent = faded;
   m.depthWrite = !faded;
@@ -130,8 +132,24 @@ function chipTopTexture(): THREE.CanvasTexture {
   return texture;
 }
 
-const standard = (color: string, roughness: number, metalness = 0, map?: THREE.Texture) =>
-  new THREE.MeshStandardMaterial({ color: map ? "#ffffff" : color, roughness, metalness, map, envMapIntensity: metalness ? 2.6 : 1 });
+/** Graying happens after the texture is sampled, so printed chip tops and the board's traces fade too. Metals reflect `diffuseColor`, so gold and copper gray as well. */
+function standard(color: string, roughness: number, metalness = 0, map?: THREE.Texture) {
+  const m = new THREE.MeshStandardMaterial({ color: map ? "#ffffff" : color, roughness, metalness, map, envMapIntensity: metalness ? 2.6 : 1 });
+  const uFade = { value: 0 };
+  fadeUniform.set(m, uFade);
+  m.onBeforeCompile = (shader) => {
+    shader.uniforms.uFade = uFade;
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nuniform float uFade;")
+      .replace(
+        "#include <color_fragment>",
+        `#include <color_fragment>
+        float fadeGray = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(fadeGray), uFade * ${(1 - FADED.saturation).toFixed(3)});`,
+      );
+  };
+  return m;
+}
 
 export function createStickScene(host: HTMLElement, on: Events): StickScene {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -180,7 +198,6 @@ export function createStickScene(host: HTMLElement, on: Events): StickScene {
     spd: [spdBody],
   };
   const materials = Object.values(partMaterials).flat();
-  const baseColor = new Map(materials.map((m) => [m, m.color.clone()]));
   const geometries: THREE.BufferGeometry[] = [];
   const geometry = <G extends THREE.BufferGeometry>(g: G) => (geometries.push(g), g);
 
@@ -263,7 +280,7 @@ export function createStickScene(host: HTMLElement, on: Events): StickScene {
     if (!frameId) frameId = requestAnimationFrame(frame);
   };
 
-  /** Moves every piece and every part's opacity one step toward its target. Returns whether anything still moves. */
+  /** Moves every piece and every part's fade one step toward its target. Returns whether anything still moves. */
   function ease(dt: number): boolean {
     const k = 1 - Math.exp(-EASE_PER_S * dt);
     let busy = false;
@@ -275,10 +292,11 @@ export function createStickScene(host: HTMLElement, on: Events): StickScene {
       }
     }
     for (const id of PART_IDS) {
-      const target = opacityOf(id, picked);
+      const target = fadeOf(id, picked);
       for (const m of partMaterials[id]) {
-        const near = Math.abs(target - m.opacity) < 0.01;
-        setOpacity(m, near ? target : m.opacity + (target - m.opacity) * k);
+        const fade = fadeUniform.get(m)!.value;
+        const near = Math.abs(target - fade) < 0.01;
+        setFade(m, near ? target : fade + (target - fade) * k);
         busy ||= !near;
       }
     }
@@ -358,13 +376,7 @@ export function createStickScene(host: HTMLElement, on: Events): StickScene {
     setPicked(next) {
       picked = next;
       const snap = reducedMotion();
-      for (const id of PART_IDS)
-        for (const m of partMaterials[id]) {
-          const on = id === next;
-          m.color.copy(baseColor.get(m)!).lerp(HIGHLIGHT.color, on ? HIGHLIGHT.mix : 0);
-          m.emissive.copy(HIGHLIGHT.color).multiplyScalar(on ? HIGHLIGHT.glow : 0);
-          if (snap) setOpacity(m, opacityOf(id, next));
-        }
+      if (snap) for (const id of PART_IDS) for (const m of partMaterials[id]) setFade(m, fadeOf(id, next));
       request();
     },
     project(id, piece, at) {
