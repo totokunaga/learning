@@ -107,19 +107,19 @@ export const SSD: Record<SsdPart, PartInfo> = {
       ja: "小さなプロセッサが入ったシリコンのチップです。ドライブ専用のプログラム（ファームウェア）を動かします。",
     },
     job: {
-      en: "It exchanges data with the computer over PCIe, decides which flash page each block goes to, fixes bit errors, and spreads the wear evenly over the cells.",
-      ja: "PCIeでコンピュータとやりとりし、それぞれのブロックをどのフラッシュのページに置くか決め、ビットの誤りを直し、セルがかたよってすり減らないようにします。",
+      en: "It exchanges data with the computer over PCIe, decides which flash page each piece of data goes to, fixes bit errors, and spreads the wear evenly over the cells.",
+      ja: "PCIeでコンピュータとやりとりし、それぞれのデータをフラッシュのどのページに置くか決め、ビットの誤りを直し、セルがかたよってすり減らないようにします。",
     },
   },
   dram: {
     name: { en: "DRAM cache", ja: "DRAMキャッシュ" },
     material: {
-      en: "It is a DRAM chip, the same kind of memory as a computer's RAM. It loses everything it holds when the power goes off.",
-      ja: "DRAMのチップで、コンピュータのRAMと同じ種類のメモリです。電源が切れると、中身はすべて消えます。",
+      en: "It is a DRAM chip, the same kind of memory as the RAM sticks in the RAM part. Like them, it loses everything it holds when the power goes off.",
+      ja: "DRAMのチップで、「RAMのしくみ」で見たRAMスティックと同じ種類のメモリです。RAMと同じで、電源が切れると中身はすべて消えます。",
     },
     job: {
-      en: "It holds the mapping table from each block number to its place in flash, so the controller can look it up fast. Some SSDs have no DRAM and use a little of the computer's RAM instead.",
-      ja: "ブロックの番号と、フラッシュの中の場所との対応表を置いておき、コントローラがすばやく調べられるようにします。DRAMを持たず、代わりにコンピュータのRAMを少し使うSSDもあります。",
+      en: "It holds a table of where each piece of data sits in the flash, so the controller can look it up fast. Some SSDs have no DRAM and use a little of the computer's RAM instead.",
+      ja: "どのデータがフラッシュのどこにあるかをまとめた対応表を置いておき、コントローラがすばやく調べられるようにします。DRAMを持たず、代わりにコンピュータのRAMを少し使うSSDもあります。",
     },
   },
   board: {
@@ -136,8 +136,8 @@ export const SSD: Record<SsdPart, PartInfo> = {
   connector: {
     name: { en: "Edge connector", ja: "端子" },
     material: {
-      en: "It is a row of gold-plated copper pads along one end of the board, with a notch cut between them.",
-      ja: "基板の端に並んだ、金めっきした銅の端子です。間に切りこみが1つあります。",
+      en: "It is a row of gold-plated copper pads along one end of the board, with a notch cut between them. As on a RAM stick, the gold does not react with air, so the pads stay clean for years.",
+      ja: "基板の端に並んだ、金めっきした銅の端子です。間に切りこみが1つあります。RAMスティックの端子と同じで、金は空気と反応しないので、何年たっても表面がきれいなままです。",
     },
     job: {
       en: "It plugs into the M.2 slot on the computer's motherboard. The notch, called the key, keeps the drive out of slots of the wrong kind.",

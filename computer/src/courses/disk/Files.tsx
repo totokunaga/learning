@@ -154,13 +154,15 @@ export default function FilesLesson() {
             <>
               The file system picks free blocks each time a file grows. When two files grow at the same time, their
               blocks alternate along the drive. Each file ends up in many separate pieces, and each piece is a run of
-              blocks called an <strong>extent</strong>. This is <strong>fragmentation</strong>.
+              blocks called an <strong>extent</strong>. This is <strong>fragmentation</strong>. The RAM part's heap
+              lesson used the same word for free memory split into holes too small to use. Here, one file is split into
+              pieces.
             </>
           }
           ja={
             <>
               ファイルシステムは、ファイルが大きくなるたびに空きブロックを選びます。2つのファイルが同時に大きくなると、2つのファイルのブロックがドライブの上で交互に並びます。どちらのファイルも、いくつものかけらに分かれます。1つ1つのかけらはつながったブロックの並びで、
-              <strong>エクステント</strong>といいます。ファイルがばらばらになることを<strong>断片化</strong>といいます。
+              <strong>エクステント</strong>といいます。ファイルがばらばらになることを<strong>断片化</strong>といいます。「RAMのしくみ」の「ヒープ」のレッスンでは、空いたメモリが使えない小さな穴に分かれることを断片化とよびました。ここでは、1つのファイルがかけらに分かれます。
             </>
           }
         />

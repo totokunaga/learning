@@ -34,15 +34,14 @@ export default function BlocksLesson() {
           en={
             <>
               To the operating system, a drive is a row of equal-sized blocks numbered 0, 1, 2, and so on. Each number is
-              a <strong>logical block address</strong>, or LBA. The operating system says "read block 1000" or "write
+              the block's logical block address, or LBA, from the lesson on the flash translation layer. The operating
+              system says "read block 1000" or "write
               these bytes to block 52", and the drive does the rest.
             </>
           }
           ja={
             <>
-              OSから見ると、ドライブは同じ大きさのブロックが0、1、2…と番号順に並んだ列です。この番号を
-              <strong>論理ブロックアドレス</strong>
-              （LBA）といいます。OSは「ブロック1000を読んで」「このバイトをブロック52に書いて」と頼むだけで、あとはドライブにまかせます。
+              OSから見ると、ドライブは同じ大きさのブロックが0、1、2…と番号順に並んだ列です。この番号が、「フラッシュ変換層」のレッスンで出てきた論理ブロックアドレス（LBA）です。OSは「ブロック1000を読んで」「このバイトをブロック52に書いて」と頼むだけで、あとはドライブにまかせます。
             </>
           }
         />
@@ -119,13 +118,15 @@ export default function BlocksLesson() {
           en={
             <>
               A drive's size is its block count times its block size. Drive makers count the size on the box in powers
-              of 1000, so 1 GB is 1,000,000,000 bytes. In binary, 1024 is a round number, so many programs divide by
-              1024 instead. 1024³ bytes is a gibibyte, or GiB, about 7% more than a GB.
+              of 1000, so 1 GB is 1,000,000,000 bytes. The RAM part counted in powers of 1024 instead, because 1024 is a
+              round number in binary. The page and block sizes in these disk lessons count that way too, so a 4 KB
+              block is 4,096 bytes. Many programs also divide a drive's size by 1024. 1024³ bytes is a gibibyte, or GiB, about 7%
+              more than a GB.
             </>
           }
           ja={
             <>
-              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは箱に書く容量を1000の累乗で数えるので、1 GBは1,000,000,000バイトです。2進数では1024がきりのいい数なので、多くのプログラムは代わりに1024で割ります。1024³バイトはギビバイト（GiB）とよばれ、GBより約7%大きくなります。
+              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは箱に書く容量を1000の累乗で数えるので、1 GBは1,000,000,000バイトです。「RAMのしくみ」では、代わりに1024の累乗で数えました。2進数では1024がきりのいい数だからです。ディスクのレッスンに出てくるページやブロックの大きさも同じ数え方なので、4 KBのブロックは4,096バイトです。多くのプログラムも、ドライブの容量を1024で割ります。1024³バイトはギビバイト（GiB）とよばれ、GBより約7%大きくなります。
             </>
           }
         />

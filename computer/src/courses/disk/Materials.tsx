@@ -105,12 +105,13 @@ export default function MaterialsLesson() {
             en={
               <>
                 The head does not touch the platter while the drive runs. The spinning platter drags a
-                thin layer of air along with it, and the slider rides on that air. Lesson 3 shows how thin the gap is.
+                thin layer of air along with it, and the slider rides on that air. The lesson on spin and seek shows how thin
+                the gap is.
               </>
             }
             ja={
               <>
-                ドライブが動いている間、ヘッドはプラッタにふれません。回るプラッタは表面の空気を引きずって動かし、スライダはその空気の上に乗っているのです。そのすき間がどれほどせまいかは、レッスン3で見ます。
+                ドライブが動いている間、ヘッドはプラッタにふれません。回るプラッタは表面の空気を引きずって動かし、スライダはその空気の上に乗っているのです。そのすき間がどれほどせまいかは、「回転とシーク」のレッスンで見ます。
               </>
             }
           />
@@ -128,7 +129,8 @@ export default function MaterialsLesson() {
               Open an SSD and you find no moving parts, only a circuit board covered in chips. A common shape today is{" "}
               <strong>M.2</strong>, a bare board 22 mm wide that plugs straight into the motherboard. Most of the board
               is <strong>NAND flash</strong> packages, which hold the bits. A <strong>controller</strong> chip runs the
-              whole drive. Many SSDs also have a DRAM chip that holds a mapping table of where each piece of data is.
+              whole drive. It is the drive's own processor, not the memory controller from the RAM part. Many SSDs also
+              have a DRAM chip that holds a mapping table of where each piece of data is.
             </>
           }
           ja={
@@ -137,7 +139,7 @@ export default function MaterialsLesson() {
               <strong>M.2</strong>
               で、幅22 mmのむき出しの基板を、マザーボードに直接差しこみます。基板の大部分をしめるのが、ビットを持つ
               <strong>NANDフラッシュ</strong>のパッケージです。<strong>コントローラ</strong>
-              のチップがドライブ全体を動かします。多くのSSDには、どのデータがどこにあるかをまとめた対応表を置く、DRAMのチップもついています。
+              のチップがドライブ全体を動かします。これはドライブ専用のプロセッサで、「RAMのしくみ」で出てきたメモリコントローラとは別のものです。多くのSSDには、どのデータがどこにあるかをまとめた対応表を置く、DRAMのチップもついています。
             </>
           }
         />

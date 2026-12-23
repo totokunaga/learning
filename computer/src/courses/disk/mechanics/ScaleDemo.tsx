@@ -14,8 +14,8 @@ const roughly = (x: number) => Number(x.toPrecision(2)).toLocaleString("en-US");
 
 const STEP_TEXT: Record<ScaleId, Bi> = {
   hair: {
-    en: `A human hair is about 70 µm thick, ${roughly(timesGap(70_000))} times the gap under the head. At this zoom the gap is thinner than one pixel, so the head seems to sit on the platter.`,
-    ja: `人の髪の毛の太さは約 70 µm で、ヘッドの下のすき間の${roughly(timesGap(70_000))}倍です。この倍率では、すき間は1ピクセルより細いので、ヘッドがプラッタの上に乗っているように見えます。`,
+    en: `A human hair is about 80 µm thick, ${roughly(timesGap(80_000))} times the gap under the head. At this zoom the gap is thinner than one pixel, so the head seems to sit on the platter.`,
+    ja: `人の髪の毛の太さは約 80 µm で、ヘッドの下のすき間の${roughly(timesGap(80_000))}倍です。この倍率では、すき間は1ピクセルより細いので、ヘッドがプラッタの上に乗っているように見えます。`,
   },
   bloodCell: {
     en: `A red blood cell is about 7 µm across, ${roughly(timesGap(7_000))} times the gap. The hair is now too big to fit, so only its edge shows at the top left.`,

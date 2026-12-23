@@ -15,15 +15,18 @@ export default function PagesLesson() {
           en={
             <>
               Only an erase turns a flash cell from 0 back to 1. A chip never erases one cell by itself. Cells are
-              grouped into <strong>pages</strong>, and pages into <strong>blocks</strong>. This lesson shows why an
-              SSD writes an edited file to a new page instead of changing the old one.
+              grouped into <strong>pages</strong>, and pages into <strong>erase blocks</strong>, or blocks for short.
+              These are not the 4 KB pages of virtual memory or the heap blocks from <code>malloc</code> in the RAM
+              part. This lesson shows why an SSD writes an edited file to a new page instead of changing the old one.
             </>
           }
           ja={
             <>
               フラッシュのセルを0から1にもどす方法は消去だけです。そしてチップは、セルを1つだけ消去することはありません。セルは
-              <strong>ページ</strong>にまとめられ、ページはさらに<strong>ブロック</strong>
-              にまとめられています。このレッスンでは、ファイルを書き換えたとき、SSDが古いページを変えずに新しいページに書く理由を見ます。
+              <strong>ページ</strong>にまとめられ、ページはさらに<strong>消去ブロック</strong>
+              （略してブロック）にまとめられています。これは、「RAMのしくみ」で出てきた仮想メモリの4 KBのページや、
+              <code>malloc</code>
+              で確保するヒープのブロックとは別のものです。このレッスンでは、ファイルを書き換えたとき、SSDが古いページを変えずに新しいページに書く理由を見ます。
             </>
           }
         />
@@ -99,7 +102,7 @@ export default function PagesLesson() {
       </Callout>
 
       <h2>
-        <T en="How big is a block?" ja="ブロックはどれくらい大きいのか" />
+        <T en="How big is an erase block?" ja="消去ブロックはどれくらい大きいのか" />
       </h2>
       <p>
         <T

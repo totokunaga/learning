@@ -118,7 +118,7 @@ export function snapshot(req: Request, access: Access, ms: number): Snapshot {
 /* Flying height to scale. Sizes in nanometers. */
 export const FLYING_HEIGHT_NM = 3;
 export const SCALE_STEPS = [
-  { id: "hair", nm: 70_000 },
+  { id: "hair", nm: 80_000 },
   { id: "bloodCell", nm: 7_000 },
   { id: "smoke", nm: 250 },
   { id: "gap", nm: FLYING_HEIGHT_NM },
@@ -145,7 +145,7 @@ export function scaleLayout(viewNm: number): { pxPerNm: number; gapPx: number; i
   return { pxPerNm, gapPx: FLYING_HEIGHT_NM * pxPerNm, items };
 }
 
-/** A length for people to read: "70 µm", "250 nm", "3 nm". */
+/** A length for people to read: "80 µm", "250 nm", "3 nm". */
 export const formatNm = (nm: number) => (nm >= 1000 ? `${+(nm / 1000).toPrecision(3)} µm` : `${+nm.toPrecision(3)} nm`);
 
 /** A round scale-bar length (1, 2 or 5 times a power of ten) about a fifth of the view or less. */

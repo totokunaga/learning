@@ -145,7 +145,8 @@ export default function MechanicsLesson() {
               The spinning platter drags a thin layer of air along with it. The face of the slider is shaped so that this
               moving air lifts it, a design called an <strong>air bearing</strong>. The gap between head and platter is the{" "}
               <strong>flying height</strong>, and in modern drives it is as small as 3 nm. Meanwhile the edge of a
-              3.5-inch platter at 7200 RPM moves at over 120 km/h.
+              3.5-inch platter at 7200 RPM moves at over 120 km/h. The CPU part's silicon lesson zoomed from a hair down
+              to a silicon atom. The zoom below also starts at a hair, but it ends at this gap.
             </>
           }
           ja={
@@ -153,7 +154,7 @@ export default function MechanicsLesson() {
               回るプラッタは、表面の薄い空気の層をいっしょに引きずって動かします。スライダの表面は、この動く空気で浮き上がるような形にほられています。このしくみを
               <strong>空気軸受け</strong>
               といいます。ヘッドとプラッタのすき間が<strong>浮上量</strong>で、いまのドライブではわずか 3 nm
-              ほどです。そのとき、7200 RPMで回る3.5インチのプラッタのふちは、時速120 km以上で動いています。
+              ほどです。そのとき、7200 RPMで回る3.5インチのプラッタのふちは、時速120 km以上で動いています。「CPUのしくみ」の「砂からシリコンへ」のレッスンでは、髪の毛からシリコン原子まで拡大しました。下の拡大も髪の毛から始まりますが、行き着く先はこのすき間です。
             </>
           }
         />

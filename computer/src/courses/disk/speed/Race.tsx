@@ -110,7 +110,7 @@ export function Race() {
       <div className="sp-pickers">
         <div className="sp-pills" role="radiogroup" aria-label={t({ en: "How the blocks sit", ja: "ブロックの並び方" })}>
           <span className="sp-pills-label">
-            <T en="1,024 blocks of 4 KiB" ja="4 KiBのブロック1,024個" />
+            <T en="1,024 blocks of 4 KB" ja="4 KBのブロック1,024個" />
           </span>
           {(["sequential", "random"] as const).map((p) => (
             <button key={p} type="button" role="radio" aria-checked={p === pattern} className={p === pattern ? "sp-pill on" : "sp-pill"} onClick={() => choose(setPattern, p)}>

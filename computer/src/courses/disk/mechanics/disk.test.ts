@@ -161,16 +161,16 @@ describe("flying height to scale", () => {
   });
 
   it("draws every object at its real size relative to the others", () => {
-    const { items } = scaleLayout(viewNmFor(70_000));
+    const { items } = scaleLayout(viewNmFor(80_000));
     const hair = items.find((it) => it.id === "hair")!;
     const cell = items.find((it) => it.id === "bloodCell")!;
-    expect(hair.r / cell.r).toBeCloseTo(10, 9);
+    expect(hair.r / cell.r).toBeCloseTo(80 / 7, 9);
   });
 });
 
 describe("labels on the scale view", () => {
   it("writes lengths the way the lesson states them", () => {
-    expect(formatNm(70_000)).toBe("70 µm");
+    expect(formatNm(80_000)).toBe("80 µm");
     expect(formatNm(7_000)).toBe("7 µm");
     expect(formatNm(250)).toBe("250 nm");
     expect(formatNm(3)).toBe("3 nm");

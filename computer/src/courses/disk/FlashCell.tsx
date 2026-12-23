@@ -108,14 +108,16 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              To <strong>program</strong> the cell, the chip puts 15 to 20 volts on the control gate. That pulls on the
-              electrons in the channel so hard that some tunnel through the oxide. To <strong>erase</strong> it, the chip
-              puts about 20 volts on the silicon underneath instead, and the electrons tunnel back out.
+              To <strong>program</strong> a cell means to write to it, not to run a program. To program the cell, the
+              chip puts 15 to 20 volts on the control gate. That pulls on the electrons in the channel so hard that some
+              tunnel through the oxide. To <strong>erase</strong> it, the chip puts about 20 volts on the silicon
+              underneath instead, and the electrons tunnel back out.
             </>
           }
           ja={
             <>
-              セルに<strong>書き込む（プログラムする）</strong>ときは、制御ゲートに 15〜20 V
+              セルに書き込むことを<strong>プログラムする</strong>
+              ともいいます。プログラムを動かすという意味ではありません。セルに書き込むときは、制御ゲートに 15〜20 V
               をかけます。チャネルの電子が強く引っぱられ、その一部が酸化膜を通りぬけます。<strong>消去</strong>
               するときは、代わりに下のシリコンに約 20 V をかけます。すると電子は、通りぬけて外へもどっていきます。
             </>
@@ -126,17 +128,16 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              The negative charge of the trapped electrons cancels part of the gate voltage, so a programmed cell needs
-              a higher gate voltage before it turns on. That voltage is the cell's <strong>threshold voltage</strong>.
-              To read the cell, the chip puts a read voltage on the gate and checks whether current flows. The read
-              voltage is between the threshold voltage of an erased cell and that of a programmed cell.
+              The CPU part's transistor lesson showed that a transistor turns on once its gate voltage passes the
+              threshold voltage. The negative charge of the trapped electrons cancels part of the gate voltage, so they
+              raise the cell's threshold voltage. To read the cell, the chip puts a read voltage on the gate and checks
+              whether current flows. The read voltage is between the threshold voltage of an erased cell and that of a
+              programmed cell.
             </>
           }
           ja={
             <>
-              閉じこめた電子のマイナスの電荷が、ゲートの電圧の一部を打ち消します。そのため、書き込んだセルをONにするには、より高いゲート電圧が必要になります。この電圧を、セルの
-              <strong>しきい値電圧</strong>
-              といいます。読み出すときは、ゲートに読み出し電圧をかけ、電流が流れるかどうかを調べます。読み出し電圧は、消去したセルと書き込んだセルの、2つのしきい値電圧の間にあります。
+              「CPUのしくみ」の「トランジスタという小さなスイッチ」のレッスンで見たように、トランジスタはゲートの電圧がしきい値電圧を超えるとONになります。閉じこめた電子のマイナスの電荷は、ゲートの電圧の一部を打ち消します。そのため、書き込んだセルのしきい値電圧は高くなります。読み出すときは、ゲートに読み出し電圧をかけ、電流が流れるかどうかを調べます。読み出し電圧は、消去したセルと書き込んだセルの、2つのしきい値電圧の間にあります。
             </>
           }
         />
@@ -154,14 +155,17 @@ export default function FlashCellLesson() {
         <T
           en={
             <>
-              How long do the electrons stay? The JEDEC standard for SSDs asks a client SSD that has used up its rated
+              How long do the electrons stay? In the RAM part's refresh lesson, a DRAM cell leaked its charge so fast
+              that every row needed a refresh at least every 64 ms. A flash cell keeps its electrons for a year or more
+              with no power and no refresh. The JEDEC standard for SSDs asks a client SSD that has used up its rated
               writes to keep its data for 1 year with the power off at 30 °C. A fresh SLC chip from Micron is rated for
               10 years.
             </>
           }
           ja={
             <>
-              電子はどれくらいの間とどまるのでしょう。SSDの規格を決めているJEDECは、パソコン用のSSDに対して、決められた量を書き終えたあとでも、電源を切った状態で
+              電子はどれくらいの間とどまるのでしょう。「RAMのしくみ」の「漏れとリフレッシュ」のレッスンでは、DRAMのセルの電荷がすぐに漏れるので、すべての行を少なくとも64
+              msに1回リフレッシュしていました。フラッシュのセルは、電源もリフレッシュもなしで、1年以上電子を保ちます。SSDの規格を決めているJEDECは、パソコン用のSSDに対して、決められた量を書き終えたあとでも、電源を切った状態で
               30 °C のとき1年間データを保つことを求めています。新品のMicronのSLCチップは、10年もつとされています。
             </>
           }

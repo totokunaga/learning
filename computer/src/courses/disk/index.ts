@@ -90,8 +90,8 @@ export const lessons: readonly Lesson[] = [
     Body: FlashCellLesson,
     quiz: {
       question: {
-        en: "In a NAND flash cell, what holds the bit?",
-        ja: "NANDフラッシュのセルで、ビットを持っているのは何でしょう？",
+        en: "Unlike DRAM, what holds the bit in a NAND flash cell?",
+        ja: "DRAMとちがって、NANDフラッシュのセルでビットを持っているのは何でしょう？",
       },
       choices: [
         { en: "A tiny magnet that points up or down", ja: "上か下を向く小さな磁石" },

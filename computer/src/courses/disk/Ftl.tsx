@@ -17,7 +17,7 @@ export default function FtlLesson() {
               The last lesson ended with a problem. Every edit leaves an invalid page behind. The only way to free
               invalid pages is to erase a whole block, and that also erases any valid pages still in it. The controller
               inside the SSD solves this with software called the <strong>flash translation layer</strong>, or FTL. The
-              FTL keeps track of where each piece of data is, frees blocks by copying out their valid pages, and
+              FTL keeps track of where each piece of data is, frees erase blocks by copying out their valid pages, and
               spreads the wear across the chip.
             </>
           }
@@ -25,7 +25,7 @@ export default function FtlLesson() {
             <>
               前のレッスンは、ある問題で終わりました。書き換えるたびに、無効なページが1つ残ります。無効なページを空きにもどすにはブロックを丸ごと消去するしかなく、そうするとまだ残っている有効なページも消えてしまいます。SSDの中のコントローラは、
               <strong>フラッシュ変換層</strong>
-              （FTL）というソフトウェアでこれを解決します。FTLは、それぞれのデータがどこにあるかを記録し、有効なページを写し出してブロックを空け、すり減り方をチップ全体にならします。
+              （FTL）というソフトウェアでこれを解決します。FTLは、それぞれのデータがどこにあるかを記録し、有効なページを写し出して消去ブロックを空け、すり減り方をチップ全体にならします。
             </>
           }
         />
@@ -38,15 +38,16 @@ export default function FtlLesson() {
         <T
           en={
             <>
-              The operating system asks for data by logical block address, or LBA, a number that starts from 0. It
-              expects block 7 to stay block 7. Inside the SSD, though, every rewrite goes to a new page. So the
+              The operating system asks for data by logical block address, or LBA, a number that starts from 0. A
+              logical block is a piece of the operating system's data, not an erase block. The operating system expects
+              block 7 to stay block 7. Inside the SSD, though, every rewrite goes to a new page. So the
               controller keeps a <strong>mapping table</strong>. The table has one entry for each logical block, and
               the entry says which physical page holds that block now. Every write changes one entry.
             </>
           }
           ja={
             <>
-              OSは、論理ブロックアドレス（LBA）という、0から始まる番号でデータを頼みます。ブロック7はずっとブロック7のままだと思っています。ところがSSDの中では、書き直すたびに新しいページに書かれます。そこでコントローラは
+              OSは、論理ブロックアドレス（LBA）という、0から始まる番号でデータを頼みます。論理ブロックはOSが扱うデータのひとかたまりで、消去ブロックとは別のものです。OSは、ブロック7はずっとブロック7のままだと思っています。ところがSSDの中では、書き直すたびに新しいページに書かれます。そこでコントローラは
               <strong>対応表</strong>
               を持っています。論理ブロック1つにつき1つの項目があり、いまどの物理ページに入っているかを記録しています。書き込むたびに、項目が1つ書き換わります。
             </>
@@ -89,16 +90,17 @@ export default function FtlLesson() {
         <T
           en={
             <>
-              Rewrites use up free pages. When few free blocks are left, the controller runs{" "}
-              <strong>garbage collection</strong>. It picks the block with the most invalid pages, copies that block's
-              valid pages into free pages elsewhere, updates the table, and erases the block.
+              Rewrites use up free pages. When few free erase blocks are left, the controller runs{" "}
+              <strong>garbage collection</strong>. It picks the erase block with the most invalid pages, copies that
+              block's valid pages into free pages elsewhere, updates the table, and erases the block. The idea is like
+              the garbage collector in the RAM part's heap lesson, but this one frees flash blocks, not heap memory.
             </>
           }
           ja={
             <>
-              書き直すたびに、空きページは減っていきます。空きブロックが少なくなると、コントローラは
+              書き直すたびに、空きページは減っていきます。空きの消去ブロックが少なくなると、コントローラは
               <strong>ガベージコレクション</strong>
-              を行います。無効なページがいちばん多いブロックを選び、そのブロックの有効なページを別の空きページに写し、対応表を書き換えてから、そのブロックを消去します。
+              を行います。無効なページがいちばん多い消去ブロックを選び、そのブロックの有効なページを別の空きページに写し、対応表を書き換えてから、そのブロックを消去します。「RAMのしくみ」の「ヒープ」のレッスンで見たガベージコレクションと考え方は似ていますが、こちらが空けるのはヒープのメモリではなく、フラッシュのブロックです。
             </>
           }
         />
@@ -141,13 +143,13 @@ export default function FtlLesson() {
           en={
             <>
               Every erase wears the tunnel oxide in the cells a little. A TLC block survives about 1,000 to 3,000 program
-              and erase cycles. If one file were saved again and again into the same few blocks, those blocks would
+              and erase cycles. If one file were saved again and again into the same few erase blocks, those blocks would
               wear out while the rest stayed new.
             </>
           }
           ja={
             <>
-              消去のたびに、セルのトンネル酸化膜は少しずつ傷みます。TLCのブロックがもつのは、書き込みと消去を1,000〜3,000回くり返すくらいです。1つのファイルをいつも同じいくつかのブロックに保存し直すと、そのブロックだけがすり減り、ほかのブロックは新品のままになります。
+              消去のたびに、セルのトンネル酸化膜は少しずつ傷みます。TLCのブロックがもつのは、書き込みと消去を1,000〜3,000回くり返すくらいです。1つのファイルをいつも同じいくつかの消去ブロックに保存し直すと、そのブロックだけがすり減り、ほかのブロックは新品のままになります。
             </>
           }
         />

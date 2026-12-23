@@ -80,7 +80,7 @@ export function Layers() {
       >
         <rect x={X0 - 10} y={bottom} width={STACK_W + 20} height={16} rx={3} fill="var(--warn)" fillOpacity={0.25} />
         <text x={X0 + STACK_W / 2} y={bottom + 30} textAnchor="middle" fontSize={12} fill="var(--muted)">
-          <T en="silicon wafer" ja="シリコンウエハー" />
+          <T en="silicon wafer" ja="シリコンウェハ" />
         </text>
         <motion.g key={m.layers} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
           <g fill="#64748b">

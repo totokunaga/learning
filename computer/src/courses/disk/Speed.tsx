@@ -52,14 +52,14 @@ export default function SpeedLesson() {
         <T
           en={
             <>
-              An SSD has no moving parts. In this race, each of its 16 flash chips reads a 16 KiB page in 45 µs. All 16
+              An SSD has no moving parts. In this race, each of its 16 flash chips reads a 16 KB page in 45 µs. All 16
               chips can work at once. At 45 µs per read, a fast NVMe SSD reads about 22,000 scattered blocks per second,
               one at a time.
             </>
           }
           ja={
             <>
-              SSDには動く部品がありません。このレースのSSDでは、16枚のフラッシュチップがそれぞれ16 KiBのページを45 µsで読み、16枚すべてが同時に働けます。1回の読み出しが45 µsなので、速いNVMe SSDは、ばらばらのブロックを1個ずつ、1秒に約22,000個読みます。
+              SSDには動く部品がありません。このレースのSSDでは、16枚のフラッシュチップがそれぞれ16 KBのページを45 µsで読み、16枚すべてが同時に働けます。1回の読み出しが45 µsなので、速いNVMe SSDは、ばらばらのブロックを1個ずつ、1秒に約22,000個読みます。
             </>
           }
         />
@@ -100,16 +100,17 @@ export default function SpeedLesson() {
         <T
           en={
             <>
-              <strong>Latency</strong> is the time one read takes, from the request to the data. RAM answers in about
-              100 ns. SSDs answer in tens of microseconds, hundreds of times slower than RAM. An HDD needs about 13 ms
-              per scattered read, hundreds of times slower again. The numbers are so far apart that a single bar cannot
+              In the CPU part's lesson on pipelining, latency was the time one job takes. For a drive, one job is one
+              read, from the request to the data. The CPU part's memory lesson lined up the memory hierarchy from
+              registers down to the SSD. This ladder starts at RAM, about 100 ns per read, and goes down to the HDD.
+              SSDs answer in tens of microseconds, hundreds of times slower than RAM. An HDD needs about 13 ms per
+              scattered read, hundreds of times slower again. The numbers are so far apart that a single bar cannot
               show them all.
             </>
           }
           ja={
             <>
-              <strong>レイテンシ</strong>
-              とは、1回の読み出しで、頼んでからデータが届くまでの時間です。RAMは約100 nsで答えます。SSDは数十マイクロ秒で、RAMの数百倍の時間がかかります。HDDは、ばらばらの読み出し1回に約13 msかかり、そこからさらに数百倍です。数字がかけはなれているので、1本のバーではすべてを表せません。
+              「CPUのしくみ」の「パイプライン」のレッスンでは、1つの仕事にかかる時間をレイテンシとよびました。ドライブでは、1回の読み出しで、頼んでからデータが届くまでの時間です。「CPUのしくみ」の「メモリがビットを覚えるしくみ」のレッスンでは、レジスタからSSDまでのメモリ階層を並べました。このはしごは、約100 nsのRAMから始まり、HDDまで下りていきます。SSDは数十マイクロ秒で、RAMの数百倍の時間がかかります。HDDは、ばらばらの読み出し1回に約13 msかかり、そこからさらに数百倍です。数字がかけはなれているので、1本のバーではすべてを表せません。
             </>
           }
         />
@@ -123,23 +124,6 @@ export default function SpeedLesson() {
       >
         <Ladder />
       </Stage>
-      <Callout kind="analogy">
-        <p>
-          <T
-            en={
-              <>
-                If a RAM read took one second, an NVMe read would take about 8 minutes, long enough to boil an egg. An
-                HDD read would take about a day and a half.
-              </>
-            }
-            ja={
-              <>
-                もしRAMの読み出しに1秒かかるとしたら、NVMeの読み出しには約8分かかります。卵をゆでられるくらいの時間です。HDDの読み出しなら、約1日半かかります。
-              </>
-            }
-          />
-        </p>
-      </Callout>
 
       <h2>
         <T en="Throughput and IOPS" ja="スループットとIOPS" />
@@ -148,17 +132,18 @@ export default function SpeedLesson() {
         <T
           en={
             <>
-              Drive makers print two kinds of speed. <strong>Throughput</strong> is how many bytes per second a drive
-              moves when it reads one big file in order. <strong>IOPS</strong>, input/output operations per second, is
-              how many separate small reads or writes it finishes each second. Throughput depends on the link and the
+              Drive makers print two kinds of speed. One is throughput, which the same pipelining lesson counted as
+              items finished per hour. For a drive, it is how many bytes per second the drive moves when it reads one
+              big file in order. The other is <strong>IOPS</strong>, input/output operations per second. It is how many
+              separate small reads or writes the drive finishes each second. Throughput depends on the link and the
               number of chips. IOPS depends on how long each read waits.
             </>
           }
           ja={
             <>
-              ドライブのメーカーは、2種類の速さを書いています。<strong>スループット</strong>
-              は、大きなファイル1つを順番に読むときに、1秒に何バイト運べるかです。<strong>IOPS</strong>
-              （1秒あたりの入出力の回数）は、小さな読み書きを1秒に何回終えられるかです。スループットは接続とチップの数で決まり、IOPSは読み出し1回ごとの待ち時間で決まります。
+              ドライブのメーカーは、2種類の速さを書いています。1つはスループットです。同じ「パイプライン」のレッスンでは、1時間あたりに仕上がる数をスループットとよびました。ドライブでは、大きなファイル1つを順番に読むときに、1秒に何バイト運べるかです。もう1つは
+              <strong>IOPS</strong>
+              （1秒あたりの入出力の回数）で、小さな読み書きを1秒に何回終えられるかです。スループットは接続とチップの数で決まり、IOPSは読み出し1回ごとの待ち時間で決まります。
             </>
           }
         />
