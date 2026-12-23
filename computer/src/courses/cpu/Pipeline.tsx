@@ -147,15 +147,15 @@ export default function PipelineLesson() {
         </li>
         <li>
           <T
-            en={<><b style={{ color: CPU_STAGES[3]!.color }}>Write</b> (W): save the result into a register.</>}
+            en={<><b style={{ color: CPU_STAGES[3]!.color }}>Write back</b> (W): save the result into a register.</>}
             ja={<><b style={{ color: CPU_STAGES[3]!.color }}>書き戻し</b>（W）：結果をレジスタに保存します。</>}
           />
         </li>
       </ul>
       <p>
         <T
-          en="Each stage has its own hardware, so up to four different instructions can be inside the pipeline at once, one per stage. This CPU is a little bigger than the toy CPU. It has six registers, R1 to R6, instead of A and B. LOAD R1 ← a copies a number from memory into R1, and a, b, c, and d name numbers in memory. ADD and SUB name all three registers they use, so ADD R5 ← R1+R2 puts R1 + R2 into R5. In the grid below, each row is one instruction and each column is one clock cycle, or one tick."
-          ja="ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。このCPUは、おもちゃのCPUより少し大きなものです。レジスタはAとBの2個ではなく、R1〜R6の6個あります。LOAD R1 ← a は、メモリにある数をR1にコピーします。a、b、c、dは、メモリの中の数の名前です。ADDとSUBは、使う3つのレジスタをすべて指定します。たとえば ADD R5 ← R1+R2 は、R1 + R2 の答えをR5に入れます。下の表では、各行が1つの命令、各列がクロックの1サイクル（1ティック）です。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write）の頭文字です。"
+          en="The toy CPU did Execute and Write back together in its execute step. A pipeline gives saving the result its own stage. Each stage has its own hardware, so up to four different instructions can be inside the pipeline at once, one per stage. This CPU is a little bigger than the toy CPU. It has six registers, R1 to R6, instead of A and B. LOAD R1 ← a copies a number from memory into R1, and a, b, c, and d name numbers in memory. ADD and SUB name all three registers they use, so ADD R5 ← R1+R2 puts R1 + R2 into R5. In the grid below, each row is one instruction and each column is one clock cycle, or one tick."
+          ja="おもちゃのCPUでは、実行と書き戻しを1つの「実行」の中で行っていました。パイプラインでは、結果の保存を独立したステージにします。ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。このCPUは、おもちゃのCPUより少し大きなものです。レジスタはAとBの2個ではなく、R1〜R6の6個あります。LOAD R1 ← a は、メモリにある数をR1にコピーします。a、b、c、dは、メモリの中の数の名前です。ADDとSUBは、使う3つのレジスタをすべて指定します。たとえば ADD R5 ← R1+R2 は、R1 + R2 の答えをR5に入れます。下の表では、各行が1つの命令、各列がクロックの1サイクル（1ティック）です。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write back）の頭文字です。"
         />
       </p>
 
@@ -224,12 +224,12 @@ export default function PipelineLesson() {
             en={
               <>
                 When nothing stalls, each instruction still needs 4 cycles from start to finish. Once the pipeline is full, watch the{" "}
-                <b>Done</b> tray. How often does a new instruction arrive there?
+                <b>done ✓</b> tray. How often does a new instruction arrive there?
               </>
             }
             ja={
               <>
-                ストールがなければ、1つの命令が始まってから終わるまでには、やはり4サイクルかかります。パイプラインがいっぱいになったら、<b>完了</b>の箱を見てください。新しい命令は、どれくらいの間隔で届くでしょう？
+                ストールがなければ、1つの命令が始まってから終わるまでには、やはり4サイクルかかります。パイプラインがいっぱいになったら、<b>完了 ✓</b>の箱を見てください。新しい命令は、どれくらいの間隔で届くでしょう？
               </>
             }
           />

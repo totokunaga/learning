@@ -120,14 +120,17 @@ export default function TransistorLesson() {
             <>
               Put a positive voltage on the gate and it pulls electrons toward it. They can't cross the oxide, so they
               pile up in a thin layer just underneath. That layer is the <strong>channel</strong>, a path of electrons
-              that connects the source to the drain. Take the voltage away and the channel disappears.
+              that connects the source to the drain. The channel forms only once the gate passes a minimum voltage,
+              called the <strong>threshold voltage</strong>. Take the voltage away and the channel disappears.
             </>
           }
           ja={
             <>
               ゲートにプラスの電圧をかけると、電子がゲートのほうへ引き寄せられます。電子は酸化膜を通り抜けられないので、そのすぐ下に薄い層になってたまります。この層が
               <strong>チャネル</strong>
-              で、ソースとドレインをつなぐ電子の通り道です。電圧をなくすと、チャネルは消えます。
+              で、ソースとドレインをつなぐ電子の通り道です。チャネルができるのは、ゲートの電圧が
+              <strong>しきい値電圧</strong>
+              という最低限の値を超えたときだけです。電圧をなくすと、チャネルは消えます。
             </>
           }
         />
@@ -275,8 +278,8 @@ export default function TransistorLesson() {
       <Stage
         title={{ en: "Three ways to see one transistor", ja: "1つのトランジスタの3つの見方" }}
         hint={{
-          en: "Flip the gate bit, then press Simplify. The behavior never changes.",
-          ja: "ゲートのビットを切り替えてから、「もっと簡単に」を押してみましょう。動きはまったく変わりません。",
+          en: "Flip the gate between 0 and 1, then press Simplify. The behavior never changes.",
+          ja: "ゲートを0と1で切り替えてから、「もっと簡単に」を押してみましょう。動きはまったく変わりません。",
         }}
       >
         <Abstraction />

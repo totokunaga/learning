@@ -256,12 +256,12 @@ export default function CpuCycleLesson() {
                 Instructions and data sit side by side in the same RAM, and the CPU can't tell them apart. The byte{" "}
                 <code>0010 1111</code> is the instruction ADD 15 when the PC points at it. When an instruction reads it
                 as data, the same byte is the number 47. This design is called
-                the <b>von Neumann architecture</b>, and almost every computer since the 1940s uses it.
+                the <b>von Neumann architecture</b>, and almost every computer since the late 1940s uses it.
               </>
             }
             ja={
               <>
-                命令とデータは同じRAMに並んで入っていて、CPUには両者の区別がつきません。<code>0010 1111</code>というバイトは、PCがそこを指せば、命令のADD 15になります。ほかの命令がデータとして読めば、同じバイトが数の47になります。このしくみは<b>フォン・ノイマン型アーキテクチャ</b>と呼ばれ、1940年代から今まで、ほとんどすべてのコンピュータがこの形をとっています。
+                命令とデータは同じRAMに並んで入っていて、CPUには両者の区別がつきません。<code>0010 1111</code>というバイトは、PCがそこを指せば、命令のADD 15になります。ほかの命令がデータとして読めば、同じバイトが数の47になります。このしくみは<b>フォン・ノイマン型アーキテクチャ</b>と呼ばれ、1940年代の終わりから今まで、ほとんどすべてのコンピュータがこの形をとっています。
               </>
             }
           />
@@ -741,7 +741,7 @@ function narrate(e: CpuEvent): Bi {
     }
     case "pc-inc":
       return {
-        en: `The PC adds 1 (${e.from} → ${e.to}), so it already points at the next instruction.`,
+        en: `The CPU adds 1 to the PC (${e.from} → ${e.to}), so it already points at the next instruction.`,
         ja: `PCに1を足します（${e.from} → ${e.to}）。これでPCは、もう次の命令を指しています。`,
       };
     case "decode": {

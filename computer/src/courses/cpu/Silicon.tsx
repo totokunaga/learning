@@ -32,14 +32,14 @@ export default function SiliconLesson() {
         <T
           en={
             <>
-              A CPU is a flat square of silicon about the size of a fingernail. Silicon is the same element you
+              The heart of a CPU is a flat square of silicon about the size of a fingernail. Silicon is the same element you
               find in ordinary beach sand. Turning sand into a working chip takes a factory about three months and
               hundreds of steps. Let's follow that journey.
             </>
           }
           ja={
             <>
-              CPUは、指の爪くらいの大きさの、平らで四角いシリコンの板です。シリコンは、ふつうの海辺の砂に含まれているのと同じ元素です。砂から実際に動くチップを作るには、工場で約3か月、数百もの工程がかかります。その道のりをたどってみましょう。
+              CPUの心臓部は、指の爪くらいの大きさの、平らで四角いシリコンの板です。シリコンは、ふつうの海辺の砂に含まれているのと同じ元素です。砂から実際に動くチップを作るには、工場で約3か月、数百もの工程がかかります。その道のりをたどってみましょう。
             </>
           }
         />

@@ -69,8 +69,8 @@ function caption(id: MaterialId, on: boolean, celsius: number, level: number): B
     };
   if (on)
     return {
-      en: `The switch is ON, so current flows through the ${info.name.en.toLowerCase()}. In a real chip, a voltage on a transistor's gate does this job. Lesson 2 shows how.`,
-      ja: `スイッチがONなので、${info.name.ja}に電流が流れます。本物のチップでは、トランジスタのゲートにかけた電圧がこの役目をします。くわしくはレッスン2で学びます。`,
+      en: `The switch is ON, so current flows through the ${info.name.en.toLowerCase()}. A real transistor makes this path from doped silicon, as you'll see below. In a real chip, a voltage on a transistor's gate does this job. Lesson 2 shows how.`,
+      ja: `スイッチがONなので、${info.name.ja}に電流が流れます。本物のトランジスタでは、この通り道をドーピングしたシリコンで作ります。このあとで見ます。本物のチップでは、トランジスタのゲートにかけた電圧がこの役目をします。くわしくはレッスン2で学びます。`,
     };
   const n = scientific(freeElectrons(id, celsius));
   if (level === 0)
