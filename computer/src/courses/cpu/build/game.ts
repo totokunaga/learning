@@ -64,8 +64,8 @@ export const STEPS: readonly Step[] = [
     name: { en: "Silicon ingot", ja: "シリコンのインゴット" },
     lesson: "silicon",
     prompt: {
-      en: "You melt the sand and clean it until it is 99.9999999% pure silicon. How do you turn the melt into one big crystal?",
-      ja: "砂を溶かして、純度99.9999999%のシリコンになるまで不純物を取り除きました。溶けたシリコンを、1つの大きな結晶にするにはどうしますか？",
+      en: "You heat the sand with carbon to pull out the oxygen, then clean the silicon until it is 99.9999999% pure, and melt it in a crucible. How do you turn the melt into one big crystal?",
+      ja: "砂を炭素といっしょに熱して酸素を取り除き、純度99.9999999%になるまで不純物を取り除いたシリコンを、るつぼで溶かしました。溶けたシリコンを、1つの大きな結晶にするにはどうしますか？",
     },
     answer: {
       label: { en: "Dip in a seed crystal and pull it up slowly while it spins", ja: "種結晶を浸し、回転させながらゆっくり引き上げる" },

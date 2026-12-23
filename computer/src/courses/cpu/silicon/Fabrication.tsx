@@ -46,8 +46,8 @@ const FAB_STEPS: readonly FabStep[] = [
     id: "ingot",
     label: { en: "Grow", ja: "結晶を育てる" },
     text: {
-      en: "A small seed crystal is dipped into the molten silicon, then pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern as the seed, and the crystal grows into one giant, flawless cylinder called an ingot.",
-      ja: "小さな種結晶を溶けたシリコンに浸し、回転させながらゆっくり引き上げます。溶けたシリコンの原子が種結晶と同じ並び方で次々にくっつき、結晶は欠陥のない巨大な円柱に育ちます。これをインゴットと呼びます。",
+      en: "The pure silicon is melted in a crucible. A small seed crystal is dipped into the melt, then pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern as the seed, and the crystal grows into one giant, flawless cylinder called an ingot.",
+      ja: "純粋なシリコンを、るつぼで溶かします。小さな種結晶をその中に浸し、回転させながらゆっくり引き上げます。溶けたシリコンの原子が種結晶と同じ並び方で次々にくっつき、結晶は欠陥のない巨大な円柱に育ちます。これをインゴットと呼びます。",
     },
     photo: "silicon-ingot",
   },
