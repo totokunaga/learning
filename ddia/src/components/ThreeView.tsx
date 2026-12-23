@@ -240,17 +240,19 @@ export function ThreeView<S>({ build, state, view, label, height = 360, orbit = 
       return null;
     };
 
-    const clock = new THREE.Clock();
+    const start = performance.now();
+    let last = start;
     let raf = 0;
-    const loop = () => {
+    const loop = (now: number) => {
       raf = requestAnimationFrame(loop);
-      const dt = Math.min(clock.getDelta(), 0.1);
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
       if (!visible) return;
-      handle.current?.tick?.(dt, clock.elapsedTime);
+      handle.current?.tick?.(dt, (now - start) / 1000);
       controls.update();
       renderer.render(scene, camera);
     };
-    loop();
+    raf = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(raf);

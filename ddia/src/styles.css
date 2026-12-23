@@ -69,7 +69,7 @@ code, .mono { font-family: var(--mono); }
 .progress-fill { height: 100%; background: var(--accent); }
 
 /* The bottom padding keeps the floating settings panel clear of the pager. */
-.content { padding: 40px clamp(16px, 5vw, 64px) 112px; max-width: 980px; width: 100%; margin-inline: auto; }
+.content { padding: 40px clamp(16px, 5vw, 64px) 112px; max-width: 980px; width: 100%; margin-inline: auto; min-width: 0; }
 .lesson-header h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 4px 0; line-height: 1.15; }
 .lesson-kicker { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
 .lesson-tagline { color: var(--muted); font-size: 1.1rem; margin-top: 4px; }
