@@ -103,8 +103,8 @@ export default function SignalsLesson() {
             <>
               When one end of a wire switches from 0 to 1, the far end doesn't change at the same instant. The change
               travels down the wire as a wave. On a circuit board, it moves at a good fraction of the speed of light,
-              which is fast but not instant. Wires inside a chip are far thinner, so they resist current more. In this simple
-              picture, signals move along them more slowly.
+              which is fast but not instant. Wires inside a chip are far thinner, so they resist current more. Roughly
+              speaking, signals move along them more slowly.
             </>
           }
           ja={

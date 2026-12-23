@@ -46,8 +46,8 @@ const FAB_STEPS: readonly FabStep[] = [
     id: "ingot",
     label: { en: "Grow", ja: "結晶を育てる" },
     text: {
-      en: "The pure silicon is melted in a crucible. A small seed crystal is dipped into the melt, then pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern as the seed, and the crystal grows into one giant, flawless cylinder called an ingot.",
-      ja: "純粋なシリコンを、るつぼで溶かします。小さな種結晶をその中に浸し、回転させながらゆっくり引き上げます。溶けたシリコンの原子が種結晶と同じ並び方で次々にくっつき、結晶は欠陥のない巨大な円柱に育ちます。これをインゴットと呼びます。",
+      en: "The pure silicon is melted in a crucible. A small seed crystal is dipped into the melt, then pulled up slowly while it spins. Atoms from the melt attach to it in the same pattern as the seed, and the crystal grows into one giant, nearly flawless cylinder called an ingot.",
+      ja: "純粋なシリコンを、るつぼで溶かします。小さな種結晶をその中に浸し、回転させながらゆっくり引き上げます。溶けたシリコンの原子が種結晶と同じ並び方で次々にくっつき、結晶は欠陥がほとんどない巨大な円柱に育ちます。これをインゴットと呼びます。",
     },
     photo: "silicon-ingot",
   },
@@ -119,7 +119,7 @@ function stepLabels(phase: number, t: <V>(b: Bi<V>) => V): Record<FabStepId, Par
     ingot: {
       ingotPull: <T en="pulled up slowly while spinning" ja="ゆっくり回しながら引き上げる" />,
       ingotSeed: <T en="seed crystal" ja="種結晶" />,
-      ingotCrystal: <T en={<>ingot: one flawless<br />crystal, 30 cm across</>} ja={<>インゴット：欠陥のない<br />1つの結晶、直径30 cm</>} />,
+      ingotCrystal: <T en={<>ingot: one nearly flawless<br />crystal, 30 cm across</>} ja={<>インゴット：欠陥がほぼない<br />1つの結晶、直径30 cm</>} />,
       ingotMelt: <T en="molten silicon" ja="溶けたシリコン" />,
     },
     wafer: {

@@ -266,13 +266,13 @@ export default function MultitaskingLesson() {
             <>
               Watch for one more trap. In Activity Monitor and in <Term def={GLOSSARY.top}><code>top</code></Term>, 100%
               for one program means one whole core, counted the way the OS counts cores. Say the OS counts 8 cores, one
-              program sits at 100%, and total usage is about 12%. The CPU isn't overloaded. That program has only one
-              thread, so it can use only one of the 8 cores.
+              program sits at 100%, and total usage is about 12%. The CPU isn't overloaded. That program is using one
+              core's worth of time, likely one busy thread, out of 8.
             </>
           }
           ja={
             <>
-              もう1つ、まちがえやすい点があります。アクティビティモニタや<Term def={GLOSSARY.top}><code>top</code></Term>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。ここでのコアの数は、OSが表示する数です。たとえば、OSが数えるコアが8個で、1つのプログラムが100%、全体の使用率が12%ほどだとします。このとき、CPUは過負荷ではありません。そのプログラムにはスレッドが1つしかないので、8個のうち1個のコアしか使えないのです。
+              もう1つ、まちがえやすい点があります。アクティビティモニタや<Term def={GLOSSARY.top}><code>top</code></Term>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。ここでのコアの数は、OSが表示する数です。たとえば、OSが数えるコアが8個で、1つのプログラムが100%、全体の使用率が12%ほどだとします。このとき、CPUは過負荷ではありません。そのプログラムは、8個のうちコア1個ぶんの時間を使っているだけです。忙しいスレッドが1つだけなのでしょう。
             </>
           }
         />

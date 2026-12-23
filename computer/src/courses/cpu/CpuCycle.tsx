@@ -273,15 +273,15 @@ export default function CpuCycleLesson() {
             en={
               <>
                 Our toy CPU needs 5 to 8 clock ticks per instruction. A real core ticks billions of times per second and can
-                finish several instructions on each tick. It does this in two ways. First, it overlaps the steps of
-                different instructions. This is called <b>pipelining</b>, and it is the topic of the next lesson.
+                finish several instructions on each tick. Two tricks get it there. First, it overlaps the steps of
+                different instructions, so about one instruction finishes every tick. This is called <b>pipelining</b>, and it is the topic of the next lesson.
                 Second, it runs several pipelines side by side, so more than one instruction can finish on the same
                 tick.
               </>
             }
             ja={
               <>
-                このおもちゃのCPUは、1つの命令に5〜8ティックかかります。本物のコアでは1秒間に何十億ものティックがあり、1回のティックでいくつもの命令を完了させることができます。そのための工夫は2つあります。まず、別々の命令のステップを重ねて同時に進めます。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
+                このおもちゃのCPUは、1つの命令に5〜8ティックかかります。本物のコアでは1秒間に何十億ものティックがあり、1回のティックでいくつもの命令を完了させることができます。そのための工夫は2つあります。まず、別々の命令のステップを重ねて同時に進めます。これで、ほぼ毎ティック1つの命令が完了するようになります。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
               </>
             }
           />
@@ -459,8 +459,8 @@ function ToyCpu() {
     <Stage
       title={{ en: "A toy CPU", ja: "おもちゃのCPU" }}
       hint={{
-        en: 'Each press of Step moves the CPU one small step forward. Pick "Count down" and watch the PC when JNZ runs.',
-        ja: "「ステップ」を1回押すごとに、小さなステップが1つ進みます。「カウントダウン」を選んで、JNZが動くときのPCに注目しましょう。",
+        en: 'Each press of Step is one clock tick. Pick "Count down" and watch the PC when JNZ runs.',
+        ja: "「ステップ」を1回押すと、クロックが1ティック進みます。「カウントダウン」を選んで、JNZが動くときのPCに注目しましょう。",
       }}
     >
       <div className="controls" style={{ marginTop: 0 }}>

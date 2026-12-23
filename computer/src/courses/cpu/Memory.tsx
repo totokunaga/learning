@@ -123,8 +123,8 @@ export default function MemoryLesson() {
               A <strong>flip-flop</strong> is two D latches in a row that take turns. While the clock is 0, the first
               latch follows D and the second holds Q. When the clock rises to 1, the first latch freezes the value D had
               at that instant, and the second passes it on to Q. That rise is a tick from Lesson 3, also called the{" "}
-              <strong>rising edge</strong>. Q then ignores D until the next rising edge. To make the latches take
-              turns, call the clock wire CLK. The first latch's E gets NOT CLK and the second's gets CLK.
+              <strong>rising edge</strong>. Q then ignores D until the next rising edge. Call the clock wire CLK. To
+              make the latches take turns, the first latch's E gets NOT CLK and the second's gets CLK.
             </>
           }
           ja={
@@ -132,8 +132,8 @@ export default function MemoryLesson() {
               <strong>フリップフロップ</strong>
               は、交代で働く2つのDラッチです。クロックが0の間、1つ目のラッチはDに従い、2つ目はQを保ちます。クロックが1に上がると、1つ目はその瞬間のDの値で止まり、2つ目がその値をQへ渡します。この瞬間が、レッスン3で見たティックです。
               <strong>クロックの立ち上がり</strong>
-              ともいいます。Qは、次の立ち上がりまでDを無視します。2つのラッチを交代で働かせるために、クロックの配線をCLKと呼ぶことにします。1つ目のEにはNOT
-              CLKを、2つ目のEにはCLKをつなぎます。
+              ともいいます。Qは、次の立ち上がりまでDを無視します。クロックの配線をCLKと呼ぶことにします。2つのラッチを交代で働かせるために、1つ目のラッチのEにはNOT
+              CLKを、2つ目のラッチのEにはCLKをつなぎます。
             </>
           }
         />

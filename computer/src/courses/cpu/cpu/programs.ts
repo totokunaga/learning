@@ -48,8 +48,8 @@ export const PROGRAMS: readonly Program[] = [
     title: { en: "Count down", ja: "カウントダウン" },
     icon: "⏬",
     blurb: {
-      en: "Subtract 1 again and again. JNZ jumps back to address 1 until the count reaches 0.",
-      ja: "1を何度も引いていきます。カウントが0になるまで、JNZがアドレス1へジャンプして戻ります。",
+      en: "Subtract 1 again and again. JNZ jumps back to address 1, not 0, because A still holds the count. It repeats until the count reaches 0.",
+      ja: "1を何度も引いていきます。Aにはまだカウントが入っているので、JNZはアドレス0ではなくアドレス1へジャンプして戻ります。カウントが0になるまでくり返します。",
     },
     code: [
       { op: "LOAD", addr: 15 },

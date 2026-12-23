@@ -80,13 +80,13 @@ export default function GatesLesson() {
             <>
               The lamp circuits above are a model. Careful: the word gate now means two things. A logic gate is a whole
               circuit. A transistor's gate is the control part from Lesson 2. In a chip, a logic gate's output is a
-              wire that leads to the transistor gates inside the next logic gate. That wire must connect to either the power line, at 1 volt, or ground, at 0
+              wire that leads to the transistor gates inside the next logic gate. That wire must connect to either the power line, at about 1 volt, or ground, at 0
               volts.
             </>
           }
           ja={
             <>
-              上のランプの回路は、わかりやすくした模型です。ここで1つ注意があります。ここから先、「ゲート」という言葉は2つの意味で使います。論理ゲートは、回路全体のことです。トランジスタのゲートは、レッスン2で見た、トランジスタを操る部分のことです。チップの中では、論理ゲートの出力は1本の配線で、次の論理ゲートの中にあるトランジスタのゲートにつながっています。この配線は、電源線（1ボルト）かグラウンド（0ボルト）のどちらかにつながっていなければなりません。
+              上のランプの回路は、わかりやすくした模型です。ここで1つ注意があります。ここから先、「ゲート」という言葉は2つの意味で使います。論理ゲートは、回路全体のことです。トランジスタのゲートは、レッスン2で見た、トランジスタを操る部分のことです。チップの中では、論理ゲートの出力は1本の配線で、次の論理ゲートの中にあるトランジスタのゲートにつながっています。この配線は、電源線（約1ボルト）かグラウンド（0ボルト）のどちらかにつながっていなければなりません。
             </>
           }
         />
