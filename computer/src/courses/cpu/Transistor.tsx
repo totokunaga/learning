@@ -157,8 +157,8 @@ export default function TransistorLesson() {
       <Stage
         title={{ en: "A MOSFET, sliced open", ja: "MOSFETを切って中を見る" }}
         hint={{
-          en: "Drag the gate voltage slider up slowly and find the threshold voltage, where the transistor turns on. Or press the button to flip the switch.",
-          ja: "ゲート電圧のスライダーをゆっくり右へ動かして、トランジスタがONになる電圧（しきい値電圧）を見つけましょう。ボタンを押してスイッチを切り替えることもできます。",
+          en: "Drag the gate voltage slider up slowly and find the threshold voltage, where the transistor turns on. Or press the button, or tap the gate, to flip the switch. Drag the model to turn it.",
+          ja: "ゲート電圧のスライダーをゆっくり右へ動かして、トランジスタがONになる電圧（しきい値電圧）を見つけましょう。ボタンを押すか、ゲートをタップして、スイッチを切り替えることもできます。モデルをドラッグすると、向きを変えられます。",
         }}
       >
         <CrossSection />
