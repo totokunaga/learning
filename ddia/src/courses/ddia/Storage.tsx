@@ -99,7 +99,7 @@ export default function StorageLesson() {
         <T
           en={
             <>
-              The book starts with the smallest database it can, two functions for the Bash shell, the command line of Linux and macOS.{" "}
+              The book starts with the smallest possible database. It is two functions written for Bash, the command-line shell of Linux and macOS.{" "}
               <code>db_set 42 Tokyo</code> adds the line <code>42,Tokyo</code> to the end of a file. Each line is a
               key, the name you look the data up by, and a value, the data stored under it, like one entry in a Python
               dictionary. <code>db_get 42</code> searches the whole file for the last line with the key 42. It needs
@@ -205,7 +205,7 @@ export default function StorageLesson() {
           ja={
             <>
               <strong>B-tree</strong>
-              のほうが古い方式です。1970年に発表され、10年たたないうちに「どこにでもある」と呼ばれました。今もほとんどのリレーショナルデータベースで標準のインデックスです。B-treeは、ディスクを決まった大きさのページ（昔からの大きさは4KB）に分け、1ページずつ読み書きします。各ページは、キーの範囲を受けもちます。たとえば、いちばん上の根のページに、キー100、200、300があるとします。この3つのキーは、キーの範囲を100未満、100〜200、200〜300、300より上の4つに分けます。そのそれぞれが、子のページを指しています。キー251を探すときは、根を読み、200と300のあいだの子へ進み、251のあるページに着くまでこれをくり返します。
+              のほうが古い方式です。1970年に発表され、10年たたないうちに「どこにでもある」と呼ばれました。今もほとんどのリレーショナルデータベースで標準のインデックスです。B-treeは、ディスクを決まった大きさのページ（従来は4KB）に分け、1ページずつ読み書きします。各ページは、キーの範囲を受けもちます。たとえば、いちばん上の根のページに、キー100、200、300があるとします。この3つのキーは、キーの範囲を100未満、100〜200、200〜300、300より上の4つに分けます。そのそれぞれが、子のページを指しています。キー251を探すときは、根を読み、200と300のあいだの子へ進み、251のあるページに着くまでこれをくり返します。
             </>
           }
         />

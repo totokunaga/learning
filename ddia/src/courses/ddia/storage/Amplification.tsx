@@ -16,7 +16,7 @@ const METRICS: readonly { id: keyof Measured; name: Bi; how: Bi }[] = [
   {
     id: "checksPerRead",
     name: { en: "Places a read checks", ja: "読み取り1回で調べる場所" },
-    how: { en: "memtable and tables, or pages on the path", ja: "memtableと表、または経路上のページ" },
+    how: { en: "memtable and every table, even ones a Bloom filter skips, or pages on the path", ja: "memtableとすべての表（ブルームフィルタで飛ばす表も数える）、または経路上のページ" },
   },
   {
     id: "spaceAmp",
@@ -43,6 +43,7 @@ export function Amplification() {
   // One scale per metric across every choice, so a bar's length means the same thing as the student switches.
   const max = (id: keyof Measured) => Math.max(...[...all.values()].flatMap((m) => [m.lsm[id], m.btree[id]]));
   const lsmWins = now.lsm.writeAmp < now.btree.writeAmp;
+  const lsmSpaceWorse = now.lsm.spaceAmp > now.btree.spaceAmp;
 
   return (
     <>
@@ -89,10 +90,15 @@ export function Amplification() {
                 ja: `キーが${keys}個だと、${WRITES.toLocaleString("en-US")}回の書き込みは同じ少数のキーを何度も上書きします。コンパクションが古い版を捨てるので、LSMツリーがディスクに書く量は、書き込みのたびにページ全体を書きなおすB-treeより少なくなります。`,
               }
             : {
-                en: `With ${keys} keys, the write and read bars turn the other way from 8 or 16 keys. The reason is this demo's small size. This LSM-tree has only two levels, so each compaction copies all of level 1 again. This B-tree's pages hold only 3 keys, so rewriting a page costs little, but the tree grows several levels deep and each read follows a long path. A real B-tree page holds hundreds of keys and is rewritten whole for every write, and a real read stays 3 or 4 pages deep. So a real LSM-tree often writes less than a B-tree. Compaction still costs more as the data grows, which is one reason benchmarks of the two give mixed results.`,
-                ja: `キーが${keys}個だと、書き込みと読み取りの棒は、8個や16個のときと逆になります。理由は、このデモが小さいことです。このLSMツリーはレベルが2つしかないので、コンパクションのたびにレベル1の全部をもう一度コピーします。このB-treeのページにはキーが3つしか入らないので、ページを書きなおすコストは小さいのですが、木が何段も深くなり、読み取りは長い道をたどります。本物のB-treeのページには数百のキーが入り、書き込みのたびにページ全体を書きなおします。読み取りは3〜4ページの深さですみます。だから本物のLSMツリーは、B-treeより書く量が少ないことがよくあります。それでもデータが増えるとコンパクションのコストは大きくなるので、2つを比べたベンチマークの結果はまちまちになります。`,
+                en: `With ${keys} keys, the write and read bars turn the other way from 8 keys. The reason is this demo's small size. This LSM-tree has only two levels, so each compaction copies all of level 1 again. This B-tree's pages hold only 3 keys, so rewriting a page costs little, but the tree grows several levels deep and each read follows a long path. A real B-tree page holds hundreds of keys and is rewritten whole for every write, and a real read stays 3 or 4 pages deep. So a real LSM-tree often writes less than a B-tree. Compaction still costs more as the data grows, which is one reason benchmarks of the two give mixed results.`,
+                ja: `キーが${keys}個だと、書き込みと読み取りの棒は、8個のときと逆になります。理由は、このデモが小さいことです。このLSMツリーはレベルが2つしかないので、コンパクションのたびにレベル1の全部をもう一度コピーします。このB-treeのページにはキーが3つしか入らないので、ページを書きなおすコストは小さいのですが、木が何段も深くなり、読み取りは長い道をたどります。本物のB-treeのページには数百のキーが入り、書き込みのたびにページ全体を書きなおします。読み取りは3〜4ページの深さですみます。だから本物のLSMツリーは、B-treeより書く量が少ないことがよくあります。それでもデータが増えるとコンパクションのコストは大きくなるので、2つを比べたベンチマークの結果はまちまちになります。`,
               },
         )}
+        {lsmSpaceWorse &&
+          t({
+            en: ` The LSM-tree's space bar is the longer one here. With only ${keys} keys, the memtable and the level-0 tables still hold old versions of the same few keys that compaction has not reached yet. In a real engine the last level is about 10 times bigger than everything above it, so these waiting versions are a small share.`,
+            ja: `ここでは、LSMツリーの空間増幅の棒のほうが長くなります。キーが${keys}個しかないので、memtableとレベル0の表には、コンパクションがまだ片づけていない同じキーの古い版が残っています。本物のエンジンでは最後のレベルがその上の全部の約10倍の大きさなので、待っている古い版はごく一部です。`,
+          })}
       </p>
       <p className="st-note">
         <T

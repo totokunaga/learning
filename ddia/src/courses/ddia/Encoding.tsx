@@ -182,7 +182,7 @@ export default function EncodingLesson() {
         <T
           en={
             <>
-              Field tags make this manageable. Say version 2 of the schema adds a field photoURL with the new tag 4.
+              Field tags make this manageable. Avro has no tags, so it matches fields by name between the writer's schema and the reader's, as in the paper form above. For the formats with tags, say version 2 of the schema adds a field photoURL with the new tag 4.
               Old code that reads a new record meets tag 4, does not know it, and skips it. New code that reads an old
               record finds no tag 4 and fills in a default value. That leads to a few rules. A new field must be
               optional, meaning a record may leave it out, or it must have a default value. Only an optional field may
@@ -193,7 +193,7 @@ export default function EncodingLesson() {
           }
           ja={
             <>
-              フィールドタグがあれば、これに対処できます。たとえば、スキーマのバージョン2が、新しいタグ4でphotoURLというフィールドを足したとします。新しいレコードを読んだ古いコードは、タグ4に出会っても知らないので、読み飛ばします。古いレコードを読んだ新しいコードは、タグ4が見つからないので、既定値を入れます。そこから、いくつかの決まりが生まれます。新しいフィールドは任意（レコードに入っていなくてもよい）にするか、既定値を持たせます。消してよいのは任意のフィールドだけです。古いコードは、必須のフィールドがないレコードをはねてしまうからです。タグ番号は決して変えず、使いまわしもしません。決まりを守っても、落とし穴が1つ残ります。古いコードがレコードを自分のオブジェクトにデコードしてから書きもどすと、知らなかったフィールドが黙って消えることがあるのです。
+              フィールドタグがあれば、これに対処できます。Avroにはタグがないので、上の申込書のたとえのように、書いた側のスキーマと読む側のスキーマのフィールドを名前で照らし合わせます。タグのある形式で考えましょう。たとえば、スキーマのバージョン2が、新しいタグ4でphotoURLというフィールドを足したとします。新しいレコードを読んだ古いコードは、タグ4に出会っても知らないので、読み飛ばします。古いレコードを読んだ新しいコードは、タグ4が見つからないので、既定値を入れます。そこから、いくつかの決まりが生まれます。新しいフィールドは任意（レコードに入っていなくてもよい）にするか、既定値を持たせます。消してよいのは任意のフィールドだけです。古いコードは、必須のフィールドがないレコードをはねてしまうからです。タグ番号は決して変えず、使いまわしもしません。決まりを守っても、落とし穴が1つ残ります。古いコードがレコードを自分のオブジェクトにデコードしてから書きもどすと、知らなかったフィールドが黙って消えることがあるのです。
             </>
           }
         />
