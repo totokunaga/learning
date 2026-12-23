@@ -373,6 +373,7 @@ export function createChipScene(host: HTMLElement, accent: string, reducedMotion
       controls.dispose();
       for (const d of disposables) d.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     },
   };

@@ -582,6 +582,7 @@ export function createBuildScene(host: HTMLElement, reducedMotion: boolean): Bui
       });
       for (const d of owned) d.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     },
   };

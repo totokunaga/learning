@@ -399,6 +399,7 @@ export function createStickScene(host: HTMLElement, on: Events): StickScene {
       room.dispose();
       pmrem.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       canvas.remove();
     },
   };

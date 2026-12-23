@@ -187,6 +187,7 @@ export function Viewer3D<Id extends string>({
       environment.dispose();
       pmrem.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       rig.current = null;
     };
   }, [build, ids, view]);
