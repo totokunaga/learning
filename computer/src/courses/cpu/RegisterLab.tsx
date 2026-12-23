@@ -301,14 +301,14 @@ export default function RegisterLabPage() {
             en={
               <>
                 Count the transistors. Your NOT has 2 and your NAND has 4. An AND is a NAND followed by a NOT, so it has 6. An OR is
-                also a 4-transistor gate followed by a NOT, so it has 6 too. That makes the latch 14 transistors, the D latch 28, and the
+                a NOR (NOT OR), which also takes 4 transistors, followed by a NOT, so it has 6 too. That makes the latch 14 transistors, the D latch 28, and the
                 flip-flop 58. Your 4-bit register comes to 232. Real chips use flip-flop circuits with fewer transistors,
-                as the memory lesson said. Even so, a modern CPU has billions of transistors in all.
+                as the memory lesson said. Even so, a modern CPU has tens of billions of transistors in all.
               </>
             }
             ja={
               <>
-                トランジスタの数を数えてみましょう。NOTは2個、NANDは4個です。ANDはNANDのあとにNOTをつないだものなので6個です。ORも、4個のトランジスタでできたゲートのあとにNOTをつないで作るので、やはり6個です。すると、ラッチは14個、Dラッチは28個、フリップフロップは58個になります。4ビットのレジスタは232個です。メモリのレッスンで見たように、本物のチップはもっと少ないトランジスタでできたフリップフロップを使っています。それでも、最近のCPUには全部で数十億個のトランジスタがあります。
+                トランジスタの数を数えてみましょう。NOTは2個、NANDは4個です。ANDはNANDのあとにNOTをつないだものなので6個です。ORは、NOR（NOT OR）という、やはり4個のトランジスタでできたゲートのあとにNOTをつないで作るので、これも6個です。すると、ラッチは14個、Dラッチは28個、フリップフロップは58個になります。4ビットのレジスタは232個です。メモリのレッスンで見たように、本物のチップはもっと少ないトランジスタでできたフリップフロップを使っています。それでも、最近のCPUには全部で数百億個のトランジスタがあります。
               </>
             }
           />

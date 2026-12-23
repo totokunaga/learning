@@ -158,11 +158,11 @@ describe("register", () => {
   const q = [false, false, true, false, true, false, true, false];
   const inputs = [true, true, false, false, true, true, false, true];
 
-  it("keeps every bit when LOAD is 0", () => {
+  it("keeps every bit when WRITE is 0", () => {
     expect(registerEdge(q, inputs, false)).toEqual(q);
   });
 
-  it("loads all 8 input bits at once when LOAD is 1", () => {
+  it("loads all 8 input bits at once when WRITE is 1", () => {
     expect(registerEdge(q, inputs, true)).toEqual(inputs);
   });
 });

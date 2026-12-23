@@ -40,8 +40,8 @@ export default function MultitaskingLesson() {
     <MotionConfig reducedMotion="user">
       <p>
         <T
-          en="Right now your computer is running hundreds of programs: music, a browser, chat, background updates. But one CPU core can only follow one stream of instructions at a time. So how does everything seem to run at once?"
-          ja="いまこの瞬間も、あなたのコンピュータでは何百ものプログラムが動いています。音楽、ブラウザ、チャット、裏で動くアップデートなどです。でも、1つのCPUコアが一度にたどれる命令の流れは1本だけです。では、どうしてすべてが同時に動いているように見えるのでしょう？"
+          en="Right now your computer is running hundreds of programs: music, a browser, chat, background updates. But a simple CPU core, like our toy CPU, can only follow one stream of instructions at a time. So how does everything seem to run at once?"
+          ja="いまこの瞬間も、あなたのコンピュータでは何百ものプログラムが動いています。音楽、ブラウザ、チャット、裏で動くアップデートなどです。でも、おもちゃのCPUのような単純なコアが一度にたどれる命令の流れは、1本だけです。では、どうしてすべてが同時に動いているように見えるのでしょう？"
         />
       </p>
       <p>
@@ -208,7 +208,7 @@ export default function MultitaskingLesson() {
               Each core has its own pipeline, but a real core does more than the 4-stage pipeline in the last lesson.
               Most cores in today's phones and laptops are <b>superscalar</b>. They fetch and decode several
               instructions per cycle and have several ALUs, so one core works a bit like a few pipelines side by side.
-              Many cores can also run two threads at once. This is called <b>simultaneous multithreading</b>, and Intel
+              Many cores can also run two threads at once, which bends the one-stream rule from the start of the lesson. This is called <b>simultaneous multithreading</b>, and Intel
               calls it Hyper-Threading. The core keeps a second PC and a second set of registers, and it fills the
               empty slots in its pipeline with instructions from the second thread. That's why the Ryzen 9 7950X above
               has 16 cores but runs 32 threads at once. So counting cores does not tell you how many pipelines or
@@ -217,7 +217,7 @@ export default function MultitaskingLesson() {
           }
           ja={
             <>
-              コアはそれぞれ自分のパイプラインを持っていますが、本物のコアは前のレッスンの4段のパイプラインよりも多くのことをします。いまのスマートフォンやノートパソコンのコアの多くは<b>スーパースカラ</b>です。1サイクルに複数の命令をフェッチ・デコードでき、ALUもいくつも持っているので、1つのコアが、いくつかのパイプラインを並べたように働きます。さらに、1つのコアで2つのスレッドを同時に動かせるコアも多くあります。これを<b>同時マルチスレッディング</b>といい、Intelはハイパースレッディングと呼んでいます。コアは2つめのPCとレジスタの組を持ち、パイプラインの空いたところを2つめのスレッドの命令でうめます。上のRyzen 9 7950Xが、コアは16個なのに32個のスレッドを同時に動かせるのはこのためです。つまり、コアの数を数えても、パイプラインやスレッドの数はわかりません。
+              コアはそれぞれ自分のパイプラインを持っていますが、本物のコアは前のレッスンの4段のパイプラインよりも多くのことをします。いまのスマートフォンやノートパソコンのコアの多くは<b>スーパースカラ</b>です。1サイクルに複数の命令をフェッチ・デコードでき、ALUもいくつも持っているので、1つのコアが、いくつかのパイプラインを並べたように働きます。さらに、1つのコアで2つのスレッドを同時に動かせるコアも多くあります。レッスンの最初に見た「命令の流れは1本だけ」という決まりの例外です。これを<b>同時マルチスレッディング</b>といい、Intelはハイパースレッディングと呼んでいます。コアは2つめのPCとレジスタの組を持ち、パイプラインの空いたところを2つめのスレッドの命令でうめます。上のRyzen 9 7950Xが、コアは16個なのに32個のスレッドを同時に動かせるのはこのためです。つまり、コアの数を数えても、パイプラインやスレッドの数はわかりません。
             </>
           }
         />
@@ -249,16 +249,30 @@ export default function MultitaskingLesson() {
               On a Mac or <Term def={GLOSSARY.linux}>Linux</Term>, the <code>uptime</code> command prints the <b>load average</b>. It is the average
               number of threads that were running or waiting for a core over the last 1, 5, and 15 minutes. Compare it
               with the number of cores the OS reports, where simultaneous multithreading counts each core twice. A load below that number means
-              threads rarely wait. A load well above it means the CPU is overloaded. Linux also counts threads waiting
-              for the disk, so on Linux a high load can mean slow storage instead. Watch for one more trap. In Activity
-              Monitor and in <Term def={GLOSSARY.top}><code>top</code></Term>, 100% for one program means one whole core. If one program sits at 100% on an
-              8-core chip while total usage is about 12%, the CPU isn't overloaded. That program has only one thread,
-              so it can use only one core.
+              threads rarely wait. A load well above it means the CPU is overloaded. (On Linux, a high load can also come
+              from threads waiting for the disk.)
             </>
           }
           ja={
             <>
-              Macや<Term def={GLOSSARY.linux}>Linux</Term>では、<code>uptime</code>コマンドで<b>ロードアベレージ</b>を表示できます。これは、直前の1分、5分、15分の間に、実行中だったスレッドと、コアを待っていたスレッドの数の平均です。この値を、OSが表示するコアの数と比べます。同時マルチスレッディングがあるときは、1つのコアを2つと数えます。コアの数より小さければ、スレッドはほとんど待っていません。コアの数を大きく超えていれば、CPUは過負荷です。Linuxはディスクを待っているスレッドも数に入れるので、Linuxでロードアベレージが高いときは、CPUではなくストレージが遅いだけのこともあります。もう1つ、まちがえやすい点があります。アクティビティモニタや<Term def={GLOSSARY.top}><code>top</code></Term>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。8コアのチップで1つのプログラムが100%なのに、全体の使用率が12%ほどなら、CPUは過負荷ではありません。そのプログラムにはスレッドが1つしかないので、コアを1つしか使えないのです。
+              Macや<Term def={GLOSSARY.linux}>Linux</Term>では、<code>uptime</code>コマンドで<b>ロードアベレージ</b>を表示できます。これは、直前の1分、5分、15分の間に、実行中だったスレッドと、コアを待っていたスレッドの数の平均です。この値を、OSが表示するコアの数と比べます。同時マルチスレッディングがあるときは、1つのコアを2つと数えます。コアの数より小さければ、スレッドはほとんど待っていません。コアの数を大きく超えていれば、CPUは過負荷です。（Linuxでは、ディスクを待っているスレッドのせいでロードアベレージが高くなることもあります。）
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Watch for one more trap. In Activity Monitor and in <Term def={GLOSSARY.top}><code>top</code></Term>, 100%
+              for one program means one whole core, counted the way the OS counts cores. Say the OS counts 8 cores, one
+              program sits at 100%, and total usage is about 12%. The CPU isn't overloaded. That program has only one
+              thread, so it can use only one of the 8 cores.
+            </>
+          }
+          ja={
+            <>
+              もう1つ、まちがえやすい点があります。アクティビティモニタや<Term def={GLOSSARY.top}><code>top</code></Term>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。コアは、OSが表示するとおりに数えます。たとえば、OSが数えるコアが8個で、1つのプログラムが100%、全体の使用率が12%ほどだとします。このとき、CPUは過負荷ではありません。そのプログラムにはスレッドが1つしかないので、8個のうち1個のコアしか使えないのです。
             </>
           }
         />

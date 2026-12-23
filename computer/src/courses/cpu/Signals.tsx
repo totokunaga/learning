@@ -54,12 +54,13 @@ export default function SignalsLesson() {
             <>
               Real wires are noisy. Nearby wires, heat, and the power supply all push the voltage up and down a little.
               So a chip never needs an exact value. Anything above a high threshold reads as 1, and anything below a
-              low threshold reads as 0. Circuits are designed to keep the voltage out of the band in between.
+              low threshold reads as 0. These two thresholds are not the transistor's threshold voltage from lesson 2.
+              Circuits are designed to keep the voltage out of the band in between.
             </>
           }
           ja={
             <>
-              実際の配線には、ノイズが乗ります。近くの配線や熱、電源のせいで、電圧は少し上がったり下がったりします。そのため、電圧はぴったりの値でなくてもかまいません。高いほうのしきい値より上なら1、低いほうのしきい値より下なら0と読みます。回路は、電圧がその間の帯に入らないように設計されています。
+              実際の配線には、ノイズが乗ります。近くの配線や熱、電源のせいで、電圧は少し上がったり下がったりします。そのため、電圧はぴったりの値でなくてもかまいません。高いほうのしきい値より上なら1、低いほうのしきい値より下なら0と読みます。この2つのしきい値は、レッスン2で見たトランジスタのしきい値電圧とは別のものです。回路は、電圧がその間の帯に入らないように設計されています。
             </>
           }
         />
@@ -101,13 +102,14 @@ export default function SignalsLesson() {
           en={
             <>
               When one end of a wire switches from 0 to 1, the far end doesn't change at the same instant. The change
-              travels down the wire as a wave. It moves at a good fraction of the speed of light, which is fast but not
-              instant.
+              travels down the wire as a wave. On a circuit board, it moves at a good fraction of the speed of light,
+              which is fast but not instant. Wires inside a chip are far thinner, and signals move along them more
+              slowly.
             </>
           }
           ja={
             <>
-              配線の片方の端が0から1に切り替わっても、反対側の端は同じ瞬間には変わりません。変化は波として配線を伝わっていきます。その速さは光の速さの何割にもなります。速いのですが、一瞬ではありません。
+              配線の片方の端が0から1に切り替わっても、反対側の端は同じ瞬間には変わりません。変化は波として配線を伝わっていきます。回路基板の上では、その速さは光の速さの何割にもなります。速いのですが、一瞬ではありません。チップの中の配線はずっと細いので、信号はもっとゆっくり進みます。
             </>
           }
         />
@@ -129,14 +131,17 @@ export default function SignalsLesson() {
         <T
           en={
             <>
-              A number travels on several wires at once, one per bit, and those wires rarely have the same length. Below,
-              a sender counts 0, 1, 2, 3 on two wires. The 2s bit takes a long path and the 1s bit takes a short one.
+              A number travels on several wires at once, one per bit, and those wires rarely have the same length. With
+              two wires you can send four numbers. 0 is 00, 1 is 01, 2 is 10, and 3 is 11. The left digit counts 2s and
+              the right digit counts 1s, so 11 means 2 + 1. <a href="#adder">Lesson 5</a> explains this way of writing
+              numbers, called binary. Below, a sender counts 0, 1, 2, 3 on two wires. The 2s bit takes a long path and
+              the 1s bit takes a short one. The times are in <Term def={GLOSSARY.nanosecond}>nanoseconds</Term> (ns).
               First, watch what happens if the receiver reads the wires the moment either one changes.
             </>
           }
           ja={
             <>
-              数は、ビットごとに1本ずつ、何本かの配線で同時に送られます。その配線の長さがそろうことはめったにありません。下の図では、送信側が2本の配線で0、1、2、3と数えます。2の位のビットは長い経路を、1の位のビットは短い経路を通ります。まずは、どちらかの配線が変わった瞬間に受信側が読み取ると、どうなるかを見てみましょう。
+              数は、ビットごとに1本ずつ、何本かの配線で同時に送られます。その配線の長さがそろうことはめったにありません。2本の配線で、4つの数を送れます。0は00、1は01、2は10、3は11です。左の桁は2の位、右の桁は1の位を表すので、11は2 + 1です。この数の書き方（2進数）は、<a href="#adder">レッスン5</a>でくわしく学びます。下の図では、送信側が2本の配線で0、1、2、3と数えます。2の位のビットは長い経路を、1の位のビットは短い経路を通ります。時間の単位は<Term def={GLOSSARY.nanosecond}>ナノ秒</Term>（ns）です。まずは、どちらかの配線が変わった瞬間に受信側が読み取ると、どうなるかを見てみましょう。
             </>
           }
         />
@@ -155,9 +160,9 @@ export default function SignalsLesson() {
           en={
             <>
               The fix is a <strong>clock</strong>, one signal that flips between 0 and 1 at a steady rate and reaches
-              every part of the chip. Each rise from 0 to 1 is a <strong>tick</strong>. The parts of the chip change their
-              outputs on one tick and read their inputs only on the next tick, so every signal gets a whole tick to arrive
-              and settle. A tick must last longer than a signal takes on the slowest path, so the slowest path sets how
+              every part of the chip. Each rise from 0 to 1 is a <strong>tick</strong>. On every tick, each part of the chip
+              reads its inputs and updates its output. The new outputs then have a whole tick, until the next one, to
+              travel and settle. A tick must last longer than a signal takes on the slowest path, so the slowest path sets how
               fast a chip can run.
             </>
           }
@@ -166,7 +171,7 @@ export default function SignalsLesson() {
               そこで使うのが<strong>クロック</strong>
               です。クロックは、一定のリズムで0と1を行き来する1本の信号で、チップのすみずみまで届きます。クロックが0から1に上がる瞬間を
               <strong>ティック</strong>
-              と呼びます。チップの各部分は、あるティックで出力を変え、入力は次のティックになってから読み取ります。こうすれば、どの信号にも、届いて落ち着くまでに丸1ティック分の時間があります。1ティックは、いちばん遅い経路を信号が通る時間より長くなければなりません。そのため、いちばん遅い経路がチップの速さの上限を決めます。
+              と呼びます。ティックのたびに、チップの各部分は入力を読み取って、出力を更新します。新しい出力が伝わって落ち着くまでに、次のティックまで丸1ティック分の時間があります。1ティックは、いちばん遅い経路を信号が通る時間より長くなければなりません。そのため、いちばん遅い経路がチップの速さの上限を決めます。
             </>
           }
         />
@@ -208,14 +213,14 @@ export default function SignalsLesson() {
           <T
             en={
               <>
-                At 3 GHz, one tick lasts a third of a <Term def={GLOSSARY.nanosecond}>nanosecond</Term>. In that time, light travels only about 10 cm, roughly
+                At 3 GHz, one tick lasts a third of a nanosecond. In that time, light travels only about 10 cm, roughly
                 the width of your hand. Electrical signals in a chip are slower than light, so designers keep the wires
                 on the slowest paths short.
               </>
             }
             ja={
               <>
-                3 GHzでは、1ティックは3分の1<Term def={GLOSSARY.nanosecond}>ナノ秒</Term>しかありません。その間に光が進むのはわずか約10 cm、手のひらの幅くらいです。チップの中の電気信号は光より遅いので、設計者は、いちばん遅い経路の配線をできるだけ短くします。
+                3 GHzでは、1ティックは3分の1ナノ秒しかありません。その間に光が進むのはわずか約10 cm、手のひらの幅くらいです。チップの中の電気信号は光より遅いので、設計者は、いちばん遅い経路の配線をできるだけ短くします。
               </>
             }
           />

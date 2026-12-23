@@ -35,12 +35,12 @@ const SAYS: Record<Op, (a: number) => Bi> = {
     ja: `アドレス${a}へジャンプします。PCに${a}を入れるので、次の命令はアドレス${a}から取ってきます。`,
   }),
   JZ: (a) => ({
-    en: `If the last result was zero, jump to address ${a}. Otherwise go on to the next instruction.`,
-    ja: `直前の結果が0なら、アドレス${a}へジャンプします。0でなければ、そのまま次の命令へ進みます。`,
+    en: `If the last ALU result was zero, jump to address ${a}. Otherwise go on to the next instruction.`,
+    ja: `直前のALUの結果が0なら、アドレス${a}へジャンプします。0でなければ、そのまま次の命令へ進みます。`,
   }),
   JNZ: (a) => ({
-    en: `If the last result was NOT zero, jump to address ${a}. Otherwise go on to the next instruction.`,
-    ja: `直前の結果が0で「なければ」、アドレス${a}へジャンプします。0なら、そのまま次の命令へ進みます。`,
+    en: `If the last ALU result was NOT zero, jump to address ${a}. Otherwise go on to the next instruction.`,
+    ja: `直前のALUの結果が0で「なければ」、アドレス${a}へジャンプします。0なら、そのまま次の命令へ進みます。`,
   }),
   HALT: () => ({
     en: "Stop. The program is finished. The CPU ignores the operand bits.",
@@ -149,8 +149,8 @@ export default function CpuCycleLesson() {
         </li>
         <li>
           <T
-            en={<><b>Control unit</b>: decodes the instruction and tells every other part what to do. It is not a register. It is mostly gates, plus a small counter that remembers which step of the cycle it is on.</>}
-            ja={<><b>制御装置</b>：命令をデコードして、ほかのすべての部品に何をするかを指示します。レジスタではありません。ほとんどがゲートでできていて、いまサイクルのどの段階かを覚えておく小さなカウンタが加わっています。</>}
+            en={<><b>Control unit</b>: decodes the instruction and tells every other part what to do. It is not a register. It is mostly gates, plus a small counter that remembers which step of fetch, decode, execute it is on.</>}
+            ja={<><b>制御装置</b>：命令をデコードして、ほかのすべての部品に何をするかを指示します。レジスタではありません。ほとんどがゲートでできていて、いまフェッチ・デコード・実行のどの段階かを覚えておく小さなカウンタが加わっています。</>}
           />
         </li>
         <li>
@@ -170,8 +170,8 @@ export default function CpuCycleLesson() {
         </li>
         <li>
           <T
-            en={<><b>ALU (arithmetic logic unit)</b>: does the math. It is not a register. It is built from gates and adders like the one you made, so it stores nothing and works out an answer from whatever is on its inputs right now.</>}
-            ja={<><b>ALU（算術論理演算装置）</b>：計算をする部分です。レジスタではありません。ゲートと、あなたが作ったような加算器でできているので、何も記憶せず、いま入力に来ている値から答えを出します。</>}
+            en={<><b>ALU (arithmetic logic unit)</b>: does the math. It is not a register. It is built from gates and adders like the one in lesson 5, so it stores nothing and works out an answer from whatever is on its inputs right now.</>}
+            ja={<><b>ALU（算術論理演算装置）</b>：計算をする部分です。レジスタではありません。ゲートと、レッスン5で見たような加算器でできているので、何も記憶せず、いま入力に来ている値から答えを出します。</>}
           />
         </li>
         <li>
@@ -253,24 +253,25 @@ export default function CpuCycleLesson() {
             en={
               <>
                 Instructions and data sit side by side in the same RAM, and the CPU can't tell them apart. The byte{" "}
-                <code>0000 0111</code> is the number 7 only because the PC never points at it. This design is called
+                <code>0010 1111</code> is the instruction ADD 15 when the PC points at it. When an instruction reads it
+                as data, the same byte is the number 47. This design is called
                 the <b>von Neumann architecture</b>, and almost every computer since the 1940s uses it.
               </>
             }
             ja={
               <>
-                命令とデータは同じRAMに並んで入っていて、CPUには両者の区別がつきません。<code>0000 0111</code>というバイトが数の7として扱われるのは、PCがそこを一度も指さないからにすぎません。このしくみは<b>フォン・ノイマン型アーキテクチャ</b>と呼ばれ、1940年代から今まで、ほとんどすべてのコンピュータがこの形をとっています。
+                命令とデータは同じRAMに並んで入っていて、CPUには両者の区別がつきません。<code>0010 1111</code>というバイトは、PCがそこを指せば、命令のADD 15になります。ほかの命令がデータとして読めば、同じバイトが数の47になります。このしくみは<b>フォン・ノイマン型アーキテクチャ</b>と呼ばれ、1940年代から今まで、ほとんどすべてのコンピュータがこの形をとっています。
               </>
             }
           />
         </p>
       </Callout>
-      <Callout kind="analogy">
+      <Callout kind="fact">
         <p>
           <T
             en={
               <>
-                Our toy CPU needs 5 to 8 steps per instruction. A real core ticks billions of times per second and can
+                Our toy CPU needs 5 to 8 clock ticks per instruction. A real core ticks billions of times per second and can
                 finish several instructions on each tick. It does this in two ways. First, it overlaps the steps of
                 different instructions. This is called <b>pipelining</b>, and it is the topic of the next lesson.
                 Second, it runs several pipelines side by side, so more than one instruction can finish on the same
@@ -279,7 +280,7 @@ export default function CpuCycleLesson() {
             }
             ja={
               <>
-                このおもちゃのCPUは、1つの命令に5〜8ステップかかります。本物のコアは1秒間に何十億回もティックし、1回のティックでいくつもの命令を完了させることができます。そのための工夫は2つあります。まず、別々の命令のステップを重ねて同時に進めます。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
+                このおもちゃのCPUは、1つの命令に5〜8ティックかかります。本物のコアは1秒間に何十億回もティックし、1回のティックでいくつもの命令を完了させることができます。そのための工夫は2つあります。まず、別々の命令のステップを重ねて同時に進めます。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
               </>
             }
           />

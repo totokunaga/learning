@@ -69,14 +69,16 @@ export default function SiliconLesson() {
         <T
           en={
             <>
-              Heat matters too. Heat gives some electrons enough energy to break free of the bonds that hold atoms
-              together, and a free electron can carry current even when the switch is OFF. The <strong>band gap</strong> is the energy an
-              electron needs to break free. A material with a small band gap leaks current when it gets hot.
+              Heat matters too. In a crystal like silicon, neighboring atoms hold on to each other by sharing
+              electrons, and each of these links is called a bond. Heat gives some electrons enough energy to break
+              free of their bonds, and a free electron can carry current even when the switch is OFF. The{" "}
+              <strong>band gap</strong> is the energy an electron needs to break free. A material with a small band gap
+              leaks current when it gets hot.
             </>
           }
           ja={
             <>
-              熱も関係します。熱をもらった電子の一部は、原子どうしをつなぐ結合から抜け出して自由になります。自由になった電子は、スイッチがOFFでも電流を運んでしまいます。電子が結合から抜け出すのに必要なエネルギーを
+              熱も関係します。シリコンのような結晶では、隣り合う原子どうしが電子を分け合ってつながっています。このつながりを結合と呼びます。熱をもらった電子の一部は、結合から抜け出して自由になります。自由になった電子は、スイッチがOFFでも電流を運んでしまいます。電子が結合から抜け出すのに必要なエネルギーを
               <strong>バンドギャップ</strong>
               と呼びます。バンドギャップが小さい材料は、熱くなると電流が漏れます。
             </>
@@ -86,8 +88,8 @@ export default function SiliconLesson() {
       <Stage
         title={{ en: "Which material makes a good switch?", ja: "スイッチに向いている材料はどれ？" }}
         hint={{
-          en: "Pick a material and flip the switch. Then drag the temperature slider to the right. A busy CPU can reach about 100 °C.",
-          ja: "材料を選んでスイッチを切り替えてから、温度のスライダーを右へ動かしてみましょう。フル稼働しているCPUは、約100 °Cになることがあります。",
+          en: "The switch stands for the control that tries to turn the material on and off. A good material carries current when the switch is ON and stops it when it is OFF. Pick a material and flip the switch. Then drag the temperature slider to the right. A busy CPU can reach about 100 °C.",
+          ja: "スイッチは、材料に電流を流すか止めるかを切り替えるしくみを表しています。よい材料は、スイッチがONなら電流を通し、OFFなら止めます。材料を選んでスイッチを切り替えてから、温度のスライダーを右へ動かしてみましょう。フル稼働しているCPUは、約100 °Cになることがあります。",
         }}
       >
         <MaterialPicker />
@@ -450,13 +452,14 @@ export default function SiliconLesson() {
           en={
             <>
               The smallest parts printed on a modern chip are only a few nanometers wide. A nanometer is a billionth of
-              a meter, and a few nanometers is only a couple dozen silicon atoms across. That is hard to picture, so
-              zoom in and compare.
+              a meter, and a few nanometers is only a couple dozen silicon atoms across. Chip names like "3 nm" are
+              labels for a generation of chips, not the size of any part. Sizes this small are hard to picture, so zoom
+              in and compare.
             </>
           }
           ja={
             <>
-              最新のチップに焼き付けられたいちばん小さな部分は、幅がわずか数ナノメートル（nm）です。1ナノメートルは10億分の1メートルで、数ナノメートルはシリコン原子が二十数個並んだほどの幅しかありません。想像しにくいので、拡大して比べてみましょう。
+              最新のチップに焼き付けられたいちばん小さな部分は、幅がわずか数ナノメートル（nm）です。1ナノメートルは10億分の1メートルで、数ナノメートルはシリコン原子が二十数個並んだほどの幅しかありません。なお、「3 nm」のようなチップの呼び名は世代を表すラベルで、どこかの部分の大きさではありません。これほど小さいと想像しにくいので、拡大して比べてみましょう。
             </>
           }
         />

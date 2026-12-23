@@ -20,7 +20,7 @@ const TOGGLE_BOTTOM = 56;
 const LOOP_TOP = 72;
 const MUX_TOP = 84;
 const MUX_BOTTOM = 110;
-const LOAD_Y = (MUX_TOP + MUX_BOTTOM) / 2;
+const WRITE_Y = (MUX_TOP + MUX_BOTTOM) / 2;
 const FF_TOP = 124;
 const FF_BOTTOM = 172;
 const Q_Y = (FF_TOP + FF_BOTTOM) / 2;
@@ -30,11 +30,11 @@ const LOOP_DX = 28;
 const TRAVEL = 0.5;
 
 const HOP = 5;
-/** The LOAD line hops over each keep loop, since the two wires cross without connecting. */
-const LOAD_LINE =
-  `M62 ${LOAD_Y}` +
+/** The WRITE line hops over each keep loop, since the two wires cross without connecting. */
+const WRITE_LINE =
+  `M62 ${WRITE_Y}` +
   COLUMNS.slice(0, -1)
-    .map((x) => ` H${x + LOOP_DX - HOP} A${HOP} ${HOP} 0 0 1 ${x + LOOP_DX + HOP} ${LOAD_Y}`)
+    .map((x) => ` H${x + LOOP_DX - HOP} A${HOP} ${HOP} 0 0 1 ${x + LOOP_DX + HOP} ${WRITE_Y}`)
     .join("") +
   ` H${LAST - 16}`;
 const CLK_LINE = `M40 ${CLK_Y} H${LAST}` + COLUMNS.map((x) => ` M${x} ${FF_BOTTOM} V${CLK_Y}`).join("");
@@ -102,7 +102,7 @@ function InputToggle({ x, place, on, onToggle }: { x: number; place: number; on:
   );
 }
 
-function Selector({ x, load, on }: { x: number; load: boolean; on: boolean }) {
+function Selector({ x, write, on }: { x: number; write: boolean; on: boolean }) {
   return (
     <g>
       <path
@@ -123,7 +123,7 @@ function Selector({ x, load, on }: { x: number; load: boolean; on: boolean }) {
           strokeWidth={3}
           strokeLinecap="round"
           initial={false}
-          animate={{ x1: load ? x - IN_DX : x + IN_DX }}
+          animate={{ x1: write ? x - IN_DX : x + IN_DX }}
           transition={{ type: "spring", stiffness: 400, damping: 26 }}
         />
       </g>
@@ -131,35 +131,35 @@ function Selector({ x, load, on }: { x: number; load: boolean; on: boolean }) {
   );
 }
 
-/** LOAD at the last tick, or null once an input or LOAD has changed since then. */
+/** WRITE at the last tick, or null once an input or WRITE has changed since then. */
 type LastTick = boolean | null;
 
-function status(load: boolean, data: readonly boolean[], stored: readonly boolean[], last: LastTick): Bi {
+function status(write: boolean, data: readonly boolean[], stored: readonly boolean[], last: LastTick): Bi {
   const input = fromBits(data);
   const held = fromBits(stored);
   if (last === true)
     return {
-      en: `The clock ticked with LOAD = 1. All 8 flip-flops stored their input bit at the same instant, so the register now holds ${held}.`,
-      ja: `LOAD = 1 でクロックがティックしました。8個のフリップフロップが同じ瞬間にそれぞれの入力ビットを記憶したので、レジスタはいま${held}を持っています。`,
+      en: `The clock ticked with WRITE = 1. All 8 flip-flops stored their input bit at the same instant, so the register now holds ${held}.`,
+      ja: `WRITE = 1 でクロックがティックしました。8個のフリップフロップが同じ瞬間にそれぞれの入力ビットを記憶したので、レジスタはいま${held}を持っています。`,
     };
   if (last === false)
     return input === held
       ? {
-          en: `The clock ticked with LOAD = 0. Each flip-flop took its own Q back, so the register still holds ${held}.`,
-          ja: `LOAD = 0 でクロックがティックしました。どのフリップフロップも自分のQを取り込み直したので、レジスタは${held}のままです。`,
+          en: `The clock ticked with WRITE = 0. Each flip-flop took its own Q back, so the register still holds ${held}.`,
+          ja: `WRITE = 0 でクロックがティックしました。どのフリップフロップも自分のQを取り込み直したので、レジスタは${held}のままです。`,
         }
       : {
-          en: `The clock ticked with LOAD = 0. Each flip-flop took its own Q back, so the register still holds ${held}, even though the inputs say ${input}.`,
-          ja: `LOAD = 0 でクロックがティックしました。どのフリップフロップも自分のQを取り込み直したので、入力が${input}でも、レジスタは${held}のままです。`,
+          en: `The clock ticked with WRITE = 0. Each flip-flop took its own Q back, so the register still holds ${held}, even though the inputs say ${input}.`,
+          ja: `WRITE = 0 でクロックがティックしました。どのフリップフロップも自分のQを取り込み直したので、入力が${input}でも、レジスタは${held}のままです。`,
         };
-  if (load)
+  if (write)
     return {
-      en: `LOAD = 1, so every selector passes its input bit. At the next tick, the register will store ${input}.`,
-      ja: `LOAD = 1 なので、どのセレクタも入力ビットを通します。次のティックで、レジスタは${input}を記憶します。`,
+      en: `WRITE = 1, so every selector passes its input bit. At the next tick, the register will store ${input}.`,
+      ja: `WRITE = 1 なので、どのセレクタも入力ビットを通します。次のティックで、レジスタは${input}を記憶します。`,
     };
   return {
-    en: `LOAD = 0, so every selector passes the flip-flop's own Q back. At the next tick, the register will keep ${held}.`,
-    ja: `LOAD = 0 なので、どのセレクタもフリップフロップ自身のQを戻します。次のティックでも、レジスタは${held}のままです。`,
+    en: `WRITE = 0, so every selector passes the flip-flop's own Q back. At the next tick, the register will keep ${held}.`,
+    ja: `WRITE = 0 なので、どのセレクタもフリップフロップ自身のQを戻します。次のティックでも、レジスタは${held}のままです。`,
   };
 }
 
@@ -167,27 +167,27 @@ export function Register() {
   const t = useT();
   const [data, setData] = useState(START);
   const [stored, setStored] = useState(START);
-  const [load, setLoad] = useState(true);
+  const [write, setWrite] = useState(true);
   const [ticks, setTicks] = useState(0);
   const [last, setLast] = useState<LastTick>(null);
 
   const tick = () => {
-    setStored(registerEdge(stored, data, load));
+    setStored(registerEdge(stored, data, write));
     setTicks(ticks + 1);
-    setLast(load);
+    setLast(write);
   };
   const flip = (i: number) => {
     setData(data.map((d, j) => (j === i ? !d : d)));
     setLast(null);
   };
-  const ffInput = (i: number) => (load ? data[i]! : stored[i]!);
+  const ffInput = (i: number) => (write ? data[i]! : stored[i]!);
 
   return (
     <Stage
       title={{ en: "A register: 8 flip-flops on one clock", ja: "レジスタ：1本のクロックを共有する8個のフリップフロップ" }}
       hint={{
-        en: "Flip some input bits and tick the clock. Then switch LOAD to 0, flip the inputs again, and tick once more. The register keeps its value.",
-        ja: "入力のビットをいくつか切り替えて、クロックを1ティック進めましょう。次にLOADを0にしてから入力を変え、もう一度ティックすると、レジスタは値を保ちます。",
+        en: "Flip some input bits and tick the clock. Then switch WRITE to 0, flip the inputs again, and tick once more. The register keeps its value.",
+        ja: "入力のビットをいくつか切り替えて、クロックを1ティック進めましょう。次にWRITEを0にしてから入力を変え、もう一度ティックすると、レジスタは値を保ちます。",
       }}
     >
       <svg viewBox="0 0 600 206" width={600} role="group" aria-label={t({ en: `Register holding ${fromBits(stored)}`, ja: `${fromBits(stored)}を持っているレジスタ` })}>
@@ -197,8 +197,8 @@ export function Register() {
         <text x={4} y={86} fontSize={14} fontWeight={700} style={{ fill: "var(--muted)" }}>
           {t({ en: "selectors", ja: "セレクタ" })}
         </text>
-        <text x={4} y={LOAD_Y + 4} fontSize={14} fontWeight={800} style={{ fill: load ? "var(--accent)" : "var(--muted)", fontFamily: "var(--mono)" }}>
-          LOAD
+        <text x={4} y={WRITE_Y + 4} fontSize={14} fontWeight={800} style={{ fill: write ? "var(--accent)" : "var(--muted)", fontFamily: "var(--mono)" }}>
+          WRITE
         </text>
         {t({ en: ["flip-flops"], ja: ["フリップ", "フロップ"] }).map((line, k, all) => (
           <text key={k} x={4} y={Q_Y + 5 + (k - (all.length - 1) / 2) * 16} fontSize={14} fontWeight={700} style={{ fill: "var(--muted)" }}>
@@ -210,7 +210,7 @@ export function Register() {
         </text>
 
         <Wire d={CLK_LINE} on={false} width={4} />
-        <Wire d={LOAD_LINE} on={load} width={4} />
+        <Wire d={WRITE_LINE} on={write} width={4} />
         {COLUMNS.map((x, i) => (
           <g key={i}>
             <Wire d={inWire(x)} on={data[i]!} width={4} />
@@ -237,7 +237,7 @@ export function Register() {
         {COLUMNS.map((x, i) => (
           <g key={i}>
             <InputToggle x={x} place={2 ** (BITS - 1 - i)} on={data[i]!} onToggle={() => flip(i)} />
-            <Selector x={x} load={load} on={ffInput(i)} />
+            <Selector x={x} write={write} on={ffInput(i)} />
             <rect
               x={x - 22}
               y={FF_TOP}
@@ -284,10 +284,10 @@ export function Register() {
       </div>
       <div className="controls">
         <BitSwitch
-          label="LOAD"
-          value={load}
+          label="WRITE"
+          value={write}
           onToggle={() => {
-            setLoad(!load);
+            setWrite(!write);
             setLast(null);
           }}
         />
@@ -296,7 +296,7 @@ export function Register() {
         </motion.button>
       </div>
       <p className="mem-status" aria-live="polite">
-        {t(status(load, data, stored, last))}
+        {t(status(write, data, stored, last))}
       </p>
     </Stage>
   );

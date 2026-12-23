@@ -82,7 +82,9 @@ export default function GatesLesson() {
               gates of the next logic gate. That wire must connect to either the power line, at 1 volt, or ground, at 0
               volts. Choosing between the two takes a second kind of transistor. Both kinds appeared in lesson 2. An{" "}
               <strong>nMOS</strong> transistor turns on when its gate is 1. A <strong>pMOS</strong> transistor is its
-              mirror image and turns on when its gate is 0.
+              mirror image and turns on when its gate is 0. Two nMOS on the same input would turn on and off together.
+              With one of each, every input turns on exactly one of the pair, so the output always connects to one
+              line.
             </>
           }
           ja={
@@ -91,7 +93,7 @@ export default function GatesLesson() {
               <strong>nMOS</strong>
               トランジスタは、ゲートが1のときにONになります。
               <strong>pMOS</strong>
-              トランジスタはその逆で、ゲートが0のときにONになります。
+              トランジスタはその逆で、ゲートが0のときにONになります。同じ入力にnMOSを2個つなぐと、2個は同時にONになり、同時にOFFになってしまいます。nMOSとpMOSを1個ずつ使えば、どんな入力でも、組のうちちょうど1個だけがONになります。だから出力は、いつもどちらか1本の線につながります。
             </>
           }
         />

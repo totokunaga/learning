@@ -120,7 +120,7 @@ export default function PipelineLesson() {
       <ul>
         <li>
           <T
-            en={<><b style={{ color: CPU_STAGES[0]!.color }}>Fetch</b>: get the instruction from memory.</>}
+            en={<><b style={{ color: CPU_STAGES[0]!.color }}>Fetch</b> (F): get the instruction from memory.</>}
             ja={<><b style={{ color: CPU_STAGES[0]!.color }}>フェッチ</b>（F）：メモリから命令を取ってきます。</>}
           />
         </li>
@@ -128,7 +128,7 @@ export default function PipelineLesson() {
           <T
             en={
               <>
-                <b style={{ color: CPU_STAGES[1]!.color }}>Decode</b>: work out what it means and read the registers it
+                <b style={{ color: CPU_STAGES[1]!.color }}>Decode</b> (D): work out what it means and read the registers it
                 needs.
               </>
             }
@@ -141,21 +141,21 @@ export default function PipelineLesson() {
         </li>
         <li>
           <T
-            en={<><b style={{ color: CPU_STAGES[2]!.color }}>Execute</b>: do the work in the ALU.</>}
+            en={<><b style={{ color: CPU_STAGES[2]!.color }}>Execute</b> (E): do the work in the ALU.</>}
             ja={<><b style={{ color: CPU_STAGES[2]!.color }}>実行</b>（E）：ALUで計算をします。</>}
           />
         </li>
         <li>
           <T
-            en={<><b style={{ color: CPU_STAGES[3]!.color }}>Write</b>: save the result into a register.</>}
+            en={<><b style={{ color: CPU_STAGES[3]!.color }}>Write</b> (W): save the result into a register.</>}
             ja={<><b style={{ color: CPU_STAGES[3]!.color }}>書き戻し</b>（W）：結果をレジスタに保存します。</>}
           />
         </li>
       </ul>
       <p>
         <T
-          en="Each stage has its own hardware, so up to four different instructions can be inside the pipeline at once, one per stage. In the grid below, each row is one instruction and each column is one clock cycle."
-          ja="ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。下の表では、各行が1つの命令、各列がクロックの1サイクルです。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write）の頭文字です。"
+          en="Each stage has its own hardware, so up to four different instructions can be inside the pipeline at once, one per stage. This CPU is a little bigger than the toy CPU. It has six registers, R1 to R6, instead of A and B. LOAD R1 ← a copies a number from memory into R1, and a, b, c, and d name numbers in memory. ADD and SUB name all three registers they use, so ADD R5 ← R1+R2 puts R1 + R2 into R5. In the grid below, each row is one instruction and each column is one clock cycle."
+          ja="ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。このCPUは、おもちゃのCPUより少し大きなものです。レジスタはAとBの2個ではなく、R1〜R6の6個あります。LOAD R1 ← a は、メモリにある数をR1にコピーします。a、b、c、dは、メモリの中の数の名前です。ADDとSUBは、使う3つのレジスタをすべて指定します。たとえば ADD R5 ← R1+R2 は、R1 + R2 の答えをR5に入れます。下の表では、各行が1つの命令、各列がクロックの1サイクルです。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write）の頭文字です。"
         />
       </p>
 
@@ -172,13 +172,13 @@ export default function PipelineLesson() {
               A pipeline stays full only while every instruction gets its inputs in time. If an instruction needs a
               result that an earlier one hasn't written yet, it has to wait. Anything that blocks the flow of a pipeline
               like this is called a <b>hazard</b>. Try <b>Data hazard</b> above. Each ⏸ cell is an instruction waiting
-              for a result. The empty slot that moves down the pipeline ahead of it is called a <b>bubble</b>, or a{" "}
-              <b>stall</b>.
+              for a result. Waiting like this is called a <b>stall</b>. The stall leaves an empty slot that moves
+              down the pipeline ahead of the waiting instruction. That empty slot is called a <b>bubble</b>.
             </>
           }
           ja={
             <>
-              パイプラインがいっぱいのまま進めるのは、どの命令も、使う値が間に合っているときだけです。前の命令がまだ書き込んでいない結果を必要とする命令は、待つしかありません。このように、パイプラインの流れをじゃまするものを<b>ハザード</b>と呼びます。上の<b>データハザード</b>を試してみましょう。⏸のマスは、結果を待っている命令です。このとき、待っている命令より先のステージには空きの枠ができて、パイプラインを流れていきます。この空きの枠を<b>バブル</b>、または<b>ストール</b>と呼びます。
+              パイプラインがいっぱいのまま進めるのは、どの命令も、使う値が間に合っているときだけです。前の命令がまだ書き込んでいない結果を必要とする命令は、待つしかありません。このように、パイプラインの流れをじゃまするものを<b>ハザード</b>と呼びます。上の<b>データハザード</b>を試してみましょう。⏸のマスは、結果を待っている命令です。このように待つことを<b>ストール</b>と呼びます。ストールすると、待っている命令より先のステージに空きの枠ができて、パイプラインを流れていきます。この空きの枠を<b>バブル</b>と呼びます。
             </>
           }
         />
@@ -187,13 +187,13 @@ export default function PipelineLesson() {
         <T
           en={
             <>
-              Jumps stall the pipeline too. Until a jump has executed, the CPU doesn't know which instruction comes
+              Jumps stall the pipeline too. Another name for a jump is a <b>branch</b>. Until a jump has executed, the CPU doesn't know which instruction comes
               next, so it can't fetch anything. Try <b>Jump</b> and watch the Fetch stage sit empty.
             </>
           }
           ja={
             <>
-              ジャンプもパイプラインを止めます。ジャンプ命令の実行が終わるまで、CPUは次にどの命令が来るのかわからないので、何もフェッチできません。<b>ジャンプ</b>を選んで、フェッチのステージが空のままになるところを見てみましょう。
+              ジャンプもパイプラインを止めます。ジャンプは<b>分岐</b>とも呼ばれます。ジャンプ命令の実行が終わるまで、CPUは次にどの命令が来るのかわからないので、何もフェッチできません。<b>ジャンプ</b>を選んで、フェッチのステージが空のままになるところを見てみましょう。
             </>
           }
         />

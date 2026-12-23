@@ -104,7 +104,7 @@ function mux(sel: boolean, ifOne: boolean, ifZero: boolean): boolean {
   return GATES.OR.fn(GATES.AND.fn(sel, ifOne), GATES.AND.fn(GATES.NOT.fn(sel, false), ifZero));
 }
 
-/** What a register holds after one rising edge. Each flip-flop takes D = LOAD ? input : Q. */
-export function registerEdge(q: readonly boolean[], inputs: readonly boolean[], load: boolean): boolean[] {
-  return q.map((bit, i) => mux(load, inputs[i]!, bit));
+/** What a register holds after one rising edge. Each flip-flop takes D = WRITE ? input : Q. */
+export function registerEdge(q: readonly boolean[], inputs: readonly boolean[], write: boolean): boolean[] {
+  return q.map((bit, i) => mux(write, inputs[i]!, bit));
 }

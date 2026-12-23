@@ -114,8 +114,8 @@ export const LEVELS: readonly Level[] = [
       ja: "2個のnMOSを、出力からグラウンドまで直列につなぎます。こうすると、出力がグラウンドにつながるのは両方ONのときだけです。2個のpMOSは、どちらも電源線と出力の間に並列につなぎます。こうすると、どちらか1個がONなら出力は電源線につながります。",
     },
     done: {
-      en: "NAND is now a part too. From here on, you build with gates instead of single transistors.",
-      ja: "NANDも部品になりました。ここからは、トランジスタ1個ずつではなく、ゲートを組み合わせて作ります。",
+      en: "NAND is now a part too. AND, OR, and XOR join the parts box as well. Each of them can be built from NANDs, so you can skip wiring them. From here on, you build with gates instead of single transistors.",
+      ja: "NANDも部品になりました。AND、OR、XORも部品箱に加わります。どれもNANDだけで作れるので、ここでは配線を省きます。ここからは、トランジスタ1個ずつではなく、ゲートを組み合わせて作ります。",
     },
     palette: ["pmos", "nmos", "NOT"],
     unlocks: "NAND",
@@ -307,16 +307,16 @@ export const LEVELS: readonly Level[] = [
     name: { en: "Register", ja: "レジスタ" },
     title: { en: "A 4-bit register", ja: "4ビットのレジスタ" },
     goal: {
-      en: "Build a register that stores 4 bits. At each rising edge of CLK, every Q takes its D at the same instant. Real registers hold 8, 32, or 64 bits, but 4 fit on this board. This one also leaves out the LOAD selectors from the memory lesson, so it stores at every rising edge.",
-      ja: "4ビットを記憶するレジスタを作りましょう。CLKが立ち上がるたびに、すべてのQが同じ瞬間にそれぞれのDを受け取ります。本物のレジスタは8、32、64ビットなどですが、このボードには4ビットぶんが収まります。また、メモリのレッスンにあったLOADのセレクタも省いているので、立ち上がりのたびに記憶します。",
+      en: "Build a register that stores 4 bits. At each rising edge of CLK, every Q takes its D at the same instant. Real registers hold 8, 32, or 64 bits, but 4 fit on this board. This one also leaves out the WRITE selectors from the memory lesson, so it stores at every rising edge.",
+      ja: "4ビットを記憶するレジスタを作りましょう。CLKが立ち上がるたびに、すべてのQが同じ瞬間にそれぞれのDを受け取ります。本物のレジスタは8、32、64ビットなどですが、このボードには4ビットぶんが収まります。また、メモリのレッスンにあったWRITEのセレクタも省いているので、立ち上がりのたびに記憶します。",
     },
     hint: {
       en: "Use one flip-flop per bit. Wire each D input to a flip-flop's D, and that flip-flop's Q to the matching Q output. Then wire the one CLK to all four flip-flops.",
       ja: "1ビットにつきフリップフロップを1個使います。各D入力をフリップフロップのDに、そのフリップフロップのQを対応するQ出力につなぎます。最後に、1本のCLKを4個すべてのフリップフロップにつなぎます。",
     },
     done: {
-      en: "You built a register from two kinds of transistor. The registers A, B, PC, and IR in the fetch, decode, execute lesson work this way, with a LOAD selector on each bit.",
-      ja: "2種類のトランジスタから、レジスタを作り上げました。「フェッチ、デコード、実行」のレッスンに出てくるレジスタA、B、PC、IRも、各ビットにLOADのセレクタがついているほかは、同じしくみです。",
+      en: "You built a register from two kinds of transistor. The registers A, B, PC, and IR in the fetch, decode, execute lesson work this way, with a WRITE selector on each bit.",
+      ja: "2種類のトランジスタから、レジスタを作り上げました。「フェッチ、デコード、実行」のレッスンに出てくるレジスタA、B、PC、IRも、各ビットにWRITEのセレクタがついているほかは、同じしくみです。",
     },
     palette: ["FLIPFLOP", "DLATCH", "NOT"],
     rails: false,

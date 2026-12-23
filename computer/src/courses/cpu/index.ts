@@ -22,10 +22,10 @@ export const lessons = [
         ja: "純粋なシリコンに、ごく少量のリンやホウ素を加えるのはなぜでしょう？",
       },
       choices: [
-        { en: "To make the chip shinier", ja: "チップをピカピカにするため" },
+        { en: "To turn silicon into an insulator between the wires", ja: "シリコンを配線の間の絶縁体にするため" },
         { en: "To control how easily electricity flows through it", ja: "電気の通しやすさを調整するため" },
         { en: "To make the wafer stronger", ja: "ウェハを丈夫にするため" },
-        { en: "To cool the chip down", ja: "チップを冷やすため" },
+        { en: "To grow the oxide layer on its surface", ja: "表面に酸化膜を育てるため" },
       ],
       answer: 1,
       explanation: {
@@ -42,19 +42,19 @@ export const lessons = [
     Body: TransistorLesson,
     quiz: {
       question: {
-        en: "In a MOSFET, what turns the switch ON?",
-        ja: "MOSFETのスイッチをONにするのは何でしょう？",
+        en: "In an nMOS transistor, what turns the switch ON?",
+        ja: "nMOSトランジスタのスイッチをONにするのは何でしょう？",
       },
       choices: [
-        { en: "Heating the transistor", ja: "トランジスタを温めること" },
-        { en: "Putting a voltage on the gate", ja: "ゲートに電圧をかけること" },
-        { en: "Shining light on it", ja: "光を当てること" },
-        { en: "Spinning the electrons", ja: "電子を回転させること" },
+        { en: "Pushing current through the oxide into the silicon", ja: "酸化膜を通してシリコンへ電流を流しこむこと" },
+        { en: "Putting a positive voltage on the gate", ja: "ゲートにプラスの電圧をかけること" },
+        { en: "Putting a voltage on the drain", ja: "ドレインに電圧をかけること" },
+        { en: "Connecting the source to ground", ja: "ソースをグラウンドにつなぐこと" },
       ],
       answer: 1,
       explanation: {
-        en: "A voltage on the gate pulls electrons into a thin channel that connects the source and the drain, so current can flow. Remove the voltage and the channel disappears, so the current stops.",
-        ja: "ゲートに電圧をかけると電子が引き寄せられ、ソースとドレインをつなぐ薄いチャネルができて電流が流れます。電圧をなくすとチャネルが消え、電流は止まります。",
+        en: "A positive voltage on the gate pulls electrons into a thin channel that connects the source and the drain, so current can flow. No current crosses the oxide. Remove the voltage and the channel disappears, so the current stops.",
+        ja: "ゲートにプラスの電圧をかけると電子が引き寄せられ、ソースとドレインをつなぐ薄いチャネルができて電流が流れます。酸化膜を通り抜ける電流はありません。電圧をなくすとチャネルが消え、電流は止まります。",
       },
     },
   },
@@ -113,7 +113,7 @@ export const lessons = [
     icon: "➕",
     Body: AdderLesson,
     quiz: {
-      question: { en: "How do you write 1 + 1 in binary?", ja: "1 + 1 の答えを2進数で書くと、どうなるでしょう？" },
+      question: { en: "In binary, what is 1 + 1?", ja: "1 + 1 の答えを2進数で書くと、どうなるでしょう？" },
       choices: [
         { en: "2", ja: "2" },
         { en: "11", ja: "11" },
@@ -221,8 +221,8 @@ export const lessons = [
       ],
       answer: 1,
       explanation: {
-        en: "The OS gives each program a short time slice. At each context switch it saves one program's registers and loads the next program's registers. Only one program runs at any instant, but the turns are so short that they all seem to run at once.",
-        ja: "OSは各プログラムに短いタイムスライスを割り当てます。コンテキストスイッチのたびに、今のプログラムのレジスタを保存し、次のプログラムのレジスタを読み込みます。どの瞬間にも動いているのは1つだけですが、持ち時間がとても短いので、すべてが同時に動いているように見えます。",
+        en: "The OS gives each program a short time slice. At each context switch it saves one program's registers and loads the next program's registers. On a simple core, only one program runs at any instant, but the turns are so short that they all seem to run at once.",
+        ja: "OSは各プログラムに短いタイムスライスを割り当てます。コンテキストスイッチのたびに、今のプログラムのレジスタを保存し、次のプログラムのレジスタを読み込みます。単純なコアでは、どの瞬間にも動いているのは1つだけです。でも持ち時間がとても短いので、すべてが同時に動いているように見えます。",
       },
     },
   },

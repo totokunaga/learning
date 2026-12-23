@@ -139,17 +139,17 @@ export default function TransistorLesson() {
               This transistor's channel is made of electrons, which carry a negative charge, so this kind is called an{" "}
               <strong>nMOS</strong> transistor, with n for negative. Its mirror image is the <strong>pMOS</strong>{" "}
               transistor. A pMOS swaps the two kinds of silicon. Its source and drain are p-type islands in n-type
-              silicon, and its channel is made of holes. In a chip, it also works the opposite way. A pMOS turns on when
-              its gate is at 0 volts and turns off at 1 volt. Lesson 4 shows why a chip needs both.
+              silicon, and its channel is made of holes. It also switches the opposite way. A pMOS turns on when its
+              gate is at 0 volts and turns off at 1 volt. Lesson 4 shows why a chip needs both.
             </>
           }
           ja={
             <>
               このトランジスタのチャネルは、マイナスの電荷をもつ電子でできています。そのため、この種類を
               <strong>nMOS</strong>
-              トランジスタと呼びます。nはnegative（マイナス）のnです。その鏡写しが
+              トランジスタと呼びます。nはnegative（マイナス）のnです。これと性質が逆のトランジスタが
               <strong>pMOS</strong>
-              トランジスタです。pMOSでは2種類のシリコンが入れかわっています。ソースとドレインはn型シリコンの中にあるp型の島で、チャネルは正孔でできています。チップの中では、動きも逆になります。pMOSはゲートが0ボルトのときにONになり、1ボルトのときにOFFになります。チップに両方が必要なわけは、レッスン4で見ていきます。
+              です。pMOSでは2種類のシリコンが入れかわっています。ソースとドレインはn型シリコンの中にあるp型の島で、チャネルは正孔でできています。スイッチの入り方も逆です。pMOSはゲートが0ボルトのときにONになり、1ボルトのときにOFFになります。チップに両方が必要なわけは、レッスン4で見ていきます。
             </>
           }
         />
@@ -228,7 +228,7 @@ export default function TransistorLesson() {
               The oxide stops current from passing through the gate into the silicon. The gate and the silicon under it
               act as a <strong>capacitor</strong>, two conductors with an insulator between them. Connect the wire to the
               power line and electrons flow off the gate until the gate reaches 1 volt. Then the current stops, and the gate
-              stays charged. Connect the wire to ground and electrons flow back until the gate is at 0 volts. A transistor
+              stays charged. Connect the wire to ground and electrons flow back until the gate is at 0 volts. The gate
               needs a short burst of current each time it flips and almost none while it holds still.
             </>
           }
@@ -236,7 +236,7 @@ export default function TransistorLesson() {
             <>
               酸化膜があるので、電流はゲートを通り抜けてシリコンへ流れることはできません。ゲートとその下のシリコンは、2つの導体の間に絶縁体をはさんだ
               <strong>コンデンサ</strong>
-              として働きます。配線を電源線につなぐと、ゲートが1ボルトになるまで電子がゲートから流れ出ます。そこで電流は止まり、ゲートは充電されたままになります。配線をグラウンドにつなぐと、ゲートが0ボルトになるまで電子が戻ってきます。トランジスタが電流を使うのは切りかわる瞬間だけで、じっとしている間はほとんど使いません。
+              として働きます。配線を電源線につなぐと、ゲートが1ボルトになるまで電子がゲートから流れ出ます。そこで電流は止まり、ゲートは充電されたままになります。配線をグラウンドにつなぐと、ゲートが0ボルトになるまで電子が戻ってきます。ゲートが電流を使うのは切りかわる瞬間だけで、じっとしている間はほとんど使いません。
             </>
           }
         />
@@ -260,12 +260,14 @@ export default function TransistorLesson() {
             <>
               Engineers don't draw atoms every time. They draw a symbol instead. Once they know how the transistor
               behaves, they treat it as a plain switch that the gate opens and closes. Each view below hides more
-              detail, but the behavior stays the same. A 1 on the gate lets current through, and a 0 blocks it.
+              detail, but the behavior stays the same. Engineers write 1 for a gate near the power line's voltage and 0
+              for a gate near 0 volts, and the next lesson explains why. On the nMOS below, a 1 on the gate lets current
+              through, and a 0 blocks it.
             </>
           }
           ja={
             <>
-              エンジニアは毎回原子を描いたりはしません。代わりに記号を描きます。そしてトランジスタのふるまいがわかったら、トランジスタを「ゲートで開け閉めするただのスイッチ」として扱います。下の図は進むごとに細かい部分を隠していきますが、動きは変わりません。ゲートが1なら電流が通り、0なら止まります。
+              エンジニアは毎回原子を描いたりはしません。代わりに記号を描きます。そしてトランジスタのふるまいがわかったら、トランジスタを「ゲートで開け閉めするただのスイッチ」として扱います。下の図は進むごとに細かい部分を隠していきますが、動きは変わりません。ゲートの電圧が電源線に近いことを1、0ボルトに近いことを0と書きます。そう書く理由は、次のレッスンで見ます。下のnMOSでは、ゲートが1なら電流が通り、0なら止まります。
             </>
           }
         />

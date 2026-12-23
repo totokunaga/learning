@@ -205,8 +205,8 @@ export const STEPS: readonly Step[] = [
     answer: {
       label: { en: "Add a clock that ticks at a steady rate", ja: "一定の速さでティックするクロックを加える" },
       why: {
-        en: "Parts change their outputs on one tick and read their inputs on the next, so every signal gets a whole tick to arrive. A tick must last longer than a signal takes on the slowest path.",
-        ja: "部品は、あるティックで出力を変え、次のティックで入力を読みます。だから、どの信号にも、届くまでにまる1ティックの時間があります。1ティックは、いちばん遅い経路を信号が伝わる時間よりも長くなければなりません。",
+        en: "On every tick, each part reads its inputs and updates its output. The new outputs then have a whole tick, until the next one, to arrive. A tick must last longer than a signal takes on the slowest path.",
+        ja: "ティックのたびに、各部品は入力を読み取って、出力を更新します。新しい出力が届くまでに、次のティックまで丸1ティック分の時間があります。1ティックは、いちばん遅い経路を信号が伝わる時間よりも長くなければなりません。",
       },
     },
     distractors: [
@@ -326,7 +326,7 @@ export const STEPS: readonly Step[] = [
         label: { en: "8 D latches with enable held at 1", ja: "Eを1にしたままの8個のDラッチ" },
         why: {
           en: "While E is 1, a D latch is transparent, and Q follows D. Every change of D gets through, so the latch never keeps the value from one instant.",
-          ja: "Eが1の間、Dラッチは「透明」で、QはDに合わせて変わります。Dの変化がすべて通り抜けるので、ある一瞬の値を保てません。",
+          ja: "Eが1の間、Dラッチは「透過」状態で、QはDに合わせて変わります。Dの変化がすべて通り抜けるので、ある一瞬の値を保てません。",
         },
       },
       {
@@ -421,8 +421,8 @@ export const STEPS: readonly Step[] = [
     name: { en: "A chip that runs many programs", ja: "たくさんのプログラムを動かすチップ" },
     lesson: "multitasking",
     prompt: {
-      en: "One core can follow only one stream of instructions at a time, but music, a browser, and chat all want to run. How does the OS share the core?",
-      ja: "1つのコアが一度にたどれる命令の流れは、1つだけです。でも、音楽もブラウザもチャットも動きたがっています。OSは、どうやってコアを分け合いますか？",
+      en: "A simple core can follow only one stream of instructions at a time, but music, a browser, and chat all want to run. How does the OS share the core?",
+      ja: "単純なコアが一度にたどれる命令の流れは、1つだけです。でも、音楽もブラウザもチャットも動きたがっています。OSは、どうやってコアを分け合いますか？",
     },
     answer: {
       label: {
@@ -445,8 +445,8 @@ export const STEPS: readonly Step[] = [
       {
         label: { en: "Wait for each program to give up the core on its own", ja: "各プログラムが自分からコアを手放すのを待つ" },
         why: {
-          en: "A program never has to give up the CPU on its own. A timer circuit sends the core an interrupt when the time slice is up, and the OS picks which program runs next.",
-          ja: "プログラムが自分からCPUを手放す必要はありません。タイムスライスが終わると、タイマー回路がコアに割り込みを送り、OSが次に動かすプログラムを選びます。",
+          en: "A program stuck in a loop would never give up the core, and everything else would freeze. Instead, a timer circuit sends the core an interrupt when the time slice is up, and the OS picks which program runs next.",
+          ja: "ループから抜けられないプログラムがあると、コアを手放さないので、ほかのすべてが止まってしまいます。そこで、タイムスライスが終わるとタイマー回路がコアに割り込みを送り、OSが次に動かすプログラムを選びます。",
         },
       },
       {

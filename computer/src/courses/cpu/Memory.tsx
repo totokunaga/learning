@@ -40,15 +40,17 @@ export default function MemoryLesson() {
             <>
               Feed a circuit's output back into its own input. Below, Q comes out of the AND gate and loops back into the
               OR gate. Once Q is 1, the OR keeps getting that 1 back from the loop. So the OR keeps outputting 1, and Q
-              stays 1. The circuit holds itself on. This circuit is called a <strong>latch</strong>. It has two inputs.{" "}
-              <strong>Set</strong> stores a 1, and <strong>Reset</strong> stores a 0.
+              stays 1. The circuit holds itself on. This circuit is called a <strong>latch</strong>, or an SR latch after its two
+              inputs. <strong>Set</strong> (S) goes into the OR gate and stores a 1. <strong>Reset</strong> (R) goes
+              through a NOT into the AND gate's other input. While R is 1, the AND outputs 0, so the loop breaks and Q
+              becomes 0. In one line, Q = (S OR Q) AND NOT R.
             </>
           }
           ja={
             <>
               回路の出力を、その回路自身の入力に戻してみましょう。下の回路では、ANDゲートから出たQが、ぐるっと回ってORゲートに戻っています。Qが一度1になると、ORには1が入り続けるので、ORは1を出し続けます。だからQも1のままです。回路が自分で自分をONに保っています。この回路を
-              <strong>ラッチ</strong>と呼びます。入力は2つあり、<strong>セット</strong>で1を、
-              <strong>リセット</strong>で0を記憶します。
+              <strong>ラッチ</strong>と呼びます。2つの入力の頭文字をとって、SRラッチともいいます。<strong>セット</strong>（S）はORゲートに入り、1を記憶させます。
+              <strong>リセット</strong>（R）はNOTを通って、ANDのもう1つの入力に入ります。Rが1の間、ANDは0を出すので、ループが切れてQは0になります。式で書くと、Q = (S OR Q) AND NOT R です。
             </>
           }
         />
@@ -100,18 +102,22 @@ export default function MemoryLesson() {
         <T
           en={
             <>
-              While E is 1, every change of D gets through, but a CPU needs a copy of D taken at one instant. A{" "}
-              <strong>flip-flop</strong> gets that copy from two D latches in a row, with CLK on the second latch's E
-              and NOT CLK on the first latch's E. When the clock rises from 0 to 1, the first latch closes and the
-              second opens, so Q takes the value D had at that instant and ignores D until the next rising edge.
+              While E is 1, every change of D gets through, but a CPU needs to keep only the value D had at one instant.
+              A <strong>flip-flop</strong> is two D latches in a row that take turns. While the clock is 0, the first
+              latch follows D and the second holds Q. When the clock rises to 1, the first latch freezes the value D had
+              at that instant, and the second passes it on to Q. That rise is a tick from lesson 3, also called the{" "}
+              <strong>rising edge</strong>. Q then ignores D until the next rising edge. To make the latches take
+              turns, the first latch's E gets NOT CLK and the second's gets CLK.
             </>
           }
           ja={
             <>
-              Eが1の間は、Dの変化がすべて通り抜けてしまいます。でもCPUに必要なのは、ある一瞬のDの値の写しです。そこで
+              Eが1の間は、Dの変化がすべて通り抜けてしまいます。でもCPUに必要なのは、ある一瞬のDの値だけを取っておくことです。
               <strong>フリップフロップ</strong>
-              では、Dラッチを2つ並べ、2つ目のラッチのEにはクロック（CLK）を、1つ目のラッチのEにはNOT
-              CLKをつなぎます。クロックが0から1に上がる瞬間に1つ目のラッチが閉じて2つ目が開くので、Qはその瞬間のDの値を受け取り、次の立ち上がりまでDを無視します。
+              は、交代で働く2つのDラッチです。クロックが0の間、1つ目のラッチはDに従い、2つ目はQを保ちます。クロックが1に上がると、1つ目はその瞬間のDの値で止まり、2つ目がその値をQへ渡します。この瞬間が、レッスン3で見たティックです。
+              <strong>クロックの立ち上がり</strong>
+              ともいいます。Qは、次の立ち上がりまでDを無視します。2つのラッチを交代で働かせるために、1つ目のEにはNOT
+              CLKを、2つ目のEにはクロック（CLK）をつなぎます。
             </>
           }
         />
@@ -162,15 +168,15 @@ export default function MemoryLesson() {
         <T
           en={
             <>
-              Each bit also has a small <Term def={GLOSSARY.selector}>selector</Term> called a <strong>multiplexer</strong>. When LOAD is 1, it passes the
-              input bit to the flip-flop. When LOAD is 0, it passes the flip-flop's own Q back, so a tick stores the
+              Each bit also has a small <Term def={GLOSSARY.selector}>selector</Term> called a <strong>multiplexer</strong>. When WRITE is 1, it passes the
+              input bit to the flip-flop. When WRITE is 0, it passes the flip-flop's own Q back, so a tick stores the
               same bit again.
             </>
           }
           ja={
             <>
               さらに、各ビットには<strong>マルチプレクサ</strong>
-              という小さな<Term def={GLOSSARY.selector}>セレクタ</Term>がついています。LOADが1のとき、セレクタは入力ビットをフリップフロップへ通します。LOADが0のときはフリップフロップ自身のQを戻すので、ティックしても同じビットがもう一度記憶されるだけです。
+              という小さな<Term def={GLOSSARY.selector}>セレクタ</Term>がついています。WRITEが1のとき、セレクタは入力ビットをフリップフロップへ通します。WRITEが0のときはフリップフロップ自身のQを戻すので、ティックしても同じビットがもう一度記憶されるだけです。
             </>
           }
         />
@@ -180,13 +186,13 @@ export default function MemoryLesson() {
           en={
             <>
               The registers A, B, PC, and IR in the next lesson are built like this. At each tick, the{" "}
-              <Term def={GLOSSARY.controlUnit}>control unit</Term> turns on LOAD only for the register it wants to
+              <Term def={GLOSSARY.controlUnit}>control unit</Term> turns on WRITE only for the register it wants to
               write.
             </>
           }
           ja={
             <>
-              次のレッスンに出てくるレジスタA、B、PC、IRも、このしくみでできています。<Term def={GLOSSARY.controlUnit}>制御装置</Term>はティックごとに、書き込みたいレジスタだけLOADを1にします。
+              次のレッスンに出てくるレジスタA、B、PC、IRも、このしくみでできています。<Term def={GLOSSARY.controlUnit}>制御装置</Term>はティックごとに、書き込みたいレジスタだけWRITEを1にします。
             </>
           }
         />
@@ -201,18 +207,18 @@ export default function MemoryLesson() {
         <T
           en={
             <>
-              Registers are the fastest memory, but there are only a few dozen of them. Programs need billions of bytes,
+              Registers are the fastest memory, but a program can use only a few dozen of them. Programs need billions of bytes,
               where one byte is 8 bits. So computers use layers of memory: small and fast close to the core, big and slow
               farther away. Main memory is called <strong>RAM</strong>. The small, fast layers between the core and RAM
-              are called <strong>caches</strong>. The time to get a value is counted in clock <strong>cycles</strong>,
+              are called <strong>caches</strong>, named L1, L2, and L3 from nearest to farthest. The time to get a value is counted in clock <strong>cycles</strong>,
               and one cycle is one tick of the clock.
             </>
           }
           ja={
             <>
-              レジスタはいちばん速いメモリですが、数十個しかありません。プログラムには何十億バイト（1バイトは8ビット）ものメモリが必要です。そこでコンピュータは、メモリを何層にも重ねて使います。コアの近くには小さくて速いメモリを、遠くには大きくて遅いメモリを置きます。メインメモリは
+              レジスタはいちばん速いメモリですが、プログラムが使えるのは数十個だけです。プログラムには何十億バイト（1バイトは8ビット）ものメモリが必要です。そこでコンピュータは、メモリを何層にも重ねて使います。コアの近くには小さくて速いメモリを、遠くには大きくて遅いメモリを置きます。メインメモリは
               <strong>RAM</strong>と呼ばれます。コアとRAMの間にある、小さくて速い層は<strong>キャッシュ</strong>
-              と呼ばれます。値を取ってくるまでの時間は、クロックの<strong>サイクル</strong>数で数えます。1サイクルは、クロックの1ティックぶんの時間です。
+              と呼ばれます。キャッシュは、コアに近い順にL1、L2、L3と呼びます。値を取ってくるまでの時間は、クロックの<strong>サイクル</strong>数で数えます。1サイクルは、クロックの1ティックぶんの時間です。
             </>
           }
         />
