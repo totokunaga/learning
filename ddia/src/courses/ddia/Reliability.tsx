@@ -119,8 +119,8 @@ export default function ReliabilityLesson() {
         <T
           en={
             <>
-              A hard disk runs for 10 to 50 years on average before it breaks. That number is its{" "}
-              <strong>mean time to failure</strong>, or MTTF. It sounds safe until there are many disks. Take a storage
+              Hard disks break at a rate of about once per 10 to 50 years of running. That number is a disk's{" "}
+              <strong>mean time to failure</strong>, or MTTF. The standard name says failure, though for the whole system one disk breaking is only a fault. It sounds safe until there are many disks. Take a storage
               cluster, a group of machines that work together, with 10,000 disks. Say each disk has an MTTF of 30
               years, which is about 11,000 days. Then each disk has about a 1 in 11,000 chance of breaking on any given
               day, and the cluster loses about 0.9 disks a day. In a large system some part is always broken, so a good
@@ -129,8 +129,8 @@ export default function ReliabilityLesson() {
           }
           ja={
             <>
-              ハードディスクは、壊れるまでに平均10〜50年動きます。この長さを<strong>平均故障時間</strong>
-              （MTTF、mean time to failure）といいます。安心に聞こえますが、ディスクがたくさんあると話が変わります。10,000台のディスクを持つストレージクラスタ（いっしょに動くマシンの集まり）を考えましょう。どのディスクもMTTFが30年、つまり約11,000日だとします。1台のディスクがある1日に壊れる確率は約11,000分の1なので、クラスタ全体では1日に約0.9台が壊れます。大きなシステムでは、いつもどこかが壊れています。だからよい設計では、障害が起きるものと考えて、それが故障にならないようにします。
+              ハードディスクは、動かしている時間で数えて、約10〜50年に1回の割合で壊れます。この長さを<strong>平均故障時間</strong>
+              （MTTF、mean time to failure）といいます。名前には「故障」とありますが、システム全体から見れば、ディスク1台が壊れるのは障害にすぎません。安心に聞こえますが、ディスクがたくさんあると話が変わります。10,000台のディスクを持つストレージクラスタ（いっしょに動くマシンの集まり）を考えましょう。どのディスクもMTTFが30年、つまり約11,000日だとします。1台のディスクがある1日に壊れる確率は約11,000分の1なので、クラスタ全体では1日に約0.9台が壊れます。大きなシステムでは、いつもどこかが壊れています。だからよい設計では、障害が起きるものと考えて、それが故障にならないようにします。
             </>
           }
         />

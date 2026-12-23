@@ -100,7 +100,7 @@ export default function EncodingLesson() {
               favoriteNumber <code>1337</code>, and the interests <code>daydreaming</code> and <code>hacking</code>.
               Written as JSON without spaces, it takes 81 bytes. Of those, 37 are the field names with their quotes and 10 are
               punctuation. JSON is easy to read and every language supports it, but it has gaps. It cannot tell an
-              integer from a decimal number, and it has no type for raw bytes, such as the bytes of an image.
+              integer from a number with a fractional part, such as 1.5, and it has no type for raw bytes, such as the bytes of an image.
             </>
           }
           ja={
