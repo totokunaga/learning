@@ -13,6 +13,8 @@
 .dm-compare { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .9rem; }
 .dm-compare caption { text-align: left; font-weight: 700; margin-bottom: 6px; }
 .dm-compare th, .dm-compare td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: left; }
+/* Japanese text in the table breaks only at the <wbr> between words, never inside a word such as レコード. */
+.dm-compare th, .dm-compare td { word-break: keep-all; }
 .dm-compare thead th { border-top: 0; color: var(--muted); font-weight: 600; font-size: .82rem; }
 .dm-compare td.mono { text-align: right; width: 4.5em; }
 .dm-compare tr.on { background: color-mix(in srgb, var(--accent) 14%, transparent); }

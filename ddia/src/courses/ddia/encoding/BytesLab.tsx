@@ -56,7 +56,7 @@ function describe(b: Byte): Bi {
   const f = b.field ?? "";
   switch (b.detail) {
     case "branch":
-      return { en: "Avro's choice marker for a field that may be empty. 1 means favoriteNumber holds a number, of the type long, not null.", ja: "空でもよいフィールドのための、Avroの選択の印。1は、favoriteNumberがnullではなく、long型の数を持つという意味です。" };
+      return { en: "Avro's choice marker for a field that may be empty. 1 means favoriteNumber is not null and holds a 64-bit integer, which Avro calls a long.", ja: "空でもよいフィールドのための、Avroの選択の印。1は、favoriteNumberがnullではなく、64ビットの整数（Avroではlong型と呼びます）を持つという意味です。" };
     case "intMarker":
       return { en: "A type marker. The next 2 bytes are an unsigned 16-bit integer.", ja: "型の印。次の2バイトが符号なし16ビット整数であることを示します。" };
     case "elementType":

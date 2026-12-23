@@ -49,6 +49,7 @@ describe("B-tree", () => {
   it("starts with a root page one key short of full, so the second insert splits it", () => {
     let tree = startBTree();
     expect([...tree.pages.values()].map((p) => p.keys)).toEqual([[31, 64]]);
+    expect(tree.stats.pageWrites).toBe(0);
     tree = insert(tree, 50).tree;
     expect(depth(tree)).toBe(1);
     const r = insert(tree, 80);

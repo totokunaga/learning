@@ -269,7 +269,7 @@ export default function DataModelsLesson() {
         title={{ en: "Rename a company", ja: "会社の名前を変える" }}
         hint={{
           en: "With the first option, a copy in every résumé, press Rename to Acme Robotics. Then pick the id option, rename again, and compare Writes needed. Last, tick The server crashes halfway, pick copies, and rename. Watch for red cards that still show the old name.",
-          ja: "まず、名前のコピーを履歴書ごとに持つ方式のまま、名前を変えましょう。次にidの方式を選んでもう一度変え、「必要な書き込み」を比べます。最後に「途中でサーバーが落ちる」にチェックを入れ、コピーの方式で名前を変えます。古い名前のまま残った赤いカードを見ましょう。",
+          ja: "まず、「名前のコピーを履歴書ごとに持つ」方式のまま、「アクメ・ロボティクス社に改名」を押しましょう。次にidの方式を選んでもう一度押し、「必要な書き込み」を比べます。最後に「途中でサーバーが落ちる」にチェックを入れ、コピーの方式で改名します。古い名前のまま残った赤いカードを見ましょう。",
         }}
       >
         <Rename />
@@ -305,8 +305,8 @@ export default function DataModelsLesson() {
           en={
             <>
               <strong>IBM's IMS, 1968.</strong> IMS, short for Information Management System, was the most popular
-              business database of the 1970s. It began as a system for keeping track of stock in the Apollo space
-              program, and IBM first sold it in 1968. IMS stored every
+              business database of the 1970s. It began as a system for keeping track of the parts and supplies of the
+              Apollo space program, and IBM first sold it in 1968. IMS stored every
               record as a tree of records nested inside records, much like a JSON document. It handled one-to-many
               data well, but made many-to-many relationships hard and had no joins. Developers had to copy data or
               follow references by hand, the same choice document databases face today. IMS is still in use.
@@ -315,7 +315,7 @@ export default function DataModelsLesson() {
           ja={
             <>
               <strong>IBMのIMS、1968年。</strong>
-              IMS（Information Management System）は、1970年代にいちばん広く使われた業務用データベースです。アポロ計画の在庫を管理するシステムとして始まり、1968年に初めて販売されました。IMSは、すべてのレコードを「レコードの中にレコードが入った木」として保存しました。JSONのドキュメントによく似ています。1対多のデータは得意でしたが、多対多の関係は難しく、結合もありませんでした。開発者はデータをコピーするか、参照を自分でたどるしかありませんでした。今のドキュメントデータベースがかかえる選択と同じです。IMSは今も使われています。
+              IMS（Information Management System）は、1970年代にいちばん広く使われた業務用データベースです。アポロ計画の部品や資材を管理するシステムとして始まり、1968年に初めて販売されました。IMSは、すべてのレコードを「レコードの中にレコードが入った木」として保存しました。JSONのドキュメントによく似ています。1対多のデータは得意でしたが、多対多の関係は難しく、結合もありませんでした。開発者はデータをコピーするか、参照を自分でたどるしかありませんでした。今のドキュメントデータベースがかかえる選択と同じです。IMSは今も使われています。
             </>
           }
         />

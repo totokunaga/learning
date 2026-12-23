@@ -13,6 +13,9 @@
 .enc-length, .enc-fill-length { background: var(--warn); fill: var(--warn); }
 .enc-value, .enc-fill-value { background: var(--good); fill: var(--good); }
 .enc-structure, .enc-fill-structure { background: var(--muted); fill: var(--muted); }
+.enc-v1 { background: var(--electron); }
+.enc-v2 { background: var(--accent-2); }
+.enc-lost { background: var(--bad); }
 
 .enc-caption { margin: 12px 0 0; }
 .enc-note { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }

@@ -133,5 +133,8 @@ export function spaceUsed(tree: BTree): { stored: number; live: number } {
   return { stored: all.length * PAGE_KEYS, live: all.reduce((n, p) => n + p.keys.length, 0) };
 }
 
-/** What the student sees first: a root page holding two of its three keys, so the second insert splits it. */
-export const startBTree = (): BTree => [31, 64].reduce((tree, key) => insert(tree, key).tree, emptyBTree());
+/**
+ * What the student sees first: a root page holding two of its three keys, so the second insert splits it. The
+ * counters start at zero, so they count only the student's own writes.
+ */
+export const startBTree = (): BTree => ({ ...[31, 64].reduce((tree, key) => insert(tree, key).tree, emptyBTree()), stats: emptyBTree().stats });

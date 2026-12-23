@@ -71,7 +71,10 @@ export function Amplification() {
                     <rect x={0} y={0} width={100} height={10} className="st-bar-bg" />
                     <motion.rect x={0} y={0} height={10} className={e.className} initial={false} animate={{ width: (v / max(m.id)) * 100 }} transition={{ duration: 0.4 }} />
                   </svg>
-                  <b className="mono st-bar-value">{v.toFixed(2)}×</b>
+                  <b className="mono st-bar-value">
+                    {v.toFixed(2)}
+                    {m.id === "checksPerRead" ? null : "×"}
+                  </b>
                 </div>
               );
             })}

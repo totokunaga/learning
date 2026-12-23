@@ -111,6 +111,20 @@ export function UpgradeLab() {
           ja: `ローリングアップグレード中の、1つのデータベースの上に並ぶ4台のサーバー。4台中${upgraded}台がバージョン2で動いています。青はバージョン1、紫はバージョン2を表し、サーバーにもそのサーバーが書いたレコードにも使います。赤いレコードはフィールドを失っています。`,
         }}
       />
+      <div className="enc-legend">
+        <span className="enc-chip">
+          <i className="enc-swatch enc-v1" aria-hidden="true" />
+          <T en="Version 1 server or record" ja="バージョン1のサーバーとレコード" />
+        </span>
+        <span className="enc-chip">
+          <i className="enc-swatch enc-v2" aria-hidden="true" />
+          <T en="Version 2 server or record" ja="バージョン2のサーバーとレコード" />
+        </span>
+        <span className="enc-chip">
+          <i className="enc-swatch enc-lost" aria-hidden="true" />
+          <T en="Record that lost a field" ja="フィールドを失ったレコード" />
+        </span>
+      </div>
       <label className="enc-check">
         <input type="checkbox" checked={keepUnknown} onChange={(e) => restart(() => setKeepUnknown(e.target.checked))} />
         <T en="Old code keeps fields it does not know when it writes a record back" ja="古いコードが、レコードを書きもどすときに知らないフィールドを残す" />

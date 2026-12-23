@@ -5,6 +5,7 @@ import { T, useT, type Bi } from "../../../i18n";
 import { MODELS, QUERIES, personName, run, type ModelId, type QueryId } from "./models";
 import { QUERY_TEXT, queryLines } from "./queries";
 import { buildShapes, type ShapesView } from "./shapesScene";
+import { useNarrow } from "./useNarrow";
 
 const MODEL: Record<ModelId, Bi> = {
   relational: { en: "Relational", ja: "リレーショナル" },
@@ -44,6 +45,7 @@ export function Shapes() {
   const [model, setModel] = useState<ModelId>("relational");
   const [query, setQuery] = useState<QueryId>("resume");
   const [shot, setShot] = useState<ShapesView["run"]>(null);
+  const narrow = useNarrow();
   const result = run(model, query);
 
   const ask = (m: ModelId, q: QueryId) => {
@@ -77,7 +79,7 @@ export function Shapes() {
         build={buildShapes}
         state={view}
         view={{ position: [0, 8, 8.2], target: [0, 0.6, 0] }}
-        height={400}
+        height={narrow ? 520 : 400}
         label={{
           en: "The same people, organizations and places stored as tables, as documents, or as a graph. The records a query reads light up in order.",
           ja: "同じ人、組織、場所を、表として、ドキュメントとして、グラフとして保存したようす。クエリが読んだレコードが順に光ります。",
@@ -122,13 +124,13 @@ export function Shapes() {
           <tr>
             <th />
             <th>
-              <T en="Records read" ja="読んだレコード" />
+              <T en="Records read" ja={<>読んだ<wbr />レコード</>} />
             </th>
             <th>
-              <T en="Lines of query" ja="クエリの行数" />
+              <T en="Lines of query" ja={<>クエリの<wbr />行数</>} />
             </th>
             <th>
-              <T en="Cost grows with" ja="コストが増える原因" />
+              <T en="Cost grows with" ja={<>コストが<wbr />増える原因</>} />
             </th>
           </tr>
         </thead>
@@ -140,7 +142,7 @@ export function Shapes() {
                 <th>{t(MODEL[m])}</th>
                 <td className="mono">{r.reads}</td>
                 <td className="mono">{queryLines(m, query)}</td>
-                <td>{r.scansAll ? t({ en: "every person stored", ja: "保存している人の数" }) : t({ en: "the size of the answer", ja: "答えの大きさ" })}</td>
+                <td>{r.scansAll ? <T en="every person stored" ja={<>保存している<wbr />人の数</>} /> : <T en="the size of the answer" ja={<>答えの<wbr />大きさ</>} />}</td>
               </tr>
             );
           })}

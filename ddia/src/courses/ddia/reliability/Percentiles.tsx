@@ -11,7 +11,7 @@ const BARS = 200;
 
 const W = 640;
 const H = 260;
-const X0 = 52;
+const X0 = 80;
 const X1 = 628;
 const Y0 = 228;
 const Y1 = 16;
@@ -51,7 +51,7 @@ export function Percentiles() {
           <g key={v}>
             <line x1={X0} x2={X1} y1={y(v)} y2={y(v)} className="rel-grid" />
             <text x={X0 - 6} y={y(v) + 4} textAnchor="end" className="rel-tick">
-              {v === 1000 ? "1 s" : `${v}`}
+              {v === 1000 ? "1 s" : `${v} ms`}
             </text>
           </g>
         ))}
@@ -94,8 +94,20 @@ export function Percentiles() {
       </div>
       <p className="rel-caption">
         {t({
-          en: `One backend call in 100 is slow. ${calls === 1 ? "A page that makes 1 call waits for it" : `A page that makes ${calls} calls in parallel waits for the slowest`}, so ${pct(s.slow)} of these page loads took over ${SLOW_MS} ms. The formula 1 − 0.99${calls === 1 ? "" : `^${calls}`} predicts ${pct(slowPageShare(calls))}.`,
-          ja: `バックエンドの呼び出しは、100回に1回遅くなります。${calls === 1 ? "1回だけ呼ぶページは、その呼び出しを待つので、" : `${calls}回の呼び出しを同時に行うページは、いちばん遅い呼び出しを待つので、`}ページ読み込みの${pct(s.slow)}が${SLOW_MS} msを超えました。式 1 − 0.99${calls === 1 ? "" : `^${calls}`} で計算すると${pct(slowPageShare(calls))}です。`,
+          en: (
+            <>
+              {`One backend call in 100 is slow. ${calls === 1 ? "A page that makes 1 call waits for it" : `A page that makes ${calls} calls in parallel waits for the slowest`}, so ${pct(s.slow)} of these page loads took over ${SLOW_MS} ms. The formula 1 − 0.99`}
+              {calls === 1 ? null : <sup>{calls}</sup>}
+              {` predicts ${pct(slowPageShare(calls))}.`}
+            </>
+          ),
+          ja: (
+            <>
+              {`バックエンドの呼び出しは、100回に1回遅くなります。${calls === 1 ? "1回だけ呼ぶページは、その呼び出しを待つので、" : `${calls}回の呼び出しを同時に行うページは、いちばん遅い呼び出しを待つので、`}ページ読み込みの${pct(s.slow)}が${SLOW_MS} msを超えました。式 1 − 0.99`}
+              {calls === 1 ? null : <sup>{calls}</sup>}
+              {` で計算すると${pct(slowPageShare(calls))}です。`}
+            </>
+          ),
         })}
       </p>
       <p className="rel-note">

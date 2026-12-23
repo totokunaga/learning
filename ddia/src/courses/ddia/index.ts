@@ -57,7 +57,7 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 0,
       explanation: {
-        en: "A résumé is a tree. One person has many jobs and many schools, and the app reads it all at once, so storing it as one document keeps it together on disk. The other three are many-to-many relationships, which need joins. Relational and graph databases handle those better.",
+        en: "A résumé is a tree. One person has many jobs and many schools, and the app reads it all at once, so storing it as one document keeps it together on disk, and it is fast to read. The other three are many-to-many relationships, which need joins. Relational and graph databases handle those better.",
         ja: "履歴書は木の形をしています。1人に職歴や学歴がたくさんあり、アプリはそれを一度に読みます。だから1つのドキュメントとして保存すると、ディスク上でもまとまっていて速く読めます。ほかの3つは多対多の関係で、結合（ジョイン）が必要です。こうしたデータは、リレーショナルデータベースやグラフデータベースのほうが得意です。",
       },
     },

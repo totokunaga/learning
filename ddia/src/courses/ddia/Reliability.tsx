@@ -227,7 +227,7 @@ export default function ReliabilityLesson() {
       <Stage
         title={{ en: "Three ways to build a timeline", ja: "タイムラインの3つの作り方" }}
         hint={{
-          en: "Pick a way to build timelines, then press the three buttons under the picture. Watch the packets fly, and compare the Writes and Reads columns in the table. Tap a person in the ring to make them the reader.",
+          en: "Pick a way to build timelines, then press the three buttons under the picture. Watch the data fly, and compare the Writes and Reads columns in the table. Tap a person in the ring to make them the reader.",
           ja: "タイムラインの作り方を1つ選び、図の下の3つのボタンを押しましょう。データが飛ぶようすを見て、表の「書き込み」と「読み取り」の列を比べます。輪の中の人をタップすると、その人が読む人になります。",
         }}
       >

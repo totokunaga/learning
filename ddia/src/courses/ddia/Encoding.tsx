@@ -145,8 +145,8 @@ export default function EncodingLesson() {
       <Callout kind="analogy">
         <p>
           <T
-            en="A schema works like the column headings on a paper form. Once both sides have the same blank form, you only need to send the answers in their boxes, not the question printed above each one. Avro sends the answers in order with no box numbers, so both sides must hold the very same form."
-            ja="スキーマは、紙の申込書の欄の見出しに似ています。両方の側が同じ白紙の申込書を持っていれば、送るのは欄に書いた答えだけでよく、欄の上の質問まで送る必要はありません。Avroは欄の番号もつけずに答えを順に送るので、両方がまったく同じ申込書を持っていなければなりません。"
+            en="A schema works like the printed labels on a paper form. Once both sides have the same blank form, you only need to send the answers written in its boxes, not the label printed above each box. Thrift and Protocol Buffers number each box and send the number with each answer. Avro sends the answers in order with no box numbers, so both sides must hold the very same form."
+            ja="スキーマは、紙の申込書に印刷された欄の見出しに似ています。両方の側が同じ白紙の申込書を持っていれば、送るのは欄に書いた答えだけでよく、欄の上に印刷された見出しまで送る必要はありません。ThriftとProtocol Buffersは欄に番号をふり、答えといっしょにその番号も送ります。Avroは欄の番号もつけずに答えを順に送るので、両方がまったく同じ申込書を持っていなければなりません。"
           />
         </p>
       </Callout>
