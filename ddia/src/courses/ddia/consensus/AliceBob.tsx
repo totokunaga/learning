@@ -75,7 +75,7 @@ export function AliceBob() {
         </div>
       </div>
       <p className="consensus-lin-axis-note">
-        <T en="Time runs left to right, in seconds after the final whistle." ja="時間は左から右へ進みます。数字は試合終了からの秒数です。" />
+        <T en="Time runs left to right, in seconds after the leader got the final score." ja="時間は左から右へ進みます。数字は、リーダーが最終スコアを受け取ってからの秒数です。" />
       </p>
       <ul className="consensus-lin-key">
         <li className="old">
@@ -98,7 +98,7 @@ export function AliceBob() {
             step={100}
             value={bobAt}
             onChange={(e) => setBobAt(Number(e.target.value))}
-            aria-label={t({ en: "When Bob refreshes, in seconds after the whistle", ja: "ボブが再読み込みする時刻（試合終了からの秒数）" })}
+            aria-label={t({ en: "When Bob refreshes, in seconds after the leader got the final score", ja: "ボブが再読み込みする時刻（リーダーが最終スコアを受け取ってからの秒数）" })}
           />
         </label>
         <div className="consensus-chips" role="group" aria-label={t({ en: "Where Bob's request goes", ja: "ボブのリクエストの行き先" })}>

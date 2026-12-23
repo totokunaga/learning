@@ -262,14 +262,14 @@ export default function FutureLesson() {
               one. The fix has to span the whole path. The phone makes an <strong>operation ID</strong> once per payment
               and sends it with every attempt. The database keeps a table of the IDs it has run. A uniqueness constraint
               on the ID column, a rule that no two rows may have the same ID, guards it. It records the ID and moves the money in
-              the same transaction. A second attempt with the same ID breaks the constraint, so it changes nothing.
+              the same transaction. A second attempt with the same ID breaks the constraint, so the database aborts that transaction and no money moves.
             </>
           }
           ja={
             <>
               途中の層は、これを防げません。TCPは、多くのWebのリクエストを運び、消えたパケットを送り直すプロトコルです。TCPは重複したパケットを取りのぞきますが、それは1本の接続の中だけで、やり直しは新しい接続を開きます。解決策は、道のり全体にまたがる必要があります。スマートフォンは支払い1回につき1つの
               <strong>操作ID</strong>
-              を作り、試すたびにそれを送ります。データベースは、実行したIDの表を持ちます。そしてID列に、同じIDの行を2つ置けないという一意制約をかけます。IDの記録とお金の移動は、同じトランザクションで行います。同じIDの2回目は制約に引っかかるので、何も変えません。
+              を作り、試すたびにそれを送ります。データベースは、実行したIDの表を持ちます。そしてID列に、同じIDの行を2つ置けないという一意制約をかけます。IDの記録とお金の移動は、同じトランザクションで行います。同じIDの2回目は制約に引っかかるので、データベースはそのトランザクションをアボートし、お金は動きません。
             </>
           }
         />
@@ -420,8 +420,9 @@ export default function FutureLesson() {
           en={
             <>
               <strong>Stripe's idempotency keys.</strong> Stripe, a company that processes card payments for online shops,
-              builds the operation ID into its public API. A client adds an <code>Idempotency-Key</code> header to a POST
-              request and sends the same key with every retry. In version 1 of the API, Stripe saves the status code and
+              builds the operation ID into its public API. A POST request is a web request that asks the server to do
+              something, such as take a payment. Each request carries headers, short named fields sent along with its
+              body. A client adds an <code>Idempotency-Key</code> header to a POST request and sends the same key with every retry. In version 1 of the API, Stripe saves the status code and
               body of the first request with a key and returns them to every retry. It does this even when the first
               answer was a 500 error, the code for a failure inside the server. Stripe suggests random UUIDs, universally
               unique identifiers, as keys and allows up to 255 characters. It removes a key once the key is
@@ -431,7 +432,7 @@ export default function FutureLesson() {
           ja={
             <>
               <strong>Stripeの冪等キー。</strong>
-              ネットショップのカード決済を処理する会社Stripeは、操作IDを公開APIに組みこんでいます。クライアントはPOSTリクエストに
+              ネットショップのカード決済を処理する会社Stripeは、操作IDを公開APIに組みこんでいます。POSTリクエストは、支払いのように、サーバーに何かをさせるためのWebのリクエストです。リクエストには、本文といっしょに送る名前つきの短い項目が付いていて、これをヘッダーといいます。クライアントはPOSTリクエストに
               <code>Idempotency-Key</code>
               というヘッダーを付け、やり直すときも同じキーを送ります。APIのバージョン1では、Stripeはそのキーで来た最初のリクエストのステータスコードと本文を保存し、やり直しにはそれを返します。最初の答えが500エラー（サーバーの中で失敗したことを表すコード）でも同じです。Stripeはキーにランダムな
               UUID（universally unique identifier、世界で一意な識別子）を使うよう勧めていて、長さは255文字までです。キーは24時間以上たつと消され、そのあとは同じキーでも新しいリクエストとして扱われます。

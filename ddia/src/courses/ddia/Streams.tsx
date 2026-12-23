@@ -188,7 +188,7 @@ export default function StreamsLesson() {
         <T
           en={
             <>
-              In the scene below, the producer adds one message to every partition each tick. Each consumer reads only
+              In the scene below, the producer adds one message to every partition each step. Each consumer reads only
               the partitions the broker gave it. A topic with 3 partitions keeps at most 3 consumers busy, so a fourth
               one waits. Every few seconds the group <strong>commits</strong> its offsets, which means it saves them in
               the broker. When a consumer crashes, the broker gives its partitions to the others, and they start from

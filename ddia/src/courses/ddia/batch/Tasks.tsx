@@ -4,7 +4,7 @@ import { T, useT, type Bi } from "../../../i18n";
 import { HOT_FACTOR, HOT_TASK, SLOW_FACTOR, SLOW_MACHINE, TASKS, simulate, type Attempt, type Setup } from "./timeline";
 
 const W = 440;
-const LEFT = 62;
+const LEFT = 80;
 const RIGHT = 12;
 const ROW = 24;
 const TOP = 22;

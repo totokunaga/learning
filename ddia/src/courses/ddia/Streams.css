@@ -69,3 +69,6 @@
 
 .streams-shell { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-family: var(--mono); font-size: .8rem; line-height: 1.5; overflow-x: auto; white-space: pre; }
 .streams-shell-cmd { display: block; color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .streams-shell { font-size: .72rem; }
+}

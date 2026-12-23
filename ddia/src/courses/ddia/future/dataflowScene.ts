@@ -94,6 +94,11 @@ function build(ctx: SceneContext, layout: Layout): SceneHandle<DataflowState> {
     m.position.copy(v(STORE[c], TOP.cache / 2));
     m.userData.pick = c;
     scene.add(m);
+    // Wide: left of the box, since lag notes go on its right. Tall: above it on screen, since notes go below.
+    // The tall row is narrow, so the long name takes two lines there.
+    const name = tall && c === "search" ? { en: "Search\nindex", ja: "検索\nインデックス" } : STORE_NAME[c];
+    const label = labelAt(t(name), v(STORE[c], 0.25).add(new THREE.Vector3(tall ? -0.8 : -0.62, 0, 0)), tall ? 0.21 : 0.26);
+    if (!tall) label.center.set(1, 0.5);
   }
 
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.75, 0.86, 48), new THREE.MeshBasicMaterial({ color: colors.accent.clone(), side: THREE.DoubleSide }));

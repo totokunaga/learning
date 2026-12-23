@@ -177,8 +177,8 @@ export default function ConsensusLesson() {
               The consensus algorithms in use today, such as Paxos, Raft and Zab, share one plan. A leader proposes a
               value, and the value is decided once a <strong>majority</strong> of the nodes accept it, such as 3 of 5.
               Call the 5 nodes N1 to N5, and say N1, N2 and N3 accept value X. A different value would also need 3
-              nodes, and any 3 of the 5 include N1, N2 or N3. That node already holds X and reports it to the leader. That is
-              why the cluster never decides two different things. The majority rule also sets the size of a cluster. With
+              nodes, and any 3 of the 5 include N1, N2 or N3. That node already holds X and reports it, and the rules make the new
+              leader propose X again instead of its own value. That is why the cluster never decides two different things. The majority rule also sets the size of a cluster. With
               3 nodes, a majority is 2, so the cluster keeps working with 1 node down. With 5 nodes, it keeps working with
               2 down. In general, surviving f failed nodes takes 2f + 1 nodes.
             </>
@@ -187,7 +187,7 @@ export default function ConsensusLesson() {
             <>
               いま使われている合意アルゴリズム、たとえばPaxos、Raft、Zabは、同じ考え方でできています。リーダーが値を提案し、ノードの
               <strong>過半数</strong>
-              、たとえば5台中3台がそれを受け入れたら、その値に決まります。5台をN1〜N5として、N1、N2、N3が値Xを受け入れたとします。別の値に決めるにも3台が必要ですが、5台から3台を選ぶと、N1、N2、N3のどれかが必ず入ります。そのノードはXをすでに持っていて、それをリーダーに伝えます。だからクラスタが2つのちがうことを決めてしまうことはありません。過半数のルールで、クラスタの台数も決まります。3台なら過半数は2台なので、1台が止まっても動き続けます。5台なら、2台が止まっても動き続けます。一般に、f台の故障に耐えるには2f + 1台が必要です。
+              、たとえば5台中3台がそれを受け入れたら、その値に決まります。5台をN1〜N5として、N1、N2、N3が値Xを受け入れたとします。別の値に決めるにも3台が必要ですが、5台から3台を選ぶと、N1、N2、N3のどれかが必ず入ります。そのノードはXをすでに持っていてリーダーに伝え、ルールにより新しいリーダーは自分の値ではなくXを提案し直します。だからクラスタが2つのちがうことを決めてしまうことはありません。過半数のルールで、クラスタの台数も決まります。3台なら過半数は2台なので、1台が止まっても動き続けます。5台なら、2台が止まっても動き続けます。一般に、f台の故障に耐えるには2f + 1台が必要です。
             </>
           }
         />
@@ -253,8 +253,8 @@ export default function ConsensusLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en="In 1985, Fischer, Lynch and Paterson proved that no algorithm can always reach consensus if even one node may crash and the nodes have no clocks. The proof assumes that nodes use no timeouts. Real systems do use timeouts, so the proof does not apply to them. A timeout can be wrong, but a wrong timeout only causes an extra election. It never makes two nodes decide differently."
-            ja="1985年、フィッシャー、リンチ、パターソンの3人は、ノードが1台でも落ちるかもしれず、しかも時計を使えないなら、必ず合意できるアルゴリズムは存在しないことを証明しました。この証明は、ノードがタイムアウトを使わないことを前提にしています。実際のシステムはタイムアウトを使うので、この証明は当てはまりません。タイムアウトはまちがえることもありますが、まちがえても選挙が1回増えるだけで、ノードどうしの決定が割れることはありません。"
+            en="In 1985, Fischer, Lynch and Paterson proved that no algorithm can always reach consensus if even one node may crash and the nodes can't use clocks or timeouts. Real systems do use timeouts, so the proof does not apply to them. A timeout can be wrong, but a wrong timeout only causes an extra election. It never makes two nodes decide differently."
+            ja="1985年、フィッシャー、リンチ、パターソンの3人は、ノードが1台でも落ちるかもしれず、しかも時計もタイムアウトも使えないなら、必ず合意できるアルゴリズムは存在しないことを証明しました。実際のシステムはタイムアウトを使うので、この証明は当てはまりません。タイムアウトはまちがえることもありますが、まちがえても選挙が1回増えるだけで、ノードどうしの決定が割れることはありません。"
           />
         </p>
       </Callout>
@@ -309,8 +309,8 @@ export default function ConsensusLesson() {
               a consensus algorithm themselves. They use a <strong>coordination service</strong> such as ZooKeeper or
               etcd. It usually runs on 3 or 5 nodes and offers locks and leader election to many other programs.
               Kubernetes, a system that runs programs across many machines, keeps all its cluster data in etcd. Kafka,
-              the message system from the replication lesson, used ZooKeeper for years. Since version 4.0 in March 2025,
-              it uses its own built-in Raft cluster instead.
+              the message system from the replication lesson, used ZooKeeper for years. Version 4.0, in March 2025, removed
+              ZooKeeper, and Kafka now runs only on its own built-in Raft cluster.
             </>
           }
           ja={
@@ -319,7 +319,7 @@ export default function ConsensusLesson() {
               <strong>全順序ブロードキャスト</strong>
               といい、これこそがレプリケーションに必要なものです。同じ書き込みを同じ順番で適用したレプリカは、まったく同じ状態になります。たいていのアプリケーションは、合意アルゴリズムを自分では動かしません。かわりにZooKeeperやetcdのような
               <strong>協調サービス</strong>
-              を使います。協調サービスはふつう3台か5台で動き、ほかのたくさんのプログラムにロックやリーダー選出の機能を提供します。たくさんのマシンでプログラムを動かすしくみであるKubernetesは、クラスタのデータをすべてetcdに保存しています。「レプリケーション」のレッスンに出てきたメッセージのシステムKafkaは、長くZooKeeperを使っていました。2025年3月のバージョン4.0からは、かわりにRaftで動く自前のクラスタを使っています。
+              を使います。協調サービスはふつう3台か5台で動き、ほかのたくさんのプログラムにロックやリーダー選出の機能を提供します。たくさんのマシンでプログラムを動かすしくみであるKubernetesは、クラスタのデータをすべてetcdに保存しています。「レプリケーション」のレッスンに出てきたメッセージのシステムKafkaは、長くZooKeeperを使っていました。2025年3月のバージョン4.0でZooKeeperは取り除かれ、いまのKafkaはRaftで動く自前のクラスタだけを使います。
             </>
           }
         />
@@ -406,7 +406,7 @@ export default function ConsensusLesson() {
         <p className="consensus-note">
           <T
             en="These times are the lowest that physics allows. Each is the straight-line distance from Tokyo and back, at 200 km per millisecond, the speed of light in glass fiber. Real cables are longer and pass through switches, so real round trips take longer. Disk time is left out."
-            ja="時間は物理で決まる下限です。東京からの直線距離を往復し、光ファイバーの中の光の速さ、1ミリ秒あたり200 kmで割っています。本物のケーブルはもっと長く、途中に機器もあるので、実際の往復時間はこれより長くなります。ディスクの時間は入れていません。"
+            ja="時間は物理で決まる下限です。東京からの往復の直線距離を、光ファイバー中の光の速さ（1ミリ秒あたり200 km）で割った値です。本物のケーブルはもっと長く、途中に機器もあるので、実際の往復時間はこれより長くなります。ディスクの時間は入れていません。"
           />
         </p>
       </Stage>

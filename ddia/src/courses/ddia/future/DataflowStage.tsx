@@ -35,7 +35,7 @@ const TINT: Readonly<Record<Consumer, string>> = { cache: "var(--accent)", searc
 
 const ROLE: Readonly<Record<Consumer, Bi>> = {
   cache: { en: "a copy of each product's status, for fast pages", ja: "商品ごとの状態のコピー。ページをすばやく出すため" },
-  search: { en: "lights up the products you can buy now", ja: "いま買える商品を光らせる" },
+  search: { en: "lights up the products that are in stock", ja: "在庫ありの商品を光らせる" },
   analytics: { en: "counts products per status", ja: "状態ごとに商品の数を数える" },
 };
 

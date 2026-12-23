@@ -20,7 +20,7 @@ export default function BatchLesson() {
               The lessons so far were about online systems. A person sends a request, such as opening a page, and
               waits for the answer, so the system is judged by its response time. Many jobs have nobody waiting. A
               shop's web server writes one line to a log file for every page it serves. Once a night, the shop wants
-              its five most visited pages and a list of products to suggest to each customer. A{" "}
+              its three most visited pages and a list of products to suggest to each customer. A{" "}
               <strong>batch job</strong> reads all of yesterday's log at once, runs for minutes or hours, and writes
               its answers to new files. It is judged by throughput, a term from the "Reliable, scalable, maintainable"
               lesson. For a batch job, throughput is how much input it processes per hour. Stream processing, the next
@@ -29,7 +29,7 @@ export default function BatchLesson() {
           }
           ja={
             <>
-              ここまでのレッスンは、オンラインのシステムの話でした。人がページを開くなどのリクエストを送り、答えを待ちます。だからシステムは応答時間で評価されます。でも、だれも待っていない仕事もたくさんあります。ある店のWebサーバーは、ページを1つ返すたびに、ログファイルに1行書きます。店は毎晩、いちばんよく見られたページ5つと、客ごとにすすめる商品のリストを知りたいとします。
+              ここまでのレッスンは、オンラインのシステムの話でした。人がページを開くなどのリクエストを送り、答えを待ちます。だからシステムは応答時間で評価されます。でも、だれも待っていない仕事もたくさんあります。ある店のWebサーバーは、ページを1つ返すたびに、ログファイルに1行書きます。店は毎晩、いちばんよく見られたページ3つと、客ごとにすすめる商品のリストを知りたいとします。
               <strong>バッチジョブ</strong>
               は、昨日のログをまとめて全部読み、数分から数時間かけて動き、答えを新しいファイルに書き出します。評価の物差しは、「信頼性・スケーラビリティ・保守性」のレッスンで出てきたスループットです。バッチジョブなら、1時間にどれだけの入力を処理できるかです。次のレッスンのストリーム処理は、その中間にあたります。新しいログの行を、届いてから数秒で処理します。
             </>
@@ -224,19 +224,20 @@ export default function BatchLesson() {
               <code>hash(key) mod R</code>, where a hash function turns the key into a number and R is the number of
               reducers. For example, if the hash of /home is 472 and R is 3, then 472 mod 3 = 1, so /home goes to bin 1.
               The partitioning lesson showed that this rule moves most keys when the number of nodes changes. A
-              MapReduce job fixes R before it starts, so that problem does not come up here. Each reducer copies its
-              bin from every mapper and merges them in key order, so all the pairs for one page arrive together. The{" "}
-              <strong>reducer</strong> then does the job of <code>uniq -c</code> and writes one output file. The job
-              is done only when its last reducer is done.
+              MapReduce job fixes R before it starts, so that problem does not come up here. Each mapper sorts each bin by key.
+              Each reducer copies its bin from every mapper and merges them in key order, so all the pairs for one page
+              arrive together. The <strong>reducer</strong> then does the job of <code>uniq -c</code> and writes one
+              output file. The job is done only when its last reducer is done. Sorting the counts and keeping the top 3
+              is a second, small MapReduce job that reads the first job's output.
             </>
           }
           ja={
             <>
               次がシャッフルです。mapperは、組をreducerごとの箱に分けて入れます。箱は
               <code>hash(key) mod R</code>
-              で選びます。ハッシュ関数はキーを数に変える関数で、Rはreducerの数です。たとえば/homeのハッシュが472で、Rが3なら、472 mod 3 = 1なので、/homeは箱1に入ります。「パーティショニング」のレッスンでは、この規則だとノードの数が変わったときにほとんどのキーが動いてしまうことを見ました。MapReduceのジョブでは、Rは始める前に決まって変わらないので、ここではその問題は起きません。reducerは、すべてのmapperから自分の箱をコピーし、キーの順にマージします。だから1つのページの組は、すべてそろって届きます。
+              で選びます。ハッシュ関数はキーを数に変える関数で、Rはreducerの数です。たとえば/homeのハッシュが472で、Rが3なら、472 mod 3 = 1なので、/homeは箱1に入ります。「パーティショニング」のレッスンでは、この規則だとノードの数が変わったときにほとんどのキーが動いてしまうことを見ました。MapReduceのジョブでは、Rは始める前に決まって変わらないので、ここではその問題は起きません。mapperは、それぞれの箱の中身をキーの順に並べ替えておきます。reducerは、すべてのmapperから自分の箱をコピーし、キーの順にマージします。だから1つのページの組は、すべてそろって届きます。
               <strong>reducer</strong>は<code>uniq -c</code>
-              の役をして、出力ファイルを1つ書きます。ジョブが終わるのは、最後のreducerが終わったときです。
+              の役をして、出力ファイルを1つ書きます。ジョブが終わるのは、最後のreducerが終わったときです。数で並べ替えて上位3つを残す作業は、1つ目のジョブの出力を読む、2つ目の小さなMapReduceジョブが受け持ちます。
             </>
           }
         />
@@ -255,8 +256,8 @@ export default function BatchLesson() {
           en={
             <>
               In the skewed input, one page, /viral, suddenly became popular and has 14 of the 24 visits. Every visit to
-              it goes to the same reducer. With 3 reducers, that one gets 16 values and the others get 4 each, and the
-              job waits for it. The partitioning lesson called this uneven split skew. A key with far more records than
+              it goes to the same reducer. With 3 reducers, that one gets 16 values, 14 from /viral and 2 from /home. The others get 4
+              each, and the job waits for the busy one. The partitioning lesson called this uneven split skew. A key with far more records than
               the rest is a hot key. A fourth reducer does
               not help, because all 14 pairs still share one key. One fix sends the hot key's records to several
               reducers at random, then adds up their partial counts in a second, small job.
@@ -264,7 +265,7 @@ export default function BatchLesson() {
           }
           ja={
             <>
-              「偏りあり」の入力では、/viralというページが急に話題になり、24回の訪問のうち14回をしめています。このページへの訪問はすべて同じreducerに行きます。reducerが3台なら、そのreducerだけ値が16個、ほかは4個ずつになり、ジョブはそれを待つことになります。このような不均等な分かれ方を、「パーティショニング」のレッスンでは偏り（スキュー）とよびました。ほかよりずっと多くの記録を持つキーは、ホットキーとよびます。reducerを4台にしても役に立ちません。14個の組はどれも同じキーを持っているからです。対策の1つは、ホットキーの記録をいくつかのreducerにランダムに送り、それぞれの途中の数を2つ目の小さなジョブで足し合わせることです。
+              「偏りあり」の入力では、/viralというページが急に話題になり、24回の訪問のうち14回をしめています。このページへの訪問はすべて同じreducerに行きます。reducerが3台なら、そのreducerには/viralの14個と/homeの2個で、16個の値が届きます。ほかは4個ずつなので、ジョブはその忙しいreducerを待つことになります。このような不均等な分かれ方を、「パーティショニング」のレッスンでは偏り（スキュー）とよびました。ほかよりずっと多くの記録を持つキーは、ホットキーとよびます。reducerを4台にしても役に立ちません。14個の組はどれも同じキーを持っているからです。対策の1つは、ホットキーの記録をいくつかのreducerにランダムに送り、それぞれの途中の数を2つ目の小さなジョブで足し合わせることです。
             </>
           }
         />

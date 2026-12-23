@@ -12,7 +12,8 @@ const COMMAND = "$ kafka-consumer-groups.sh --bootstrap-server broker:9092 --des
 const fmt = (n: number) => n.toLocaleString("en-US");
 /** Pads columns the way kafka-consumer-groups.sh lines them up. */
 const WIDTHS = [8, 11, 16, 16];
-const row = (cells: readonly string[]) => cells.map((c, i) => c.padEnd(WIDTHS[i]!)).join("");
+/** A narrow screen drops the TOPIC column so that LAG stays in view. */
+const row = (cells: readonly string[], skip: number) => cells.slice(skip).map((c, i) => c.padEnd(WIDTHS[i + skip]!)).join("");
 
 /** The smallest of 1, 2 or 5 times a power of ten that is at least `v`. */
 function niceCeil(v: number) {
@@ -130,7 +131,7 @@ export function LagChart() {
           <line className="streams-chart-keep" x1={PAD.left} x2={w - PAD.right} y1={y(kept)} y2={y(kept)} />
           <text className="streams-chart-keep-label" x={PAD.left + 8} y={y(kept) - 6} textAnchor="start">
             {narrow
-              ? t({ en: `Kept: ${RETAIN_S} s of messages`, ja: `残す量：${RETAIN_S}秒分` })
+              ? t({ en: `Kept: ${RETAIN_S} s. Lag past this is lost.`, ja: `残す量：${RETAIN_S}秒分（超えると消える）` })
               : t({ en: `The broker keeps ${RETAIN_S} s of messages. Lag past this line is lost.`, ja: `ブローカーが残すのは${RETAIN_S}秒分。この線を超えたぶんは消えます` })}
           </text>
           <path className="streams-chart-line future" d={path(frames)} />
@@ -174,8 +175,8 @@ export function LagChart() {
       <pre className="streams-shell" aria-label={t({ en: "What kafka-consumer-groups.sh would print at this moment", ja: "この時点でkafka-consumer-groups.shが表示する内容" })}>
         <span className="streams-shell-cmd">{COMMAND}</span>
         {"\n"}
-        {row(["TOPIC", "PARTITION", "CURRENT-OFFSET", "LOG-END-OFFSET"]) + "LAG\n"}
-        {row(["clicks", "0", String(cur.committed), String(cur.end)])}
+        {row(["TOPIC", "PARTITION", "CURRENT-OFFSET", "LOG-END-OFFSET"], narrow ? 1 : 0) + "LAG\n"}
+        {row(["clicks", "0", String(cur.committed), String(cur.end)], narrow ? 1 : 0)}
         <span className={cur.lag > 0 ? "streams-hot" : undefined}>{cur.lag}</span>
       </pre>
 

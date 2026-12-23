@@ -68,7 +68,7 @@
 .batch-readout-value { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
 /* The chart scales down on phones, so its text starts larger there. */
 @media (max-width: 560px) {
-  .batch-gantt-label { font-size: 14px; }
-  .batch-gantt-tick { font-size: 12px; }
-  .batch-gantt-done { font-size: 13px; }
+  .batch-gantt-label { font-size: 17px; }
+  .batch-gantt-tick { font-size: 15px; }
+  .batch-gantt-done { font-size: 14px; }
 }

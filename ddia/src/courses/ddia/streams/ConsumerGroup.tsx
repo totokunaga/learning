@@ -144,7 +144,7 @@ export function ConsumerGroup() {
       </p>
       <p className="streams-note">
         <T
-          en={`The broker in this demo keeps only the newest ${RETAIN} messages of each partition, and the group commits every ${COMMIT_EVERY} ticks, so you can see both limits. Kafka keeps 7 days of messages by default and commits every 5 seconds.`}
+          en={`The broker in this demo keeps only the newest ${RETAIN} messages of each partition, and the group commits every ${COMMIT_EVERY} steps, so you can see both limits. Kafka keeps 7 days of messages by default and commits every 5 seconds.`}
           ja={`このデモのブローカーは、各パーティションの新しいメッセージを${RETAIN}件しか残さず、グループは${COMMIT_EVERY}ステップごとにコミットします。どちらの限界も目で見えるようにするためです。Kafkaは初期設定で、メッセージを7日間残し、5秒ごとにコミットします。`}
         />
       </p>
