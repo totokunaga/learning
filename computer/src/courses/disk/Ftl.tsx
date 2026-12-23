@@ -14,7 +14,7 @@ export default function FtlLesson() {
         <T
           en={
             <>
-              The last lesson ended with a problem. Every edit leaves an invalid page behind. The only way to free
+              The last lesson left a problem. Every edit leaves an invalid page behind. The only way to free
               invalid pages is to erase a whole block, and that also erases any valid pages still in it. The controller
               inside the SSD solves this with software called the <strong>flash translation layer</strong>, or FTL. The
               FTL keeps track of where each piece of data is, frees erase blocks by copying out their valid pages, and
@@ -23,9 +23,9 @@ export default function FtlLesson() {
           }
           ja={
             <>
-              前のレッスンは、ある問題で終わりました。書き換えるたびに、無効なページが1つ残ります。無効なページを空きにもどすにはブロックを丸ごと消去するしかなく、そうするとまだ残っている有効なページも消えてしまいます。SSDの中のコントローラは、
+              前のレッスンには、ひとつ問題が残っていました。書き換えるたびに、無効なページが1つ残ります。無効なページを空きにもどすにはブロックを丸ごと消去するしかなく、そうするとまだ残っている有効なページも消えてしまいます。SSDの中のコントローラは、
               <strong>フラッシュ変換層</strong>
-              （FTL）というソフトウェアでこれを解決します。FTLは、それぞれのデータがどこにあるかを記録し、有効なページを写し出して消去ブロックを空け、すり減り方をチップ全体にならします。
+              （FTL）というソフトウェアでこれを解決します。FTLは、それぞれのデータがどこにあるかを記録し、有効なページを別の場所へ写して消去ブロックを空け、すり減り方をチップ全体にならします。
             </>
           }
         />
@@ -42,14 +42,14 @@ export default function FtlLesson() {
               logical block is a piece of the operating system's data, not an erase block. The operating system expects
               block 7 to stay block 7. Inside the SSD, though, every rewrite goes to a new page. So the
               controller keeps a <strong>mapping table</strong>. The table has one entry for each logical block, and
-              the entry says which physical page holds that block now. Every write changes one entry.
+              the entry says which physical page holds that block now. Every write changes one entry. In these demos, one logical block fills one page.
             </>
           }
           ja={
             <>
-              OSは、論理ブロックアドレス（LBA）という、0から始まる番号でデータを頼みます。論理ブロックはOSが扱うデータのひとかたまりで、消去ブロックとは別のものです。OSは、ブロック7はずっとブロック7のままだと思っています。ところがSSDの中では、書き直すたびに新しいページに書かれます。そこでコントローラは
+              OSは、論理ブロックアドレス（LBA）という、0から始まる番号を使って、データの読み書きを頼みます。論理ブロックはOSが扱うデータのひとかたまりで、消去ブロックとは別のものです。OSは、ブロック7はずっとブロック7のままだと思っています。ところがSSDの中では、書き直すたびに新しいページに書かれます。そこでコントローラは
               <strong>対応表</strong>
-              を持っています。論理ブロック1つにつき1つの項目があり、いまどの物理ページに入っているかを記録しています。書き込むたびに、項目が1つ書き換わります。
+              を持っています。論理ブロック1つにつき1つの項目があり、いまどの物理ページに入っているかを記録しています。書き込むたびに、項目が1つ書き換わります。この図では、論理ブロック1つがページ1つに入るものとしています。
             </>
           }
         />

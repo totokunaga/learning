@@ -122,13 +122,14 @@ export default function BlocksLesson() {
               A drive's size is its block count times its block size. Drive makers count the size on the box in powers
               of 1000, so 1 GB is 1,000,000,000 bytes. The RAM part counted in powers of 1024 instead, because 1024 is a
               round number in binary. The page and block sizes in these disk lessons count that way too, so a 4 KB
-              block is 4,096 bytes. Many programs also divide a drive's size by 1024. 1024³ bytes is a gibibyte, or GiB, about 7%
-              more than a GB.
+              block is 4,096 bytes. Windows and many other programs divide a drive's size by 1024 too, so a 1 TB drive
+              shows as about 931 GB. Strictly, 1024 bytes is a kibibyte, or KiB, and 1024³ bytes is a gibibyte, or
+              GiB, about 7% more than a GB.
             </>
           }
           ja={
             <>
-              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは箱に書く容量を1000の累乗で数えるので、1 GBは1,000,000,000バイトです。「RAMのしくみ」では、代わりに1024の累乗で数えました。2進数では1024がきりのいい数だからです。ディスクのレッスンに出てくるページやブロックの大きさも同じ数え方なので、4 KBのブロックは4,096バイトです。多くのプログラムも、ドライブの容量を1024で割ります。1024³バイトはギビバイト（GiB）とよばれ、GBより約7%大きくなります。
+              ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは箱に書く容量を1000の累乗で数えるので、1 GBは1,000,000,000バイトです。「RAMのしくみ」では、代わりに1024の累乗で数えました。2進数では1024がきりのいい数だからです。ディスクのレッスンに出てくるページやブロックの大きさも同じ数え方なので、4 KBのブロックは4,096バイトです。Windowsなど多くのプログラムもドライブの容量を1024で割るので、1 TBのドライブは約931 GBと表示されます。正しくは、1024バイトはキビバイト（KiB）、1024³バイトはギビバイト（GiB）とよび、1 GiBは1 GBより約7%大きくなります。
             </>
           }
         />
@@ -147,13 +148,13 @@ export default function BlocksLesson() {
           <T
             en={
               <>
-                Old MBR <Term def={GLOSSARY.partitionTable}>partition tables</Term> store block numbers in 32 bits. With 512-byte blocks, that reaches only 2 TiB.
+                Old MBR <Term def={GLOSSARY.partitionTable}>partition tables</Term> store block numbers in 32 bits. With 512-byte blocks, that reaches only 2 TiB (1024⁴ bytes).
                 Bigger drives use GPT partition tables, which store 64-bit block numbers.
               </>
             }
             ja={
               <>
-                古いMBRという<Term def={GLOSSARY.partitionTable}>パーティション表</Term>は、ブロックの番号を32ビットで記録します。ブロックが512バイトなら、届くのは2 TiBまでです。もっと大きなドライブでは、64ビットの番号を記録するGPTというパーティション表を使います。
+                古いMBRという<Term def={GLOSSARY.partitionTable}>パーティション表</Term>は、ブロックの番号を32ビットで記録します。ブロックが512バイトなら、届くのは2 TiB（1024⁴バイト）までです。もっと大きなドライブでは、64ビットの番号を記録するGPTというパーティション表を使います。
               </>
             }
           />

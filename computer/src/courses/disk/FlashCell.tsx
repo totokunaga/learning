@@ -60,14 +60,14 @@ export default function FlashCellLesson() {
                 <strong>Floating gate or charge trap.</strong> The layer that holds electrons. Insulator surrounds it on
                 every side, so an electron that gets in has no wire to leave by. Older cells use a floating gate of
                 polysilicon, which conducts. Most 3D NAND made today uses a charge trap layer of silicon nitride, which
-                is an insulator.
+                is an insulator. Electrons that get in stick to defects in the nitride and cannot move.
               </>
             }
             ja={
               <>
                 <strong>浮遊ゲートまたは電荷トラップ。</strong>
                 電子をためておく層です。まわりをすべて絶縁体に囲まれているので、中に入った電子には出ていくための配線がありません。古いセルは、電気を通すポリシリコンでできた浮遊ゲートを使います。いま作られている3D
-                NANDのほとんどは、絶縁体である窒化シリコンの電荷トラップ層を使います。
+                NANDのほとんどは、絶縁体である窒化シリコンの電荷トラップ層を使います。入った電子は窒化シリコンの中の欠陥にとらえられ、動けなくなります。
               </>
             }
           />
@@ -133,12 +133,12 @@ export default function FlashCellLesson() {
               threshold voltage. The negative charge of the trapped electrons cancels part of the gate voltage, so they
               raise the cell's threshold voltage. To read the cell, the chip puts a read voltage on the gate and checks
               whether current flows. The read voltage is between the threshold voltage of an erased cell and that of a
-              programmed cell.
+              programmed cell. If current flows, the cell is erased and reads 1. If not, it holds electrons and reads 0.
             </>
           }
           ja={
             <>
-              「CPUのしくみ」の「トランジスタという小さなスイッチ」のレッスンで見たように、トランジスタはゲートの電圧がしきい値電圧を超えるとONになります。閉じこめた電子のマイナスの電荷は、ゲートの電圧の一部を打ち消します。そのため、書き込んだセルのしきい値電圧は高くなります。読み出すときは、ゲートに読み出し電圧をかけ、電流が流れるかどうかを調べます。読み出し電圧は、消去したセルと書き込んだセルの、2つのしきい値電圧の間にあります。
+              「CPUのしくみ」の「トランジスタという小さなスイッチ」のレッスンで見たように、トランジスタはゲートの電圧がしきい値電圧を超えるとONになります。閉じこめた電子のマイナスの電荷は、ゲートの電圧の一部を打ち消します。そのため、書き込んだセルのしきい値電圧は高くなります。読み出すときは、ゲートに読み出し電圧をかけ、電流が流れるかどうかを調べます。読み出し電圧は、消去したセルと書き込んだセルの、2つのしきい値電圧の間にあります。電流が流れれば消去したセルで1、流れなければ電子が入っているセルで0です。
             </>
           }
         />
@@ -201,13 +201,13 @@ export default function FlashCellLesson() {
             <>
               The charge doesn't have to be all or nothing. If the chip programs a cell in short pulses and checks the
               cell after each one, it can stop at one of several levels. Four levels store 2 bits, 8 levels store 3 bits, and 16 levels store 4
-              bits. These cells are called MLC, TLC, and QLC, and a cell with one bit is SLC. To read a cell with more
+              bits. These cells are called MLC (the name is older than TLC), TLC, and QLC, and a cell with one bit is SLC. To read a cell with more
               levels, the chip tries more read voltages.
             </>
           }
           ja={
             <>
-              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4つなら2ビット、8つなら3ビット、16個なら4ビットを記録できます。このようなセルをMLC、TLC、QLCとよび、1ビットのセルをSLCとよびます。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
+              電荷は「全部か、ゼロか」でなくてもかまいません。チップが短いパルスで少しずつ書き込み、1回ごとにセルを確かめれば、いくつかあるレベルのどれかで止めることができます。レベルが4つなら2ビット、8つなら3ビット、16個なら4ビットを記録できます。このようなセルをMLC（TLCより前からある名前です）、TLC、QLCとよび、1ビットのセルをSLCとよびます。レベルが多いセルを読むときは、チップはより多くの読み出し電圧を試します。
             </>
           }
         />

@@ -25,11 +25,11 @@ export const lessons: readonly Lesson[] = [
         { en: "Inside the aluminum or glass itself", ja: "アルミニウムやガラスそのものの中" },
         { en: "In a thin magnetic film on the surface", ja: "表面をおおう、薄い磁性の膜の中" },
         { en: "In tiny holes punched through the disk", ja: "円盤にあけた小さな穴" },
-        { en: "In a flash chip glued to the center", ja: "中心に貼りつけたフラッシュチップ" },
+        { en: "In the circuit board under the platter", ja: "プラッタの下の基板の中" },
       ],
       answer: 1,
       explanation: {
-        en: "The aluminum or glass gives the platter a flat, stiff base. The bits sit in a cobalt alloy magnetic film only 10 to 20 nanometers thick, sputtered onto each side and covered with a carbon layer that protects it.",
+        en: "The aluminum or glass gives the platter a flat, stiff base. The bits sit in a cobalt alloy magnetic film only 10 to 20 nanometers thick, deposited as a thin coating on each side and covered with a carbon layer that protects it.",
         ja: "アルミニウムやガラスは、平らで曲がらない土台です。ビットがあるのは、両面に吹きつけたコバルト合金の膜の中です。厚さは10〜20ナノメートルしかなく、上を炭素の保護膜がおおっています。",
       },
     },
@@ -61,7 +61,7 @@ export const lessons: readonly Lesson[] = [
   {
     id: "mechanics",
     title: { en: "Spin and seek", ja: "回転とシーク" },
-    tagline: { en: "Why an HDD has to wait for the right spot to come around", ja: "HDDが、目的の場所が回ってくるのを待たなければならないわけ" },
+    tagline: { en: "Why an HDD has to wait for the right spot to come around", ja: "目的の場所が回ってくるまで、HDDが待たなければならないわけ" },
     icon: "💿",
     Body: MechanicsLesson,
     quiz: {
@@ -197,8 +197,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "Deleting only changes the file system's records. It removes the name from the directory and marks the blocks free. The bytes stay on an HDD until a new file reuses those blocks. On an SSD, the TRIM command tells the controller the pages are invalid, so garbage collection erases them sooner.",
-        ja: "削除で変わるのは、ファイルシステムの記録だけです。ディレクトリから名前を消し、ブロックを空きとして記録します。HDDでは、新しいファイルがそのブロックを使うまで、バイトはそのまま残ります。SSDでは、TRIMコマンドでコントローラにそのページが無効だと伝えるので、ガベージコレクションが早めに消去します。",
+        en: "Deleting only changes the file system's records. It removes the name from the directory and marks the blocks free. The bytes stay on an HDD until a new file reuses those blocks. On an SSD, the TRIM command tells the controller which blocks are no longer used. The controller marks their pages invalid, so garbage collection erases them sooner.",
+        ja: "削除で変わるのは、ファイルシステムの記録だけです。ディレクトリから名前を消し、ブロックを空きとして記録します。HDDでは、新しいファイルがそのブロックを使うまで、バイトはそのまま残ります。SSDでは、TRIMコマンドで、どのブロックがもう使われていないかをコントローラに伝えます。コントローラがそのページを無効にするので、ガベージコレクションが早めに消去します。",
       },
     },
   },
@@ -216,13 +216,13 @@ export const lessons: readonly Lesson[] = [
       choices: [
         { en: "SSDs store data in a more compressed form", ja: "SSDはデータをより強く圧縮しているから" },
         { en: "An SSD has no head to move and no platter to wait for", ja: "SSDには、動かすヘッドも、回ってくるのを待つプラッタもないから" },
-        { en: "SSD cables are shorter", ja: "SSDのケーブルのほうが短いから" },
-        { en: "HDDs read only one bit per second", ja: "HDDは1秒に1ビットしか読めないから" },
+        { en: "An SSD's link carries more bytes per second", ja: "SSDの接続のほうが、1秒に多くのバイトを運べるから" },
+        { en: "An SSD reads many chips at once even for a single request", ja: "SSDは、1回の読み出しでも何枚ものチップを同時に読むから" },
       ],
       answer: 1,
       explanation: {
-        en: "Each scattered read costs an HDD a seek and half a turn on average, often more than 10 ms. An SSD finds any page electronically in tens of microseconds, and when many reads are queued, it reads many chips at once. For one long file read in order, the gap shrinks to about 3 times for a SATA SSD and about 30 times for an NVMe SSD.",
-        ja: "散らばった読み出しのたびに、HDDはシークと平均半回転を待つので、10 ms 以上かかることもよくあります。SSDはどのページでも電気的に数十マイクロ秒で見つけ、たくさんの読み出しが待っていれば、何枚ものチップを同時に読みます。1つの長いファイルを順番に読むときは、その差はSATAのSSDなら約3倍、NVMeのSSDなら約30倍にまで縮まります。",
+        en: "Each scattered read costs an HDD a seek and half a turn on average, often more than 10 ms. An SSD finds any page electronically in tens of microseconds, and when many reads are queued, it reads many chips at once. A faster link matters mostly for reads in order. For one long file read in order, the gap shrinks to about 3 times for a SATA SSD and about 30 times for an NVMe SSD.",
+        ja: "散らばった読み出しのたびに、HDDはシークと平均半回転を待つので、10 ms 以上かかることもよくあります。SSDはどのページでも電気的に数十マイクロ秒で見つけ、たくさんの読み出しが待っていれば、何枚ものチップを同時に読みます。接続の速さが効くのは、おもに順番に読むときです。1つの長いファイルを順番に読むときは、その差はSATAのSSDなら約3倍、NVMeのSSDなら約30倍にまで縮まります。",
       },
     },
   },
