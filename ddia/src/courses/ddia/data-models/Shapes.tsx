@@ -5,7 +5,7 @@ import { T, useT, type Bi } from "../../../i18n";
 import { MODELS, QUERIES, personName, run, type ModelId, type QueryId } from "./models";
 import { QUERY_TEXT, queryLines } from "./queries";
 import { buildShapes, type ShapesView } from "./shapesScene";
-import { useNarrow } from "./useNarrow";
+import { useNarrow } from "../../../components/useNarrow";
 
 const MODEL: Record<ModelId, Bi> = {
   relational: { en: "Relational", ja: "リレーショナル" },

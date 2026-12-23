@@ -5,7 +5,8 @@ import { Stage, Steady, useTicker } from "../../../components/ui";
 import { T, useT, type Bi } from "../../../i18n";
 import { eventAt, leaseAt, PAUSES, simulateLease, type Client, type LeaseEvent, type LeaseRun } from "./lease";
 import { buildLeaseScene, LEASE_TARGET, type LeaseView } from "./leaseScene";
-import { useNarrow, useOnFirstView } from "./hooks";
+import { useNarrow } from "../../../components/useNarrow";
+import { useOnFirstView } from "./hooks";
 
 const TICK_MS = 50;
 /** Simulated seconds per real second. */

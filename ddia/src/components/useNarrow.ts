@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 const QUERY = "(max-width: 560px)";
 
-/** True on phone-width screens, where the Shapes scene lays itself out in columns and needs a taller canvas. */
+/** True on a phone-width screen, so a stage can give its 3D scene a different height or layout. */
 export function useNarrow() {
   const [narrow, setNarrow] = useState(() => matchMedia(QUERY).matches);
   useEffect(() => {

@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import * as THREE from "three";
 
 /**
@@ -14,15 +13,3 @@ export function frameBox(camera: THREE.PerspectiveCamera, target: THREE.Vector3,
   if (Math.abs(dir.length() - need) > 1e-3) camera.position.copy(target).add(dir.setLength(need));
 }
 
-/** True while the window is at most `px` wide, so a scene can be shorter on a phone. */
-export function useNarrow(px = 560) {
-  const query = `(max-width: ${px}px)`;
-  const [narrow, setNarrow] = useState(() => matchMedia(query).matches);
-  useEffect(() => {
-    const mq = matchMedia(query);
-    const on = () => setNarrow(mq.matches);
-    mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
-  }, [query]);
-  return narrow;
-}

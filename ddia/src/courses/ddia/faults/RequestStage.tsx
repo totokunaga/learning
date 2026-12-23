@@ -5,7 +5,8 @@ import { Stage, Steady, useTicker } from "../../../components/ui";
 import { T, useT, type Bi } from "../../../i18n";
 import { EXTRA_MS, FATES, simulate, type Fate } from "./request";
 import { buildRequestScene, REQUEST_TARGET, type RequestView } from "./requestScene";
-import { useNarrow, useOnFirstView } from "./hooks";
+import { useNarrow } from "../../../components/useNarrow";
+import { useOnFirstView } from "./hooks";
 
 const TICK_MS = 40;
 /** Simulated milliseconds per real millisecond. */

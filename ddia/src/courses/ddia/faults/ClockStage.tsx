@@ -1,7 +1,7 @@
 import { useState, type PointerEvent } from "react";
 import { Stage, Steady } from "../../../components/ui";
 import { T, useT, type Bi } from "../../../i18n";
-import { useNarrow } from "./hooks";
+import { useNarrow } from "../../../components/useNarrow";
 import { GAP_MS, GOOGLE_PPM, lostShare, offsetMs, stamps, SYNCS_S, worstSkewMs } from "./clock";
 
 /** The chart is narrower on a phone, so its text stays readable when it scales down. */

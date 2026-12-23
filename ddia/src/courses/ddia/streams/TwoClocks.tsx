@@ -3,7 +3,7 @@ import { ThreeView } from "../../../components/ThreeView";
 import { Stage } from "../../../components/ui";
 import { T, useT, type Bi } from "../../../i18n";
 import { buildBins } from "./binsScene";
-import { useNarrow } from "./frame";
+import { useNarrow } from "../../../components/useNarrow";
 import { EVENTS, MAX_WAIT, busiest, clockLabel, droppedCount, tumble, type Clock } from "./windows";
 
 const VIEW = { position: [0, 5.4, 10], target: [0, 1.35, 1] } as const;

@@ -3,7 +3,7 @@ import { ThreeView } from "../../../components/ThreeView";
 import { Stage, Steady, useTicker } from "../../../components/ui";
 import { T, useT } from "../../../i18n";
 import { COMMIT_EVERY, CONSUMER_IDS, RETAIN, crash, initial, join, lag, setSpeed, step, type ConsumerId, type GroupState } from "./group";
-import { useNarrow } from "./frame";
+import { useNarrow } from "../../../components/useNarrow";
 import { buildLog } from "./logScene";
 
 const TICK_MS = 700;

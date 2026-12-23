@@ -5,7 +5,7 @@ import { T, useT, type Bi } from "../../../i18n";
 import { NODES, WORKLOADS, WRITES, hotNodes, loads, readAsks, spans, writesFor, type Choice, type Scheme, type WorkloadId } from "./placement";
 import { buildPlacementScene, type PlacementSceneState } from "./placementScene";
 import { Seg } from "./Seg";
-import { useNarrow } from "./useNarrow";
+import { useNarrow } from "../../../components/useNarrow";
 
 const LETTERS = ["A", "B", "C", "D"] as const;
 

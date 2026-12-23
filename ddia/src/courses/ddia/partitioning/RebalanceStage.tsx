@@ -4,7 +4,7 @@ import { T, useT } from "../../../i18n";
 import { KEYS, MAX_NODES, MIN_NODES, initial, placement, resize, type Cluster, type Strategy } from "./rebalance";
 import { NODE_LETTERS, buildRebalanceScene, type RebalanceSceneState } from "./rebalanceScene";
 import { Seg } from "./Seg";
-import { useNarrow } from "./useNarrow";
+import { useNarrow } from "../../../components/useNarrow";
 
 const STRATEGIES = [
   { id: "modN", label: { en: "hash(key) mod N", ja: "hash(key) mod Nで決める" } },
