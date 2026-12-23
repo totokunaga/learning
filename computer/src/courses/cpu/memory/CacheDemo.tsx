@@ -130,7 +130,7 @@ export function CacheDemo() {
     <Stage
       title={{ en: "Cache hit vs. cache miss", ja: "キャッシュヒットとキャッシュミス" }}
       hint={{
-        en: "Click any RAM cell to load it. Click the same one again and watch it come from the cache.",
+        en: "Click any RAM box to load it. Click the same one again and watch it come from the cache.",
         ja: "RAMのマスをクリックすると、その値を読み込みます。同じマスをもう一度クリックすると、今度はキャッシュから届くようすが見られます。",
       }}
     >

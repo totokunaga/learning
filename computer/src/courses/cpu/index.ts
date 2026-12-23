@@ -146,8 +146,8 @@ export const lessons = [
       ],
       answer: 1,
       explanation: {
-        en: "Reading from RAM takes about 100 clock cycles. A small cache next to the core holds recently used data, and reading from it takes about 4 cycles.",
-        ja: "RAMから読むには約100クロックサイクルかかります。コアのすぐ隣にある小さなキャッシュは最近使ったデータを持っていて、約4サイクルで読めます。",
+        en: "Reading from RAM takes about 100 ns, which is a few hundred clock cycles. A small cache next to the core holds recently used data, and reading from it takes about 4 cycles.",
+        ja: "RAMから読むには約100 ns、つまり数百クロックサイクルかかります。コアのすぐ隣にある小さなキャッシュは最近使ったデータを持っていて、約4サイクルで読めます。",
       },
     },
   },

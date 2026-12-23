@@ -227,18 +227,17 @@ export default function MemoryLesson() {
                 the bookshelf, L3 the storeroom down the hall. RAM is a trip to the library across town. The{" "}
                 <Term def={GLOSSARY.ssd}>SSD</Term> is like
                 ordering a book from a library in another city. If grabbing the note takes 1 second, the trip across
-                town takes about 2 minutes, and the book from another city takes more than a day.
+                town takes about 5 minutes, and the book from another city takes more than a day.
               </>
             }
             ja={
               <>
-                宿題をしているところを想像してください。レジスタは、もう机の上にあるメモです。L1は机の引き出し、L2は本棚、L3は廊下の先の物置です。RAMは、町の反対側にある図書館まで出かけるようなものです。<Term def={GLOSSARY.ssd}>SSD</Term>は、別の町の図書館から本を取り寄せるようなものです。机のメモを手に取るのに1秒かかるとすると、町の反対側までは約2分、別の町からの本は1日以上かかります。
+                宿題をしているところを想像してください。レジスタは、もう机の上にあるメモです。L1は机の引き出し、L2は本棚、L3は廊下の先の物置です。RAMは、町の反対側にある図書館まで出かけるようなものです。<Term def={GLOSSARY.ssd}>SSD</Term>は、別の町の図書館から本を取り寄せるようなものです。机のメモを手に取るのに1秒かかるとすると、町の反対側までは約5分、別の町からの本は1日以上かかります。
               </>
             }
           />
         </p>
       </Callout>
-      <RealPhotos ids={["ddr5-ram-stick", "m2-ssd-flash"]} />
 
       <h2>
         <T en="Why caches work" ja="キャッシュが役に立つわけ" />

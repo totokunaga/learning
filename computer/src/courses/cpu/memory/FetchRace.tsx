@@ -3,8 +3,8 @@ import { Stage } from "../../../components/ui";
 import { T, useT } from "../../../i18n";
 import { HIERARCHY, MEMORY, humanTime } from "./logic";
 
-const MS_PER_CYCLE = 30;
-const RACE_MS = 4500;
+const MS_PER_CYCLE = 15;
+const RACE_MS = 5400;
 
 function useRaceClock(startedAt: number | null): number {
   const [frame, setFrame] = useState({ startedAt, elapsed: 0 });

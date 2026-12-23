@@ -38,13 +38,13 @@ export default function AdderLesson() {
           en={
             <>
               To read a binary number, add up the place values of the columns that hold a 1. For example,{" "}
-              <code>1010</code> is 8 + 2 = 10. Each 0-or-1 digit is called a <strong>bit</strong>.
+              <code>1010</code> is 8 + 2 = 10. Each digit is one bit, the same 0 or 1 that a wire carried in the electric signals lesson.
             </>
           }
           ja={
             <>
               2進数を読むには、1が入っている桁の位の値を足します。たとえば<code>1010</code>は 8 + 2 = 10
-              です。0か1が入る1つひとつの桁を<strong>ビット</strong>と呼びます。
+              です。1つひとつの桁が1ビットで、電気信号のレッスンで配線が運んでいた0や1と同じものです。
             </>
           }
         />

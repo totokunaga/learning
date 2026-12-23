@@ -51,13 +51,13 @@ describe("SR latch", () => {
 describe("memory hierarchy", () => {
   it("gets slower at every step away from the core", () => {
     const cycles = HIERARCHY.map((id) => MEMORY[id].cycles);
-    expect(cycles).toEqual([1, 4, 12, 40, 100, 100_000]);
+    expect(cycles).toEqual([1, 4, 12, 40, 300, 100_000]);
   });
 
   it("describes latencies on a human scale", () => {
     expect(humanTime(1).en).toBe("1 second");
     expect(humanTime(40).en).toBe("40 seconds");
-    expect(humanTime(100).en).toBe("about 2 minutes");
+    expect(humanTime(300).en).toBe("about 5 minutes");
     expect(humanTime(100_000).en).toBe("about 28 hours");
     expect(humanTime(3_000_000).en).toBe("about 35 days");
   });
@@ -65,7 +65,7 @@ describe("memory hierarchy", () => {
   it("describes the same latencies in Japanese", () => {
     expect(humanTime(1).ja).toBe("1秒");
     expect(humanTime(40).ja).toBe("40秒");
-    expect(humanTime(100).ja).toBe("約2分");
+    expect(humanTime(300).ja).toBe("約5分");
     expect(humanTime(100_000).ja).toBe("約28時間");
     expect(humanTime(3_000_000).ja).toBe("約35日");
   });

@@ -91,30 +91,6 @@ export const photos = [
     },
   },
   {
-    id: "ddr5-ram-stick",
-    file: "File:SK hynix 16GB DDR5-5600 UDIMM HMCG78AGBUA084N BA.jpg",
-    alt: {
-      en: "Two views of a green RAM stick, one showing its label and one showing a row of eight black chips",
-      ja: "緑色のRAMモジュールを2つの面から写した写真。片方にはラベル、もう片方には8個並んだ黒いチップが見える",
-    },
-    caption: {
-      en: "A 16 GB RAM stick, the same capacity as the RAM in the fetch race. The row of eight black chips holds the data, and the gold edge plugs into the motherboard.",
-      ja: "16 GBのRAMモジュールで、上のフェッチ競争に出てきたRAMと同じ容量です。8個並んだ黒いチップがデータを記憶し、金色の端子をマザーボードに差し込みます。",
-    },
-  },
-  {
-    id: "m2-ssd-flash",
-    file: "File:Western Digital SN850X NVME solid state drive 8TB back side.jpg",
-    alt: {
-      en: "The back of a long, thin black SSD board with two large black chips and gold contacts at one end",
-      ja: "細長い黒いSSD基板の裏側。大きな黒いチップが2個あり、片方の端に金色の端子がある",
-    },
-    caption: {
-      en: "An SSD, the slowest level in the fetch race. The two large black chips are flash memory, which keeps your files when the power is off.",
-      ja: "フェッチ競争でいちばん遅かったSSDです。大きな黒いチップ2個はフラッシュメモリで、電源を切ってもファイルが消えません。",
-    },
-  },
-  {
     id: "zen4-die-cache",
     file: "File:AMD@5nmCCD(6nmIOD)@Zen4@Raphael@Ryzen 5 7600@100-000001015 BQ 2246SUY 9LS4795W20142 DSCx14 CCD poly@5xBF.jpg",
     alt: {

@@ -70,26 +70,6 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Animation_Technologies_LifeView_LR25_-_Hitachi_LS273-2523.jpg"
   },
   {
-    "id": "ddr5-ram-stick",
-    "src": "photos/ddr5-ram-stick.jpg",
-    "width": 960,
-    "height": 537,
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "author": "ITEagle Europe - Sebastiaan Broekhoven",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:SK_hynix_16GB_DDR5-5600_UDIMM_HMCG78AGBUA084N_BA.jpg"
-  },
-  {
-    "id": "m2-ssd-flash",
-    "src": "photos/m2-ssd-flash.jpg",
-    "width": 960,
-    "height": 540,
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "author": "4300streetcar",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Western_Digital_SN850X_NVME_solid_state_drive_8TB_back_side.jpg"
-  },
-  {
     "id": "zen4-die-cache",
     "src": "photos/zen4-die-cache.jpg",
     "width": 960,

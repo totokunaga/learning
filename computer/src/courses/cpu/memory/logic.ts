@@ -62,7 +62,7 @@ export const MEMORY: Record<MemoryLevelId, MemoryLevel> = {
   ram: {
     name: { en: "RAM", ja: "RAM" },
     size: "16 GB",
-    cycles: 100,
+    cycles: 300,
     atLeast: true,
     icon: "🏛️",
     place: { en: "the library across town", ja: "町の反対側の図書館" },
