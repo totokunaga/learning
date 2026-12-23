@@ -93,9 +93,12 @@ export function DiskFarm() {
         <button
           type="button"
           className="btn"
-          disabled={bugDay !== null || shown >= DAYS}
+          disabled={bugDay !== null}
           onClick={() => {
-            setBugDay(shown + 1);
+            // After a finished year, start a new one so the bug has days left to hit.
+            const done = shown >= DAYS;
+            if (done) setShown(0);
+            setBugDay(done ? 30 : shown + 1);
             setPlaying(true);
           }}
         >

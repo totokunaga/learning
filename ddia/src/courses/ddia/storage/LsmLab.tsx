@@ -85,7 +85,7 @@ export function LsmLab() {
           <T en="Write amplification" ja="書き込み増幅" /> <b className="mono st-warn">{amp ? `${amp.toFixed(2)}×` : "-"}</b>
         </span>
         <span>
-          <T en="Flushes" ja="書き出し" /> <b className="mono">{s.flushes}</b>
+          <T en="Flushes" ja="書き出し（フラッシュ）" /> <b className="mono">{s.flushes}</b>
         </span>
         <span>
           <T en="Compactions" ja="コンパクション" /> <b className="mono">{s.compactions}</b>

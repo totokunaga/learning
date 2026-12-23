@@ -33,8 +33,8 @@ export const lessons: readonly Lesson[] = [
       ],
       answer: 1,
       explanation: {
-        en: "p99 is the 99th percentile. Sort the response times, and 99% of them are at or below it. The slowest 1% is the tail. Amazon sets its internal targets at p99.9 because the slowest requests often come from the customers with the most data in their accounts.",
-        ja: "p99は99パーセンタイルのことです。応答時間を小さい順に並べると、99%がこの値以下になります。残りの遅い1%を「テール」と呼びます。Amazonは社内の目標をp99.9で決めています。いちばん遅いリクエストは、アカウントのデータがいちばん多い顧客のものであることが多いからです。",
+        en: "p99 is the 99th percentile. Sort the response times, and 99% of them are at or below it. The slowest 1% is the tail. Amazon sets its internal targets at p99.9 because the slowest requests often come from the customers with the most data in their accounts, and those are its most valuable customers.",
+        ja: "p99は99パーセンタイルのことです。応答時間を小さい順に並べると、99%がこの値以下になります。残りの遅い1%を「テール」と呼びます。Amazonは社内の目標をp99.9で決めています。いちばん遅いリクエストは、アカウントのデータがいちばん多い顧客のものであることが多く、そうした顧客がいちばん大切な顧客だからです。",
       },
     },
   },

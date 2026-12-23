@@ -41,12 +41,12 @@ export default function ReliabilityLesson() {
               A parent stores every photo of their children in the app. One morning a disk breaks. Do the photos
               survive? On a holiday, ten times as many people upload at once. Does the app become very slow? A year
               later, the team wants to add video. Can they? These questions are about reliability, scalability, and
-              maintainability. Each one can be measured, and this lesson shows how.
+              maintainability. Reliability and scalability can be measured, and this lesson shows how.
             </>
           }
           ja={
             <>
-              ある親が、子どもの写真をすべてこのアプリに保存しているとします。ある朝、ディスクが1台壊れました。写真は無事でしょうか。休日には、ふだんの10倍の人が同時にアップロードします。アプリはひどく遅くならないでしょうか。1年後、チームは動画も扱えるようにしたくなりました。できるでしょうか。これらは、信頼性、スケーラビリティ、保守性についての問いです。どれも数字で測れます。このレッスンでは、その測り方を見ていきます。
+              ある親が、子どもの写真をすべてこのアプリに保存しているとします。ある朝、ディスクが1台壊れました。写真は無事でしょうか。休日には、ふだんの10倍の人が同時にアップロードします。アプリはひどく遅くならないでしょうか。1年後、チームは動画も扱えるようにしたくなりました。できるでしょうか。これらは、信頼性、スケーラビリティ、保守性についての問いです。信頼性とスケーラビリティは数字で測れます。このレッスンでは、その測り方を見ていきます。
             </>
           }
         />
@@ -338,7 +338,7 @@ export default function ReliabilityLesson() {
           {
             name: { en: "Throughput", ja: "スループット" },
             how: {
-              en: "Requests or records, the items of data, handled per second. The server counts them, and a dashboard, a screen that shows the state of a system, draws them as a graph. A job that works through a large file reports records per second, and an online service reports requests per second.",
+              en: "The number of requests, or of records (items of data), handled per second. The server counts them, and a dashboard, a screen that shows the state of a system, draws them as a graph. A job that works through a large file reports records per second, and an online service reports requests per second.",
               ja: "1秒あたりに処理したリクエストやレコード（データ1件）の数です。サーバーが数え、ダッシュボード（状態を見せる画面）にグラフで表示します。大きなファイルを順に処理する仕事なら1秒あたりのレコード数、オンラインのサービスなら1秒あたりのリクエスト数を見ます。",
             },
             example: {

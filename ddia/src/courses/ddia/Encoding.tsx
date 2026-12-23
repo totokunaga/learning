@@ -47,8 +47,8 @@ export default function EncodingLesson() {
           {
             term: { en: "Schema", ja: "スキーマ" },
             def: {
-              en: "A written description of the fields a record has, with their names and types. Binary formats, the ones that are not text, use it to leave the names out of the bytes.",
-              ja: "レコードがどんなフィールドを持つかを、名前と型とともに書いた説明。バイナリ形式（文字ではない形式）はこれを使って、バイトから名前を省きます。",
+              en: "A written description of the fields a record has, with their names and types. Formats such as Thrift, Protocol Buffers and Avro use it to leave the names out of the bytes.",
+              ja: "レコードがどんなフィールドを持つかを、名前と型とともに書いた説明。Thrift、Protocol Buffers、Avroのような形式はこれを使って、バイトから名前を省きます。",
             },
           },
           {
@@ -145,8 +145,8 @@ export default function EncodingLesson() {
       <Callout kind="analogy">
         <p>
           <T
-            en="A schema works like the printed labels on a paper form. Once both sides have the same blank form, you only need to send the answers written in its boxes, not the label printed above each box. Thrift and Protocol Buffers number each box and send the number with each answer. Avro sends the answers in order with no box numbers, so both sides must hold the very same form."
-            ja="スキーマは、紙の申込書に印刷された欄の見出しに似ています。両方の側が同じ白紙の申込書を持っていれば、送るのは欄に書いた答えだけでよく、欄の上に印刷された見出しまで送る必要はありません。ThriftとProtocol Buffersは欄に番号をふり、答えといっしょにその番号も送ります。Avroは欄の番号もつけずに答えを順に送るので、両方がまったく同じ申込書を持っていなければなりません。"
+            en="A schema works like the printed labels on a paper form. Once both sides have the same blank form, you only need to send the answers written in its boxes, not the label printed above each box. Thrift and Protocol Buffers number each box and send the number with each answer. Avro sends the answers in order with no box numbers, so the reader must have the exact form the writer used. It then copies each answer into its own, possibly newer, form by matching the labels."
+            ja="スキーマは、紙の申込書に印刷された欄の見出しに似ています。両方の側が同じ白紙の申込書を持っていれば、送るのは欄に書いた答えだけでよく、欄の上に印刷された見出しまで送る必要はありません。ThriftとProtocol Buffersは欄に番号をふり、答えといっしょにその番号も送ります。Avroは欄の番号もつけずに答えを順に送るので、読む側は、書いた側が使ったのとまったく同じ申込書を持っていなければなりません。そのうえで、見出しを照らし合わせて、それぞれの答えを自分の（もっと新しいかもしれない）申込書に写します。"
           />
         </p>
       </Callout>
@@ -356,7 +356,8 @@ export default function EncodingLesson() {
             <>
               <strong>LinkedIn's Espresso, 2015.</strong> LinkedIn described its document database Espresso publicly
               in January 2015. Espresso stores its records in Avro. Every record keeps the version of the schema it was
-              written with. Using Avro's rules for changing schemas, the database can read a five-year-old record next
+              written with. To read a record, the code looks up that version, matches its fields by name against its own
+              schema, skips fields it does not know, and fills in defaults for missing ones. Using Avro's rules for changing schemas, the database can read a five-year-old record next
               to one written a moment ago. Rewriting every old record each time the schema changes would be slow and
               costly on a large dataset, so most databases avoid it.
             </>
@@ -364,7 +365,7 @@ export default function EncodingLesson() {
           ja={
             <>
               <strong>LinkedInのEspresso、2015年。</strong>
-              LinkedInは2015年1月に、ドキュメントデータベースEspressoを公に紹介しました。Espressoは、レコードをAvroで保存しています。どのレコードも、書いたときのスキーマの版を覚えています。そのため、Avroのスキーマ変更の決まりを使えば、5年前のレコードも、いま書いたレコードも並べて読めます。スキーマを変えるたびに古いレコードを全部書きなおすのは、大きなデータでは時間もお金もかかるので、たいていのデータベースはそれを避けます。
+              LinkedInは2015年1月に、ドキュメントデータベースEspressoを公に紹介しました。Espressoは、レコードをAvroで保存しています。どのレコードも、書いたときのスキーマの版を覚えています。レコードを読むときは、コードがその版を調べ、自分のスキーマとフィールドを名前で照らし合わせます。知らないフィールドは読み飛ばし、足りないフィールドには既定値を入れます。こうして、Avroのスキーマ変更の決まりを使えば、5年前のレコードも、いま書いたレコードも並べて読めます。スキーマを変えるたびに古いレコードを全部書きなおすのは、大きなデータでは時間もお金もかかるので、たいていのデータベースはそれを避けます。
             </>
           }
         />

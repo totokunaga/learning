@@ -168,14 +168,14 @@ export default function StorageLesson() {
         <T
           en={
             <>
-              A file on disk is never changed after it is written, so a delete cannot erase anything. Instead it writes
+              An SSTable is never changed after it is written, so a delete cannot erase anything. Instead it writes
               a tombstone, a marker that says the key is gone. Compaction later drops the key and its tombstone. A
               crash would wipe the memtable, so each write is also appended to a log on disk right away.
             </>
           }
           ja={
             <>
-              ディスク上のファイルは書いたあと変えないので、削除しても何も消せません。そのかわり削除は、「このキーは消えた」という印のトゥームストーン（墓石）を書きます。キーとトゥームストーンは、あとでコンパクションが捨てます。クラッシュするとmemtableは消えてしまうので、どの書き込みも、すぐにディスク上のログにも足しておきます。
+              SSTableは書いたあと変えないので、削除しても何も消せません。そのかわり削除は、「このキーは消えた」という印のトゥームストーン（墓石）を書きます。キーとトゥームストーンは、あとでコンパクションが捨てます。クラッシュするとmemtableは消えてしまうので、どの書き込みも、すぐにディスク上のログにも足しておきます。
             </>
           }
         />
@@ -252,8 +252,8 @@ export default function StorageLesson() {
       </h2>
       <p>
         <T
-          en="Both engines do more disk work than the app asks for. An LSM-tree writes each value again every time compaction merges it, and a B-tree writes a whole page to change one key. Disks write one long run of bytes much faster than many small writes scattered over the disk. So a common guideline says LSM-trees, which write in long runs, are faster for writes, and B-trees are faster for reads. Speed tests, called benchmarks, often disagree with it. The answer depends on the workload, the mix of reads and writes an app makes, so test with your own data. Three numbers describe the cost."
-          ja="どちらのエンジンも、アプリが頼んだより多くディスクを使います。LSMツリーはコンパクションでマージするたびに同じ値をもう一度書き、B-treeはキー1つを変えるのにページ全体を書きます。ディスクは、ばらばらの場所への小さな書き込みをたくさんするより、ひと続きの長いバイトの列を書くほうがずっと速く書けます。だから、よく言われる目安は「長い列で書くLSMツリーは書き込みが速く、B-treeは読み取りが速い」です。ただ、ベンチマーク（速さを比べる試験）の結果は、この目安とよく食いちがいます。答えは、アプリがどんな読み書きをどれだけするかで変わるからです。自分のデータで試しましょう。コストは次の3つの数で表せます。"
+          en="Both engines do more disk work than the app asks for. An LSM-tree writes each value again every time compaction merges it, and a B-tree writes a whole page to change one key. Disks write one long run of bytes much faster than many small writes scattered over the disk. So a common guideline says LSM-trees, which write in long runs, are faster for writes, and B-trees are faster for reads. Speed tests, called benchmarks, often give mixed results. The answer depends on the workload, the mix of reads and writes an app makes, so test with your own data. Three numbers describe the cost."
+          ja="どちらのエンジンも、アプリが頼んだより多くディスクを使います。LSMツリーはコンパクションでマージするたびに同じ値をもう一度書き、B-treeはキー1つを変えるのにページ全体を書きます。ディスクは、ばらばらの場所への小さな書き込みをたくさんするより、ひと続きの長いバイトの列を書くほうがずっと速く書けます。だから、よく言われる目安は「長い列で書くLSMツリーは書き込みが速く、B-treeは読み取りが速い」です。ただ、ベンチマーク（速さを比べる試験）の結果は、まちまちなことがよくあります。答えは、アプリがどんな読み書きをどれだけするかで変わるからです。自分のデータで試しましょう。コストは次の3つの数で表せます。"
         />
       </p>
       <Metrics
@@ -311,8 +311,8 @@ export default function StorageLesson() {
               ja: "データベースがディスク上で使う領域を、まだ生きているデータの大きさで割ります。コンパクションを待つ古い版も、半分空いたページも、この値を1より大きくします。",
             },
             example: {
-              en: "In Facebook's production databases, B-tree pages were only 1/2 to 2/3 full, so space amplification was above 1.5. An LSM-tree whose levels each hold 10 times more than the level above stays at about 1.11 at worst (Dong et al., CIDR 2017).",
-              ja: "Facebookの本番のデータベースでは、B-treeのページは1/2から2/3しか埋まっておらず、空間増幅は1.5を超えていました。各レベルが1つ上のレベルの10倍を持つLSMツリーなら、最悪でも約1.11です（Dongら、CIDR 2017）。",
+              en: "In Facebook's production databases, B-tree pages were only 1/2 to 2/3 full, so space amplification was 1.5 to 2. An LSM-tree whose levels each hold 10 times more than the level above stays at about 1.11 at worst (Dong et al., CIDR 2017).",
+              ja: "Facebookの本番のデータベースでは、B-treeのページは1/2から2/3しか埋まっておらず、空間増幅は1.5から2でした。各レベルが1つ上のレベルの10倍を持つLSMツリーなら、最悪でも約1.11です（Dongら、CIDR 2017）。",
             },
           },
         ]}

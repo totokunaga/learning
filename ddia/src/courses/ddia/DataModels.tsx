@@ -133,7 +133,7 @@ export default function DataModelsLesson() {
           }
           ja={
             <>
-              下の図では、ルーシー、アラン、メイの3人を、それぞれの形で保存しています。どの形にも、少ない手間で答えられる問いがあります。履歴書を1つ表示するなら、ドキュメントは1つ読むだけですが、表ならいくつもの表から行を読みます。ある会社で働いた人をたずねると、たくさんの履歴書にまたがります。人と会社は多対多の関係です。1人が多くの会社で働き、1つの会社には多くの人がいます。表やグラフなら、<Term def={GLOSSARY.foundations_index}>インデックス</Term>を使ってこの問いに答えられます。アメリカ生まれの人をたずねるのは、見た目より難しい問いです。ルーシーの履歴書には、生まれた場所がアイダホ州と書いてあります。だからデータベースは、アイダホ州がアメリカの中にあることを知っていなければなりません。
+              下の図では、ルーシー、アラン、メイの3人を、それぞれの形で保存しています。どの形にも、少ない手間で答えられる問いがあります。履歴書を1つ表示するなら、ドキュメントは1つ読むだけですが、表ならいくつもの表から行を読みます。ある会社で働いた人をたずねる問いは、たくさんの履歴書にまたがります。人と会社は多対多の関係です。1人が多くの会社で働き、1つの会社には多くの人がいます。表やグラフなら、<Term def={GLOSSARY.foundations_index}>インデックス</Term>を使ってこの問いに答えられます。アメリカ生まれの人をたずねるのは、見た目より難しい問いです。ルーシーの履歴書には、生まれた場所がアイダホ州と書いてあります。だからデータベースは、アイダホ州がアメリカの中にあることを知っていなければなりません。
             </>
           }
         />
@@ -282,15 +282,15 @@ export default function DataModelsLesson() {
                 Document databases are often called schemaless, but the code that reads a document still expects
                 certain fields. The schema is checked when the data is read, not when it is written. To split a full
                 name into first and last names, a relational database runs <code>ALTER TABLE</code>, the SQL command
-                that changes the columns of a table, and rewrites the rows. A document database starts writing the new fields and leaves code that handles old documents
-                without them.
+                that changes the columns of a table, and rewrites the rows. With a document database, the app just starts writing documents with the new fields, and its code
+                handles old documents that do not have them yet.
               </>
             }
             ja={
               <>
                 ドキュメントデータベースはよく「スキーマレス」と呼ばれますが、ドキュメントを読むコードは、決まったフィールドがあることを前提にしています。スキーマを確かめるのが、書くときではなく読むときなのです。フルネームを名と姓に分けるとき、リレーショナルデータベースでは
                 <code>ALTER TABLE</code>
-                （表の列を変えるSQLの命令）を実行して、行を書き直します。ドキュメントデータベースでは、新しいフィールドを書きはじめ、それがない古いドキュメントを扱うコードを残しておきます。
+                （表の列を変えるSQLの命令）を実行して、行を書き直します。ドキュメントデータベースなら、アプリは新しいフィールドを持つドキュメントを書きはじめるだけです。まだそのフィールドがない古いドキュメントは、アプリのコードが扱います。
               </>
             }
           />
