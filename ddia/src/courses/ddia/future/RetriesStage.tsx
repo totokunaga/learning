@@ -55,8 +55,8 @@ export default function RetriesStage() {
     <Stage
       title={{ en: "Double charges per 1,000 payments", ja: "支払い1,000件あたりの二重請求" }}
       hint={{
-        en: "Drag the timeout slider, then the packet loss slider, and watch the no-ID line. A short timeout gives up on slow replies and retries payments that already went through. A long one still can't save a reply that was lost. The with-ID line stays at 0.",
-        ja: "タイムアウトのスライダーを動かし、次にパケットの損失のスライダーを動かして、「操作IDなし」の線を見てみましょう。タイムアウトが短いと、遅いだけの応答をあきらめて、すでに済んだ支払いをやり直します。長くしても、消えた応答は取り戻せません。「操作IDあり」の線は0のままです。",
+        en: "Drag the timeout slider, then the loss slider, and watch the no-ID line. A short timeout gives up on slow replies and retries payments that already went through. A long one still can't save a reply that was lost. The with-ID line stays at 0.",
+        ja: "タイムアウトのスライダーを動かし、次に損失のスライダーを動かして、「操作IDなし」の線を見てみましょう。タイムアウトが短いと、遅いだけの応答をあきらめて、すでに済んだ支払いをやり直します。長くしても、消えた応答は取り戻せません。「操作IDあり」の線は0のままです。",
       }}
     >
       <div ref={box.ref}>
@@ -127,7 +127,7 @@ export default function RetriesStage() {
         </label>
         <label className="future-slider">
           <span>
-            {t({ en: "Packets lost, each way", ja: "片道で消えるパケット" })} <strong>{(lossTenths / 10).toFixed(1)}%</strong>
+            {t({ en: "Requests or replies lost, each way", ja: "片道で消えるリクエストや応答" })} <strong>{(lossTenths / 10).toFixed(1)}%</strong>
           </span>
           <input type="range" min={0} max={50} value={lossTenths} onChange={(e) => setLossTenths(Number(e.target.value))} />
         </label>

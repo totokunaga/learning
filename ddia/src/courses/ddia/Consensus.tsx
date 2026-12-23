@@ -305,8 +305,8 @@ export default function ConsensusLesson() {
             <>
               Real systems decide a long sequence of values, not just one. If every node receives the same messages in
               the same order, the result is called <strong>total order broadcast</strong>, and it is what replication
-              needs. The logical clocks from the lesson "The trouble with distributed systems", counters that only go up, can order events, but a node
-              can't tell from them alone whether an earlier message is still on its way. Total order broadcast fixes
+              needs. The lesson "The trouble with distributed systems" showed logical clocks, counters that only go up. They
+              can order events. But from them alone, a node can't tell whether an earlier message is still on its way. Total order broadcast fixes
               this by having the nodes agree on each next position, which is a consensus problem. Replicas that apply the same writes in the same order stay identical. Most applications don't run
               a consensus algorithm themselves. They use a <strong>coordination service</strong> such as ZooKeeper or
               etcd. It usually runs on 3 or 5 nodes and offers locks and leader election to many other programs.

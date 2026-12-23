@@ -86,7 +86,7 @@ export default function BatchLesson() {
           {
             term: { en: "Distributed filesystem", ja: "分散ファイルシステム" },
             def: {
-              en: "One big filesystem made of the disks of many machines, such as HDFS. It splits each file into blocks and keeps copies of each block on several machines.",
+              en: "One big filesystem made of the disks of many machines, such as HDFS, the Hadoop Distributed File System. It splits each file into blocks and keeps copies of each block on several machines.",
               ja: "HDFSのように、たくさんのマシンのディスクを合わせて1つの大きなファイルシステムにしたものです。ファイルをブロックに分け、ブロックごとのコピーを何台かのマシンに置きます。",
             },
           },
@@ -180,7 +180,7 @@ export default function BatchLesson() {
               memory, GNU <code>sort</code> writes sorted chunks to disk and merges them, like the LSM-tree in the
               "Storage and retrieval" lesson. So the same line of commands works on gigabytes of log. In 2014 Adam
               Drake ran a pipeline like this on a laptop at about 270 MB/s. An earlier job ran on 7 machines with Hadoop,
-              a system that spreads work over many machines. This lesson turns to it next. That job had processed the
+              a system that spreads work over many machines. That job had processed the
               same kind of data at about 1.14 MB/s, so the laptop was more than 200 times faster.
             </>
           }
@@ -189,7 +189,7 @@ export default function BatchLesson() {
               むずかしいところは<code>sort</code>がやっています。同じ行をとなり合わせにするので、
               <code>uniq</code>
               は1つ前の行とくらべるだけですみます。データがメモリに入りきらないとき、GNUの<code>sort</code>
-              は、並べ替えたかたまりをディスクに書き、あとでマージします。「ストレージと検索」のレッスンのLSMツリーと同じやり方です。だから同じ1行のコマンドで、何GBものログを処理できます。2014年にAdam Drakeは、ノートパソコンでこのようなパイプラインを約270 MB/sで動かしました。それ以前に、仕事をたくさんのマシンに分けるシステムHadoopを使って、7台で動かしたジョブがありました。Hadoopはこのあと見ます。そのジョブは、同じ種類のデータを約1.14 MB/sで処理していました。ノートパソコンのほうが200倍以上速かったのです。
+              は、並べ替えたかたまりをディスクに書き、あとでマージします。「ストレージと検索」のレッスンのLSMツリーと同じやり方です。だから同じ1行のコマンドで、何GBものログを処理できます。2014年にAdam Drakeは、ノートパソコンでこのようなパイプラインを約270 MB/sで動かしました。それ以前に、仕事をたくさんのマシンに分けるシステムHadoopを使って、7台で動かしたジョブがありました。そのジョブは、同じ種類のデータを約1.14 MB/sで処理していました。ノートパソコンのほうが200倍以上速かったのです。
             </>
           }
         />
@@ -426,8 +426,8 @@ export default function BatchLesson() {
         <T
           en={
             <>
-              <strong>Hadoop and Spark sort records, 2008 to 2014.</strong> Hadoop is an open-source version of
-              MapReduce and HDFS. In 2008 a Yahoo Hadoop cluster of 910 machines sorted 1 TB in 3.48 minutes. In 2013
+              <strong>Hadoop and Spark sort records, 2008 to 2014.</strong> Hadoop is the open-source system that
+              includes MapReduce and HDFS. In 2008 a Yahoo Hadoop cluster of 910 machines sorted 1 TB in 3.48 minutes. In 2013
               Yahoo sorted 102.5 TB in 4,328 s on 2,100 machines, 1.42 TB/min. In 2014 Databricks ran Spark, a
               dataflow engine, and sorted 100 TB in 1,406 s on 207 machines, 4.27 TB/min. That is 3 times the speed
               on a tenth of the machines. The data stayed on disk, without Spark's in-memory cache. Databricks
@@ -438,7 +438,7 @@ export default function BatchLesson() {
           ja={
             <>
               <strong>HadoopとSparkの並べ替えの記録、2008〜2014年。</strong>
-              Hadoopは、MapReduceとHDFSのオープンソース版です。2008年、YahooのHadoopクラスタは910台のマシンで1 TBを3.48分で並べ替えました。2013年には、Yahooが2,100台で102.5 TBを4,328秒、1.42 TB/分で並べ替えました。2014年にはDatabricksが、データフローエンジンのSparkで100 TBを207台、1,406秒、4.27 TB/分で並べ替えました。10分の1のマシンで、3倍の速さです。データはディスクに置いたままで、Sparkのメモリ上のキャッシュは使っていません。Databricksは、書き直したシャッフルとネットワークのコードのおかげだとしています。また、マシンにはSSDがついていました。2014年の記録は、カリフォルニア大学サンディエゴ校のTritonSort（186台で1,378秒）と同時1位でした。
+              Hadoopは、MapReduceとHDFSを含むオープンソースのシステムです。2008年、YahooのHadoopクラスタは910台のマシンで1 TBを3.48分で並べ替えました。2013年には、Yahooが2,100台で102.5 TBを4,328秒、1.42 TB/分で並べ替えました。2014年にはDatabricksが、データフローエンジンのSparkで100 TBを207台、1,406秒、4.27 TB/分で並べ替えました。10分の1のマシンで、3倍の速さです。データはディスクに置いたままで、Sparkのメモリ上のキャッシュは使っていません。Databricksは、書き直したシャッフルとネットワークのコードのおかげだとしています。また、マシンにはSSDがついていました。2014年の記録は、カリフォルニア大学サンディエゴ校のTritonSort（186台で1,378秒）と同時1位でした。
             </>
           }
         />
