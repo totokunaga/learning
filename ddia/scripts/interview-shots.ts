@@ -25,7 +25,11 @@ for (const id of ids)
       for (const b of await card.locator(".interview-toggle").all()) await b.click();
       await page.waitForTimeout(400);
       const shown = await card.locator(".interview-answer").count();
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth > window.innerWidth ||
+          [...document.querySelectorAll(".interview-answer, .interview-answer li, .interview-q")].some((el) => el.scrollWidth > el.clientWidth + 1),
+      );
       const name = `${id.replace("/", "_")}-interview-${lang}-${width}.png`;
       await card.screenshot({ path: out + name });
       const ok = n >= 3 && hiddenBefore === 0 && shown === n && !overflow && errors.length === 0;
