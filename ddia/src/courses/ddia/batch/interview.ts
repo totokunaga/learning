@@ -1,4 +1,96 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const join: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The reduce-side sort-merge join. Both inputs are files the job reads in order, and the shuffle brings each user's profile and events to one reducer, profile first.",
+    ja: "reduce側のソートマージ結合です。2つの入力はどちらもジョブが順に読むファイルで、シャッフルが1人の利用者のプロフィールとイベントを1つのreducerに集めます。プロフィールが先に届きます。",
+  },
+  nodes: [
+    { id: "db", at: [0, 0], kind: "store", label: { en: "PostgreSQL", ja: "本番のPostgreSQL" }, detail: { en: "live profiles", ja: "利用者のプロフィール" } },
+    { id: "snap", at: [1, 0], kind: "store", label: { en: "Profile snapshot", ja: "プロフィールの スナップショット" }, detail: { en: "from the backup", ja: "バックアップから" } },
+    { id: "events", at: [1, 1], kind: "store", label: { en: "Page-view events", ja: "ページビューの イベント" }, detail: { en: "yesterday's 5 TB", ja: "昨日の5 TB" } },
+    { id: "map", at: [2, 0], kind: "service", label: { en: "Mappers", ja: "mapper" }, detail: { en: "keyed by user ID", ja: "キーは利用者ID" } },
+    { id: "reduce", at: [3, 0], kind: "service", label: { en: "Reducers", ja: "reducer" }, detail: { en: "profile, then events", ja: "プロフィールが先" } },
+    { id: "out", at: [3, 1], kind: "store", label: { en: "Views per page", ja: "ページごとの閲覧数" }, detail: { en: "by age group", ja: "年齢層別" } },
+  ],
+  edges: [
+    { from: "db", to: "snap", label: { en: "copy", ja: "コピー" } },
+    { from: "snap", to: "map" },
+    { from: "events", to: "map" },
+    { from: "map", to: "reduce", label: { en: "shuffle", ja: "シャッフル" } },
+    { from: "reduce", to: "out" },
+  ],
+};
+
+const publish: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The job writes the store's files itself, and the servers switch to them at once. Yesterday's files stay, so switching back to them is the rollback.",
+    ja: "ジョブがストアのファイルを自分で作り、サーバーはそれに一度に切りかえます。昨日のファイルは残しておくので、そこへ戻すことがロールバックになります。",
+  },
+  nodes: [
+    { id: "job", at: [0, 0], kind: "service", label: { en: "Nightly batch job", ja: "毎晩のバッチジョブ" }, detail: { en: "builds store files", ja: "ストアのファイルを作る" } },
+    { id: "files", at: [1, 0], kind: "store", label: { en: "Tonight's files", ja: "今夜のファイル" }, detail: { en: "sorted, split by user ID", ja: "利用者IDで並べて分ける" } },
+    { id: "old", at: [1, 1], kind: "store", label: { en: "Yesterday's files", ja: "昨日のファイル" }, detail: { en: "kept for rollback", ja: "ロールバック用に残す" } },
+    { id: "servers", at: [2, 0], kind: "service", label: { en: "Store servers", ja: "ストアのサーバー" }, detail: { en: "switch files at once", ja: "一度に切りかえる" } },
+    { id: "web", at: [3, 0], kind: "client", label: { en: "Website", ja: "Webサイト" }, detail: { en: "one lookup per view", ja: "表示ごとに1回参照" } },
+  ],
+  edges: [
+    { from: "job", to: "files", label: { en: "write", ja: "書く" } },
+    { from: "files", to: "servers", label: { en: "check, then copy", ja: "確かめてからコピー" } },
+    { from: "old", to: "servers", dashed: true, label: { en: "roll back", ja: "戻す" } },
+    { from: "web", to: "servers", label: { en: "lookup", ja: "参照" } },
+  ],
+};
+
+const salt: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The fix for a skewed key. A random suffix spreads the hot key over several reducers, and a second step adds up their partial results.",
+    ja: "偏ったキーの直し方です。ランダムな接尾辞でホットキーを複数のreducerに分け、2段目でそれぞれの部分的な結果を足し合わせます。",
+  },
+  nodes: [
+    { id: "map", at: [0, 1], kind: "service", label: { en: "Mappers", ja: "mapper" }, detail: { en: "random suffix on the hot key", ja: "ホットキーにランダムな接尾辞" } },
+    { id: "r1", at: [1, 0], kind: "service", label: { en: "Reducer 1", ja: "reducer 1" }, detail: { en: "hot key, part 1", ja: "ホットキーの一部" } },
+    { id: "r2", at: [1, 1], kind: "service", label: { en: "Reducer 2", ja: "reducer 2" }, detail: { en: "hot key, part 2", ja: "ホットキーの一部" } },
+    { id: "r3", at: [1, 2], kind: "service", label: { en: "Reducer 3", ja: "reducer 3" }, detail: { en: "hot key, part 3", ja: "ホットキーの一部" } },
+    { id: "sum", at: [2, 1], kind: "service", label: { en: "Second step", ja: "2段目" }, detail: { en: "adds them up", ja: "足し合わせる" } },
+  ],
+  edges: [
+    { from: "map", to: "r1" },
+    { from: "map", to: "r2" },
+    { from: "map", to: "r3" },
+    { from: "r1", to: "sum" },
+    { from: "r2", to: "sum", label: { en: "partial results", ja: "部分的な結果" } },
+    { from: "r3", to: "sum" },
+  ],
+};
+
+const dataflow: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "MapReduce writes each intermediate result to HDFS with 3 replicas before the next job starts. Spark passes data from step to step in memory or on local disk, and saves a checkpoint to HDFS for results that are expensive to compute.",
+    ja: "MapReduceは途中の結果をレプリカ3つでHDFSに書いてから、次のジョブを始めます。Sparkは段から段へメモリや手元のディスクでデータを渡し、計算が重い結果はチェックポイントとしてHDFSに保存します。",
+  },
+  nodes: [
+    { id: "mr1", at: [0, 0], kind: "service", label: { en: "MapReduce job 1", ja: "MapReduceジョブ1" } },
+    { id: "h1", at: [1, 0], kind: "store", label: { en: "HDFS", ja: "HDFS" }, detail: { en: "3 replicas", ja: "レプリカ3つ" } },
+    { id: "mr2", at: [2, 0], kind: "service", label: { en: "MapReduce job 2", ja: "MapReduceジョブ2" }, detail: { en: "waits for job 1", ja: "ジョブ1の終わりを待つ" } },
+    { id: "h2", at: [3, 0], kind: "store", label: { en: "HDFS", ja: "HDFS" }, detail: { en: "3 replicas", ja: "レプリカ3つ" } },
+    { id: "s1", at: [0, 1], kind: "service", label: { en: "Spark step 1", ja: "Sparkの1段目" } },
+    { id: "s2", at: [2, 1], kind: "service", label: { en: "Spark step 2", ja: "Sparkの2段目" }, detail: { en: "starts as soon as its input is ready", ja: "入力がそろい次第動く" } },
+    { id: "ck", at: [3, 1], kind: "store", label: { en: "Checkpoint", ja: "チェックポイント" }, detail: { en: "on HDFS", ja: "HDFS上" } },
+  ],
+  edges: [
+    { from: "mr1", to: "h1", label: { en: "write", ja: "書く" } },
+    { from: "h1", to: "mr2", label: { en: "read", ja: "読む" } },
+    { from: "mr2", to: "h2", label: { en: "write", ja: "書く" } },
+    { from: "s1", to: "s2", label: { en: "memory or local disk", ja: "メモリか手元のディスク" } },
+    { from: "s2", to: "ck", dashed: true, label: { en: "if costly", ja: "重いときだけ" } },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +98,7 @@ export const interview: Interview = [
       en: "Every night you must join yesterday's 5 TB of page-view events with the profiles of 400 million users, which live in the production PostgreSQL database, to count views of each page by age group. A first draft has each mapper query the database for every event. What is wrong with it, and how would you design the join?",
       ja: "毎晩、昨日のページビューのイベント5 TBと、本番のPostgreSQLにある利用者4億人のプロフィールを結合して、年齢層ごとに各ページの閲覧数を数えます。最初の案では、mapperがイベント1件ごとにデータベースへ問い合わせます。この案の何がまずいですか？結合をどう設計しますか？",
     },
+    diagram: join,
     points: [
       {
         en: "At about 100 bytes an event, 5 TB is about 50 billion events. Even at 100,000 queries a second, the lookups alone take about 6 days, and they load the database that serves live users. The profiles also change while the job runs, so a rerun can give a different answer.",
@@ -34,6 +127,7 @@ export const interview: Interview = [
       en: "A nightly batch job computes 50 product recommendations for each of 300 million users. The website reads them with one lookup per page view. How do you get the job's output into the store that serves the website?",
       ja: "毎晩のバッチジョブが、利用者3億人それぞれに50件のおすすめ商品を計算します。Webサイトは、ページを表示するたびに1回の参照でそれを読みます。ジョブの出力を、Webサイトに応答するストアにどうやって入れますか？",
     },
+    diagram: publish,
     points: [
       {
         en: "Do not have the reducers write each row into the live database. 300 million writes at 20,000 a second take about 4 hours and compete with the reads the site needs. A task that fails and is retried also leaves partial results visible, so the job's output is no longer all or nothing.",
@@ -62,6 +156,7 @@ export const interview: Interview = [
       en: "A nightly job of 2,000 tasks usually finishes in 40 minutes. On some nights it takes 3 hours and misses the morning deadline. How do you find the cause, and how do you fix it?",
       ja: "2,000個のタスクからなる毎晩のジョブは、ふだん40分で終わります。ところが、ある晩には3時間かかり、朝の締め切りに間に合いません。原因をどう見つけ、どう直しますか？",
     },
+    diagram: salt,
     points: [
       {
         en: "The last task sets the job time, so look at the task durations, not the average. Compare the slowest task with the median task, and compare their input sizes too. Those two numbers separate the two usual causes.",
@@ -90,6 +185,7 @@ export const interview: Interview = [
       en: "Your team runs a chain of 6 MapReduce jobs. Each job writes its output to HDFS with 3 replicas, and the next job reads it. You plan to move the chain to Spark. What gets faster, how does recovery from a failed machine change, and what new risks come with the move?",
       ja: "あなたのチームは、6つのMapReduceジョブをつないで動かしています。それぞれのジョブは出力をレプリカ3つでHDFSに書き、次のジョブがそれを読みます。このつながりをSparkに移す計画です。何が速くなりますか？マシンが壊れたときの回復はどう変わりますか？移すことで、どんな新しいリスクが生まれますか？",
     },
+    diagram: dataflow,
     points: [
       {
         en: "MapReduce writes every intermediate result to HDFS, 3 times over the network and disks, and a job cannot start until the job before it has finished. A dataflow engine runs the 6 steps as one job, passes data between steps in memory or on local disk, and starts a step as soon as its input is ready. It also sorts only where a step needs sorted input.",

@@ -1,4 +1,95 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const sizing: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Each partition goes to only one consumer in the group, so the partition count caps how many consumers can work. 13 covers the peak, and 24 consumers catch up after a 2-hour outage in about 2.2 hours.",
+    ja: "1つのパーティションはグループの1台のコンシューマにしか割り当てられないので、パーティションの数が、働けるコンシューマの数の上限になります。ピークには13あれば足り、2時間止まったあとに約2.2時間で追いつくには24台が要ります。",
+  },
+  nodes: [
+    { id: "prod", at: [0, 0], kind: "client", label: { en: "Producers", ja: "プロデューサ" }, detail: { en: "50 MB/s at peak", ja: "ピーク時50 MB/s" } },
+    { id: "p1", at: [1, 0], kind: "queue", label: { en: "Partition 1", ja: "パーティション1" }, detail: { en: "kept 7 days", ja: "7日間保持" } },
+    { id: "pn", at: [1, 1], kind: "queue", label: { en: "Partition N", ja: "パーティションN" }, detail: { en: "N ≥ 13, more is safer", ja: "N ≥ 13、多いほど安心" } },
+    { id: "c1", at: [2, 0], kind: "service", label: { en: "Consumer 1", ja: "コンシューマ1" }, detail: { en: "4,000 events/s", ja: "毎秒4,000件" } },
+    { id: "cn", at: [2, 1], kind: "service", label: { en: "Consumer N", ja: "コンシューマN" }, detail: { en: "4,000 events/s", ja: "毎秒4,000件" } },
+  ],
+  edges: [
+    { from: "prod", to: "p1", label: { en: "by key hash", ja: "キーのハッシュで" } },
+    { from: "prod", to: "pn" },
+    { from: "p1", to: "c1" },
+    { from: "pn", to: "cn" },
+  ],
+};
+
+const clicks: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The stream job counts each minute by event time and publishes a corrected count when a late click arrives. A daily batch job over the full log computes the final bill.",
+    ja: "ストリーム処理のジョブは1分ごとにイベント時刻で数え、遅れたクリックが届けば訂正した数を出します。最終的な請求は、ログ全体に対して毎日動かすバッチジョブが計算します。",
+  },
+  nodes: [
+    { id: "phones", at: [0, 0], kind: "client", label: { en: "Phones", ja: "スマートフォン" }, detail: { en: "may send hours late", ja: "何時間も遅れうる" } },
+    { id: "log", at: [1, 0], kind: "queue", label: { en: "Click log", ja: "クリックのログ" }, detail: { en: "3 timestamps each", ja: "1件に3つの時刻" } },
+    { id: "stream", at: [2, 0], kind: "service", label: { en: "Stream job", ja: "ストリーム処理" }, detail: { en: "event-time windows", ja: "イベント時刻の ウィンドウ" } },
+    { id: "live", at: [3, 0], kind: "store", label: { en: "Live counts", ja: "速報の数" }, detail: { en: "by ad and minute, corrected when late", ja: "広告と分ごとに数え、遅れたら訂正" } },
+    { id: "batch", at: [2, 1], kind: "service", label: { en: "Daily batch job", ja: "毎日のバッチジョブ" }, detail: { en: "reads the full log", ja: "ログ全体を読む" } },
+    { id: "bill", at: [3, 1], kind: "store", label: { en: "Final bill", ja: "確定した請求" } },
+  ],
+  edges: [
+    { from: "phones", to: "log", label: { en: "clicks", ja: "クリック" } },
+    { from: "log", to: "stream" },
+    { from: "stream", to: "live" },
+    { from: "log", to: "batch" },
+    { from: "batch", to: "bill" },
+  ],
+};
+
+const replay: Diagram = {
+  kind: "sequence",
+  caption: {
+    en: "The job crashes after it updates the total and sends the receipt, but before it commits the offset. After the restart it reads payment X again, so it adds the amount twice and sends a second receipt.",
+    ja: "ジョブは合計を更新して領収書を送ったあと、オフセットをコミットする前にクラッシュします。再起動すると支払いXをもう一度読むので、金額を2回足し、領収書も2通目を送ります。",
+  },
+  actors: [
+    { en: "Kafka topic", ja: "Kafkaの トピック" },
+    { en: "Stream job", ja: "ジョブ" },
+    { en: "Database", ja: "データ ベース" },
+    { en: "Email service", ja: "メール サービス" },
+  ],
+  steps: [
+    { kind: "msg", from: 0, to: 1, label: { en: "payment X", ja: "支払いX" } },
+    { kind: "msg", from: 1, to: 2, label: { en: "add to total", ja: "合計に足す" } },
+    { kind: "msg", from: 1, to: 3, label: { en: "send receipt", ja: "領収書を送る" } },
+    { kind: "note", on: 1, tone: "bad", label: { en: "crash before the commit", ja: "コミット前にクラッシュ" } },
+    { kind: "msg", from: 0, to: 1, label: { en: "payment X again", ja: "支払いXをもう一度" } },
+    { kind: "msg", from: 1, to: 2, label: { en: "add it again", ja: "もう一度足す" } },
+    { kind: "note", on: 2, tone: "bad", label: { en: "total too high", ja: "合計が多すぎる" } },
+    { kind: "msg", from: 1, to: 3, label: { en: "send again", ja: "もう一度送る" } },
+    { kind: "note", on: 3, tone: "bad", label: { en: "second receipt", ja: "2通目の領収書" } },
+  ],
+};
+
+const enrich: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Change data capture keeps a local copy of the user table in the join job. Both topics are partitioned the same way by user ID, so a user's clicks and row reach the same instance.",
+    ja: "変更データキャプチャで、結合のジョブの手元に利用者の表のコピーを持ちます。2つのトピックは利用者IDで同じようにパーティションに分けるので、利用者のクリックとその人の行は同じインスタンスに届きます。",
+  },
+  nodes: [
+    { id: "db", at: [0, 0], kind: "store", label: { en: "Main database", ja: "メインの データベース" }, detail: { en: "user table", ja: "利用者の表" } },
+    { id: "changes", at: [2, 0], kind: "queue", label: { en: "Changes topic", ja: "変更のトピック" }, detail: { en: "compacted", ja: "コンパクション" } },
+    { id: "clicks", at: [1, 2], kind: "queue", label: { en: "Clicks topic", ja: "クリックのトピック" } },
+    { id: "job", at: [3, 1], kind: "service", label: { en: "Join job", ja: "結合のジョブ" }, detail: { en: "local user copy", ja: "手元に利用者の表" } },
+    { id: "out", at: [3, 2], kind: "store", label: { en: "Analytics store", ja: "分析用のストア" } },
+  ],
+  edges: [
+    { from: "db", to: "changes", label: { en: "change data capture", ja: "変更 データ キャプチャ" } },
+    { from: "changes", to: "job", label: { en: "by user ID", ja: "利用者IDで" } },
+    { from: "clicks", to: "job", label: { en: "by user ID", ja: "利用者IDで" } },
+    { from: "job", to: "out" },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +97,7 @@ export const interview: Interview = [
       en: "A Kafka topic receives 50,000 events a second at peak, 1 KB each. One instance of your consumer handles 4,000 events a second. How many partitions and consumers do you plan, how much disk does the topic need, and what happens after a 2-hour consumer outage?",
       ja: "あるKafkaのトピックには、ピーク時に1件1 KBのイベントが毎秒50,000件届きます。コンシューマ1台は毎秒4,000件を処理できます。パーティションとコンシューマをいくつにしますか？トピックにはどれだけのディスクが要りますか？コンシューマが2時間止まったら何が起きますか？",
     },
+    diagram: sizing,
     points: [
       {
         en: "50,000 ÷ 4,000 = 12.5, so the group needs at least 13 consumers. Each partition goes to only one member of a group, so the topic needs at least 13 partitions, and more is safer.",
@@ -34,6 +126,7 @@ export const interview: Interview = [
       en: "Advertisers pay per click, and you bill them from counts of clicks per ad per minute. 200,000 clicks arrive each second. Most arrive within seconds, but phones that were offline send theirs hours late. Design the counting job.",
       ja: "広告主はクリックごとに料金を払い、請求は広告ごと1分ごとのクリック数から計算します。クリックは毎秒200,000件届きます。ほとんどは数秒以内に届きますが、オフラインだったスマートフォンは何時間も遅れて送ってきます。数えるジョブを設計してください。",
     },
+    diagram: clicks,
     points: [
       {
         en: "Count by event time. A click belongs to the minute it happened. Counting by processing time would put an offline phone's whole hour of clicks into the minute they arrived.",
@@ -62,6 +155,7 @@ export const interview: Interview = [
       en: "A stream job reads payment events from Kafka, adds each amount to a per-merchant total in its own database, and emails the customer a receipt. After a crash and restart, some totals are too high and some customers got two receipts. Explain why, and fix it.",
       ja: "あるストリーム処理のジョブは、Kafkaから支払いのイベントを読み、金額を自分のデータベースにある加盟店ごとの合計に足し、客に領収書をメールで送ります。クラッシュして再起動したあと、合計が多すぎる加盟店があり、領収書を2通受け取った客もいました。なぜか説明し、直してください。",
     },
+    diagram: replay,
     points: [
       {
         en: "The consumer commits its offset every few seconds. After the crash it starts again from the last committed offset, so it processes the messages after that commit a second time. Adding to a total is not idempotent, and neither is sending an email.",
@@ -90,6 +184,7 @@ export const interview: Interview = [
       en: "Each of 100,000 click events a second must be tagged with the user's current country and plan before it reaches the analytics store. The user table has 200 million rows of about 200 bytes each and lives in the main database. How do you join them?",
       ja: "毎秒100,000件のクリックのイベントそれぞれに、分析用のストアに届く前に、利用者の今の国と料金プランをつけなければなりません。利用者の表は1行約200バイトで2億行あり、メインのデータベースにあります。どう結合しますか？",
     },
+    diagram: enrich,
     points: [
       {
         en: "A remote query per event means 100,000 queries a second on the main database, plus a network round trip for every event. The job then runs only as fast as the database answers, and it stops when the database is down.",

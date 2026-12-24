@@ -1,4 +1,102 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const cdc: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The app writes only to PostgreSQL. Change data capture sends each committed change to a Kafka topic keyed by product ID, and every derived system reads it in the same order.",
+    ja: "アプリが書くのはPostgreSQLだけです。変更データキャプチャが、コミットされた変更を商品IDをキーにしたKafkaのトピックに送り、派生システムはどれも同じ順でそれを読みます。",
+  },
+  nodes: [
+    { id: "app", at: [0, 1], kind: "client", label: { en: "Shop app", ja: "ショップの アプリ" } },
+    { id: "pg", at: [1, 1], kind: "store", label: { en: "PostgreSQL", ja: "記録のシステム" }, detail: { en: "system of record", ja: "PostgreSQL" } },
+    { id: "kafka", at: [2, 1], kind: "queue", label: { en: "Kafka topic", ja: "Kafkaの トピック" }, detail: { en: "keyed by product ID", ja: "商品IDがキー" } },
+    { id: "es", at: [3, 0], kind: "store", label: { en: "Elasticsearch", ja: "検索 インデックス" }, detail: { en: "search index", ja: "Elasticsearch" } },
+    { id: "redis", at: [3, 1], kind: "cache", label: { en: "Redis", ja: "キャッシュ" }, detail: { en: "cache", ja: "Redis" } },
+    { id: "dw", at: [3, 2], kind: "store", label: { en: "Data warehouse", ja: "データ ウェアハウス" }, detail: { en: "analytics", ja: "分析用" } },
+  ],
+  edges: [
+    { from: "app", to: "pg", label: { en: "all writes", ja: "書き込み" } },
+    { from: "pg", to: "kafka", label: { en: "change data capture", ja: "変更 データ キャプチャ" } },
+    { from: "kafka", to: "es" },
+    { from: "kafka", to: "redis" },
+    { from: "kafka", to: "dw" },
+  ],
+};
+
+const transfer: Diagram = {
+  kind: "sequence",
+  caption: {
+    en: "A retry after a lost response. The second insert of the same ID breaks the uniqueness constraint, so the database aborts it and the server returns the saved response.",
+    ja: "応答が失われたあとのやり直しです。同じIDの2回目の挿入は一意性制約に違反するので、データベースはそれをアボートし、サーバーは保存しておいた応答を返します。",
+  },
+  actors: [
+    { en: "Phone app", ja: "アプリ" },
+    { en: "API server", ja: "APIサーバー" },
+    { en: "Database", ja: "データベース" },
+  ],
+  steps: [
+    { kind: "note", on: 0, label: { en: "save a new operation ID", ja: "操作IDを作って保存" } },
+    { kind: "msg", from: 0, to: 1, label: { en: "send money with the ID", ja: "IDつきで送金" } },
+    { kind: "msg", from: 1, to: 2, label: { en: "store ID and response, move money", ja: "IDと応答を保存し、送金" } },
+    { kind: "note", on: 2, label: { en: "one transaction", ja: "1つのトランザクション" } },
+    { kind: "msg", from: 1, to: 0, lost: true, label: { en: "response", ja: "応答" } },
+    { kind: "note", on: 0, tone: "bad", label: { en: "timeout", ja: "タイムアウト" } },
+    { kind: "msg", from: 0, to: 1, label: { en: "retry with the same ID", ja: "同じIDでやり直す" } },
+    { kind: "msg", from: 1, to: 2, label: { en: "insert ID", ja: "IDを入れる" } },
+    { kind: "note", on: 2, label: { en: "duplicate ID, abort", ja: "IDが重複、アボート" } },
+    { kind: "msg", from: 1, to: 0, dashed: true, label: { en: "saved response", ja: "保存した応答" } },
+    { kind: "note", on: 0, tone: "good", label: { en: "one transfer", ja: "送金は1回だけ" } },
+  ],
+};
+
+const rebuild: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The fixed job replays the same log into a new table beside the old one. Reads switch only after the comparison shows that the tables differ where you intended and nowhere else.",
+    ja: "直したジョブが同じログを再生し、古い表の横に新しい表を作ります。比べた結果、ちがいが意図したところだけだとわかってから、読み取りを切りかえます。",
+  },
+  nodes: [
+    { id: "log", at: [0, 1], kind: "queue", label: { en: "Event log", ja: "イベントログ" }, detail: { en: "raw events, archived", ja: "生のイベントを保管" } },
+    { id: "old", at: [1, 0], kind: "service", label: { en: "Buggy job", ja: "バグのあるジョブ" } },
+    { id: "fixed", at: [1, 2], kind: "service", label: { en: "Fixed job", ja: "直したジョブ" }, detail: { en: "replays the log", ja: "ログを再生" } },
+    { id: "oldt", at: [2, 0], kind: "store", label: { en: "Old table", ja: "古い表" }, detail: { en: "wrong for 3 days", ja: "3日分がまちがい" } },
+    { id: "newt", at: [2, 2], kind: "store", label: { en: "New table", ja: "新しい表" } },
+    { id: "cmp", at: [3, 1], kind: "service", label: { en: "Compare", ja: "比べる" }, detail: { en: "then switch reads", ja: "読み取りを切りかえる" } },
+  ],
+  edges: [
+    { from: "log", to: "old" },
+    { from: "log", to: "fixed", label: { en: "replay", ja: "再生" } },
+    { from: "old", to: "oldt" },
+    { from: "fixed", to: "newt" },
+    { from: "oldt", to: "cmp" },
+    { from: "newt", to: "cmp" },
+  ],
+};
+
+const erase: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "One erasure request takes three paths. A tombstone clears the user's compacted record, deleting their key makes their encrypted fields unreadable, and a deletion event reaches every derived store.",
+    ja: "1つの消去の要求は3つの経路を通ります。トゥームストーンがコンパクションするトピックの記録を消し、鍵を消せば暗号化した項目が読めなくなり、削除のイベントがすべての派生ストアに届きます。",
+  },
+  nodes: [
+    { id: "user", at: [0, 1], kind: "client", label: { en: "EU user", ja: "EUの利用者" }, detail: { en: "asks for erasure", ja: "消去を求める" } },
+    { id: "job", at: [1, 1], kind: "service", label: { en: "Erasure job", ja: "消去のジョブ" } },
+    { id: "topic", at: [2, 0], kind: "queue", label: { en: "Personal data", ja: "個人データ" }, detail: { en: "compacted topic", ja: "コンパクション 対象のトピック" } },
+    { id: "keys", at: [2, 1], kind: "store", label: { en: "Key store", ja: "鍵のストア" }, detail: { en: "delete the key", ja: "その人の鍵を消す" } },
+    { id: "log", at: [2, 2], kind: "queue", label: { en: "Event log", ja: "イベントログ" }, detail: { en: "personal fields encrypted", ja: "個人の項目は暗号化" } },
+    { id: "derived", at: [3, 1], kind: "store", label: { en: "Derived stores", ja: "派生ストア" }, detail: { en: "search and more", ja: "検索など" } },
+  ],
+  edges: [
+    { from: "user", to: "job", label: { en: "request", ja: "要求" } },
+    { from: "job", to: "topic", label: { en: "tombstone", ja: "トゥーム ストーン" } },
+    { from: "job", to: "keys" },
+    { from: "job", to: "log", label: { en: "deletion event", ja: "削除の イベント" } },
+    { from: "topic", to: "derived" },
+    { from: "log", to: "derived" },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +104,7 @@ export const interview: Interview = [
       en: "An online shop keeps its products in PostgreSQL, a search index in Elasticsearch, a Redis cache, and a data warehouse for analytics. Today the application writes each price change to all four. Search sometimes shows a price that stays wrong for days. Find the cause and redesign the flow of data.",
       ja: "あるネットショップは、商品をPostgreSQLに、検索インデックスをElasticsearchに置き、Redisのキャッシュと分析用のデータウェアハウスも持っています。いまはアプリケーションが、価格の変更を4つすべてに書いています。検索に出る価格が、何日もまちがったままになることがあります。原因を見つけ、データの流れを設計し直してください。",
     },
+    diagram: cdc,
     points: [
       {
         en: "These are dual writes. If the app crashes after the database write, the other three never get the change. If two edits to one product race, the index can apply them in the opposite order from the database. Neither error is reported, and waiting does not fix it, so it is an integrity problem, not a timeliness one.",
@@ -34,6 +133,7 @@ export const interview: Interview = [
       en: "Design the API behind the \"send money\" button in a mobile banking app. About 1% of requests time out on weak mobile networks, and users tap again. A transfer must never run twice, and the payer's and payee's accounts can live on different database partitions.",
       ja: "モバイルバンキングのアプリにある「送金」ボタンの裏のAPIを設計してください。電波の弱いモバイル回線では、リクエストの約1%がタイムアウトし、利用者はもう一度タップします。送金は決して2回実行されてはいけません。また、送る人と受け取る人の口座は、別々のデータベースのパーティションにあることがあります。",
     },
+    diagram: transfer,
     points: [
       {
         en: "After a timeout the phone cannot tell a lost request from a lost reply. TCP drops duplicate packets only inside one connection, and the retry opens a new connection and starts a new transaction. So the check has to span the whole path. That is the end-to-end argument of Saltzer, Reed and Clark (1984).",
@@ -62,6 +162,7 @@ export const interview: Interview = [
       en: "A bug in a new release of the job that feeds your analytics store wrote wrong revenue totals for 3 days. A finance analyst noticed, and no alert fired. How do you repair the data, and how would you catch the next bug like this within hours?",
       ja: "分析用のストアにデータを入れるジョブの新しいリリースにバグがあり、まちがった売上の合計を3日間書き続けました。気づいたのは経理の分析担当者で、アラートは1つも出ませんでした。データをどう直しますか？次に同じようなバグが起きたら、何時間かのうちに見つけるにはどうしますか？",
     },
+    diagram: rebuild,
     points: [
       {
         en: "Lag alerts stayed quiet because the store was up to date, only wrong. That is an integrity failure, and it stays until someone repairs it. Timeliness metrics cannot catch it, so integrity needs checks of its own.",
@@ -90,6 +191,7 @@ export const interview: Interview = [
       en: "Your platform keeps every user action in an append-only event log forever, and builds a search index, recommendations and a data warehouse from it. A user in the EU asks you to erase their personal data under the GDPR. How do you design for this?",
       ja: "あなたのプラットフォームは、利用者の操作をすべて追記専用のイベントログに永久に残し、そこから検索インデックス、おすすめ、データウェアハウスを作っています。EUの利用者が、GDPRにもとづいて自分の個人データの消去を求めてきました。これに応えられるように、どう設計しますか？",
     },
+    diagram: erase,
     points: [
       {
         en: "Article 17 of the GDPR gives a right to erasure, and Article 12 requires a reply within one month, which can be extended by two more months for complex requests. Fines can reach €20 million or 4% of worldwide yearly revenue, whichever is higher. A log kept forever with no way to remove one person's data conflicts with this.",
