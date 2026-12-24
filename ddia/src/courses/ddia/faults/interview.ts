@@ -200,7 +200,7 @@ export const interview: Interview = [
       },
       {
         en: "Judge servers by what their callers see. Count errors and latency per server at the load balancer or in the clients, and compare each server with the rest. Envoy's outlier detection, for example, can eject a host after 5 errors in a row, or when its success rate falls far below the other hosts'.",
-        ja: "サーバーの状態は、呼び出す側から見た結果で判断します。サーバーごとのエラーとレイテンシをロードバランサーやクライアントで数え、各サーバーをほかのサーバーとくらべます。たとえばEnvoyの外れ値検出は、5回続けてエラーを返したホストや、成功率がほかのホストよりずっと低いホストを外せます。",
+        ja: "サーバーの状態は、呼び出す側から見た結果で判断します。サーバーごとのエラーとレイテンシをロードバランサーやクライアントで数え、各サーバーをほかのサーバーと比べます。たとえばEnvoyの外れ値検出は、5回続けてエラーを返したホストや、成功率がほかのホストよりずっと低いホストを外せます。",
       },
       {
         en: "Cap how many servers the detector may remove. Envoy ejects at most 10% of a cluster's hosts by default. When a shared dependency fails, every server looks bad at once, so a detector with no cap would empty the pool and turn a partial outage into a full one.",

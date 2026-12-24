@@ -80,7 +80,7 @@ const enrich: Diagram = {
     { id: "db", at: [0, 0], kind: "store", label: { en: "Main database", ja: "メインの データベース" }, detail: { en: "user table", ja: "利用者テーブル" } },
     { id: "changes", at: [2, 0], kind: "queue", label: { en: "Changes topic", ja: "変更のトピック" }, detail: { en: "compacted", ja: "コンパクション対象" } },
     { id: "clicks", at: [1, 2], kind: "queue", label: { en: "Clicks topic", ja: "クリックのトピック" } },
-    { id: "job", at: [3, 1], kind: "service", label: { en: "Join job", ja: "結合ジョブ" }, detail: { en: "local user copy", ja: "利用者テーブルを手元に" } },
+    { id: "job", at: [3, 1], kind: "service", label: { en: "Join job", ja: "結合ジョブ" }, detail: { en: "local user copy", ja: "利用者テーブルをローカルに" } },
     { id: "out", at: [3, 2], kind: "store", label: { en: "Analytics store", ja: "分析用のストア" } },
   ],
   edges: [

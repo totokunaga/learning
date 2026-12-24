@@ -5,12 +5,12 @@ const profile: Diagram = {
   kind: "flow",
   caption: {
     en: "The profile page reads one document, which points by id to normalized company and school tables. The recruiter search instead goes through an index on the company id inside each job.",
-    ja: "プロフィールのページは、ドキュメントを1つ読むだけです。そのドキュメントは、正規化した会社と学校の表をidで参照します。一方、採用担当者の検索は、各職歴に含まれる会社idのインデックスを使います。",
+    ja: "プロフィールのページは、ドキュメントを1つ読むだけです。そのドキュメントは、正規化した会社と学校のテーブルをidで参照します。一方、採用担当者の検索は、各職歴に含まれる会社idのインデックスを使います。",
   },
   nodes: [
     { id: "page", at: [0, 0], kind: "client", label: { en: "Profile page", ja: "プロフィールのページ" } },
     { id: "doc", at: [1, 0], kind: "store", label: { en: "Profile document", ja: "プロフィールのドキュメント" }, detail: { en: "jobs and schools inside", ja: "職歴と学歴を含む" } },
-    { id: "orgs", at: [2, 0], kind: "store", label: { en: "Companies, schools", ja: "会社と学校" }, detail: { en: "normalized tables", ja: "正規化した表" } },
+    { id: "orgs", at: [2, 0], kind: "store", label: { en: "Companies, schools", ja: "会社と学校" }, detail: { en: "normalized tables", ja: "正規化したテーブル" } },
     { id: "recruiter", at: [0, 1], kind: "client", label: { en: "Recruiter search", ja: "採用担当者の検索" } },
     { id: "index", at: [1, 1], kind: "store", label: { en: "Company id index", ja: "会社idのインデックス" }, detail: { en: "inside each job", ja: "各職歴の中" } },
   ],
@@ -26,7 +26,7 @@ const split: Diagram = {
   kind: "flow",
   caption: {
     en: "The first step differs by database, but then both go through the same rolling upgrade to code that reads both shapes. Finally, old rows are backfilled in batches or filled in from the full name when they are read.",
-    ja: "最初の手順はデータベースごとに違います。しかし、そのあとはどちらも同じで、両方の形を読めるコードへローリングアップグレードします。最後に、古い行を数千行ずつ埋めるか、読むときにフルネームから埋めます。",
+    ja: "最初の手順はデータベースごとにちがいます。しかし、そのあとはどちらも同じで、両方の形を読めるコードへローリングアップグレードします。最後に、古い行を数千行ずつ埋めるか、読むときにフルネームから埋めます。",
   },
   nodes: [
     { id: "pg", at: [0, 0], kind: "store", label: { en: "PostgreSQL", ja: "PostgreSQL" }, detail: { en: "ALTER TABLE, 2 nullable columns", ja: "ALTER TABLEで列を2つ足す" } },
@@ -97,11 +97,11 @@ export const interview: Interview = [
     points: [
       {
         en: "The profile is a tree of one-to-many data, and the page shows all of it at once. As one document, it takes one read. But spread over four tables, as in the book's LinkedIn example, 50,000 pages a second become about 200,000 lookups a second. \\[\\begin{aligned} &50{,}000 \\text{ pages/s} \\times 4 \\text{ tables} \\\\ &= 200{,}000 \\text{ lookups/s} \\end{aligned}\\]",
-        ja: "プロフィールは1対多のデータからなる木構造で、ページはその全体を一度に表示します。1つのドキュメントにまとめれば、読み取りは1回で済みます。しかし、本のLinkedInの例のように4つの表に分けると、毎秒50,000回のページ表示が毎秒約200,000回の参照になります。\\[\\begin{aligned} &50{,}000 \\text{ ページ/秒} \\times 4 \\text{ 表} \\\\ &= 200{,}000 \\text{ 回/秒} \\end{aligned}\\]",
+        ja: "プロフィールは1対多のデータからなる木構造で、ページはその全体を一度に表示します。1つのドキュメントにまとめれば、読み取りは1回で済みます。しかし、本のLinkedInの例のように4つのテーブルに分けると、毎秒50,000回のページ表示が毎秒約200,000回の参照になります。\\[\\begin{aligned} &50{,}000 \\text{ ページ/秒} \\times 4 \\text{ 表} \\\\ &= 200{,}000 \\text{ 回/秒} \\end{aligned}\\]",
       },
       {
         en: "The recruiter search, on the other hand, crosses profiles. Companies and people are many-to-many, so the search needs an index on the company id inside each job. With tables, it becomes an indexed join from jobs to people.",
-        ja: "一方、採用担当者の検索は多くのプロフィールにまたがります。会社と人は多対多の関係なので、この検索には、各職歴に含まれる会社idのインデックスが必要です。表で持つ場合は、職歴から人へ、インデックスを使って結合（ジョイン）します。",
+        ja: "一方、採用担当者の検索は多くのプロフィールにまたがります。会社と人は多対多の関係なので、この検索には、各職歴に含まれる会社idのインデックスが必要です。テーブルで持つ場合は、職歴から人へ、インデックスを使って結合（ジョイン）します。",
       },
       {
         en: "Keep companies, schools and regions as separate records that profiles point to by id. Document databases join poorly, though, so a page that shows each company's name and logo needs extra lookups in application code. Count them before you choose.",
@@ -109,7 +109,7 @@ export const interview: Interview = [
       },
       {
         en: "A hybrid is common. Store the profile as a JSON document, such as a jsonb column in PostgreSQL, and keep companies and schools in normalized tables. Chapter 2 notes that relational and document databases have grown more alike.",
-        ja: "よくあるのは、両方を組み合わせる方法です。たとえば、プロフィールはPostgreSQLのjsonb型の列にJSONドキュメントとして入れ、会社と学校は正規化した表に置きます。第2章も、リレーショナルデータベースとドキュメントデータベースが互いに似てきていると述べています。",
+        ja: "よくあるのは、両方を組み合わせる方法です。たとえば、プロフィールはPostgreSQLのjsonb型の列にJSONドキュメントとして入れ、会社と学校は正規化したテーブルに置きます。第2章も、リレーショナルデータベースとドキュメントデータベースが互いに似てきていると述べています。",
       },
       {
         en: "Name the failure modes. A database rewrites a whole document to change one field, so a list that grows without limit, such as skill endorsements, belongs outside it. MongoDB also rejects any document over 16 MiB.",
@@ -130,7 +130,7 @@ export const interview: Interview = [
       },
       {
         en: "PostgreSQL checks the schema on write, so ALTER TABLE adds two nullable columns. That changes only the table's definition and finishes in milliseconds, even on 200 million rows. It still takes a brief exclusive lock, though. Set lock_timeout, or the ALTER can queue behind a long query and block every query after it.",
-        ja: "PostgreSQLは書き込み時にスキーマを確かめるので、まずALTER TABLEで、NULLを許す列を2つ追加します。変わるのは表の定義だけなので、2億行あっても数ミリ秒で終わります。ただし、短時間とはいえ排他ロックを取るため、lock_timeoutを設定しておきます。設定しないと、ALTER TABLEが長いクエリの後ろで待たされ、後から来たクエリをすべて止めてしまうことがあります。",
+        ja: "PostgreSQLは書き込み時にスキーマを確かめるので、まずALTER TABLEで、NULLを許す列を2つ追加します。変わるのはテーブルの定義だけなので、2億行あっても数ミリ秒で終わります。ただし、短時間とはいえ排他ロックを取るため、lock_timeoutを設定しておきます。設定しないと、ALTER TABLEが長いクエリの後ろで待たされ、後から来たクエリをすべて止めてしまうことがあります。",
       },
       {
         en: "The slow part is the backfill. One UPDATE over 200 million rows rewrites every row and holds its locks for a long time. So update in batches of a few thousand rows, or leave old rows empty and fill them in at read time, as with documents.",

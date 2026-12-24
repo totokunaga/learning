@@ -201,7 +201,7 @@ export const interview: Interview = [
       },
       {
         en: "A retry is safe only if the transaction has no effects outside the database. An email sent or another service called inside the transaction would happen again. So move those out, for example by writing them to an outbox table in the same transaction and sending them after the commit.",
-        ja: "やり直しが安全なのは、トランザクションがデータベースの外に何も影響を与えないときだけです。トランザクションの中でメールを送ったり別のサービスを呼んだりしていると、それがもう一度起きてしまいます。そのため、そうした処理は外に出します。たとえば、同じトランザクションの中で送信用の表（アウトボックス）に書いておき、コミットのあとで送ります。",
+        ja: "やり直しが安全なのは、トランザクションがデータベースの外に何も影響を与えないときだけです。トランザクションの中でメールを送ったり別のサービスを呼んだりしていると、それがもう一度起きてしまいます。そのため、そうした処理は外に出します。たとえば、同じトランザクションの中で送信用のテーブル（アウトボックス）に書いておき、コミットのあとで送ります。",
       },
       {
         en: "Start from published numbers. On the RUBiS benchmark, PostgreSQL's SSI served 422 requests a second against 435 for snapshot isolation and 208 for 2PL, and aborted 0.03% of transactions (Ports and Grittner, VLDB 2012). At 5,000 transactions a second, that abort rate would mean about 1.5 retries a second. \\[5{,}000 \\text{/s} \\times 0.03\\% = 1.5 \\text{ retries/s}\\] Your own workload will differ, though.",
@@ -217,7 +217,7 @@ export const interview: Interview = [
       },
       {
         en: "Weigh the alternative. Staying at read committed and fixing each race with atomic updates, constraints and explicit locks runs faster, but every new feature then needs a review for races. Serializable instead makes correctness the default and turns a race into a retry.",
-        ja: "別の選択肢とくらべます。リードコミッテッドのまま、競合状態を原子的な更新や制約、明示的なロックで1つずつ直す方が、処理は速くなります。しかしその場合、新しい機能を作るたびに、競合状態がないかを見直さなければなりません。一方、直列化可能にすれば正しさが標準になり、競合状態はやり直しに置き換わります。",
+        ja: "別の選択肢と比べます。リードコミッテッドのまま、競合状態を原子的な更新や制約、明示的なロックで1つずつ直す方が、処理は速くなります。しかしその場合、新しい機能を作るたびに、競合状態がないかを見直さなければなりません。一方、直列化可能にすれば正しさが標準になり、競合状態はやり直しに置き換わります。",
       },
     ],
   },

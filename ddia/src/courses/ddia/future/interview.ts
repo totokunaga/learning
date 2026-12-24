@@ -54,7 +54,7 @@ const rebuild: Diagram = {
   kind: "flow",
   caption: {
     en: "The fixed job replays the same log into a new table beside the old one. Reads switch only after the comparison shows that the tables differ where you intended and nowhere else.",
-    ja: "修正したジョブが同じログを再生し、古いテーブルの横に新しいテーブルを作ります。両者を比べ、ちがいが意図したところだけだと確かめてから、読み取りを切りかえます。",
+    ja: "修正したジョブが同じログを再生し、古いテーブルの横に新しいテーブルを作ります。両者を比べ、ちがいが意図したところだけだと確かめてから、読み取りを切り替えます。",
   },
   nodes: [
     { id: "log", at: [0, 1], kind: "queue", label: { en: "Event log", ja: "イベントログ" }, detail: { en: "raw events, archived", ja: "生のイベントを保管" } },
@@ -62,7 +62,7 @@ const rebuild: Diagram = {
     { id: "fixed", at: [1, 2], kind: "service", label: { en: "Fixed job", ja: "修正したジョブ" }, detail: { en: "replays the log", ja: "ログを再生" } },
     { id: "oldt", at: [2, 0], kind: "store", label: { en: "Old table", ja: "古いテーブル" }, detail: { en: "wrong for 3 days", ja: "3日分がまちがい" } },
     { id: "newt", at: [2, 2], kind: "store", label: { en: "New table", ja: "新しいテーブル" } },
-    { id: "cmp", at: [3, 1], kind: "service", label: { en: "Compare", ja: "比べる" }, detail: { en: "then switch reads", ja: "読み取りを切りかえる" } },
+    { id: "cmp", at: [3, 1], kind: "service", label: { en: "Compare", ja: "比べる" }, detail: { en: "then switch reads", ja: "読み取りを切り替える" } },
   ],
   edges: [
     { from: "log", to: "old" },
@@ -166,11 +166,11 @@ export const interview: Interview = [
     points: [
       {
         en: "Lag alerts stayed quiet because the store was up to date, only wrong. That is an integrity failure, and it stays until someone repairs it. Timeliness metrics cannot catch it, so integrity needs checks of its own.",
-        ja: "ストアは最新の状態で、ただ中身がまちがっていただけなので、ラグのアラートは鳴りませんでした。これは整合性の故障であり、だれかが直すまで残り続けます。適時性の指標ではとらえられないので、整合性には専用のチェックが必要です。",
+        ja: "ストアは最新の状態で、ただ中身がまちがっていただけなので、ラグのアラートは鳴りませんでした。これは整合性の故障であり、だれかが直すまで残り続けます。適時性のメトリクスではとらえられないので、整合性には専用のチェックが必要です。",
       },
       {
         en: "Repair by replaying. Fix the code, rebuild the store from the log into a new table, compare it with the old table, and then switch reads. The rebuild time is the log size divided by the replay rate, so a billion entries at a million a second take about 17 minutes. \\[\\begin{aligned} \\frac{10^{9} \\text{ entries}}{10^{6} \\text{ entries/s}} &= 1{,}000 \\text{ s} \\\\[8pt] \\frac{1{,}000 \\text{ s}}{60 \\text{ s/min}} &\\approx 17 \\text{ min} \\end{aligned}\\]",
-        ja: "データはログを再生して直します。まずコードを修正し、ログからストアを新しいテーブルに作り直します。次に古いテーブルと比べてから、読み取りを切りかえます。作り直しにかかる時間はログの大きさを再生の速さで割った値なので、10億件を毎秒100万件で再生すれば約17分です。\\[\\begin{aligned} \\frac{10^{9} \\text{ 件}}{10^{6} \\text{ 件/秒}} &= 1{,}000 \\text{ 秒} \\\\[8pt] \\frac{1{,}000 \\text{ 秒}}{60 \\text{ 秒/分}} &\\approx 17 \\text{ 分} \\end{aligned}\\]",
+        ja: "データはログを再生して直します。まずコードを修正し、ログからストアを新しいテーブルに作り直します。次に古いテーブルと比べてから、読み取りを切り替えます。作り直しにかかる時間はログの大きさを再生の速さで割った値なので、10億件を毎秒100万件で再生すれば約17分です。\\[\\begin{aligned} \\frac{10^{9} \\text{ 件}}{10^{6} \\text{ 件/秒}} &= 1{,}000 \\text{ 秒} \\\\[8pt] \\frac{1{,}000 \\text{ 秒}}{60 \\text{ 秒/分}} &\\approx 17 \\text{ 分} \\end{aligned}\\]",
       },
       {
         en: "This only works if the log still holds the input. So keep the raw events longer than a bug may go unnoticed, for example by archiving old log segments to object storage. With Kafka's default retention of 7 days, a bug found on day 3 leaves only 4 days to replay. \\[7 \\text{ days} - 3 \\text{ days} = 4 \\text{ days}\\]",
@@ -182,7 +182,7 @@ export const interview: Interview = [
       },
       {
         en: "Run a new release beside the old one first. Feed both from the same log, compare their outputs, and switch only when the differences are the ones you intended. Kleppmann calls this attitude \"trust, but verify\" (chapter 12).",
-        ja: "新しいリリースは、まず古いリリースと並べて動かします。同じログを両方に入力して出力を比べ、ちがいが意図したものだけになってから切りかえます。クレップマンはこの姿勢を「信頼せよ、されど確認せよ」と呼んでいます（第12章）。",
+        ja: "新しいリリースは、まず古いリリースと並べて動かします。同じログを両方に入力して出力を比べ、ちがいが意図したものだけになってから切り替えます。クレップマンはこの姿勢を「信頼せよ、されど確認せよ」と呼んでいます（第12章）。",
       },
     ],
   },

@@ -28,13 +28,13 @@ const publish: Diagram = {
   kind: "flow",
   caption: {
     en: "The job writes the store's files itself, and the servers then switch to them in one step. Yesterday's files stay in place, so switching back to them is the rollback.",
-    ja: "ジョブがストアのファイルを自分で作り、サーバーはそのファイルへ一度に切りかえます。昨日のファイルは残しておくので、そこへ切り戻せばロールバックになります。",
+    ja: "ジョブがストアのファイルを自分で作り、サーバーはそのファイルへ一度に切り替えます。昨日のファイルは残しておくので、そこへ切り戻せばロールバックになります。",
   },
   nodes: [
     { id: "job", at: [0, 0], kind: "service", label: { en: "Nightly batch job", ja: "毎晩のバッチジョブ" }, detail: { en: "builds store files", ja: "ストアのファイルを作る" } },
     { id: "files", at: [1, 0], kind: "store", label: { en: "Tonight's files", ja: "今夜のファイル" }, detail: { en: "sorted, split by user ID", ja: "利用者IDで並べて分ける" } },
     { id: "old", at: [1, 1], kind: "store", label: { en: "Yesterday's files", ja: "昨日のファイル" }, detail: { en: "kept for rollback", ja: "ロールバック用に残す" } },
-    { id: "servers", at: [2, 0], kind: "service", label: { en: "Store servers", ja: "ストアのサーバー" }, detail: { en: "switch files in one step", ja: "一度に切りかえる" } },
+    { id: "servers", at: [2, 0], kind: "service", label: { en: "Store servers", ja: "ストアのサーバー" }, detail: { en: "switch files in one step", ja: "一度に切り替える" } },
     { id: "web", at: [3, 0], kind: "client", label: { en: "Website", ja: "Webサイト" }, detail: { en: "one lookup per view", ja: "表示ごとに1回参照" } },
   ],
   edges: [
@@ -139,7 +139,7 @@ export const interview: Interview = [
       },
       {
         en: "While the servers copy the new files, they keep answering from the old ones, and then they switch to the new files in one step. Voldemort works this way. If the new output is bad, the rollback is just a switch back to yesterday's files.",
-        ja: "サーバーは新しいファイルをコピーしているあいだも古いファイルで応答を続け、コピーが終わると一度に新しいファイルへ切りかえます。Voldemortはこのように動きます。新しい出力に問題があれば、昨日のファイルに切り戻すだけでロールバックできます。",
+        ja: "サーバーは新しいファイルをコピーしているあいだも古いファイルで応答を続け、コピーが終わると一度に新しいファイルへ切り替えます。Voldemortはこのように動きます。新しい出力に問題があれば、昨日のファイルに切り戻すだけでロールバックできます。",
       },
       {
         en: "This keeps the human fault tolerance from the lesson. The input never changes, so after a bug you fix the code, run the job again, and publish the new files. Keep the last few versions too, so you can go back more than one night.",
@@ -147,7 +147,7 @@ export const interview: Interview = [
       },
       {
         en: "Check the output before you switch. Compare its row count and value distribution with yesterday's, and do not publish if they differ by more than a set threshold. The recommendations are also up to a day old, so agree with the product team on how stale they may be.",
-        ja: "切りかえる前に出力を検証します。行数や値の分布を昨日の出力と比べ、あらかじめ決めたしきい値より大きくちがっていれば公開を止めます。また、おすすめは最大で1日古いので、どこまでの古さを許すかをプロダクトチームと決めておきます。",
+        ja: "切り替える前に出力を検証します。行数や値の分布を昨日の出力と比べ、あらかじめ決めたしきい値より大きくちがっていれば公開を止めます。また、おすすめは最大で1日古いので、どこまでの古さを許すかをプロダクトチームと決めておきます。",
       },
     ],
   },
@@ -205,7 +205,7 @@ export const interview: Interview = [
       },
       {
         en: "Working in memory brings new failures. Spark's docs warn that groupByKey must hold all the values of one key in memory, so a hot key can crash a task with an out-of-memory error. Before you switch, run the old and new chains on the same input and compare their outputs.",
-        ja: "メモリ上で処理するぶん、新しい種類の故障も起きます。Sparkのドキュメントは、groupByKeyが1つのキーの値をすべてメモリに載せる必要があると警告しています。そのため、ホットキーがあるとタスクがメモリ不足で落ちることがあります。切りかえる前に、古いパイプラインと新しいパイプラインに同じ入力を与え、出力を比べます。",
+        ja: "メモリ上で処理するぶん、新しい種類の故障も起きます。Sparkのドキュメントは、groupByKeyが1つのキーの値をすべてメモリに載せる必要があると警告しています。そのため、ホットキーがあるとタスクがメモリ不足で落ちることがあります。切り替える前に、古いパイプラインと新しいパイプラインに同じ入力を与え、出力を比べます。",
       },
     ],
   },

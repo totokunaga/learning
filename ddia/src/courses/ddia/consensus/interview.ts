@@ -109,7 +109,7 @@ export const interview: Interview = [
       },
       {
         en: "The load is small, since 10 million sign-ups a day come to about 116 a second. \\[\\frac{10{,}000{,}000 \\text{ sign-ups}}{86{,}400 \\text{ s}} \\approx 116 \\text{/s}\\] So one leader for the username table, or one consensus group, can take every claim. Only sign-ups and renames go through it, and profiles, posts and logins stay in the local region.",
-        ja: "負荷は大きくありません。1日1,000万件の登録は、毎秒にすると約116件です。\\[\\frac{10{,}000{,}000 \\text{ 件}}{86{,}400 \\text{ 秒}} \\approx 116 \\text{ 件/秒}\\]そのため、ユーザー名の表を受け持つリーダー1つ、あるいは合意のグループ1つで、すべての申し込みをさばけます。そこを通るのは登録と名前の変更だけで、プロフィール、投稿、ログインはこれまでどおり各リージョンの中で処理します。",
+        ja: "負荷は大きくありません。1日1,000万件の登録は、毎秒にすると約116件です。\\[\\frac{10{,}000{,}000 \\text{ 件}}{86{,}400 \\text{ 秒}} \\approx 116 \\text{ 件/秒}\\]そのため、ユーザー名のテーブルを受け持つリーダー1つ、あるいは合意のグループ1つで、すべての申し込みをさばけます。そこを通るのは登録と名前の変更だけで、プロフィール、投稿、ログインはこれまでどおり各リージョンの中で処理します。",
       },
       {
         en: "Estimate the latency. A user in Tokyo claiming a name from a leader in Virginia waits at least one round trip. Light in fiber covers about 200 km a millisecond, and Virginia is about 10,900 km from Tokyo, so the round trip takes about 109 ms, and real cables take longer. \\[\\frac{2 \\times 10{,}900 \\text{ km}}{200 \\text{ km/ms}} \\approx 109 \\text{ ms}\\] That is acceptable once per sign-up. A consensus group with members in all three regions also waits for a second region on every write.",
@@ -121,7 +121,7 @@ export const interview: Interview = [
       },
       {
         en: "Say what happens in a network partition. If the region with the leader is cut off, sign-ups elsewhere must wait or fail, which is the CAP trade-off. So choose consistency for this one table, and keep everything else available.",
-        ja: "ネットワーク分断が起きたらどうなるかも説明します。リーダーのいるリージョンが切り離されると、ほかのリージョンでの登録は、待つか失敗するしかありません。これがCAPのトレードオフです。そこで、この表だけは一貫性を選び、それ以外の機能は使えるままにします。",
+        ja: "ネットワーク分断が起きたらどうなるかも説明します。リーダーのいるリージョンが切り離されると、ほかのリージョンでの登録は、待つか失敗するしかありません。これがCAPのトレードオフです。そこで、このテーブルだけは一貫性を選び、それ以外の機能は使えるままにします。",
       },
       {
         en: "Make the final check on the leader, not on a follower, because a follower that lags can report a name as free after someone took it. A follower is still fine for the hint shown while the user types, as long as the leader has the last word.",
@@ -187,7 +187,7 @@ export const interview: Interview = [
       },
       {
         en: "Compare the timeouts with the measured round trips. etcd's tuning guide asks for a heartbeat interval near the round-trip time and an election timeout of at least 10 times it. Longer timeouts hide short stalls, but a real leader crash then leaves the cluster without writes for longer.",
-        ja: "タイムアウトを、実測した往復時間とくらべます。etcdのチューニングガイドは、ハートビートの間隔を往復時間と同じくらいに、選出のタイムアウトをその10倍以上にするよう求めています。タイムアウトを長くすれば短い停止は表に出なくなります。しかしその代わり、本当にリーダーが落ちたときに書き込めない時間が長くなります。",
+        ja: "タイムアウトを、実測した往復時間と比べます。etcdのチューニングガイドは、ハートビートの間隔を往復時間と同じくらいに、選出のタイムアウトをその10倍以上にするよう求めています。タイムアウトを長くすれば短い停止は表に出なくなります。しかしその代わり、本当にリーダーが落ちたときに書き込めない時間が長くなります。",
       },
       {
         en: "Look for starved processes too. An etcd member that shares its CPU with busy neighbors, swaps memory to disk or answers large range reads can miss heartbeats while every machine looks healthy.",

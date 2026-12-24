@@ -47,7 +47,7 @@ const btree: Diagram = {
   kind: "flow",
   caption: {
     en: "The four levels of the index at 1 billion rows. The whole index, about 20 GB, fits in memory, so a lookup reads the disk only once, for the table page.",
-    ja: "10億行のときの、インデックスの4つの段です。インデックス全体（約20 GB）がメモリに収まるので、検索でディスクを読むのは、表のページを読む1回だけです。",
+    ja: "10億行のときの、インデックスの4つの段です。インデックス全体（約20 GB）がメモリに収まるので、検索でディスクを読むのは、テーブルのページを読む1回だけです。",
   },
   nodes: [
     { id: "root", at: [0, 0], kind: "cache", label: { en: "Root", ja: "根" }, detail: { en: "1 page", ja: "1ページ" } },
@@ -107,7 +107,7 @@ export const interview: Interview = [
       },
       {
         en: "Expire data by dropping whole files, not by deleting rows. Each delete writes a tombstone, which costs a write now and slows reads until compaction removes it. So keep each day in its own table, or in its own column family in RocksDB, and drop it whole after 30 days.",
-        ja: "古いデータは、行単位で削除するのではなく、ファイルごと捨てて消します。行を削除するとトゥームストーンが書かれるので、その時点で書き込みが1回増え、コンパクションで消えるまで読み取りも遅くなるからです。そこで、1日分ずつ別の表（RocksDBなら別のカラムファミリー）に入れ、30日たったらまるごと捨てます。",
+        ja: "古いデータは、行単位で削除するのではなく、ファイルごと捨てて消します。行を削除するとトゥームストーンが書かれるので、その時点で書き込みが1回増え、コンパクションで消えるまで読み取りも遅くなるからです。そこで、1日分ずつ別のテーブル（RocksDBなら別のカラムファミリー）に入れ、30日たったらまるごと捨てます。",
       },
       {
         en: "Watch compaction debt. If compaction falls behind, level 0 piles up and every read checks more files. By default, RocksDB slows writes at 20 level-0 files and stops them at 36. So alert on pending compaction bytes before that happens.",
@@ -155,17 +155,17 @@ export const interview: Interview = [
   {
     question: {
       en: "A table has 1 billion rows of about 500 bytes each, with a B-tree index on a 64-bit user id. Pages are 8 KB, and an index page holds about 400 entries. The server has 64 GB of memory and an SSD. How many disk reads does a lookup by id take, and what changes when the table grows tenfold?",
-      ja: "1行約500バイトで10億行ある表に、64ビットの利用者idに対するB-treeインデックスがあります。ページは8 KBで、インデックスの1ページには約400個の項目が入ります。サーバーのメモリは64 GBで、SSDを使っています。idで1行を検索するとき、ディスクの読み取りは何回必要ですか？また、表が10倍に増えると何が変わりますか？",
+      ja: "1行約500バイトで10億行あるテーブルに、64ビットの利用者idに対するB-treeインデックスがあります。ページは8 KBで、インデックスの1ページには約400個の項目が入ります。サーバーのメモリは64 GBで、SSDを使っています。idで1行を検索するとき、ディスクの読み取りは何回必要ですか？また、表が10倍に増えると何が変わりますか？",
     },
     diagram: btree,
     points: [
       {
         en: "Count the levels. 1 billion keys at 400 per page need 2.5 million leaf pages, 6,250 pages above them, 16 above those, and the root. Each level needs one page for every 400 keys or pages below it, rounded up to a whole page. \\[\\begin{aligned} \\lceil 10^9 / 400 \\rceil &= 2{,}500{,}000 \\\\ \\lceil 2{,}500{,}000 / 400 \\rceil &= 6{,}250 \\\\ \\lceil 6{,}250 / 400 \\rceil &= 16 \\\\ \\lceil 16 / 400 \\rceil &= 1 \\end{aligned}\\] That is four levels, so a lookup reads four index pages and then one page of the table.",
-        ja: "まず段の数を数えます。1ページに400個ずつ入れると、10億個のキーには葉のページが250万必要です。その上に6,250ページ、さらにその上に16ページ、最後に根が1ページです。どの段も、すぐ下のキーまたはページ400個ごとに1ページを使い、端数は切り上げます。\\[\\begin{aligned} \\lceil 10^9 / 400 \\rceil &= 2{,}500{,}000 \\\\ \\lceil 2{,}500{,}000 / 400 \\rceil &= 6{,}250 \\\\ \\lceil 6{,}250 / 400 \\rceil &= 16 \\\\ \\lceil 16 / 400 \\rceil &= 1 \\end{aligned}\\] つまり4段なので、検索ではインデックスのページを4つ読み、続いて表のページを1つ読みます。",
+        ja: "まず段の数を数えます。1ページに400個ずつ入れると、10億個のキーには葉のページが250万必要です。その上に6,250ページ、さらにその上に16ページ、最後に根が1ページです。どの段も、すぐ下のキーまたはページ400個ごとに1ページを使い、端数は切り上げます。\\[\\begin{aligned} \\lceil 10^9 / 400 \\rceil &= 2{,}500{,}000 \\\\ \\lceil 2{,}500{,}000 / 400 \\rceil &= 6{,}250 \\\\ \\lceil 6{,}250 / 400 \\rceil &= 16 \\\\ \\lceil 16 / 400 \\rceil &= 1 \\end{aligned}\\] つまり4段なので、検索ではインデックスのページを4つ読み、続いてテーブルのページを1つ読みます。",
       },
       {
         en: "Check what stays in memory. The upper levels take about 50 MB and the leaves about 20 GB, so the whole index fits in 64 GB. \\[\\begin{aligned} (6{,}250 + 16 + 1) \\times 8 \\text{ KB} &\\approx 50 \\text{ MB} \\\\ 2{,}500{,}000 \\times 8 \\text{ KB} &= 20 \\text{ GB} \\end{aligned}\\] The table, though, is 500 GB and does not fit. \\[10^9 \\times 500 \\text{ B} = 500 \\text{ GB}\\] So a typical lookup costs one disk read, for the row.",
-        ja: "次に、何がメモリに載るかを確かめます。上の段は約50 MB、葉は約20 GBなので、インデックス全体が64 GBに収まります。\\[\\begin{aligned} (6{,}250 + 16 + 1) \\times 8 \\text{ KB} &\\approx 50 \\text{ MB} \\\\ 2{,}500{,}000 \\times 8 \\text{ KB} &= 20 \\text{ GB} \\end{aligned}\\] 一方、表は500 GBあるので収まりません。\\[10^9 \\times 500 \\text{ B} = 500 \\text{ GB}\\] したがって、ふつうの検索でディスクを読むのは、行を取りに行く1回だけです。",
+        ja: "次に、何がメモリに載るかを確かめます。上の段は約50 MB、葉は約20 GBなので、インデックス全体が64 GBに収まります。\\[\\begin{aligned} (6{,}250 + 16 + 1) \\times 8 \\text{ KB} &\\approx 50 \\text{ MB} \\\\ 2{,}500{,}000 \\times 8 \\text{ KB} &= 20 \\text{ GB} \\end{aligned}\\] 一方、テーブルは500 GBあるので収まりません。\\[10^9 \\times 500 \\text{ B} = 500 \\text{ GB}\\] したがって、ふつうの検索でディスクを読むのは、行を取りに行く1回だけです。",
       },
       {
         en: "At ten times the rows, the tree is still four levels deep, because four levels hold up to about 25.6 billion keys. \\[400^4 \\approx 2.56 \\times 10^{10} > 10^{10}\\] But the leaves grow to 200 GB and no longer fit in memory, so a lookup of a cold key costs two disk reads, one for the leaf and one for the row. \\[10 \\times 20 \\text{ GB} = 200 \\text{ GB} > 64 \\text{ GB}\\]",
@@ -181,14 +181,14 @@ export const interview: Interview = [
       },
       {
         en: "Measure instead of guessing. In PostgreSQL, EXPLAIN (ANALYZE, BUFFERS) shows how many pages a query found in cache and how many it read from storage. A covering index, built with INCLUDE, can also answer some queries without reading the table at all.",
-        ja: "推測せずに測ります。PostgreSQLのEXPLAIN (ANALYZE, BUFFERS)を使うと、クエリがキャッシュで見つけたページ数と、ストレージから読んだページ数がわかります。また、INCLUDEで作るカバリングインデックスなら、表をまったく読まずに答えられるクエリもあります。",
+        ja: "推測せずに測ります。PostgreSQLのEXPLAIN (ANALYZE, BUFFERS)を使うと、クエリがキャッシュで見つけたページ数と、ストレージから読んだページ数がわかります。また、INCLUDEで作るカバリングインデックスなら、テーブルをまったく読まずに答えられるクエリもあります。",
       },
     ],
   },
   {
     question: {
       en: "Analysts run a daily revenue report directly on the production orders database. The orders table has 500 million rows and 120 columns, and the report reads 5 of them. While it runs, checkout's p99 latency triples. Why, and what would you build?",
-      ja: "分析担当者が、毎日の売上レポートを本番の注文データベースで直接実行しています。注文の表は5億行、120列あり、レポートはそのうち5列を読みます。レポートの実行中は、購入手続きのp99レイテンシが3倍になります。なぜですか？また、何を作りますか？",
+      ja: "分析担当者が、毎日の売上レポートを本番の注文データベースで直接実行しています。注文テーブルは5億行、120列あり、レポートはそのうち5列を読みます。レポートの実行中は、購入手続きのp99レイテンシが3倍になります。なぜですか？また、何を作りますか？",
     },
     diagram: warehouse,
     points: [
@@ -198,7 +198,7 @@ export const interview: Interview = [
       },
       {
         en: "A row store reads whole rows even when a query needs 5 columns. At about 8 bytes a column, the table is about 480 GB, and the report reads all of it. \\[\\text{500 million} \\times 120 \\times 8 \\text{ B} = 480 \\text{ GB}\\] Column-oriented storage, by contrast, would read only the 5 columns, about 20 GB before compression. \\[\\text{500 million} \\times 5 \\times 8 \\text{ B} = 20 \\text{ GB}\\]",
-        ja: "行指向のデータベースは、クエリが5列しか使わなくても、行をまるごと読みます。1列あたり約8バイトとすると表は約480 GBで、レポートはその全部を読むことになります。\\[\\text{5億} \\times 120 \\times 8 \\text{ B} = 480 \\text{ GB}\\] 一方、列指向ストレージなら、圧縮前でも5列分の約20 GBを読むだけで済みます。\\[\\text{5億} \\times 5 \\times 8 \\text{ B} = 20 \\text{ GB}\\]",
+        ja: "行指向のデータベースは、クエリが5列しか使わなくても、行をまるごと読みます。1列あたり約8バイトとするとテーブルは約480 GBで、レポートはその全部を読むことになります。\\[\\text{5億} \\times 120 \\times 8 \\text{ B} = 480 \\text{ GB}\\] 一方、列指向ストレージなら、圧縮前でも5列分の約20 GBを読むだけで済みます。\\[\\text{5億} \\times 5 \\times 8 \\text{ B} = 20 \\text{ GB}\\]",
       },
       {
         en: "Columns compress well, because one column holds many repeated values, such as a status or a country code. Chapter 3 describes bitmap and run-length encoding, which shrink a column with few distinct values to a small fraction of its size.",

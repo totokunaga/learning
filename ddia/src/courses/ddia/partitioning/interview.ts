@@ -5,11 +5,11 @@ const shards: Diagram = {
   kind: "flow",
   caption: {
     en: "The app finds each workspace's shard in a routing table, and each of the 32 machines holds 15 of the 480 shards. A huge workspace can move to a machine of its own, and company-wide analytics run on a data warehouse that copies from the shards.",
-    ja: "アプリはルーティング表を引いて、各ワークスペースのシャードを調べます。480個のシャードは、32台のマシンに15個ずつ置きます。とても大きいワークスペースは専用のマシンへ移せます。また、会社全体の分析は、シャードからデータをコピーしたデータウェアハウスで実行します。",
+    ja: "アプリはルーティングテーブルを引いて、各ワークスペースのシャードを調べます。480個のシャードは、32台のマシンに15個ずつ置きます。とても大きいワークスペースは専用のマシンへ移せます。また、会社全体の分析は、シャードからデータをコピーしたデータウェアハウスで実行します。",
   },
   nodes: [
     { id: "app", at: [0, 1], kind: "client", label: { en: "App servers", ja: "アプリサーバー" } },
-    { id: "route", at: [1, 1], kind: "service", label: { en: "Routing table", ja: "ルーティング表" }, detail: { en: "workspace to shard", ja: "ワークスペース ごとのシャード" } },
+    { id: "route", at: [1, 1], kind: "service", label: { en: "Routing table", ja: "ルーティング テーブル" }, detail: { en: "workspace to shard", ja: "シャードの対応" } },
     { id: "m1", at: [2, 0], kind: "store", label: { en: "Machine 1", ja: "マシン1" }, detail: { en: "15 shards", ja: "シャード15個" } },
     { id: "m32", at: [2, 1], kind: "store", label: { en: "Machine 32", ja: "マシン32" }, detail: { en: "15 shards", ja: "シャード15個" } },
     { id: "own", at: [2, 2], kind: "store", label: { en: "Own machine", ja: "専用のマシン" }, detail: { en: "one 200 GB workspace", ja: "200 GBのワークスペース" } },
@@ -123,7 +123,7 @@ export const interview: Interview = [
       },
       {
         en: "Describe a move without downtime. First copy the shard to the new machine and let it catch up from the old machine's replication stream. Then pause writes to that one shard for a few seconds and point the routing table at the new machine, so only the workspaces on that shard notice.",
-        ja: "サービスを止めずに移す手順を説明します。まず、シャードを新しいマシンへコピーし、古いマシンのレプリケーションストリームで追いつかせます。次に、そのシャードへの書き込みだけを数秒止め、ルーティング表の行き先を新しいマシンに切り替えます。止まるのはそのシャードだけなので、気づくのもそのシャードのワークスペースだけです。",
+        ja: "サービスを止めずに移す手順を説明します。まず、シャードを新しいマシンへコピーし、古いマシンのレプリケーションストリームで追いつかせます。次に、そのシャードへの書き込みだけを数秒止め、ルーティングテーブルの行き先を新しいマシンに切り替えます。止まるのはそのシャードだけなので、気づくのもそのシャードのワークスペースだけです。",
       },
       {
         en: "Say what gets harder. A query across workspaces, such as company-wide analytics, now has to ask every shard, so send those queries to a data warehouse that copies from the shards.",
