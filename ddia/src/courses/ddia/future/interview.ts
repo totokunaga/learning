@@ -9,10 +9,10 @@ const cdc: Diagram = {
   },
   nodes: [
     { id: "app", at: [0, 1], kind: "client", label: { en: "Shop app", ja: "ショップの アプリ" } },
-    { id: "pg", at: [1, 1], kind: "store", label: { en: "PostgreSQL", ja: "記録のシステム" }, detail: { en: "system of record", ja: "PostgreSQL" } },
+    { id: "pg", at: [1, 1], kind: "store", label: { en: "System of record", ja: "記録のシステム" }, detail: { en: "PostgreSQL", ja: "PostgreSQL" } },
     { id: "kafka", at: [2, 1], kind: "queue", label: { en: "Kafka topic", ja: "Kafkaの トピック" }, detail: { en: "keyed by product ID", ja: "商品IDがキー" } },
-    { id: "es", at: [3, 0], kind: "store", label: { en: "Elasticsearch", ja: "検索 インデックス" }, detail: { en: "search index", ja: "Elasticsearch" } },
-    { id: "redis", at: [3, 1], kind: "cache", label: { en: "Redis", ja: "キャッシュ" }, detail: { en: "cache", ja: "Redis" } },
+    { id: "es", at: [3, 0], kind: "store", label: { en: "Search index", ja: "検索 インデックス" }, detail: { en: "Elasticsearch", ja: "Elasticsearch" } },
+    { id: "redis", at: [3, 1], kind: "cache", label: { en: "Cache", ja: "キャッシュ" }, detail: { en: "Redis", ja: "Redis" } },
     { id: "dw", at: [3, 2], kind: "store", label: { en: "Data warehouse", ja: "データ ウェアハウス" }, detail: { en: "analytics", ja: "分析用" } },
   ],
   edges: [
@@ -85,7 +85,7 @@ const erase: Diagram = {
     { id: "job", at: [1, 1], kind: "service", label: { en: "Erasure job", ja: "消去ジョブ" } },
     { id: "topic", at: [2, 0], kind: "queue", label: { en: "Personal data", ja: "個人データ" }, detail: { en: "compacted topic", ja: "コンパクション 対象のトピック" } },
     { id: "keys", at: [2, 1], kind: "store", label: { en: "Key store", ja: "鍵のストア" }, detail: { en: "delete the key", ja: "その人の鍵を消す" } },
-    { id: "log", at: [2, 2], kind: "queue", label: { en: "Event log", ja: "イベントログ" }, detail: { en: "personal fields encrypted", ja: "個人の項目は暗号化" } },
+    { id: "log", at: [2, 2], kind: "queue", label: { en: "Event log", ja: "イベントログ" }, detail: { en: "personal data encrypted", ja: "個人の項目は暗号化" } },
     { id: "derived", at: [3, 1], kind: "store", label: { en: "Derived stores", ja: "派生ストア" }, detail: { en: "search and more", ja: "検索など" } },
   ],
   edges: [

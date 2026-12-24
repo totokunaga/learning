@@ -10,7 +10,7 @@ const payments: Diagram = {
   nodes: [
     { id: "app", at: [0, 1], kind: "client", label: { en: "Payments service", ja: "決済サービス" } },
     { id: "lock", at: [1, 0], kind: "service", label: { en: "Leader lock", ja: "リーダーのロック" }, detail: { en: "in etcd", ja: "etcdに置く" } },
-    { id: "leader", at: [1, 1], kind: "store", label: { en: "Leader", ja: "リーダー" }, detail: { en: "waits for either follower", ja: "どちらかのフォロワーを待つ" } },
+    { id: "leader", at: [1, 1], kind: "store", label: { en: "Leader", ja: "リーダー" }, detail: { en: "waits for 1 of 2", ja: "どちらかのフォロワーを待つ" } },
     { id: "s1", at: [2, 0], kind: "store", label: { en: "Follower s1", ja: "フォロワーs1" }, detail: { en: "synchronous", ja: "同期" } },
     { id: "s2", at: [2, 1], kind: "store", label: { en: "Follower s2", ja: "フォロワーs2" }, detail: { en: "synchronous", ja: "同期" } },
     { id: "region", at: [2, 2], kind: "store", label: { en: "Second region", ja: "別のリージョン" }, detail: { en: "asynchronous", ja: "非同期" } },

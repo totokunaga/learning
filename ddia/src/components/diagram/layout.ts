@@ -21,7 +21,7 @@ const phrases = loadDefaultJapaneseParser();
 /** A conservative estimate of Inter and Hiragino widths. The browser check measures the real text. */
 export function textWidth(s: string, size: number): number {
   let em = 0;
-  for (const ch of s) em += CJK_CHAR.test(ch) ? 1 : ch === " " ? 0.3 : /[A-Z0-9MW@%&]/.test(ch) ? 0.68 : 0.56;
+  for (const ch of s) em += CJK_CHAR.test(ch) ? 1 : ch === " " ? 0.3 : /[A-Z0-9MW@%&]/.test(ch) ? 0.68 : 0.58;
   return em * size;
 }
 
