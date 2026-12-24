@@ -24,7 +24,7 @@ const mod360 = (d: number) => ((d % 360) + 360) % 360;
 const angleGap = (a: number, b: number) => Math.min(mod360(a - b), mod360(b - a));
 
 describe("one turn and the average wait", () => {
-  it("matches the quiz for 7200 RPM: 8.33 ms per turn, 4.17 ms on average", () => {
+  it("gives 8.33 ms per turn and 4.17 ms on average at 7200 RPM", () => {
     expect(turnMs(7200)).toBeCloseTo(8.333, 3);
     expect(averageWaitMs(7200)).toBeCloseTo(4.167, 3);
   });

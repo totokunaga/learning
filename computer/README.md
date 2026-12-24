@@ -1,6 +1,6 @@
 # Inside the Computer
 
-Three animated courses in one app, taken in order: the CPU, then RAM, then the disk drive. They teach CS 101 students how a computer works, from the silicon in a chip to the files on a drive. Each course builds on the ones before it. Every lesson ends with a quiz question. Every lesson is in English and Japanese, and the switch in the sidebar changes the language.
+Three animated courses in one app, taken in order: the CPU, then RAM, then the disk drive. They teach CS 101 students how a computer works, from the silicon in a chip to the files on a drive. Each course builds on the ones before it. Every lesson ends with interview questions that hardware and software engineers get asked. Students answer in their own words, then open the model answer to compare. Every lesson is in English and Japanese, and the switch in the sidebar changes the language.
 
 1. Inside the CPU: silicon, the transistor, signals and the clock, logic gates, binary addition, latches and caches, fetch-decode-execute, pipelining, and multitasking. Two challenges follow: build a register, then build a CPU.
 2. Inside RAM: what a RAM stick is made of, the DRAM cell, leaks and refresh, rows and columns, bytes and addresses, virtual memory, a program's memory map, the stack, and the heap.

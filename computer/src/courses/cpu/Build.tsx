@@ -109,7 +109,7 @@ export default function BuildPage() {
                   <motion.button
                     key={c.label.en}
                     type="button"
-                    className={`quiz-choice build-option ${status}`}
+                    className={`build-option ${status}`}
                     disabled={state.placed || wrong}
                     onClick={() => dispatch({ type: "pick", choice: c })}
                     whileTap={{ scale: 0.97 }}

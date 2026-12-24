@@ -21,7 +21,7 @@ describe("where each thing lives", () => {
     expect(placeOf({ kind: "malloc" }).segment).toBe("heap");
   });
 
-  it("answers the quiz: int count = 5; lives in the data segment", () => {
+  it("puts int count = 5; in the data segment", () => {
     const count = ITEMS.find((it) => it.id === "count")!;
     expect(SOURCE[count.line]).toBe("int count = 5;");
     expect(placeOf(count.thing).segment).toBe("data");

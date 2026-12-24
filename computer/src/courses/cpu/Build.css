@@ -96,6 +96,11 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
 }
 
+.build-option { text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; transition: background .2s, border-color .2s, opacity .2s; }
+.build-option:hover { border-color: var(--accent-2); }
+.build-option.right { border-color: var(--good); background: color-mix(in srgb, var(--good) 18%, var(--panel)); }
+.build-option.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 18%, var(--panel)); }
+.build-option.dim { opacity: .5; }
 .build-option:disabled {
   cursor: default;
 }

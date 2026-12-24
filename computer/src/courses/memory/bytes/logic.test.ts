@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SIZE_OF, cString, encodeText, encodeValue, fromBytes, isAscii, parseNumber, stringCells, toBinary, toBytes, toHex } from "./logic";
 
 describe("writing a 32-bit number", () => {
-  it("puts the lowest byte first on a little-endian CPU, as in the quiz", () => {
+  it("puts the lowest byte first on a little-endian CPU", () => {
     expect(toBytes(0x12345678, "little")).toEqual([0x78, 0x56, 0x34, 0x12]);
   });
 

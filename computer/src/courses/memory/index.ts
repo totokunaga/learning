@@ -16,23 +16,41 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "Silicon chips, copper wires, and gold contacts", ja: "シリコンのチップ、銅の配線、金の端子" },
     icon: "🧱",
     Body: MaterialsLesson,
-    quiz: {
-      question: {
-        en: "Why are the contacts along the bottom edge of a RAM stick plated with gold?",
-        ja: "RAMスティックの下のふちに並ぶ端子が、金でめっきされているのはなぜでしょう？",
+    interview: [
+      {
+        tracks: ["hardware"],
+        question: {
+          en: "The contacts on a RAM stick are copper, coated with nickel and then a thin layer of gold. Why not bare copper? Why not solid gold? And what is the nickel for?",
+          ja: "RAMスティックの端子は、銅の上にニッケル、さらに薄い金を重ねてあります。銅のままにしないのはなぜですか？金だけで作らないのはなぜですか？ニッケルは何のためにあるのでしょう？",
+        },
+        answer: {
+          en: "Bare copper reacts with the oxygen in air and grows a thin oxide layer, and that oxide blocks current. A contact has to keep conducting for years, so its surface must not change. Gold does not react with air, so a gold surface stays clean.\n\nSolid gold would waste money for nothing. Copper conducts electricity better than gold and costs far less, so copper carries the current and the gold only protects the surface. The nickel sits between them because copper atoms would otherwise move into the thin gold layer and spoil it.",
+          ja: "銅をそのままにすると、空気中の酸素と反応して表面に薄い酸化物の層ができ、それが電流をさえぎります。端子は何年も電気を通し続けなければならないので、表面が変わっては困ります。金は空気と反応しないので、表面がきれいなまま保たれます。\n\n金だけで作っても、お金がかかるだけで得はありません。電気は銅のほうが金よりよく通し、値段もずっと安いのです。そこで電流は銅に流し、金は表面を守るためだけに使います。ニッケルを間にはさむのは、そうしないと銅の原子が薄い金の層の中へ移り、金をだめにしてしまうからです。",
+        },
       },
-      choices: [
-        { en: "Gold stores bits better than silicon", ja: "金はシリコンよりビットをうまく記憶できるから" },
-        { en: "Gold does not oxidize, so the contact stays clean and conducts well", ja: "金は酸化しないので、接点がきれいなまま電気をよく通すから" },
-        { en: "Gold is a better conductor than copper", ja: "金は銅より電気をよく通すから" },
-        { en: "Gold keeps the chips cool", ja: "金がチップを冷やすから" },
-      ],
-      answer: 1,
-      explanation: {
-        en: "Copper conducts electricity better than gold, but it slowly oxidizes in air, and the oxide layer blocks current. Gold does not oxidize, so a thin layer of it keeps every contact conducting for years.",
-        ja: "じつは銅のほうが金より電気をよく通します。でも銅は空気中で少しずつ酸化し、その酸化した層が電流をさえぎります。金は酸化しないので、薄く金をのせておくだけで、どの端子も何年も電気を通し続けます。",
+      {
+        tracks: ["hardware", "software"],
+        question: {
+          en: "After a PC is moved to another desk, it sometimes fails to start. Taking the RAM stick out and pushing it back in fixes it. What was most likely wrong, and why does this suggest the DRAM chips are fine?",
+          ja: "PCを別の机に移してから、ときどき起動しなくなりました。RAMスティックを抜いて差し直すと直ります。何が起きていた可能性が高いでしょう？また、DRAMチップは壊れていないと考えられるのはなぜですか？",
+        },
+        answer: {
+          en: "Most likely a bad connection between the gold contacts and the slot. Moving the PC can shake the stick a little out of its slot, and dust or a film on the contacts can block current. If even one contact loses touch, the computer cannot talk to the stick properly, so it fails to start.\n\nThe board, the copper, and the gold only carry power and signals. The bits live in the DRAM chips. Pushing the stick back in only changed the contacts, so the chips were probably never the problem. If it keeps happening, the next step is to try another slot and run a memory test.",
+          ja: "いちばん考えられるのは、金の端子とスロットの接触不良です。PCを動かすとスティックがスロットから少し浮くことがあり、端子についたほこりや汚れが電流をさえぎることもあります。端子が1本でも触れなくなると、コンピュータはスティックとうまくやりとりできず、起動に失敗します。\n\n基板や銅や金は、電力と信号を運ぶだけです。ビットはDRAMチップの中にあります。差し直して変わったのは端子の接触だけなので、チップはおそらく最初から問題なかったのです。何度も起きるなら、別のスロットに差してみて、メモリのテストを実行するのが次の一手です。",
+        },
       },
-    },
+      {
+        tracks: ["hardware", "software"],
+        question: {
+          en: "A 16 GB stick holds about 137 billion bits. Why not 128 billion, which is 16 billion bytes times 8?",
+          ja: "16 GBのRAMスティックには、およそ1370億ビットが入ります。160億バイトの8倍で1280億ビットにならないのはなぜですか？",
+        },
+        answer: {
+          en: "Because a memory GB is a power of two, not a billion. Memory chips are built from grids whose sides are powers of two, so memory sizes are counted in units of 2^30 = 1,073,741,824 bytes. That unit is strictly called a GiB, but memory makers label it GB.\n\nSo 16 GB is 16 × 1,073,741,824 = about 17.2 billion bytes, and × 8 bits gives 137,438,953,472 bits, about 137 billion. The gap between the two units grows with every step from KB to MB to GB, so at GB size it is already about 7%.",
+          ja: "メモリの1 GBは10億バイトではなく、2のべき乗だからです。メモリチップは辺の長さが2のべき乗のマス目でできているので、メモリの大きさは 2^30 = 1,073,741,824 バイトを単位に数えます。この単位は正しくはGiBと書きますが、メモリのメーカーはGBと表示しています。\n\nつまり16 GBは 16 × 1,073,741,824 = 約172億バイトで、8ビットをかけると 137,438,953,472 ビット、およそ1370億ビットです。2つの単位の差はKB、MB、GBと進むたびに広がり、GBの大きさではもう約7%になります。",
+        },
+      },
+    ],
   },
   {
     id: "cell",
@@ -40,23 +58,41 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "How a DRAM cell writes and reads a bit", ja: "DRAMのセルがビットを書き込み、読み出すしくみ" },
     icon: "🔋",
     Body: CellLesson,
-    quiz: {
-      question: {
-        en: "In a DRAM cell, what holds the bit?",
-        ja: "DRAMのセルで、ビットを持っているのは何でしょう？",
+    interview: [
+      {
+        tracks: ["hardware", "software"],
+        question: {
+          en: "Reading a DRAM cell destroys the bit it holds. Why, and how does the chip make sure the data survives the read?",
+          ja: "DRAMのセルを読むと、セルが持っているビットが壊れてしまいます。なぜでしょう？また、データが失われないように、チップはどうしているのでしょう？",
+        },
+        answer: {
+          en: "The read shares the cell's charge with the bit line. The capacitor is tiny and the bit line is a long wire, so when the transistor connects them, the charge spreads over both. The bit line moves only a little, and the capacitor ends up near half voltage, which is neither a clear 0 nor a clear 1.\n\nThe sense amplifier fixes this. It turns the small change on the bit line into a full 0 or 1 and holds it. While the word line is still on, it drives that full value back into the capacitor. So every read ends with a write, and that write-back is part of why a DRAM read takes time.",
+          ja: "読み出しでは、セルの電荷をビット線と分け合うからです。コンデンサはとても小さく、ビット線は長い配線です。トランジスタが2つをつなぐと、電荷は両方に広がります。ビット線の電圧は少ししか動かず、コンデンサはほぼ半分の電圧になって、はっきりした0でも1でもなくなります。\n\nこれを直すのがセンスアンプです。ビット線の小さな変化をはっきりした0か1に変えて、保持します。そしてワード線がONのうちに、その値をコンデンサに書き戻します。つまり読み出しは毎回、書き込みで終わります。この書き戻しも、DRAMの読み出しに時間がかかる理由の1つです。",
+        },
       },
-      choices: [
-        { en: "A tiny magnet that points up or down", ja: "上か下を向く小さな磁石" },
-        { en: "Electric charge stored in a tiny capacitor", ja: "小さなコンデンサにためた電荷" },
-        { en: "A loop of gates whose output goes back into its input", ja: "出力を入力に戻すゲートのループ" },
-        { en: "A tiny fuse that is burned out to store a 0", ja: "0を記憶するために焼き切る小さなヒューズ" },
-      ],
-      answer: 1,
-      explanation: {
-        en: "A DRAM cell is one transistor and one capacitor. A charged capacitor means 1 and an empty one means 0. The transistor connects the capacitor to the bit line only when the word line turns it on.",
-        ja: "DRAMのセルは、トランジスタ1個とコンデンサ1個でできています。コンデンサに電荷がたまっていれば1、空なら0です。トランジスタは、ワード線がONにしたときだけ、コンデンサをビット線につなぎます。",
+      {
+        tracks: ["hardware"],
+        question: {
+          en: "Before a read, the chip sets the bit line to exactly half voltage. Why half, and not 0 V?",
+          ja: "読み出しの前に、チップはビット線をちょうど半分の電圧にしておきます。0 Vではなく半分にするのはなぜですか？",
+        },
+        answer: {
+          en: "Half voltage makes a 1 and a 0 move the bit line in opposite directions. A full cell pushes it a little above half, and an empty cell pulls it a little below. The sense amplifier only has to tell which way it moved, and both bits get the same margin against noise.\n\nIf the bit line started at 0 V, an empty cell would change nothing, and a full cell would raise it only slightly. The sense amplifier would have to tell \"nothing\" from \"a tiny bit\", which is much easier to get wrong.",
+          ja: "半分にしておくと、1と0でビット線の動く向きが逆になるからです。電荷がたまったセルはビット線を半分より少し上に押し上げ、空のセルは少し下に引き下げます。センスアンプは、どちらに動いたかを見分けるだけで済みます。どちらのビットも、ノイズに対して同じだけ余裕があります。\n\nビット線が0 Vから始まると、空のセルでは何も変わらず、電荷のあるセルでもほんの少し上がるだけです。センスアンプは「変化なし」と「ほんの少しの変化」を見分けなければならず、ずっとまちがえやすくなります。",
+        },
       },
-    },
+      {
+        tracks: ["hardware"],
+        question: {
+          en: "To fit more bits on a die, a designer wants to shrink each cell's capacitor. What goes wrong if the capacitor gets too small, and what could you do about it?",
+          ja: "1つのダイにもっと多くのビットを入れるため、設計者はセルのコンデンサを小さくしたいと考えています。コンデンサを小さくしすぎると何が困りますか？どんな対策が考えられるでしょう？",
+        },
+        answer: {
+          en: "Reads stop working. The signal on the bit line depends on how much charge the cell holds compared with the bit line. A smaller capacitor moves the bit line even less, until the sense amplifier can no longer tell the change from noise. A smaller capacitor also holds less charge, so leaks reach the danger point sooner.\n\nOne fix is shorter bit lines with fewer cells on each, so the cell's charge counts for more. That costs area, because every bit line needs its own sense amplifier. The other fix real chips use is to keep the capacitance while shrinking the footprint, by building each capacitor as a tall, narrow cylinder that stands up from the silicon or as a deep trench cut into it.",
+          ja: "読み出しがうまくいかなくなります。ビット線に出る信号の大きさは、セルの電荷がビット線に比べてどれだけ多いかで決まります。コンデンサが小さいほどビット線の動きは小さくなり、やがてセンスアンプがノイズと区別できなくなります。また、小さいコンデンサはためられる電荷も少ないので、漏れによって危ない状態になるのも早くなります。\n\n対策の1つは、ビット線を短くして、1本につながるセルを減らすことです。セルの電荷の影響が相対的に大きくなります。ただし、ビット線ごとにセンスアンプが要るので、面積が増えます。本物のチップが使うもう1つの方法は、床面積を減らしつつ容量を保つことです。コンデンサを、シリコンの上に高く立つ細い円筒や、シリコンに深く掘った溝の形に作ります。",
+        },
+      },
+    ],
   },
   {
     id: "refresh",
@@ -64,23 +100,41 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "Why DRAM loses its bits, and how SRAM differs", ja: "DRAMのビットが消えてしまうわけと、SRAMとの違い" },
     icon: "💧",
     Body: RefreshLesson,
-    quiz: {
-      question: {
-        en: "Why does DRAM need to be refreshed?",
-        ja: "DRAMにリフレッシュが必要なのはなぜでしょう？",
+    interview: [
+      {
+        tracks: ["hardware", "software"],
+        question: {
+          en: "SRAM needs no refresh and is faster than DRAM. Why don't computers use SRAM for all of their memory?",
+          ja: "SRAMはリフレッシュが要らず、DRAMより速いメモリです。なぜコンピュータは、メモリを全部SRAMにしないのでしょう？",
+        },
+        answer: {
+          en: "Cost per bit. An SRAM cell is six transistors, two NOT gates in a loop plus two that connect it to the bit lines. A DRAM cell is one transistor and one capacitor. Six transistors take many times more silicon, so the same chip area holds far fewer SRAM bits.\n\nSo computers use both. A few megabytes of SRAM sit next to the cores as cache, like the 32 MB of L3 cache on the Ryzen 5 7600, and gigabytes of DRAM serve as main memory. Most accesses hit the small fast cache, so the machine gets close to SRAM speed at close to DRAM cost.",
+          ja: "1ビットあたりの値段です。SRAMのセルは、ループになった2つのNOTゲートと、それをビット線につなぐ2つを合わせて、トランジスタ6個でできています。DRAMのセルは、トランジスタ1個とコンデンサ1個です。トランジスタ6個はずっと多くのシリコンを使うので、同じ面積に入るSRAMのビットはずっと少なくなります。\n\nそこでコンピュータは両方を使います。数メガバイトのSRAMをキャッシュとしてコアのそばに置き、たとえばRyzen 5 7600には32 MBのL3キャッシュがあります。そして何ギガバイトものDRAMをメインメモリにします。ほとんどのアクセスは小さく速いキャッシュに当たるので、SRAMに近い速さを、DRAMに近い値段で手に入れられます。",
+        },
       },
-      choices: [
-        { en: "The capacitors slowly leak their charge, so each row must be read and written back", ja: "コンデンサの電荷が少しずつ漏れるので、各行を読んで書き戻す必要があるから" },
-        { en: "The capacitors slowly fill up with extra charge, so each row must be emptied", ja: "コンデンサに余分な電荷が少しずつたまるので、各行を空にする必要があるから" },
-        { en: "Reading a row erases it, so the controller must re-read every row it used", ja: "行を読むと消えるので、使った行をすべて読み直す必要があるから" },
-        { en: "RAM loses its bits when the power goes off, so each row is copied to the disk", ja: "電源が切れるとRAMのビットは消えるので、各行をディスクに写しておくから" },
-      ],
-      answer: 0,
-      explanation: {
-        en: "A normal read already writes its row back, so reads are not the problem. Charge leaks out of every capacitor, even in rows that no program reads, and the weakest cells can lose their bit in well under a second. So the memory controller refreshes every row at least once every 64 ms. It reads the row and writes the same bits back at full charge.",
-        ja: "ふつうの読み出しは、その場で行を書き戻すので、問題は読み出しではありません。どのプログラムも読まない行でも、コンデンサからは電荷が漏れていきます。いちばん弱いセルは、1秒もたたないうちにビットを失うことがあります。そこでメモリコントローラは、すべての行を少なくとも64ミリ秒に1回リフレッシュします。行を読み出して、同じビットを満タンの電荷で書き戻すのです。",
+      {
+        tracks: ["hardware", "software"],
+        question: {
+          en: "DDR4 must refresh every row at least once every 64 ms, and above 85 °C every 32 ms. A server's fans fail and its memory runs hot. What happens to memory performance, and why is the rule set by the weakest cells?",
+          ja: "DDR4は、すべての行を少なくとも64ミリ秒に1回、85 °Cを超えると32ミリ秒に1回リフレッシュしなければなりません。サーバーのファンが壊れ、メモリが熱くなりました。メモリの性能はどうなりますか？また、この決まりがいちばん弱いセルに合わせてあるのはなぜですか？",
+        },
+        answer: {
+          en: "Above 85 °C the controller must refresh twice as often. While a bank refreshes, the CPU cannot read or write it, so twice the refresh means more moments when a request has to wait. Average speed drops a little, and some reads take much longer than usual.\n\nThe interval protects every cell because the controller cannot tell which cells are weak. Most cells would keep their bit far longer than 64 ms, but if even one weak cell drops below half before its row is refreshed, refresh writes the wrong bit back at full charge and the error becomes permanent. Heat makes charge leak faster, so the interval has to shrink.",
+          ja: "85 °Cを超えると、コントローラは2倍の頻度でリフレッシュしなければなりません。バンクがリフレッシュしている間、CPUはそのバンクを読むことも書くこともできません。リフレッシュが2倍になれば、要求が待たされる時間も増えます。平均の速さが少し落ち、ふだんよりずっと時間のかかる読み出しも出てきます。\n\nこの間隔がすべてのセルを守るように決めてあるのは、どのセルが弱いのかをコントローラが知らないからです。ほとんどのセルは64ミリ秒よりずっと長くビットを保てます。でも弱いセルが1つでも、行がリフレッシュされる前に半分を下回ると、リフレッシュはまちがったビットを満タンの電荷で書き戻し、誤りが固定されてしまいます。熱いと電荷が速く漏れるので、間隔を短くする必要があるのです。",
+        },
       },
-    },
+      {
+        tracks: ["software"],
+        question: {
+          en: "A laptop with full-disk encryption is stolen while it is asleep, not shut down. Why could the attacker still get the encryption key, and what would you change to stop that?",
+          ja: "ディスク全体を暗号化したノートPCが、電源を切った状態ではなくスリープ中に盗まれました。攻撃者が暗号化の鍵を手に入れられるかもしれないのはなぜですか？防ぐには何を変えればよいでしょう？",
+        },
+        answer: {
+          en: "While the laptop sleeps, the key sits in DRAM so the disk can be read the moment it wakes. DRAM does not lose its bits the instant power stops. The Princeton team showed in 2008 that it keeps much of its data for seconds to minutes, longer when chilled. An attacker can cut the power, restart the machine into their own program or move the chips to another computer, and read the key out of memory. This is a cold boot attack.\n\nThe fix is to make sure the key is not in RAM when the attacker gets the machine. Shut down or hibernate instead of sleeping, so the key is gone, and ask for the password at power-on before the key is loaded again.",
+          ja: "スリープ中は、起きたらすぐディスクを読めるように、鍵がDRAMの中に置かれています。DRAMは、電源が切れた瞬間にビットを失うわけではありません。2008年にプリンストン大学のチームは、データの多くが数秒から数分残り、冷やすともっと長く残ることを示しました。攻撃者は電源を切り、自分のプログラムでコンピュータを起動し直すか、チップを別のコンピュータに移して、メモリから鍵を読み出せます。これがコールドブート攻撃です。\n\n対策は、攻撃者の手に渡ったときに鍵がRAMにない状態にすることです。スリープではなくシャットダウンか休止状態にして鍵を消し、電源を入れたときにパスワードを求めてから鍵を読み込むようにします。",
+        },
+      },
+    ],
   },
   {
     id: "addressing",
@@ -88,23 +142,41 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "How a chip uses an address to pick one cell among billions", ja: "チップがアドレスを使って、何十億ものセルから1つを選ぶしくみ" },
     icon: "🗺️",
     Body: AddressingLesson,
-    quiz: {
-      question: {
-        en: "Why is reading from a row that is already open faster than reading from a new row?",
-        ja: "すでに開いている行から読むほうが、新しい行から読むより速いのはなぜでしょう？",
+    interview: [
+      {
+        tracks: ["software", "hardware"],
+        question: {
+          en: "Two programs each read 1 GB from RAM, and both miss the cache on every read. One reads the addresses in order, the other at random. Why is the in-order program still faster, even though neither one gets help from the cache?",
+          ja: "2つのプログラムが、それぞれRAMから1 GBを読みます。どちらも、読むたびにキャッシュミスになります。片方はアドレスの順に読み、もう片方はでたらめな順に読みます。どちらもキャッシュの助けがないのに、順に読むほうがまだ速いのはなぜでしょう？",
+        },
+        answer: {
+          en: "Because of the row buffer inside the DRAM chips. A row in this course's DDR4 chips is 8,192 bits, or 1 KB per chip, so across a stick of 8 chips one row holds 8 KB, which is 128 cache lines. Reading in order, the first miss opens the row with Activate, and the next lines in the same row are row hits that need only a Read.\n\nRandom reads almost always land in a different row. Each one is a row miss that needs Precharge, Activate, and Read. At about 14 ns per command, that is roughly three times as long as a hit. Real controllers and CPUs widen the gap further, because they can see an in-order pattern coming and start the next reads early.",
+          ja: "DRAMチップの中の行バッファのおかげです。このコースのDDR4チップでは、1行が8,192ビット、つまりチップ1つあたり1 KBです。8個のチップがのったスティック全体では1行が8 KBになり、キャッシュライン128本分です。順に読むと、最初のミスでActivateが行を開き、同じ行にある次のラインは行ヒットになるので、Readだけで済みます。\n\nでたらめな順に読むと、ほとんどの場合、別の行に当たります。どれも行ミスになり、Precharge、Activate、Readが必要です。コマンド1つに約14 nsかかるので、ヒットのおよそ3倍の時間です。本物のメモリコントローラやCPUは、順に読むパターンを見抜いて次の読み出しを先に始められるので、差はさらに広がります。",
+        },
       },
-      choices: [
-        { en: "An open row sits closer to the memory controller", ja: "開いている行は、メモリコントローラに近い場所にあるから" },
-        { en: "The row is already copied into the row buffer, so only the column step is left", ja: "その行はもう行バッファに写されているので、残りは列を選ぶ手順だけだから" },
-        { en: "The open row's cells still have full charge, so they read faster", ja: "開いている行のセルは電荷が満タンなので速く読めるから" },
-        { en: "The CPU's cache already holds that row", ja: "その行は、もうCPUのキャッシュに入っているから" },
-      ],
-      answer: 1,
-      explanation: {
-        en: "Opening a row copies the whole row into the sense amplifiers, called the row buffer. While the row stays open, the chip only has to pick a column. A new row means closing the old one and opening the next one first.",
-        ja: "行を開くと、その行全体がセンスアンプ、つまり行バッファに写されます。行が開いている間は、チップは列を選ぶだけで済みます。新しい行のときは、まず古い行を閉じて、次の行を開かなければなりません。",
+      {
+        tracks: ["hardware", "software"],
+        question: {
+          en: "A DDR4-3200 stick can deliver 25.6 GB/s. Suppose a program reads one 64-byte line at a time, each from a different row of the same bank, and waits for each read to finish. Roughly what bandwidth does it get?",
+          ja: "DDR4-3200のスティックは、毎秒25.6 GBを送れます。あるプログラムが64バイトのラインを1本ずつ、毎回同じバンクの別の行から読み、読み終わるまで次を待つとします。だいたい毎秒何バイト読めるでしょう？",
+        },
+        answer: {
+          en: "Around 1.4 GB/s, roughly one eighteenth of the peak. Every read is a row miss, so it needs Precharge, Activate, and Read at about 14 ns each, or about 42 ns. The burst itself is short. 8 transfers at 3,200 million per second take 2.5 ns. So each 64-byte line costs about 44.5 ns, and 64 bytes ÷ 44.5 ns is about 1.4 GB/s.\n\nThe 25.6 GB/s peak assumes the bus never rests. That needs many reads in flight at once, mostly row hits, spread across the 16 banks so one bank can open a row while another sends data. This estimate also leaves out the trip through the CPU and the memory controller, which makes a real miss slower still.",
+          ja: "毎秒約1.4 GBで、最大の18分の1ほどです。毎回が行ミスなので、Precharge、Activate、Readがそれぞれ約14 ns、合わせて約42 nsかかります。バースト自体は短く、毎秒32億回の転送を8回なら2.5 nsです。つまり64バイトのライン1本に約44.5 nsかかり、64バイト ÷ 44.5 ns でおよそ毎秒1.4 GBになります。\n\n毎秒25.6 GBという最大値は、バスが一度も休まない場合の値です。そのためには、たくさんの読み出しを同時に進め、その多くを行ヒットにし、16個のバンクに散らして、あるバンクが行を開いている間に別のバンクがデータを送る必要があります。また、この見積もりにはCPUとメモリコントローラを通る時間が入っていないので、本物のミスはもっと遅くなります。",
+        },
       },
-    },
+      {
+        tracks: ["hardware"],
+        question: {
+          en: "After a read, a memory controller can leave the row open or close it right away. When is each choice better?",
+          ja: "読み出しのあと、メモリコントローラは行を開いたままにすることも、すぐに閉じることもできます。それぞれ、どんなときに有利でしょう？",
+        },
+        answer: {
+          en: "Leaving the row open pays off when the next access to that bank is likely to be in the same row. Then it is a row hit and needs only a Read. This suits programs that read in order, which is why controllers usually leave rows open and group waiting reads to the same row.\n\nClosing right away pays off when the next access is likely to be in a different row, as with scattered reads or many cores sharing the memory. A closed bank needs Activate and Read, which skips the Precharge a row miss would need. The bank can do that Precharge while it is idle, so it stays out of the wait.",
+          ja: "行を開いたままにすると得なのは、そのバンクへの次のアクセスが同じ行に来そうなときです。それなら行ヒットになり、Readだけで済みます。順番に読むプログラムに向いていて、コントローラがふつう行を開いたままにし、同じ行への読み出しをまとめるのはこのためです。\n\nすぐ閉じると得なのは、次のアクセスが別の行に来そうなときです。ばらばらな場所を読むプログラムや、たくさんのコアが1つのメモリを使う場合がそうです。閉じたバンクではActivateとReadで済み、行ミスで必要になるPrechargeを省けます。Prechargeは手が空いている間に済ませておけるので、待ち時間に入りません。",
+        },
+      },
+    ],
   },
   {
     id: "bytes",
@@ -112,23 +184,41 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "How numbers and text are stored as bytes", ja: "数や文字がバイトとして記憶されるしくみ" },
     icon: "🔢",
     Body: BytesLesson,
-    quiz: {
-      question: {
-        en: "A little-endian CPU stores the 4-byte number 0x12345678 at address 100. Which byte is at address 100?",
-        ja: "リトルエンディアンのCPUが、4バイトの数 0x12345678 をアドレス100に書き込みます。アドレス100に入るバイトはどれでしょう？",
+    interview: [
+      {
+        tracks: ["software"],
+        question: {
+          en: "A program on an x86 laptop writes an int to a file by copying its 4 bytes. A program on a big-endian machine reads the file and gets 16,777,216 instead of 1. What went wrong, and how should the file format be designed?",
+          ja: "x86のノートPCで動くプログラムが、intの4バイトをそのままファイルに書き込みました。ビッグエンディアンのマシンのプログラムがそれを読むと、1ではなく16,777,216になりました。何がまちがっていたのでしょう？ファイルの形式はどう決めるべきですか？",
+        },
+        answer: {
+          en: "The two machines put the bytes of an int in opposite orders. x86 is little-endian, so 1 is stored as 01 00 00 00, lowest byte first. The big-endian reader takes the first byte as the highest one and gets 0x01000000, which is 16,777,216.\n\nThe file format has to fix one byte order, and every program converts to it when writing and from it when reading. Many formats choose big-endian, the order internet protocols use. In C, functions such as htonl and ntohl do the swap, and they do nothing on a machine that already uses that order. Copying raw bytes from memory only works when both sides happen to agree.",
+          ja: "2つのマシンで、intのバイトを並べる順番が逆だったのです。x86はリトルエンディアンなので、1は下の位のバイトから 01 00 00 00 と書かれます。ビッグエンディアンのマシンは最初のバイトをいちばん上の位とみなすので、0x01000000、つまり16,777,216と読みます。\n\nファイルの形式でバイトの順番を1つに決め、どのプログラムも書くときにはその順番に変え、読むときにはその順番から戻します。インターネットのプロトコルと同じビッグエンディアンを選ぶ形式がたくさんあります。C言語では htonl や ntohl のような関数が入れ替えをしてくれます。もともとその順番のマシンでは、何もしません。メモリのバイトをそのまま写す方法は、たまたま両方の順番が同じときしか使えません。",
+        },
       },
-      choices: [
-        { en: "0x12", ja: "0x12" },
-        { en: "0x34", ja: "0x34" },
-        { en: "0x56", ja: "0x56" },
-        { en: "0x78", ja: "0x78" },
-      ],
-      answer: 3,
-      explanation: {
-        en: "Little-endian puts the lowest byte, the one worth the least, first. In 0x12345678 that byte is 0x78. Addresses 100, 101, 102, and 103 hold 0x78, 0x56, 0x34, and 0x12. x86 and most ARM CPUs work this way.",
-        ja: "リトルエンディアンでは、いちばん下の位のバイトを先に置きます。0x12345678 では、それは 0x78 です。アドレス100、101、102、103には、0x78、0x56、0x34、0x12が入ります。x86やほとんどのARMのCPUはこの方式です。",
+      {
+        tracks: ["software"],
+        question: {
+          en: "A C program reads a name from the network into a char array and calls strlen on it. Sometimes strlen returns a huge number or the program crashes. For the name 日本, it returns 6. Explain both.",
+          ja: "C言語のプログラムが、ネットワークから名前を読んでcharの配列に入れ、strlenを呼びます。ときどきstrlenがとても大きな数を返したり、プログラムが落ちたりします。また、名前が「日本」のときは6を返します。両方の理由を説明してください。",
+        },
+        answer: {
+          en: "strlen knows nothing about the array's size. It walks forward byte by byte until it finds a 0, the null terminator. Data from the network does not have to end with one. If it is missing, strlen keeps reading past the end of the array into whatever bytes come next. It returns a big number, or crashes when it walks into memory the program may not touch. The fix is to always add the 0 yourself and use the length the network gave you.\n\nThe 6 is correct, because strlen counts bytes, not characters. In UTF-8, most Japanese characters take 3 bytes, so 日本 is 6 bytes. Code that needs the number of characters has to decode the UTF-8.",
+          ja: "strlenは配列の大きさを知りません。0、つまりヌル終端が見つかるまで、1バイトずつ先へ進むだけです。ネットワークから来たデータの最後に0があるとはかぎりません。0がなければ、strlenは配列の終わりを越えて、その先にあるバイトを読み続けます。大きな数を返すか、プログラムが触れてはいけないメモリに入って落ちます。対策は、受け取った長さを使い、0を必ず自分で付けることです。\n\n6のほうは正しい答えです。strlenは文字ではなくバイトを数えるからです。UTF-8では、ほとんどの日本語の文字が3バイトなので、「日本」は6バイトです。文字の数が必要なら、UTF-8を解読して数えなければなりません。",
+        },
       },
-    },
+      {
+        tracks: ["software", "hardware"],
+        question: {
+          en: "A linked list node holds one int and a pointer to the next node. On a 64-bit machine, how big is a node, and what does that mean for a list of a million ints compared with a plain array?",
+          ja: "連結リストのノードが、int 1つと次のノードへのポインタを持っています。64ビットのマシンでは、ノード1つは何バイトになるでしょう？100万個のintを持つリストは、ふつうの配列と比べてどうなりますか？",
+        },
+        answer: {
+          en: "At least 12 bytes, and usually 16. The int is 4 bytes and the pointer is 8, because a 64-bit machine stores every address in 64 bits. The compiler normally adds 4 bytes of padding so the pointer starts at an address that is a multiple of 8.\n\nSo a million ints in a list take about 16 MB, against 4 MB in an array. Only a quarter of each node is data. A 64-byte cache line holds 16 ints from an array but only 4 nodes, and the nodes may be scattered across RAM, so walking the list causes far more cache misses and row misses.",
+          ja: "少なくとも12バイト、ふつうは16バイトです。intが4バイト、ポインタが8バイトです。64ビットのマシンは、どのアドレスも64ビットで持つからです。さらにコンパイラは、ポインタが8の倍数のアドレスから始まるように、ふつう4バイトのすき間を入れます。\n\nつまり100万個のintは、配列なら4 MBですが、リストでは約16 MBになります。ノードのうちデータは4分の1だけです。64バイトのキャッシュラインには、配列ならintが16個入りますが、ノードは4つしか入りません。しかもノードはRAMのあちこちに散らばっていることがあるので、リストをたどるとキャッシュミスも行ミスもずっと多くなります。",
+        },
+      },
+    ],
   },
   {
     id: "virtual",
@@ -136,23 +226,41 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "Every program gets its own map of RAM", ja: "どのプログラムも自分専用のRAMの地図を持つ" },
     icon: "🪞",
     Body: VirtualLesson,
-    quiz: {
-      question: {
-        en: "Two programs both write to address 0x4000 at the same time. What happens?",
-        ja: "2つのプログラムが同時に、どちらもアドレス 0x4000 に書き込みます。どうなるでしょう？",
+    interview: [
+      {
+        tracks: ["software", "hardware"],
+        question: {
+          en: "Every memory access needs its virtual address translated, and the page tables live in RAM. With a 4-level table, why isn't every access five times slower? When does translation become a real cost?",
+          ja: "メモリへのアクセスのたびに仮想アドレスを変換する必要があり、ページテーブルはRAMの中にあります。4段のテーブルなのに、すべてのアクセスが5倍遅くならないのはなぜですか？変換が本当に重くなるのはどんなときでしょう？",
+        },
+        answer: {
+          en: "Because the CPU keeps recent translations in the TLB, a small cache of page-to-frame entries. One entry covers a whole 4 KB page, which is 64 cache lines, and programs tend to reuse the same pages. So nearly every access finds its translation in the TLB and pays nothing extra. Only a TLB miss walks the tree, with up to 4 extra memory reads.\n\nTranslation becomes a real cost when a program touches more pages than the TLB can hold, for example random lookups in a table of many gigabytes. Then many accesses pay for a walk. A common fix is huge pages, such as the 2 MB pages x86 supports, so one TLB entry covers 512 times as much memory.",
+          ja: "CPUが、最近の変換をTLBに覚えておくからです。TLBは、ページとフレームの対応を入れておく小さなキャッシュです。1つの項目が4 KBのページ全体、つまりキャッシュライン64本分を受け持ち、プログラムは同じページを何度も使うことが多いのです。そのため、ほとんどのアクセスはTLBで変換が見つかり、余分な時間はかかりません。木をたどって最大4回の余分な読み出しをするのは、TLBミスのときだけです。\n\n変換が本当に重くなるのは、プログラムがTLBに入りきらないほど多くのページを触るときです。たとえば、何ギガバイトもある表をばらばらに引く場合です。すると多くのアクセスで木をたどることになります。よくある対策はヒュージページで、たとえばx86は2 MBのページを使えます。すると1つの項目が512倍の範囲を受け持てます。",
+        },
       },
-      choices: [
-        { en: "The second program overwrites the first one's data", ja: "2つ目のプログラムが、1つ目のデータを上書きする" },
-        { en: "The computer crashes", ja: "コンピュータが止まる" },
-        { en: "Each program's page table maps 0x4000 to a different physical frame", ja: "それぞれのページテーブルが、0x4000 を別々の物理フレームに対応させる" },
-        { en: "The programs take turns using the address", ja: "2つのプログラムが順番にそのアドレスを使う" },
-      ],
-      answer: 2,
-      explanation: {
-        en: "0x4000 is a virtual address. The operating system gives each program its own page table, and the CPU uses it to turn the virtual address into a physical one. The two writes go to different places in RAM.",
-        ja: "0x4000 は仮想アドレスです。OSはプログラムごとに専用のページテーブルを用意し、CPUはそれを使って仮想アドレスを物理アドレスに変換します。2つの書き込みは、RAMの別々の場所に入ります。",
+      {
+        tracks: ["software"],
+        question: {
+          en: "A server becomes very slow when its memory fills up. CPU use is low, but the disk is busy all the time. What is going on, and what would you do?",
+          ja: "あるサーバーは、メモリがいっぱいになると非常に遅くなります。CPUの使用率は低いのに、ディスクはずっと忙しく動いています。何が起きていて、どう対処しますか？",
+        },
+        answer: {
+          en: "The OS has run out of RAM and is moving pages out to disk. Each time the server touches one of those pages, a page fault stops it while the OS reads the page back, often pushing some other page out to make room. The disk is far slower than RAM, so the CPU spends most of its time waiting, which is why CPU use is low and the disk is busy.\n\nThe real fix is to make the working set, the memory the server actually uses, fit in RAM. Find out why memory grows, such as a leak or a cache with no size limit. Then use less memory, run fewer processes on the machine, or add RAM.",
+          ja: "OSのRAMが足りなくなり、ページをディスクに追い出しています。サーバーがそのページに触れるたびにページフォールトが起き、OSがページを読み戻す間、サーバーは止まります。空きを作るために、別のページを追い出すこともよくあります。ディスクはRAMよりはるかに遅いので、CPUはほとんどの時間を待って過ごします。だからCPUの使用率は低く、ディスクは忙しいのです。\n\n根本の対策は、サーバーが実際に使うメモリをRAMに収めることです。まず、リークや大きさに上限のないキャッシュなど、メモリが増える理由を調べます。そのうえで使うメモリを減らすか、マシンで動かすプロセスを減らすか、RAMを増やします。",
+        },
       },
-    },
+      {
+        tracks: ["hardware", "software"],
+        question: {
+          en: "Why does the OS map memory in fixed 4 KB pages, instead of mapping each byte separately or giving each program one big block of RAM?",
+          ja: "OSがメモリを4 KBの決まった大きさのページで対応させるのはなぜですか？1バイトずつ対応させたり、プログラムごとに大きな1つのかたまりを渡したりしないのはなぜでしょう？",
+        },
+        answer: {
+          en: "Pages are the middle ground. Mapping every byte would need a table entry per byte, and each entry is bigger than the byte it maps, so the table would be larger than the memory. With 4 KB pages, one entry covers 4,096 bytes. The low 12 bits of the address, the offset, pass through unchanged, and only the page number needs a lookup.\n\nOne big block per program is the other extreme. Each program would need a single free run of RAM as big as its largest possible size, and RAM would soon be cut into gaps too small to use. The OS also could not load parts of a program only when they are used, or move one unused part out to disk. Pages let any frame hold any page, so free RAM is always usable.",
+          ja: "ページは、その中間のちょうどよい単位だからです。1バイトずつ対応させると、1バイトごとに表の項目が必要になります。項目のほうが対応させるバイトより大きいので、表がメモリより大きくなってしまいます。4 KBのページなら、1つの項目で4,096バイトを受け持てます。アドレスの下の12ビット、つまりオフセットはそのまま使い、調べるのはページ番号だけで済みます。\n\nプログラムごとに大きなかたまりを渡すのは、反対の極端です。どのプログラムも、いちばん大きくなったときのサイズ分だけ、とぎれずに空いたRAMが必要になります。RAMはすぐに、小さすぎて使えないすき間だらけになります。また、使うときになってからプログラムの一部を読み込むことも、使っていない一部だけをディスクに追い出すこともできません。ページなら、どのフレームにもどのページでも入れられるので、空いているRAMはいつでも使えます。",
+        },
+      },
+    ],
   },
   {
     id: "layout",
@@ -160,23 +268,41 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "Code, globals, heap, and stack", ja: "コード、グローバル変数、ヒープ、スタック" },
     icon: "🗂️",
     Body: LayoutLesson,
-    quiz: {
-      question: {
-        en: "In C, where does the global variable int count = 5; live while the program runs?",
-        ja: "C言語で、グローバル変数 int count = 5; は、プログラムの実行中どこに置かれるでしょう？",
+    interview: [
+      {
+        tracks: ["software"],
+        question: {
+          en: "In C, char *s = \"Ada\"; s[0] = 'B'; crashes on Linux, but char s[] = \"Ada\"; s[0] = 'B'; works. Explain the difference in terms of where the bytes live.",
+          ja: "C言語で char *s = \"Ada\"; s[0] = 'B'; と書くとLinuxでは落ちますが、char s[] = \"Ada\"; s[0] = 'B'; なら動きます。バイトがどこに置かれるかに注目して、違いを説明してください。",
+        },
+        answer: {
+          en: "In the first line, s is only a pointer. It points at the string literal \"Ada\", which lives in read-only memory next to the code. Writing through the pointer tries to change read-only memory, so the OS stops the program with a segmentation fault. The C standard calls changing a string literal undefined behavior, so a crash is allowed.\n\nIn the second line, s is an array of 4 bytes that belongs to the program, and \"Ada\" only gives its starting value. Inside a function the array is a local variable on the stack, and as a global it goes in the data segment. Both are writable, so the change works.",
+          ja: "1つ目の書き方では、sはただのポインタです。指している先は文字列リテラルの \"Ada\" で、コードのそばの読み出し専用のメモリにあります。ポインタを通して書き込むと、読み出し専用のメモリを変えようとすることになり、OSがセグメンテーション違反でプログラムを止めます。C言語の規格は文字列リテラルを書き換えることを未定義の動作としているので、落ちてもかまわないのです。\n\n2つ目では、sはプログラム自身の4バイトの配列で、\"Ada\" はその初期値を決めているだけです。関数の中なら配列はスタック上のローカル変数に、グローバルならデータセグメントに置かれます。どちらも書き込めるので、変更はうまくいきます。",
+        },
       },
-      choices: [
-        { en: "The stack", ja: "スタック" },
-        { en: "The heap", ja: "ヒープ" },
-        { en: "The data segment", ja: "データセグメント" },
-        { en: "The text segment", ja: "テキストセグメント" },
-      ],
-      answer: 2,
-      explanation: {
-        en: "Globals with a starting value go in the data segment, which the loader fills from the program file. Globals that start at zero go in the BSS segment. The text segment holds the machine code.",
-        ja: "初期値のあるグローバル変数はデータセグメントに入ります。データセグメントの中身は、ローダがプログラムのファイルから読み込みます。0から始まるグローバル変数はBSSセグメントに入ります。テキストセグメントには機械語のコードが入ります。",
+      {
+        tracks: ["software"],
+        question: {
+          en: "Adding the global int big[1000000]; barely changes the size of the program file. Changing it to int big[1000000] = {1}; makes the file about 4 MB bigger. Why?",
+          ja: "グローバル変数 int big[1000000]; を追加しても、プログラムのファイルの大きさはほとんど変わりません。それを int big[1000000] = {1}; に変えると、ファイルが約4 MB大きくなります。なぜでしょう？",
+        },
+        answer: {
+          en: "The first array starts all zero, so it goes in BSS. The file only records how big BSS is, and the loader sets up that much zeroed memory when the program starts. The array still takes 1,000,000 × 4 bytes = 4 MB of memory once it is used, just not of file.\n\nThe second array has a starting value that is not all zero, so it moves to the data segment. The loader copies the data segment from the file, so the file must hold every byte of the starting value, including the 999,999 zeros, which adds about 4 MB.",
+          ja: "最初の配列は全部0から始まるので、BSSに入ります。ファイルに書かれるのはBSSの大きさだけで、ローダがプログラムの開始時にその分の0のメモリを用意します。使い始めれば、配列は 1,000,000 × 4 バイト = 4 MB のメモリを使いますが、ファイルの中の場所はとりません。\n\n2つ目の配列には全部が0ではない初期値があるので、データセグメントに移ります。ローダはデータセグメントをファイルから写すので、ファイルは初期値のすべてのバイトを持っていなければなりません。999,999個の0も含めてです。そのため約4 MB増えます。",
+        },
       },
-    },
+      {
+        tracks: ["software", "hardware"],
+        question: {
+          en: "Why make the text segment read-only? What does the OS gain, beyond catching bugs?",
+          ja: "テキストセグメントを読み出し専用にするのはなぜですか？バグを見つけやすくなること以外に、OSにはどんな得がありますか？",
+        },
+        answer: {
+          en: "Code that cannot change can be shared and thrown away safely. If ten processes run the same program, their page tables can all map its text pages to the same frames, so the code takes RAM only once. No process can change the shared code.\n\nRead-only pages also never differ from the program file. When RAM runs short, the OS can simply drop a text page and read it from the file again on the next page fault, with no need to write it to disk first. And a bug or an attacker cannot overwrite the machine code by writing through a bad pointer, because the write causes a fault.",
+          ja: "書き換えられないコードなら、安全に共有したり捨てたりできるからです。10個のプロセスが同じプログラムを動かすとき、どのページテーブルもテキストのページを同じフレームに対応させられるので、コードがRAMを使うのは1回分だけで済みます。共有したコードを書き換えられるプロセスはありません。\n\nまた、読み出し専用のページは、プログラムのファイルの中身といつも同じです。RAMが足りなくなったら、OSはテキストのページをそのまま捨て、次のページフォールトでファイルから読み直せます。先にディスクへ書き出す必要はありません。さらに、バグや攻撃者がおかしなポインタを通して機械語を上書きしようとしても、書き込みがフォールトになるので上書きできません。",
+        },
+      },
+    ],
   },
   {
     id: "stack",
@@ -184,23 +310,41 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "Function calls stack up and pop off", ja: "関数を呼ぶと積み上がり、戻ると取り除かれる" },
     icon: "🥞",
     Body: StackLesson,
-    quiz: {
-      question: {
-        en: "What happens to a function's local variables when the function returns?",
-        ja: "関数が戻ると、その関数のローカル変数はどうなるでしょう？",
+    interview: [
+      {
+        tracks: ["software"],
+        question: {
+          en: "A C function returns the address of one of its local variables. The caller prints the value through it and it looks correct. Then, after the caller makes one more call, it is wrong. Explain.",
+          ja: "あるC言語の関数が、自分のローカル変数のアドレスを返します。呼んだ側がそのアドレスを通して値を表示すると、正しく見えます。ところが、呼んだ側がもう1回関数を呼んだあとは、値がおかしくなります。説明してください。",
+        },
+        answer: {
+          en: "The local variable lived in the function's stack frame, and returning popped that frame. Popping only moves the stack pointer back up. It does not erase anything, so right after the return the old bytes are still there and the value looks fine.\n\nThe next call pushes its own frame into the same space and writes its return address and locals over those bytes. The pointer still points there, so it now reads someone else's data. The bug is the pointer, not the second call. Compilers warn about this, and the fix is to return the value itself, let the caller pass in the space, or use the heap.",
+          ja: "そのローカル変数は関数のスタックフレームにあり、関数が戻ったときにフレームはポップされました。ポップはスタックポインタを上に戻すだけで、何も消しません。だから戻った直後は古いバイトが残っていて、値は正しく見えます。\n\n次の呼び出しが同じ場所に自分のフレームをプッシュし、戻りアドレスやローカル変数でそのバイトを上書きします。ポインタは同じ場所を指したままなので、今度は別の関数のデータを読んでしまいます。悪いのはポインタで、2回目の呼び出しではありません。コンパイラはこれを警告してくれます。直すには、値そのものを返すか、呼んだ側に場所を渡してもらうか、ヒープを使います。",
+        },
       },
-      choices: [
-        { en: "They move to the heap", ja: "ヒープに移される" },
-        { en: "They are copied into the caller's frame", ja: "呼んだ側のフレームに写される" },
-        { en: "They are popped with the stack frame, and the next call reuses that space", ja: "スタックフレームといっしょに取り除かれ、次に呼ばれた関数がその場所を使い回す" },
-        { en: "They stay reserved for that function until the program ends", ja: "プログラムが終わるまで、その関数のために確保されたまま残る" },
-      ],
-      answer: 2,
-      explanation: {
-        en: "Returning moves the stack pointer back to where it was before the call. The old bytes are still in RAM for a while, but the space no longer belongs to the function. The next function call writes its own frame over them.",
-        ja: "関数が戻ると、スタックポインタは呼び出す前の位置に戻ります。古いバイトはしばらくRAMに残りますが、その場所はもうその関数のものではありません。次に呼ばれた関数が、その上に自分のフレームを書き込みます。",
+      {
+        tracks: ["software"],
+        question: {
+          en: "A recursive function that walks a tree works in tests but crashes with a stack overflow on a real input, where the tree is one long chain. Estimate how deep it can go on Linux, and how would you fix it?",
+          ja: "木をたどる再帰の関数が、テストではうまく動くのに、本番の入力でスタックオーバーフローを起こして落ちました。その木は1本の長い鎖のような形でした。Linuxではどのくらいの深さまで行けるか見積もってください。また、どう直しますか？",
+        },
+        answer: {
+          en: "The main thread's stack on Linux is usually limited to 8 MB. If each frame takes 80 bytes, 8 MB ÷ 80 bytes is about 100,000 calls. A balanced tree of a million nodes is only about 20 levels deep, which is why the tests passed. A chain of a million nodes needs a million frames.\n\nThe robust fix is to remove the recursion and keep your own list of nodes still to visit, on the heap, which can grow far larger than the stack. Raising the stack limit or shrinking each frame only moves the limit.",
+          ja: "Linuxのメインスレッドのスタックは、ふつう8 MBまでです。フレーム1つが80バイトなら、8 MB ÷ 80バイトでおよそ10万回の呼び出しです。100万個のノードがある釣り合った木なら深さは20段ほどしかないので、テストでは問題が出なかったのです。でも100万個のノードが1本の鎖になっていると、フレームが100万個必要です。\n\n確実な直し方は、再帰をやめて、これから訪れるノードのリストを自分でヒープに持つことです。ヒープはスタックよりずっと大きくできます。スタックの上限を上げたり、フレームを小さくしたりしても、限界の位置が変わるだけです。",
+        },
       },
-    },
+      {
+        tracks: ["software", "hardware"],
+        question: {
+          en: "Why does every thread in a process get its own stack? What would break if two threads shared one?",
+          ja: "プロセスの中のスレッドが、それぞれ自分のスタックを持つのはなぜですか？2つのスレッドが1つのスタックを共有すると、何がおかしくなるでしょう？",
+        },
+        answer: {
+          en: "A stack only works if frames are popped in the reverse order they were pushed, and two threads calling and returning on their own schedules break that order. Say thread A pushes a frame, then thread B pushes one below it. If A returns first, moving the stack pointer up would also pop B's frame while B is still using it.\n\nSo each thread gets its own stack and its own stack pointer. On a context switch, the OS saves one thread's registers, SP included, and loads the next thread's, so each one sees only its own stack. The threads still share the heap and globals, which is where they must coordinate.",
+          ja: "スタックが正しく動くのは、フレームが積んだのと逆の順番で取り除かれるときだけです。2つのスレッドがそれぞれの都合で関数を呼んだり戻ったりすると、この順番が崩れます。たとえば、スレッドAがフレームを積み、次にスレッドBがその下に積んだとします。Aが先に戻ってスタックポインタを上に戻すと、Bがまだ使っているフレームまでポップしてしまいます。\n\nそこで、スレッドごとに自分のスタックとスタックポインタを持たせます。コンテキストスイッチのとき、OSは今のスレッドのSPを含むレジスタを保存し、次のスレッドのものを読み込むので、どのスレッドにも自分のスタックしか見えません。ヒープとグローバル変数は共有したままなので、スレッドどうしが気をつけて扱う必要があるのはそちらです。",
+        },
+      },
+    ],
   },
   {
     id: "heap",
@@ -208,19 +352,40 @@ export const lessons: readonly Lesson[] = [
     tagline: { en: "Memory you ask for and give back", ja: "自分で借りて、自分で返すメモリ" },
     icon: "🧺",
     Body: HeapLesson,
-    quiz: {
-      question: { en: "What is a memory leak?", ja: "メモリリークとは何でしょう？" },
-      choices: [
-        { en: "Charge leaking out of a DRAM capacitor", ja: "DRAMのコンデンサから電荷が漏れること" },
-        { en: "Heap memory the program can no longer reach, so it can never be freed", ja: "プログラムがもうたどれなくなり、二度と解放できないヒープのメモリ" },
-        { en: "Another program reading your memory", ja: "ほかのプログラムが自分のメモリを読むこと" },
-        { en: "A stack that grows into the heap", ja: "スタックが伸びてヒープにぶつかること" },
-      ],
-      answer: 1,
-      explanation: {
-        en: "Each malloc reserves a block until free gives it back. If the program loses every pointer to a block without freeing it, the block stays reserved and nothing can reuse it. A program that leaks in a loop grows until it runs out of memory.",
-        ja: "mallocで確保したブロックは、freeで返すまで予約されたままです。プログラムが、解放しないままブロックへのポインタをすべて失うと、そのブロックは予約されたまま誰も使えなくなります。ループの中でリークするプログラムは、メモリが足りなくなるまで大きくなり続けます。",
+    interview: [
+      {
+        tracks: ["software", "hardware"],
+        question: {
+          en: "When should data go on the heap instead of the stack? Why is a stack allocation so much cheaper than malloc?",
+          ja: "データをスタックではなくヒープに置くべきなのは、どんなときですか？また、スタックで場所をとるほうがmallocよりずっと安いのはなぜでしょう？",
+        },
+        answer: {
+          en: "Use the heap when the data must outlive the function that creates it, or when it is too big or its size is unknown until the program runs. The stack is only a few megabytes, and a frame disappears when its function returns.\n\nA stack allocation is one subtraction from the stack pointer, and freeing it is the return. The space was just used by the previous call, so it is probably already in the cache. malloc has to search for a hole big enough, perhaps split it, and write bookkeeping next to the block, and free has to merge holes again. It may even ask the OS for more pages.",
+          ja: "ヒープを使うのは、データを作った関数が戻ったあとも残す必要があるとき、またはデータが大きすぎたり、大きさが実行するまでわからなかったりするときです。スタックは数メガバイトしかなく、関数が戻るとフレームは消えます。\n\nスタックで場所をとるのは、スタックポインタから引き算を1回するだけで、返すのは関数が戻ることそのものです。その場所は直前の呼び出しが使ったばかりなので、おそらくもうキャッシュに入っています。mallocは十分な大きさの空きを探し、必要なら分割し、ブロックのそばに管理用の情報を書かなければなりません。freeはまた空きどうしをつなげる必要があります。OSにページを追加で頼むことさえあります。",
+        },
       },
-    },
+      {
+        tracks: ["software"],
+        question: {
+          en: "A C server's memory use grows slowly over several days, and restarting it fixes it for a while. How would you tell a leak from fragmentation, and how would you find the cause?",
+          ja: "C言語で書いたサーバーのメモリ使用量が、何日もかけて少しずつ増えていきます。再起動するとしばらくは直ります。メモリリークか断片化かをどう見分け、原因をどう見つけますか？",
+        },
+        answer: {
+          en: "Compare what the program has allocated and not freed with what the process holds from the OS. With a leak, the allocated bytes themselves keep growing, roughly in step with the number of requests served, because something mallocs on every pass and never frees. With fragmentation, live data stays flat but the process holds more and more pages, because the free space is split into holes too small for new requests.\n\nTo find a leak, run the server under a tool that tracks every block, such as Valgrind's Memcheck or a heap profiler. It lists blocks that no pointer reaches anymore and the line that allocated them. Fragmentation calls for different fixes, such as allocating objects of the same size together or using a different allocator.",
+          ja: "プログラムが確保してまだ解放していないバイト数と、プロセスがOSから受け取っているメモリの量を比べます。リークなら、確保したバイト数そのものが、処理したリクエストの数とほぼ比例して増え続けます。どこかで毎回mallocして、freeしていないからです。断片化なら、使っているデータの量は変わらないのに、プロセスが持つページだけが増えていきます。空きが、新しい要求には小さすぎるすき間に分かれているからです。\n\nリークを探すには、ValgrindのMemcheckやヒーププロファイラのような、すべてのブロックを追いかける道具の下でサーバーを動かします。どのポインタからもたどれなくなったブロックと、それを確保した行を教えてくれます。断片化なら直し方は別で、同じ大きさのオブジェクトをまとめて確保する、別のメモリアロケータを使う、などがあります。",
+        },
+      },
+      {
+        tracks: ["software"],
+        question: {
+          en: "A Java service has a garbage collector, yet it runs out of memory after a day. How can a garbage-collected program still leak?",
+          ja: "あるJavaのサービスにはガベージコレクタがあるのに、1日たつとメモリが足りなくなります。ガベージコレクションのあるプログラムで、どうしてリークが起きるのでしょう？",
+        },
+        answer: {
+          en: "A garbage collector frees only blocks that nothing can reach. It cannot know which reachable blocks the program will never use again. Mark and sweep starts from the program's variables, marks everything it can reach through pointers, and frees the rest. So an object that stays reachable is never freed, even if it is useless.\n\nThe usual culprit is a collection that only grows, such as a map used as a cache with no size limit, or a list of listeners that are added and never removed. Each entry keeps its objects reachable forever. The fix is to remove entries when they are no longer needed, or to cap the size of the cache.",
+          ja: "ガベージコレクタが解放するのは、どこからもたどれないブロックだけです。たどれるブロックのうち、どれをプログラムが二度と使わないかはわかりません。マーク・アンド・スイープは、プログラムの変数から出発してポインタでたどれるものすべてに印を付け、残りを解放します。だから、たどれるオブジェクトは、もう役に立たなくても解放されません。\n\nよくある原因は、増える一方の入れ物です。大きさに上限のないキャッシュとして使うマップや、追加するだけで外さないリスナーのリストなどです。どの項目も、自分のオブジェクトをずっとたどれる状態にしておきます。直すには、要らなくなった項目を取り除くか、キャッシュの大きさに上限を設けます。",
+        },
+      },
+    ],
   },
 ];

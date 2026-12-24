@@ -1,4 +1,4 @@
-import type { Course, Page, Quiz } from "./types";
+import type { Course, Interview, Page } from "./types";
 import { lessons as cpuLessons } from "./cpu";
 import { challenges as cpuChallenges } from "./cpu/pages";
 import { lessons as memoryLessons } from "./memory";
@@ -15,7 +15,7 @@ export const courses: readonly Course[] = [
 export type Entry = {
   course: Course;
   page: Page;
-  quiz: Quiz | null;
+  interview: Interview | null;
   /** The URL hash, `<course>/<page>`. */
   hash: string;
   place: { kind: "lesson" | "challenge"; n: number; of: number };
@@ -25,14 +25,14 @@ export const entries: readonly Entry[] = courses.flatMap((course) => [
   ...course.lessons.map((page, i) => ({
     course,
     page,
-    quiz: page.quiz,
+    interview: page.interview,
     hash: `${course.id}/${page.id}`,
     place: { kind: "lesson" as const, n: i + 1, of: course.lessons.length },
   })),
   ...course.challenges.map((page, i) => ({
     course,
     page,
-    quiz: null,
+    interview: null,
     hash: `${course.id}/${page.id}`,
     place: { kind: "challenge" as const, n: i + 1, of: course.challenges.length },
   })),

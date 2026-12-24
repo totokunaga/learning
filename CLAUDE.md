@@ -8,7 +8,7 @@ Write for an introductory student of the subject unless the user names another a
 
 - A lesson deck with a sidebar, a progress bar, previous and next buttons, and one URL hash per lesson.
 - Lessons ordered so that each one builds on the ones before it, such as by time, by scale, or from simple to complex.
-- Each lesson has 2 to 4 short prose sections, 2 or 3 interactive `Stage`s, one or two `Callout`s, and one quiz question.
+- Each lesson has 2 to 4 short prose sections, 2 or 3 interactive `Stage`s, one or two `Callout`s, and two or more open questions at the end. The student answers each in their own words, then opens a hidden model answer to compare. In `computer/` they are job interview questions, each tagged with the `Track`s that get asked it. A course on another subject replaces `Track` and its labels in `InterviewCard.tsx`.
 - Real images of what the lesson is about: objects, specimens, places, artworks, maps, documents, or people.
 - English and Japanese for every string a student sees, switched from the sidebar.
 - No horizontal page scroll at 1280px or 420px.
@@ -31,7 +31,7 @@ Write for an introductory student of the subject unless the user names another a
 
 2. Rename the course in `package.json`, `index.html`, and the brand and page title in `App.tsx`.
 3. Create one photo manifest per worker group in `src/photos/manifest/<group>.ts` and an empty `src/photos/generated/<group>.json`. Replace the `computer/` group names in `src/photos/index.ts` and in the `photos` script in `package.json`.
-4. List the course in `src/courses/index.ts`. With one course, the sidebar shows no course headings. Write `src/courses/<course>/index.ts` with every lesson's title, tagline, icon, and quiz in both languages. Point each `Body` at a placeholder file.
+4. List the course in `src/courses/index.ts`. With one course, the sidebar shows no course headings. Write `src/courses/<course>/index.ts` with every lesson's title, tagline, icon, and questions in both languages. Point each `Body` at a placeholder file.
 5. Replace the glossary in `I18N.md` and empty `src/glossary.ts`.
 6. Run `bun install` and the checks below, then commit before lesson work starts.
 
@@ -62,7 +62,7 @@ When a third course copies this shell, move the shared files into one package.
 
 ## Write in two languages
 
-Follow `I18N.md`. Store each string as `{ en, ja }` next to the code that shows it. `Stage`, `RealPhotos`, the quiz, and the registry accept only these pairs, so an English-only string fails the type check. Keep logic modules free of language. `bun run test` fails while `bun run lint:i18n` finds untranslated text.
+Follow `I18N.md`. Store each string as `{ en, ja }` next to the code that shows it. `Stage`, `RealPhotos`, the lesson questions, and the registry accept only these pairs, so an English-only string fails the type check. Keep logic modules free of language. `bun run test` fails while `bun run lint:i18n` finds untranslated text.
 
 In a course that teaches a language, the examples in that language are content, so do not translate them. Keep them in a dedicated table field, such as `sample`, and add that field name to the exempt list in `scripts/i18n-lint.ts`. Translate the explanations around them as usual.
 

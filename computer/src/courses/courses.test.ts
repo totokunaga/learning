@@ -40,7 +40,7 @@ describe("course deck", () => {
     }
   });
 
-  it("gives every lesson a quiz and no challenge one", () => {
-    for (const e of entries) expect(e.quiz !== null).toBe(e.place.kind === "lesson");
+  it("gives every lesson interview questions and no challenge any", () => {
+    for (const e of entries) expect(e.interview !== null).toBe(e.place.kind === "lesson");
   });
 });

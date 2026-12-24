@@ -2,7 +2,7 @@ import type { Page } from "../types";
 import BuildPage from "./Build";
 import RegisterLabPage from "./RegisterLab";
 
-/** Hands-on pages after the CPU lessons. They have no quiz. */
+/** Hands-on pages after the CPU lessons. They have no interview questions. */
 export const challenges: readonly Page[] = [
   {
     id: "register-lab",

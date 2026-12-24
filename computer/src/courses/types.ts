@@ -1,12 +1,18 @@
 import type { ComponentType } from "react";
 import type { Bi } from "../i18n";
 
-export type Quiz = {
+/** Who would be asked this in a job interview. */
+export type Track = "hardware" | "software";
+
+/** An open interview question. The student answers in their own words, then compares with the model answer. */
+export type InterviewQuestion = {
+  tracks: readonly [Track, ...Track[]];
   question: Bi;
-  choices: readonly Bi[];
-  answer: number;
-  explanation: Bi;
+  answer: Bi;
 };
+
+/** Two or more questions, so a lesson cannot ship with fewer. */
+export type Interview = readonly [InterviewQuestion, InterviewQuestion, ...InterviewQuestion[]];
 
 export type Page = {
   id: string;
@@ -16,7 +22,7 @@ export type Page = {
   Body: ComponentType;
 };
 
-export type Lesson = Page & { quiz: Quiz };
+export type Lesson = Page & { interview: Interview };
 
 /** One subject in the app, such as the CPU. Its lessons come first, then its challenges. */
 export type Course = {
