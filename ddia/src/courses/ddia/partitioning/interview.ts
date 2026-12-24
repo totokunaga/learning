@@ -1,4 +1,101 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const shards: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The app looks up each workspace's shard in a routing table, and 32 machines hold 15 of the 480 shards each. A huge workspace can move to a machine of its own, and company-wide analytics run on a data warehouse that copies from the shards.",
+    ja: "アプリはルーティング表でワークスペースのシャードを引き、32台のマシンが480個のシャードを15個ずつ持ちます。とても大きいワークスペースは専用のマシンへ移し、会社全体の分析は、シャードからコピーしたデータウェアハウスで行います。",
+  },
+  nodes: [
+    { id: "app", at: [0, 1], kind: "client", label: { en: "App servers", ja: "アプリサーバー" } },
+    { id: "route", at: [1, 1], kind: "service", label: { en: "Routing table", ja: "ルーティング表" }, detail: { en: "workspace to shard", ja: "ワークスペース ごとのシャード" } },
+    { id: "m1", at: [2, 0], kind: "store", label: { en: "Machine 1", ja: "マシン1" }, detail: { en: "15 shards", ja: "シャード15個" } },
+    { id: "m32", at: [2, 1], kind: "store", label: { en: "Machine 32", ja: "マシン32" }, detail: { en: "15 shards", ja: "シャード15個" } },
+    { id: "own", at: [2, 2], kind: "store", label: { en: "Own machine", ja: "専用のマシン" }, detail: { en: "one 200 GB workspace", ja: "200 GBのワークスペース" } },
+    { id: "dw", at: [3, 1], kind: "store", label: { en: "Data warehouse", ja: "データ ウェアハウス" }, detail: { en: "analytics", ja: "分析用" } },
+  ],
+  edges: [
+    { from: "app", to: "route" },
+    { from: "route", to: "m1" },
+    { from: "route", to: "m32" },
+    { from: "route", to: "own" },
+    { from: "m1", to: "dw", dashed: true },
+    { from: "m32", to: "dw", dashed: true, label: { en: "copy", ja: "コピー" } },
+    { from: "own", to: "dw", dashed: true },
+  ],
+};
+
+const likes: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Each like goes to one of 100 split keys, and a job adds the 100 counts into one total every second. Views read that total from a cache and never touch the split keys.",
+    ja: "いいねは100個に分けたキーのどれかに入り、ジョブが毎秒100個のカウントを1つの合計にまとめます。表示はその合計をキャッシュから読み、分けたキーにはふれません。",
+  },
+  nodes: [
+    { id: "likers", at: [0, 0], kind: "client", label: { en: "Likers", ja: "いいねする人" }, detail: { en: "50,000 a second", ja: "毎秒50,000件" } },
+    { id: "split", at: [1, 0], kind: "store", label: { en: "Split keys", ja: "分けたキー" }, detail: { en: "post_id#0 to #99", ja: "post_id#0から#99" } },
+    { id: "who", at: [1, 1], kind: "store", label: { en: "Likes table", ja: "いいねの記録" }, detail: { en: "keyed by post and user", ja: "キーは投稿と利用者" } },
+    { id: "job", at: [2, 0], kind: "service", label: { en: "Sum job", ja: "合計するジョブ" }, detail: { en: "once a second", ja: "1秒に1回" } },
+    { id: "total", at: [3, 0], kind: "store", label: { en: "Total", ja: "合計" }, detail: { en: "one key", ja: "1つのキー" } },
+    { id: "cache", at: [3, 2], kind: "cache", label: { en: "Cache", ja: "キャッシュ" }, detail: { en: "up to 1 s old", ja: "最大約1秒古い" } },
+    { id: "viewers", at: [0, 2], kind: "client", label: { en: "Viewers", ja: "見る人" }, detail: { en: "500,000 a second", ja: "毎秒500,000回" } },
+  ],
+  edges: [
+    { from: "likers", to: "split", label: { en: "random k", ja: "ランダムなk" } },
+    { from: "likers", to: "who" },
+    { from: "split", to: "job", label: { en: "100 counts", ja: "100個のカウント" } },
+    { from: "job", to: "total", label: { en: "sum", ja: "合計" } },
+    { from: "total", to: "cache" },
+    { from: "viewers", to: "cache", label: { en: "read count", ja: "数を読む" } },
+  ],
+};
+
+const indexes: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "With local indexes, every search asks all 100 listing partitions. With a global index, a search reads only the term partitions it needs, and each new listing reaches the index asynchronously.",
+    ja: "ローカルインデックスでは、検索のたびに出品の100個のパーティションすべてに聞きます。グローバルインデックスなら、検索は必要な語のパーティションだけを読み、新しい出品は非同期にインデックスへ届きます。",
+  },
+  nodes: [
+    { id: "buyer", at: [0, 0], kind: "client", label: { en: "Buyer", ja: "買い手" }, detail: { en: "red Hondas under $10,000", ja: "1万ドル未満の赤いHonda" } },
+    { id: "search", at: [1, 0], kind: "service", label: { en: "Search service", ja: "検索サービス" }, detail: { en: "intersects IDs", ja: "IDの一覧の共通部分" } },
+    { id: "index", at: [2, 1], kind: "store", label: { en: "Global index", ja: "グローバル インデックス" }, detail: { en: "partitioned by term", ja: "語ごとに分ける" } },
+    { id: "seller", at: [0, 2], kind: "client", label: { en: "Seller", ja: "売り手" }, detail: { en: "50 listings a second", ja: "毎秒50件" } },
+    { id: "listings", at: [1, 2], kind: "store", label: { en: "Listings", ja: "出品" }, detail: { en: "100 partitions by ID", ja: "IDで100個に分ける" } },
+  ],
+  edges: [
+    { from: "buyer", to: "search", label: { en: "search", ja: "検索" } },
+    { from: "search", to: "index", label: { en: "global, 3 terms", ja: "グローバル、3語" } },
+    { from: "search", to: "listings", label: { en: "local, all 100", ja: "ローカル、100個すべて" } },
+    { from: "seller", to: "listings", label: { en: "new listing", ja: "新しい出品" } },
+    { from: "listings", to: "index", dashed: true, label: { en: "async update", ja: "非同期に更新" } },
+  ],
+};
+
+const cascade: Diagram = {
+  kind: "sequence",
+  caption: {
+    en: "Each move adds load to the node that takes the partitions, so that node slows down and is marked dead in turn. Waiting before a move and capping moves breaks the chain.",
+    ja: "移動のたびに、パーティションを受け取ったノードの負荷が増え、そのノードも遅くなって死んだと判断されます。移す前に待ち、移動を制限すれば、この連鎖が止まります。",
+  },
+  actors: [
+    { en: "Cluster manager", ja: "クラスタの管理役" },
+    { en: "Node 1", ja: "ノード1" },
+    { en: "Node 2", ja: "ノード2" },
+    { en: "Node 3", ja: "ノード3" },
+  ],
+  steps: [
+    { kind: "note", on: 1, tone: "bad", label: { en: "slows down", ja: "遅くなる" } },
+    { kind: "note", on: 0, label: { en: "marks node 1 dead", ja: "ノード1を死んだと判断" } },
+    { kind: "msg", from: 0, to: 2, label: { en: "take node 1's partitions", ja: "ノード1のパーティションを移す" } },
+    { kind: "note", on: 2, tone: "bad", label: { en: "more load, slows down", ja: "負荷が増えて遅くなる" } },
+    { kind: "note", on: 0, label: { en: "marks node 2 dead", ja: "ノード2を死んだと判断" } },
+    { kind: "msg", from: 0, to: 3, label: { en: "take node 2's partitions", ja: "ノード2のパーティションを移す" } },
+    { kind: "note", on: 3, tone: "bad", label: { en: "slows down too", ja: "ここも遅くなる" } },
+    { kind: "note", on: 0, tone: "good", label: { en: "wait, cap the moves", ja: "待ち、移動を制限する" } },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +103,7 @@ export const interview: Interview = [
       en: "A note-taking app keeps 20 TB in one PostgreSQL database, and the machine is running out of CPU and disk. Every query reads or writes the pages of one workspace. The data grows about 50% a year. How do you shard it?",
       ja: "あるノートアプリは、20 TBのデータを1台のPostgreSQLに入れていて、CPUもディスクも足りなくなってきました。どのクエリも、1つのワークスペースのページだけを読み書きします。データは1年に約50%ずつ増えます。どうシャーディングしますか？",
     },
+    diagram: shards,
     points: [
       {
         en: "Partition by workspace ID. Every query names one workspace, so each query and each transaction stays on one shard and never needs a join across machines. Notion chose this key when it sharded PostgreSQL in 2021.",
@@ -38,6 +136,7 @@ export const interview: Interview = [
       en: "A celebrity's post gets up to 50,000 likes a second, and its like count is shown 500,000 times a second. Likes go to a key-value store partitioned by post ID, where one partition takes at most 1,000 writes and 3,000 reads a second, as in DynamoDB. How do you keep up?",
       ja: "有名人の投稿に、毎秒最大50,000件の「いいね」が付き、そのいいね数は毎秒500,000回表示されます。いいねは、投稿IDでパーティショニングしたキーバリューストアに入れます。DynamoDBと同じく、1つのパーティションが受けられるのは毎秒1,000回の書き込みと3,000回の読み取りまでです。どうさばきますか？",
     },
+    diagram: likes,
     points: [
       {
         en: "Hashing cannot help, because one key always lands on one partition. 50,000 writes a second is 50 times what that partition takes, and DynamoDB throttles writes to the key however idle the rest of the table is.",
@@ -66,6 +165,7 @@ export const interview: Interview = [
       en: "A used-car site has 50 million listings in 100 partitions, partitioned by listing ID. Buyers run 2,000 searches a second by make, color and price, and sellers add 50 listings a second. Do you use a local or a global secondary index? What does each do to search latency?",
       ja: "ある中古車サイトでは、5,000万件の出品を、出品IDで100個のパーティションに分けています。買い手はメーカー、色、価格で毎秒2,000回検索し、売り手は毎秒50件出品します。セカンダリインデックスはローカルとグローバルのどちらにしますか？それぞれ、検索のレイテンシにどう影響しますか？",
     },
+    diagram: indexes,
     points: [
       {
         en: "With a local index, a new listing changes only its own partition, but every search asks all 100 partitions and merges the answers. Each partition then handles all 2,000 searches a second, so adding partitions adds no search capacity. Adding replicas does.",
@@ -98,6 +198,7 @@ export const interview: Interview = [
       en: "Your 20-node cluster rebalances by itself. One node got slow, so the cluster decided it was dead and began moving its partitions to other nodes. Ten minutes later, three more nodes were marked dead. What happened, and how do you keep it from happening again?",
       ja: "20台のノードのクラスタが、自動でリバランシングします。1台が遅くなると、クラスタはそれが死んだと判断し、そのパーティションをほかのノードへ移し始めました。10分後には、さらに3台が死んだと判断されました。何が起きたのでしょう？二度と起きないようにするにはどうしますか？",
     },
+    diagram: cascade,
     points: [
       {
         en: "A timeout cannot tell a slow node from a dead one, so the cluster acted on a guess. Each move then added load to the nodes and the network, and each node that slowed down looked dead too. Kleppmann describes this cascading failure in chapter 6.",

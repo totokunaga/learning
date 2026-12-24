@@ -1,4 +1,99 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const usernames: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Only sign-ups and renames leave their region. Each name hashes to one partition, and that partition's Raft group decides alone, so no claim needs two partitions.",
+    ja: "リージョンの外へ出るのは登録と名前の変更だけです。どの名前もハッシュで1つのパーティションに決まり、そのパーティションのRaftのグループが単独で決めるので、2つのパーティションにまたがる申しこみはありません。",
+  },
+  nodes: [
+    { id: "tokyo", at: [0, 0], kind: "service", label: { en: "Tokyo", ja: "東京" }, detail: { en: "posts stay local", ja: "投稿は手元のまま" } },
+    { id: "fra", at: [0, 1], kind: "service", label: { en: "Frankfurt", ja: "フランクフルト" }, detail: { en: "posts stay local", ja: "投稿は手元のまま" } },
+    { id: "va", at: [0, 2], kind: "service", label: { en: "Virginia", ja: "バージニア" }, detail: { en: "posts stay local", ja: "投稿は手元のまま" } },
+    { id: "names", at: [1, 1], kind: "service", label: { en: "Username service", ja: "ユーザー名 サービス" }, detail: { en: "claims only", ja: "申しこみだけ" } },
+    { id: "p1", at: [2, 0], kind: "store", label: { en: "Raft group", ja: "Raftのグループ" }, detail: { en: "partition 1", ja: "パーティション1" } },
+    { id: "p2", at: [2, 1], kind: "store", label: { en: "Raft group", ja: "Raftのグループ" }, detail: { en: "partition 2", ja: "パーティション2" } },
+    { id: "pn", at: [2, 2], kind: "store", label: { en: "Raft group", ja: "Raftのグループ" }, detail: { en: "partition N", ja: "パーティションN" } },
+  ],
+  edges: [
+    { from: "tokyo", to: "names" },
+    { from: "fra", to: "names", label: { en: "claim a name", ja: "名前を申しこむ" } },
+    { from: "va", to: "names" },
+    { from: "names", to: "p1" },
+    { from: "names", to: "p2", label: { en: "hash of name", ja: "名前のハッシュ" } },
+    { from: "names", to: "pn" },
+  ],
+};
+
+const quorum: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The cluster has 5 voters, 2 in Tokyo, 2 in Osaka and 1 in Seoul, so losing any one site leaves at least 3. A write from the Tokyo leader waits on the solid arrows, for the other Tokyo node and one Osaka node.",
+    ja: "投票するノードは5台で、東京に2台、大阪に2台、ソウルに1台なので、どこが1か所止まっても3台以上が残ります。東京のリーダーからの書き込みは、実線の矢印の先にある、東京のもう1台と大阪の1台を待ちます。",
+  },
+  nodes: [
+    { id: "t2", at: [1, 0], kind: "service", label: { en: "Tokyo 2", ja: "東京2" }, detail: { en: "follower", ja: "フォロワー" } },
+    { id: "t1", at: [0, 1], kind: "service", label: { en: "Tokyo 1", ja: "東京1" }, detail: { en: "leader", ja: "リーダー" } },
+    { id: "o1", at: [1, 2], kind: "service", label: { en: "Osaka 1", ja: "大阪1" }, detail: { en: "follower", ja: "フォロワー" } },
+    { id: "o2", at: [2, 1], kind: "service", label: { en: "Osaka 2", ja: "大阪2" }, detail: { en: "follower", ja: "フォロワー" } },
+    { id: "s1", at: [3, 2], kind: "service", label: { en: "Seoul", ja: "ソウル" }, detail: { en: "follower", ja: "フォロワー" } },
+  ],
+  edges: [
+    { from: "t1", to: "t2" },
+    { from: "t1", to: "o1", label: { en: "4 ms or more", ja: "4 ms以上" } },
+    { from: "t1", to: "o2", dashed: true },
+    { from: "t1", to: "s1", dashed: true },
+  ],
+};
+
+const flapping: Diagram = {
+  kind: "sequence",
+  caption: {
+    en: "Node C can reach B but not the leader, so it keeps starting elections with a higher epoch. The epoch reaches the leader through B and makes it step down, and PreVote stops this because B still hears from the leader.",
+    ja: "ノードCはBには届くのにリーダーには届かないので、より大きいエポックで選挙を始め続けます。そのエポックがBを通ってリーダーに届くとリーダーがやめますが、PreVoteなら、まだリーダーから連絡を受けているBが断ります。",
+  },
+  actors: [
+    { en: "Leader", ja: "リーダー" },
+    { en: "Node C", ja: "ノードC" },
+    { en: "Follower B", ja: "フォロワーB" },
+  ],
+  steps: [
+    { kind: "msg", from: 0, to: 1, lost: true, label: { en: "heartbeat", ja: "ハートビート" } },
+    { kind: "note", on: 1, label: { en: "election timeout passes", ja: "選出のタイムアウトが過ぎる" } },
+    { kind: "msg", from: 1, to: 2, label: { en: "vote for me, higher epoch", ja: "より大きいエポックで投票を頼む" } },
+    { kind: "msg", from: 0, to: 2, label: { en: "heartbeat", ja: "ハートビート" } },
+    { kind: "msg", from: 2, to: 0, dashed: true, label: { en: "reply, higher epoch", ja: "返事、より大きいエポック" } },
+    { kind: "note", on: 0, tone: "bad", label: { en: "steps down, writes stall", ja: "リーダーをやめ、書き込みが止まる" } },
+    { kind: "note", on: 2, tone: "good", label: { en: "with PreVote, B says no", ja: "PreVoteなら、Bは「いいえ」と答える" } },
+  ],
+};
+
+const twoPhase: Diagram = {
+  kind: "sequence",
+  caption: {
+    en: "The coordinator crashes after both shards vote yes. Both shards stay in doubt and hold their row locks until it comes back and sends the decision it wrote to disk.",
+    ja: "両方のシャードが「はい」と答えたあとで、コーディネーターが落ちます。2つのシャードは未決のまま行ロックを持ち続け、コーディネーターが戻ってディスクに書いた決定を送るまで待ちます。",
+  },
+  actors: [
+    { en: "Coordinator", ja: "コーディ ネーター" },
+    { en: "Shard A", ja: "シャードA" },
+    { en: "Shard B", ja: "シャードB" },
+  ],
+  steps: [
+    { kind: "msg", from: 0, to: 1, label: { en: "prepare", ja: "準備して" } },
+    { kind: "msg", from: 0, to: 2, label: { en: "prepare", ja: "準備して" } },
+    { kind: "msg", from: 1, to: 0, dashed: true, label: { en: "yes", ja: "はい" } },
+    { kind: "msg", from: 2, to: 0, dashed: true, label: { en: "yes", ja: "はい" } },
+    { kind: "note", on: 0, label: { en: "writes the decision to disk", ja: "決定をディスクに書く" } },
+    { kind: "note", on: 0, tone: "bad", label: { en: "crashes", ja: "落ちる" } },
+    { kind: "note", on: 1, tone: "bad", label: { en: "in doubt, holds row locks", ja: "未決。行ロックを持ったまま" } },
+    { kind: "note", on: 2, tone: "bad", label: { en: "in doubt, holds row locks", ja: "未決。行ロックを持ったまま" } },
+    { kind: "note", on: 0, label: { en: "comes back, reads its decision", ja: "戻って、決定を読む" } },
+    { kind: "msg", from: 0, to: 1, label: { en: "commit", ja: "コミット" } },
+    { kind: "msg", from: 0, to: 2, label: { en: "commit", ja: "コミット" } },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +101,7 @@ export const interview: Interview = [
       en: "Your user service runs in Tokyo, Frankfurt and Virginia. Each region has its own leader that accepts writes, and the leaders replicate to each other asynchronously. Product now wants usernames to be unique worldwide, and about 10 million people sign up each day. How do you enforce it?",
       ja: "あなたのユーザーサービスは、東京、フランクフルト、バージニアで動いています。どのリージョンにも書き込みを受けつけるリーダーがあり、リーダーどうしは非同期にレプリケーションします。ここでプロダクトから、ユーザー名を世界中で一意にしたいと言われました。登録は1日に約1,000万人です。どう実現しますか？",
     },
+    diagram: usernames,
     points: [
       {
         en: "Asynchronous replication between leaders cannot do it. Tokyo and Virginia can both accept alice before either hears of the other, and the conflict shows up only after both users were told yes. A uniqueness check needs one decision that every region accepts, which takes linearizability, or consensus (chapter 9).",
@@ -38,6 +134,7 @@ export const interview: Interview = [
       en: "Your coordination service must keep accepting writes if any one of three data centers, in Tokyo, Osaka and Seoul, goes down. How many voting nodes do you run, where do you put them, and what does each write cost?",
       ja: "協調サービスは、東京、大阪、ソウルにある3つのデータセンターのうち、どれか1つが止まっても書き込みを受けつけ続けなければなりません。投票するノードを何台動かし、どこに置きますか？書き込み1回には何がかかりますか？",
     },
+    diagram: quorum,
     points: [
       {
         en: "A cluster of n voting nodes needs a majority of n ÷ 2 rounded down, plus 1, so it survives (n − 1) ÷ 2 failures, rounded down. 3 nodes survive 1, 4 nodes still survive only 1, and 5 survive 2. The etcd FAQ lists the same table.",
@@ -70,6 +167,7 @@ export const interview: Interview = [
       en: "Your 3-node etcd cluster changed leader 40 times in the last hour, and writes stalled for a second or more each time. No node crashed. What could cause it, what do you check, and how do you fix it?",
       ja: "3台のetcdクラスタで、この1時間にリーダーが40回変わり、そのたびに書き込みが1秒以上止まりました。落ちたノードはありません。何が原因でありえますか？何を調べ、どう直しますか？",
     },
+    diagram: flapping,
     points: [
       {
         en: "Writes stop while the cluster has no leader, and a follower waits a full election timeout, 1,000 ms by default, before it starts an election. Confirm the pattern with the etcd_server_leader_changes_seen_total metric and with each member's logs.",
@@ -102,6 +200,7 @@ export const interview: Interview = [
       en: "Accounts are sharded across 16 PostgreSQL databases, and about 5% of transfers move money between accounts on two different shards. How do you make those transfers all or nothing? Discuss two-phase commit and at least one alternative.",
       ja: "口座を16台のPostgreSQLにシャーディングしていて、振り込みの約5%は、別々のシャードにある口座のあいだでお金を動かします。そうした振り込みを、全部起きるか何も起きないかにするにはどうしますか？2相コミットと、ほかの方法を少なくとも1つ論じてください。",
     },
+    diagram: twoPhase,
     points: [
       {
         en: "Two-phase commit makes the transfer atomic across shards. The coordinator asks both shards to prepare, with PostgreSQL's PREPARE TRANSACTION, writes its decision to its own disk, then tells both to commit. A shard that voted yes must commit when told, even after a crash.",
