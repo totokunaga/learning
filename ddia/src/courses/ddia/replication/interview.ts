@@ -100,8 +100,8 @@ export const interview: Interview = [
     diagram: payments,
     points: [
       {
-        en: "Asynchronous replication fails the requirement. If the leader dies with 1 second of replication lag, about 3,000 confirmed payments exist only on its disk, and failover throws them away.",
-        ja: "非同期レプリケーションでは条件を満たせません。レプリケーションラグが1秒のときにリーダーが壊れると、約3,000件の完了済みの決済がリーダーのディスクにしかなく、フェイルオーバーでそれが捨てられます。",
+        en: "Asynchronous replication fails the requirement. If the leader dies with 1 second of replication lag, about 3,000 confirmed payments exist only on its disk, and failover throws them away. \\[3{,}000 \\text{/s} \\times 1 \\text{ s} = 3{,}000 \\text{ payments}\\]",
+        ja: "非同期レプリケーションでは条件を満たせません。レプリケーションラグが1秒のときにリーダーが壊れると、約3,000件の完了済みの決済がリーダーのディスクにしかなく、フェイルオーバーでそれが捨てられます。\\[3{,}000 \\text{/秒} \\times 1 \\text{ 秒} = 3{,}000 \\text{ 件}\\]",
       },
       {
         en: "Make each commit wait for one follower. Inside one data center, a round trip takes about half a millisecond, plus the follower's write to disk, which fits a 20 ms budget. Every confirmed payment is then on two nodes.",
@@ -160,14 +160,14 @@ export const interview: Interview = [
   },
   {
     question: {
-      en: "A Cassandra cluster keeps n = 3 replicas in one data center, and the team reads and writes at consistency level ONE for speed. Users sometimes see stale values. Someone proposes QUORUM for both. What does that buy, what does it cost, and what can still go wrong?",
-      ja: "あるCassandraのクラスタは、1つのデータセンターでn = 3のレプリカを持ち、チームは速さのために、読み書きとも整合性レベルONEを使っています。利用者はときどき古い値を目にします。読み書きの両方をQUORUMにしようという提案が出ました。それで何が得られ、何を払い、それでも何がうまくいかない可能性がありますか？",
+      en: "A Cassandra cluster keeps \\(n = 3\\) replicas in one data center, and the team reads and writes at consistency level ONE for speed. Users sometimes see stale values. Someone proposes QUORUM for both. What does that buy, what does it cost, and what can still go wrong?",
+      ja: "あるCassandraのクラスタは、1つのデータセンターで \\(n = 3\\) のレプリカを持ち、チームは速さのために、読み書きとも整合性レベルONEを使っています。利用者はときどき古い値を目にします。読み書きの両方をQUORUMにしようという提案が出ました。それで何が得られ、何を払い、それでも何がうまくいかない可能性がありますか？",
     },
     diagram: quorum,
     points: [
       {
-        en: "With n = 3, QUORUM means 2. Since w + r = 4 is greater than 3, every read overlaps every write in at least one replica, and each request still succeeds with one replica down.",
-        ja: "n = 3なら、QUORUMは2台です。w + r = 4は3より大きいので、どの読み取りも、どの書き込みと少なくとも1台のレプリカで重なります。しかも、レプリカが1台止まっていても、どのリクエストも成功します。",
+        en: "With \\(n = 3\\), QUORUM means 2 replicas. A quorum is half the replicas rounded down, plus one. \\[\\left\\lfloor \\frac{3}{2} \\right\\rfloor + 1 = 2\\] Since \\(w + r = 4\\) is greater than \\(n = 3\\), every read overlaps every write in at least one replica. \\[w + r - n = 2 + 2 - 3 = 1\\] Each request also still succeeds when \\(n - 2 = 1\\) replica is down.",
+        ja: "\\(n = 3\\) なら、QUORUMは2台です。レプリカの数の半分を切り捨て、1を足した数です。\\[\\left\\lfloor \\frac{3}{2} \\right\\rfloor + 1 = 2\\] \\(w + r = 4\\) は \\(n = 3\\) より大きいので、どの読み取りも、どの書き込みと少なくとも1台のレプリカで重なります。\\[w + r - n = 2 + 2 - 3 = 1\\] しかも、\\(n - 2 = 1\\) 台のレプリカが止まっていても、どのリクエストも成功します。",
       },
       {
         en: "The cost is latency. Each request now waits for the second fastest of three replicas instead of the fastest, so p99 rises, most of all when one replica is slow during a compaction or a garbage collection pause.",
@@ -182,8 +182,8 @@ export const interview: Interview = [
         ja: "書き込みを受け取りそこねたレプリカは、追いつかなければなりません。読み取り修復は読んだ値だけを直し、nodetool repairによる修復が残りを直します。gc_grace_secondsの期間内に必ず修復を走らせます。そうしないと、削除したデータがよみがえることがあります。",
       },
       {
-        en: "Measure before you pay. From delays measured on LinkedIn's Voldemort with n = 3 and r = w = 1, PBS predicts a 99.9% chance of reading the latest value 1.85 ms after a write on SSDs (Bailis et al., 2012). If a few milliseconds of staleness is fine, ONE may be the right choice.",
-        ja: "払う前に測ります。n = 3、r = w = 1で動かしたLinkedInのVoldemortで測った遅れから、PBSは、SSDなら書き込みの1.85ミリ秒後に最新の値を読む確率が99.9%になると予測しています（Bailisら、2012年）。数ミリ秒の古さを許せるなら、ONEのままが正しい選択かもしれません。",
+        en: "Measure before you pay. From delays measured on LinkedIn's Voldemort with \\(n = 3\\) and \\(r = w = 1\\), PBS predicts a 99.9% chance of reading the latest value 1.85 ms after a write on SSDs (Bailis et al., 2012). If a few milliseconds of staleness is fine, ONE may be the right choice.",
+        ja: "払う前に測ります。\\(n = 3\\)、\\(r = w = 1\\) で動かしたLinkedInのVoldemortで測った遅れから、PBSは、SSDなら書き込みの1.85ミリ秒後に最新の値を読む確率が99.9%になると予測しています（Bailisら、2012年）。数ミリ秒の古さを許せるなら、ONEのままが正しい選択かもしれません。",
       },
       {
         en: "With replicas in several data centers, use LOCAL_QUORUM, so a request waits only for replicas in its own data center and never for a round trip between regions.",
@@ -203,8 +203,8 @@ export const interview: Interview = [
         ja: "そのフォロワーは最後の30秒分の挿入を受け取っていなかったので、自動採番のカウンターが遅れていました。そのため、古いリーダーがすでに使ったidを新しい行につけました。そのidでデータを保存していたキャッシュや別のデータベースは、ちがう行を指すようになります。第5章にあるとおり、GitHubは2012年9月にこれを経験しました。",
       },
       {
-        en: "Those 30 seconds of writes were confirmed to clients and then thrown away. With asynchronous replication, a failover loses about the write rate times the lag.",
-        ja: "その30秒分の書き込みは、クライアントに完了と伝えたあとで捨てられました。非同期レプリケーションでは、フェイルオーバーでおよそ「1秒あたりの書き込み数 × ラグの秒数」の分が失われます。",
+        en: "Those 30 seconds of writes were confirmed to clients and then thrown away. With asynchronous replication, a failover loses about the write rate times the lag. \\[\\text{lost writes} \\approx \\text{writes/s} \\times 30 \\text{ s}\\]",
+        ja: "その30秒分の書き込みは、クライアントに完了と伝えたあとで捨てられました。非同期レプリケーションでは、フェイルオーバーで、およそ1秒あたりの書き込み数にラグの秒数をかけた分が失われます。\\[\\text{失う件数} \\approx \\text{件/秒} \\times 30 \\text{ 秒}\\]",
       },
       {
         en: "Refuse to promote a follower whose lag is over a limit, and page a person instead. Use semi-synchronous replication, so at least one follower has received every confirmed write and can be promoted safely.",

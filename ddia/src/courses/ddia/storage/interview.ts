@@ -98,8 +98,8 @@ export const interview: Interview = [
         ja: "書き込みが中心の負荷なので、LSMツリーが合います。書き込みをmemtableに集め、並べ替えたSSTableとして1回で順に書き出します。B-treeだと、測定値1件ごとに木のどこかのページを更新するので、小さなランダム書き込みがたくさん起きます。",
       },
       {
-        en: "Do the arithmetic. 50,000 writes of 100 bytes is 5 MB a second, about 432 GB a day and 13 TB over 30 days before compression. RocksDB's wiki says leveled compaction usually has write amplification above 10, so plan for the disk to write more than 50 MB a second.",
-        ja: "計算してみます。100バイトの書き込みが毎秒50,000件なら毎秒5 MB、1日で約432 GB、30日で圧縮前に約13 TBです。RocksDBのwikiによれば、レベル型コンパクションの書き込み増幅はふつう10を超えるので、ディスクは毎秒50 MB以上書くと見積もります。",
+        en: "Do the arithmetic. 50,000 writes of 100 bytes is 5 MB a second, about 432 GB a day and 13 TB over 30 days before compression. A day has 86,400 seconds. \\[\\begin{aligned} 50{,}000 \\text{/s} \\times 100 \\text{ B} &= 5 \\text{ MB/s} \\\\ 5 \\text{ MB/s} \\times 86{,}400 \\text{ s} &= 432 \\text{ GB} \\\\ 432 \\text{ GB} \\times 30 \\text{ days} &\\approx 13 \\text{ TB} \\end{aligned}\\] RocksDB's wiki says leveled compaction usually has write amplification above 10, so plan for the disk to write more than 50 MB a second. \\[5 \\text{ MB/s} \\times 10 = 50 \\text{ MB/s}\\]",
+        ja: "計算してみます。100バイトの書き込みが毎秒50,000件なら毎秒5 MB、1日で約432 GB、30日で圧縮前に約13 TBです。1日は86,400秒です。\\[\\begin{aligned} 50{,}000 \\text{/秒} \\times 100 \\text{ B} &= 5 \\text{ MB/秒} \\\\ 5 \\text{ MB/秒} \\times 86{,}400 \\text{ 秒} &= 432 \\text{ GB} \\\\ 432 \\text{ GB} \\times 30 \\text{ 日} &\\approx 13 \\text{ TB} \\end{aligned}\\] RocksDBのwikiによれば、レベル型コンパクションの書き込み増幅はふつう10を超えるので、ディスクは毎秒50 MB以上書くと見積もります。\\[5 \\text{ MB/秒} \\times 10 = 50 \\text{ MB/秒}\\]",
       },
       {
         en: "Choose the key so a dashboard read is one range scan. Put the device id first and the timestamp second. The last hour of one device then sits side by side in each SSTable, and the read merges a few short runs.",
@@ -160,20 +160,20 @@ export const interview: Interview = [
     diagram: btree,
     points: [
       {
-        en: "Count the levels. 1 billion keys at 400 per page need 2.5 million leaf pages, 6,250 pages above them, 16 above those, and the root. That is four levels, so a lookup reads four index pages and then one page of the table.",
-        ja: "段の数を数えます。10億個のキーを1ページ400個で入れると、葉のページが250万、その上に6,250ページ、さらにその上に16ページ、そして根です。4段なので、検索ではインデックスのページを4つ読み、そのあと表のページを1つ読みます。",
+        en: "Count the levels. 1 billion keys at 400 per page need 2.5 million leaf pages, 6,250 pages above them, 16 above those, and the root. Each level needs one page for every 400 keys or pages below it, rounded up to a whole page. \\[\\begin{aligned} \\lceil 10^9 / 400 \\rceil &= 2{,}500{,}000 \\\\ \\lceil 2{,}500{,}000 / 400 \\rceil &= 6{,}250 \\\\ \\lceil 6{,}250 / 400 \\rceil &= 16 \\\\ \\lceil 16 / 400 \\rceil &= 1 \\end{aligned}\\] That is four levels, so a lookup reads four index pages and then one page of the table.",
+        ja: "段の数を数えます。10億個のキーを1ページ400個で入れると、葉のページが250万、その上に6,250ページ、さらにその上に16ページ、そして根です。どの段も、その下にあるキーかページ400個ごとに1ページが要り、端数は切り上げます。\\[\\begin{aligned} \\lceil 10^9 / 400 \\rceil &= 2{,}500{,}000 \\\\ \\lceil 2{,}500{,}000 / 400 \\rceil &= 6{,}250 \\\\ \\lceil 6{,}250 / 400 \\rceil &= 16 \\\\ \\lceil 16 / 400 \\rceil &= 1 \\end{aligned}\\] 4段なので、検索ではインデックスのページを4つ読み、そのあと表のページを1つ読みます。",
       },
       {
-        en: "Check what stays in memory. The upper levels take about 50 MB and the leaves about 20 GB, so the whole index fits in 64 GB. The table is 500 GB and does not fit, so a typical lookup costs one disk read, for the row.",
-        ja: "メモリに何が残るかを確かめます。上の段は約50 MB、葉は約20 GBなので、インデックス全体が64 GBに収まります。表は500 GBで収まらないので、ふつうの検索でディスクを読むのは、行を読む1回です。",
+        en: "Check what stays in memory. The upper levels take about 50 MB and the leaves about 20 GB, so the whole index fits in 64 GB. \\[\\begin{aligned} (6{,}250 + 16 + 1) \\times 8 \\text{ KB} &\\approx 50 \\text{ MB} \\\\ 2{,}500{,}000 \\times 8 \\text{ KB} &= 20 \\text{ GB} \\end{aligned}\\] The table is 500 GB and does not fit. \\[10^9 \\times 500 \\text{ B} = 500 \\text{ GB}\\] So a typical lookup costs one disk read, for the row.",
+        ja: "メモリに何が残るかを確かめます。上の段は約50 MB、葉は約20 GBなので、インデックス全体が64 GBに収まります。\\[\\begin{aligned} (6{,}250 + 16 + 1) \\times 8 \\text{ KB} &\\approx 50 \\text{ MB} \\\\ 2{,}500{,}000 \\times 8 \\text{ KB} &= 20 \\text{ GB} \\end{aligned}\\] 表は500 GBなので収まりません。\\[10^9 \\times 500 \\text{ B} = 500 \\text{ GB}\\] だから、ふつうの検索でディスクを読むのは、行を読む1回です。",
       },
       {
-        en: "At ten times the rows, the tree is still four levels deep, because four levels hold up to 400 to the fourth power, about 25 billion keys. But the leaves grow to 200 GB and no longer fit in memory, so a lookup of a cold key costs two disk reads.",
-        ja: "行が10倍になっても、木は4段のままです。4段には400の4乗、約250億個までのキーが入るからです。ただし葉は200 GBになってメモリに収まらなくなるので、キャッシュにないキーの検索では、ディスクの読み取りが2回になります。",
+        en: "At ten times the rows, the tree is still four levels deep, because four levels hold up to about 25.6 billion keys. \\[400^4 \\approx 2.56 \\times 10^{10} > 10^{10}\\] But the leaves grow to 200 GB and no longer fit in memory, so a lookup of a cold key costs two disk reads, one for the leaf and one for the row. \\[10 \\times 20 \\text{ GB} = 200 \\text{ GB} > 64 \\text{ GB}\\]",
+        ja: "行が10倍になっても、木は4段のままです。4段には約256億個までのキーが入るからです。\\[400^4 \\approx 2.56 \\times 10^{10} > 10^{10}\\] ただし葉は200 GBになってメモリに収まらなくなるので、キャッシュにないキーの検索では、葉と行で、ディスクの読み取りが2回になります。\\[10 \\times 20 \\text{ GB} = 200 \\text{ GB} > 64 \\text{ GB}\\]",
       },
       {
-        en: "Turn reads into a rate. At 20,000 lookups a second with two random reads each, the disk serves 40,000 reads a second, which one NVMe SSD handles. A hard disk manages on the order of 100 random reads a second, so it would take hundreds of them.",
-        ja: "読み取りを1秒あたりの回数にします。毎秒20,000回の検索でそれぞれ2回ランダムに読むなら、ディスクは毎秒40,000回読みます。NVMeのSSDなら1台でこなせます。ハードディスクのランダム読み取りは毎秒100回ほどなので、何百台も必要になります。",
+        en: "Turn reads into a rate. At 20,000 lookups a second with two random reads each, the disk serves 40,000 reads a second, which one NVMe SSD handles. \\[20{,}000 \\text{/s} \\times 2 = 40{,}000 \\text{ reads/s}\\] A hard disk manages on the order of 100 random reads a second, so it would take about 400 of them. \\[\\frac{40{,}000 \\text{ reads/s}}{100 \\text{ reads/s per disk}} = 400 \\text{ disks}\\]",
+        ja: "読み取りを1秒あたりの回数にします。毎秒20,000回の検索でそれぞれ2回ランダムに読むなら、ディスクは毎秒40,000回読みます。NVMeのSSDなら1台でこなせます。\\[20{,}000 \\text{/秒} \\times 2 = 40{,}000 \\text{ 回/秒}\\] ハードディスクのランダム読み取りは毎秒100回ほどなので、約400台が必要になります。\\[\\frac{40{,}000 \\text{ 回/秒}}{100 \\text{ 回/秒/台}} = 400 \\text{ 台}\\]",
       },
       {
         en: "Look at the order of the keys. Increasing ids append to the rightmost leaf. Random ids, such as version 4 UUIDs, insert into random leaves and split pages that stay partly empty. In MySQL's InnoDB, which stores rows in primary key order, random keys scatter the rows too.",
@@ -197,8 +197,8 @@ export const interview: Interview = [
         ja: "このレポートは、OLTPのデータベースで動くOLAPのクエリです。購入手続きは、キーで数行を読み書きします。レポートはすべての行を読み、購入手続きのページをキャッシュから追い出し、同じディスクを取りあいます。だから購入手続きの遅いリクエストが、さらに遅くなります。",
       },
       {
-        en: "A row store reads whole rows even when a query needs 5 columns. At about 8 bytes a column, the table is about 480 GB, and the report reads all of it. Column-oriented storage would read only the 5 columns, about 20 GB, before compression.",
-        ja: "行ごとに保存するデータベースは、クエリが5列しか使わなくても行をまるごと読みます。1列あたり約8バイトなら表は約480 GBで、レポートはその全部を読みます。列指向ストレージなら、圧縮前でも5列分の約20 GBを読むだけです。",
+        en: "A row store reads whole rows even when a query needs 5 columns. At about 8 bytes a column, the table is about 480 GB, and the report reads all of it. \\[\\text{500 million} \\times 120 \\times 8 \\text{ B} = 480 \\text{ GB}\\] Column-oriented storage would read only the 5 columns, about 20 GB, before compression. \\[\\text{500 million} \\times 5 \\times 8 \\text{ B} = 20 \\text{ GB}\\]",
+        ja: "行ごとに保存するデータベースは、クエリが5列しか使わなくても行をまるごと読みます。1列あたり約8バイトなら表は約480 GBで、レポートはその全部を読みます。\\[\\text{5億} \\times 120 \\times 8 \\text{ B} = 480 \\text{ GB}\\] 列指向ストレージなら、圧縮前でも5列分の約20 GBを読むだけです。\\[\\text{5億} \\times 5 \\times 8 \\text{ B} = 20 \\text{ GB}\\]",
       },
       {
         en: "Columns compress well, because one column holds many repeated values, such as a status or a country code. Chapter 3 describes bitmap and run-length encoding, which shrink a column with few distinct values to a small fraction of its size.",

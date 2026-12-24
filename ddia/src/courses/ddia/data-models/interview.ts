@@ -96,8 +96,8 @@ export const interview: Interview = [
     diagram: profile,
     points: [
       {
-        en: "The profile page is a tree of one-to-many data, and the page shows all of it at once. As one document, it takes one read. Spread over four tables, as in the book's LinkedIn example, 50,000 pages a second become about 200,000 lookups a second.",
-        ja: "プロフィールのページは1対多のデータでできた木で、ページはそれを一度に全部表示します。1つのドキュメントなら、読み取りは1回です。本に出てくるLinkedInの例のように4つの表に分けると、毎秒50,000回のページ表示が、毎秒約200,000回の参照になります。",
+        en: "The profile page is a tree of one-to-many data, and the page shows all of it at once. As one document, it takes one read. Spread over four tables, as in the book's LinkedIn example, 50,000 pages a second become about 200,000 lookups a second. \\[\\begin{aligned} &50{,}000 \\text{ pages/s} \\times 4 \\text{ tables} \\\\ &= 200{,}000 \\text{ lookups/s} \\end{aligned}\\]",
+        ja: "プロフィールのページは1対多のデータでできた木で、ページはそれを一度に全部表示します。1つのドキュメントなら、読み取りは1回です。本に出てくるLinkedInの例のように4つの表に分けると、毎秒50,000回のページ表示が、毎秒約200,000回の参照になります。\\[\\begin{aligned} &50{,}000 \\text{ ページ/秒} \\times 4 \\text{ 表} \\\\ &= 200{,}000 \\text{ 回/秒} \\end{aligned}\\]",
       },
       {
         en: "The recruiter search crosses profiles. Companies and people are many-to-many, so the search needs an index on the company id inside each job. In tables, it is an indexed join from jobs to people.",
@@ -183,8 +183,8 @@ export const interview: Interview = [
     diagram: rename,
     points: [
       {
-        en: "1 million résumés show the new name and 2 million show the old one, so a search for the new name misses two thirds of them. Each document update happens completely or not at all, but the job as a whole has no such guarantee.",
-        ja: "100万件の履歴書は新しい社名を、200万件は古い社名を表示します。だから新しい社名で検索すると、3分の2が見つかりません。ドキュメント1件の更新は、全部行われるか、まったく行われないかのどちらかですが、ジョブ全体にはその保証がありません。",
+        en: "1 million résumés show the new name and the other 2 million show the old one, so a search for the new name misses two thirds of them. \\[\\frac{\\text{3 million} - \\text{1 million}}{\\text{3 million}} = \\frac{2}{3}\\] Each document update happens completely or not at all, but the job as a whole has no such guarantee.",
+        ja: "100万件の履歴書は新しい社名を、残りの200万件は古い社名を表示します。だから新しい社名で検索すると、3分の2が見つかりません。\\[\\frac{\\text{300万件} - \\text{100万件}}{\\text{300万件}} = \\frac{2}{3}\\] ドキュメント1件の更新は、全部行われるか、まったく行われないかのどちらかですが、ジョブ全体にはその保証がありません。",
       },
       {
         en: "Make the job idempotent, so a rerun is safe. Select documents with the company's id whose name is still the old one, and update them in batches. A rerun after a crash then finishes the rest and changes nothing twice.",

@@ -93,8 +93,8 @@ export const interview: Interview = [
     diagram: protobuf,
     points: [
       {
-        en: "Start with what costs money. 1 million calls of 2 KB is 2 GB a second on the network, plus the CPU to parse it. In the book's example, field names and punctuation take 47 of the 81 JSON bytes, and Protocol Buffers needs 33. Measure your own bodies, because long string values shrink less.",
-        ja: "まず、何にお金がかかっているかを見ます。2 KBの呼び出しが毎秒100万回なら、ネットワークを毎秒2 GBが流れ、その解析にCPUも使います。本の例では、JSONの81バイトのうち47バイトがフィールド名と記号で、Protocol Buffersなら33バイトです。長い文字列の値はあまり小さくならないので、自分たちの本文で測ります。",
+        en: "Start with what costs money. 1 million calls of 2 KB is 2 GB a second on the network, plus the CPU to parse it. \\[10^6 \\text{ calls/s} \\times 2 \\text{ KB} = 2 \\text{ GB/s}\\] In the book's example, the values and their quotes take 34 of the 81 JSON bytes, so field names and punctuation take \\(81 - 34 = 47\\) bytes. Protocol Buffers encodes the whole record in 33 bytes. Measure your own bodies, because long string values shrink less.",
+        ja: "まず、何にお金がかかっているかを見ます。2 KBの呼び出しが毎秒100万回なら、ネットワークを毎秒2 GBが流れ、その解析にCPUも使います。\\[10^6 \\text{ 回/秒} \\times 2 \\text{ KB} = 2 \\text{ GB/秒}\\] 本の例では、JSONの81バイトのうち、引用符を含めた値が34バイトなので、フィールド名と記号は \\(81 - 34 = 47\\) バイトです。Protocol Buffersなら、レコード全体で33バイトです。長い文字列の値はあまり小さくならないので、自分たちの本文で測ります。",
       },
       {
         en: "Compression closes part of the size gap, since repeated field names compress well. It costs CPU on both ends and does not remove the cost of parsing text.",
@@ -105,8 +105,8 @@ export const interview: Interview = [
         ja: "もっと強い理由はスキーマです。スキーマはすべてのメッセージの説明書になり、クライアントのコードを生成し、buf breakingのような検査で、互換性のない変更をデプロイ前にはじけます。JSONでは、JSON SchemaやOpenAPIを足さないかぎり、どれも手に入りません。",
       },
       {
-        en: "JSON also has type gaps. JavaScript reads integers above 2^53 − 1 inexactly, which is why Twitter sends each 64-bit id a second time as a string. Binary data needs Base64, which makes it a third larger.",
-        ja: "JSONには型の穴もあります。JavaScriptは2^53 − 1より大きい整数を正確に読めません。だからTwitterは、64ビットのidを文字列としてもう1回送っています。生のバイトはBase64にする必要があり、大きさが3分の1増えます。",
+        en: "JSON also has type gaps. JavaScript reads integers above \\(2^{53} - 1 \\approx 9 \\times 10^{15}\\) inexactly, which is why Twitter sends each 64-bit id a second time as a string. Binary data needs Base64, which turns every 3 bytes into 4 characters, so it grows by a third. \\[\\frac{4 \\text{ characters}}{3 \\text{ bytes}} = 1 + \\frac{1}{3}\\]",
+        ja: "JSONには型の穴もあります。JavaScriptは \\(2^{53} - 1 \\approx 9 \\times 10^{15}\\) より大きい整数を正確に読めません。だからTwitterは、64ビットのidを文字列としてもう1回送っています。生のバイトはBase64にする必要があります。Base64は3バイトごとに4文字にするので、大きさが3分の1増えます。\\[\\frac{4 \\text{ 文字}}{3 \\text{ バイト}} = 1 + \\frac{1}{3}\\]",
       },
       {
         en: "Against it, binary bodies are hard to read in logs and with curl, and browsers and outside partners usually expect JSON. A common split keeps JSON at the public edge and uses Protocol Buffers between internal services.",
