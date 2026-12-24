@@ -146,6 +146,10 @@ article h2 { margin-top: 2em; }
 .idg-life line { stroke: var(--line); stroke-width: 1; }
 .idg-lost { stroke: var(--bad); stroke-width: 2; }
 
+.math-display { display: block; margin: 6px 0; }
+.math-display .katex-display { margin: 0; }
+.katex { font-size: 1.05em; }
+
 .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

@@ -106,8 +106,8 @@ export const interview: Interview = [
     diagram: timeline,
     points: [
       {
-        en: "Name the load parameters first. Reads outnumber writes about 60 to 1, and the number of followers per user decides how much work each post causes.",
-        ja: "まず負荷パラメータを挙げます。読み取りは書き込みの約60倍あり、利用者ごとのフォロワー数が、1件の投稿でどれだけ仕事が増えるかを決めます。",
+        en: "Name the load parameters first. Reads outnumber writes about 60 to 1. \\[\\frac{300{,}000 \\text{ reads/s}}{5{,}000 \\text{ writes/s}} = 60\\] The number of followers per user decides how much work each post causes.",
+        ja: "まず負荷パラメータを挙げます。読み取りは書き込みの約60倍です。\\[\\frac{300{,}000 \\text{ 回/秒}}{5{,}000 \\text{ 回/秒}} = 60\\] 利用者ごとのフォロワー数が、1件の投稿でどれだけ仕事が増えるかを決めます。",
       },
       {
         en: "Fan-out on read joins the posts of everyone a user follows at read time. Writes are cheap, but every one of the 300,000 reads a second does a large query.",
@@ -135,8 +135,8 @@ export const interview: Interview = [
     diagram: hedge,
     points: [
       {
-        en: "A page is fast only if all 100 calls are fast. That happens with probability 0.99^100, about 37%, so about 63% of page requests wait on at least one slow call.",
-        ja: "ページが速いのは、100回の呼び出しがすべて速いときだけです。その確率は0.99の100乗で約37%なので、約63%のページ表示が、少なくとも1回は遅い呼び出しを待ちます。",
+        en: "A page is fast only if all 100 calls are fast. That happens with probability \\(0.99^{100} \\approx 0.37\\), so the share of page requests that wait on at least one slow call is \\[1 - 0.99^{100} \\approx 0.63\\]",
+        ja: "ページが速いのは、100回の呼び出しがすべて速いときだけです。その確率は \\(0.99^{100} \\approx 0.37\\) です。少なくとも1回は遅い呼び出しを待つページ表示の割合は、次のとおりです。\\[1 - 0.99^{100} \\approx 0.63\\]",
       },
       {
         en: "This is why the backends need targets at p99.9 or tighter, and why an average response time hides the problem.",
@@ -189,8 +189,8 @@ export const interview: Interview = [
     diagram: placement,
     points: [
       {
-        en: "Assume a disk dies about every day. 10,000 disks divided by about 11,000 days gives about 0.9 failures a day. Disk failure is routine work for the system, not an emergency.",
-        ja: "ディスクがほぼ毎日1台壊れると考えます。10,000台を約11,000日で割ると、1日あたり約0.9台です。ディスクの故障は非常事態ではなく、システムがいつもこなす仕事です。",
+        en: "Assume a disk dies about every day. Divide the number of disks by the MTTF in days. \\[\\frac{10{,}000}{30 \\times 365} \\approx 0.91 \\text{ failures a day}\\] Disk failure is routine work for the system, not an emergency.",
+        ja: "ディスクがほぼ毎日1台壊れると考えます。ディスクの台数を、日数で表したMTTFで割ります。\\[\\frac{10{,}000}{30 \\times 365} \\approx 0.91 \\text{ 台/日}\\]ディスクの故障は非常事態ではなく、システムがいつもこなす仕事です。",
       },
       {
         en: "Keep each piece of data on several disks, such as 3 replicas or an erasure code. Put the copies on different machines, racks, and power supplies, so one fault cannot take every copy.",

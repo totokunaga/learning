@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import katex from "katex";
 import { diagramProblems } from "../components/diagram/layout.check";
+import { splitMath } from "../components/math/split";
 import { courses, entries } from ".";
 
 describe("course deck", () => {
@@ -32,6 +34,23 @@ describe("course deck", () => {
     const problems = entries.flatMap((e) =>
       (e.interview ?? []).flatMap((q, i) => (q.diagram ? diagramProblems(q.diagram).map((p) => `${e.hash} Q${i + 1} ${p}`) : [])),
     );
+    expect(problems).toEqual([]);
+  });
+
+  it("writes the same formulas in both languages, and KaTeX can typeset each one", () => {
+    const formulas = (s: string) => splitMath(s).flatMap((g) => (g.kind === "math" ? [g.tex.replace(/\\text\{[^}]*\}/g, "\\text{}")] : []));
+    const problems: string[] = [];
+    for (const e of entries)
+      for (const [i, q] of (e.interview ?? []).entries())
+        for (const b of [q.question, ...q.points]) {
+          if (formulas(b.en).join("|") !== formulas(b.ja).join("|")) problems.push(`${e.hash} Q${i + 1}: formulas differ in "${b.en.slice(0, 50)}"`);
+          for (const tex of formulas(b.en))
+            try {
+              katex.renderToString(tex, { throwOnError: true });
+            } catch (err) {
+              problems.push(`${e.hash} Q${i + 1}: ${(err as Error).message}`);
+            }
+        }
     expect(problems).toEqual([]);
   });
 });

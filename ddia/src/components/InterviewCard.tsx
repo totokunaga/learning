@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import type { Interview, InterviewQuestion } from "../courses/types";
 import { T, useT } from "../i18n";
 import { DiagramView } from "./diagram/DiagramView";
+import { MathText } from "./math/MathText";
 
 /** Drafts survive leaving the page, so a student can come back to an answer. */
 function useDraft(key: string) {
@@ -24,7 +25,7 @@ function Question({ q, n, draftKey }: { q: InterviewQuestion; n: number; draftKe
   return (
     <li className="interview-item">
       <p className="interview-q">
-        <span className="interview-n">Q{n}.</span> {t(q.question)}
+        <span className="interview-n">Q{n}.</span> <MathText text={t(q.question)} />
       </p>
       <textarea
         className="interview-draft"
@@ -53,7 +54,9 @@ function Question({ q, n, draftKey }: { q: InterviewQuestion; n: number; draftKe
             {q.diagram && <DiagramView diagram={q.diagram} />}
             <ul>
               {q.points.map((p, i) => (
-                <li key={i}>{t(p)}</li>
+                <li key={i}>
+                  <MathText text={t(p)} />
+                </li>
               ))}
             </ul>
           </motion.div>
