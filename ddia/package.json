@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "test": "vitest run && bun scripts/i18n-lint.ts && bun scripts/prose-lint.ts",
+    "test": "vitest run && bun scripts/i18n-lint.ts && bun scripts/prose-lint.ts && bun scripts/math-lint.ts",
     "preview": "vite preview",
     "photos": "for g in foundations distributed derived; do bun scripts/photos.ts fetch $g || exit 1; done",
     "lint:i18n": "bun scripts/i18n-lint.ts",
