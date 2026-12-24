@@ -8,6 +8,9 @@ export type Track = "hardware" | "software";
 export type InterviewQuestion = {
   tracks: readonly [Track, ...Track[]];
   question: Bi;
+  /** One or two sentences, shown in bold, that answer the question directly. A "why" question's starts with "Because". */
+  short: Bi;
+  /** The explanation that follows the short answer. */
   answer: Bi;
 };
 

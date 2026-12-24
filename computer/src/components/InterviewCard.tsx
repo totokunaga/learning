@@ -83,6 +83,9 @@ function Question({ storageKey, n, q }: { storageKey: string; n: number; q: Inte
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
+              <p>
+                <strong>{t(q.short)}</strong>
+              </p>
               {t(q.answer)
                 .split("\n\n")
                 .map((para, i) => (

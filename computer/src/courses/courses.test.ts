@@ -44,3 +44,29 @@ describe("course deck", () => {
     for (const e of entries) expect(e.interview !== null).toBe(e.place.kind === "lesson");
   });
 });
+
+const questions = entries.flatMap((e) => (e.interview ?? []).map((q, i) => ({ id: `${e.hash} Q${i + 1}`, ...q })));
+const sentences = (text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z0-9"“(])|(?<=[。？！])/).filter((s) => s.trim());
+const firstAsked = (question: string) => sentences(question).find((s) => s.trim().endsWith("?")) ?? "";
+
+describe("interview short answers", () => {
+  it("are one or two sentences in each language", () => {
+    for (const q of questions) {
+      expect(sentences(q.short.en).length, q.id).toBeLessThanOrEqual(2);
+      expect(sentences(q.short.ja).length, q.id).toBeLessThanOrEqual(2);
+    }
+  });
+
+  it("start a why question's answer with Because, and end its Japanese with から or ため", () => {
+    const why = questions.filter((q) => /^Why\b/.test(firstAsked(q.question.en).trim()));
+    expect(why.length).toBeGreaterThan(0);
+    for (const q of why) {
+      expect(q.short.en, q.id).toMatch(/^Because\b/);
+      expect(sentences(q.short.ja)[0], q.id).toMatch(/(から|ため)(です|だ)?。$/);
+    }
+  });
+
+  it("do not repeat the explanation's first sentence", () => {
+    for (const q of questions) expect(sentences(q.answer.en)[0], q.id).not.toBe(sentences(q.short.en)[0]);
+  });
+});
