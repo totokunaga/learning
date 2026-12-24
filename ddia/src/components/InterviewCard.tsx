@@ -32,7 +32,7 @@ function Question({ q, n, draftKey }: { q: InterviewQuestion; n: number; draftKe
         rows={4}
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
-        placeholder={t({ en: "Write your answer here", ja: "ここに自分の答えを書きましょう" })}
+        placeholder={t({ en: "Write your answer here", ja: "ここに答えを書いてみましょう" })}
         aria-label={t({ en: `Your answer to question ${n}`, ja: `問題${n}へのあなたの答え` })}
       />
       <button className="btn interview-toggle" aria-expanded={open} aria-controls={answerId} onClick={() => setOpen(!open)}>
@@ -49,7 +49,7 @@ function Question({ q, n, draftKey }: { q: InterviewQuestion; n: number; draftKe
             transition={{ duration: 0.25 }}
           >
             <p className="interview-answer-label">
-              <T en="A strong answer covers" ja="よい答えに含まれる点" />
+              <T en="A strong answer covers" ja="よい答えで押さえたい点" />
             </p>
             {q.diagram && <DiagramView diagram={q.diagram} />}
             <ul>
@@ -74,8 +74,8 @@ export function InterviewCard({ interview, hash }: { interview: Interview; hash:
       </h2>
       <p className="interview-intro">
         <T
-          en="These are system design questions of the kind asked of senior engineers. Answer each one in your own words, as you would to an interviewer. Then open the model answer and compare."
-          ja="シニアエンジニアの設計面接で聞かれるような問題です。面接官に話すつもりで、自分の言葉で答えてみましょう。そのあと模範解答を開いて、自分の答えとくらべてみましょう。"
+          en="These questions are like the ones asked in system design interviews for senior engineers. Answer each one in your own words, as you would to an interviewer, and then open the model answer to compare."
+          ja="シニアエンジニア向けのシステム設計面接で出るような問題です。面接官に説明するつもりで、自分の言葉で答えてみましょう。そして模範解答を開き、自分の答えと比べてみましょう。"
         />
       </p>
       <ol className="interview-list">
