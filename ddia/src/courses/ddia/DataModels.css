@@ -1,0 +1,37 @@
+.dm-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+.dm-pills-label { color: var(--muted); font-size: .85rem; margin-right: 4px; }
+.dm-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; transition: background .2s, color .2s, border-color .2s; }
+.dm-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.dm-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+.dm-caption { margin: 12px 0 0; }
+.dm-note { color: var(--muted); font-size: .85rem; margin: 10px 0 0; }
+.dm-readout { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: .95rem; }
+.dm-readout b { font-size: 1.05rem; }
+.dm-bad { color: var(--bad); }
+.dm-code-head { margin-top: 14px; color: var(--muted); font-size: .85rem; }
+.dm-code { contain: inline-size; margin: 6px 0 0; padding: 10px 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; font-size: .8rem; line-height: 1.5; overflow-x: auto; white-space: pre; max-width: 100%; }
+.dm-compare { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: .9rem; }
+.dm-compare caption { text-align: left; font-weight: 700; margin-bottom: 6px; }
+.dm-compare th, .dm-compare td { padding: 6px 8px; border-top: 1px solid var(--line); text-align: left; }
+/* Japanese text in the table breaks only at the <wbr> between words, never inside a word such as レコード. */
+.dm-compare th, .dm-compare td { word-break: keep-all; }
+.dm-compare thead th { border-top: 0; color: var(--muted); font-weight: 600; font-size: .82rem; }
+.dm-compare td.mono { text-align: right; width: 4.5em; }
+.dm-compare tr.on { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+.dm-org-row { display: flex; gap: 14px; align-items: baseline; padding: 8px 12px; margin: 4px 0 10px; border: 1px solid var(--accent-2); border-radius: 10px; background: var(--panel-2); width: fit-content; max-width: 100%; flex-wrap: wrap; }
+.dm-org-row .mono { color: var(--muted); font-size: .85rem; }
+.dm-new { color: var(--good); }
+.dm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 6px; perspective: 600px; }
+.dm-card { display: flex; flex-direction: column; justify-content: center; min-height: 46px; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); font-size: .74rem; line-height: 1.25; text-align: center; overflow-wrap: anywhere; }
+.dm-card.new { border-color: var(--good); color: var(--good); }
+.dm-card.stale { border-color: var(--bad); color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, var(--panel-2)); }
+.dm-id { color: var(--muted); font-size: .68rem; }
+.dm-check { display: inline-flex; align-items: center; gap: 6px; font-size: .92rem; cursor: pointer; }
+.dm-check input { accent-color: var(--accent); }
+
+/* On a phone, five narrow cards per row keep the 50 résumé cards from filling several screens. */
+@media (max-width: 560px) {
+  .dm-cards { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 4px; }
+  .dm-card { min-height: 40px; padding: 3px 4px; font-size: .66rem; }
+}

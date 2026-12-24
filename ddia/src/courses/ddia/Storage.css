@@ -1,0 +1,24 @@
+.st-slider { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin: 12px 0 4px; font-size: .95rem; }
+.st-slider input { flex: 1 1 200px; min-width: 0; accent-color: var(--accent); }
+.st-readout { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 12px; font-size: .95rem; }
+.st-readout b { font-size: 1.1rem; }
+.st-warn { color: var(--warn); }
+.st-caption { margin: 12px 0 0; }
+.st-note { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }
+
+.st-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
+.st-pills-label { color: var(--muted); font-size: .9rem; margin-right: 4px; }
+.st-pill { border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); padding: 5px 12px; border-radius: 99px; cursor: pointer; font-size: .88rem; min-width: 3em; transition: background .2s, color .2s, border-color .2s; }
+.st-pill:hover { border-color: var(--accent-2); color: var(--text); }
+.st-pill.on { background: color-mix(in srgb, var(--accent-2) 24%, var(--panel)); border-color: var(--accent-2); color: var(--text); }
+
+.st-bars { display: grid; gap: 16px; }
+.st-metric-name { font-weight: 600; margin-bottom: 6px; }
+.st-metric-how { color: var(--muted); font-weight: 400; font-size: .85rem; margin-left: 6px; }
+.st-bar-row { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; margin: 4px 0; }
+.st-bar-name { font-size: .9rem; }
+.st-bar-track { width: 100%; height: 18px; display: block; border-radius: 4px; overflow: hidden; }
+.st-bar-bg { fill: var(--panel-2); }
+.st-bar-lsm { fill: var(--accent-2); }
+.st-bar-btree { fill: var(--electron); }
+.st-bar-value { text-align: right; font-size: 1rem; }

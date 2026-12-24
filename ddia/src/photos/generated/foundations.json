@@ -1,0 +1,102 @@
+[
+  {
+    "id": "head-crash",
+    "src": "photos/head-crash.jpg",
+    "width": 960,
+    "height": 672,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Jeepika",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Head_crash.JPG"
+  },
+  {
+    "id": "nersc-technician",
+    "src": "photos/nersc-technician.jpg",
+    "width": 960,
+    "height": 638,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Derrick Coetzee from Berkeley, CA, USA",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg"
+  },
+  {
+    "id": "ibm-system-360",
+    "src": "photos/ibm-system-360.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Dave Ross",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IBM_System360_Model_30.jpg"
+  },
+  {
+    "id": "apollo-11-launch",
+    "src": "photos/apollo-11-launch.jpg",
+    "width": 960,
+    "height": 1200,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "NASA; restored by Michel Vuijlsteke",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apollo_11_Launch2.jpg"
+  },
+  {
+    "id": "facebook-prineville",
+    "src": "photos/facebook-prineville.jpg",
+    "width": 960,
+    "height": 641,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Gary Halvorson, Oregon State Archives",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Facebook,_Highway_126,_Prineville_-_DPLA_-_fd9c0cae95b43c5864c55d3eef1bf5a6.jpg"
+  },
+  {
+    "id": "card-catalog",
+    "src": "photos/card-catalog.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Beatrice Murch from Buenos Aires, Argentina",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006_228450201_card_catalog.jpg"
+  },
+  {
+    "id": "ssd-open",
+    "src": "photos/ssd-open.jpg",
+    "width": 960,
+    "height": 1333,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "MatteX",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Samsung_SSD_840_120GB_MZ-7TD120--4_LID_REMOVED.JPG"
+  },
+  {
+    "id": "google-dalles",
+    "src": "photos/google-dalles.jpg",
+    "width": 960,
+    "height": 609,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Tony Webster from Minneapolis, Minnesota, United States",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Google_Datacenter_-_The_Dalles,_Oregon_(17832143871).jpg"
+  },
+  {
+    "id": "rosetta-stone",
+    "src": "photos/rosetta-stone.jpg",
+    "width": 960,
+    "height": 1333,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ken Eckert",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone,_196_BC.jpg"
+  },
+  {
+    "id": "ariane-501-fragment",
+    "src": "photos/ariane-501-fragment.jpg",
+    "width": 960,
+    "height": 666,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Deadpan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ariane_501_Fragment.jpg"
+  }
+]

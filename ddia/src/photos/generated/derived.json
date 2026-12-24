@@ -1,0 +1,132 @@
+[
+  {
+    "id": "consensus-paxos-island",
+    "src": "photos/consensus-paxos-island.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Maksym Kozlenko",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2018-06-19_Gaios_01.jpg"
+  },
+  {
+    "id": "consensus-lamport",
+    "src": "photos/consensus-lamport.jpg",
+    "width": 960,
+    "height": 1280,
+    "license": "CC BY-SA 2.5 si",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/si/deed.en",
+    "author": "Andrej Bauer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leslie_Lamport_September_2006.jpg"
+  },
+  {
+    "id": "batch-hollerith-tabulator",
+    "src": "photos/batch-hollerith-tabulator.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "I.B.M. Italia (committente), Hollerith H. Herman (inventore)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tabulatrice,_selezionarice_e_perforatrice_hollerith_-_Museo_scienza_tecnologia_Milano_D0779.jpg"
+  },
+  {
+    "id": "batch-hollerith-card",
+    "src": "photos/batch-hollerith-card.jpg",
+    "width": 960,
+    "height": 430,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hollerith_Punched_Card.jpg"
+  },
+  {
+    "id": "batch-card-sorter",
+    "src": "photos/batch-card-sorter.jpg",
+    "width": 960,
+    "height": 773,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Harris & Ewing, photographer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Card_sorter_for_tabulating_machine_LCCN2016877177.jpg"
+  },
+  {
+    "id": "batch-google-dc",
+    "src": "photos/batch-google-dc.jpg",
+    "width": 960,
+    "height": 609,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Tony Webster from Minneapolis, Minnesota, United States",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Google_Datacenter_-_The_Dalles,_Oregon_(17832143871).jpg"
+  },
+  {
+    "id": "streams-stock-printer",
+    "src": "photos/streams-stock-printer.jpg",
+    "width": 960,
+    "height": 639,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Dr. Bernd Gross",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%B6rsendrucker_Siemens-Halske_1880.jpg"
+  },
+  {
+    "id": "streams-narkhede",
+    "src": "photos/streams-narkhede.jpg",
+    "width": 960,
+    "height": 986,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "dotconferences",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Neha_Narkhede_at_dotScale_2017.jpg"
+  },
+  {
+    "id": "streams-ledger",
+    "src": "photos/streams-ledger.jpg",
+    "width": 960,
+    "height": 504,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Photo: Andreas Praefcke",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Hauptbuch_Hochstetter_vor_1828.jpg"
+  },
+  {
+    "id": "future-card-terminal",
+    "src": "photos/future-card-terminal.jpg",
+    "width": 960,
+    "height": 960,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Basile Morin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Credit_card_terminal_in_Laos.jpg"
+  },
+  {
+    "id": "future-kreps",
+    "src": "photos/future-kreps.jpg",
+    "width": 960,
+    "height": 1280,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Oleg Yunakov",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jay_Kreps.jpg"
+  },
+  {
+    "id": "future-hdd",
+    "src": "photos/future-hdd.jpg",
+    "width": 960,
+    "height": 960,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "ITEagle Europe - Sebastiaan Broekhoven",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Seagate_BarraCuda_Compute_2TB_3.5-inch_SATA_HDD_-_top_view.jpg"
+  },
+  {
+    "id": "future-echo",
+    "src": "photos/future-echo.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "bfishadow from Beijing, China",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_(49383182891).jpg"
+  }
+]
