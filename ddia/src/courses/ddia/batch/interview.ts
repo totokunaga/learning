@@ -101,8 +101,8 @@ export const interview: Interview = [
     diagram: join,
     points: [
       {
-        en: "At about 100 bytes an event, 5 TB is about 50 billion events. Even at 100,000 queries a second, the lookups alone take about 6 days, and they load the database that serves live users. The profiles also change while the job runs, so a rerun can give a different answer.",
-        ja: "1件が約100バイトなら、5 TBは約500億件です。毎秒100,000回問い合わせても、問い合わせだけで約6日かかり、利用者に応答している本番のデータベースにも負荷をかけます。しかもジョブの途中でプロフィールが変わるので、もう一度動かすと答えが変わることがあります。",
+        en: "At about 100 bytes an event, 5 TB is about 50 billion events. \\[\\frac{5 \\times 10^{12} \\text{ bytes}}{100 \\text{ bytes}} = 5 \\times 10^{10}\\] Even at 100,000 queries a second, the lookups alone take about 6 days, and they load the database that serves live users. \\[\\begin{aligned} \\frac{5 \\times 10^{10}}{100{,}000 \\text{ /s}} &= 500{,}000 \\text{ s} \\\\[8pt] \\frac{500{,}000 \\text{ s}}{86{,}400 \\text{ s/day}} &\\approx 5.8 \\text{ days} \\end{aligned}\\] The profiles also change while the job runs, so a rerun can give a different answer.",
+        ja: "1件が約100バイトなら、5 TBは約500億件です。\\[\\frac{5 \\times 10^{12} \\text{ バイト}}{100 \\text{ バイト}} = 5 \\times 10^{10}\\]毎秒100,000回問い合わせても、問い合わせだけで約6日かかり、利用者に応答している本番のデータベースにも負荷をかけます。\\[\\begin{aligned} \\frac{5 \\times 10^{10}}{100{,}000 \\text{ /秒}} &= 500{,}000 \\text{ 秒} \\\\[8pt] \\frac{500{,}000 \\text{ 秒}}{86{,}400 \\text{ 秒/日}} &\\approx 5.8 \\text{ 日} \\end{aligned}\\]しかもジョブの途中でプロフィールが変わるので、もう一度動かすと答えが変わることがあります。",
       },
       {
         en: "Copy a snapshot of the profile table into the distributed filesystem first, for example from the nightly database backup. Then both inputs are files that the job reads in order, and a rerun sees the same data.",
@@ -113,8 +113,8 @@ export const interview: Interview = [
         ja: "reduce側でソートマージ結合を使います。どちらの入力のmapperも利用者IDをキーにして出力するので、シャッフルは、ある利用者のプロフィールとその人のイベントすべてを同じreducerに送ります。同じキーの中の順番を決める二次ソートでプロフィールを先頭にすれば、reducerはプロフィールを1件だけメモリに持ち、続くイベントを順に流して処理できます。クレップマンは第10章でこの結合を説明しています。",
       },
       {
-        en: "Skip the shuffle of the big input if you can. A broadcast hash join loads the small input into a hash table in every mapper. But 400 million users at about 10 bytes each is about 4 GB before the hash table's own overhead, so it may not fit. If both inputs are already partitioned by user ID into the same number of partitions, a partitioned hash join lets each mapper load only its own partition.",
-        ja: "できるなら、大きい入力のシャッフルを省きます。ブロードキャストハッシュ結合では、どのmapperも小さい入力をハッシュ表に読み込みます。ただ、4億人×約10バイトは、ハッシュ表そのものが使う分を入れなくても約4 GBあるので、メモリに入らないかもしれません。両方の入力がすでに利用者IDで同じ数のパーティションに分かれていれば、パーティション化ハッシュ結合が使えます。各mapperは自分のパーティションだけを読み込めば済みます。",
+        en: "Skip the shuffle of the big input if you can. A broadcast hash join loads the small input into a hash table in every mapper. But 400 million users at about 10 bytes each is about 4 GB before the hash table's own overhead, so it may not fit. \\[4 \\times 10^{8} \\times 10 \\text{ bytes} = 4 \\text{ GB}\\] If both inputs are already partitioned by user ID into the same number of partitions, a partitioned hash join lets each mapper load only its own partition.",
+        ja: "できるなら、大きい入力のシャッフルを省きます。ブロードキャストハッシュ結合では、どのmapperも小さい入力をハッシュ表に読み込みます。ただ、利用者4億人が1人約10バイトでも、ハッシュ表そのものが使う分を入れずに約4 GBあるので、メモリに入らないかもしれません。\\[4 \\times 10^{8} \\times 10 \\text{ バイト} = 4 \\text{ GB}\\]両方の入力がすでに利用者IDで同じ数のパーティションに分かれていれば、パーティション化ハッシュ結合が使えます。各mapperは自分のパーティションだけを読み込めば済みます。",
       },
       {
         en: "Plan for hot keys. A crawler or a bot account can have millions of events, and all of them land on one reducer. Pig's skewed join first samples the input to find the hot keys. It then spreads each hot key's events over several reducers at random and copies that user's profile to each of them.",
@@ -130,12 +130,12 @@ export const interview: Interview = [
     diagram: publish,
     points: [
       {
-        en: "Do not have the reducers write each row into the live database. 300 million writes at 20,000 a second take about 4 hours and compete with the reads the site needs. A task that fails and is retried also leaves partial results visible, so the job's output is no longer all or nothing.",
-        ja: "reducerから本番のデータベースへ1行ずつ書き込むのはやめます。3億回の書き込みは、毎秒20,000回でも約4時間かかり、サイトに必要な読み取りと取り合いになります。また、失敗してやり直したタスクの途中までの結果が外から見えてしまうので、ジョブの出力が「全部か無か」ではなくなります。",
+        en: "Do not have the reducers write each row into the live database. 300 million writes at 20,000 a second take about 4 hours and compete with the reads the site needs. \\[\\begin{aligned} \\frac{3 \\times 10^{8}}{20{,}000 \\text{ /s}} &= 15{,}000 \\text{ s} \\\\[8pt] \\frac{15{,}000 \\text{ s}}{3{,}600 \\text{ s/hour}} &\\approx 4.2 \\text{ hours} \\end{aligned}\\] A task that fails and is retried also leaves partial results visible, so the job's output is no longer all or nothing.",
+        ja: "reducerから本番のデータベースへ1行ずつ書き込むのはやめます。3億回の書き込みは、毎秒20,000回でも約4時間かかり、サイトに必要な読み取りと取り合いになります。\\[\\begin{aligned} \\frac{3 \\times 10^{8}}{20{,}000 \\text{ /秒}} &= 15{,}000 \\text{ 秒} \\\\[8pt] \\frac{15{,}000 \\text{ 秒}}{3{,}600 \\text{ 秒/時間}} &\\approx 4.2 \\text{ 時間} \\end{aligned}\\]また、失敗してやり直したタスクの途中までの結果が外から見えてしまうので、ジョブの出力が「全部か無か」ではなくなります。",
       },
       {
-        en: "Have the job build the store's files itself, sorted by user ID and split into the same partitions as the store. The item IDs alone are 300 million × 50 × 8 bytes, about 120 GB. Voldemort, Terrapin, ElephantDB and HBase bulk loading work this way (DDIA chapter 10).",
-        ja: "ジョブ自身に、ストアのファイルを作らせます。利用者IDで並べ、ストアと同じパーティションに分けます。商品IDだけでも3億×50×8バイトで、約120 GBです。Voldemort、Terrapin、ElephantDB、HBaseの一括ロードがこの方式です（DDIA第10章）。",
+        en: "Have the job build the store's files itself, sorted by user ID and split into the same partitions as the store. The item IDs alone, 50 per user at 8 bytes each, take about 120 GB. \\[3 \\times 10^{8} \\times 50 \\times 8 \\text{ bytes} = 120 \\text{ GB}\\] Voldemort, Terrapin, ElephantDB and HBase bulk loading work this way (DDIA chapter 10).",
+        ja: "ジョブ自身に、ストアのファイルを作らせます。利用者IDで並べ、ストアと同じパーティションに分けます。商品IDだけでも、1人50件を1件8バイトとして約120 GBです。\\[3 \\times 10^{8} \\times 50 \\times 8 \\text{ バイト} = 120 \\text{ GB}\\]Voldemort、Terrapin、ElephantDB、HBaseの一括ロードがこの方式です（DDIA第10章）。",
       },
       {
         en: "The servers keep answering from the old files while they copy the new ones, then switch to the new files at once. Voldemort does this. If the new output is bad, switching back to yesterday's files is the rollback.",

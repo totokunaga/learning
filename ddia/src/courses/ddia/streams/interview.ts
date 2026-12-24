@@ -100,20 +100,24 @@ export const interview: Interview = [
     diagram: sizing,
     points: [
       {
-        en: "50,000 ÷ 4,000 = 12.5, so the group needs at least 13 consumers. Each partition goes to only one member of a group, so the topic needs at least 13 partitions, and more is safer.",
-        ja: "50,000÷4,000=12.5なので、グループには少なくとも13台のコンシューマが要ります。1つのパーティションはグループの1台にしか割り当てられないので、パーティションも少なくとも13個必要で、もっと多いほうが安心です。",
+        en: "Divide the peak rate by what one consumer handles and round up, so the group needs at least 13 consumers. \\[\\left\\lceil \\frac{50{,}000}{4{,}000} \\right\\rceil = \\lceil 12.5 \\rceil = 13\\] Each partition goes to only one member of a group, so the topic needs at least 13 partitions, and more is safer.",
+        ja: "ピーク時の件数を1台が処理できる件数で割り、切り上げます。グループには少なくとも13台のコンシューマが要ります。\\[\\left\\lceil \\frac{50{,}000}{4{,}000} \\right\\rceil = \\lceil 12.5 \\rceil = 13\\]1つのパーティションはグループの1台にしか割り当てられないので、パーティションも少なくとも13個必要で、もっと多いほうが安心です。",
       },
       {
         en: "Choose the partition count for growth on day one. Kafka's docs warn that adding partitions later changes which partition hash(key) % number_of_partitions picks, while existing data stays where it is. Events for one key can then sit in two partitions, out of order.",
         ja: "パーティションの数は、最初から伸びしろを見込んで決めます。Kafkaのドキュメントには、あとでパーティションを足すと hash(key) % number_of_partitions が選ぶパーティションが変わり、すでにあるデータは動かないと書かれています。すると1つのキーのイベントが2つのパーティションに分かれ、順序が崩れることがあります。",
       },
       {
-        en: "The topic takes 50,000 × 1 KB = 50 MB/s. If the peak lasted all day, that is about 4.3 TB a day, about 30 TB for Kafka's default retention of 7 days, and about 90 TB with 3 replicas. Retention must be longer than the longest outage you plan to recover from, or the broker deletes messages nobody has read.",
-        ja: "トピックには50,000×1 KB=50 MB/sが流れこみます。ピークが1日中続くと、1日に約4.3 TB、Kafkaの既定の保持期間7日で約30 TB、レプリカ3つで約90 TBです。保持期間は、回復したい最長の停止時間より長くします。そうしないと、まだだれも読んでいないメッセージをブローカーが消します。",
+        en: "The topic takes 50 MB/s. If the peak lasted all day, that is about 4.3 TB a day, about 30 TB for Kafka's default retention of 7 days, and about 90 TB with 3 replicas. \\[\\begin{aligned} 50{,}000 \\text{ /s} \\times 1 \\text{ KB} &= 50 \\text{ MB/s} \\\\ 50 \\text{ MB/s} \\times 86{,}400 \\text{ s} &\\approx 4.3 \\text{ TB} \\\\ 4.3 \\text{ TB} \\times 7 &\\approx 30 \\text{ TB} \\\\ 30 \\text{ TB} \\times 3 &= 90 \\text{ TB} \\end{aligned}\\] Retention must be longer than the longest outage you plan to recover from, or the broker deletes messages nobody has read.",
+        ja: "トピックには毎秒50 MBが流れこみます。ピークが1日中続くと、1日に約4.3 TB、Kafkaの既定の保持期間7日で約30 TB、レプリカ3つで約90 TBです。\\[\\begin{aligned} 50{,}000 \\text{ /秒} \\times 1 \\text{ KB} &= 50 \\text{ MB/秒} \\\\ 50 \\text{ MB/秒} \\times 86{,}400 \\text{ 秒} &\\approx 4.3 \\text{ TB} \\\\ 4.3 \\text{ TB} \\times 7 &\\approx 30 \\text{ TB} \\\\ 30 \\text{ TB} \\times 3 &= 90 \\text{ TB} \\end{aligned}\\]保持期間は、回復したい最長の停止時間より長くします。そうしないと、まだだれも読んでいないメッセージをブローカーが消します。",
       },
       {
-        en: "A 2-hour outage leaves a lag of 50,000 × 7,200 = 360 million events. Catch-up time is lag ÷ (consume rate − produce rate). With 13 consumers the surplus is 52,000 − 50,000 = 2,000 a second, so catching up takes 180,000 s, about 50 hours. With 24 consumers it takes 360 million ÷ 46,000, about 2.2 hours. Size the group for catching up, not only for the peak.",
-        ja: "2時間止まると、コンシューマラグは50,000×7,200=3億6,000万件になります。追いつくまでの時間は、ラグ÷（処理の速さ−書き込みの速さ）です。13台なら余力は52,000−50,000=毎秒2,000件で、追いつくのに180,000秒、約50時間かかります。24台なら3億6,000万÷46,000で、約2.2時間です。グループの大きさは、ピークだけでなく、追いつくことも考えて決めます。",
+        en: "If the peak rate holds through a 2-hour outage, the lag grows to 360 million events. \\[50{,}000 \\text{ /s} \\times 7{,}200 \\text{ s} = 3.6 \\times 10^{8}\\] Catch-up time is the lag divided by how much faster the group reads than producers write. \\[\\text{time} = \\frac{\\text{lag}}{\\text{consume rate} - \\text{produce rate}}\\]",
+        ja: "ピークの速さのまま2時間止まると、コンシューマラグは3億6,000万件になります。\\[50{,}000 \\text{ /秒} \\times 7{,}200 \\text{ 秒} = 3.6 \\times 10^{8}\\]追いつくまでの時間は、ラグを、処理の速さが書き込みの速さを上回る分で割った値です。\\[\\text{時間} = \\frac{\\text{ラグ}}{\\text{処理の速さ} - \\text{書き込みの速さ}}\\]",
+      },
+      {
+        en: "With 13 consumers the group reads 52,000 events a second, only 2,000 more than producers write, so catching up takes about 50 hours. With 24 consumers it takes about 2.2 hours. The lag is 2 hours of writes at 50,000 a second, so the answers come out in hours. \\[\\begin{gathered} \\frac{50{,}000 \\times 2 \\text{ h}}{13 \\times 4{,}000 - 50{,}000} = 50 \\text{ h} \\\\[8pt] \\frac{50{,}000 \\times 2 \\text{ h}}{24 \\times 4{,}000 - 50{,}000} \\approx 2.2 \\text{ h} \\end{gathered}\\] Size the group for catching up, not only for the peak.",
+        ja: "13台なら処理は毎秒52,000件で、書き込みを2,000件しか上回らないので、追いつくのに約50時間かかります。24台なら約2.2時間です。ラグは毎秒50,000件の書き込みの2時間分なので、答えは時間の単位で出ます。\\[\\begin{gathered} \\frac{50{,}000 \\times 2 \\text{ 時間}}{13 \\times 4{,}000 - 50{,}000} = 50 \\text{ 時間} \\\\[8pt] \\frac{50{,}000 \\times 2 \\text{ 時間}}{24 \\times 4{,}000 - 50{,}000} \\approx 2.2 \\text{ 時間} \\end{gathered}\\]グループの大きさは、ピークだけでなく、追いつくことも考えて決めます。",
       },
       {
         en: "Alert on lag, in messages and in seconds, long before it nears the retention limit. Expect duplicates after the outage. Consumers restart from the last committed offset and read some messages again, so processing must be idempotent.",
@@ -133,12 +137,12 @@ export const interview: Interview = [
         ja: "イベント時刻で数えます。クリックは、それが起きた1分間に属します。処理時刻で数えると、オフラインだったスマートフォンの1時間分のクリックが、届いた1分間に入ってしまいます。",
       },
       {
-        en: "Do not trust the phone's clock alone. In chapter 11 Kleppmann suggests logging three times: when the event happened by the device clock, when the device sent it by the device clock, and when the server received it by the server clock. The third minus the second estimates how far off the device clock is, and you correct the event time by that amount.",
-        ja: "スマートフォンの時計だけを信じてはいけません。クレップマンは第11章で、3つの時刻を記録する方法を挙げています。端末の時計でイベントが起きた時刻、端末の時計で送った時刻、サーバーの時計で受け取った時刻です。3つ目から2つ目を引くと端末の時計のずれを見積もれるので、その分だけイベント時刻を直します。",
+        en: "Do not trust the phone's clock alone. In chapter 11 Kleppmann suggests logging three times: when the event happened by the device clock, when the device sent it by the device clock, and when the server received it by the server clock. Call them \\(t_1\\), \\(t_2\\) and \\(t_3\\). The third minus the second estimates how far off the device clock is, so add that offset to the first. \\[\\text{event time} \\approx t_1 + (t_3 - t_2)\\]",
+        ja: "スマートフォンの時計だけを信じてはいけません。クレップマンは第11章で、3つの時刻を記録する方法を挙げています。端末の時計でイベントが起きた時刻、端末の時計で送った時刻、サーバーの時計で受け取った時刻です。順に \\(t_1\\)、\\(t_2\\)、\\(t_3\\) とします。3つ目から2つ目を引くと端末の時計のずれを見積もれるので、そのずれを1つ目に足します。\\[\\text{イベント時刻} \\approx t_1 + (t_3 - t_2)\\]",
       },
       {
-        en: "Use 1-minute tumbling windows and a watermark, the job's estimate that no earlier events are still coming. Choose how long to wait from the measured arrival delay, processing time minus event time. Waiting 5 minutes keeps about 6 windows open per ad. A longer wait gives later counts but fewer corrections.",
-        ja: "1分ごとの重ならないウィンドウ（タンブリングウィンドウ）とウォーターマークを使います。ウォーターマークは、これより前のイベントはもう来ないだろうというジョブの見積もりです。どれだけ待つかは、測った到着の遅れ、つまり処理時刻−イベント時刻から決めます。5分待つなら、広告ごとに約6個のウィンドウを開いておくことになります。長く待つほど数が出るのは遅くなりますが、訂正は減ります。",
+        en: "Use 1-minute tumbling windows and a watermark, the job's estimate that no earlier events are still coming. Choose how long to wait from the arrival delay you measure for each click. \\[\\text{delay} = t_{\\text{processing}} - t_{\\text{event}}\\] Waiting 5 minutes keeps about 6 windows open per ad, one for each minute still being waited on plus the current one. \\[\\frac{5 \\text{ min}}{1 \\text{ min}} + 1 = 6\\] A longer wait gives later counts but fewer corrections.",
+        ja: "1分ごとの重ならないウィンドウ（タンブリングウィンドウ）とウォーターマークを使います。ウォーターマークは、これより前のイベントはもう来ないだろうというジョブの見積もりです。どれだけ待つかは、クリックごとに測った到着の遅れから決めます。\\[\\text{遅れ} = t_{\\text{処理}} - t_{\\text{イベント}}\\]5分待つなら、待っている5分のそれぞれと今の1分で、広告ごとに約6個のウィンドウを開いておくことになります。\\[\\frac{5 \\text{ 分}}{1 \\text{ 分}} + 1 = 6\\]長く待つほど数が出るのは遅くなりますが、訂正は減ります。",
       },
       {
         en: "Billing cannot drop late clicks. Publish each count when the watermark passes, then publish a corrected count when a late click arrives. Key the output by ad and minute, so a newer value replaces the older one. Track how many clicks arrive after their window closed.",
@@ -191,8 +195,8 @@ export const interview: Interview = [
         ja: "イベントごとに遠くのデータベースへ問い合わせると、メインのデータベースに毎秒100,000回の問い合わせがかかり、イベントのたびにネットワークの往復も入ります。ジョブの速さはデータベースの応答の速さで決まり、データベースが止まればジョブも止まります。",
       },
       {
-        en: "Keep a local copy instead, and join the stream with the table. Change data capture, such as Debezium, turns the user table into a topic of changes, and the job applies them to a table in its own local store. 200 million × 200 bytes is 40 GB, so partition both topics by user ID. With 32 partitions, each one holds about 1.25 GB of users.",
-        ja: "代わりに手元にコピーを持ち、ストリームと表を結合します。Debeziumのような変更データキャプチャで利用者の表を変更のトピックにし、ジョブはその変更を、自分の手元のストアにある表に当てていきます。2億×200バイトは40 GBなので、どちらのトピックも利用者IDでパーティションに分けます。32個に分ければ、1つのパーティションが持つ利用者は約1.25 GBです。",
+        en: "Keep a local copy instead, and join the stream with the table. Change data capture, such as Debezium, turns the user table into a topic of changes, and the job applies them to a table in its own local store. The 200 million rows of 200 bytes come to 40 GB, so partition both topics by user ID. \\[2 \\times 10^{8} \\times 200 \\text{ bytes} = 40 \\text{ GB}\\] With 32 partitions, each one holds about 1.25 GB of users. \\[\\frac{40 \\text{ GB}}{32} = 1.25 \\text{ GB}\\]",
+        ja: "代わりに手元にコピーを持ち、ストリームと表を結合します。Debeziumのような変更データキャプチャで利用者の表を変更のトピックにし、ジョブはその変更を、自分の手元のストアにある表に当てていきます。1行200バイトの行が2億行で40 GBになるので、どちらのトピックも利用者IDでパーティションに分けます。\\[2 \\times 10^{8} \\times 200 \\text{ バイト} = 40 \\text{ GB}\\]32個に分ければ、1つのパーティションが持つ利用者は約1.25 GBです。\\[\\frac{40 \\text{ GB}}{32} = 1.25 \\text{ GB}\\]",
       },
       {
         en: "Both topics need the same number of partitions and the same key hashing, so a user's clicks and that user's row reach the same instance. Kafka Streams checks the partition counts at runtime and throws an error if they differ, but it cannot check the hashing. A small table, such as the list of plans, can be a GlobalKTable that every instance holds in full.",

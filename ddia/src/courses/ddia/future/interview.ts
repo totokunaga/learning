@@ -169,12 +169,12 @@ export const interview: Interview = [
         ja: "ストアは最新で、ただまちがっていただけなので、ラグのアラートは鳴りませんでした。これは整合性の故障で、だれかが直すまで続きます。適時性の指標ではとらえられないので、整合性には専用の確認が要ります。",
       },
       {
-        en: "Repair by replaying. Fix the code, rebuild the store from the log into a new table, compare it with the old table, and then switch reads. The rebuild takes the log size divided by the replay rate. A billion entries at a million a second take about 17 minutes.",
-        ja: "再生して直します。コードを直し、ログからストアを新しい表に作り直し、古い表と比べてから読み取りを切りかえます。作り直しにかかる時間は、ログの大きさ÷再生の速さです。10億件を毎秒100万件で再生すれば、約17分です。",
+        en: "Repair by replaying. Fix the code, rebuild the store from the log into a new table, compare it with the old table, and then switch reads. The rebuild time is the log size divided by the replay rate, so a billion entries at a million a second take about 17 minutes. \\[\\begin{aligned} \\frac{10^{9} \\text{ entries}}{10^{6} \\text{ entries/s}} &= 1{,}000 \\text{ s} \\\\[8pt] \\frac{1{,}000 \\text{ s}}{60 \\text{ s/min}} &\\approx 17 \\text{ min} \\end{aligned}\\]",
+        ja: "再生して直します。コードを直し、ログからストアを新しい表に作り直し、古い表と比べてから読み取りを切りかえます。作り直しにかかる時間は、ログの大きさを再生の速さで割った値です。10億件を毎秒100万件で再生すれば、約17分です。\\[\\begin{aligned} \\frac{10^{9} \\text{ 件}}{10^{6} \\text{ 件/秒}} &= 1{,}000 \\text{ 秒} \\\\[8pt] \\frac{1{,}000 \\text{ 秒}}{60 \\text{ 秒/分}} &\\approx 17 \\text{ 分} \\end{aligned}\\]",
       },
       {
-        en: "This only works if the log still holds the input. Keep the raw events longer than a bug may go unnoticed, for example by archiving old log segments to object storage. With Kafka's default retention of 7 days, a bug found on day 3 leaves only 4 days to replay.",
-        ja: "これができるのは、ログに入力がまだ残っている場合だけです。生のイベントは、バグが気づかれずにいるかもしれない期間より長く残します。たとえば古いログのセグメントをオブジェクトストレージに移して保管します。Kafkaの既定の保持期間7日では、3日目に見つかったバグを再生する余裕は4日しかありません。",
+        en: "This only works if the log still holds the input. Keep the raw events longer than a bug may go unnoticed, for example by archiving old log segments to object storage. With Kafka's default retention of 7 days, a bug found on day 3 leaves only 4 days to replay. \\[7 \\text{ days} - 3 \\text{ days} = 4 \\text{ days}\\]",
+        ja: "これができるのは、ログに入力がまだ残っている場合だけです。生のイベントは、バグが気づかれずにいるかもしれない期間より長く残します。たとえば古いログのセグメントをオブジェクトストレージに移して保管します。Kafkaの既定の保持期間7日では、3日目に見つかったバグを再生する余裕は4日しかありません。\\[7 \\text{ 日} - 3 \\text{ 日} = 4 \\text{ 日}\\]",
       },
       {
         en: "Audit all the time. Every hour, take a sample of log entries, run the derivation again, and compare the result with what the store holds. Also reconcile against an independent source, such as the payment provider's settlement report for each day's revenue.",
