@@ -109,20 +109,20 @@ export const interview: Interview = [
         ja: "確認と書き込みを1つのSQL文にします。たとえば「stock = stock - 1」を「WHERE stock > 0」の条件付きで実行し、更新された行が0行なら売り切れとします。リードコミッテッドのPostgreSQLでは、2つ目の更新は1つ目の行ロックが外れるまで待ち、新しい行に対してWHERE句をもう一度確かめるので、在庫が0より下がることはありません。",
       },
       {
-        en: "Now every buyer waits on one row. The row lock is held until commit, and commit waits for the log to reach disk. If each transaction holds the lock for about 2 ms, the row allows at most about 500 sales a second, so 10,000 units take at least 20 seconds while the other buyers queue.",
-        ja: "こうすると、買い手全員が1つの行を待ちます。行ロックはコミットまで外れず、コミットはログがディスクに届くのを待ちます。1件のトランザクションがロックを約2 ms持つとすると、その行で売れるのは多くて毎秒約500個です。10,000個を売るのに少なくとも20秒かかり、そのあいだほかの買い手は列に並びます。",
+        en: "Now every buyer waits on one row. The row lock is held until commit, and commit waits for the log to reach disk. If each transaction holds the lock for about 2 ms, the row allows at most about 500 sales a second. \\[\\frac{1{,}000 \\text{ ms/s}}{2 \\text{ ms per sale}} = 500 \\text{ sales/s}\\] So 10,000 units take at least 20 seconds while the other buyers queue. \\[\\frac{10{,}000 \\text{ units}}{500 \\text{ sales/s}} = 20 \\text{ s}\\]",
+        ja: "こうすると、買い手全員が1つの行を待ちます。行ロックはコミットまで外れず、コミットはログがディスクに届くのを待ちます。1件のトランザクションがロックを約2 ms持つとすると、その行で売れるのは多くて毎秒約500個です。\\[\\frac{1{,}000 \\text{ ms/秒}}{2 \\text{ ms/個}} = 500 \\text{ 個/秒}\\]10,000個を売るのに少なくとも20秒かかり、そのあいだほかの買い手は列に並びます。\\[\\frac{10{,}000 \\text{ 個}}{500 \\text{ 個/秒}} = 20 \\text{ 秒}\\]",
       },
       {
-        en: "Spread the contention. Split the stock into 20 rows of 500 units and send each buyer to a random row that still has stock. The 20 rows commit in parallel, about 20 times faster, and the total still cannot pass 10,000.",
-        ja: "競合を分散します。在庫を500個ずつ20行に分け、買い手ごとに、まだ在庫が残っている行をランダムに選びます。20行が並列にコミットできるので約20倍速くなり、合計が10,000個を超えることもありません。",
+        en: "Spread the contention. Split the stock into 20 rows of \\(10{,}000 / 20 = 500\\) units and send each buyer to a random row that still has stock. The 20 rows commit in parallel, about 20 times faster, and the total still cannot pass 10,000. \\[20 \\times 500 \\text{ sales/s} = 10{,}000 \\text{ sales/s}\\]",
+        ja: "競合を分散します。在庫を \\(10{,}000 / 20 = 500\\) 個ずつ20行に分け、買い手ごとに、まだ在庫が残っている行をランダムに選びます。20行が並列にコミットできるので約20倍速くなり、合計が10,000個を超えることもありません。\\[20 \\times 500 \\text{ 個/秒} = 10{,}000 \\text{ 個/秒}\\]",
       },
       {
-        en: "Keep the payment out of the transaction. Reserve a unit with an expiry time, such as 10 minutes, commit, and charge the card afterward, and let a job put expired reservations back into stock. A call to the card network inside the transaction would hold the row lock for the whole call, often hundreds of milliseconds, and cut sales to a few a second.",
-        ja: "支払いはトランザクションの外に出します。10分のような期限付きで1個を予約してコミットし、そのあとでカードに請求します。期限が切れた予約は、ジョブが在庫に戻します。トランザクションの中でカード会社を呼ぶと、その呼び出しのあいだずっと行ロックを持つことになり、それはよく数百msかかるので、売れる速さが毎秒数個まで落ちます。",
+        en: "Keep the payment out of the transaction. Reserve a unit with an expiry time, such as 10 minutes, commit, and charge the card afterward, and let a job put expired reservations back into stock. A call to the card network inside the transaction would hold the row lock for the whole call, often hundreds of milliseconds. At 300 ms a call, each row could sell only about 3 units a second. \\[\\frac{1{,}000 \\text{ ms/s}}{300 \\text{ ms per sale}} \\approx 3 \\text{ sales/s}\\]",
+        ja: "支払いはトランザクションの外に出します。10分のような期限付きで1個を予約してコミットし、そのあとでカードに請求します。期限が切れた予約は、ジョブが在庫に戻します。トランザクションの中でカード会社を呼ぶと、その呼び出しのあいだずっと行ロックを持つことになり、それはよく数百msかかります。1回300 msなら、1行で売れるのは毎秒約3個だけです。\\[\\frac{1{,}000 \\text{ ms/秒}}{300 \\text{ ms/個}} \\approx 3 \\text{ 個/秒}\\]",
       },
       {
-        en: "Turn most buyers away before the database. Only 2% of the 500,000 can succeed, so a waiting room, or a counter in memory such as one Redis DECR per buyer, can refuse the rest early. PostgreSQL still decides each sale, so a lost Redis counter cannot cause overselling.",
-        ja: "データベースに届く前に、ほとんどの買い手を断ります。500,000人のうち成功できるのは2%だけなので、順番待ちの画面や、買い手ごとに1回のRedisのDECRのようなメモリ上のカウンターで、残りを早めに断れます。売れたかどうかを決めるのは引き続きPostgreSQLなので、Redisのカウンターが消えても売りすぎにはなりません。",
+        en: "Turn most buyers away before the database. Only 2% of the 500,000 buyers can succeed. \\[\\frac{10{,}000 \\text{ units}}{500{,}000 \\text{ buyers}} = 2\\%\\] A waiting room, or a counter in memory such as one Redis DECR per buyer, can refuse the rest early. PostgreSQL still decides each sale, so a lost Redis counter cannot cause overselling.",
+        ja: "データベースに届く前に、ほとんどの買い手を断ります。500,000人のうち成功できるのは2%だけです。\\[\\frac{10{,}000 \\text{ 個}}{500{,}000 \\text{ 人}} = 2\\%\\]だから、順番待ちの画面や、買い手ごとに1回のRedisのDECRのようなメモリ上のカウンターで、残りを早めに断れます。売れたかどうかを決めるのは引き続きPostgreSQLなので、Redisのカウンターが消えても売りすぎにはなりません。",
       },
     ],
   },
@@ -175,16 +175,16 @@ export const interview: Interview = [
         ja: "ジョブ全体を、リピータブルリード（PostgreSQLではスナップショット分離）の、読み取り専用の1つのトランザクションで動かします。するとどのページも、ジョブが始まった時点でコミット済みだったデータという、同じスナップショットを読みます。pg_dumpも同じ方法で一貫したバックアップを取ります。",
       },
       {
-        en: "The cost is in MVCC. While the snapshot is open, VACUUM cannot remove old row versions that the snapshot might still need. At 2,000 transfers a second, each updating 2 rows, a one-hour job leaves about 14.4 million old versions behind, so tables and indexes grow and queries slow down.",
-        ja: "代償はMVCCにあります。スナップショットが開いているあいだ、VACUUMは、そのスナップショットがまだ使うかもしれない古い行のバージョンを消せません。2行を更新する振り込みが毎秒2,000件なら、1時間のジョブのあいだに約1,440万個の古いバージョンがたまり、テーブルとインデックスがふくらんで、クエリが遅くなります。",
+        en: "The cost is in MVCC. While the snapshot is open, VACUUM cannot remove old row versions that the snapshot might still need. At 2,000 transfers a second, each updating 2 rows, a one-hour job of 3,600 seconds leaves about 14.4 million old versions behind. \\[2{,}000 \\text{/s} \\times 2 \\times 3{,}600 \\text{ s} = 14{,}400{,}000\\] Tables and indexes grow, and queries slow down.",
+        ja: "代償はMVCCにあります。スナップショットが開いているあいだ、VACUUMは、そのスナップショットがまだ使うかもしれない古い行のバージョンを消せません。2行を更新する振り込みが毎秒2,000件なら、1時間、つまり3,600秒のジョブのあいだに、約1,440万個の古いバージョンがたまります。\\[2{,}000 \\text{/秒} \\times 2 \\times 3{,}600 \\text{ 秒} = 14{,}400{,}000\\]テーブルとインデックスがふくらみ、クエリが遅くなります。",
       },
       {
         en: "Moving the job to a replica does not make the cost go away. On a PostgreSQL standby, replaying the primary's cleanup conflicts with the long query, so the standby cancels the query after max_standby_streaming_delay, 30 seconds by default. Turning on hot_standby_feedback stops the cancels by making the primary keep the old versions, which brings the bloat back to the primary.",
         ja: "ジョブをレプリカに移しても、代償は消えません。PostgreSQLのスタンバイでは、プライマリの掃除を再生する処理と長いクエリがぶつかり、max_standby_streaming_delay（初期設定で30秒）を過ぎるとクエリが取り消されます。hot_standby_feedbackをオンにすれば取り消しは起きませんが、プライマリが古いバージョンを残すので、ふくらみがプライマリに戻ってきます。",
       },
       {
-        en: "Keep the snapshot short. Split the accounts into ranges and let 8 workers read them in parallel from one snapshot that the first worker shares with pg_export_snapshot. The snapshot then stays open for minutes instead of an hour, and fewer old versions pile up.",
-        ja: "スナップショットを開いている時間を短くします。口座を範囲に分け、最初のワーカーがpg_export_snapshotで共有した1つのスナップショットから、8つのワーカーで並列に読みます。するとスナップショットは1時間ではなく数分で閉じられ、たまる古いバージョンも減ります。",
+        en: "Keep the snapshot short. Split the accounts into ranges and let 8 workers read them in parallel from one snapshot that the first worker shares with pg_export_snapshot. If the reads go 8 times as fast, the snapshot stays open for under 8 minutes instead of an hour. \\[\\frac{60 \\text{ min}}{8} = 7.5 \\text{ min}\\] About 1.8 million old versions pile up instead of 14.4 million. \\[\\frac{14{,}400{,}000}{8} = 1{,}800{,}000\\]",
+        ja: "スナップショットを開いている時間を短くします。口座を範囲に分け、最初のワーカーがpg_export_snapshotで共有した1つのスナップショットから、8つのワーカーで並列に読みます。読む速さが8倍になれば、スナップショットは1時間ではなく8分足らずで閉じられます。\\[\\frac{60 \\text{ 分}}{8} = 7.5 \\text{ 分}\\]たまる古いバージョンも、1,440万個ではなく約180万個ですみます。\\[\\frac{14{,}400{,}000}{8} = 1{,}800{,}000\\]",
       },
     ],
   },
@@ -204,8 +204,8 @@ export const interview: Interview = [
         ja: "やり直しが安全なのは、トランザクションがデータベースの外に何も起こさないときだけです。トランザクションの中でメールを送ったり別のサービスを呼んだりしていれば、それがもう一度起きます。そうした処理は外に出します。たとえば同じトランザクションで送信用の表（アウトボックス）に書いておき、コミットのあとで送ります。",
       },
       {
-        en: "Start from published numbers. On the RUBiS benchmark, PostgreSQL's SSI served 422 requests a second against 435 for snapshot isolation and 208 for 2PL, and aborted 0.03% of transactions (Ports and Grittner, VLDB 2012). At 5,000 transactions a second, that abort rate would mean about 1.5 retries a second, but your workload will differ.",
-        ja: "公開されている数字から始めます。RUBiSベンチマークでは、PostgreSQLのSSIは毎秒422件を処理し、スナップショット分離は435件、2PLは208件でした。SSIがアボートしたのはトランザクションの0.03%です（Ports、Grittner、VLDB 2012）。毎秒5,000件なら、このアボート率でやり直しは毎秒約1.5回ですが、実際の負荷では変わります。",
+        en: "Start from published numbers. On the RUBiS benchmark, PostgreSQL's SSI served 422 requests a second against 435 for snapshot isolation and 208 for 2PL, and aborted 0.03% of transactions (Ports and Grittner, VLDB 2012). At 5,000 transactions a second, that abort rate would mean about 1.5 retries a second. \\[5{,}000 \\text{/s} \\times 0.03\\% = 1.5 \\text{ retries/s}\\] Your workload will differ.",
+        ja: "公開されている数字から始めます。RUBiSベンチマークでは、PostgreSQLのSSIは毎秒422件を処理し、スナップショット分離は435件、2PLは208件でした。SSIがアボートしたのはトランザクションの0.03%です（Ports、Grittner、VLDB 2012）。毎秒5,000件なら、このアボート率でやり直しは毎秒約1.5回です。\\[5{,}000 \\text{/秒} \\times 0.03\\% = 1.5 \\text{ 回/秒}\\]ただし、実際の負荷では変わります。",
       },
       {
         en: "Long transactions and rows that many transactions touch raise the abort rate, so keep transactions short. Mark long reports READ ONLY DEFERRABLE, which makes PostgreSQL wait for a safe snapshot and then run them with no risk of a serialization failure.",

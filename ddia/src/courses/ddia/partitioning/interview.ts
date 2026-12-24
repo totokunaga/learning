@@ -110,16 +110,16 @@ export const interview: Interview = [
         ja: "ワークスペースIDでパーティショニングします。どのクエリも1つのワークスペースを指定するので、クエリもトランザクションも1つのシャードの中で終わり、マシンをまたぐ結合（ジョイン）が要りません。Notionも2021年にPostgreSQLをシャーディングしたとき、このキーを選びました。",
       },
       {
-        en: "Create many more shards than machines on day one, and never change a workspace's shard. Notion made 480 shards on 32 machines, 15 on each. 480 divides evenly by 32, 40, 48 and 96, so the cluster can grow in small steps by moving whole shards.",
-        ja: "最初から、マシンよりずっと多いシャードを作り、ワークスペースのシャードは変えません。Notionは480個のシャードを32台に、1台に15個ずつ置きました。480は32でも40でも48でも96でも割り切れるので、シャードを丸ごと移しながら少しずつ台数を増やせます。",
+        en: "Create many more shards than machines on day one, and never change a workspace's shard. Notion made 480 shards on 32 machines, 15 on each. 480 divides evenly by 32, 40, 48 and 96, so the cluster can grow in small steps by moving whole shards. \\[\\begin{aligned} 480 &= 32 \\times 15 = 40 \\times 12 \\\\ &= 48 \\times 10 = 96 \\times 5 \\end{aligned}\\]",
+        ja: "最初から、マシンよりずっと多いシャードを作り、ワークスペースのシャードは変えません。Notionは480個のシャードを32台に、1台に15個ずつ置きました。480は32でも40でも48でも96でも割り切れるので、シャードを丸ごと移しながら少しずつ台数を増やせます。\\[\\begin{aligned} 480 &= 32 \\times 15 = 40 \\times 12 \\\\ &= 48 \\times 10 = 96 \\times 5 \\end{aligned}\\]",
       },
       {
-        en: "Check the sizes. 20 TB over 480 shards is about 42 GB per shard today, and about 140 GB after three years of 50% growth. At 100 MB/s, a 42 GB shard copies in about 7 minutes, so moving a shard is routine work.",
-        ja: "大きさを確かめます。20 TBを480個に分けると、今は1シャードあたり約42 GBで、年50%の増加が3年続くと約140 GBです。毎秒100 MBで送れば、42 GBのシャードは約7分でコピーできるので、シャードの移動はいつもの作業になります。",
+        en: "Check the sizes. 20 TB over 480 shards is about 42 GB per shard today. \\[\\frac{20{,}000 \\text{ GB}}{480} \\approx 42 \\text{ GB}\\] Three years of 50% growth bring a shard to about 140 GB. \\[42 \\text{ GB} \\times 1.5^{3} \\approx 140 \\text{ GB}\\] At 100 MB/s, a 42 GB shard copies in about 7 minutes, so moving a shard is routine work. \\[\\frac{42{,}000 \\text{ MB}}{100 \\text{ MB/s}} = 420 \\text{ s} = 7 \\text{ min}\\]",
+        ja: "大きさを確かめます。20 TBを480個に分けると、今は1シャードあたり約42 GBです。\\[\\frac{20{,}000 \\text{ GB}}{480} \\approx 42 \\text{ GB}\\]年50%の増加が3年続くと、1シャードは約140 GBになります。\\[42 \\text{ GB} \\times 1.5^{3} \\approx 140 \\text{ GB}\\]毎秒100 MBで送れば、42 GBのシャードは約7分でコピーできるので、シャードの移動はいつもの作業になります。\\[\\frac{42{,}000 \\text{ MB}}{100 \\text{ MB/秒}} = 420 \\text{ 秒} = 7 \\text{ 分}\\]",
       },
       {
-        en: "Plan for skew. One enterprise workspace with 1% of the data holds 200 GB, about 5 times an average shard, and its shard becomes a hot spot. A lookup table from workspace to shard, in place of a pure hash, lets you move such a tenant onto a shard or a machine of its own, but the table is one more thing to keep available and cached.",
-        ja: "偏りに備えます。データの1%を持つ大企業のワークスペースが1つあれば、それだけで200 GBになり、平均的なシャードの約5倍です。そのシャードはホットスポットになります。ハッシュだけで決めずに、ワークスペースからシャードを引く対応表を持てば、そうした利用者を専用のシャードやマシンへ移せます。ただし、その表も止めずに動かし、キャッシュしておく必要があります。",
+        en: "Plan for skew. One enterprise workspace with 1% of the data holds \\(1\\% \\times 20 \\text{ TB} = 200 \\text{ GB}\\). That is about 5 times an average shard, and its shard becomes a hot spot. \\[\\frac{200 \\text{ GB}}{42 \\text{ GB}} \\approx 4.8\\] A lookup table from workspace to shard, in place of a pure hash, lets you move such a tenant onto a shard or a machine of its own, but the table is one more thing to keep available and cached.",
+        ja: "偏りに備えます。データの1%を持つ大企業のワークスペースが1つあれば、それだけで \\(1\\% \\times 20 \\text{ TB} = 200 \\text{ GB}\\) になり、平均的なシャードの約5倍です。そのシャードはホットスポットになります。\\[\\frac{200 \\text{ GB}}{42 \\text{ GB}} \\approx 4.8\\]ハッシュだけで決めずに、ワークスペースからシャードを引く対応表を持てば、そうした利用者を専用のシャードやマシンへ移せます。ただし、その表も止めずに動かし、キャッシュしておく必要があります。",
       },
       {
         en: "Describe a move without downtime. Copy the shard to the new machine and let it catch up from the old machine's replication stream. Then pause writes to that one shard for a few seconds and point the routing table at the new machine, so only the workspaces on that shard notice.",
@@ -139,20 +139,20 @@ export const interview: Interview = [
     diagram: likes,
     points: [
       {
-        en: "Hashing cannot help, because one key always lands on one partition. 50,000 writes a second is 50 times what that partition takes, and DynamoDB throttles writes to the key however idle the rest of the table is.",
-        ja: "ハッシュでは解決しません。1つのキーは必ず1つのパーティションに入るからです。毎秒50,000回の書き込みは、そのパーティションが受けられる量の50倍で、DynamoDBは、テーブルのほかの部分がどれだけ空いていても、そのキーへの書き込みを抑えます。",
+        en: "Hashing cannot help, because one key always lands on one partition. 50,000 writes a second is 50 times what that partition takes. \\[\\frac{50{,}000 \\text{ writes/s}}{1{,}000 \\text{ writes/s}} = 50\\] DynamoDB throttles writes to the key however idle the rest of the table is.",
+        ja: "ハッシュでは解決しません。1つのキーは必ず1つのパーティションに入るからです。毎秒50,000回の書き込みは、そのパーティションが受けられる量の50倍です。\\[\\frac{50{,}000 \\text{ 回/秒}}{1{,}000 \\text{ 回/秒}} = 50\\]DynamoDBは、テーブルのほかの部分がどれだけ空いていても、そのキーへの書き込みを抑えます。",
       },
       {
-        en: "Split the hot key. Write each like to post_id#k with a random k from 0 to 99, which turns one key into 100 keys at about 500 writes a second each, half the limit. Kleppmann describes this in chapter 6, and notes that you need a list of the split keys so that readers know which keys to combine.",
-        ja: "混むキーを分けます。いいねを書くたびに0から99のランダムな数kを選んで post_id#k に書けば、1つのキーが100個のキーになり、それぞれ毎秒約500回、上限の半分になります。クレップマンが第6章で紹介している方法で、読む側がどのキーをまとめればよいかわかるように、分けたキーの一覧が要ることも書いています。",
+        en: "Split the hot key. Write each like to post_id#k with a random k from 0 to 99. That turns one key into 100 keys at about 500 writes a second each, half the limit. \\[\\frac{50{,}000 \\text{ writes/s}}{100 \\text{ keys}} = 500 \\text{ writes/s}\\] Kleppmann describes this in chapter 6, and notes that you need a list of the split keys so that readers know which keys to combine.",
+        ja: "混むキーを分けます。いいねを書くたびに0から99のランダムな数kを選んで post_id#k に書けば、1つのキーが100個のキーになり、それぞれ毎秒約500回、上限の半分になります。\\[\\frac{50{,}000 \\text{ 回/秒}}{100 \\text{ 個}} = 500 \\text{ 回/秒}\\]クレップマンが第6章で紹介している方法で、読む側がどのキーをまとめればよいかわかるように、分けたキーの一覧が要ることも書いています。",
       },
       {
-        en: "Do not read the 100 keys on every view, because that would be 50 million reads a second. Have a job add up the 100 counts once a second and write the total to one key, and serve that total from a cache in front of the store. The count shown is up to about a second old, which is fine for likes.",
-        ja: "表示のたびに100個のキーを読んではいけません。毎秒5,000万回の読み取りになってしまうからです。1秒に1回、ジョブが100個のカウントを足し合わせて合計を1つのキーに書き、ストアの前に置いたキャッシュからその合計を返します。表示される数は最大で約1秒古くなりますが、いいねならそれで十分です。",
+        en: "Do not read the 100 keys on every view, because 500,000 views a second would make 50 million reads a second. \\[500{,}000 \\text{/s} \\times 100 = 50{,}000{,}000 \\text{/s}\\] Have a job add up the 100 counts once a second and write the total to one key, and serve that total from a cache in front of the store. The count shown is up to about a second old, which is fine for likes.",
+        ja: "表示のたびに100個のキーを読んではいけません。毎秒500,000回の表示が、毎秒5,000万回の読み取りになってしまうからです。\\[500{,}000 \\text{/秒} \\times 100 = 50{,}000{,}000 \\text{/秒}\\]1秒に1回、ジョブが100個のカウントを足し合わせて合計を1つのキーに書き、ストアの前に置いたキャッシュからその合計を返します。表示される数は最大で約1秒古くなりますが、いいねならそれで十分です。",
       },
       {
-        en: "Another option is to add up on the write side. Each app server counts likes per post in memory and writes one increment a second, so 200 app servers send this post 200 writes a second instead of 50,000. A server that crashes loses up to a second of likes unless it first writes them to a durable log.",
-        ja: "書く側でまとめる方法もあります。アプリサーバーがそれぞれ投稿ごとのいいね数をメモリで数え、1秒に1回だけ足し算を書き込みます。アプリサーバーが200台なら、この投稿への書き込みは毎秒50,000回ではなく200回です。ただし、先に永続的なログに書いておかないと、クラッシュしたサーバーは最大1秒分のいいねを失います。",
+        en: "Another option is to add up on the write side. Each app server counts likes per post in memory and writes one increment a second. With 200 app servers, this post gets 200 writes a second instead of 50,000. \\[200 \\text{ servers} \\times 1 \\text{ write/s} = 200 \\text{ writes/s}\\] A server that crashes loses up to a second of likes unless it first writes them to a durable log.",
+        ja: "書く側でまとめる方法もあります。アプリサーバーがそれぞれ投稿ごとのいいね数をメモリで数え、1秒に1回だけ足し算を書き込みます。アプリサーバーが200台なら、この投稿への書き込みは毎秒50,000回ではなく200回です。\\[200 \\text{ 台} \\times 1 \\text{ 回/秒} = 200 \\text{ 回/秒}\\]ただし、先に永続的なログに書いておかないと、クラッシュしたサーバーは最大1秒分のいいねを失います。",
       },
       {
         en: "Keep the record of who liked what apart from the counter. Key it by post ID and user ID together, so the rows of one post spread over many partitions and a repeated like from the same user finds its row already there. If the counter ever drifts, you can rebuild it from these rows.",
@@ -172,20 +172,20 @@ export const interview: Interview = [
         ja: "ローカルインデックスなら、新しい出品は自分のパーティションだけを変えます。でも、検索のたびに100個すべてのパーティションに聞いて、答えをまとめます。すると、どのパーティションも毎秒2,000回の検索をすべて受けるので、パーティションを増やしても検索の処理能力は増えません。増やすならレプリカです。",
       },
       {
-        en: "Asking 100 partitions also hurts the tail. If each partition is slow on 1% of queries, a search is fast with probability 0.99^100, about 37%, so about 63% of searches wait for at least one slow partition. Send a hedged request to another replica, or answer without a partition that misses its timeout.",
-        ja: "100個に聞くことは、テールレイテンシも悪くします。どのパーティションも1%のクエリで遅いなら、検索が速い確率は0.99の100乗で約37%なので、約63%の検索が少なくとも1つの遅いパーティションを待ちます。別のレプリカへヘッジリクエストを送るか、タイムアウトまでに返らないパーティションを抜いて答えます。",
+        en: "Asking 100 partitions also hurts the tail. If each partition is slow on 1% of queries, a search is fast only when all 100 partitions are fast, with probability \\(0.99^{100} \\approx 0.37\\). So about 63% of searches wait for at least one slow partition. \\[1 - 0.99^{100} \\approx 0.63\\] Send a hedged request to another replica, or answer without a partition that misses its timeout.",
+        ja: "100個に聞くことは、テールレイテンシも悪くします。どのパーティションも1%のクエリで遅いなら、検索が速いのは100個すべてが速いときだけで、その確率は \\(0.99^{100} \\approx 0.37\\) です。だから約63%の検索が、少なくとも1つの遅いパーティションを待ちます。\\[1 - 0.99^{100} \\approx 0.63\\]別のレプリカへヘッジリクエストを送るか、タイムアウトまでに返らないパーティションを抜いて答えます。",
       },
       {
         en: "A global index is partitioned by term, such as color:red or make:honda. A search on one term reads one index partition. A search for red Hondas under $10,000 reads three and intersects their lists of listing IDs, and partitioning the price term by range keeps a price search on few partitions.",
         ja: "グローバルインデックスは、color:redやmake:hondaのような語（term）ごとに分けます。1つの語の検索なら、インデックスのパーティションを1つ読むだけです。「1万ドル未満の赤いHonda」なら3つを読み、出品IDの一覧の共通部分をとります。価格の語を範囲で分けておけば、価格の検索で読むパーティションは少なくてすみます。",
       },
       {
-        en: "With a global index, each new listing writes to its own partition and to one index partition per term, about 4 in all. Making that atomic would need a distributed transaction, so most systems update the index asynchronously, and a new listing can be missing from search for a moment. DynamoDB says its global secondary indexes usually catch up within a fraction of a second.",
-        ja: "グローバルインデックスでは、新しい出品1件が、自分のパーティションと、語ごとに1つずつのインデックスのパーティション、合わせて約4つに書き込みます。これを原子的にするには分散トランザクションが要るので、ほとんどのシステムはインデックスを非同期に更新し、新しい出品が少しのあいだ検索に出ないことがあります。DynamoDBは、ふだんならグローバルセカンダリインデックスは1秒もかからずに追いつくとしています。",
+        en: "With a global index, each new listing writes to its own partition and to one index partition for each of its 3 terms, make, color and price, so \\(1 + 3 = 4\\) partitions in all. Making that atomic would need a distributed transaction, so most systems update the index asynchronously, and a new listing can be missing from search for a moment. DynamoDB says its global secondary indexes usually catch up within a fraction of a second.",
+        ja: "グローバルインデックスでは、新しい出品1件が、自分のパーティションと、メーカー、色、価格の3つの語に1つずつのインデックスのパーティション、合わせて \\(1 + 3 = 4\\) 個に書き込みます。これを原子的にするには分散トランザクションが要るので、ほとんどのシステムはインデックスを非同期に更新し、新しい出品が少しのあいだ検索に出ないことがあります。DynamoDBは、ふだんならグローバルセカンダリインデックスは1秒もかからずに追いつくとしています。",
       },
       {
-        en: "Choose from the workload. Here searches outnumber new listings 40 to 1, which favors a global index if a short delay before a listing appears is acceptable. Common terms such as color:white make large, busy index partitions, so watch for skew there.",
-        ja: "負荷を見て選びます。ここでは検索が出品の40倍あるので、出品が検索に出るまで少し遅れてもよいなら、グローバルインデックスが向いています。color:whiteのようなよく使われる語は、大きくて忙しいインデックスのパーティションになるので、そこに偏りが出ないか見張ります。",
+        en: "Choose from the workload. Here searches outnumber new listings 40 to 1. \\[\\frac{2{,}000 \\text{ searches/s}}{50 \\text{ listings/s}} = 40\\] That favors a global index if a short delay before a listing appears is acceptable. Common terms such as color:white make large, busy index partitions, so watch for skew there.",
+        ja: "負荷を見て選びます。ここでは検索が出品の40倍あります。\\[\\frac{2{,}000 \\text{ 回/秒}}{50 \\text{ 件/秒}} = 40\\]だから、出品が検索に出るまで少し遅れてもよいなら、グローバルインデックスが向いています。color:whiteのようなよく使われる語は、大きくて忙しいインデックスのパーティションになるので、そこに偏りが出ないか見張ります。",
       },
       {
         en: "Ask whether almost every search names something you could partition by, such as a region. Partitioning the listings by region keeps each search on one partition with a plain local index.",
@@ -205,16 +205,16 @@ export const interview: Interview = [
         ja: "タイムアウトでは、遅いノードと死んだノードを区別できません。クラスタは推測にもとづいて動いたことになります。移動のたびにノードとネットワークの負荷が増え、遅くなったノードがまた死んだように見えました。クレップマンが第6章で書いている、連鎖的な故障です。",
       },
       {
-        en: "Put numbers on the load. Copying 2 TB takes about 27 minutes even on a full 10 Gb/s link, and meanwhile the requests for those partitions fall on fewer replicas. Copy from the healthy replicas, not from the node that is already slow.",
-        ja: "負荷を数字で見積もります。2 TBのコピーには、10 Gb/sの回線を使い切っても約27分かかり、そのあいだ、移すパーティションへのリクエストは少なくなったレプリカに集まります。コピーは、すでに遅くなっているノードからではなく、正常なレプリカから取ります。",
+        en: "Put numbers on the load. Copying 2 TB, which is 16,000 gigabits, takes about 27 minutes even on a full 10 Gb/s link. \\[\\begin{aligned} 2 \\text{ TB} \\times 8 &= 16{,}000 \\text{ Gb} \\\\ \\frac{16{,}000 \\text{ Gb}}{10 \\text{ Gb/s}} &= 1{,}600 \\text{ s} \\approx 27 \\text{ min} \\end{aligned}\\] Meanwhile the requests for those partitions fall on fewer replicas. Copy from the healthy replicas, not from the node that is already slow.",
+        ja: "負荷を数字で見積もります。2 TBは16,000ギガビットなので、そのコピーには、10 Gb/sの回線を使い切っても約27分かかります。\\[\\begin{aligned} 2 \\text{ TB} \\times 8 &= 16{,}000 \\text{ Gb} \\\\ \\frac{16{,}000 \\text{ Gb}}{10 \\text{ Gb/秒}} &= 1{,}600 \\text{ 秒} \\approx 27 \\text{ 分} \\end{aligned}\\]そのあいだ、移すパーティションへのリクエストは少なくなったレプリカに集まります。コピーは、すでに遅くなっているノードからではなく、正常なレプリカから取ります。",
       },
       {
         en: "Find out why the first node was slow. If one hot partition caused it, moving that partition moves the hot spot to the next node, which fits a chain of three more failures. Then the fix is to split the hot key or the partition, not to move it.",
         ja: "最初のノードがなぜ遅くなったかを調べます。混んでいる1つのパーティションが原因なら、それを移すとホットスポットも次のノードへ移ります。さらに3台が続けて死んだと判断されたことと合います。その場合は、パーティションを移すのではなく、混むキーやパーティションを分けます。",
       },
       {
-        en: "Wait before moving data. HDFS declares a DataNode dead only after about 10.5 minutes without heartbeats, and Elasticsearch waits 1 minute by default before it rebuilds the replicas of a node that left. The cost is one copy fewer of those partitions while you wait.",
-        ja: "データを動かす前に待ちます。HDFSは、ハートビートが約10.5分届かなかったときに初めてDataNodeを死んだと判断します。Elasticsearchは、抜けたノードのレプリカを作り直すまで、初期設定で1分待ちます。代わりに、待っているあいだ、そのパーティションのコピーは1つ少なくなります。",
+        en: "Wait before moving data. By default HDFS declares a DataNode dead only after 10.5 minutes without heartbeats, twice its 5-minute recheck interval plus 10 heartbeat intervals of 3 seconds. \\[2 \\times 5 \\text{ min} + 10 \\times 3 \\text{ s} = 10.5 \\text{ min}\\] Elasticsearch waits 1 minute by default before it rebuilds the replicas of a node that left. The cost is one copy fewer of those partitions while you wait.",
+        ja: "データを動かす前に待ちます。HDFSは初期設定で、ハートビートが10.5分届かなかったときに初めてDataNodeを死んだと判断します。5分の再確認の間隔の2倍に、3秒のハートビートの間隔の10倍を足した長さです。\\[2 \\times 5 \\text{ 分} + 10 \\times 3 \\text{ 秒} = 10.5 \\text{ 分}\\]Elasticsearchは、抜けたノードのレプリカを作り直すまで、初期設定で1分待ちます。代わりに、待っているあいだ、そのパーティションのコピーは1つ少なくなります。",
       },
       {
         en: "Put limits on the automation. Cap the bandwidth for moves and the number of moves at once. Elasticsearch, for example, limits recovery traffic to 40 MB/s per node by default.",

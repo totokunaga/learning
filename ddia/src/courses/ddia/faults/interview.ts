@@ -104,8 +104,8 @@ export const interview: Interview = [
         ja: "タイムアウトは中央値ではなく、測った分布から決めます。2秒止まるプロセスがあるなら、2秒より短いタイムアウトでは、ガベージコレクタが動くたびに正常なノードを死んだと判断してしまいます。",
       },
       {
-        en: "Price what a false alarm sets off. A leader election is cheap, so etcd defaults to a 1,000 ms election timeout, and its tuning guide says that timeout should be at least 10 times the round-trip time. Copying terabytes is expensive, so HDFS waits about 10.5 minutes before it declares a DataNode dead.",
-        ja: "まちがった判断が何を引き起こすかで値を変えます。リーダー選出は安くすむので、etcdは選出のタイムアウトを初期設定で1,000 msにしていて、チューニングガイドは往復時間の10倍以上にするよう書いています。何TBものデータのコピーは高くつくので、HDFSはDataNodeを死んだと判断するまで約10.5分待ちます。",
+        en: "Price what a false alarm sets off. A leader election is cheap, so etcd defaults to a 1,000 ms election timeout, and its tuning guide says that timeout should be at least 10 times the round-trip time. Copying terabytes is expensive, so by default HDFS waits 10.5 minutes before it declares a DataNode dead. That is twice its 5-minute recheck interval plus 10 heartbeat intervals of 3 seconds. \\[2 \\times 5 \\text{ min} + 10 \\times 3 \\text{ s} = 10.5 \\text{ min}\\]",
+        ja: "まちがった判断が何を引き起こすかで値を変えます。リーダー選出は安くすむので、etcdは選出のタイムアウトを初期設定で1,000 msにしていて、チューニングガイドは往復時間の10倍以上にするよう書いています。何TBものデータのコピーは高くつくので、HDFSは初期設定で、DataNodeを死んだと判断するまで10.5分待ちます。5分の再確認の間隔の2倍に、3秒のハートビートの間隔の10倍を足した長さです。\\[2 \\times 5 \\text{ 分} + 10 \\times 3 \\text{ 秒} = 10.5 \\text{ 分}\\]",
       },
       {
         en: "Let the timeout adapt. The Phi Accrual failure detector, which Akka and Cassandra use, tracks how widely recent heartbeat arrivals spread and reports a level of suspicion instead of a yes or a no. TCP sets its retransmission timeout the same way, from measured round trips.",
@@ -166,8 +166,8 @@ export const interview: Interview = [
         ja: "時計の合わない後勝ちです。あとの書き込みを受けたサーバーの時計が、2つの書き込みの間隔より大きく遅れていると、あとの書き込みの方が小さいタイムスタンプになり、エラーもなく捨てられます。クレップマンの例では、差が3 ms未満の時計でも書き込みが消えます。",
       },
       {
-        en: "NTP does not bring the clocks close enough. Over the internet it gets within about 35 ms at best, with spikes near 1 second, and a server whose NTP stops working drifts by up to 17 seconds a day at 200 ppm. A user who removes an item a second after adding it is well inside that error.",
-        ja: "NTPでは、時計を十分にそろえられません。インターネット越しでは、よくて約35 msまでしか合わず、1秒近くずれることもあります。NTPが止まったサーバーは、200 ppmなら1日に最大17秒ずれます。商品を入れた1秒後に消す利用者は、この誤差の中に十分入ります。",
+        en: "NTP does not bring the clocks close enough. Over the internet it gets within about 35 ms at best, with spikes near 1 second, and a server whose NTP stops working drifts by up to 17 seconds a day at 200 ppm. \\[200 \\times 10^{-6} \\times 86{,}400 \\text{ s} \\approx 17 \\text{ s}\\] A user who removes an item a second after adding it is well inside that error.",
+        ja: "NTPでは、時計を十分にそろえられません。インターネット越しでは、よくて約35 msまでしか合わず、1秒近くずれることもあります。NTPが止まったサーバーは、200 ppmなら1日に最大17秒ずれます。\\[200 \\times 10^{-6} \\times 86{,}400 \\text{ 秒} \\approx 17 \\text{ 秒}\\]商品を入れた1秒後に消す利用者は、この誤差の中に十分入ります。",
       },
       {
         en: "Some of these writes are truly concurrent, such as an add from a phone and a remove from a laptop at the same moment. Last write wins keeps whichever happened to get the bigger timestamp and drops the other without a word, so the design has to merge them.",

@@ -108,12 +108,12 @@ export const interview: Interview = [
         ja: "リーダーどうしの非同期のレプリケーションでは実現できません。東京とバージニアが、相手のことを知る前にどちらもaliceを受けつけてしまい、両方の利用者に「登録できました」と答えたあとで衝突がわかります。一意かどうかの確認には、すべてのリージョンが受け入れる1つの決定、つまり線形化可能性か合意が必要です（第9章）。",
       },
       {
-        en: "The load is small. 10 million sign-ups a day is about 116 a second, so one leader for the username table, or one consensus group, can take every claim. Only sign-ups and renames go through it, and profiles, posts and logins stay in the local region.",
-        ja: "負荷は小さいものです。1日1,000万件の登録は毎秒約116件なので、ユーザー名の表のリーダー1つ、あるいは合意のグループ1つで、すべての申しこみを受けられます。そこを通るのは登録と名前の変更だけで、プロフィールや投稿やログインは手元のリージョンのまま動きます。",
+        en: "The load is small. 10 million sign-ups a day is about 116 a second. \\[\\frac{10{,}000{,}000 \\text{ sign-ups}}{86{,}400 \\text{ s}} \\approx 116 \\text{/s}\\] So one leader for the username table, or one consensus group, can take every claim. Only sign-ups and renames go through it, and profiles, posts and logins stay in the local region.",
+        ja: "負荷は小さいものです。1日1,000万件の登録は毎秒約116件です。\\[\\frac{10{,}000{,}000 \\text{ 件}}{86{,}400 \\text{ 秒}} \\approx 116 \\text{ 件/秒}\\]だから、ユーザー名の表のリーダー1つ、あるいは合意のグループ1つで、すべての申しこみを受けられます。そこを通るのは登録と名前の変更だけで、プロフィールや投稿やログインは手元のリージョンのまま動きます。",
       },
       {
-        en: "Price the latency. A user in Tokyo claiming a name from a leader in Virginia waits at least one round trip, about 109 ms for light in fiber and more on real cables, which is acceptable once per sign-up. A consensus group with members in all three regions also waits for a second region on every write.",
-        ja: "レイテンシを見積もります。東京の利用者がバージニアのリーダーに名前を申しこむと、少なくとも1往復、光ファイバーの中の光でも約109 ms、実際のケーブルではもっと待ちます。登録のときに1回だけなら許せます。3つのリージョンにメンバーを置いた合意のグループでも、書き込みのたびに2つ目のリージョンを待つことになります。",
+        en: "Price the latency. A user in Tokyo claiming a name from a leader in Virginia waits at least one round trip. Light in fiber covers about 200 km a millisecond, and Virginia is about 10,900 km from Tokyo, so the round trip takes about 109 ms. Real cables take longer. \\[\\frac{2 \\times 10{,}900 \\text{ km}}{200 \\text{ km/ms}} \\approx 109 \\text{ ms}\\] That is acceptable once per sign-up. A consensus group with members in all three regions also waits for a second region on every write.",
+        ja: "レイテンシを見積もります。東京の利用者がバージニアのリーダーに名前を申しこむと、少なくとも1往復待ちます。光ファイバーの中の光は1 msに約200 km進み、東京からバージニアまでは約10,900 kmなので、往復には約109 msかかります。実際のケーブルではもっとかかります。\\[\\frac{2 \\times 10{,}900 \\text{ km}}{200 \\text{ km/ms}} \\approx 109 \\text{ ms}\\]登録のときに1回だけなら許せます。3つのリージョンにメンバーを置いた合意のグループでも、書き込みのたびに2つ目のリージョンを待つことになります。",
       },
       {
         en: "To scale it, partition by the username itself. Each name hashes to one partition, and each partition has one leader or one Raft group that decides alone, so no claim needs two partitions. Kleppmann describes this approach in chapter 12.",
@@ -137,28 +137,28 @@ export const interview: Interview = [
     diagram: quorum,
     points: [
       {
-        en: "A cluster of n voting nodes needs a majority of n ÷ 2 rounded down, plus 1, so it survives (n − 1) ÷ 2 failures, rounded down. 3 nodes survive 1, 4 nodes still survive only 1, and 5 survive 2. The etcd FAQ lists the same table.",
-        ja: "投票するノードがn台なら、過半数は「n ÷ 2の小数点以下を切り捨てて1を足した数」で、耐えられる故障は（n − 1）÷ 2の小数点以下を切り捨てた台数です。3台なら1台、4台でもやはり1台、5台なら2台です。etcdのFAQにも同じ表があります。",
+        en: "A cluster of \\(n\\) voting nodes needs a majority \\(m\\), which is half of \\(n\\) rounded down, plus 1. \\[m = \\left\\lfloor \\frac{n}{2} \\right\\rfloor + 1\\] It survives \\(n - m\\) failures, so 3 nodes survive 1, 4 nodes still survive only 1, and 5 survive 2. The etcd FAQ lists the same table. \\[\\begin{array}{c|ccc} n & 3 & 4 & 5 \\\\ \\hline m & 2 & 3 & 3 \\\\ n - m & 1 & 1 & 2 \\end{array}\\]",
+        ja: "投票するノードが \\(n\\) 台なら、過半数 \\(m\\) は、\\(n\\) の半分の小数点以下を切り捨てて1を足した台数です。\\[m = \\left\\lfloor \\frac{n}{2} \\right\\rfloor + 1\\]耐えられる故障は \\(n - m\\) 台なので、3台なら1台、4台でもやはり1台、5台なら2台です。etcdのFAQにも同じ表があります。\\[\\begin{array}{c|ccc} n & 3 & 4 & 5 \\\\ \\hline m & 2 & 3 & 3 \\\\ n - m & 1 & 1 & 2 \\end{array}\\]",
       },
       {
-        en: "Spread the nodes so no data center holds a majority. With 5 nodes, 2 in Tokyo, 2 in Osaka and 1 in Seoul, losing any one site leaves at least 3. With 4 nodes, the site that holds 2 takes the majority down with it, so the fourth node adds cost and no safety.",
-        ja: "どのデータセンターも過半数を持たないように散らします。5台を東京に2台、大阪に2台、ソウルに1台置けば、どこが止まっても3台以上が残ります。4台では、2台を置いた場所が止まると過半数も失うので、4台目は費用が増えるだけで安全は増えません。",
+        en: "Spread the nodes so no data center holds a majority. With 5 nodes, 2 in Tokyo, 2 in Osaka and 1 in Seoul, losing any one site leaves at least \\(5 - 2 = 3\\), still a majority. With 4 nodes, losing the site that holds 2 leaves \\(4 - 2 = 2\\), short of the majority of 3, so the fourth node adds cost and no safety.",
+        ja: "どのデータセンターも過半数を持たないように散らします。5台を東京に2台、大阪に2台、ソウルに1台置けば、どこが止まっても \\(5 - 2 = 3\\) 台以上が残り、過半数を保てます。4台では、2台を置いた場所が止まると \\(4 - 2 = 2\\) 台しか残らず、過半数の3台に届かないので、4台目は費用が増えるだけで安全は増えません。",
       },
       {
-        en: "Price each write. The leader waits for its own disk write and for enough followers to make a majority, so a leader in Tokyo waits for the other Tokyo node and one in Osaka. Light in fiber needs at least 4 ms for the Tokyo and Osaka round trip, plus each node's fsync, which the etcd FAQ says should stay under 10 ms at p99.",
-        ja: "書き込み1回の費用を見積もります。リーダーは自分のディスクへの書き込みと、過半数に届くだけのフォロワーの返事を待つので、リーダーが東京なら、東京のもう1台と大阪の1台を待ちます。東京と大阪の往復には、光ファイバーの中の光でも少なくとも4 msかかり、さらにノードごとのfsyncが加わります。etcdのFAQは、fsyncのp99を10 ms未満に保つよう書いています。",
+        en: "Price each write. The leader waits for its own disk write and for enough followers to make a majority, so a leader in Tokyo waits for the other Tokyo node and one in Osaka. Tokyo and Osaka are about 400 km apart, so light in fiber needs at least 4 ms for the round trip. \\[\\frac{2 \\times 400 \\text{ km}}{200 \\text{ km/ms}} = 4 \\text{ ms}\\] Each node's fsync adds to that, and the etcd FAQ says it should stay under 10 ms at p99.",
+        ja: "書き込み1回の費用を見積もります。リーダーは自分のディスクへの書き込みと、過半数に届くだけのフォロワーの返事を待つので、リーダーが東京なら、東京のもう1台と大阪の1台を待ちます。東京と大阪は約400 km離れているので、往復には光ファイバーの中の光でも少なくとも4 msかかります。\\[\\frac{2 \\times 400 \\text{ km}}{200 \\text{ km/ms}} = 4 \\text{ ms}\\]さらにノードごとのfsyncが加わります。etcdのFAQは、fsyncのp99を10 ms未満に保つよう書いています。",
       },
       {
-        en: "Say what happens after a site fails. If Tokyo goes down, the remaining 3 elect a new leader, and writes then wait for an Osaka and Seoul round trip, at least 8 ms. With only 2 data centers, one of them always holds at least half the nodes, and losing it stops writes, which is why a third site matters even if it is small.",
-        ja: "1か所が止まったあとのことも言います。東京が止まると、残りの3台が新しいリーダーを選び、書き込みは大阪とソウルの往復、少なくとも8 msを待つようになります。データセンターが2つしかなければ、どちらか一方が必ず半分以上のノードを持つので、そこが止まると書き込みも止まります。だから、小さくても3つ目の場所が大事です。",
+        en: "Say what happens after a site fails. If Tokyo goes down, the remaining 3 elect a new leader. Writes then wait for a round trip between Osaka and Seoul, about 830 km apart, which takes at least 8 ms. \\[\\frac{2 \\times 830 \\text{ km}}{200 \\text{ km/ms}} \\approx 8 \\text{ ms}\\] With only 2 data centers, one of them always holds at least half the nodes, and losing it stops writes, which is why a third site matters even if it is small.",
+        ja: "1か所が止まったあとのことも言います。東京が止まると、残りの3台が新しいリーダーを選びます。書き込みはそこから、約830 km離れた大阪とソウルの往復を待つようになり、少なくとも8 msかかります。\\[\\frac{2 \\times 830 \\text{ km}}{200 \\text{ km/ms}} \\approx 8 \\text{ ms}\\]データセンターが2つしかなければ、どちらか一方が必ず半分以上のノードを持つので、そこが止まると書き込みも止まります。だから、小さくても3つ目の場所が大事です。",
       },
       {
         en: "Do not add voting nodes for read capacity. Each extra voter makes the leader send to more nodes and can put a farther node in the majority, and the etcd FAQ advises no more than 7. Add members that do not vote, such as ZooKeeper observers, to serve reads.",
         ja: "読み取りの処理能力のために投票するノードを増やしてはいけません。投票するノードが増えるたびに、リーダーが送る相手が増え、遠いノードが過半数に入ることもあります。etcdのFAQも7台までにするようすすめています。読み取りには、ZooKeeperのオブザーバーのような、投票しないメンバーを足します。",
       },
       {
-        en: "Match the timeouts to the links. etcd's tuning guide asks for an election timeout of at least 10 times the round trip. A cluster over 8 ms links can keep the 1,000 ms default, while one across continents needs a longer timeout and takes longer to replace a dead leader.",
-        ja: "タイムアウトを回線に合わせます。etcdのチューニングガイドは、選出のタイムアウトを往復時間の10倍以上にするよう求めています。8 msの回線にまたがるクラスタなら初期設定の1,000 msのままでよく、大陸をまたぐクラスタではもっと長いタイムアウトが要り、そのぶん、死んだリーダーの代わりを選ぶのも遅くなります。",
+        en: "Match the timeouts to the links. etcd's tuning guide asks for an election timeout of at least 10 times the round trip. A cluster over 8 ms links needs at least \\(10 \\times 8 \\text{ ms} = 80 \\text{ ms}\\), so it can keep the 1,000 ms default, while one across continents needs a longer timeout and takes longer to replace a dead leader.",
+        ja: "タイムアウトを回線に合わせます。etcdのチューニングガイドは、選出のタイムアウトを往復時間の10倍以上にするよう求めています。8 msの回線にまたがるクラスタなら、必要なのは \\(10 \\times 8 \\text{ ms} = 80 \\text{ ms}\\) 以上なので、初期設定の1,000 msのままでよく、大陸をまたぐクラスタではもっと長いタイムアウトが要り、そのぶん、死んだリーダーの代わりを選ぶのも遅くなります。",
       },
     ],
   },
