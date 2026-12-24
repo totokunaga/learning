@@ -15,7 +15,7 @@ const protobuf: Diagram = {
   ],
   edges: [
     { from: "outside", to: "edge", label: { en: "JSON", ja: "JSON" } },
-    { from: "edge", to: "busy", label: { en: "Protocol Buffers", ja: "Protocol Buffersで" } },
+    { from: "edge", to: "busy", label: { en: "Protocol Buffers", ja: "Protocol Buffers" } },
     { from: "edge", to: "rest", label: { en: "JSON", ja: "JSON" } },
   ],
 };

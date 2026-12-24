@@ -29,8 +29,8 @@ const split: Diagram = {
     ja: "最初の手順はデータベースごとに違い、そのあとは同じように、両方の形を読むコードへローリングアップグレードします。古い行は、数千行ずつ埋めるか、読むときにフルネームから埋めます。",
   },
   nodes: [
-    { id: "pg", at: [0, 0], kind: "store", label: { en: "PostgreSQL", ja: "PostgreSQLでは" }, detail: { en: "ALTER TABLE, 2 nullable columns", ja: "ALTER TABLEで列を2つ足す" } },
-    { id: "mongo", at: [0, 1], kind: "store", label: { en: "MongoDB", ja: "MongoDBでは" }, detail: { en: "schema checked on read", ja: "スキーマは読むときに確かめる" } },
+    { id: "pg", at: [0, 0], kind: "store", label: { en: "PostgreSQL", ja: "PostgreSQL" }, detail: { en: "ALTER TABLE, 2 nullable columns", ja: "ALTER TABLEで列を2つ足す" } },
+    { id: "mongo", at: [0, 1], kind: "store", label: { en: "MongoDB", ja: "MongoDB" }, detail: { en: "schema checked on read", ja: "スキーマは読むときに確かめる" } },
     { id: "code", at: [1, 0], kind: "service", label: { en: "Rolling upgrade", ja: "ローリング アップグレード" }, detail: { en: "code that reads both shapes", ja: "両方の形を読むコード" } },
     { id: "backfill", at: [2, 0], kind: "service", label: { en: "Backfill", ja: "既存の行を埋める" }, detail: { en: "a few thousand rows at a time", ja: "数千行ずつ" } },
     { id: "fill", at: [2, 1], kind: "service", label: { en: "Fill on read", ja: "読むときに埋める" }, detail: { en: "from the full name", ja: "フルネームから" } },
