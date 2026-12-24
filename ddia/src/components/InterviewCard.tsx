@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import type { Interview, InterviewQuestion } from "../courses/types";
 import { T, useT } from "../i18n";
+import { DiagramView } from "./diagram/DiagramView";
 
 /** Drafts survive leaving the page, so a student can come back to an answer. */
 function useDraft(key: string) {
@@ -49,6 +50,7 @@ function Question({ q, n, draftKey }: { q: InterviewQuestion; n: number; draftKe
             <p className="interview-answer-label">
               <T en="A strong answer covers" ja="よい答えに含まれる点" />
             </p>
+            {q.diagram && <DiagramView diagram={q.diagram} />}
             <ul>
               {q.points.map((p, i) => (
                 <li key={i}>{t(p)}</li>

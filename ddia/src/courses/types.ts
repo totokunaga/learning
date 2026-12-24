@@ -1,10 +1,12 @@
 import type { ComponentType } from "react";
+import type { Diagram } from "../components/diagram/types";
 import type { Bi } from "../i18n";
 
-/** An open interview question. `points` are what a strong answer covers, shown only when the student asks. */
+/** An open interview question. `points` are what a strong answer covers, and `diagram` is what it would draw. Both stay hidden until the student asks. */
 export type InterviewQuestion = {
   question: Bi;
   points: readonly [Bi, ...Bi[]];
+  diagram?: Diagram;
 };
 
 /** At least three questions per lesson. */

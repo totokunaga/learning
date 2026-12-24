@@ -83,7 +83,8 @@ function lint(file: string): Problem[] {
 }
 
 const files = [...new Glob("src/**/*.{ts,tsx}").scanSync({ cwd: ROOT, absolute: true })].filter(
-  (f) => !f.endsWith(".test.ts") && !f.endsWith("/i18n.tsx"),
+  /** `*.check.ts` holds checks that only tests run, and their messages are for authors, not students. */
+  (f) => !f.endsWith(".test.ts") && !f.endsWith(".check.ts") && !f.endsWith("/i18n.tsx"),
 );
 const problems = files.sort().flatMap(lint);
 for (const p of problems) console.log(`${p.file}:${p.line}  ${p.rule.padEnd(18)} ${p.text}`);

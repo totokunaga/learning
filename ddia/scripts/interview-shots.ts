@@ -28,13 +28,16 @@ for (const id of ids)
       const overflow = await page.evaluate(
         () =>
           document.documentElement.scrollWidth > window.innerWidth ||
-          [...document.querySelectorAll(".interview-answer, .interview-answer li, .interview-q")].some((el) => el.scrollWidth > el.clientWidth + 1),
+          [...document.querySelectorAll(".interview-answer, .interview-answer li, .interview-q")].some((el) => el.scrollWidth > el.clientWidth + 1) ||
+          [...document.querySelectorAll<SVGTextElement>(".idg text[data-max]")].some((el) => el.getBBox().width > Number(el.dataset.max) + 1) ||
+          [...document.querySelectorAll(".idg")].some((fig) => fig.querySelector("svg")!.getBoundingClientRect().width > fig.clientWidth + 1),
       );
       const name = `${id.replace("/", "_")}-interview-${lang}-${width}.png`;
       await card.screenshot({ path: out + name });
+      const diagrams = await card.locator(".idg").count();
       const ok = n >= 3 && hiddenBefore === 0 && shown === n && !overflow && errors.length === 0;
       if (!ok) bad++;
-      console.log(`${ok ? "ok  " : "FAIL"} ${name} questions=${n} hiddenBefore=${hiddenBefore === 0} opened=${shown} overflow=${overflow} errors=${errors.join(" | ")}`);
+      console.log(`${ok ? "ok  " : "FAIL"} ${name} questions=${n} diagrams=${diagrams} hiddenBefore=${hiddenBefore === 0} opened=${shown} overflow=${overflow} errors=${errors.join(" | ")}`);
       await page.close();
     }
 await browser.close();

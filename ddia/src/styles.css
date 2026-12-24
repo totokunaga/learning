@@ -125,6 +125,27 @@ article h2 { margin-top: 2em; }
 .interview-answer-label { margin: 4px 0 6px; font-weight: 700; color: var(--good); }
 .interview-answer ul { margin: 0 0 4px; padding-left: 20px; display: grid; gap: 6px; }
 
+.idg { margin: 6px 0 12px; max-width: 100%; }
+.idg svg { display: block; max-width: 100%; height: auto; font-family: var(--font); }
+.idg figcaption { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+.idg text { fill: var(--text); }
+.idg text.idg-muted { fill: var(--muted); }
+.idg-box rect { stroke-width: 1.5; }
+.idg-client rect { fill: var(--panel-2); stroke: var(--muted); }
+.idg-service rect { fill: color-mix(in srgb, var(--accent) 14%, var(--panel)); stroke: var(--accent); }
+.idg-store rect { fill: color-mix(in srgb, var(--good) 14%, var(--panel)); stroke: var(--good); }
+.idg-queue rect { fill: color-mix(in srgb, var(--warn) 14%, var(--panel)); stroke: var(--warn); }
+.idg-cache rect { fill: color-mix(in srgb, var(--accent-2) 14%, var(--panel)); stroke: var(--accent-2); }
+.idg-actor rect { fill: var(--panel-2); stroke: var(--line); }
+.idg-note rect { fill: var(--panel-2); stroke: var(--line); }
+.idg-note-bad rect { fill: color-mix(in srgb, var(--bad) 14%, var(--panel)); stroke: var(--bad); }
+.idg-note-good rect { fill: color-mix(in srgb, var(--good) 14%, var(--panel)); stroke: var(--good); }
+.idg-label rect { fill: var(--panel); stroke: none; }
+.idg-edge line { stroke: var(--muted); stroke-width: 1.5; }
+.idg-head { fill: var(--muted); }
+.idg-life line { stroke: var(--line); stroke-width: 1; }
+.idg-lost { stroke: var(--bad); stroke-width: 2; }
+
 .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
