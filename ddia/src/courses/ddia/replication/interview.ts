@@ -1,4 +1,95 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const payments: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Each commit waits until either of two synchronous followers has it on disk, so one stalled follower does not block writes. The second region copies asynchronously, and etcd holds the leader lock.",
+    ja: "どのコミットも、2台の同期のフォロワーのどちらかがディスクに保存するまで待つので、1台が止まっても書き込みは止まりません。別のリージョンへは非同期でコピーし、リーダーのロックはetcdが持ちます。",
+  },
+  nodes: [
+    { id: "app", at: [0, 1], kind: "client", label: { en: "Payments service", ja: "決済サービス" } },
+    { id: "lock", at: [1, 0], kind: "service", label: { en: "Leader lock", ja: "リーダーのロック" }, detail: { en: "in etcd", ja: "etcdに置く" } },
+    { id: "leader", at: [1, 1], kind: "store", label: { en: "Leader", ja: "リーダー" }, detail: { en: "waits for either follower", ja: "どちらかのフォロワーを待つ" } },
+    { id: "s1", at: [2, 0], kind: "store", label: { en: "Follower s1", ja: "フォロワーs1" }, detail: { en: "synchronous", ja: "同期" } },
+    { id: "s2", at: [2, 1], kind: "store", label: { en: "Follower s2", ja: "フォロワーs2" }, detail: { en: "synchronous", ja: "同期" } },
+    { id: "region", at: [2, 2], kind: "store", label: { en: "Second region", ja: "別のリージョン" }, detail: { en: "asynchronous", ja: "非同期" } },
+  ],
+  edges: [
+    { from: "app", to: "leader", label: { en: "commit", ja: "コミット" } },
+    { from: "leader", to: "lock", dashed: true },
+    { from: "leader", to: "s1" },
+    { from: "leader", to: "s2" },
+    { from: "leader", to: "region", dashed: true },
+  ],
+};
+
+const readYourWrites: Diagram = {
+  kind: "sequence",
+  caption: {
+    en: "After a write, the server keeps the leader's log position for that user. The next read skips Follower A, which has not replayed that far, and goes to Follower B.",
+    ja: "書き込みのあと、サーバーはその利用者について、リーダーのログの位置を覚えます。次の読み取りは、まだそこまで反映していないフォロワーAを避け、フォロワーBに送ります。",
+  },
+  actors: [
+    { en: "App server", ja: "アプリ サーバー" },
+    { en: "Leader", ja: "リーダー" },
+    { en: "Follower A", ja: "フォロワーA" },
+    { en: "Follower B", ja: "フォロワーB" },
+  ],
+  steps: [
+    { kind: "msg", from: 0, to: 1, label: { en: "save profile", ja: "プロフィールを保存" } },
+    { kind: "msg", from: 1, to: 0, dashed: true, label: { en: "log position", ja: "ログの位置" } },
+    { kind: "note", on: 0, label: { en: "kept on the server", ja: "サーバーに保存" } },
+    { kind: "note", on: 2, tone: "bad", label: { en: "behind that position", ja: "その位置より遅れている" } },
+    { kind: "msg", from: 0, to: 3, label: { en: "read profile", ja: "プロフィールを読む" } },
+    { kind: "msg", from: 3, to: 0, dashed: true, label: { en: "edited profile", ja: "編集後のプロフィール" } },
+  ],
+};
+
+const quorum: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "With n = 3, a QUORUM write waits for 2 replicas and a QUORUM read asks 2, so the two sets always share at least one replica. Here replica 2 gives the reader the new value.",
+    ja: "n = 3のとき、QUORUMの書き込みは2台を待ち、QUORUMの読み取りは2台に聞くので、2つの組は必ず1台以上で重なります。この図では、レプリカ2が新しい値を読む側に返します。",
+  },
+  nodes: [
+    { id: "writer", at: [0, 1], kind: "client", label: { en: "Writer", ja: "書き込む側" }, detail: { en: "w = 2", ja: "w = 2" } },
+    { id: "r1", at: [1, 0], kind: "store", label: { en: "Replica 1", ja: "レプリカ1" }, detail: { en: "new value", ja: "新しい値" } },
+    { id: "r2", at: [1, 1], kind: "store", label: { en: "Replica 2", ja: "レプリカ2" }, detail: { en: "new value", ja: "新しい値" } },
+    { id: "r3", at: [1, 2], kind: "store", label: { en: "Replica 3", ja: "レプリカ3" }, detail: { en: "old value", ja: "古い値" } },
+    { id: "reader", at: [2, 1], kind: "client", label: { en: "Reader", ja: "読む側" }, detail: { en: "r = 2", ja: "r = 2" } },
+  ],
+  edges: [
+    { from: "writer", to: "r1" },
+    { from: "writer", to: "r2", label: { en: "write", ja: "書き込み" } },
+    { from: "reader", to: "r2", label: { en: "read", ja: "読み取り" } },
+    { from: "reader", to: "r3" },
+  ],
+};
+
+const failover: Diagram = {
+  kind: "sequence",
+  caption: {
+    en: "The promoted follower never saw the old leader's last 30 seconds of inserts, so it hands out id 101 a second time. Reading the cache for 101 then returns the first user's private data.",
+    ja: "昇格したフォロワーは、古いリーダーの最後の30秒分の挿入を受け取っていないので、id 101をもう一度出します。そのあとキャッシュで101を読むと、前の利用者の非公開のデータが返ります。",
+  },
+  actors: [
+    { en: "App", ja: "アプリ" },
+    { en: "Old leader", ja: "古いリーダー" },
+    { en: "Follower", ja: "フォロワー" },
+    { en: "Cache", ja: "キャッシュ" },
+  ],
+  steps: [
+    { kind: "msg", from: 0, to: 1, label: { en: "insert, gets id 101", ja: "挿入してid 101を得る" } },
+    { kind: "msg", from: 0, to: 3, label: { en: "store data under 101", ja: "101でデータを保存" } },
+    { kind: "note", on: 1, tone: "bad", label: { en: "dies", ja: "停止する" } },
+    { kind: "note", on: 2, label: { en: "promoted 30 seconds behind", ja: "30秒遅れのまま昇格" } },
+    { kind: "msg", from: 0, to: 2, label: { en: "insert another user's row", ja: "別の利用者の行を挿入" } },
+    { kind: "msg", from: 2, to: 0, dashed: true, label: { en: "id 101 again", ja: "またid 101" } },
+    { kind: "msg", from: 0, to: 3, label: { en: "read data for 101", ja: "101のデータを読む" } },
+    { kind: "msg", from: 3, to: 0, dashed: true, label: { en: "the first user's private data", ja: "前の利用者の非公開のデータ" } },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +97,7 @@ export const interview: Interview = [
       en: "A payments service writes about 3,000 payments a second to PostgreSQL in one data center. It must never lose a confirmed payment when a node dies, and the p99 budget for a write is 20 ms. Design the replication.",
       ja: "決済サービスが、1つのデータセンターにあるPostgreSQLに、毎秒約3,000件の決済を書き込んでいます。ノードが壊れても完了済みの決済を失ってはならず、書き込みのp99は20 ms以内に収める必要があります。レプリケーションを設計してください。",
     },
+    diagram: payments,
     points: [
       {
         en: "Asynchronous replication fails the requirement. If the leader dies with 1 second of replication lag, about 3,000 confirmed payments exist only on its disk, and failover throws them away.",
@@ -38,6 +130,7 @@ export const interview: Interview = [
       en: "A social app sends writes to one leader and reads to 10 asynchronous followers. Users complain that a profile they just edited shows the old version, and that new comments appear, vanish and reappear as they refresh. Fix both without sending every read to the leader.",
       ja: "あるSNSは、書き込みを1台のリーダーに、読み取りを10台の非同期のフォロワーに送っています。利用者から、編集したばかりのプロフィールが古いまま表示される、再読み込みするたびに新しいコメントが出たり消えたりする、という苦情が来ています。すべての読み取りをリーダーに送らずに、両方を直してください。",
     },
+    diagram: readYourWrites,
     points: [
       {
         en: "Name the two bugs. The stale profile breaks read-after-write consistency. The flickering comments break monotonic reads, because two refreshes reach followers with different lag.",
@@ -70,6 +163,7 @@ export const interview: Interview = [
       en: "A Cassandra cluster keeps n = 3 replicas in one data center, and the team reads and writes at consistency level ONE for speed. Users sometimes see stale values. Someone proposes QUORUM for both. What does that buy, what does it cost, and what can still go wrong?",
       ja: "あるCassandraのクラスタは、1つのデータセンターでn = 3のレプリカを持ち、チームは速さのために、読み書きとも整合性レベルONEを使っています。利用者はときどき古い値を目にします。読み書きの両方をQUORUMにしようという提案が出ました。それで何が得られ、何を払い、それでも何がうまくいかない可能性がありますか？",
     },
+    diagram: quorum,
     points: [
       {
         en: "With n = 3, QUORUM means 2. Since w + r = 4 is greater than 3, every read overlaps every write in at least one replica, and each request still succeeds with one replica down.",
@@ -102,6 +196,7 @@ export const interview: Interview = [
       en: "Your automatic failover promoted a MySQL follower that was 30 seconds behind the dead leader. Afterward, a few users can see other users' private data. How did the failover cause this, and what safeguards would you add?",
       ja: "自動フェイルオーバーが、停止したリーダーから30秒遅れていたMySQLのフォロワーを昇格させました。そのあと、何人かの利用者に、ほかの利用者の非公開のデータが見えるようになりました。フェイルオーバーがどうしてこれを起こしたのか、どんな安全策を足すかを説明してください。",
     },
+    diagram: failover,
     points: [
       {
         en: "The follower had not seen the last 30 seconds of inserts, so its auto-increment counter was behind, and it gave new rows ids the old leader had already used. A cache or another database that stored data under those ids now points at the wrong rows. GitHub hit this in September 2012, as chapter 5 describes.",

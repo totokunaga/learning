@@ -1,4 +1,88 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const protobuf: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "JSON stays at the public edge, and calls between internal services move to Protocol Buffers one pair at a time, busiest first. A server that has moved still accepts both formats by content type.",
+    ja: "外向きの窓口ではJSONを使いつづけ、社内のサービスのあいだの呼び出しは、いちばん忙しいものから1組ずつProtocol Buffersに移します。移ったサーバーも、Content-Typeを見て両方の形式を受けつけます。",
+  },
+  nodes: [
+    { id: "outside", at: [0, 1], kind: "client", label: { en: "Browsers, partners", ja: "ブラウザ、取引先" } },
+    { id: "edge", at: [1, 1], kind: "service", label: { en: "Public edge", ja: "外向きの窓口" } },
+    { id: "busy", at: [2, 0], kind: "service", label: { en: "Busiest service", ja: "いちばん忙しいサービス" }, detail: { en: "moved first", ja: "先に移す" } },
+    { id: "rest", at: [2, 2], kind: "service", label: { en: "Other services", ja: "ほかのサービス" }, detail: { en: "JSON for now", ja: "当面はJSON" } },
+  ],
+  edges: [
+    { from: "outside", to: "edge", label: { en: "JSON", ja: "JSON" } },
+    { from: "edge", to: "busy", label: { en: "Protocol Buffers", ja: "Protocol Buffersで" } },
+    { from: "edge", to: "rest", label: { en: "JSON", ja: "JSON" } },
+  ],
+};
+
+const writeBack: Diagram = {
+  kind: "sequence",
+  caption: {
+    en: "An old server reads a record that new code wrote, skips the unknown photoURL, and writes the whole object back. No step fails, so nothing logs an error.",
+    ja: "古いサーバーが、新しいコードの書いたレコードを読み、知らないphotoURLを読み飛ばして、オブジェクトをまるごと書き戻します。どの手順も失敗しないので、エラーは記録されません。",
+  },
+  actors: [
+    { en: "New server", ja: "新しいサーバー" },
+    { en: "Database", ja: "データベース" },
+    { en: "Old server", ja: "古いサーバー" },
+  ],
+  steps: [
+    { kind: "msg", from: 0, to: 1, label: { en: "save photoURL", ja: "photoURLを保存" } },
+    { kind: "msg", from: 2, to: 1, label: { en: "read the user", ja: "利用者を読む" } },
+    { kind: "msg", from: 1, to: 2, dashed: true, label: { en: "record with photoURL", ja: "photoURLつきのレコード" } },
+    { kind: "note", on: 2, label: { en: "decodes it and skips photoURL", ja: "デコードでphotoURLを読み飛ばす" } },
+    { kind: "msg", from: 2, to: 1, label: { en: "write the whole object back", ja: "オブジェクトをまるごと書き戻す" } },
+    { kind: "note", on: 1, tone: "bad", label: { en: "photoURL is gone", ja: "photoURLが消える" } },
+  ],
+};
+
+const avro: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The producer writes amount and the new totalCents side by side, and every event carries the id of its schema. A reader such as the data lake fetches that writer's schema from the registry.",
+    ja: "プロデューサは、amountと新しいtotalCentsを並べて書き、どのイベントも自分のスキーマのidを持ちます。データレイクのような読み手は、その書き手のスキーマをレジストリから取り寄せます。",
+  },
+  nodes: [
+    { id: "reg", at: [1, 0], kind: "service", label: { en: "Schema registry", ja: "スキーマ レジストリ" }, detail: { en: "FULL_TRANSITIVE", ja: "FULL_TRANSITIVE" } },
+    { id: "prod", at: [0, 1], kind: "service", label: { en: "Producer", ja: "プロデューサ" }, detail: { en: "writes amount and totalCents", ja: "amountとtotalCentsを書く" } },
+    { id: "topic", at: [1, 1], kind: "queue", label: { en: "Order events", ja: "注文のイベント" }, detail: { en: "schema id in each", ja: "それぞれにスキーマid" } },
+    { id: "lake", at: [2, 0], kind: "store", label: { en: "Data lake", ja: "データレイク" }, detail: { en: "5 years of events", ja: "5年分のイベント" } },
+    { id: "teams", at: [2, 1], kind: "client", label: { en: "40 consumer teams", ja: "40のチーム" }, detail: { en: "upgrade on their own", ja: "それぞれの都合で更新" } },
+  ],
+  edges: [
+    { from: "prod", to: "reg", label: { en: "register", ja: "登録" } },
+    { from: "prod", to: "topic", label: { en: "events", ja: "イベント" } },
+    { from: "topic", to: "lake" },
+    { from: "topic", to: "teams" },
+    { from: "lake", to: "reg", label: { en: "writer's schema", ja: "書き手のスキーマ" } },
+  ],
+};
+
+const versions: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "One current implementation builds every response. For a client pinned to an old version, change modules each undo one change, in order, until the response matches that version.",
+    ja: "どのレスポンスも、今の実装1つが作ります。古い版に固定されたクライアントには、変更モジュールが1つずつ変更を戻し、その版の形になるまで順にさかのぼります。",
+  },
+  nodes: [
+    { id: "impl", at: [0, 1], kind: "service", label: { en: "Current code", ja: "今の実装" }, detail: { en: "latest response shape", ja: "最新の形で返す" } },
+    { id: "m1", at: [1, 0], kind: "service", label: { en: "Change module", ja: "変更モジュール" }, detail: { en: "undoes the newest change", ja: "最新の変更を戻す" } },
+    { id: "m2", at: [2, 0], kind: "service", label: { en: "Change module", ja: "変更モジュール" }, detail: { en: "undoes the one before", ja: "その前の変更を戻す" } },
+    { id: "old", at: [3, 0], kind: "client", label: { en: "Old app", ja: "古いアプリ" }, detail: { en: "pinned to an old version", ja: "古い版に固定" } },
+    { id: "new", at: [3, 1], kind: "client", label: { en: "Current app", ja: "最新のアプリ" }, detail: { en: "latest version", ja: "最新の版" } },
+  ],
+  edges: [
+    { from: "impl", to: "m1" },
+    { from: "m1", to: "m2" },
+    { from: "m2", to: "old", label: { en: "old shape", ja: "古い形" } },
+    { from: "impl", to: "new", label: { en: "as is", ja: "そのまま" } },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +90,7 @@ export const interview: Interview = [
       en: "Your 300 internal services talk JSON over HTTP, about 1 million calls a second with 2 KB bodies. A colleague proposes moving to Protocol Buffers. Make the case for or against, and say how you would roll it out.",
       ja: "社内の300個のサービスが、HTTPの上でJSONを使って通信しています。呼び出しは毎秒約100万回で、本文は2 KBです。同僚がProtocol Buffersへの移行を提案しました。賛成か反対かを理由とともに述べ、進めるならどう展開するかも説明してください。",
     },
+    diagram: protobuf,
     points: [
       {
         en: "Start with what costs money. 1 million calls of 2 KB is 2 GB a second on the network, plus the CPU to parse it. In the book's example, field names and punctuation take 47 of the 81 JSON bytes, and Protocol Buffers needs 33. Measure your own bodies, because long string values shrink less.",
@@ -38,6 +123,7 @@ export const interview: Interview = [
       en: "Your team adds an optional photoURL field to user records in a shared database and rolls out the new code server by server. During the rollout, some users report that a photo they just set disappears a few minutes later. Nothing logs an error. What happened, and how do you prevent it?",
       ja: "あなたのチームは、共有のデータベースにある利用者のレコードに任意のフィールドphotoURLを足し、新しいコードを1台ずつ入れかえています。その途中で、設定したばかりの写真が数分後に消える、という報告が何人かの利用者から届きました。エラーはどこにも記録されていません。何が起きたのですか？どうすれば防げますか？",
     },
+    diagram: writeBack,
     points: [
       {
         en: "An old server read a record that new code wrote and decoded it into its own user object. It changed another field, such as the last login time, and wrote the whole object back. Its object has no photoURL, so the field vanished. Chapter 4 describes this case.",
@@ -66,6 +152,7 @@ export const interview: Interview = [
       en: "Order events go to Kafka in Avro, with a schema registry. 40 teams consume them, and a data lake keeps every event for 5 years. You need to rename amount to totalCents and change it from a float to an integer number of cents. How do you make this change?",
       ja: "注文のイベントをAvroでエンコードし、スキーマレジストリを使ってKafkaに送っています。40のチームがそれを読み、データレイクはすべてのイベントを5年間保存します。amountというフィールドの名前をtotalCentsに変え、型も浮動小数点数から、セント単位の整数に変える必要があります。どう変更しますか？",
     },
+    diagram: avro,
     points: [
       {
         en: "Do not change the field in place. Avro promotes an int to a long, float or double, but never a float to an int, so a reader with the new type fails on every old event. Add a new long field, totalCents, with a default, and keep writing amount beside it for a while.",
@@ -98,6 +185,7 @@ export const interview: Interview = [
       en: "Your public API serves mobile apps, and old app versions stay installed for years. You need to change the shape of a response that every version reads. How do you evolve the API without breaking old clients?",
       ja: "あなたの公開APIはモバイルアプリに使われていて、古い版のアプリが何年も使われつづけます。すべての版が読むレスポンスの形を変える必要があります。古いクライアントを壊さずに、APIをどう進化させますか？",
     },
+    diagram: versions,
     points: [
       {
         en: "Servers upgrade first and clients later, some of them never. So requests need backward compatibility, because new servers must accept what old clients send. Responses need forward compatibility, because old clients must cope with fields they have never seen. Chapter 4 makes this point about RPC.",

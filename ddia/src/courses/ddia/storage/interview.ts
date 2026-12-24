@@ -1,4 +1,89 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const metrics: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Writes collect in the memtable and flush to SSTables keyed by device id and time, so a dashboard read is one range scan. Each day is its own column family and is dropped whole after 30 days.",
+    ja: "書き込みはmemtableにたまり、機器idと時刻をキーにしたSSTableに書き出されるので、ダッシュボードの読み取りは1回の範囲スキャンで済みます。1日分ずつ別のカラムファミリーにし、30日たったらまるごと捨てます。",
+  },
+  nodes: [
+    { id: "devices", at: [0, 0], kind: "client", label: { en: "Devices", ja: "機器" }, detail: { en: "50,000 writes a second", ja: "毎秒50,000件" } },
+    { id: "mem", at: [1, 0], kind: "cache", label: { en: "Memtable", ja: "memtable" }, detail: { en: "sorted in memory", ja: "メモリの中で並べる" } },
+    { id: "ss", at: [2, 0], kind: "store", label: { en: "SSTables", ja: "SSTable" }, detail: { en: "keyed by device id, time", ja: "キーは機器idと時刻" } },
+    { id: "dash", at: [3, 0], kind: "client", label: { en: "Dashboard", ja: "ダッシュボード" }, detail: { en: "last hour of a device", ja: "1台の直近1時間" } },
+    { id: "comp", at: [2, 1], kind: "service", label: { en: "Compaction", ja: "コンパクション" }, detail: { en: "bandwidth capped", ja: "帯域に上限あり" } },
+    { id: "expire", at: [3, 1], kind: "service", label: { en: "Expiry", ja: "古いデータの削除" }, detail: { en: "drops a whole day at 30 days", ja: "30日たった1日分を捨てる" } },
+  ],
+  edges: [
+    { from: "devices", to: "mem", label: { en: "write", ja: "書き込み" } },
+    { from: "mem", to: "ss", label: { en: "flush", ja: "書き出し" } },
+    { from: "dash", to: "ss", label: { en: "range scan", ja: "範囲スキャン" } },
+    { from: "comp", to: "ss", both: true },
+    { from: "expire", to: "ss", dashed: true },
+  ],
+};
+
+const queue: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "A worker's read starts at the front of the partition and scans a week of tombstones before it reaches the oldest live job. By default, compaction keeps each tombstone for 10 days.",
+    ja: "ワーカーの読み取りはパーティションの先頭から始まり、1週間分のトゥームストーンを読んでから、いちばん古い生きたジョブに着きます。コンパクションは初期設定で、トゥームストーンを10日間残します。",
+  },
+  nodes: [
+    { id: "worker", at: [0, 0], kind: "client", label: { en: "Worker", ja: "ワーカー" }, detail: { en: "reads the oldest job", ja: "いちばん古いジョブを読む" } },
+    { id: "dead", at: [1, 0], kind: "store", label: { en: "Tombstones", ja: "トゥームストーン" }, detail: { en: "a week of deletes", ja: "1週間分の削除" } },
+    { id: "live", at: [2, 0], kind: "store", label: { en: "Live jobs", ja: "生きたジョブ" }, detail: { en: "1,000 at most", ja: "多くて1,000件" } },
+    { id: "comp", at: [1, 1], kind: "service", label: { en: "Compaction", ja: "コンパクション" }, detail: { en: "keeps them 10 days", ja: "10日間は残す" } },
+  ],
+  edges: [
+    { from: "worker", to: "dead", label: { en: "scans first", ja: "先に読む" } },
+    { from: "dead", to: "live", label: { en: "then", ja: "そのあと" } },
+    { from: "comp", to: "dead", dashed: true },
+  ],
+};
+
+const btree: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The four levels of the index at 1 billion rows. The whole index, about 20 GB, fits in memory, so a lookup reads the disk once, for the table page.",
+    ja: "10億行のときのインデックスの4段です。インデックス全体の約20 GBがメモリに収まるので、検索でディスクを読むのは、表のページを読む1回だけです。",
+  },
+  nodes: [
+    { id: "root", at: [0, 0], kind: "cache", label: { en: "Root", ja: "根" }, detail: { en: "1 page", ja: "1ページ" } },
+    { id: "l2", at: [1, 0], kind: "cache", label: { en: "Level 2", ja: "2段目" }, detail: { en: "16 pages", ja: "16ページ" } },
+    { id: "l3", at: [2, 0], kind: "cache", label: { en: "Level 3", ja: "3段目" }, detail: { en: "6,250 pages", ja: "6,250ページ" } },
+    { id: "leaves", at: [3, 0], kind: "cache", label: { en: "Leaves", ja: "葉" }, detail: { en: "2.5 million pages, 20 GB", ja: "250万ページ、20 GB" } },
+    { id: "table", at: [3, 1], kind: "store", label: { en: "Table", ja: "表" }, detail: { en: "500 GB on the SSD", ja: "SSDに500 GB" } },
+  ],
+  edges: [
+    { from: "root", to: "l2" },
+    { from: "l2", to: "l3" },
+    { from: "l3", to: "leaves" },
+    { from: "leaves", to: "table" },
+  ],
+};
+
+const warehouse: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Checkout keeps the orders database to itself. A stream of its change log keeps a column-oriented data warehouse minutes behind, and the report reads only its 5 columns there.",
+    ja: "注文データベースは購入手続きだけが使います。変更のログを流しつづけて、列指向のデータウェアハウスを数分遅れで追いつかせ、レポートはそこで5列だけを読みます。",
+  },
+  nodes: [
+    { id: "checkout", at: [0, 0], kind: "client", label: { en: "Checkout", ja: "購入手続き" } },
+    { id: "orders", at: [1, 0], kind: "store", label: { en: "Orders database", ja: "注文データベース" }, detail: { en: "OLTP, rows", ja: "OLTP、行ごと" } },
+    { id: "stream", at: [2, 0], kind: "queue", label: { en: "Change log stream", ja: "変更のログ" }, detail: { en: "minutes behind", ja: "数分遅れ" } },
+    { id: "dw", at: [3, 0], kind: "store", label: { en: "Data warehouse", ja: "データウェアハウス" }, detail: { en: "column-oriented", ja: "列指向ストレージ" } },
+    { id: "report", at: [3, 1], kind: "client", label: { en: "Revenue report", ja: "売上レポート" }, detail: { en: "reads 5 columns", ja: "5列だけ読む" } },
+  ],
+  edges: [
+    { from: "checkout", to: "orders", label: { en: "by key", ja: "キーで読み書き" } },
+    { from: "orders", to: "stream" },
+    { from: "stream", to: "dw", label: { en: "bulk load", ja: "まとめて読み込む" } },
+    { from: "report", to: "dw" },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +91,7 @@ export const interview: Interview = [
       en: "Design storage for a metrics service. Each storage node takes 50,000 writes a second of 100-byte readings from devices. Dashboards read the last hour of one device, and readings expire after 30 days. Would you pick an LSM-tree or a B-tree engine, and what would you watch?",
       ja: "メトリクスを集めるサービスのストレージを設計してください。ストレージのノード1台に、機器からの100バイトの測定値が毎秒50,000件書き込まれます。ダッシュボードは1台の機器の直近1時間分を読み、測定値は30日で消します。LSMツリーとB-treeのどちらのエンジンを選び、何を見張りますか？",
     },
+    diagram: metrics,
     points: [
       {
         en: "This workload is mostly writes, so an LSM-tree fits. It collects writes in the memtable and flushes them as sorted SSTables in one sequential pass. A B-tree would update some page in the tree for every reading, which means many small random writes.",
@@ -38,6 +124,7 @@ export const interview: Interview = [
       en: "A team built a job queue on Cassandra. Producers insert jobs under one partition key in time order, and workers read the oldest job and delete it when done. The queue never holds more than 1,000 live jobs, yet after a week, fetching the next job takes 200 ms instead of 1 ms, and some reads fail. What is going on?",
       ja: "あるチームが、Cassandraの上にジョブのキューを作りました。プロデューサは1つのパーティションキーの下に時刻順でジョブを入れ、ワーカーはいちばん古いジョブを読んで、終わったら削除します。キューの中の生きたジョブは1,000件を超えないのに、1週間たつと、次のジョブを取るのに1 msではなく200 msかかり、失敗する読み取りも出てきました。何が起きていますか？",
     },
+    diagram: queue,
     points: [
       {
         en: "Each delete writes a tombstone instead of removing data, because SSTables never change. The oldest live job sits behind every job deleted before it, so each read scans thousands of tombstones before it finds a live row.",
@@ -70,6 +157,7 @@ export const interview: Interview = [
       en: "A table has 1 billion rows of about 500 bytes each, with a B-tree index on a 64-bit user id. Pages are 8 KB, and an index page holds about 400 entries. The server has 64 GB of memory and an SSD. How many disk reads does a lookup by id take, and what changes when the table grows ten times?",
       ja: "1行約500バイトで10億行ある表に、64ビットの利用者idのB-treeインデックスがあります。ページは8 KBで、インデックスの1ページには約400個の項目が入ります。サーバーのメモリは64 GBで、SSDを使っています。idで1行を探すとき、ディスクの読み取りは何回ですか？表が10倍になると何が変わりますか？",
     },
+    diagram: btree,
     points: [
       {
         en: "Count the levels. 1 billion keys at 400 per page need 2.5 million leaf pages, 6,250 pages above them, 16 above those, and the root. That is four levels, so a lookup reads four index pages and then one page of the table.",
@@ -102,6 +190,7 @@ export const interview: Interview = [
       en: "Analysts run a daily revenue report directly on the production orders database. The orders table has 500 million rows and 120 columns, and the report reads 5 of them. While it runs, checkout's p99 latency triples. Why, and what would you build?",
       ja: "分析担当者が、毎日の売上レポートを本番の注文データベースで直接実行しています。注文の表は5億行、120列あり、レポートはそのうち5列を読みます。レポートが動いているあいだ、購入手続きのp99レイテンシが3倍になります。なぜですか？何を作りますか？",
     },
+    diagram: warehouse,
     points: [
       {
         en: "The report is an OLAP query on an OLTP database. Checkout reads and writes a few rows by key. The report scans every row, pushes checkout's pages out of the cache, and competes for the same disk, so checkout's slow requests get slower.",

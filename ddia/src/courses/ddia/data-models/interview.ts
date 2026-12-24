@@ -1,4 +1,91 @@
+import type { Diagram } from "../../../components/diagram/types";
 import type { Interview } from "../../types";
+
+const profile: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "The profile page reads one document, which points to normalized company and school tables by id. The recruiter search goes through an index on the company id inside each job.",
+    ja: "プロフィールのページは1つのドキュメントを読み、そのドキュメントは正規化した会社と学校の表をidで指します。採用担当者の検索は、各職歴の中にある会社のidのインデックスを使います。",
+  },
+  nodes: [
+    { id: "page", at: [0, 0], kind: "client", label: { en: "Profile page", ja: "プロフィールのページ" } },
+    { id: "doc", at: [1, 0], kind: "store", label: { en: "Profile document", ja: "プロフィールのドキュメント" }, detail: { en: "jobs and schools inside", ja: "職歴と学歴を中に持つ" } },
+    { id: "orgs", at: [2, 0], kind: "store", label: { en: "Companies, schools", ja: "会社と学校" }, detail: { en: "normalized tables", ja: "正規化した表" } },
+    { id: "recruiter", at: [0, 1], kind: "client", label: { en: "Recruiter search", ja: "採用担当者の検索" } },
+    { id: "index", at: [1, 1], kind: "store", label: { en: "Company id index", ja: "会社idのインデックス" }, detail: { en: "inside each job", ja: "各職歴の中" } },
+  ],
+  edges: [
+    { from: "page", to: "doc", label: { en: "one read", ja: "1回で読む" } },
+    { from: "doc", to: "orgs", label: { en: "by id", ja: "idで指す" } },
+    { from: "recruiter", to: "index", label: { en: "search", ja: "検索" } },
+    { from: "index", to: "doc" },
+  ],
+};
+
+const split: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Each database gets a different first step, then the same rolling upgrade to code that reads both shapes. Old rows are then backfilled in batches, or filled in from the full name when they are read.",
+    ja: "最初の手順はデータベースごとに違い、そのあとは同じように、両方の形を読むコードへローリングアップグレードします。古い行は、数千行ずつ埋めるか、読むときにフルネームから埋めます。",
+  },
+  nodes: [
+    { id: "pg", at: [0, 0], kind: "store", label: { en: "PostgreSQL", ja: "PostgreSQLでは" }, detail: { en: "ALTER TABLE, 2 nullable columns", ja: "ALTER TABLEで列を2つ足す" } },
+    { id: "mongo", at: [0, 1], kind: "store", label: { en: "MongoDB", ja: "MongoDBでは" }, detail: { en: "schema checked on read", ja: "スキーマは読むときに確かめる" } },
+    { id: "code", at: [1, 0], kind: "service", label: { en: "Rolling upgrade", ja: "ローリング アップグレード" }, detail: { en: "code that reads both shapes", ja: "両方の形を読むコード" } },
+    { id: "backfill", at: [2, 0], kind: "service", label: { en: "Backfill", ja: "既存の行を埋める" }, detail: { en: "a few thousand rows at a time", ja: "数千行ずつ" } },
+    { id: "fill", at: [2, 1], kind: "service", label: { en: "Fill on read", ja: "読むときに埋める" }, detail: { en: "from the full name", ja: "フルネームから" } },
+  ],
+  edges: [
+    { from: "pg", to: "code" },
+    { from: "mongo", to: "code" },
+    { from: "code", to: "backfill" },
+    { from: "code", to: "fill" },
+  ],
+};
+
+const places: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "One user as a graph. The birthplace is a state and the home is a city, so the query follows one WITHIN edge to reach the United States and two to reach Europe.",
+    ja: "1人の利用者をグラフで表したものです。生まれた場所は州、住んでいる場所は市なので、クエリはアメリカ合衆国までWITHINの辺を1本、ヨーロッパまで2本たどります。",
+  },
+  nodes: [
+    { id: "user", at: [0, 1], kind: "client", label: { en: "User", ja: "利用者" } },
+    { id: "idaho", at: [2, 0], kind: "store", label: { en: "Idaho", ja: "アイダホ州" }, detail: { en: "state", ja: "州" } },
+    { id: "us", at: [3, 0], kind: "store", label: { en: "United States", ja: "アメリカ合衆国" }, detail: { en: "country", ja: "国" } },
+    { id: "london", at: [1, 2], kind: "store", label: { en: "London", ja: "ロンドン" }, detail: { en: "city", ja: "市" } },
+    { id: "uk", at: [2, 2], kind: "store", label: { en: "United Kingdom", ja: "イギリス" }, detail: { en: "country", ja: "国" } },
+    { id: "europe", at: [3, 2], kind: "store", label: { en: "Europe", ja: "ヨーロッパ" }, detail: { en: "continent", ja: "大陸" } },
+  ],
+  edges: [
+    { from: "user", to: "idaho", label: { en: "born in", ja: "生まれた場所" } },
+    { from: "user", to: "london", label: { en: "lives in", ja: "住んでいる場所" } },
+    { from: "idaho", to: "us", label: { en: "WITHIN", ja: "WITHIN" } },
+    { from: "london", to: "uk", label: { en: "WITHIN", ja: "WITHIN" } },
+    { from: "uk", to: "europe", label: { en: "WITHIN", ja: "WITHIN" } },
+  ],
+};
+
+const rename: Diagram = {
+  kind: "flow",
+  caption: {
+    en: "Each résumé keeps only the company id, and the name is stored once in the companies collection. A rename is one write, and pages read the name through a small cache.",
+    ja: "履歴書は会社のidだけを持ち、社名は会社のコレクションに1回だけ保存します。改名は1回の書き込みで済み、ページは小さなキャッシュを通して社名を読みます。",
+  },
+  nodes: [
+    { id: "page", at: [0, 0], kind: "client", label: { en: "Résumé page", ja: "履歴書のページ" } },
+    { id: "resumes", at: [1, 0], kind: "store", label: { en: "Résumés", ja: "履歴書" }, detail: { en: "company id only", ja: "会社のidだけ" } },
+    { id: "cache", at: [1, 1], kind: "cache", label: { en: "Company cache", ja: "会社のキャッシュ" }, detail: { en: "small, read often", ja: "小さく、よく読まれる" } },
+    { id: "companies", at: [2, 1], kind: "store", label: { en: "Companies", ja: "会社のコレクション" }, detail: { en: "each name once", ja: "社名は1回だけ" } },
+    { id: "admin", at: [3, 1], kind: "client", label: { en: "Rename", ja: "社名の変更" } },
+  ],
+  edges: [
+    { from: "page", to: "resumes", label: { en: "read", ja: "読む" } },
+    { from: "page", to: "cache", label: { en: "name by id", ja: "idで社名を引く" } },
+    { from: "cache", to: "companies" },
+    { from: "admin", to: "companies", label: { en: "one write", ja: "1回の書き込み" } },
+  ],
+};
 
 export const interview: Interview = [
   {
@@ -6,6 +93,7 @@ export const interview: Interview = [
       en: "Design the data model for a professional networking site with 100 million profiles. Each profile lists about 10 jobs and schools, and profile pages are read about 50,000 times a second. Recruiters also search for everyone who ever worked at a given company. Which data model do you pick, and why?",
       ja: "プロフィールが1億件あるビジネス向けSNSで、データモデルを設計してください。プロフィールには職歴と学歴が合わせて約10件あり、プロフィールのページは毎秒約50,000回読まれます。採用担当者は、ある会社で働いたことのある人を全員探すこともします。どのデータモデルを選び、それはなぜですか？",
     },
+    diagram: profile,
     points: [
       {
         en: "The profile page is a tree of one-to-many data, and the page shows all of it at once. As one document, it takes one read. Spread over four tables, as in the book's LinkedIn example, 50,000 pages a second become about 200,000 lookups a second.",
@@ -34,6 +122,7 @@ export const interview: Interview = [
       en: "Your app stores 200 million user records with a single name field. Product now wants separate first and last names. Walk through the change in PostgreSQL and in MongoDB, with no downtime.",
       ja: "あなたのアプリは、利用者のレコード2億件を、名前のフィールド1つで保存しています。プロダクトの担当者は、名と姓を分けたいと言っています。PostgreSQLとMongoDBのそれぞれで、サービスを止めずにどう変更するかを順に説明してください。",
     },
+    diagram: split,
     points: [
       {
         en: "MongoDB checks the schema when data is read. New code starts writing first and last names, and code that reads an old record without them fills them in from the full name. Chapter 2 shows this pattern.",
@@ -48,8 +137,8 @@ export const interview: Interview = [
         ja: "時間がかかるのは、既存の行を埋める作業です。2億行を1回のUPDATEで変えると、すべての行を書き直し、長いあいだロックを持ちつづけます。数千行ずつまとめて更新するか、古い行は空のままにして、ドキュメントと同じように読むときに埋めます。",
       },
       {
-        en: "During the rolling upgrade, old servers still write only the full name. New code must accept records in both shapes until every server runs it and the backfill is done. Only then can the old field go.",
-        ja: "ローリングアップグレードのあいだ、古いサーバーはフルネームだけを書きつづけます。すべてのサーバーが新しいコードになり、埋める作業が終わるまで、新しいコードは両方の形のレコードを受けつけなければなりません。古いフィールドを消せるのは、そのあとです。",
+        en: "During the rolling upgrade, old servers still write only the full name. New code must accept records in both shapes until every server runs it and the backfill is done. Only then can code stop handling records without first and last names.",
+        ja: "ローリングアップグレードのあいだ、古いサーバーはフルネームだけを書きつづけます。すべてのサーバーが新しいコードになり、埋める作業が終わるまで、新しいコードは両方の形のレコードを受けつけなければなりません。名と姓のないレコードを扱うコードを消せるのは、そのあとです。",
       },
       {
         en: "Splitting at the first space is wrong for many names, such as names with no space or with the family name first. Keep the original full name, and let users correct the split.",
@@ -62,6 +151,7 @@ export const interview: Interview = [
       en: "Users record the place they were born and the place they live, such as a city. Places nest to any depth, such as Boise inside Idaho inside the United States inside North America. Product wants a list of users born in the United States who now live in Europe, across 50 million users. How do you model and query this?",
       ja: "利用者は、生まれた場所と住んでいる場所を、市などの単位で登録します。場所は何段でも入れ子になります。たとえばボイシはアイダホ州の中、アイダホ州はアメリカ合衆国の中、アメリカ合衆国は北アメリカの中にあります。5,000万人の利用者から、アメリカ生まれで今はヨーロッパに住む人の一覧を出したいと頼まれました。どうモデル化し、どう問い合わせますか？",
     },
+    diagram: places,
     points: [
       {
         en: "The hard part is the depth. A stored place can be a city, a state or a country, so the query must follow WITHIN edges upward until it reaches the United States or Europe. In Cypher, a variable-length path does this in about 4 lines, as in chapter 2.",
@@ -90,6 +180,7 @@ export const interview: Interview = [
       en: "A company that appears in 3 million résumés on your site renames itself. Each résumé document holds its own copy of the company name. Your rename job crashes after updating 1 million documents. What do users see, and how would you design this differently?",
       ja: "あなたのサイトでは、ある会社が300万件の履歴書に登場します。その会社が社名を変えました。履歴書のドキュメントは、それぞれ社名のコピーを持っています。社名を変えるジョブが、100万件を更新したところでクラッシュしました。利用者には何が見えますか？設計をどう変えますか？",
     },
+    diagram: rename,
     points: [
       {
         en: "1 million résumés show the new name and 2 million show the old one, so a search for the new name misses two thirds of them. Each document update happens completely or not at all, but the job as a whole has no such guarantee.",
