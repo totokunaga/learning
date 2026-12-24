@@ -20,7 +20,7 @@ Write for an introductory student of the subject unless the user names another a
 
 	```sh
 	mkdir <course> && cd <course>
-	cp ../computer/{package.json,tsconfig.json,vite.config.ts,index.html,.gitignore,I18N.md} .
+	cp ../computer/{package.json,tsconfig.json,vite.config.ts,index.html,I18N.md} .
 	mkdir -p src/components src/courses/<course> src/photos/manifest src/photos/generated scripts public/photos
 	cp ../computer/src/{main.tsx,App.tsx,i18n.tsx,theme.ts,styles.css,glossary.ts} src/
 	cp ../computer/src/components/*.tsx src/components/
