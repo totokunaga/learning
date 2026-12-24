@@ -6,7 +6,9 @@ const ROOT = new URL("../", import.meta.url).pathname;
 const PROSE = /[a-z]{3,}/;
 const JAPANESE = /[\u3040-\u30ff\u4e00-\u9fff]/;
 const CSS_VALUE = /var\(--|color-mix\(|-gradient\(|\b\d*\.?\d+(px|rem|em|ms|s|%|deg|fr)\b/;
-const PROPER_NOUNS = new Set(["Wikimedia Commons"]);
+const PROPER_NOUNS = new Set(["Wikimedia Commons", "etcd"]);
+/** A product or system name such as PostgreSQL or Protocol Buffers reads the same in both languages. */
+const isName = (text: string) => PROPER_NOUNS.has(text.trim()) || text.trim().split(/\s+/).every((w) => /[A-Z0-9]/.test(w));
 const isProse = (text: string) => PROSE.test(text) && !JAPANESE.test(text) && !PROPER_NOUNS.has(text.trim());
 /** Three.js shader chunks are GLSL source, not prose. */
 const GLSL = /#include </;
@@ -65,12 +67,12 @@ function lint(file: string): Problem[] {
     if (ts.isObjectLiteralExpression(node)) {
       const get = (k: string) => node.properties.find((p) => nameOf(p) === k) as ts.PropertyAssignment | undefined;
       const en = literalText(get("en")?.initializer), ja = literalText(get("ja")?.initializer);
-      if (en !== undefined && en === ja && isProse(en)) report(node, "untranslated-pair", en);
+      if (en !== undefined && en === ja && isProse(en) && !isName(en)) report(node, "untranslated-pair", en);
     }
     if (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) {
       const attr = (k: string) => node.attributes.properties.find((p) => nameOf(p) === k) as ts.JsxAttribute | undefined;
       const en = literalText(attr("en")?.initializer as ts.Expression), ja = literalText(attr("ja")?.initializer as ts.Expression);
-      if (en !== undefined && en === ja && isProse(en)) report(node, "untranslated-pair", en);
+      if (en !== undefined && en === ja && isProse(en) && !isName(en)) report(node, "untranslated-pair", en);
     }
 
     if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && !CSS_VALUE.test(node.text) && !GLSL.test(node.text) && branch(node) !== "en" && !exempt(node))
