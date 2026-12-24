@@ -73,7 +73,7 @@ function InputToggle({ x, place, on, onToggle }: { x: number; place: number; on:
       className="mem-reg-bit"
       role="switch"
       aria-checked={on}
-      aria-label={t({ en: `Input bit worth ${place}`, ja: `${place}の位の入力ビット` })}
+      aria-label={t({ en: `Input bit worth ${place}`, ja: `${place}の位の入力ビット`, fr: `Bit d’entrée de poids ${place}` })}
       tabIndex={0}
       onClick={onToggle}
       onKeyDown={onKey}
@@ -141,25 +141,30 @@ function status(write: boolean, data: readonly boolean[], stored: readonly boole
     return {
       en: `The clock ticked with WRITE = 1. All 8 flip-flops stored their input bit at the same instant, so the register now holds ${held}.`,
       ja: `WRITE = 1 でティックが来ました。8個のフリップフロップが同じ瞬間にそれぞれの入力ビットを記憶したので、レジスタはいま${held}を持っています。`,
+      fr: `L’horloge a fait un tic avec WRITE = 1. Les 8 bascules ont stocké leur bit d’entrée au même instant : le registre contient maintenant ${held}.`,
     };
   if (last === false)
     return input === held
       ? {
           en: `The clock ticked with WRITE = 0. Each flip-flop took its own Q back, so the register still holds ${held}.`,
           ja: `WRITE = 0 でティックが来ました。どのフリップフロップも自分のQを取り込み直したので、レジスタは${held}のままです。`,
+          fr: `L’horloge a fait un tic avec WRITE = 0. Chaque bascule a repris son propre Q : le registre contient toujours ${held}.`,
         }
       : {
           en: `The clock ticked with WRITE = 0. Each flip-flop took its own Q back, so the register still holds ${held}, even though the inputs say ${input}.`,
           ja: `WRITE = 0 でティックが来ました。どのフリップフロップも自分のQを取り込み直したので、入力が${input}でも、レジスタは${held}のままです。`,
+          fr: `L’horloge a fait un tic avec WRITE = 0. Chaque bascule a repris son propre Q : le registre contient toujours ${held}, même si les entrées indiquent ${input}.`,
         };
   if (write)
     return {
       en: `WRITE = 1, so every selector passes its input bit. At the next tick, the register will store ${input}.`,
       ja: `WRITE = 1 なので、どのセレクタも入力ビットを通します。次のティックで、レジスタは${input}を記憶します。`,
+      fr: `WRITE = 1, donc chaque sélecteur transmet son bit d’entrée. Au prochain tic, le registre stockera ${input}.`,
     };
   return {
     en: `WRITE = 0, so every selector passes the flip-flop's own Q back. At the next tick, the register will keep ${held}.`,
     ja: `WRITE = 0 なので、どのセレクタもフリップフロップ自身のQを戻します。次のティックでも、レジスタは${held}のままです。`,
+    fr: `WRITE = 0, donc chaque sélecteur renvoie le Q de sa propre bascule. Au prochain tic, le registre gardera ${held}.`,
   };
 }
 
@@ -184,23 +189,24 @@ export function Register() {
 
   return (
     <Stage
-      title={{ en: "A register: 8 flip-flops on one clock", ja: "レジスタ：1本のクロックを共有する8個のフリップフロップ" }}
+      title={{ en: "A register: 8 flip-flops on one clock", ja: "レジスタ：1本のクロックを共有する8個のフリップフロップ", fr: "Un registre : 8 bascules sur une même horloge" }}
       hint={{
         en: "Flip some input bits and tick the clock. Then switch WRITE to 0, flip the inputs again, and tick once more. The register keeps its value.",
         ja: "入力のビットをいくつか切り替えて、クロックを1ティック進めましょう。次にWRITEを0にしてから入力を変え、もう一度ティックを進めると、レジスタは値を保ちます。",
+        fr: "Basculez quelques bits d’entrée et faites avancer l’horloge d’un tic. Mettez ensuite WRITE à 0, changez de nouveau les entrées, puis faites encore un tic. Le registre garde sa valeur.",
       }}
     >
-      <svg viewBox="0 0 600 206" width={600} role="group" aria-label={t({ en: `Register holding ${fromBits(stored)}`, ja: `${fromBits(stored)}を持っているレジスタ` })}>
+      <svg viewBox="0 0 600 206" width={600} role="group" aria-label={t({ en: `Register holding ${fromBits(stored)}`, ja: `${fromBits(stored)}を持っているレジスタ`, fr: `Registre contenant ${fromBits(stored)}` })}>
         <text x={4} y={42} fontSize={14} fontWeight={700} style={{ fill: "var(--muted)" }}>
-          {t({ en: "inputs", ja: "入力" })}
+          {t({ en: "inputs", ja: "入力", fr: "entrées" })}
         </text>
         <text x={4} y={86} fontSize={14} fontWeight={700} style={{ fill: "var(--muted)" }}>
-          {t({ en: "selectors", ja: "セレクタ" })}
+          {t({ en: "selectors", ja: "セレクタ", fr: "sélecteurs" })}
         </text>
         <text x={4} y={WRITE_Y + 4} fontSize={14} fontWeight={800} style={{ fill: write ? "var(--accent)" : "var(--muted)", fontFamily: "var(--mono)" }}>
           WRITE
         </text>
-        {t({ en: ["flip-flops"], ja: ["フリップ", "フロップ"] }).map((line, k, all) => (
+        {t({ en: ["flip-flops"], ja: ["フリップ", "フロップ"], fr: ["bascules"] }).map((line, k, all) => (
           <text key={k} x={4} y={Q_Y + 5 + (k - (all.length - 1) / 2) * 16} fontSize={14} fontWeight={700} style={{ fill: "var(--muted)" }}>
             {line}
           </text>
@@ -275,10 +281,10 @@ export function Register() {
           ))}
       </svg>
       <div className="mem-reg-readout">
-        <span>{t({ en: "Inputs", ja: "入力" })}</span>
+        <span>{t({ en: "Inputs", ja: "入力", fr: "Entrées" })}</span>
         <code>{bits(data)}</code>
         <span>= {fromBits(data)}</span>
-        <span>{t({ en: "Register", ja: "レジスタ" })}</span>
+        <span>{t({ en: "Register", ja: "レジスタ", fr: "Registre" })}</span>
         <code className="mem-reg-stored">{bits(stored)}</code>
         <span className="mem-reg-stored">= {fromBits(stored)}</span>
       </div>
@@ -292,7 +298,7 @@ export function Register() {
           }}
         />
         <motion.button type="button" className="btn primary" onClick={tick} whileTap={{ scale: 0.94 }}>
-          {t({ en: "⏱ Tick the clock", ja: "⏱ クロックを1ティック" })}
+          {t({ en: "⏱ Tick the clock", ja: "⏱ クロックを1ティック", fr: "⏱ Un tic d’horloge" })}
         </motion.button>
       </div>
       <p className="mem-status" aria-live="polite">

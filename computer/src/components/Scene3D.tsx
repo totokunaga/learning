@@ -338,6 +338,7 @@ export function Scene3D<S, A extends string = never, P extends string = never>({
               <T
                 en="This browser cannot show 3D graphics (WebGL). The controls below still work."
                 ja="このブラウザでは3Dグラフィックス（WebGL）を表示できません。下の操作は使えます。"
+                fr="Ce navigateur ne peut pas afficher de graphismes 3D (WebGL). Les commandes ci-dessous fonctionnent quand même."
               />
             )}
           </div>
@@ -362,13 +363,13 @@ export function Scene3D<S, A extends string = never, P extends string = never>({
               )}
             </div>
             {turnable && (
-              <button type="button" className="s3d-reset" onClick={() => rig.current?.reset()} aria-label={t({ en: "Reset the view", ja: "向きを元にもどす" })}>
+              <button type="button" className="s3d-reset" onClick={() => rig.current?.reset()} aria-label={t({ en: "Reset the view", ja: "向きを元にもどす", fr: "Réinitialiser la vue" })}>
                 ⟲
               </button>
             )}
             {zoomTip && (
               <div className="s3d-tip">
-                <T en="Pinch, or hold Ctrl or ⌘ and scroll, to zoom" ja="ズームするには、ピンチするか、Ctrl か ⌘ を押しながらスクロールします" />
+                <T en="Pinch, or hold Ctrl or ⌘ and scroll, to zoom" ja="ズームするには、ピンチするか、Ctrl か ⌘ を押しながらスクロールします" fr="Pour zoomer, pincez l’écran, ou faites défiler en maintenant Ctrl ou ⌘" />
               </div>
             )}
           </>

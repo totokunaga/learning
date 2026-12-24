@@ -32,61 +32,65 @@ export type MemoryLevel = {
 
 export const MEMORY: Record<MemoryLevelId, MemoryLevel> = {
   registers: {
-    name: { en: "Registers", ja: "レジスタ" },
+    name: { en: "Registers", ja: "レジスタ", fr: "Registres" },
     size: "≈1 KB",
     cycles: 1,
     icon: "📝",
-    place: { en: "a note on your desk", ja: "机の上のメモ" },
+    place: { en: "a note on your desk", ja: "机の上のメモ", fr: "une note sur votre bureau" },
   },
   l1: {
-    name: { en: "L1 cache", ja: "L1キャッシュ" },
+    name: { en: "L1 cache", ja: "L1キャッシュ", fr: "Cache L1" },
     size: "64 KB",
     cycles: 4,
     icon: "🗄️",
-    place: { en: "your desk drawer", ja: "机の引き出し" },
+    place: { en: "your desk drawer", ja: "机の引き出し", fr: "le tiroir de votre bureau" },
   },
   l2: {
-    name: { en: "L2 cache", ja: "L2キャッシュ" },
+    name: { en: "L2 cache", ja: "L2キャッシュ", fr: "Cache L2" },
     size: "1 MB",
     cycles: 12,
     icon: "📚",
-    place: { en: "the bookshelf", ja: "本棚" },
+    place: { en: "the bookshelf", ja: "本棚", fr: "l’étagère" },
   },
   l3: {
-    name: { en: "L3 cache", ja: "L3キャッシュ" },
+    name: { en: "L3 cache", ja: "L3キャッシュ", fr: "Cache L3" },
     size: "32 MB",
     cycles: 40,
     icon: "🚪",
-    place: { en: "the storeroom down the hall", ja: "廊下の先の物置" },
+    place: { en: "the storeroom down the hall", ja: "廊下の先の物置", fr: "la réserve au bout du couloir" },
   },
   ram: {
-    name: { en: "RAM", ja: "RAM" },
+    name: { en: "RAM", ja: "RAM", fr: "RAM" },
     size: "16 GB",
     cycles: 300,
     atLeast: true,
     icon: "🏛️",
-    place: { en: "the library across town", ja: "町の反対側の図書館" },
+    place: { en: "the library across town", ja: "町の反対側の図書館", fr: "la bibliothèque à l’autre bout de la ville" },
   },
   ssd: {
-    name: { en: "SSD", ja: "SSD" },
+    name: { en: "SSD", ja: "SSD", fr: "SSD" },
     size: "1 TB",
     cycles: 100_000,
     icon: "✈️",
-    place: { en: "a library in another city", ja: "別の町の図書館" },
+    place: { en: "a library in another city", ja: "別の町の図書館", fr: "une bibliothèque dans une autre ville" },
   },
 };
 
 export const HIERARCHY: readonly MemoryLevelId[] = ["registers", "l1", "l2", "l3", "ram", "ssd"];
 
 export function humanTime(seconds: number): Bi {
-  const say = (n: number, en: string, ja: string): Bi => ({ en: `about ${n} ${en}${n === 1 ? "" : "s"}`, ja: `約${n}${ja}` });
+  const say = (n: number, en: string, ja: string, fr: string): Bi => ({
+    en: `about ${n} ${en}${n === 1 ? "" : "s"}`,
+    ja: `約${n}${ja}`,
+    fr: `environ ${n} ${fr}${n > 1 ? "s" : ""}`,
+  });
   if (seconds < 90) {
     const n = Math.round(seconds);
-    return { en: `${n} second${n === 1 ? "" : "s"}`, ja: `${n}秒` };
+    return { en: `${n} second${n === 1 ? "" : "s"}`, ja: `${n}秒`, fr: `${n} seconde${n > 1 ? "s" : ""}` };
   }
-  if (seconds < 90 * 60) return say(Math.round(seconds / 60), "minute", "分");
-  if (seconds < 48 * 3600) return say(Math.round(seconds / 3600), "hour", "時間");
-  return say(Math.round(seconds / 86400), "day", "日");
+  if (seconds < 90 * 60) return say(Math.round(seconds / 60), "minute", "分", "minute");
+  if (seconds < 48 * 3600) return say(Math.round(seconds / 3600), "hour", "時間", "heure");
+  return say(Math.round(seconds / 86400), "day", "日", "jour");
 }
 
 export type CacheLine = { address: number; lastUsed: number };

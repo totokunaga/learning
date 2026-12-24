@@ -21,13 +21,13 @@ import type { Level } from "./levels";
 import { pathData, routeWires } from "./route";
 import { compile, probe, type Signal } from "./simulate";
 
-const named = (s: string): Bi => ({ en: s, ja: s });
+const named = (s: string): Bi => ({ en: s, ja: s, fr: s });
 
 export const KIND_NAME: Record<PartKind, Bi> = {
-  power: { en: "power line", ja: "電源線" },
-  ground: { en: "ground", ja: "グラウンド" },
-  input: { en: "input", ja: "入力" },
-  output: { en: "output", ja: "出力" },
+  power: { en: "power line", ja: "電源線", fr: "ligne d’alimentation" },
+  ground: { en: "ground", ja: "グラウンド", fr: "masse" },
+  input: { en: "input", ja: "入力", fr: "entrée" },
+  output: { en: "output", ja: "出力", fr: "sortie" },
   pmos: named("pMOS"),
   nmos: named("nMOS"),
   NOT: named("NOT"),
@@ -35,24 +35,24 @@ export const KIND_NAME: Record<PartKind, Bi> = {
   OR: named("OR"),
   NAND: named("NAND"),
   XOR: named("XOR"),
-  LATCH: { en: "Latch", ja: "ラッチ" },
-  DLATCH: { en: "D latch", ja: "Dラッチ" },
-  FLIPFLOP: { en: "Flip-flop", ja: "フリップフロップ" },
+  LATCH: { en: "Latch", ja: "ラッチ", fr: "Verrou" },
+  DLATCH: { en: "D latch", ja: "Dラッチ", fr: "Verrou D" },
+  FLIPFLOP: { en: "Flip-flop", ja: "フリップフロップ", fr: "Bascule" },
 };
 
 const BLOCK_TITLE: Partial<Record<PartKind, Bi<readonly string[]>>> = {
-  LATCH: { en: ["LATCH"], ja: ["ラッチ"] },
-  DLATCH: { en: ["D LATCH"], ja: ["Dラッチ"] },
-  FLIPFLOP: { en: ["FLIP-FLOP"], ja: ["フリップ", "フロップ"] },
+  LATCH: { en: ["LATCH"], ja: ["ラッチ"], fr: ["VERROU"] },
+  DLATCH: { en: ["D LATCH"], ja: ["Dラッチ"], fr: ["VERROU D"] },
+  FLIPFLOP: { en: ["FLIP-FLOP"], ja: ["フリップ", "フロップ"], fr: ["BASCULE"] },
 };
 
 const PIN_NAME: Record<string, Bi> = {
-  g: { en: "gate", ja: "ゲート" },
-  s: { en: "source", ja: "ソース" },
-  d: { en: "drain", ja: "ドレイン" },
-  a: { en: "input 1", ja: "入力1" },
-  b: { en: "input 2", ja: "入力2" },
-  out: { en: "output", ja: "出力" },
+  g: { en: "gate", ja: "ゲート", fr: "grille" },
+  s: { en: "source", ja: "ソース", fr: "source" },
+  d: { en: "drain", ja: "ドレイン", fr: "drain" },
+  a: { en: "input 1", ja: "入力1", fr: "entrée 1" },
+  b: { en: "input 2", ja: "入力2", fr: "entrée 2" },
+  out: { en: "output", ja: "出力", fr: "sortie" },
 };
 
 const GATE_KINDS = new Set<PartKind>(["NOT", "AND", "OR", "NAND", "XOR"]);
@@ -82,7 +82,7 @@ function PartShape({ part, sig, label, ghost }: { part: Part; sig: (pin: string)
   );
 
   if (kind === "power" || kind === "ground") {
-    const text = kind === "power" ? { en: "power line, 1 V", ja: "電源線 1 V" } : { en: "ground, 0 V", ja: "グラウンド 0 V" };
+    const text = kind === "power" ? { en: "power line, 1 V", ja: "電源線 1 V", fr: "alimentation, 1 V" } : { en: "ground, 0 V", ja: "グラウンド 0 V", fr: "masse, 0 V" };
     return (
       <g className={`rl-rail ${kind === "power" ? "rl-s1" : "rl-s0"}`}>
         {body}
@@ -129,7 +129,7 @@ function PartShape({ part, sig, label, ghost }: { part: Part; sig: (pin: string)
           {kind === "pmos" ? "pMOS" : "nMOS"}
         </text>
         <text x={52} y={53} className="rl-fet-rule">
-          {t(kind === "pmos" ? { en: "on at 0", ja: "0でON" } : { en: "on at 1", ja: "1でON" })}
+          {t(kind === "pmos" ? { en: "on at 0", ja: "0でON", fr: "ON à 0" } : { en: "on at 1", ja: "1でON", fr: "ON à 1" })}
         </text>
       </g>
     );
@@ -188,11 +188,11 @@ function Legend() {
   const items: [Signal, Bi][] = [
     [1, named("1")],
     [0, named("0")],
-    ["floating", { en: "no clear value", ja: "値が決まらない" }],
-    ["short", { en: "short circuit", ja: "ショート" }],
+    ["floating", { en: "no clear value", ja: "値が決まらない", fr: "valeur indéterminée" }],
+    ["short", { en: "short circuit", ja: "ショート", fr: "court-circuit" }],
   ];
   return (
-    <ul className="rl-legend" aria-label={t({ en: "Wire colors", ja: "配線の色" })}>
+    <ul className="rl-legend" aria-label={t({ en: "Wire colors", ja: "配線の色", fr: "Couleurs des fils" })}>
       {items.map(([s, label]) => (
         <li key={String(s)} className={sigClass(s)}>
           <svg viewBox="0 0 24 10" aria-hidden>
@@ -206,15 +206,16 @@ function Legend() {
 }
 
 function status(board: Board, short: boolean, rails: boolean): Bi | null {
-  if (!board.stable) return { en: "This circuit never settles. A loop keeps flipping its own value.", ja: "この回路は落ち着きません。ループが自分の値を反転させ続けています。" };
+  if (!board.stable) return { en: "This circuit never settles. A loop keeps flipping its own value.", ja: "この回路は落ち着きません。ループが自分の値を反転させ続けています。", fr: "Ce circuit ne se stabilise jamais. Une boucle inverse sans cesse sa propre valeur." };
   if (short)
     return rails
-      ? { en: "Short circuit: the power line and ground are connected right now.", ja: "ショート：いま、電源線とグラウンドがつながっています。" }
-      : { en: "Short circuit: a 1 and a 0 are wired together right now.", ja: "ショート：いま、1と0がつながっています。" };
+      ? { en: "Short circuit: the power line and ground are connected right now.", ja: "ショート：いま、電源線とグラウンドがつながっています。", fr: "Court-circuit : la ligne d’alimentation et la masse sont reliées en ce moment." }
+      : { en: "Short circuit: a 1 and a 0 are wired together right now.", ja: "ショート：いま、1と0がつながっています。", fr: "Court-circuit : un 1 et un 0 sont reliés en ce moment." };
   if (board.armed)
     return {
       en: "Pin picked. Tap another pin to wire them together, or tap the same pin again to cancel.",
       ja: "ピンを選びました。別のピンをタップすると配線できます。同じピンをもう一度タップすると取り消せます。",
+      fr: "Broche choisie. Touchez une autre broche pour les relier, ou touchez de nouveau la même broche pour annuler.",
     };
   return null;
 }
@@ -359,7 +360,7 @@ export function Workbench({ level, board, dispatch }: { level: Level; board: Boa
 
   return (
     <div className="rl-bench" onKeyDown={onKey}>
-      <div className="rl-palette" role="toolbar" aria-label={t({ en: "Parts box", ja: "部品箱" })}>
+      <div className="rl-palette" role="toolbar" aria-label={t({ en: "Parts box", ja: "部品箱", fr: "Boîte à composants" })}>
         {level.palette.map((kind) => (
           <button
             key={kind}
@@ -371,7 +372,7 @@ export function Workbench({ level, board, dispatch }: { level: Level; board: Boa
             onPointerUp={chipUp}
             onPointerCancel={() => setDrag(null)}
             onClick={(e) => e.detail === 0 && dispatch({ type: "place", kind })}
-            aria-label={t({ en: `Add ${KIND_NAME[kind].en}`, ja: `${KIND_NAME[kind].ja}を置く` })}
+            aria-label={t({ en: `Add ${KIND_NAME[kind].en}`, ja: `${KIND_NAME[kind].ja}を置く`, fr: `Ajouter : ${t(KIND_NAME[kind])}` })}
           >
             <PaletteIcon kind={kind} />
             <span>{t(KIND_NAME[kind])}</span>
@@ -384,7 +385,7 @@ export function Workbench({ level, board, dispatch }: { level: Level; board: Boa
         className={drag?.type === "new" && drag.at ? "rl-board dropping" : "rl-board"}
         viewBox={`0 0 ${BOARD.w} ${BOARD.h}`}
         role="group"
-        aria-label={t({ en: "Circuit board", ja: "回路ボード" })}
+        aria-label={t({ en: "Circuit board", ja: "回路ボード", fr: "Plaque de circuit" })}
         onPointerDown={onBoardDown}
         onPointerMove={onBoardMove}
         onPointerUp={onBoardUp}
@@ -410,7 +411,7 @@ export function Workbench({ level, board, dispatch }: { level: Level; board: Boa
                 tabIndex={0}
                 role="button"
                 aria-pressed={selectedWire === i}
-                aria-label={t({ en: `Wire from ${pinName(w.a)} to ${pinName(w.b)}`, ja: `${pinName(w.a)}から${pinName(w.b)}への配線` })}
+                aria-label={t({ en: `Wire from ${pinName(w.a)} to ${pinName(w.b)}`, ja: `${pinName(w.a)}から${pinName(w.b)}への配線`, fr: `Fil entre ${pinName(w.a)} et ${pinName(w.b)}` })}
                 onFocus={() => dispatch({ type: "select", selection: { kind: "wire", index: i } })}
               />
             </g>
@@ -457,7 +458,7 @@ export function Workbench({ level, board, dispatch }: { level: Level; board: Boa
                 tabIndex={0}
                 role="button"
                 aria-pressed={!!armed}
-                aria-label={t({ en: `Pin: ${pinName(ref)}`, ja: `ピン：${pinName(ref)}` })}
+                aria-label={t({ en: `Pin: ${pinName(ref)}`, ja: `ピン：${pinName(ref)}`, fr: `Broche : ${pinName(ref)}` })}
                 onKeyDown={pinKeyDown(ref)}
               />
             </g>

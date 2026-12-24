@@ -18,17 +18,18 @@ export function BinaryCounter() {
 
   return (
     <Stage
-      title={{ en: "Counting in binary", ja: "2進数で数えてみよう" }}
+      title={{ en: "Counting in binary", ja: "2進数で数えてみよう", fr: "Compter en binaire" }}
       hint={{
         en: "Click a bit to flip it, or press Count and watch the bits roll over like an odometer.",
         ja: "ビットをクリックすると0と1が切り替わります。「数える」を押すと、車の走行距離計のようにビットが繰り上がっていくようすが見られます。",
+        fr: "Cliquez sur un bit pour l’inverser, ou appuyez sur Compter et regardez les bits revenir à zéro comme un compteur kilométrique.",
       }}
     >
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 28 }}>
         <div style={{ display: "grid", gridTemplateColumns: `repeat(${PLACES.length}, ${COL}px)`, rowGap: 8, justifyItems: "center" }}>
           {PLACES.map((p) => (
             <div key={`place-${p}`} style={{ color: "var(--accent-2)", fontWeight: 700, fontFamily: "var(--mono)" }}>
-              {t({ en: `${p}s`, ja: `${p}の位` })}
+              {t({ en: `${p}s`, ja: `${p}の位`, fr: `les ${p}` })}
             </div>
           ))}
           {bits.map((bit, i) => (
@@ -89,18 +90,19 @@ export function BinaryCounter() {
       </div>
       <div className="controls">
         <button className="btn primary" onClick={() => setCounting((c) => !c)}>
-          {counting ? t({ en: "⏸ Pause", ja: "⏸ 一時停止" }) : t({ en: "▶ Count", ja: "▶ 数える" })}
+          {counting ? t({ en: "⏸ Pause", ja: "⏸ 一時停止", fr: "⏸ Pause" }) : t({ en: "▶ Count", ja: "▶ 数える", fr: "▶ Compter" })}
         </button>
         <button className="btn" onClick={() => setN(0)}>
-          {t({ en: "Reset to 0", ja: "0に戻す" })}
+          {t({ en: "Reset to 0", ja: "0に戻す", fr: "Remettre à 0" })}
         </button>
         <span style={{ color: "var(--muted)" }}>
           {n === MAX
             ? t({
                 en: "1111 = 15, the biggest number 4 bits can hold. One more and every bit rolls back to 0.",
                 ja: "1111 = 15 は、4ビットで表せるいちばん大きな数です。あと1つ増やすと、すべてのビットが0に戻ります。",
+                fr: "1111 = 15 : le plus grand nombre que 4 bits peuvent contenir. Un de plus, et tous les bits repassent à 0.",
               })
-            : t({ en: "Each column is worth double the one to its right.", ja: "どの桁も、位の値は右隣の桁の2倍です。" })}
+            : t({ en: "Each column is worth double the one to its right.", ja: "どの桁も、位の値は右隣の桁の2倍です。", fr: "Chaque colonne vaut le double de celle de droite." })}
         </span>
       </div>
     </Stage>

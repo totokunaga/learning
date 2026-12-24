@@ -24,8 +24,8 @@ const WIRE_H = 26;
 const PLAY_SECONDS = 5;
 
 const MODES: readonly { mode: Mode; label: Bi }[] = [
-  { mode: "none", label: { en: "No clock", ja: "クロックなし" } },
-  { mode: "clock", label: { en: "With a clock", ja: "クロックあり" } },
+  { mode: "none", label: { en: "No clock", ja: "クロックなし", fr: "Sans horloge" } },
+  { mode: "clock", label: { en: "With a clock", ja: "クロックあり", fr: "Avec horloge" } },
 ];
 
 function scene(mode: Mode, period: number): { sends: Send[]; readings: Reading[]; end: number } {
@@ -69,15 +69,18 @@ function caption(mode: Mode, period: number, bad: number): Bi {
     return {
       en: `No clock, so the receiver reads the wires every time one changes. When 1 (01) turns into 2 (10), the short-path bit changes first, so for 0.2 ns the wires show 00 and the receiver reads 0. It made ${bad} wrong readings, and it had no way to tell which ones were wrong.`,
       ja: `クロックがないので、受信側は配線が変わるたびに読み取ります。1（01）が2（10）に変わるとき、短い経路のビットが先に変わるので、0.2 nsの間だけ配線は00になり、受信側は0と読んでしまいます。間違った読み取りは${bad}回でしたが、どれが間違いなのかを受信側が知る方法はありません。`,
+      fr: `Sans horloge, le récepteur lit les fils chaque fois que l’un d’eux change. Quand 1 (01) devient 2 (10), le bit du chemin court change en premier : pendant 0,2 ns, les fils montrent 00 et le récepteur lit 0. Il a fait ${bad} lectures fausses, sans aucun moyen de savoir lesquelles.`,
     };
   if (bad === 0)
     return {
       en: `With a clock. The sender changes on one tick, and the receiver reads on the next tick, ${p} ns later. Both bits have arrived by then, so every reading is right.`,
       ja: `クロックあり。送信側はあるティックで値を変え、受信側は${p} ns後の次のティックで読み取ります。そのころには両方のビットが届いているので、読み取りはすべて正しくなります。`,
+      fr: `Avec horloge. L’émetteur change sur un tic, et le récepteur lit au tic suivant, ${p.replace(".", ",")} ns plus tard. Les deux bits sont arrivés entre-temps : chaque lecture est juste.`,
     };
   return {
     en: `The clock is too fast. One tick lasts ${p} ns, shorter than the ${SLOWEST} ns the long path takes, so the receiver reads before the 2s bit arrives. ${bad} readings are wrong. The slowest path sets a chip's top speed.`,
     ja: `クロックが速すぎます。1ティックは${p} nsで、長い経路にかかる${SLOWEST} nsより短いので、受信側は2の位のビットが届く前に読み取ってしまいます。間違いは${bad}回です。チップの最高速度は、いちばん遅い経路で決まります。`,
+    fr: `L’horloge est trop rapide. Un tic dure ${p.replace(".", ",")} ns, moins que les ${String(SLOWEST).replace(".", ",")} ns du chemin long : le récepteur lit avant l’arrivée du bit des 2. ${bad} lectures sont fausses. C’est le chemin le plus lent qui fixe la vitesse maximale d’une puce.`,
   };
 }
 
@@ -117,40 +120,41 @@ export function ClockRace() {
         aria-label={t({
           en: `Receiver readings: ${readings.map((r) => r.value).join(", ")}. ${bad} wrong.`,
           ja: `受信側の読み取り：${readings.map((r) => r.value).join("、")}。間違い${bad}回。`,
+          fr: `Lectures du récepteur : ${readings.map((r) => r.value).join(", ")}. ${bad} fausses.`,
         })}
       >
         <text x={0} y={ROW.sent + 4} fontSize={12} fill="var(--muted)">
-          <T en="sender sends" ja="送信側が送る値" />
+          <T en="sender sends" ja="送信側が送る値" fr="l’émetteur envoie" />
         </text>
         <text x={0} y={ROW.long - 2} fontSize={12} fill="var(--muted)">
           <tspan x={0}>
-            <T en="2s bit" ja="2の位のビット" />
+            <T en="2s bit" ja="2の位のビット" fr="bit des 2" />
           </tspan>
           <tspan x={0} dy={15}>
-            <T en={`long path, ${DELAY[1]} ns`} ja={`長い経路 ${DELAY[1]} ns`} />
+            <T en={`long path, ${DELAY[1]} ns`} ja={`長い経路 ${DELAY[1]} ns`} fr={`chemin long, ${String(DELAY[1]).replace(".", ",")} ns`} />
           </tspan>
         </text>
         <text x={0} y={ROW.short - 2} fontSize={12} fill="var(--muted)">
           <tspan x={0}>
-            <T en="1s bit" ja="1の位のビット" />
+            <T en="1s bit" ja="1の位のビット" fr="bit des 1" />
           </tspan>
           <tspan x={0} dy={15}>
-            <T en={`short path, ${DELAY[0]} ns`} ja={`短い経路 ${DELAY[0]} ns`} />
+            <T en={`short path, ${DELAY[0]} ns`} ja={`短い経路 ${DELAY[0]} ns`} fr={`chemin court, ${String(DELAY[0]).replace(".", ",")} ns`} />
           </tspan>
         </text>
         <text x={0} y={ROW.read + 4} fontSize={12} fontWeight={700} fill="var(--text)">
-          <T en="receiver reads" ja="受信側が読む値" />
+          <T en="receiver reads" ja="受信側が読む値" fr="le récepteur lit" />
         </text>
 
         {mode === "none" && (
           <text x={0} y={ROW.clock + 4} fontSize={12} fill="var(--muted)">
-            <T en="no clock: the receiver reads whenever a wire changes" ja="クロックなし：配線が変わるたびに受信側が読み取る" />
+            <T en="no clock: the receiver reads whenever a wire changes" ja="クロックなし：配線が変わるたびに受信側が読み取る" fr="sans horloge : le récepteur lit dès qu’un fil change" />
           </text>
         )}
         {mode === "clock" && (
           <g>
             <text x={0} y={ROW.clock + 4} fontSize={12} fontWeight={700} fill="var(--accent-2)">
-              <T en="clock" ja="クロック" />
+              <T en="clock" ja="クロック" fr="horloge" />
             </text>
             {sends.map((s, k) => (
               <line key={k} x1={x(s.t + period)} x2={x(s.t + period)} y1={ROW.clock + 14} y2={ROW.read + 18} stroke="var(--accent-2)" strokeDasharray="3 4" opacity={0.6} />
@@ -196,12 +200,12 @@ export function ClockRace() {
 
       <div className="controls">
         <button type="button" className="btn" onClick={() => setNow(reduce ? Infinity : 0)}>
-          <T en="↻ Replay" ja="↻ もう一度" />
+          <T en="↻ Replay" ja="↻ もう一度" fr="↻ Rejouer" />
         </button>
         {mode === "clock" && (
           <label className="sg-race-slider" style={{ flexWrap: "wrap" }}>
             <span style={{ whiteSpace: "nowrap" }}>
-              <T en="Tick length" ja="1ティックの長さ" />
+              <T en="Tick length" ja="1ティックの長さ" fr="Durée d’un tic" />
             </span>
             <input type="range" min={0.15} max={0.6} step={0.01} value={period} onChange={(e) => setPeriod(Number(e.target.value))} />
             <span className="mono">

@@ -1,7 +1,7 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BitSwitch, Stage, useTicker } from "../../../components/ui";
-import { T, useT, type Bi } from "../../../i18n";
+import { pick, T, useT, type Bi } from "../../../i18n";
 import { GateRipple } from "./GateRipple";
 import { MAX, WIDTH, fromBits, rippleAdd, toBits, type ColumnStep } from "./logic";
 
@@ -15,8 +15,8 @@ const columns = Array.from({ length: WIDTH }, (_, i) => WIDTH - 1 - i);
 
 type View = "columns" | "gates";
 const VIEWS: readonly { view: View; label: Bi }[] = [
-  { view: "columns", label: { en: "Columns", ja: "桁ごと" } },
-  { view: "gates", label: { en: "Inside: the gates", ja: "中身：ゲート" } },
+  { view: "columns", label: { en: "Columns", ja: "桁ごと", fr: "Colonnes" } },
+  { view: "gates", label: { en: "Inside: the gates", ja: "中身：ゲート", fr: "Dedans : les portes" } },
 ];
 
 const bin = (n: number) => toBits(n).map(Number).join("");
@@ -27,18 +27,20 @@ function describe(step: ColumnStep): Bi {
   const total = Number(step.a) + Number(step.b) + Number(step.carryIn);
   const terms = (carry: string) => [Number(step.a), Number(step.b), ...(step.carryIn ? [carry] : [])].join(" + ");
   const next = step.place * 2;
-  const inBinary: Bi = total >= 2 ? { en: `, which is ${out}${sum} in binary`, ja: `（2進数で ${out}${sum}）` } : { en: "", ja: "" };
+  const inBinary: Bi = total >= 2 ? { en: `, which is ${out}${sum} in binary`, ja: `（2進数で ${out}${sum}）`, fr: `, soit ${out}${sum} en binaire` } : { en: "", ja: "", fr: "" };
   const write: Bi = !step.carryOut
-    ? { en: "", ja: `${sum}を書きます。` }
+    ? { en: "", ja: `${sum}を書きます。`, fr: "" }
     : next > MAX
       ? {
           en: `, but there is no ${next}s column to carry 1 into`,
           ja: `${sum}を書きます。でも${next}の位はないので、1を繰り上げる先がありません。`,
+          fr: `, mais il n’y a pas de colonne des ${next} où reporter la retenue de 1`,
         }
-      : { en: `, and carry 1 to the ${next}s column`, ja: `${sum}を書いて、${next}の位へ1を繰り上げます。` };
+      : { en: `, and carry 1 to the ${next}s column`, ja: `${sum}を書いて、${next}の位へ1を繰り上げます。`, fr: `, et reportez une retenue de 1 dans la colonne des ${next}` };
   return {
     en: `${step.place}s column: ${terms("carry 1")} = ${total}${inBinary.en}. Write ${sum}${write.en}.`,
     ja: `${step.place}の位：${terms("繰り上がり 1")} = ${total}${inBinary.ja}。${write.ja}`,
+    fr: `Colonne des ${step.place} : ${terms("retenue 1")} = ${total}${pick(inBinary, "fr")}. Écrivez ${sum}${pick(write, "fr")}.`,
   };
 }
 
@@ -130,6 +132,7 @@ export function RippleAdder() {
   let caption: ReactNode = t({
     en: "Press Add to watch the adder work one column at a time, starting from the right.",
     ja: "「足し算する」を押すと、加算器が右の桁から1桁ずつ計算していくようすが見られます。",
+    fr: "Appuyez sur Additionner pour voir l’additionneur travailler colonne par colonne, en partant de la droite.",
   });
   if (active !== null) caption = t(describe(steps[active]!));
   else if (done && !overflow) {
@@ -150,6 +153,11 @@ export function RippleAdder() {
             {bin(a)} + {bin(b)} = {bin(sum)}。10進数では {decimal}
           </>
         }
+        fr={
+          <>
+            {bin(a)} + {bin(b)} = {bin(sum)}, soit en décimal {decimal}
+          </>
+        }
       />
     );
   } else if (done)
@@ -168,15 +176,23 @@ export function RippleAdder() {
             と表示されます。
           </>
         }
+        fr={
+          <>
+            <strong style={{ color: "var(--bad)" }}>Dépassement !</strong> {a} + {b} = {a + b}, mais 4 bits ne
+            vont que jusqu’à {MAX}. La dernière retenue n’a nulle part où aller : l’additionneur affiche
+            donc {bin(sum)} = {sum}.
+          </>
+        }
       />
     );
 
   return (
     <Stage
-      title={{ en: "4-bit ripple-carry adder", ja: "4ビットのリップルキャリー加算器" }}
+      title={{ en: "4-bit ripple-carry adder", ja: "4ビットのリップルキャリー加算器", fr: "Additionneur à propagation de retenue sur 4 bits" }}
       hint={{
         en: "Click bits to pick two numbers, then press Add. Try 9 + 8. The answer needs a fifth bit, which is called overflow. Then switch to \"Inside: the gates\" and press Add again.",
         ja: "ビットをクリックして2つの数を決めたら、「足し算する」を押しましょう。9 + 8 を試すと、答えに5桁目が必要になります。これをオーバーフローといいます。次に「中身：ゲート」に切り替えて、もう一度「足し算する」を押してみましょう。",
+        fr: "Cliquez sur des bits pour choisir deux nombres, puis appuyez sur Additionner. Essayez 9 + 8. La réponse demande un cinquième bit : c’est ce qu’on appelle un dépassement. Passez ensuite à « Dedans : les portes » et appuyez de nouveau sur Additionner.",
       }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }} role="tablist">
@@ -216,14 +232,14 @@ export function RippleAdder() {
 
               {columns.map((c) => (
                 <Cell key={c} row={ROW.header} col={colOf(c)} style={{ color: "var(--accent-2)", fontWeight: 700, fontFamily: "var(--mono)" }}>
-                  {t({ en: `${2 ** c}s`, ja: `${2 ** c}の位` })}
+                  {t({ en: `${2 ** c}s`, ja: `${2 ** c}の位`, fr: `les ${2 ** c}` })}
                 </Cell>
               ))}
               <Cell row={ROW.header} col={colOf(WIDTH)} style={{ color: "var(--muted)", fontSize: ".8rem", opacity: 0.6 }}>
-                {t({ en: "no room", ja: "はみ出し" })}
+                {t({ en: "no room", ja: "はみ出し", fr: "en trop" })}
               </Cell>
               <Cell row={ROW.carry} col={1} style={{ justifyItems: "end", paddingRight: 10, color: "var(--muted)", fontSize: ".85rem" }}>
-                {t({ en: "carry", ja: "繰り上がり" })}
+                {t({ en: "carry", ja: "繰り上がり", fr: "retenue" })}
               </Cell>
               {steps.map(
                 (s, c) =>
@@ -255,7 +271,7 @@ export function RippleAdder() {
                         transition: "all .25s",
                       }}
                     >
-                      {t({ en: "ADDER", ja: "加算器" })}
+                      {t({ en: "ADDER", ja: "加算器", fr: "ADDIT." })}
                     </span>
                   </Cell>
                 );
@@ -263,7 +279,7 @@ export function RippleAdder() {
               <div style={{ gridRow: ROW.adder, gridColumn: `1 / ${WIDTH + 4}`, alignSelf: "end", borderBottom: "2px solid var(--line)" }} />
 
               <Cell row={ROW.sum} col={1} style={{ justifyItems: "end", paddingRight: 10, fontWeight: 800, fontSize: "1.2rem" }}>
-                {t({ en: "Sum", ja: "和" })}
+                {t({ en: "Sum", ja: "和", fr: "Somme" })}
               </Cell>
               <Cell row={ROW.sum} col={colOf(WIDTH)}>
                 {done && overflow && (
@@ -274,7 +290,7 @@ export function RippleAdder() {
                   >
                     <s>1</s>
                     <br />
-                    <span style={{ fontSize: ".7rem", fontFamily: "var(--font)" }}>{t({ en: "lost", ja: "消えた" })}</span>
+                    <span style={{ fontSize: ".7rem", fontFamily: "var(--font)" }}>{t({ en: "lost", ja: "消えた", fr: "perdue" })}</span>
                   </motion.span>
                 )}
               </Cell>
@@ -332,7 +348,7 @@ export function RippleAdder() {
           </p>
           <div className="controls">
             <button className="btn primary" onClick={start} disabled={running}>
-              {t({ en: "Add", ja: "足し算する" })}
+              {t({ en: "Add", ja: "足し算する", fr: "Additionner" })}
             </button>
           </div>
         </>

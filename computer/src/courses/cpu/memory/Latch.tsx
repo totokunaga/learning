@@ -74,36 +74,40 @@ export function Latch() {
     return () => window.clearTimeout(id);
   }, [held]);
 
-  let status: Bi = { en: "Q = 0. Press Set to store a 1.", ja: "Q = 0 です。「セット」を押して1を記憶させましょう。" };
+  let status: Bi = { en: "Q = 0. Press Set to store a 1.", ja: "Q = 0 です。「セット」を押して1を記憶させましょう。", fr: "Q = 0. Appuyez sur Set pour stocker un 1." };
   if (held === "set")
     status = {
       en: "S = 1. The OR lights up first, then the AND and Q. Q then flows back into the OR.",
       ja: "S = 1 です。まずORが光り、次にANDとQが光ります。QはORへ戻っていきます。",
+      fr: "S = 1. La porte OR s’allume d’abord, puis la porte AND et Q. Q revient ensuite dans la porte OR.",
     };
   else if (held === "reset")
     status = {
       en: "R = 1. The NOT outputs 0, the AND switches off, and the loop breaks.",
       ja: "R = 1 です。NOTが0を出力してANDがOFFになり、ループが切れます。",
+      fr: "R = 1. La porte NOT sort 0, la porte AND s’éteint et la boucle est coupée.",
     };
   else if (wires.q)
     status = {
       en: "Q = 1, and it stays 1 even though S is back to 0. The loop is storing the 1.",
       ja: "Q = 1 です。Sが0に戻っても、Qは1のままです。ループがこの1を記憶しています。",
+      fr: "Q = 1, et Q reste à 1 alors que S est revenu à 0. La boucle garde le 1 en mémoire.",
     };
 
   return (
     <Stage
-      title={{ en: "A latch: a loop that remembers one bit", ja: "ラッチ：1ビットを覚えるループ" }}
+      title={{ en: "A latch: a loop that remembers one bit", ja: "ラッチ：1ビットを覚えるループ", fr: "Un verrou : une boucle qui retient un bit" }}
       hint={{
         en: "Press Set and wait for the button's color to go back to normal (that means S is back at 0). Q stays at 1. Press Reset to clear it to 0.",
         ja: "「セット」を押して、ボタンの色が元に戻るまで待ちましょう（Sが0に戻ったしるしです）。Qは1のままです。「リセット」を押すと0に戻ります。",
+        fr: "Appuyez sur Set et attendez que le bouton reprenne sa couleur normale (cela veut dire que S est revenu à 0). Q reste à 1. Appuyez sur Reset pour le remettre à 0.",
       }}
     >
       <svg
         viewBox="0 0 620 260"
         width={620}
         role="img"
-        aria-label={t({ en: `Latch storing Q = ${Number(wires.q)}`, ja: `Q = ${Number(wires.q)} を記憶しているラッチ` })}
+        aria-label={t({ en: `Latch storing Q = ${Number(wires.q)}`, ja: `Q = ${Number(wires.q)} を記憶しているラッチ`, fr: `Verrou qui stocke Q = ${Number(wires.q)}` })}
       >
         <Wire d={WIRES.set} on={inputs.set} />
         <Wire d={WIRES.reset} on={inputs.reset} />
@@ -113,8 +117,8 @@ export function Latch() {
         <Wire d={WIRES.loop} on={wires.q} />
         <LoopFlow on={wires.q} />
         <Dot at={{ x: LOOP_X, y: and.output.y }} on={wires.q} />
-        <InputLabel y={orSet.y} label={t({ en: "S (set)", ja: "S（セット）" })} on={inputs.set} />
-        <InputLabel y={notIn.y} label={t({ en: "R (reset)", ja: "R（リセット）" })} on={inputs.reset} />
+        <InputLabel y={orSet.y} label={t({ en: "S (set)", ja: "S（セット）", fr: "S (mise à 1)" })} on={inputs.set} />
+        <InputLabel y={notIn.y} label={t({ en: "R (reset)", ja: "R（リセット）", fr: "R (mise à 0)" })} on={inputs.reset} />
         <text
           x={(LOOP_X + LOOP_LEFT) / 2}
           y={LOOP_TOP - 12}
@@ -123,19 +127,19 @@ export function Latch() {
           fontWeight={700}
           style={{ fill: wires.q ? "var(--accent)" : "var(--muted)", transition: "fill .3s" }}
         >
-          {t({ en: "↺ feedback loop: Q feeds back into the OR", ja: "↺ フィードバックループ：QがORの入力に戻る" })}
+          {t({ en: "↺ feedback loop: Q feeds back into the OR", ja: "↺ フィードバックループ：QがORの入力に戻る", fr: "↺ boucle de rétroaction : Q revient dans la porte OR" })}
         </text>
         <GateSymbol kind="OR" box={OR_BOX} on={wires.orOut} />
         <GateSymbol kind="NOT" box={NOT_BOX} on={wires.notReset} />
         <GateSymbol kind="AND" box={AND_BOX} on={wires.q} />
-        <Led at={Q_LED} on={wires.q} label={t({ en: "Q (stored)", ja: "Q（記憶中）" })} r={20} />
+        <Led at={Q_LED} on={wires.q} label={t({ en: "Q (stored)", ja: "Q（記憶中）", fr: "Q (mémorisé)" })} r={20} />
       </svg>
       <div className="controls">
         <button className={held === "set" ? "btn primary" : "btn"} onClick={() => setHeld("set")} aria-pressed={held === "set"}>
-          {t({ en: "Set (S)", ja: "セット（S）" })}
+          {t({ en: "Set (S)", ja: "セット（S）", fr: "Set (S)" })}
         </button>
         <button className={held === "reset" ? "btn primary" : "btn"} onClick={() => setHeld("reset")} aria-pressed={held === "reset"}>
-          {t({ en: "Reset (R)", ja: "リセット（R）" })}
+          {t({ en: "Reset (R)", ja: "リセット（R）", fr: "Reset (R)" })}
         </button>
       </div>
       <p aria-live="polite" style={{ margin: "12px 0 0", minHeight: "1.6em" }}>

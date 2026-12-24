@@ -10,32 +10,32 @@ type Station = { name: Bi; icon: string; color: string };
 type Item = { label: string; icon?: string; detail?: string };
 
 const LAUNDRY_STATIONS: Station[] = [
-  { name: { en: "Wash", ja: "洗う" }, icon: "🫧", color: "var(--electron)" },
-  { name: { en: "Dry", ja: "乾かす" }, icon: "🌀", color: "var(--warn)" },
-  { name: { en: "Fold", ja: "たたむ" }, icon: "🧺", color: "var(--good)" },
+  { name: { en: "Wash", ja: "洗う", fr: "Laver" }, icon: "🫧", color: "var(--electron)" },
+  { name: { en: "Dry", ja: "乾かす", fr: "Sécher" }, icon: "🌀", color: "var(--warn)" },
+  { name: { en: "Fold", ja: "たたむ", fr: "Plier" }, icon: "🧺", color: "var(--good)" },
 ];
 const LOADS: { label: Bi; icon: string }[] = [
-  { label: { en: "T-shirts", ja: "Tシャツ" }, icon: "👕" },
-  { label: { en: "Jeans", ja: "ジーンズ" }, icon: "👖" },
-  { label: { en: "Socks", ja: "くつした" }, icon: "🧦" },
-  { label: { en: "Dresses", ja: "ワンピース" }, icon: "👗" },
+  { label: { en: "T-shirts", ja: "Tシャツ", fr: "T-shirts" }, icon: "👕" },
+  { label: { en: "Jeans", ja: "ジーンズ", fr: "Jeans" }, icon: "👖" },
+  { label: { en: "Socks", ja: "くつした", fr: "Chaussettes" }, icon: "🧦" },
+  { label: { en: "Dresses", ja: "ワンピース", fr: "Robes" }, icon: "👗" },
 ];
 
 const CPU_STAGES: Station[] = [
-  { name: { en: "Fetch", ja: "フェッチ" }, icon: "📥", color: "var(--electron)" },
-  { name: { en: "Decode", ja: "デコード" }, icon: "🔍", color: "var(--accent-2)" },
-  { name: { en: "Execute", ja: "実行" }, icon: "⚙️", color: "var(--accent)" },
-  { name: { en: "Write", ja: "書き戻し" }, icon: "💾", color: "var(--warn)" },
+  { name: { en: "Fetch", ja: "フェッチ", fr: "Chargement" }, icon: "📥", color: "var(--electron)" },
+  { name: { en: "Decode", ja: "デコード", fr: "Décodage" }, icon: "🔍", color: "var(--accent-2)" },
+  { name: { en: "Execute", ja: "実行", fr: "Exécution" }, icon: "⚙️", color: "var(--accent)" },
+  { name: { en: "Write", ja: "書き戻し", fr: "Écriture" }, icon: "💾", color: "var(--warn)" },
 ];
 
 /** Notation that reads the same in every language. */
-const code = (s: string): Bi => ({ en: s, ja: s });
+const code = (s: string): Required<Bi> => ({ en: s, ja: s, fr: s });
 
-type CpuJob = Job & { detail: Bi };
+type CpuJob = Job & { detail: Required<Bi> };
 type HazardId = "smooth" | "data" | "branch";
 const PROGRAMS: Record<HazardId, { title: Bi; jobs: CpuJob[] }> = {
   smooth: {
-    title: { en: "No hazards", ja: "ハザードなし" },
+    title: { en: "No hazards", ja: "ハザードなし", fr: "Aucun aléa" },
     jobs: [
       { label: "I1", detail: code("LOAD R1 ← a") },
       { label: "I2", detail: code("LOAD R2 ← b") },
@@ -46,7 +46,7 @@ const PROGRAMS: Record<HazardId, { title: Bi; jobs: CpuJob[] }> = {
     ],
   },
   data: {
-    title: { en: "Data hazard", ja: "データハザード" },
+    title: { en: "Data hazard", ja: "データハザード", fr: "Aléa de données" },
     jobs: [
       { label: "I1", detail: code("LOAD R1 ← a") },
       { label: "I2", detail: code("LOAD R2 ← b") },
@@ -57,11 +57,11 @@ const PROGRAMS: Record<HazardId, { title: Bi; jobs: CpuJob[] }> = {
     ],
   },
   branch: {
-    title: { en: "Jump", ja: "ジャンプ" },
+    title: { en: "Jump", ja: "ジャンプ", fr: "Saut" },
     jobs: [
       { label: "I1", detail: code("LOAD R1 ← a") },
       { label: "I2", detail: code("LOAD R2 ← b") },
-      { label: "I3", detail: { en: "JMP to I4", ja: "JMP（I4へ）" }, branch: true },
+      { label: "I3", detail: { en: "JMP to I4", ja: "JMP（I4へ）", fr: "JMP vers I4" }, branch: true },
       { label: "I4", detail: code("ADD R3 ← R1+R2"), needs: 1 },
       { label: "I5", detail: code("LOAD R4 ← c") },
       { label: "I6", detail: code("LOAD R5 ← d") },
@@ -70,9 +70,9 @@ const PROGRAMS: Record<HazardId, { title: Bi; jobs: CpuJob[] }> = {
 };
 
 const PLAY = {
-  pause: { en: "❚❚ Pause", ja: "❚❚ 一時停止" },
-  replay: { en: "↺ Replay", ja: "↺ もう一度" },
-  play: { en: "▶ Play", ja: "▶ 再生" },
+  pause: { en: "❚❚ Pause", ja: "❚❚ 一時停止", fr: "❚❚ Pause" },
+  replay: { en: "↺ Replay", ja: "↺ もう一度", fr: "↺ Rejouer" },
+  play: { en: "▶ Play", ja: "▶ 再生", fr: "▶ Lecture" },
 } as const satisfies Record<string, Bi>;
 
 export default function PipelineLesson() {
@@ -82,6 +82,7 @@ export default function PipelineLesson() {
         <T
           en="In the last lesson, our toy CPU finished each instruction before it fetched the next. That leaves most of the hardware idle. While the ALU is busy executing, the parts that fetch and decode have nothing to do. Real CPUs use a trick you already know from doing laundry. Washing, drying, and folding each take 1 hour, and there are four baskets."
           ja="前のレッスンのおもちゃのCPUは、1つの命令を最後まで終えてから、次の命令をフェッチしていました。これでは、ハードウェアの大半が遊んでしまいます。ALUが実行で忙しい間、フェッチやデコードを受け持つ部品には、やることがありません。本物のCPUは、洗濯でおなじみの工夫を使っています。洗う・乾かす・たたむは、それぞれ1時間かかります。洗濯物は4回分あります。"
+          fr="Dans la leçon précédente, notre processeur jouet terminait chaque instruction avant de charger la suivante. La plus grande partie du matériel reste alors inactive. Pendant que l’UAL est occupée à exécuter, les parties qui chargent et décodent n’ont rien à faire. Les vrais processeurs utilisent une astuce que vous connaissez déjà grâce à la lessive. Laver, sécher et plier prennent chacun 1 heure, et il y a quatre paniers de linge."
         />
       </p>
 
@@ -104,17 +105,26 @@ export default function PipelineLesson() {
                 1回分の洗濯物が、汚れた状態からたたみ終わるまでにかかる時間は、やはり3時間です。パイプライン処理は、1回分を速くするわけではありません。洗う・乾かす・たたむが同時に進むので、洗濯物の山全体が早く片づくのです。1つを仕上げるのにかかる時間を<b>レイテンシ</b>、1時間あたりに仕上がる数を<b>スループット</b>と呼びます。パイプライン処理で上がるのは、スループットです。
               </>
             }
+            fr={
+              <>
+                Chaque panier met toujours 3 heures pour passer de sale à plié. Le pipeline ne rend pas un panier plus rapide. Il
+                fait finir toute la pile plus tôt, parce que le lavage, le séchage et le pliage se déroulent en même temps. Les
+                ingénieurs appellent <b>latence</b> le temps nécessaire pour un élément, et <b>débit</b> le nombre d’éléments
+                terminés par heure. Le pipeline augmente le débit.
+              </>
+            }
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="An instruction pipeline" ja="命令のパイプライン" />
+        <T en="An instruction pipeline" ja="命令のパイプライン" fr="Un pipeline d’instructions" />
       </h2>
       <p>
         <T
           en="A CPU splits the work of each instruction into stages, just like washing, drying and folding. The CPU in this lesson has four:"
           ja="CPUは、洗う・乾かす・たたむと同じように、1つの命令の処理をいくつかのステージに分けます。このレッスンのCPUには、ステージが4つあります。"
+          fr="Un processeur découpe le travail de chaque instruction en étages, comme le lavage, le séchage et le pliage. Le processeur de cette leçon en a quatre :"
         />
       </p>
       <ul>
@@ -122,6 +132,7 @@ export default function PipelineLesson() {
           <T
             en={<><b style={{ color: CPU_STAGES[0]!.color }}>Fetch</b> (F): get the instruction from memory.</>}
             ja={<><b style={{ color: CPU_STAGES[0]!.color }}>フェッチ</b>（F）：メモリから命令を取ってきます。</>}
+            fr={<><b style={{ color: CPU_STAGES[0]!.color }}>Chargement</b> (F, pour fetch) : aller chercher l’instruction en mémoire.</>}
           />
         </li>
         <li>
@@ -137,18 +148,26 @@ export default function PipelineLesson() {
                 <b style={{ color: CPU_STAGES[1]!.color }}>デコード</b>（D）：命令の意味を読み解き、必要なレジスタを読み出します。
               </>
             }
+            fr={
+              <>
+                <b style={{ color: CPU_STAGES[1]!.color }}>Décodage</b> (D, pour decode) : comprendre ce qu’elle signifie et lire
+                les registres dont elle a besoin.
+              </>
+            }
           />
         </li>
         <li>
           <T
             en={<><b style={{ color: CPU_STAGES[2]!.color }}>Execute</b> (E): do the work, such as an ALU calculation or a memory read for LOAD.</>}
             ja={<><b style={{ color: CPU_STAGES[2]!.color }}>実行</b>（E）：ALUでの計算や、LOADならメモリからの読み出しなど、命令の仕事をします。</>}
+            fr={<><b style={{ color: CPU_STAGES[2]!.color }}>Exécution</b> (E, pour execute) : faire le travail, comme un calcul de l’UAL ou une lecture en mémoire pour LOAD.</>}
           />
         </li>
         <li>
           <T
             en={<><b style={{ color: CPU_STAGES[3]!.color }}>Write back</b> (W): save the result into a register.</>}
             ja={<><b style={{ color: CPU_STAGES[3]!.color }}>書き戻し</b>（W）：結果をレジスタに保存します。</>}
+            fr={<><b style={{ color: CPU_STAGES[3]!.color }}>Écriture du résultat</b> (W, pour write back) : enregistrer le résultat dans un registre.</>}
           />
         </li>
       </ul>
@@ -156,12 +175,14 @@ export default function PipelineLesson() {
         <T
           en="The toy CPU did Execute and Write back together in its execute step. A pipeline gives saving the result its own stage. Each stage has its own hardware, so up to four different instructions can be inside the pipeline at once, one per stage."
           ja="おもちゃのCPUでは、実行と書き戻しを1つの「実行」の中で行っていました。パイプラインでは、結果の保存を独立したステージにします。ステージごとに別々のハードウェアがあるので、パイプラインの中には、ステージに1つずつ、最大4つの命令を同時に入れられます。"
+          fr="Le processeur jouet faisait l’exécution et l’écriture du résultat ensemble, dans son étape d’exécution. Un pipeline donne à l’enregistrement du résultat son propre étage. Chaque étage a son propre matériel, si bien que jusqu’à quatre instructions différentes peuvent se trouver en même temps dans le pipeline, une par étage."
         />
       </p>
       <p>
         <T
           en="This CPU is a little bigger than the toy CPU. It has six registers, R1 to R6, instead of A and B. LOAD R1 ← a copies a number from memory into R1, and a, b, c, and d name numbers in memory. ADD and SUB name all three registers they use, so ADD R5 ← R1+R2 puts R1 + R2 into R5. In the grid below, each row is one instruction and each column is one clock cycle, or one tick."
           ja="このCPUは、おもちゃのCPUより少し大きなものです。レジスタはAとBの2個ではなく、R1〜R6の6個あります。LOAD R1 ← a は、メモリにある数をR1にコピーします。a、b、c、dは、メモリの中の数の名前です。ADDとSUBは、使う3つのレジスタをすべて指定します。たとえば ADD R5 ← R1+R2 は、R1 + R2 の答えをR5に入れます。下の表では、各行が1つの命令、各列がクロックの1サイクル（1ティック）です。表のマスにあるF・D・E・Wは、各ステージの英語名（Fetch、Decode、Execute、Write back）の頭文字です。"
+          fr="Ce processeur est un peu plus grand que le processeur jouet. Il a six registres, de R1 à R6, au lieu de A et B. LOAD R1 ← a copie un nombre de la mémoire dans R1, et a, b, c et d désignent des nombres en mémoire. ADD et SUB nomment les trois registres qu’elles utilisent : ADD R5 ← R1+R2 met R1 + R2 dans R5. Dans la grille ci-dessous, chaque ligne est une instruction et chaque colonne un cycle d’horloge, c’est-à-dire un tic."
         />
       </p>
 
@@ -169,7 +190,7 @@ export default function PipelineLesson() {
       <RealPhotos ids={["intel-486-die-package"]} />
 
       <h2>
-        <T en="When the pipeline stalls" ja="パイプラインが止まるとき" />
+        <T en="When the pipeline stalls" ja="パイプラインが止まるとき" fr="Quand le pipeline se bloque" />
       </h2>
       <p>
         <T
@@ -187,6 +208,16 @@ export default function PipelineLesson() {
               パイプラインがいっぱいのまま進めるのは、どの命令も、使う値が間に合っているときだけです。前の命令がまだ書き込んでいない結果を必要とする命令は、待つしかありません。このように、パイプラインの流れをじゃまするものを<b>ハザード</b>と呼びます。上の<b>データハザード</b>を試してみましょう。⏸のマスは、結果を待っている命令です。このように待つことを<b>ストール</b>と呼びます。ストールすると、待っている命令の前に空きの枠ができます。この枠は、命令と同じようにパイプラインを流れていきます。この空きの枠を<b>バブル</b>と呼びます。
             </>
           }
+          fr={
+            <>
+              Un pipeline ne reste plein que si chaque instruction reçoit ses entrées à temps. Si une instruction a besoin d’un
+              résultat qu’une instruction précédente n’a pas encore écrit, elle doit attendre. Tout ce qui bloque ainsi
+              l’écoulement d’un pipeline s’appelle un <b>aléa</b> (hazard). Essayez <b>Aléa de données</b> ci-dessus. Chaque case
+              ⏸ est une instruction qui attend un résultat. Cette attente s’appelle une <b>suspension</b> (stall). La suspension
+              laisse une case vide qui avance dans le pipeline devant l’instruction en attente. Cette case vide s’appelle une{" "}
+              <b>bulle</b>.
+            </>
+          }
         />
       </p>
       <p>
@@ -201,6 +232,14 @@ export default function PipelineLesson() {
           ja={
             <>
               ジャンプもパイプラインを止めます。ジャンプは<b>分岐</b>とも呼ばれます。ジャンプ命令の実行が終わるまで、CPUは次にどの命令が来るのかわからないので、何もフェッチできません。ここでの例のように飛び先がすぐ次の命令でも、ジャンプを実行するまでCPUにはそれがわかりません。<b>ジャンプ</b>を選んで、フェッチのステージが空のままになるところを見てみましょう。
+            </>
+          }
+          fr={
+            <>
+              Les sauts bloquent aussi le pipeline. Un saut s’appelle aussi un <b>branchement</b>. Tant qu’un saut n’a pas été
+              exécuté, le processeur ne sait pas quelle instruction vient ensuite : il ne peut donc rien charger. C’est vrai même
+              quand le saut mène à la ligne suivante, comme ici. Essayez <b>Saut</b> et regardez l’étage de chargement rester
+              vide.
             </>
           }
         />
@@ -221,6 +260,13 @@ export default function PipelineLesson() {
                 最近のCPUのパイプラインは15〜20段もあります。そこでCPUは、ジャンプのたびに待つかわりに、どこへ飛ぶかを「予想」します。これを<b>分岐予測</b>と呼び、予想が当たる割合は90%をはるかに超えます。予想が外れたときは、途中まで進めた作業を捨てて、パイプラインを詰め直します。
               </>
             }
+            fr={
+              <>
+                Les processeurs modernes ont des pipelines de 15 à 20 étages. Au lieu d’attendre à chaque saut, ils{" "}
+                <i>devinent</i> où il va mener. C’est la <b>prédiction de branchement</b>, et elle tombe juste bien plus de 90 %
+                du temps. Quand elle se trompe, le processeur jette le travail à moitié fait et remplit de nouveau le pipeline.
+              </>
+            }
           />
         </p>
       </Callout>
@@ -236,6 +282,12 @@ export default function PipelineLesson() {
             ja={
               <>
                 ストールがなければ、1つの命令が始まってから終わるまでには、やはり4サイクルかかります。パイプラインがいっぱいになったら、<b>完了 ✓</b>の箱を見てください。新しい命令は、どれくらいの間隔で届くでしょう？
+              </>
+            }
+            fr={
+              <>
+                Même sans suspension, chaque instruction a toujours besoin de 4 cycles du début à la fin. Une fois le pipeline
+                plein, regardez le bac <b>terminé ✓</b>. À quel rythme une nouvelle instruction y arrive-t-elle ?
               </>
             }
           />
@@ -283,10 +335,11 @@ function LaundryStage() {
 
   return (
     <Stage
-      title={{ en: "Laundry day", ja: "洗濯の日" }}
+      title={{ en: "Laundry day", ja: "洗濯の日", fr: "Jour de lessive" }}
       hint={{
         en: "Pick a mode and press Play, then try the other one. Both modes wash, dry and fold the same four baskets. Only the schedule changes.",
         ja: "モードを選んで「再生」を押し、もう一方のモードでも試しましょう。どちらも同じ4回分の洗濯物を、洗って、乾かして、たたみます。違うのは作業の進め方だけです。",
+        fr: "Choisissez un mode et appuyez sur « Lecture », puis essayez l’autre. Les deux modes lavent, sèchent et plient les quatre mêmes paniers. Seule l’organisation du travail change.",
       }}
     >
       <div className="controls" style={{ marginTop: 0 }}>
@@ -297,7 +350,7 @@ function LaundryStage() {
             play.reset();
           }}
         >
-          <T en="One basket at a time" ja="1回分ずつ順番に" />
+          <T en="One basket at a time" ja="1回分ずつ順番に" fr="Un panier à la fois" />
         </ModeButton>
         <ModeButton
           on={pipelined}
@@ -306,11 +359,12 @@ function LaundryStage() {
             play.reset();
           }}
         >
-          <T en="Assembly line" ja="流れ作業" />
+          <T en="Assembly line" ja="流れ作業" fr="Travail à la chaîne" />
         </ModeButton>
       </div>
 
-      <Conveyor stations={LAUNDRY_STATIONS} items={loads} tl={tl} tick={play.tick} group="laundry" />
+      {/* 142px fits the widest laundry chip, 🧦 Chaussettes in French. */}
+      <Conveyor stations={LAUNDRY_STATIONS} items={loads} tl={tl} tick={play.tick} group="laundry" minSlot={142} />
       <CycleGrid
         tl={tl}
         items={loads}
@@ -322,15 +376,15 @@ function LaundryStage() {
 
       <div className="controls">
         <PlayControls play={play} />
-        <Counter label={t({ en: "hour", ja: "時間目" })} value={play.tick === 0 ? "–" : `${hour}`} />
-        <Counter label={t({ en: "baskets done", ja: "仕上がった洗濯物" })} value={`${finished} / ${LOADS.length}`} />
+        <Counter label={t({ en: "hour", ja: "時間目", fr: "heure" })} value={play.tick === 0 ? "–" : `${hour}`} />
+        <Counter label={t({ en: "baskets done", ja: "仕上がった洗濯物", fr: "paniers terminés" })} value={`${finished} / ${LOADS.length}`} />
       </div>
       <Compare
         rows={[
-          { label: t({ en: "One basket at a time", ja: "1回分ずつ順番に" }), value: tls.off.cycles, on: !pipelined },
-          { label: t({ en: "Assembly line", ja: "流れ作業" }), value: tls.on.cycles, on: pipelined },
+          { label: t({ en: "One basket at a time", ja: "1回分ずつ順番に", fr: "Un panier à la fois" }), value: tls.off.cycles, on: !pipelined },
+          { label: t({ en: "Assembly line", ja: "流れ作業", fr: "Travail à la chaîne" }), value: tls.on.cycles, on: pipelined },
         ]}
-        unit={t({ en: "hours", ja: "時間" })}
+        unit={t({ en: "hours", ja: "時間", fr: "heures" })}
         max={tls.off.cycles}
       />
     </Stage>
@@ -352,10 +406,11 @@ function InstructionStage() {
 
   return (
     <Stage
-      title={{ en: "A 4-stage pipeline", ja: "4段のパイプライン" }}
+      title={{ en: "A 4-stage pipeline", ja: "4段のパイプライン", fr: "Un pipeline à 4 étages" }}
       hint={{
         en: "Try each program in both modes. In Data hazard, look for the ⏸ cells.",
         ja: "3つのプログラムを、それぞれ両方のモードで試しましょう。「データハザード」では、⏸のマスを探してください。",
+        fr: "Essayez chaque programme dans les deux modes. Dans « Aléa de données », cherchez les cases ⏸.",
       }}
     >
       <div className="controls" style={{ marginTop: 0 }}>
@@ -366,7 +421,7 @@ function InstructionStage() {
             play.reset();
           }}
         >
-          <T en="Non-pipelined" ja="パイプラインなし" />
+          <T en="Non-pipelined" ja="パイプラインなし" fr="Sans pipeline" />
         </ModeButton>
         <ModeButton
           on={pipelined}
@@ -375,7 +430,7 @@ function InstructionStage() {
             play.reset();
           }}
         >
-          <T en="Pipelined" ja="パイプラインあり" />
+          <T en="Pipelined" ja="パイプラインあり" fr="Avec pipeline" />
         </ModeButton>
         <span style={{ width: 12 }} />
         {(Object.keys(PROGRAMS) as HazardId[]).map((id) => (
@@ -399,21 +454,21 @@ function InstructionStage() {
       <div className="controls">
         <PlayControls play={play} />
         <Counter
-          label={t({ en: "cycle", ja: "サイクル目" })}
+          label={t({ en: "cycle", ja: "サイクル目", fr: "cycle" })}
           value={play.tick === 0 ? "–" : `${Math.min(play.tick, tl.cycles)}`}
         />
-        <Counter label={t({ en: "finished", ja: "完了した命令" })} value={`${finished} / ${jobs.length}`} />
+        <Counter label={t({ en: "finished", ja: "完了した命令", fr: "terminées" })} value={`${finished} / ${jobs.length}`} />
         <Counter
-          label={t({ en: "instructions per cycle", ja: "1サイクルあたりの命令数" })}
+          label={t({ en: "instructions per cycle", ja: "1サイクルあたりの命令数", fr: "instructions par cycle" })}
           value={play.tick === 0 ? "–" : (finished / Math.max(1, Math.min(play.tick, tl.cycles))).toFixed(2)}
         />
       </div>
       <Compare
         rows={[
-          { label: t({ en: "Non-pipelined", ja: "パイプラインなし" }), value: tls.off.cycles, on: !pipelined },
-          { label: t({ en: "Pipelined", ja: "パイプラインあり" }), value: tls.on.cycles, on: pipelined },
+          { label: t({ en: "Non-pipelined", ja: "パイプラインなし", fr: "Sans pipeline" }), value: tls.off.cycles, on: !pipelined },
+          { label: t({ en: "Pipelined", ja: "パイプラインあり", fr: "Avec pipeline" }), value: tls.on.cycles, on: pipelined },
         ]}
-        unit={t({ en: "cycles", ja: "サイクル" })}
+        unit={t({ en: "cycles", ja: "サイクル", fr: "cycles" })}
         max={tls.off.cycles}
       />
       {pipelined && tls.on.cycles > ideal && (
@@ -435,12 +490,14 @@ function hazardNote(jobs: readonly CpuJob[], tl: Timeline, ideal: number): Bi {
     return {
       en: `${job.label} (${job.detail.en}) needs the result of ${source}, which isn't written until the end of cycle ${writtenAt}. So it waits. Stalls cost ${lost} extra cycle${lost === 1 ? "" : "s"}.`,
       ja: `${job.label}（${job.detail.ja}）は${source}の結果を必要としますが、その結果が書き込まれるのはサイクル${writtenAt}の終わりです。そのため、${job.label}は待ちます。ストールによって、全体で${lost}サイクル余分にかかります。`,
+      fr: `${job.label} (${job.detail.fr}) a besoin du résultat de ${source}, qui n’est écrit qu’à la fin du cycle ${writtenAt}. Elle attend donc. Les suspensions coûtent ${lost} cycle${lost > 1 ? "s" : ""} de plus.`,
     };
   }
   const br = jobs[jobs.findIndex((j) => j.branch)]?.label;
   return {
     en: `The CPU can't fetch past ${br ?? "the jump"} until that jump has executed, so Fetch sits empty. That costs ${lost} extra cycles.`,
     ja: `${br ?? "ジャンプ"}の実行が終わるまで、CPUはその先の命令をフェッチできないので、フェッチのステージが空になります。そのぶん余分に${lost}サイクルかかります。`,
+    fr: `Le processeur ne peut rien charger après ${br ?? "le saut"} tant que ce saut n’a pas été exécuté : l’étage de chargement reste vide. Cela coûte ${lost} cycles de plus.`,
   };
 }
 
@@ -479,10 +536,10 @@ function PlayControls({ play }: { play: ReturnType<typeof usePlayback> }) {
         <T {...(play.playing ? PLAY.pause : play.done ? PLAY.replay : PLAY.play)} />
       </button>
       <button type="button" className="btn" onClick={play.step} disabled={play.playing || play.done}>
-        <T en="Step ›" ja="ステップ ›" />
+        <T en="Step ›" ja="ステップ ›" fr="Étape ›" />
       </button>
       <button type="button" className="btn" onClick={play.reset}>
-        <T en="↺ Reset" ja="↺ リセット" />
+        <T en="↺ Reset" ja="↺ リセット" fr="↺ Réinitialiser" />
       </button>
     </>
   );
@@ -585,7 +642,7 @@ function Chip({ item, color, layoutId, stalled }: { item: Item; color: string; l
     >
       {item.icon && <span aria-hidden>{item.icon}</span>}
       <span className={item.icon ? undefined : "mono"}>{item.label}</span>
-      {stalled && <span aria-label={t({ en: "waiting", ja: "待っています" })}>⏸</span>}
+      {stalled && <span aria-label={t({ en: "waiting", ja: "待っています", fr: "en attente" })}>⏸</span>}
     </motion.div>
   );
 }
@@ -596,12 +653,15 @@ function Conveyor({
   tl,
   tick,
   group,
+  minSlot = 0,
 }: {
   stations: Station[];
   items: Item[];
   tl: Timeline;
   tick: number;
   group: string;
+  /** The narrowest a tray or station may get, so the widest chip fits inside it. */
+  minSlot?: number;
 }) {
   const t = useT();
   const cycle = tick - 1;
@@ -612,7 +672,7 @@ function Conveyor({
   const done = items.flatMap((_, i) => (finished(i) ? [i] : []));
   const running = tick > 0 && done.length < items.length;
   const tray = (title: string, list: number[], color: string) => (
-    <div style={{ flex: "1 1 110px", minWidth: 100 }}>
+    <div style={{ flex: `1 1 ${Math.max(110, minSlot)}px`, minWidth: Math.max(100, minSlot) }}>
       <div
         style={{
           fontSize: ".75rem",
@@ -647,12 +707,12 @@ function Conveyor({
   return (
     <LayoutGroup id={group}>
       <div style={{ display: "flex", gap: 8, alignItems: "stretch", flexWrap: "wrap", margin: "14px 0" }}>
-        {tray(t({ en: "to do", ja: "これから" }), waiting, "var(--line)")}
+        {tray(t({ en: "to do", ja: "これから", fr: "à faire" }), waiting, "var(--line)")}
         {stations.map((st, s) => {
           const job = slots[s];
           const cell = job === null || job === undefined ? null : cellAt(tl, job, cycle);
           return (
-            <div key={st.name.en} style={{ flex: "1 1 96px", minWidth: 92 }}>
+            <div key={st.name.en} style={{ flex: `1 1 ${Math.max(96, minSlot)}px`, minWidth: Math.max(92, minSlot) }}>
               <div
                 style={{
                   fontSize: ".75rem",
@@ -691,21 +751,21 @@ function Conveyor({
                     stalled={cell?.stalled}
                   />
                 ) : (
-                  <span style={{ color: "var(--muted)", fontSize: ".8rem" }}>{running ? t({ en: "○ empty", ja: "○ 空き" }) : ""}</span>
+                  <span style={{ color: "var(--muted)", fontSize: ".8rem" }}>{running ? t({ en: "○ empty", ja: "○ 空き", fr: "○ vide" }) : ""}</span>
                 )}
               </motion.div>
             </div>
           );
         })}
-        {tray(t({ en: "done ✓", ja: "完了 ✓" }), done, "var(--good)")}
+        {tray(t({ en: "done ✓", ja: "完了 ✓", fr: "terminé ✓" }), done, "var(--good)")}
       </div>
     </LayoutGroup>
   );
 }
 
 const GRID_LABEL: Record<"hour" | "cycle", Bi> = {
-  hour: { en: "Timeline grid. Each row is one basket, and each column is one hour.", ja: "タイムラインの表。各行が1回分の洗濯物、各列が1時間です。" },
-  cycle: { en: "Timeline grid. Each row is one instruction, and each column is one cycle.", ja: "タイムラインの表。各行が1つの命令、各列が1サイクルです。" },
+  hour: { en: "Timeline grid. Each row is one basket, and each column is one hour.", ja: "タイムラインの表。各行が1回分の洗濯物、各列が1時間です。", fr: "Grille chronologique. Chaque ligne est un panier, et chaque colonne une heure." },
+  cycle: { en: "Timeline grid. Each row is one instruction, and each column is one cycle.", ja: "タイムラインの表。各行が1つの命令、各列が1サイクルです。", fr: "Grille chronologique. Chaque ligne est une instruction, et chaque colonne un cycle." },
 };
 
 function CycleGrid({

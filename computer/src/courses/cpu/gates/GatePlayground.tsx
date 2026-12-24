@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Stage } from "../../../components/ui";
-import { T, useT } from "../../../i18n";
+import { pick, T, useT } from "../../../i18n";
 import { GATES, GATE_KINDS, rowIndex, truthTable, type GateKind } from "./logic";
 import { GateSymbol, Led, Wire, gatePorts, type Box } from "./svg";
 import { TruthTable } from "./TruthTable";
@@ -32,10 +32,11 @@ export function GatePlayground() {
 
   return (
     <Stage
-      title={{ en: "Gate playground", ja: "ゲートで遊んでみよう" }}
+      title={{ en: "Gate playground", ja: "ゲートで遊んでみよう", fr: "Bac à sable des portes" }}
       hint={{
         en: "Pick a gate, flip the inputs, or click a row of the truth table.",
         ja: "ゲートを選んで入力を切り替えてみましょう。真理値表の行をクリックしてもかまいません。",
+        fr: "Choisissez une porte, basculez les entrées, ou cliquez sur une ligne de la table de vérité.",
       }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 14 }} role="tablist">
@@ -49,7 +50,7 @@ export function GatePlayground() {
         <WiredInputs
           width={380}
           height={HEIGHT}
-          label={t({ en: `${kind} gate, output ${Number(out)}`, ja: `${kind}ゲート、出力は${Number(out)}` })}
+          label={t({ en: `${kind} gate, output ${Number(out)}`, ja: `${kind}ゲート、出力は${Number(out)}`, fr: `Porte ${kind}, sortie ${Number(out)}` })}
           inputs={ys.map((y, i) => ({ name: i === 0 ? "A" : "B", y, value: bits[i]!, onToggle: () => toggle(i) }))}
         >
           {ports.inputs.map((p, i) => (
@@ -67,10 +68,10 @@ export function GatePlayground() {
               <GateSymbol kind={kind} box={BOX} on={out} />
             </motion.g>
           </AnimatePresence>
-          <Led at={{ x: LED_X, y: 100 }} on={out} label={t({ en: "OUT", ja: "出力" })} />
+          <Led at={{ x: LED_X, y: 100 }} on={out} label={t({ en: "OUT", ja: "出力", fr: "SORTIE" })} />
         </WiredInputs>
         <TruthTable
-          columns={gate.arity === 1 ? ["A", t({ en: "OUT", ja: "出力" })] : ["A", "B", t({ en: "OUT", ja: "出力" })]}
+          columns={gate.arity === 1 ? ["A", t({ en: "OUT", ja: "出力", fr: "SORTIE" })] : ["A", "B", t({ en: "OUT", ja: "出力", fr: "SORTIE" })]}
           rows={table.map((r) => [...r.inputs, r.out])}
           outputs={1}
           active={rowIndex(inputs)}
@@ -81,6 +82,7 @@ export function GatePlayground() {
         <T
           en={<><strong style={{ color: "var(--accent)" }}>{kind}</strong> {gate.rule.en}</>}
           ja={<><strong style={{ color: "var(--accent)" }}>{kind}</strong>{gate.rule.ja}</>}
+          fr={<><strong style={{ color: "var(--accent)" }}>{kind}</strong> {pick(gate.rule, "fr")}</>}
         />
       </p>
     </Stage>

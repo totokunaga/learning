@@ -26,6 +26,7 @@ function describe({ address, access }: Report): Bi {
     return {
       en: `Address ${address}: HIT! L1 had a copy, so the load took ${access.cycles} cycles.`,
       ja: `アドレス ${address}：ヒット！L1にコピーがあったので、${access.cycles}サイクルで読み込めました。`,
+      fr: `Adresse ${address} : SUCCÈS ! L1 en avait une copie, donc la lecture a pris ${access.cycles} cycles.`,
     };
   const { evicted } = access;
   return {
@@ -34,6 +35,9 @@ function describe({ address, access }: Report): Bi {
     }`,
     ja: `アドレス ${address}：ミス。L1になかったので、CPUはRAMを${access.cycles}サイクル待ちました。これでキャッシュにコピーが入りました。${
       evicted === null ? "" : `このコピーは、いちばん長く使われていなかったアドレス ${evicted} と入れ替わりました。`
+    }`,
+    fr: `Adresse ${address} : DÉFAUT. Elle n’était pas dans L1, donc le processeur a attendu la RAM pendant ${access.cycles} cycles. Une copie est maintenant dans le cache.${
+      evicted === null ? "" : ` Cette copie a remplacé l’adresse ${evicted}, celle qui avait servi il y a le plus longtemps.`
     }`,
   };
 }
@@ -128,10 +132,11 @@ export function CacheDemo() {
 
   return (
     <Stage
-      title={{ en: "Cache hit vs. cache miss", ja: "キャッシュヒットとキャッシュミス" }}
+      title={{ en: "Cache hit vs. cache miss", ja: "キャッシュヒットとキャッシュミス", fr: "Succès de cache ou défaut de cache" }}
       hint={{
         en: "Click any RAM box to load it. Click the same one again and watch it come from the cache.",
         ja: "RAMのマスをクリックすると、その値を読み込みます。同じマスをもう一度クリックすると、今度はキャッシュから届くようすが見られます。",
+        fr: "Cliquez sur une case de la RAM pour la lire. Cliquez de nouveau sur la même et regardez-la arriver du cache.",
       }}
     >
       <svg
@@ -142,15 +147,16 @@ export function CacheDemo() {
         aria-label={t({
           en: "CPU, L1 cache with 4 slots, and RAM with 16 addresses",
           ja: "CPU、4つの枠があるL1キャッシュ、16個のアドレスがあるRAM",
+          fr: "Processeur, cache L1 à 4 emplacements et RAM à 16 adresses",
         })}
       >
         <path d={`M112 ${CPU.y} H190`} strokeWidth={4} style={{ stroke: "var(--line)" }} />
         <path d={`M360 ${CPU.y} H440`} strokeWidth={4} style={{ stroke: "var(--line)" }} />
         <text x={151} y={CPU.y - 10} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-          {t({ en: `${MEMORY.l1.cycles} cycles`, ja: `${MEMORY.l1.cycles}サイクル` })}
+          {t({ en: `${MEMORY.l1.cycles} cycles`, ja: `${MEMORY.l1.cycles}サイクル`, fr: `${MEMORY.l1.cycles} cycles` })}
         </text>
         <text x={400} y={CPU.y - 10} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-          {t({ en: `+${MEMORY.ram.cycles} cycles`, ja: `+${MEMORY.ram.cycles}サイクル` })}
+          {t({ en: `+${MEMORY.ram.cycles} cycles`, ja: `+${MEMORY.ram.cycles}サイクル`, fr: `+${MEMORY.ram.cycles} cycles` })}
         </text>
 
         <rect x={16} y={85} width={96} height={80} rx={12} strokeWidth={3} style={{ fill: "var(--panel-2)", stroke: "var(--accent-2)" }} />
@@ -158,12 +164,12 @@ export function CacheDemo() {
           CPU
         </text>
         <text x={CPU.x} y={145} textAnchor="middle" fontSize={13} style={{ fill: "var(--accent)", fontFamily: "var(--mono)" }}>
-          {got === null ? t({ en: "waiting", ja: "待機中" }) : t({ en: `got ${got}`, ja: `${got} を取得` })}
+          {got === null ? t({ en: "waiting", ja: "待機中", fr: "en attente" }) : t({ en: `got ${got}`, ja: `${got} を取得`, fr: `reçu ${got}` })}
         </text>
 
         <rect x={190} y={20} width={170} height={215} rx={12} strokeWidth={2} style={{ fill: "var(--panel-2)", stroke: "var(--line)" }} />
         <text x={275} y={42} textAnchor="middle" fontSize={14} fontWeight={800} style={{ fill: "var(--accent-2)" }}>
-          {t({ en: "L1 cache", ja: "L1キャッシュ" })}
+          {t({ en: "L1 cache", ja: "L1キャッシュ", fr: "Cache L1" })}
         </text>
         {cache.lines.map((line, i) => {
           const b = slotBox(i);
@@ -195,7 +201,7 @@ export function CacheDemo() {
                   exit={{ opacity: 0 }}
                   style={{ fill: line ? "var(--text)" : "var(--muted)", fontFamily: "var(--mono)" }}
                 >
-                  {line ? `#${line.address} → ${ramValue(line.address)}` : t({ en: "empty", ja: "空き" })}
+                  {line ? `#${line.address} → ${ramValue(line.address)}` : t({ en: "empty", ja: "空き", fr: "vide" })}
                 </motion.text>
               </AnimatePresence>
             </g>
@@ -210,7 +216,7 @@ export function CacheDemo() {
             fontWeight={800}
             style={{ fill: flash.kind === "hit" ? "var(--good)" : "var(--bad)" }}
           >
-            {flash.kind === "hit" ? t({ en: "HIT ✓", ja: "ヒット ✓" }) : t({ en: "MISS ✗", ja: "ミス ✗" })}
+            {flash.kind === "hit" ? t({ en: "HIT ✓", ja: "ヒット ✓", fr: "SUCCÈS ✓" }) : t({ en: "MISS ✗", ja: "ミス ✗", fr: "DÉFAUT ✗" })}
           </text>
         )}
 
@@ -226,7 +232,7 @@ export function CacheDemo() {
               key={a}
               role="button"
               tabIndex={busy ? -1 : 0}
-              aria-label={t({ en: `Load address ${a}`, ja: `アドレス ${a} を読み込む` })}
+              aria-label={t({ en: `Load address ${a}`, ja: `アドレス ${a} を読み込む`, fr: `Lire l’adresse ${a}` })}
               aria-disabled={busy}
               onClick={() => void run([a])}
               onKeyDown={onKey(a)}
@@ -269,15 +275,16 @@ export function CacheDemo() {
             : {
                 en: "The cache starts empty. Pick an address in RAM for the CPU to load.",
                 ja: "最初、キャッシュは空です。CPUに読み込ませたいアドレスをRAMから選びましょう。",
+                fr: "Le cache est vide au départ. Choisissez dans la RAM une adresse que le processeur va lire.",
               },
         )}
       </p>
       <div className="controls">
         <button className="btn primary" onClick={() => void run(LOOP)} disabled={busy}>
-          {t({ en: "🔁 Run a loop: load #4–#7 twice", ja: "🔁 ループを実行：#4〜#7 を2回読み込む" })}
+          {t({ en: "🔁 Run a loop: load #4–#7 twice", ja: "🔁 ループを実行：#4〜#7 を2回読み込む", fr: "🔁 Lancer une boucle : lire #4–#7 deux fois" })}
         </button>
         <button className="btn" onClick={reset} disabled={busy}>
-          {t({ en: "Empty the cache", ja: "キャッシュを空にする" })}
+          {t({ en: "Empty the cache", ja: "キャッシュを空にする", fr: "Vider le cache" })}
         </button>
         {loads > 0 && (
           <span style={{ fontFamily: "var(--mono)", fontSize: ".92rem" }}>
@@ -300,6 +307,17 @@ export function CacheDemo() {
                   <span style={{ color: "var(--good)" }}>ヒット {stats.hits}</span> ·{" "}
                   <span style={{ color: "var(--bad)" }}>ミス {stats.misses}</span> · {stats.cycles}サイクル
                   <span style={{ color: "var(--muted)" }}>（キャッシュなしなら {loads * MEMORY.ram.cycles}）</span>
+                </>
+              }
+              fr={
+                <>
+                  <span style={{ color: "var(--good)" }}>{stats.hits} succès</span>{" "}
+                  ·{" "}
+                  <span style={{ color: "var(--bad)" }}>
+                    {stats.misses} {stats.misses > 1 ? "défauts" : "défaut"}
+                  </span>{" "}
+                  · {stats.cycles} cycles{" "}
+                  <span style={{ color: "var(--muted)" }}>(sans cache : {loads * MEMORY.ram.cycles})</span>
                 </>
               }
             />

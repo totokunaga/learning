@@ -12,6 +12,9 @@ const isProse = (text: string) => PROSE.test(text) && !JAPANESE.test(text) && !P
 const GLSL = /#include </;
 const SENTENCE = /[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}/;
 const TEXT_ATTRS = new Set(["aria-label", "alt", "title", "placeholder"]);
+/** Files whose text must also be in French: the CPU course and everything the app shows around it. */
+const FRENCH = ["src/App.tsx", "src/glossary.ts", "src/components/", "src/courses/index.ts", "src/courses/cpu/"];
+type Branch = "en" | "ja" | "fr";
 
 type Problem = { file: string; line: number; rule: string; text: string };
 
@@ -22,10 +25,10 @@ function nameOf(n: ts.Node | undefined): string | undefined {
   return undefined;
 }
 
-function branch(node: ts.Node): "en" | "ja" | null {
+function branch(node: ts.Node): Branch | null {
   for (let p = node.parent; p; p = p.parent) {
     const name = nameOf(p);
-    if (name === "en" || name === "ja") return name;
+    if (name === "en" || name === "ja" || name === "fr") return name;
   }
   return null;
 }
@@ -53,6 +56,7 @@ function literalText(n: ts.Expression | undefined): string | undefined {
 function lint(file: string): Problem[] {
   const src = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const out: Problem[] = [];
+  const french = FRENCH.some((f) => file.replace(ROOT, "").startsWith(f));
   const report = (node: ts.Node, rule: string, text: string) =>
     out.push({ file: file.replace(ROOT, ""), line: src.getLineAndCharacterOfPosition(node.getStart()).line + 1, rule, text: text.trim().slice(0, 80) });
 
@@ -64,16 +68,20 @@ function lint(file: string): Problem[] {
 
     if (ts.isObjectLiteralExpression(node)) {
       const get = (k: string) => node.properties.find((p) => nameOf(p) === k) as ts.PropertyAssignment | undefined;
-      const en = literalText(get("en")?.initializer), ja = literalText(get("ja")?.initializer);
+      const en = literalText(get("en")?.initializer), ja = literalText(get("ja")?.initializer), fr = literalText(get("fr")?.initializer);
       if (en !== undefined && en === ja && isProse(en)) report(node, "untranslated-pair", en);
+      if (en !== undefined && en === fr && SENTENCE.test(en)) report(node, "english-in-fr", en);
+      if (french && get("en") && get("ja") && !get("fr")) report(node, "missing-fr", node.getText());
     }
     if (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) {
       const attr = (k: string) => node.attributes.properties.find((p) => nameOf(p) === k) as ts.JsxAttribute | undefined;
-      const en = literalText(attr("en")?.initializer as ts.Expression), ja = literalText(attr("ja")?.initializer as ts.Expression);
+      const en = literalText(attr("en")?.initializer as ts.Expression), ja = literalText(attr("ja")?.initializer as ts.Expression), fr = literalText(attr("fr")?.initializer as ts.Expression);
       if (en !== undefined && en === ja && isProse(en)) report(node, "untranslated-pair", en);
+      if (en !== undefined && en === fr && SENTENCE.test(en)) report(node, "english-in-fr", en);
+      if (french && attr("en") && attr("ja") && !attr("fr")) report(node, "missing-fr", node.getText());
     }
 
-    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && !CSS_VALUE.test(node.text) && !GLSL.test(node.text) && branch(node) !== "en" && !exempt(node))
+    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && !CSS_VALUE.test(node.text) && !GLSL.test(node.text) && branch(node) !== "en" && branch(node) !== "fr" && !exempt(node))
       report(node, branch(node) === "ja" ? "english-in-ja" : "english-sentence", node.text);
 
     ts.forEachChild(node, visit);
@@ -88,5 +96,5 @@ const files = [...new Glob("src/**/*.{ts,tsx}").scanSync({ cwd: ROOT, absolute: 
 const problems = files.sort().flatMap(lint);
 for (const p of problems) console.log(`${p.file}:${p.line}  ${p.rule.padEnd(18)} ${p.text}`);
 const byFile = Object.entries(Object.groupBy(problems, (p) => p.file)).map(([f, ps]) => `${ps!.length.toString().padStart(4)}  ${f}`);
-console.log(problems.length ? `\n${problems.length} untranslated strings\n${byFile.join("\n")}` : "i18n: all text is bilingual");
+console.log(problems.length ? `\n${problems.length} untranslated strings\n${byFile.join("\n")}` : "i18n: all text is translated");
 process.exit(problems.length ? 1 : 0);

@@ -4,20 +4,21 @@ import type { Interview, InterviewQuestion, Track } from "../courses/types";
 import { T, useT, type Bi } from "../i18n";
 
 const TRACK: Record<Track, Bi> = {
-  hardware: { en: "Hardware engineer", ja: "ハードウェアエンジニア" },
-  software: { en: "Software engineer", ja: "ソフトウェアエンジニア" },
+  hardware: { en: "Hardware engineer", ja: "ハードウェアエンジニア", fr: "Ingénieur matériel" },
+  software: { en: "Software engineer", ja: "ソフトウェアエンジニア", fr: "Ingénieur logiciel" },
 };
 
 export function InterviewCard({ id, interview }: { id: string; interview: Interview }) {
   return (
     <section className="interview">
       <h2>
-        <T en="Interview questions" ja="面接で聞かれる質問" />
+        <T en="Interview questions" ja="面接で聞かれる質問" fr="Questions d’entretien" />
       </h2>
       <p className="interview-lead">
         <T
           en="Engineers get asked questions like these in job interviews. Answer in your own words first, then open the model answer and compare."
           ja="エンジニアの採用面接では、このような質問がよく出ます。まず自分の言葉で答えてから、模範解答を開いて比べてみましょう。"
+          fr="Les ingénieurs entendent ce genre de questions en entretien d’embauche. Répondez d’abord avec vos propres mots, puis ouvrez la réponse modèle pour comparer."
         />
       </p>
       <ol className="interview-list">
@@ -58,8 +59,8 @@ function Question({ storageKey, n, q }: { storageKey: string; n: number; q: Inte
         rows={3}
         value={draft}
         onChange={(e) => write(e.target.value)}
-        aria-label={t({ en: `Your answer to question ${n}`, ja: `質問${n}へのあなたの答え` })}
-        placeholder={t({ en: "Write your answer here", ja: "ここに自分の答えを書きましょう" })}
+        aria-label={t({ en: `Your answer to question ${n}`, ja: `質問${n}へのあなたの答え`, fr: `Votre réponse à la question ${n}` })}
+        placeholder={t({ en: "Write your answer here", ja: "ここに自分の答えを書きましょう", fr: "Écrivez votre réponse ici" })}
       />
       <button
         type="button"
@@ -71,7 +72,7 @@ function Question({ storageKey, n, q }: { storageKey: string; n: number; q: Inte
         <span aria-hidden className="interview-chevron">
           {open ? "▾" : "▸"}
         </span>{" "}
-        {open ? t({ en: "Hide the model answer", ja: "模範解答を閉じる" }) : t({ en: "Show the model answer", ja: "模範解答を見る" })}
+        {open ? t({ en: "Hide the model answer", ja: "模範解答を閉じる", fr: "Masquer la réponse modèle" }) : t({ en: "Show the model answer", ja: "模範解答を見る", fr: "Voir la réponse modèle" })}
       </button>
       <div id={answerId}>
         <AnimatePresence initial={false}>

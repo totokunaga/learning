@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { GLOSSARY } from "./glossary";
+import { courses } from "./courses";
 
 const root = fileURLToPath(new URL("./courses/", import.meta.url));
 
@@ -15,14 +16,17 @@ for (const file of readdirSync(root, { recursive: true, encoding: "utf8" }).filt
     uses.set(key!, files);
   }
 
+/** A lesson file wraps a term once per language its course is written in. */
+const languages = (file: string) => courses.find((c) => file.startsWith(`${c.id}/`))?.langs.length ?? 2;
+
 describe("glossary", () => {
   it("shows every definition in some lesson", () => {
     expect(Object.keys(GLOSSARY).filter((key) => !uses.has(key))).toEqual([]);
   });
 
-  it("shows each definition at one first appearance, once in English and once in Japanese", () => {
+  it("shows each definition at one first appearance, once in each language of its course", () => {
     const misplaced = [...uses]
-      .filter(([, files]) => files.size !== 1 || [...files.values()][0] !== 2)
+      .filter(([, files]) => files.size !== 1 || [...files][0]![1] !== languages([...files][0]![0]))
       .map(([key, files]) => `${key}: ${[...files].map(([file, n]) => `${file} x${n}`).join(", ")}`);
     expect(misplaced).toEqual([]);
   });

@@ -27,7 +27,11 @@ export default function Workbench({ parts, label }: { parts: readonly PartKind[]
     <div ref={host} className="build-scene" role="img" aria-label={label}>
       {failed && (
         <p className="build-failed">
-          {t({ en: "This browser can't show 3D graphics (WebGL).", ja: "このブラウザでは3Dグラフィックス（WebGL）を表示できません。" })}
+          {t({
+            en: "This browser can't show 3D graphics (WebGL).",
+            ja: "このブラウザでは3Dグラフィックス（WebGL）を表示できません。",
+            fr: "Ce navigateur ne peut pas afficher de graphismes 3D (WebGL).",
+          })}
         </p>
       )}
     </div>

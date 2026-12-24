@@ -37,15 +37,16 @@ export function FetchRace() {
 
   return (
     <Stage
-      title={{ en: "Race to the data", ja: "データまでの競争" }}
+      title={{ en: "Race to the data", ja: "データまでの競争", fr: "La course aux données" }}
       hint={{
         en: "Press the button. The CPU asks every level for a value at the same moment. Reading a value from memory is called a load.",
         ja: "ボタンを押すと、CPUがすべての階層へ同時に値を取りに行きます。メモリから値を読み込むことを「ロード」といいます。",
+        fr: "Appuyez sur le bouton. Le processeur demande une valeur à tous les niveaux au même moment. Aller chercher une valeur en mémoire s’appelle une lecture (load).",
       }}
     >
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 12px", marginBottom: 12 }}>
         <span style={{ color: "var(--muted)", whiteSpace: "nowrap" }}>
-          <T en="Cycles waited:" ja="待ったサイクル数：" />
+          <T en="Cycles waited:" ja="待ったサイクル数：" fr="Cycles d’attente :" />
         </span>
         <span style={{ fontFamily: "var(--mono)", fontSize: "1.8rem", fontWeight: 800, color: "var(--accent)", minWidth: "4ch" }}>
           {Math.floor(cycles)}
@@ -54,6 +55,7 @@ export function FetchRace() {
           <T
             en={`This race runs in slow motion. Here one cycle lasts ${MS_PER_CYCLE} ms. On a real 3 GHz CPU, it lasts ⅓ of a nanosecond.`}
             ja={`このレースはスロー再生です。ここでは1サイクルが${MS_PER_CYCLE}\u00a0msですが、3\u00a0GHzの本物のCPUでは⅓ナノ秒です。`}
+            fr={`Cette course est au ralenti. Ici, un cycle dure ${MS_PER_CYCLE} ms. Sur un vrai processeur à 3 GHz, il dure ⅓ de nanoseconde.`}
           />
         </span>
       </div>
@@ -69,16 +71,16 @@ export function FetchRace() {
           }}
         >
           <span style={head}>
-            <T en="Level" ja="階層" />
+            <T en="Level" ja="階層" fr="Niveau" />
           </span>
           <span style={head}>
-            <T en="CPU → data" ja="CPU → データ" />
+            <T en="CPU → data" ja="CPU → データ" fr="CPU → donnée" />
           </span>
           <span style={head}>
-            <T en="Cycles" ja="サイクル数" />
+            <T en="Cycles" ja="サイクル数" fr="Cycles" />
           </span>
           <span style={head}>
-            <T en="If 1 cycle were 1 second" ja="1サイクルが1秒だとしたら" />
+            <T en="If 1 cycle were 1 second" ja="1サイクルが1秒だとしたら" fr="Si 1 cycle durait 1 seconde" />
           </span>
           {HIERARCHY.map((id) => {
             const level = MEMORY[id];
@@ -132,13 +134,14 @@ export function FetchRace() {
       </div>
       <div className="controls">
         <button className="btn primary" onClick={() => setStartedAt(performance.now())} disabled={running}>
-          🏁 {over ? t({ en: "Race again", ja: "もう一度" }) : t({ en: "Load a value!", ja: "値をロード！" })}
+          🏁 {over ? t({ en: "Race again", ja: "もう一度", fr: "Relancer la course" }) : t({ en: "Load a value!", ja: "値をロード！", fr: "Lire une valeur !" })}
         </button>
         {over && (
           <span style={{ color: "var(--warn)" }}>
             <T
               en={`The value from the SSD has covered only ${ssdShare}% of the way. At this speed, it would take ${ssdEta.en} to arrive.`}
               ja={`SSDからの値は、まだ道のりの${ssdShare}%しか進んでいません。この速さだと、届くまでに${ssdEta.ja}かかります。`}
+              fr={`La valeur venue du SSD n’a parcouru que ${ssdShare.replace(".", ",")} % du chemin. À cette vitesse, elle mettrait ${t(ssdEta)} à arriver.`}
             />
           </span>
         )}

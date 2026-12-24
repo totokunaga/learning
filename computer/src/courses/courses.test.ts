@@ -54,15 +54,17 @@ describe("interview short answers", () => {
     for (const q of questions) {
       expect(sentences(q.short.en).length, q.id).toBeLessThanOrEqual(2);
       expect(sentences(q.short.ja).length, q.id).toBeLessThanOrEqual(2);
+      if (q.short.fr) expect(sentences(q.short.fr).length, q.id).toBeLessThanOrEqual(2);
     }
   });
 
-  it("start a why question's answer with Because, and end its Japanese with から or ため", () => {
+  it("start a why question's answer with Because and Parce que, and end its Japanese with から or ため", () => {
     const why = questions.filter((q) => /^Why\b/.test(firstAsked(q.question.en).trim()));
     expect(why.length).toBeGreaterThan(0);
     for (const q of why) {
       expect(q.short.en, q.id).toMatch(/^Because\b/);
       expect(sentences(q.short.ja)[0], q.id).toMatch(/(から|ため)(です|だ)?。$/);
+      if (q.short.fr) expect(q.short.fr, q.id).toMatch(/^Parce qu/);
     }
   });
 

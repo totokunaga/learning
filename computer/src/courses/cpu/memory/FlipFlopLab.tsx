@@ -31,26 +31,29 @@ const ADDER_MS = 250;
 const TABS: readonly { id: Tab; label: Bi; hint: Bi }[] = [
   {
     id: "latch",
-    label: { en: "D latch", ja: "Dラッチ" },
+    label: { en: "D latch", ja: "Dラッチ", fr: "Verrou D" },
     hint: {
       en: "Switch E to 1, then flip D and watch Q follow, one gate delay per step. Then switch E to 0 and flip D again. Q stays the same.",
       ja: "Eを1にしてからDを切り替え、Qが1ゲート遅延ずつ追いつくようすを見ましょう。次にEを0にしてDを切り替えても、Qは変わりません。",
+      fr: "Mettez E à 1, puis basculez D et regardez Q suivre, un délai de porte par étape. Mettez ensuite E à 0 et basculez D de nouveau. Q ne change pas.",
     },
   },
   {
     id: "flipflop",
-    label: { en: "Flip-flop", ja: "フリップフロップ" },
+    label: { en: "Flip-flop", ja: "フリップフロップ", fr: "Bascule" },
     hint: {
       en: "Press One tick to copy D into Q. Then switch CLK to 1 and flip D a few times. Q does not change.",
       ja: "「1ティック」を押すと、DがQに写されます。次にCLKを1にして、Dを何度か切り替えてみましょう。Qは変わりません。",
+      fr: "Appuyez sur « Un tic » pour copier D dans Q. Mettez ensuite CLK à 1 et basculez D plusieurs fois. Q ne change pas.",
     },
   },
   {
     id: "edge",
-    label: { en: "Why the edge matters", ja: "立ち上がりが大事なわけ" },
+    label: { en: "Why the edge matters", ja: "立ち上がりが大事なわけ", fr: "Pourquoi le front compte" },
     hint: {
       en: `Hold the clock button for about 2 seconds, then let go. The demo slows the adder down to ${ADDER_MS / 1000} s per sum so you can watch each pass.`,
       ja: `クロックのボタンを2秒ほど押し続けてから離しましょう。1周ずつ見えるように、このデモの加算器は1回の足し算に${ADDER_MS / 1000}秒かけています。`,
+      fr: `Maintenez le bouton d’horloge environ 2 secondes, puis relâchez-le. La démo ralentit l’additionneur à ${(ADDER_MS / 1000).toLocaleString("fr")} s par somme pour que vous puissiez suivre chaque passage.`,
     },
   },
 ];
@@ -60,7 +63,7 @@ export function FlipFlopLab() {
   const [tab, setTab] = useState<Tab>("latch");
   const current = TABS.find((x) => x.id === tab)!;
   return (
-    <Stage title={{ en: "Inside a flip-flop", ja: "フリップフロップの中身" }} hint={current.hint}>
+    <Stage title={{ en: "Inside a flip-flop", ja: "フリップフロップの中身", fr: "À l’intérieur d’une bascule" }} hint={current.hint}>
       <div className="controls mem-tabs" role="tablist">
         {TABS.map((x) => (
           <button
@@ -142,7 +145,7 @@ function SrBlock({ q }: { q: boolean }) {
   const t = useT();
   const reduce = useReducedMotion();
   const cx = SR.x + SR.w / 2;
-  const sub = t({ en: ["the loop from", "the stage above"], ja: ["上のステージの", "ループ"] });
+  const sub = t({ en: ["the loop from", "the stage above"], ja: ["上のステージの", "ループ"], fr: ["la boucle", "ci-dessus"] });
   return (
     <g>
       <rect x={SR.x} y={SR.y} width={SR.w} height={SR.h} rx={14} strokeWidth={2.5} style={{ fill: "var(--panel-2)", stroke: q ? "var(--accent)" : "var(--accent-2)", transition: "stroke .3s" }} />
@@ -156,7 +159,7 @@ function SrBlock({ q }: { q: boolean }) {
         Q
       </text>
       <text x={cx} y={SR.y + 50} textAnchor="middle" fontSize={15} fontWeight={800} style={{ fill: "var(--text)" }}>
-        {t({ en: "SR latch", ja: "SRラッチ" })}
+        {t({ en: "SR latch", ja: "SRラッチ", fr: "Verrou SR" })}
       </text>
       {sub.map((line, i) => (
         <text key={i} x={cx} y={SR.y + 70 + i * 15} textAnchor="middle" fontSize={12} style={{ fill: "var(--muted)" }}>
@@ -204,16 +207,19 @@ function latchStatus(bench: Bench<DLatchWires, DLatchInputs>, moving: boolean, d
     return {
       en: "The change is moving through the gates, one gate delay per step.",
       ja: "変化がゲートを1つずつ伝わっています。1ステップが1ゲート遅延です。",
+      fr: "Le changement traverse les portes, un délai de porte par étape.",
     };
-  const took: Bi = delays ? { en: ` That change took ${delays} gate delay${delays === 1 ? "" : "s"}.`, ja: `この変化には${delays}ゲート遅延かかりました。` } : { en: "", ja: "" };
+  const took: Required<Bi> = delays ? { en: ` That change took ${delays} gate delay${delays === 1 ? "" : "s"}.`, ja: `この変化には${delays}ゲート遅延かかりました。`, fr: ` Ce changement a pris ${delays} délai${delays > 1 ? "s" : ""} de porte.` } : { en: "", ja: "", fr: "" };
   if (bench.inputs.e)
     return {
       en: `E = 1, so the latch is open. Q follows D, and Q is now ${q}.${took.en}`,
       ja: `E = 1 なので、ラッチは開いています。QはDに従い、いまQ = ${q} です。${took.ja}`,
+      fr: `E = 1, donc le verrou est ouvert. Q suit D, et Q vaut maintenant ${q}.${took.fr}`,
     };
   return {
     en: `E = 0, so both AND gates output 0. S and R stay 0, and the latch holds Q = ${q} however D changes.${took.en}`,
     ja: `E = 0 なので、2つのANDゲートはどちらも0を出力します。SとRは0のままなので、Dがどう変わっても、ラッチはQ = ${q} を保ちます。${took.ja}`,
+    fr: `E = 0, donc les deux portes AND sortent 0. S et R restent à 0, et le verrou garde Q = ${q} quelle que soit la valeur de D.${took.fr}`,
   };
 }
 
@@ -234,7 +240,7 @@ function DLatchTab() {
   const q = wires.latch.q;
   return (
     <>
-      <svg viewBox="0 0 600 240" width={600} role="img" aria-label={t({ en: `D latch, D = ${Number(inputs.d)}, E = ${Number(inputs.e)}, Q = ${Number(q)}`, ja: `Dラッチ。D = ${Number(inputs.d)}、E = ${Number(inputs.e)}、Q = ${Number(q)}` })}>
+      <svg viewBox="0 0 600 240" width={600} role="img" aria-label={t({ en: `D latch, D = ${Number(inputs.d)}, E = ${Number(inputs.e)}, Q = ${Number(q)}`, ja: `Dラッチ。D = ${Number(inputs.d)}、E = ${Number(inputs.e)}、Q = ${Number(q)}`, fr: `Verrou D, D = ${Number(inputs.d)}, E = ${Number(inputs.e)}, Q = ${Number(q)}` })}>
         <Wire d={D_WIRES.d} on={inputs.d} />
         <Wire d={D_WIRES.dDown} on={inputs.d} />
         <Wire d={D_WIRES.notD} on={wires.notD} />
@@ -261,7 +267,7 @@ function DLatchTab() {
           R = (NOT D) AND E
         </WireLabel>
         <Pin at={D_PIN} on={inputs.d} label="D" />
-        <Pin at={E_PIN} on={inputs.e} label={t({ en: "E (enable)", ja: "E（イネーブル）" })} />
+        <Pin at={E_PIN} on={inputs.e} label={t({ en: "E (enable)", ja: "E（イネーブル）", fr: "E (activation)" })} />
         <SrBlock q={q} />
         <OutLed at={LATCH_Q} on={q} label="Q" />
       </svg>
@@ -334,10 +340,10 @@ function LatchBlock({ box, title, open, q }: { box: Box; title: string; open: bo
         {q ? 1 : 0}
       </text>
       <text x={cx} y={box.y + 96} textAnchor="middle" fontSize={14} fontWeight={800} style={{ fill: open ? "var(--accent)" : "var(--warn)" }}>
-        {open ? t({ en: "open", ja: "開いている" }) : t({ en: "closed", ja: "閉じている" })}
+        {open ? t({ en: "open", ja: "開いている", fr: "ouvert" }) : t({ en: "closed", ja: "閉じている", fr: "fermé" })}
       </text>
       <text x={cx} y={box.y + 112} textAnchor="middle" fontSize={13} style={{ fill: "var(--muted)" }}>
-        {open ? t({ en: "Q follows its input", ja: "Qが入力に従う" }) : t({ en: "Q holds its bit", ja: "Qを保持" })}
+        {open ? t({ en: "Q follows its input", ja: "Qが入力に従う", fr: "Q suit son entrée" }) : t({ en: "Q holds its bit", ja: "Qを保持", fr: "Q garde son bit" })}
       </text>
     </g>
   );
@@ -355,10 +361,10 @@ const sampleOf = ({ wires, inputs }: Bench<FlipFlopWires, FlipFlopInputs>): Samp
 const sameSample = (a: Sample, b: Sample) => a.d === b.d && a.clk === b.clk && a.firstQ === b.firstQ && a.q === b.q;
 
 const ROWS: readonly { key: keyof Sample; label: Bi; color: string }[] = [
-  { key: "d", label: { en: "D", ja: "D" }, color: "var(--electron)" },
-  { key: "clk", label: { en: "CLK", ja: "CLK" }, color: "var(--accent-2)" },
-  { key: "firstQ", label: { en: "first Q", ja: "1つ目のQ" }, color: "var(--warn)" },
-  { key: "q", label: { en: "Q", ja: "Q" }, color: "var(--accent)" },
+  { key: "d", label: { en: "D", ja: "D", fr: "D" }, color: "var(--electron)" },
+  { key: "clk", label: { en: "CLK", ja: "CLK", fr: "CLK" }, color: "var(--accent-2)" },
+  { key: "firstQ", label: { en: "first Q", ja: "1つ目のQ", fr: "premier Q" }, color: "var(--warn)" },
+  { key: "q", label: { en: "Q", ja: "Q", fr: "Q" }, color: "var(--accent)" },
 ];
 const SCOPE_X0 = 92;
 const SCOPE_X1 = 592;
@@ -379,7 +385,7 @@ function Scope({ trace }: { trace: readonly Sample[] }) {
       width={600}
       className="mem-scope"
       role="img"
-      aria-label={t({ en: `Timing diagram of the last ${HISTORY} gate delays`, ja: `直近${HISTORY}ゲート遅延ぶんのタイミング図` })}
+      aria-label={t({ en: `Timing diagram of the last ${HISTORY} gate delays`, ja: `直近${HISTORY}ゲート遅延ぶんのタイミング図`, fr: `Chronogramme des ${HISTORY} derniers délais de porte` })}
     >
       {ROWS.map((row, r) => {
         const y = ROW_Y0 + r * ROW_GAP;
@@ -419,20 +425,23 @@ function flipFlopStatus(bench: Bench<FlipFlopWires, FlipFlopInputs>, trace: read
     return {
       en: `CLK = 0. The first latch is open and follows D. The second latch is closed, so Q holds ${q}.`,
       ja: `CLK = 0 です。1つ目のラッチは開いていて、Dに従います。2つ目のラッチは閉じているので、Qは${q}を保ちます。`,
+      fr: `CLK = 0. Le premier verrou est ouvert et suit D. Le second est fermé, donc Q garde ${q}.`,
     };
   let rise = -1;
   trace.forEach((s, k) => {
     if (k > 0 && s.clk && !trace[k - 1]!.clk) rise = k;
   });
   const wiggles = rise < 0 ? 0 : trace.slice(rise + 1).filter((s, k) => s.d !== trace[rise + k]!.d).length;
-  const base: Bi = {
+  const base: Required<Bi> = {
     en: `CLK = 1. At the rising edge the first latch closed with the value D had, and the second latch opened to pass it on to Q.`,
     ja: `CLK = 1 です。クロックの立ち上がりで、1つ目のラッチはそのときのDの値を持ったまま閉じ、2つ目のラッチが開いてその値をQへ渡しました。`,
+    fr: `CLK = 1. Au front montant, le premier verrou s’est fermé sur la valeur qu’avait D, et le second s’est ouvert pour la transmettre à Q.`,
   };
   if (wiggles === 0) return base;
   return {
     en: `${base.en} Since then D changed ${wiggles} time${wiggles === 1 ? "" : "s"}, and Q stayed ${q}.`,
     ja: `${base.ja}それからDは${wiggles}回変わりましたが、Qは${q}のままです。`,
+    fr: `${base.fr} Depuis, D a changé ${wiggles} fois, et Q est resté à ${q}.`,
   };
 }
 
@@ -465,7 +474,7 @@ function FlipFlopTab() {
   const q = wires.second.latch.q;
   return (
     <>
-      <svg viewBox="0 0 600 196" width={600} role="img" aria-label={t({ en: `Flip-flop, D = ${Number(inputs.d)}, CLK = ${Number(inputs.clk)}, Q = ${Number(q)}`, ja: `フリップフロップ。D = ${Number(inputs.d)}、CLK = ${Number(inputs.clk)}、Q = ${Number(q)}` })}>
+      <svg viewBox="0 0 600 196" width={600} role="img" aria-label={t({ en: `Flip-flop, D = ${Number(inputs.d)}, CLK = ${Number(inputs.clk)}, Q = ${Number(q)}`, ja: `フリップフロップ。D = ${Number(inputs.d)}、CLK = ${Number(inputs.clk)}、Q = ${Number(q)}`, fr: `Bascule, D = ${Number(inputs.d)}, CLK = ${Number(inputs.clk)}, Q = ${Number(q)}` })}>
         <Wire d={FF_WIRES.d} on={inputs.d} />
         <Wire d={FF_WIRES.mid} on={wires.first.latch.q} />
         <Wire d={FF_WIRES.q} on={q} />
@@ -474,8 +483,8 @@ function FlipFlopTab() {
         <Wire d={FF_WIRES.notClk} on={wires.notClk} />
         <Dot at={{ x: CLK_SPLIT, y: CLK_PIN.y }} on={inputs.clk} />
         <GateSymbol kind="NOT" box={NOT_CLK} on={wires.notClk} />
-        <LatchBlock box={FIRST} title={t({ en: "first latch", ja: "1つ目のラッチ" })} open={wires.notClk} q={wires.first.latch.q} />
-        <LatchBlock box={SECOND} title={t({ en: "second latch", ja: "2つ目のラッチ" })} open={inputs.clk} q={q} />
+        <LatchBlock box={FIRST} title={t({ en: "first latch", ja: "1つ目のラッチ", fr: "premier verrou" })} open={wires.notClk} q={wires.first.latch.q} />
+        <LatchBlock box={SECOND} title={t({ en: "second latch", ja: "2つ目のラッチ", fr: "second verrou" })} open={inputs.clk} q={q} />
         <Pin at={FF_D_PIN} on={inputs.d} label="D" />
         <Pin at={CLK_PIN} on={inputs.clk} label="CLK" />
         <OutLed at={FF_Q} on={q} label="Q" />
@@ -500,7 +509,7 @@ function FlipFlopTab() {
             change({ ...want, clk: true });
           }}
         >
-          {t({ en: "⏱ One tick", ja: "⏱ 1ティック" })}
+          {t({ en: "⏱ One tick", ja: "⏱ 1ティック", fr: "⏱ Un tic" })}
         </motion.button>
       </div>
       <p className="mem-status" aria-live="polite">
@@ -511,6 +520,7 @@ function FlipFlopTab() {
         {t({
           en: "Each dashed line marks a rising edge of the clock. Its badge shows the value D had at that instant, which Q then keeps.",
           ja: "破線はクロックの立ち上がりです。丸の中の数字は、その瞬間のDの値です。Qはこの値を保ちます。",
+          fr: "Chaque ligne pointillée marque un front montant de l’horloge. Son badge montre la valeur qu’avait D à cet instant, valeur que Q garde ensuite.",
         })}
       </p>
     </>
@@ -546,7 +556,7 @@ function CounterLoop({ kind, value, held, presses }: { kind: "latch" | "flipFlop
   const next = flipFlopCounter(value);
   const cx = REG.x + REG.w / 2;
   return (
-    <svg viewBox="0 0 300 176" width={300} role="img" aria-label={t({ en: `Register value ${value}`, ja: `レジスタの値 ${value}` })}>
+    <svg viewBox="0 0 300 176" width={300} role="img" aria-label={t({ en: `Register value ${value}`, ja: `レジスタの値 ${value}`, fr: `Valeur du registre ${value}` })}>
       <Wire d={`M${REG.x + REG.w} ${LOOP_Y} H${ADDER.x}`} on={open} width={4} />
       <Wire d={FEEDBACK} on={open} width={4} />
       {presses > 0 && (forever ? held : true) && (
@@ -573,11 +583,11 @@ function CounterLoop({ kind, value, held, presses }: { kind: "latch" | "flipFlop
         +1
       </text>
       <text x={ADDER.x + ADDER.w / 2} y={ADDER.y - 8} textAnchor="middle" fontSize={14} fontWeight={700} style={{ fill: "var(--muted)" }}>
-        {t({ en: "adder", ja: "加算器" })}
+        {t({ en: "adder", ja: "加算器", fr: "additionneur" })}
       </text>
       <rect x={REG.x} y={REG.y} width={REG.w} height={REG.h} rx={12} strokeWidth={open ? 3 : 2.5} style={{ fill: "var(--panel-2)", stroke: open ? "var(--accent)" : "var(--line)", transition: "stroke .2s" }} />
       <text x={cx} y={REG.y - 8} textAnchor="middle" fontSize={14} fontWeight={700} style={{ fill: "var(--muted)" }}>
-        {t({ en: "register", ja: "レジスタ" })}
+        {t({ en: "register", ja: "レジスタ", fr: "registre" })}
       </text>
       <motion.text
         key={value}
@@ -635,27 +645,30 @@ function EdgeTab() {
   let status: Bi = {
     en: "CLK = 0. Both counters start at 0. Hold the clock button down for about 2 seconds, then let go.",
     ja: "CLK = 0 です。どちらのカウンタも0から始まります。クロックのボタンを2秒ほど押し続けてから離しましょう。",
+    fr: "CLK = 0. Les deux compteurs partent de 0. Maintenez le bouton d’horloge enfoncé environ 2 secondes, puis relâchez-le.",
   };
   if (held)
     status = {
       en: "CLK = 1. The latch is open, so each new sum flows straight back into the adder and gets added to again. The flip-flop took one snapshot at the rising edge, and its input is now locked.",
       ja: "CLK = 1 です。ラッチは開いているので、新しい和がそのまま加算器に戻り、また1が足されます。フリップフロップはクロックの立ち上がりで1回だけ値を写し取り、いまは入力を閉じています。",
+      fr: "CLK = 1. Le verrou est ouvert, donc chaque nouvelle somme repart directement dans l’additionneur, qui lui ajoute encore 1. La bascule a pris un seul instantané, au front montant, et son entrée est maintenant bloquée.",
     };
   else if (counts.presses > 0)
     status = {
       en: `You pressed the clock ${counts.presses} time${counts.presses === 1 ? "" : "s"}. The flip-flop counter went up by ${counts.presses}. The latch counter went up by ${latchAdded}, once for every trip around the loop while the clock was 1.`,
       ja: `クロックを${counts.presses}回押しました。フリップフロップのカウンタは${counts.presses}増えました。ラッチのカウンタは${latchAdded}増えました。クロックが1の間、ループを1周するたびに1ずつ増えたからです。`,
+      fr: `Vous avez actionné l’horloge ${counts.presses} fois. Le compteur à bascule a augmenté de ${counts.presses}. Le compteur à verrou a augmenté de ${latchAdded}, une fois par tour de boucle pendant que l’horloge valait 1.`,
     };
 
   return (
     <>
       <div className="mem-counters">
         <div className="mem-counter">
-          <div className="mem-counter-title">{t({ en: "Register built from a latch", ja: "ラッチでできたレジスタ" })}</div>
+          <div className="mem-counter-title">{t({ en: "Register built from a latch", ja: "ラッチでできたレジスタ", fr: "Registre fait d’un verrou" })}</div>
           <CounterLoop kind="latch" value={latchValue} held={held !== null} presses={counts.presses} />
         </div>
         <div className="mem-counter">
-          <div className="mem-counter-title">{t({ en: "Register built from a flip-flop", ja: "フリップフロップでできたレジスタ" })}</div>
+          <div className="mem-counter-title">{t({ en: "Register built from a flip-flop", ja: "フリップフロップでできたレジスタ", fr: "Registre fait d’une bascule" })}</div>
           <CounterLoop kind="flipFlop" value={counts.flipFlop} held={held !== null} presses={counts.presses} />
         </div>
       </div>
@@ -683,7 +696,7 @@ function EdgeTab() {
           onBlur={release}
           onContextMenu={(e) => e.preventDefault()}
         >
-          {held ? t({ en: "CLK = 1 while you hold", ja: "押している間 CLK = 1" }) : t({ en: "⏱ Hold to raise the clock", ja: "⏱ 押し続けてクロックを1に" })}
+          {held ? t({ en: "CLK = 1 while you hold", ja: "押している間 CLK = 1", fr: "CLK = 1 tant que vous maintenez" }) : t({ en: "⏱ Hold to raise the clock", ja: "⏱ 押し続けてクロックを1に", fr: "⏱ Maintenir pour monter l’horloge" })}
         </button>
         <button
           type="button"
@@ -693,7 +706,7 @@ function EdgeTab() {
             setCounts(ZERO);
           }}
         >
-          {t({ en: "↻ Reset", ja: "↻ リセット" })}
+          {t({ en: "↻ Reset", ja: "↻ リセット", fr: "↻ Réinitialiser" })}
         </button>
       </div>
       <p className="mem-status" aria-live="polite">

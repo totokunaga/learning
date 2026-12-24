@@ -55,16 +55,18 @@ const CAPTION: Record<"high" | "low", Bi> = {
   high: {
     en: "The pMOS side connects the output to the power line. The nMOS side has a gap, so ground is cut off. The output wire sits at 1 V, which means 1.",
     ja: "pMOS側が出力を電源線につないでいます。nMOS側にはすき間があるので、出力はグラウンドから切り離されています。出力の配線は1 Vになり、これは1を意味します。",
+    fr: "Le côté pMOS relie la sortie à la ligne d’alimentation. Le côté nMOS est coupé, donc la masse est isolée. Le fil de sortie est à 1 V, ce qui veut dire 1.",
   },
   low: {
     en: "The nMOS side connects the output to ground. The pMOS side has a gap, so the power line is cut off. The output wire sits at 0 V, which means 0.",
     ja: "nMOS側が出力をグラウンドにつないでいます。pMOS側にはすき間があるので、出力は電源線から切り離されています。出力の配線は0 Vになり、これは0を意味します。",
+    fr: "Le côté nMOS relie la sortie à la masse. Le côté pMOS est coupé, donc la ligne d’alimentation est isolée. Le fil de sortie est à 0 V, ce qui veut dire 0.",
   },
 };
 
 const ON_AT: Record<"pmos" | "nmos", Bi> = {
-  pmos: { en: "on at 0", ja: "0でON" },
-  nmos: { en: "on at 1", ja: "1でON" },
+  pmos: { en: "on at 0", ja: "0でON", fr: "passant à 0" },
+  nmos: { en: "on at 1", ja: "1でON", fr: "passant à 1" },
 };
 
 function FetSwitch({ spot, label, onAt, conducts }: { spot: FetSpot; label: string; onAt: Bi; conducts: boolean }) {
@@ -108,10 +110,11 @@ export function CmosGates() {
 
   return (
     <Stage
-      title={{ en: "Real gates, built from two kinds of transistor", ja: "2種類のトランジスタでできた本物のゲート" }}
+      title={{ en: "Real gates, built from two kinds of transistor", ja: "2種類のトランジスタでできた本物のゲート", fr: "De vraies portes, faites de deux types de transistors" }}
       hint={{
         en: "Flip the input or inputs. Each time, exactly one side connects the output, either to the power line or to ground.",
         ja: "入力を切り替えてみましょう。出力はいつも、電源線かグラウンドのどちらか一方だけにつながります。",
+        fr: "Basculez l’entrée ou les entrées. À chaque fois, un seul côté relie la sortie, soit à la ligne d’alimentation, soit à la masse.",
       }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }} role="tablist">
@@ -129,21 +132,22 @@ export function CmosGates() {
         aria-label={t({
           en: `CMOS ${kind} gate. ${expr} = ${bit(state.out)}. The output is connected to ${state.out ? "the power line" : "ground"}.`,
           ja: `CMOSの${kind}ゲート。${expr} = ${bit(state.out)}。出力は${state.out ? "電源線" : "グラウンド"}につながっています。`,
+          fr: `Porte ${kind} en CMOS. ${expr} = ${bit(state.out)}. La sortie est reliée ${state.out ? "à la ligne d’alimentation" : "à la masse"}.`,
         })}
       >
         <line x1={130} x2={470} y1={RAIL_TOP} y2={RAIL_TOP} strokeWidth={5} style={{ stroke: "var(--accent)" }} />
         <text x={20} y={RAIL_TOP + 5} fontSize={13} fontWeight={700} style={{ fill: "var(--accent)" }}>
-          <T en="power line, 1 V" ja="電源線 1 V" />
+          <T en="power line, 1 V" ja="電源線 1 V" fr="alim., 1 V" />
         </text>
         <line x1={130} x2={470} y1={RAIL_BOTTOM} y2={RAIL_BOTTOM} strokeWidth={5} style={{ stroke: "var(--muted)" }} />
         <text x={20} y={RAIL_BOTTOM + 5} fontSize={13} fontWeight={700} style={{ fill: "var(--muted)" }}>
-          <T en="ground, 0 V" ja="グラウンド 0 V" />
+          <T en="ground, 0 V" ja="グラウンド 0 V" fr="masse, 0 V" />
         </text>
         <text x={20} y={110} fontSize={12} style={{ fill: "var(--muted)" }}>
-          <T en="pMOS side" ja="pMOS側" />
+          <T en="pMOS side" ja="pMOS側" fr="côté pMOS" />
         </text>
         <text x={20} y={262} fontSize={12} style={{ fill: "var(--muted)" }}>
-          <T en="nMOS side" ja="nMOS側" />
+          <T en="nMOS side" ja="nMOS側" fr="côté nMOS" />
         </text>
 
         {layout.segments.map((s) => (
@@ -152,9 +156,9 @@ export function CmosGates() {
         <Wire d={`M${OUT.x} ${OUT.y} H468`} on={state.out} width={4} />
         <circle cx={OUT.x} cy={OUT.y} r={6} style={{ fill: state.out ? "var(--accent)" : "var(--text)", transition: "fill .3s" }} />
         <text x={OUT.x + 60} y={OUT.y + 22} fontSize={12} style={{ fill: "var(--muted)" }}>
-          <T en="output wire" ja="出力の配線" />
+          <T en="output wire" ja="出力の配線" fr="fil de sortie" />
         </text>
-        <Led at={{ x: 500, y: OUT.y }} on={state.out} label={t({ en: "output", ja: "出力" })} />
+        <Led at={{ x: 500, y: OUT.y }} on={state.out} label={t({ en: "output", ja: "出力", fr: "sortie" })} />
 
         {gate.pullUp.fets.map((f, i) => (
           <FetSwitch key={`u${i}`} spot={layout.up[i]!} label={`pMOS ${f.input.toUpperCase()}`} onAt={ON_AT.pmos} conducts={state.up.fets[i]!} />

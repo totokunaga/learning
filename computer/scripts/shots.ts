@@ -28,7 +28,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath });
 let failures = 0;
 for (const id of ids)
-  for (const lang of ["en", "ja"] as const)
+  for (const lang of entries.find((e) => e.hash === id)!.course.langs)
     for (const width of [1280, 420]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const errors: string[] = [];

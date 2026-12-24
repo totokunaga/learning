@@ -3,7 +3,7 @@ import { LayoutGroup, motion, MotionConfig } from "motion/react";
 import { Callout, Stage, Steady, Term, useTicker } from "../../components/ui";
 import { GLOSSARY } from "../../glossary";
 import { RealPhotos } from "../../components/RealPhotos";
-import { T, useT, type Bi } from "../../i18n";
+import { T, useT, type Bi, type Lang } from "../../i18n";
 import "./Multitasking.css";
 import { APPS, withGameThreads, type App } from "./multitasking/apps";
 import {
@@ -26,14 +26,14 @@ const TICK_MS = 50;
 const UNITS_PER_TICK = 0.125;
 const SWITCH_SLOWDOWN = 0.5;
 
-const DEVICE: Record<IoWait["on"], Bi> = {
-  disk: { en: "disk", ja: "ディスク" },
-  network: { en: "network", ja: "ネットワーク" },
+const DEVICE: Record<IoWait["on"], Required<Bi>> = {
+  disk: { en: "disk", ja: "ディスク", fr: "disque" },
+  network: { en: "network", ja: "ネットワーク", fr: "réseau" },
 };
 /** Fits the 100px label column of the timeline. */
-const DEVICE_SHORT: Record<IoWait["on"], Bi> = { ...DEVICE, network: { en: "network", ja: "ネット" } };
+const DEVICE_SHORT: Record<IoWait["on"], Bi> = { ...DEVICE, network: { en: "network", ja: "ネット", fr: "réseau" } };
 
-const coresLabel = (c: number): Bi => ({ en: `${c} core${c > 1 ? "s" : ""}`, ja: `${c}コア` });
+const coresLabel = (c: number): Bi => ({ en: `${c} core${c > 1 ? "s" : ""}`, ja: `${c}コア`, fr: `${c} cœur${c > 1 ? "s" : ""}` });
 
 export default function MultitaskingLesson() {
   return (
@@ -42,6 +42,7 @@ export default function MultitaskingLesson() {
         <T
           en="Right now your computer is running hundreds of programs: music, a browser, chat, background updates. But a simple CPU core, like our toy CPU, can only follow one stream of instructions at a time. So how does everything seem to run at once?"
           ja="いまこの瞬間も、あなたのコンピュータでは何百ものプログラムが動いています。音楽、ブラウザ、チャット、裏で動くアップデートなどです。でも、おもちゃのCPUのような単純なコアが一度にたどれる命令の流れは、1本だけです。では、どうしてすべてが同時に動いているように見えるのでしょう？"
+          fr="En ce moment, votre ordinateur fait tourner des centaines de programmes : musique, navigateur, messagerie, mises à jour en arrière-plan. Pourtant, un cœur de processeur simple, comme notre processeur jouet, ne peut suivre qu’un seul flux d’instructions à la fois. Alors comment tout peut-il sembler tourner en même temps ?"
         />
       </p>
       <p>
@@ -59,13 +60,22 @@ export default function MultitaskingLesson() {
               <b>オペレーティングシステム</b>（OS）は、コンピュータ全体を管理するプログラムです。その仕事の1つが、CPUを複数のプログラムで分け合うことです。OSの中の<b>スケジューラ</b>は、各プログラムに<b>タイムスライス</b>と呼ばれる短い持ち時間を与え、それが終わると列の次のプログラムに移ります。持ち時間が短いので、すべてのプログラムが同時に動いているように見えます。このように輪になって順番に回すやり方を、<b>ラウンドロビン</b>方式のスケジューリングと呼びます。
             </>
           }
+          fr={
+            <>
+              Le <b>système d’exploitation</b> (OS) est le programme qui dirige l’ordinateur. L’une de ses tâches est de partager
+              le processeur entre les programmes. Son <b>ordonnanceur</b> donne à chaque programme un tour très court, appelé{" "}
+              <b>quantum de temps</b>, puis passe au suivant dans la file. Les tours sont si courts que tous les programmes
+              semblent tourner en même temps. Ce partage où chacun passe à son tour, en cercle, s’appelle l’ordonnancement{" "}
+              <b>round-robin</b> (ou « tourniquet »).
+            </>
+          }
         />
       </p>
 
       <SingleCoreStage />
 
       <h2>
-        <T en="The context switch" ja="コンテキストスイッチ" />
+        <T en="The context switch" ja="コンテキストスイッチ" fr="Le changement de contexte" />
       </h2>
       <p>
         <T
@@ -84,17 +94,29 @@ export default function MultitaskingLesson() {
               どのプログラムも、自分専用のレジスタの値を持っています。自分のPC、自分のA、自分のBです。プログラムを一時停止するとき、OSはそのレジスタの値を、メモリの中の、そのプログラム専用の場所に<b>保存</b>します。別のプログラムを再開するときは、そのプログラムの保存しておいたレジスタの値を、コアに<b>読み込み</b>ます。プログラムは止まったところからそのまま続きを始めます。プログラムから見ると、一時停止の前と後で何も変わりません。この入れ替えが<b>コンテキストスイッチ</b>です。上のカードとコアの間を、小さなレジスタの札が行き来するのを見てみましょう。札が動いている間は、どのプログラムも仕事をしていません。タイムラインの灰色のしま模様のブロックが、その時間です。
             </>
           }
+          fr={
+            <>
+              Chaque programme a ses propres valeurs de registres : son propre PC, ses propres A et B. Pour mettre un programme en
+              pause, l’OS <b>sauvegarde</b> ces registres dans un emplacement de la mémoire réservé à ce programme. Pour reprendre
+              un autre programme, il <b>recharge</b> dans le cœur les registres sauvegardés de ce programme. Le programme repart
+              exactement là où il s’était arrêté, et il ne peut pas savoir qu’il a été mis en pause. Cet échange s’appelle un{" "}
+              <b>changement de contexte</b>. Regardez la petite étiquette de registres se déplacer entre le cœur et les cartes
+              ci-dessus. Aucun programme ne travaille pendant qu’elle se déplace. Ces moments correspondent aux blocs gris rayés
+              de la chronologie.
+            </>
+          }
         />
       </p>
       <p>
         <T
           en="The time slice slider controls a trade-off. Tiny slices mean lots of switches, so a big share of the core's time goes to switching. Huge slices mean few switches. But while 🎮 Game has the core for a long turn, 🎵 Music and 💬 Chat have to wait, and the computer feels laggy. Real systems pick slices of a few to a few tens of milliseconds."
           ja="タイムスライスのスライダーで調整するのは、トレードオフ（一方をよくすると、もう一方が悪くなる関係）です。スライスが極端に短いと切り替えが増え、コアの時間の多くが切り替えに使われます。スライスが極端に長いと、切り替えは減ります。でも🎮 ゲームが長い持ち時間でコアを使っている間、🎵 音楽と💬 チャットは待たされるので、コンピュータの動きがもたついて感じられます。実際のシステムは、数ミリ秒から数十ミリ秒のスライスを選んでいます。"
+          fr="Le curseur du quantum de temps règle un compromis. De tout petits quanta entraînent beaucoup de changements, si bien qu’une grande part du temps du cœur part dans ces changements. De très grands quanta entraînent peu de changements. Mais tant que 🎮 Jeu garde le cœur pour un long tour, 🎵 Musique et 💬 Messagerie doivent attendre, et l’ordinateur semble ramer. Les vrais systèmes choisissent des quanta de quelques millisecondes à quelques dizaines de millisecondes."
         />
       </p>
 
       <h2>
-        <T en="Who decides when to switch? Interrupts" ja="いつ切り替えるかを決めるもの：割り込み" />
+        <T en="Who decides when to switch? Interrupts" ja="いつ切り替えるかを決めるもの：割り込み" fr="Qui décide quand changer ? Les interruptions" />
       </h2>
       <p>
         <T
@@ -110,6 +132,16 @@ export default function MultitaskingLesson() {
           ja={
             <>
               OSは、プログラムが自分からCPUを返すのを待ちません。タイムスライスが終わると、小さな<b>タイマー</b>回路がコアに<b>割り込み</b>を送ります。割り込みとは、CPUにいまのプログラムを止めさせ、OSへジャンプさせる信号です。そのあとOSが、次にどのプログラムを動かすかを選びます。このとき、コアには⏰が表示されます。割り込みを送るのは、タイマーだけではありません。ディスクやネットワークも、データを届けると割り込みを送ります。すると、待っていたプログラムが順番待ちの列に戻ります。そのカードには📨が表示されます。
+            </>
+          }
+          fr={
+            <>
+              L’OS n’attend pas qu’un programme lui rende le processeur. Un petit circuit, le <b>minuteur</b> (timer), envoie au
+              cœur une <b>interruption</b> quand le quantum de temps est écoulé. Une interruption est un signal qui force le
+              processeur à arrêter le programme en cours et à sauter dans l’OS. L’OS choisit alors quel programme tourne ensuite.
+              Le cœur affiche ⏰ quand cela se produit. Les périphériques envoient aussi des interruptions. Quand le disque ou le
+              réseau livre des données, il envoie une interruption, et le programme qui attendait retourne dans la file. Sa carte
+              affiche 📨.
             </>
           }
         />
@@ -129,11 +161,19 @@ export default function MultitaskingLesson() {
               ディスクやネットワークは、CPUより数千倍から数百万倍も遅いです。それらを待っているプログラムは、<b>ブロック</b>（待ち）状態になります。<b>I/O</b>（入出力）を待っているので、I/O待ちともいいます。スケジューラはそのプログラムを飛ばして、すぐに動けるプログラムにコアを渡します。タイムラインで、🎵 音楽と🌐 ブラウザの💤の行を見てみましょう。
             </>
           }
+          fr={
+            <>
+              Les disques et les réseaux sont des milliers à des millions de fois plus lents que le processeur. Un programme qui
+              les attend est <b>bloqué</b>. Il est en attente d’<b>E/S</b>, c’est-à-dire d’entrées-sorties. L’ordonnanceur le
+              saute et donne le cœur à un programme prêt à tourner. Dans la chronologie, regardez les lignes 💤 de 🎵 Musique et
+              de 🌐 Navigateur.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="More cores: real parallelism" ja="コアを増やす：本当の並列処理" />
+        <T en="More cores: real parallelism" ja="コアを増やす：本当の並列処理" fr="Plus de cœurs : un vrai parallélisme" />
       </h2>
       <p>
         <T
@@ -147,6 +187,13 @@ export default function MultitaskingLesson() {
           ja={
             <>
               <b>マルチコア</b>のチップには、完全なコアがいくつも入っています。コアごとに自分のレジスタ、ALU、そして前のレッスンで見たパイプラインを持っているので、別々のプログラムが同じ瞬間に動けます。スケジューラは、それぞれのコアで、プログラムに順番を割り当てます。
+            </>
+          }
+          fr={
+            <>
+              Une puce <b>multicœur</b> contient plusieurs cœurs complets. Chacun a ses propres registres, sa propre UAL et son
+              propre pipeline, comme dans la leçon précédente : des programmes différents peuvent donc tourner au même instant.
+              L’ordonnanceur distribue maintenant des tours sur chaque cœur.
             </>
           }
         />
@@ -165,6 +212,13 @@ export default function MultitaskingLesson() {
               1つのプログラムが、自分の仕事を<b>スレッド</b>に分けることもできます。スレッドとは、同じプログラムのメモリを共有する、別々の命令の流れです。空いているコアがあれば、2つのスレッドを持つゲームは、2つのコアで同時に動けます。
             </>
           }
+          fr={
+            <>
+              Un programme peut aussi découper son travail en <b>threads</b>. Un thread est un flux d’instructions séparé, qui
+              partage la mémoire du programme avec les autres threads. S’il reste des cœurs libres, un jeu à deux threads peut
+              tourner sur deux cœurs à la fois.
+            </>
+          }
         />
       </p>
 
@@ -176,6 +230,7 @@ export default function MultitaskingLesson() {
           <T
             en="More cores only help when there is enough work to share. Give 4 cores to a single one-thread program and three of them sit idle. That's why programs that need speed, like games, video editors, and browsers, are written to use many threads."
             ja="コアを増やして速くなるのは、分け合えるだけの仕事があるときだけです。スレッドが1つしかないプログラムに4つのコアを与えても、3つは何もせずに待つだけです。だから、ゲームや動画編集ソフト、ブラウザのように速さが必要なプログラムは、たくさんのスレッドを使うように作られています。"
+            fr="Ajouter des cœurs n’aide que s’il y a assez de travail à partager. Donnez 4 cœurs à un seul programme à un thread, et trois d’entre eux restent inactifs. C’est pourquoi les programmes qui ont besoin de vitesse, comme les jeux, les logiciels de montage vidéo et les navigateurs, sont écrits pour utiliser de nombreux threads."
           />
         </p>
       </Callout>
@@ -192,6 +247,14 @@ export default function MultitaskingLesson() {
           ja={
             <>
               そのコアはどこにあるのでしょう？ 2022年に出たAMD Ryzen 9 7950Xのような16コアのデスクトップ用CPUでは、コアは8個ずつ、2枚の小さなシリコンの<b>ダイ</b>にのっています。3枚目のダイは、メモリや、コンピュータのほかの部分とのつながりを受け持ちます。3枚のダイは、40mm四方ほどの1つの<b>パッケージ</b>に封じこめられています。CPUを取りつけるときに手で持つのが、このパッケージです。
+            </>
+          }
+          fr={
+            <>
+              Où se trouvent ces cœurs ? Dans un processeur de bureau à 16 cœurs comme le Ryzen 9 7950X d’AMD, sorti en 2022,
+              ils sont répartis sur deux petites <b>puces</b> de silicium (dies), 8 cœurs sur chacune. Une troisième puce gère la
+              mémoire et les connexions avec le reste de l’ordinateur. Les trois sont scellées dans un même <b>boîtier</b>{" "}
+              d’environ 40 mm de côté. Le boîtier est la pièce que vous tenez en main quand vous installez un processeur.
             </>
           }
         />
@@ -220,6 +283,19 @@ export default function MultitaskingLesson() {
               コアはそれぞれ自分のパイプラインを持っていますが、本物のコアは前のレッスンの4段のパイプラインよりも多くのことをします。いまのスマートフォンやノートパソコンのコアの多くは<b>スーパースカラ</b>です。1サイクルに複数の命令をフェッチ・デコードでき、ALUもいくつも持っているので、1つのコアが、いくつかのパイプラインを並べたように働きます。さらに、1つのコアで2つのスレッドを同時に動かせるコアも多くあります。レッスンの最初に見た「命令の流れは1本だけ」という決まりの例外です。これを<b>同時マルチスレッディング</b>といい、Intelはハイパースレッディングと呼んでいます。コアは2つめのPCとレジスタの組を持ち、パイプラインの空いたところを2つめのスレッドの命令でうめます。上のRyzen 9 7950Xが、コアは16個なのに32個のスレッドを同時に動かせるのはこのためです。つまり、コアの数を数えても、パイプラインやスレッドの数はわかりません。
             </>
           }
+          fr={
+            <>
+              Chaque cœur a son propre pipeline, mais un vrai cœur fait plus que le pipeline à 4 étages de la leçon précédente.
+              La plupart des cœurs des téléphones et des ordinateurs portables actuels sont <b>superscalaires</b>. Ils chargent et
+              décodent plusieurs instructions par cycle et possèdent plusieurs UAL : un cœur fonctionne donc un peu comme
+              quelques pipelines côte à côte. Beaucoup de cœurs peuvent aussi faire tourner deux threads à la fois, ce qui
+              contourne la règle du flux unique énoncée au début de la leçon. C’est le <b>multithreading simultané</b>, qu’Intel
+              appelle Hyper-Threading. Le cœur garde un second PC et un second jeu de registres, et il remplit les cases vides de
+              son pipeline avec des instructions du second thread. C’est pourquoi le Ryzen 9 7950X ci-dessus a 16 cœurs mais
+              fait tourner 32 threads à la fois. Compter les cœurs ne vous dit donc pas combien de pipelines ou de threads possède
+              une puce.
+            </>
+          }
         />
       </p>
       <p>
@@ -240,6 +316,17 @@ export default function MultitaskingLesson() {
               Windowsならタスクマネージャー（Ctrl+Shift+Escで開きます）、Macならアクティビティモニタを開いて、<b>CPU使用率</b>を見てみましょう。CPU使用率は、コアがプログラムを実行していた時間の割合です。残りは、何もせずに待っていた時間です。使用率が高いだけなら問題ありません。コアがむだなく働いているというだけです。CPUが<b>過負荷</b>なのは、すぐに動けるスレッドがコアの数より多く、いくつかが列に並んで待っているときです。上のデモの⏳のカードがそうです。このとき、どのプログラムも壊れていないのに、アプリの動きが遅く感じられます。
             </>
           }
+          fr={
+            <>
+              Comment savoir si votre propre processeur a plus de travail qu’il ne peut en traiter ? Ouvrez le Gestionnaire des
+              tâches sous Windows (Ctrl+Maj+Échap) ou le Moniteur d’activité sur Mac, et regardez l’
+              <b>utilisation du processeur</b>. C’est la part du temps que les cœurs passent à exécuter des programmes plutôt qu’à
+              rester inactifs. Une utilisation élevée n’est pas un problème en soi : elle veut seulement dire que les cœurs sont
+              occupés. Le processeur est <b>surchargé</b> quand il y a plus de threads prêts à tourner que de cœurs, si bien que
+              certains attendent leur tour, comme les cartes ⏳ des démos ci-dessus. Vos applications semblent alors lentes, même
+              si aucun programme n’est défaillant.
+            </>
+          }
         />
       </p>
       <p>
@@ -256,6 +343,15 @@ export default function MultitaskingLesson() {
           ja={
             <>
               Macや<Term def={GLOSSARY.linux}>Linux</Term>では、<code>uptime</code>コマンドで<b>ロードアベレージ</b>を表示できます。これは、直前の1分、5分、15分の間に、実行中だったスレッドと、コアを待っていたスレッドの数の平均です。この値を、OSが表示するコアの数と比べます。コアの数より小さければ、スレッドはほとんど待っていません。コアの数を大きく超えていれば、CPUは過負荷です。（Linuxでは、ディスクを待っているスレッドのせいでロードアベレージが高くなることもあります。）
+            </>
+          }
+          fr={
+            <>
+              Sur Mac ou sous <Term def={GLOSSARY.linux}>Linux</Term>, la commande <code>uptime</code> affiche la{" "}
+              <b>charge moyenne</b> (load average). C’est le nombre moyen de threads qui tournaient ou attendaient un cœur au
+              cours des 1, 5 et 15 dernières minutes. Comparez-la au nombre de cœurs indiqué par l’OS. Une charge inférieure à ce
+              nombre signifie que les threads attendent rarement. Une charge nettement supérieure signifie que le processeur est
+              surchargé. (Sous Linux, une charge élevée peut aussi venir de threads qui attendent le disque.)
             </>
           }
         />
@@ -275,6 +371,14 @@ export default function MultitaskingLesson() {
               もう1つ、まちがえやすい点があります。アクティビティモニタや<Term def={GLOSSARY.top}><code>top</code></Term>では、1つのプログラムの100%は、コア1つぶんをまるごと使っているという意味です。ここでのコアの数は、OSが表示する数です。たとえば、OSが数えるコアが8個で、1つのプログラムが100%、全体の使用率が12%ほどだとします。このとき、CPUは過負荷ではありません。そのプログラムは、8個のうちコア1個ぶんの時間を使っているだけです。忙しいスレッドが1つだけなのでしょう。
             </>
           }
+          fr={
+            <>
+              Attention à un dernier piège. Dans le Moniteur d’activité et dans <Term def={GLOSSARY.top}><code>top</code></Term>,
+              100 % pour un programme veut dire un cœur entier, compté comme l’OS compte les cœurs. Supposons que l’OS compte 8
+              cœurs, qu’un programme soit à 100 % et que l’utilisation totale soit d’environ 12 %. Le processeur n’est pas
+              surchargé. Ce programme utilise l’équivalent du temps d’un cœur, sans doute un seul thread très occupé, sur 8.
+            </>
+          }
         />
       </p>
 
@@ -283,6 +387,7 @@ export default function MultitaskingLesson() {
           <T
             en="A phone today has around 6 to 8 cores, and a laptop often has 8 to 16 or more. Your OS manages thousands of threads and switches each core hundreds or thousands of times every second. The demos here run much slower so you can watch, and they make each switch far more costly than a real one, which takes only a few microseconds."
             ja="いまのスマートフォンにはおよそ6〜8個のコアがあり、ノートパソコンでは8〜16個以上あることもよくあります。OSは何千ものスレッドを管理し、各コアを1秒間に何百回から何千回も切り替えています。ここのデモは、目で追えるようにずっとゆっくり動かしています。切り替えにかかる時間も、実際の数マイクロ秒よりずっと長くしています。"
+            fr="Un téléphone actuel a environ 6 à 8 cœurs, et un ordinateur portable en a souvent 8 à 16, voire plus. Votre OS gère des milliers de threads et fait changer chaque cœur de programme des centaines ou des milliers de fois par seconde. Les démos de cette page tournent beaucoup plus lentement pour que vous puissiez suivre, et chaque changement y coûte bien plus cher qu’un vrai, qui ne prend que quelques microsecondes."
           />
         </p>
       </Callout>
@@ -298,6 +403,7 @@ const VERDICT: Record<"thrash" | "laggy" | "good", Verdict> = {
     text: {
       en: "Too much switching! A big share of the core's time goes to saving and loading registers.",
       ja: "切り替えが多すぎます！ コアの時間の多くが、レジスタの保存と読み込みに使われています。",
+      fr: "Trop de changements ! Une grande part du temps du cœur part dans la sauvegarde et le rechargement des registres.",
     },
     color: "var(--bad)",
   },
@@ -306,6 +412,7 @@ const VERDICT: Record<"thrash" | "laggy" | "good", Verdict> = {
     text: {
       en: "Laggy! Long turns make other programs freeze while they wait.",
       ja: "もたついています！ 1回の順番が長いので、待っているほかのプログラムが固まってしまいます。",
+      fr: "Ça rame ! Les longs tours figent les autres programmes pendant qu’ils attendent.",
     },
     color: "var(--warn)",
   },
@@ -314,6 +421,7 @@ const VERDICT: Record<"thrash" | "laggy" | "good", Verdict> = {
     text: {
       en: `A good balance for this demo. Switching costs some time, but no program waits too long. Real switches are far cheaper than the ${SWITCH_COST} ms here.`,
       ja: `このデモでは、ちょうどよいバランスです。切り替えに少し時間を取られますが、待たされすぎるプログラムはありません。本物の切り替えは、ここでの${SWITCH_COST} msよりずっと短い時間ですみます。`,
+      fr: `Un bon équilibre pour cette démo. Les changements coûtent un peu de temps, mais aucun programme n’attend trop longtemps. Les vrais changements coûtent bien moins que les ${SWITCH_COST} ms d’ici.`,
     },
     color: "var(--good)",
   },
@@ -336,18 +444,19 @@ function SingleCoreStage() {
 
   return (
     <Stage
-      title={{ en: "One core, four programs", ja: "1つのコアに4つのプログラム" }}
+      title={{ en: "One core, four programs", ja: "1つのコアに4つのプログラム", fr: "Un cœur, quatre programmes" }}
       hint={{
         en: "Press Play, then drag the time slice slider. Make slices tiny and watch the time lost to switching rise. Make them huge and watch the longest wait grow. The sections below explain the register tags, the striped blocks, and the ⏰ 📨 💤 icons, so come back to this demo as you read.",
         ja: "「再生」を押してから、タイムスライスのスライダーを動かしましょう。スライスをとても短くすると切り替えに使われた時間が増え、とても長くすると最長の待ち時間が増えるようすを見てみましょう。レジスタの札、しま模様のブロック、⏰📨💤の意味は、このあとの節で説明します。読みながらこのデモに戻ってきましょう。",
+        fr: "Appuyez sur « Lecture », puis faites glisser le curseur du quantum de temps. Rendez les quanta minuscules et regardez grimper le temps perdu en changements. Rendez-les énormes et regardez s’allonger la plus longue attente. Les sections ci-dessous expliquent les étiquettes de registres, les blocs rayés et les icônes ⏰ 📨 💤 : revenez à cette démo au fil de votre lecture.",
       }}
     >
       <SchedulerView group="one" processes={APPS} events={events} cores={1} axisEnd={axisEnd} />
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", marginTop: 16 }}>
         <label style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 700 }}>
-          <span style={{ wordBreak: "keep-all" }}>
-            <T en="Time slice" ja={<>タイム<wbr />スライス</>} />
+          <span style={{ wordBreak: "keep-all", overflowWrap: "anywhere" }}>
+            <T en="Time slice" ja={<>タイム<wbr />スライス</>} fr="Quantum de temps" />
           </span>
           <input
             type="range"
@@ -365,21 +474,22 @@ function SingleCoreStage() {
           {t({
             en: `Each context switch costs ${SWITCH_COST} ms.`,
             ja: `コンテキストスイッチ1回に${SWITCH_COST} msかかります。`,
+            fr: `Chaque changement de contexte coûte ${SWITCH_COST} ms.`,
           })}
         </span>
       </div>
       <div
         style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10, marginTop: 12 }}
       >
-        <Stat label={t({ en: "everything finished at", ja: "すべて終わった時刻" })} value={`${stats.end} ms`} />
+        <Stat label={t({ en: "everything finished at", ja: "すべて終わった時刻", fr: "tout était terminé à" })} value={`${stats.end} ms`} />
         <Stat
-          label={t({ en: "time lost to switching", ja: "切り替えに使われた時間の割合" })}
+          label={t({ en: "time lost to switching", ja: "切り替えに使われた時間の割合", fr: "temps perdu en changements" })}
           value={`${Math.round(stats.switchShare * 100)}%`}
           meter={stats.switchShare / 0.5}
           bad={stats.switchShare > 0.35}
         />
         <Stat
-          label={t({ en: "longest a program waited for a turn", ja: "1つのプログラムが順番を待った最長の時間" })}
+          label={t({ en: "longest a program waited for a turn", ja: "1つのプログラムが順番を待った最長の時間", fr: "plus longue attente d’un programme avant son tour" })}
           value={`${stats.longestWait} ms`}
           meter={stats.longestWait / 22}
           bad={stats.longestWait > 15}
@@ -429,10 +539,11 @@ function MultiCoreStage() {
 
   return (
     <Stage
-      title={{ en: "Add more cores", ja: "コアを増やそう" }}
+      title={{ en: "Add more cores", ja: "コアを増やそう", fr: "Ajouter des cœurs" }}
       hint={{
         en: "Switch between 1, 2 and 4 cores. Then split the game into 2 threads and try 4 cores again.",
         ja: "1、2、4コアを切り替えてみましょう。次にゲームを2つのスレッドに分けて、もう一度4コアで試してみましょう。",
+        fr: "Passez de 1 à 2 puis à 4 cœurs. Découpez ensuite le jeu en 2 threads et réessayez avec 4 cœurs.",
       }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }}>
@@ -454,7 +565,7 @@ function MultiCoreStage() {
             onChange={(e) => setThreads(e.target.checked)}
             style={{ accentColor: "var(--accent)", width: 18, height: 18 }}
           />
-          <T en="Split 🎮 Game into 2 threads" ja="🎮 ゲームを2つのスレッドに分ける" />
+          <T en="Split 🎮 Game into 2 threads" ja="🎮 ゲームを2つのスレッドに分ける" fr="Découper 🎮 Jeu en 2 threads" />
         </label>
       </div>
 
@@ -495,7 +606,7 @@ function MultiCoreStage() {
                     background: on ? "var(--accent)" : "var(--muted)",
                   }}
                 >
-                  {t({ en: `all done at ${e.end} ms`, ja: `${e.end} msで完了` })}
+                  {t({ en: `all done at ${e.end} ms`, ja: `${e.end} msで完了`, fr: `tout fini à ${e.end} ms` })}
                 </motion.div>
               </div>
             </div>
@@ -554,18 +665,18 @@ function registers(processes: readonly App[], pid: string, work: number): { pc: 
   return { pc: 100 * (i + 1) + done * 4, a: (37 * (i + 3) * (done + 1)) % 256 };
 }
 
-const STARTING_UP: Bi = { en: "🚀 Starting up", ja: "🚀 起動中" };
+const STARTING_UP: Bi = { en: "🚀 Starting up", ja: "🚀 起動中", fr: "🚀 Démarrage" };
 
 function reasonText(until: "slice" | "io" | "done", p: App): Bi {
-  const who = (lang: "en" | "ja") => `${p.icon} ${p.name[lang]}`;
+  const who = (lang: Lang) => `${p.icon} ${p.name[lang]}`;
   if (until === "slice") {
-    return { en: `⏰ Timer interrupt! Time's up for ${who("en")}`, ja: `⏰ タイマー割り込み！ ${who("ja")}の持ち時間が終わりました` };
+    return { en: `⏰ Timer interrupt! Time's up for ${who("en")}`, ja: `⏰ タイマー割り込み！ ${who("ja")}の持ち時間が終わりました`, fr: `⏰ Interruption du minuteur ! Le temps de ${who("fr")} est écoulé` };
   }
   if (until === "io") {
-    const device = p.io ? DEVICE[p.io.on] : { en: "device", ja: "装置" };
-    return { en: `💤 ${who("en")} must wait for the ${device.en}`, ja: `💤 ${who("ja")}は${device.ja}を待ちます` };
+    const device = p.io ? DEVICE[p.io.on] : { en: "device", ja: "装置", fr: "périphérique" };
+    return { en: `💤 ${who("en")} must wait for the ${device.en}`, ja: `💤 ${who("ja")}は${device.ja}を待ちます`, fr: `💤 ${who("fr")} doit attendre le ${device.fr}` };
   }
-  return { en: `✓ ${who("en")} finished`, ja: `✓ ${who("ja")}が終わりました` };
+  return { en: `✓ ${who("en")} finished`, ja: `✓ ${who("ja")}が終わりました`, fr: `✓ ${who("fr")} a terminé` };
 }
 
 function switchReason(events: readonly TimelineEvent[], core: number, at: number, byId: Map<string, App>): Bi {
@@ -574,18 +685,18 @@ function switchReason(events: readonly TimelineEvent[], core: number, at: number
   return before?.kind === "run" && p ? reasonText(before.until, p) : STARTING_UP;
 }
 
-const RUNNING: Bi = { en: "fetch → decode → execute…", ja: "フェッチ → デコード → 実行…" };
-const IDLE: Bi = { en: "nothing to do", ja: "やることなし" };
-const loadingText = (p: App): Bi => ({ en: `loading ${p.icon}'s registers…`, ja: `${p.icon}のレジスタを読み込み中…` });
-const savingText = (p: App): Bi => ({ en: `saving ${p.icon}'s registers…`, ja: `${p.icon}のレジスタを保存中…` });
+const RUNNING: Bi = { en: "fetch → decode → execute…", ja: "フェッチ → デコード → 実行…", fr: "chargement → décodage → exécution…" };
+const IDLE: Bi = { en: "nothing to do", ja: "やることなし", fr: "rien à faire" };
+const loadingText = (p: App): Bi => ({ en: `loading ${p.icon}'s registers…`, ja: `${p.icon}のレジスタを読み込み中…`, fr: `rechargement des registres de ${p.icon}…` });
+const savingText = (p: App): Bi => ({ en: `saving ${p.icon}'s registers…`, ja: `${p.icon}のレジスタを保存中…`, fr: `sauvegarde des registres de ${p.icon}…` });
 
 /** Every message a core box can show, so its text slots can reserve room for the longest one. */
 function coreTexts(processes: readonly App[]) {
   return {
     label: [
-      ...processes.map((p): Bi => ({ en: `${p.icon} ${p.name.en}`, ja: `${p.icon} ${p.name.ja}` })),
-      { en: "context switch", ja: "切り替え中" },
-      { en: "idle", ja: "空き" },
+      ...processes.map((p): Bi => ({ en: `${p.icon} ${p.name.en}`, ja: `${p.icon} ${p.name.ja}`, fr: `${p.icon} ${p.name.fr}` })),
+      { en: "context switch", ja: "切り替え中", fr: "changement de contexte" },
+      { en: "idle", ja: "空き", fr: "inactif" },
     ],
     reason: [
       STARTING_UP,
@@ -714,10 +825,10 @@ function SchedulerView({
         >
           {tr(
             playing && !finished
-              ? { en: "❚❚ Pause", ja: "❚❚ 一時停止" }
+              ? { en: "❚❚ Pause", ja: "❚❚ 一時停止", fr: "❚❚ Pause" }
               : finished
-                ? { en: "↺ Replay", ja: "↺ もう一度" }
-                : { en: "▶ Play", ja: "▶ 再生" },
+                ? { en: "↺ Replay", ja: "↺ もう一度", fr: "↺ Rejouer" }
+                : { en: "▶ Play", ja: "▶ 再生", fr: "▶ Lecture" },
           )}
         </button>
         <button
@@ -728,11 +839,11 @@ function SchedulerView({
             setPlaying(false);
           }}
         >
-          <T en="↺ Reset" ja="↺ リセット" />
+          <T en="↺ Reset" ja="↺ リセット" fr="↺ Réinitialiser" />
         </button>
         <input
           type="range"
-          aria-label={tr({ en: "Scrub through time", ja: "時間を前後に動かす" })}
+          aria-label={tr({ en: "Scrub through time", ja: "時間を前後に動かす", fr: "Parcourir le temps" })}
           min={0}
           max={end}
           step={0.25}
@@ -753,8 +864,8 @@ function SchedulerView({
 
 const woke = (p: App): Bi =>
   p.io
-    ? { en: `📨 ${DEVICE[p.io.on].en} data arrived! Back in line`, ja: `📨 ${DEVICE[p.io.on].ja}からデータが届きました！ 列に戻ります` }
-    : { en: "📨 data arrived! Back in line", ja: "📨 データが届きました！ 列に戻ります" };
+    ? { en: `📨 ${DEVICE[p.io.on].en} data arrived! Back in line`, ja: `📨 ${DEVICE[p.io.on].ja}からデータが届きました！ 列に戻ります`, fr: `📨 Données du ${DEVICE[p.io.on].fr} arrivées ! Retour dans la file` }
+    : { en: "📨 data arrived! Back in line", ja: "📨 データが届きました！ 列に戻ります", fr: "📨 Données arrivées ! Retour dans la file" };
 
 /** Every status line a process card can show while `cores` cores run. */
 function statusTexts(p: App, cores: number): Bi[] {
@@ -768,19 +879,19 @@ function statusTexts(p: App, cores: number): Bi[] {
 
 const STATUS: Record<ProcNow["status"], { text: (now: ProcNow) => Bi; color: string }> = {
   running: {
-    text: (now) => ({ en: `▶ running on core ${(now.core ?? 0) + 1}`, ja: `▶ コア${(now.core ?? 0) + 1}で実行中` }),
+    text: (now) => ({ en: `▶ running on core ${(now.core ?? 0) + 1}`, ja: `▶ コア${(now.core ?? 0) + 1}で実行中`, fr: `▶ s’exécute sur le cœur ${(now.core ?? 0) + 1}` }),
     color: "var(--accent)",
   },
-  switching: { text: () => ({ en: "⇄ loading registers…", ja: "⇄ レジスタを読み込み中…" }), color: "var(--accent-2)" },
-  ready: { text: () => ({ en: "⏳ waiting for a turn", ja: "⏳ 順番待ち" }), color: "var(--muted)" },
+  switching: { text: () => ({ en: "⇄ loading registers…", ja: "⇄ レジスタを読み込み中…", fr: "⇄ rechargement des registres…" }), color: "var(--accent-2)" },
+  ready: { text: () => ({ en: "⏳ waiting for a turn", ja: "⏳ 順番待ち", fr: "⏳ attend son tour" }), color: "var(--muted)" },
   blocked: {
     text: (now) =>
       now.on
-        ? { en: `💤 waiting for the ${DEVICE[now.on].en}`, ja: `💤 ${DEVICE[now.on].ja}待ち` }
-        : { en: "💤 waiting for I/O", ja: "💤 I/O待ち" },
+        ? { en: `💤 waiting for the ${DEVICE[now.on].en}`, ja: `💤 ${DEVICE[now.on].ja}待ち`, fr: `💤 attend le ${DEVICE[now.on].fr}` }
+        : { en: "💤 waiting for I/O", ja: "💤 I/O待ち", fr: "💤 attend une E/S" },
     color: "var(--warn)",
   },
-  done: { text: () => ({ en: "✓ done", ja: "✓ 完了" }), color: "var(--good)" },
+  done: { text: () => ({ en: "✓ done", ja: "✓ 完了", fr: "✓ terminé" }), color: "var(--good)" },
 };
 
 function ProcessCard({
@@ -832,6 +943,7 @@ function ProcessCard({
         aria-label={tr({
           en: `${Math.floor(now.work)} of ${p.work} done`,
           ja: `${p.work}のうち${Math.floor(now.work)}完了`,
+          fr: `${Math.floor(now.work)} sur ${p.work} faits`,
         })}
       >
         <div style={{ height: "100%", width: `${(now.work / p.work) * 100}%`, background: p.color }} />
@@ -850,7 +962,7 @@ function ProcessCard({
       >
         {regs ?? (
           <span style={{ fontSize: ".7rem", color: "var(--muted)" }}>
-            <T en="registers on the core" ja="レジスタはコアの中" />
+            <T en="registers on the core" ja="レジスタはコアの中" fr="registres dans le cœur" />
           </span>
         )}
       </div>
@@ -889,12 +1001,12 @@ function CoreBox({
       }}
     >
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6 }}>
-        <b style={{ fontSize: ".8rem", letterSpacing: ".08em", color: "var(--muted)", whiteSpace: "nowrap" }}>{t({ en: `CORE ${index + 1}`, ja: `コア ${index + 1}` })}</b>
+        <b style={{ fontSize: ".8rem", letterSpacing: ".08em", color: "var(--muted)", whiteSpace: "nowrap" }}>{t({ en: `CORE ${index + 1}`, ja: `コア ${index + 1}`, fr: `CŒUR ${index + 1}` })}</b>
         <span style={{ minWidth: 0, fontSize: ".8rem", fontWeight: 700, textAlign: "right", color: core.kind === "run" ? p?.color : "var(--muted)" }}>
           <Steady all={texts.label.map(t)}>
             {core.kind === "run" && p
               ? `${p.icon} ${t(p.name)}`
-              : t(core.kind === "switch" ? { en: "context switch", ja: "切り替え中" } : { en: "idle", ja: "空き" })}
+              : t(core.kind === "switch" ? { en: "context switch", ja: "切り替え中", fr: "changement de contexte" } : { en: "idle", ja: "空き", fr: "inactif" })}
           </Steady>
         </span>
       </div>
@@ -965,6 +1077,7 @@ function Gantt({
         aria-label={tr({
           en: `Timeline of ${lanes} lanes: which program ran on each core, and which programs waited for I/O`,
           ja: `${lanes}本のレーンのタイムライン。各コアでどのプログラムが動いたか、どのプログラムがI/O待ちだったかを示します`,
+          fr: `Chronologie de ${lanes} lignes : quel programme a tourné sur chaque cœur, et quels programmes ont attendu une E/S`,
         })}
         style={{ minWidth: 560 }}
       >
@@ -977,7 +1090,7 @@ function Gantt({
         {Array.from({ length: cores }, (_, k) => (
           <g key={k}>
             <text x={4} y={top + k * (laneH + gap) + laneH / 2 + 4} fontSize={12} fontWeight={700} fill="var(--muted)">
-              {tr({ en: `Core ${k + 1}`, ja: `コア ${k + 1}` })}
+              {tr({ en: `Core ${k + 1}`, ja: `コア ${k + 1}`, fr: `Cœur ${k + 1}` })}
             </text>
             <rect
               x={labelW}
@@ -1051,7 +1164,7 @@ function Gantt({
           </text>
         ))}
         <text x={4} y={height - 4} fontSize={10} fill="var(--muted)">
-          {tr({ en: "time (ms)", ja: "時間（ms）" })}
+          {tr({ en: "time (ms)", ja: "時間（ms）", fr: "temps (ms)" })}
         </text>
       </svg>
     </div>

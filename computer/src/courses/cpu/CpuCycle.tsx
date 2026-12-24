@@ -12,52 +12,60 @@ import "./CpuCycle.css";
 const OPS = Object.keys(OPCODES) as Op[];
 
 /** Notation that reads the same in every language. */
-const same = (s: string): Bi => ({ en: s, ja: s });
+const same = (s: string): Required<Bi> => ({ en: s, ja: s, fr: s });
 
 const SAYS: Record<Op, (a: number) => Bi> = {
   LOAD: (a) => ({
     en: `Copy the number stored at address ${a} into register A.`,
     ja: `アドレス${a}に入っている数を、レジスタAにコピーします。`,
+    fr: `Copier le nombre rangé à l’adresse ${a} dans le registre A.`,
   }),
   ADD: (a) => ({
     en: `Add the number stored at address ${a} to register A.`,
     ja: `アドレス${a}に入っている数を、レジスタAに足します。`,
+    fr: `Ajouter au registre A le nombre rangé à l’adresse ${a}.`,
   }),
   SUB: (a) => ({
     en: `Subtract the number stored at address ${a} from register A.`,
     ja: `レジスタAから、アドレス${a}に入っている数を引きます。`,
+    fr: `Soustraire du registre A le nombre rangé à l’adresse ${a}.`,
   }),
   STORE: (a) => ({
     en: `Copy register A into RAM at address ${a}.`,
     ja: `レジスタAの値を、RAMのアドレス${a}にコピーします。`,
+    fr: `Copier le registre A dans la RAM, à l’adresse ${a}.`,
   }),
   JMP: (a) => ({
     en: `Jump to address ${a}. The CPU puts ${a} into the PC, so the next instruction comes from address ${a}.`,
     ja: `アドレス${a}へジャンプします。PCに${a}を入れるので、次の命令はアドレス${a}から取ってきます。`,
+    fr: `Sauter à l’adresse ${a}. Le processeur met ${a} dans le PC, donc l’instruction suivante vient de l’adresse ${a}.`,
   }),
   JZ: (a) => ({
     en: `If the last ALU result was zero, jump to address ${a}. Otherwise go on to the next instruction.`,
     ja: `直前のALUの結果が0なら、アドレス${a}へジャンプします。0でなければ、そのまま次の命令へ進みます。`,
+    fr: `Si le dernier résultat de l’UAL valait zéro, sauter à l’adresse ${a}. Sinon, passer à l’instruction suivante.`,
   }),
   JNZ: (a) => ({
     en: `If the last ALU result was NOT zero, jump to address ${a}. Otherwise go on to the next instruction.`,
     ja: `直前のALUの結果が0で「なければ」、アドレス${a}へジャンプします。0なら、そのまま次の命令へ進みます。`,
+    fr: `Si le dernier résultat de l’UAL ne valait PAS zéro, sauter à l’adresse ${a}. Sinon, passer à l’instruction suivante.`,
   }),
   HALT: () => ({
     en: "Stop. The program is finished. The CPU ignores the operand bits.",
     ja: "停止します。プログラムはここで終わりです。オペランドのビットは無視されます。",
+    fr: "Arrêter. Le programme est terminé. Le processeur ignore les bits d’opérande.",
   }),
 };
 
-const DOES: Record<Op, (a: number | string) => Bi> = {
+const DOES: Record<Op, (a: number | string) => Required<Bi>> = {
   LOAD: (a) => same(`A ← RAM[${a}]`),
   ADD: (a) => same(`A ← A + RAM[${a}]`),
   SUB: (a) => same(`A ← A − RAM[${a}]`),
   STORE: (a) => same(`RAM[${a}] ← A`),
   JMP: (a) => same(`PC ← ${a}`),
-  JZ: (a) => ({ en: `if Z=1, PC ← ${a}`, ja: `Z=1 なら PC ← ${a}` }),
-  JNZ: (a) => ({ en: `if Z=0, PC ← ${a}`, ja: `Z=0 なら PC ← ${a}` }),
-  HALT: () => ({ en: "stop", ja: "停止" }),
+  JZ: (a) => ({ en: `if Z=1, PC ← ${a}`, ja: `Z=1 なら PC ← ${a}`, fr: `si Z=1, PC ← ${a}` }),
+  JNZ: (a) => ({ en: `if Z=0, PC ← ${a}`, ja: `Z=0 なら PC ← ${a}`, fr: `si Z=0, PC ← ${a}` }),
+  HALT: () => ({ en: "stop", ja: "停止", fr: "arrêt" }),
 };
 
 const PHASE_COLOR: Record<Phase, string> = {
@@ -67,9 +75,9 @@ const PHASE_COLOR: Record<Phase, string> = {
 };
 
 const PHASE_NAME: Record<Phase, Bi> = {
-  fetch: { en: "fetch", ja: "フェッチ" },
-  decode: { en: "decode", ja: "デコード" },
-  execute: { en: "execute", ja: "実行" },
+  fetch: { en: "fetch", ja: "フェッチ", fr: "chargement" },
+  decode: { en: "decode", ja: "デコード", fr: "décodage" },
+  execute: { en: "execute", ja: "実行", fr: "exécution" },
 };
 
 const nibbles = (byte: number) => `${bits(byte >> 4, 4)} ${bits(byte, 4)}`;
@@ -82,6 +90,7 @@ export default function CpuCycleLesson() {
         <T
           en="This lesson brings together everything so far: transistors, gates, adders, and memory. A CPU runs a program by repeating one tiny routine billions of times a second:"
           ja="このレッスンでは、ここまでに学んだトランジスタ、ゲート、加算器、メモリをすべて組み合わせます。CPUは、たった1つの小さな手順を1秒間に何十億回もくり返して、プログラムを実行します。その手順は、次の3つのステップでできています。"
+          fr="Cette leçon rassemble tout ce que vous avez vu jusqu’ici : transistors, portes, additionneurs et mémoire. Un processeur exécute un programme en répétant une toute petite routine des milliards de fois par seconde :"
         />
       </p>
       <ol>
@@ -89,18 +98,21 @@ export default function CpuCycleLesson() {
           <T
             en={<><b style={{ color: PHASE_COLOR.fetch }}>Fetch</b>: get the next instruction from memory.</>}
             ja={<><b style={{ color: PHASE_COLOR.fetch }}>フェッチ</b>：メモリから次の命令を取ってきます。</>}
+            fr={<><b style={{ color: PHASE_COLOR.fetch }}>Chargement</b> (fetch) : aller chercher en mémoire l’instruction suivante.</>}
           />
         </li>
         <li>
           <T
             en={<><b style={{ color: PHASE_COLOR.decode }}>Decode</b>: work out what it means.</>}
             ja={<><b style={{ color: PHASE_COLOR.decode }}>デコード</b>：その命令が何を意味するのかを読み解きます。</>}
+            fr={<><b style={{ color: PHASE_COLOR.decode }}>Décodage</b> : comprendre ce qu’elle signifie.</>}
           />
         </li>
         <li>
           <T
             en={<><b style={{ color: PHASE_COLOR.execute }}>Execute</b>: do it.</>}
             ja={<><b style={{ color: PHASE_COLOR.execute }}>実行</b>：命令のとおりに動きます。</>}
+            fr={<><b style={{ color: PHASE_COLOR.execute }}>Exécution</b> : l’effectuer.</>}
           />
         </li>
       </ol>
@@ -108,11 +120,12 @@ export default function CpuCycleLesson() {
         <T
           en="That is all a CPU does. Every app you have ever used runs on this same three-step loop."
           ja="CPUがしていることは、これだけです。これまでに使ってきたどのアプリも、この3ステップのくり返しで動いています。"
+          fr="C’est tout ce que fait un processeur. Toutes les applications que vous avez utilisées tournent sur cette même boucle en trois étapes."
         />
       </p>
 
       <h2>
-        <T en="Instructions are just numbers" ja="命令はただの数" />
+        <T en="Instructions are just numbers" ja="命令はただの数" fr="Les instructions ne sont que des nombres" />
       </h2>
       <p>
         <T
@@ -128,30 +141,42 @@ export default function CpuCycleLesson() {
               プログラムとは命令を並べたもので、RAMの中にただの2進数として入っています。このおもちゃのCPUでは、1つの命令が8ビット、つまり1バイトです。前半の4ビットは<b>オペコード</b>で、「何をするか」を表します。後半の4ビットは<b>オペランド</b>で、「どの<Term def={GLOSSARY.address}>メモリアドレス</Term>を使うか」を表します。ビットを切り替えて、どんな命令になるか見てみましょう。
             </>
           }
+          fr={
+            <>
+              Un programme est une liste d’instructions rangées dans la RAM sous forme de simples nombres binaires. Dans notre
+              processeur jouet, chaque instruction fait 8 bits, soit un octet. Les 4 premiers bits, le <b>code opération</b>{" "}
+              (opcode), disent <i>quoi faire</i>. Les 4 derniers bits, l’<b>opérande</b>, disent quelle{" "}
+              <i><Term def={GLOSSARY.address}>adresse mémoire</Term></i> utiliser. Basculez les bits et regardez quelle
+              instruction vous obtenez.
+            </>
+          }
         />
       </p>
       <InstructionEncoder />
 
       <h2>
-        <T en="Meet the parts" ja="CPUの部品を知ろう" />
+        <T en="Meet the parts" ja="CPUの部品を知ろう" fr="Les composants" />
       </h2>
       <ul>
         <li>
           <T
             en={<><b>PC (program counter)</b>: a register that holds the <i>address</i> of the next instruction to fetch.</>}
             ja={<><b>PC（プログラムカウンタ）</b>：次にフェッチする命令のアドレスを持つレジスタです。</>}
+            fr={<><b>PC (compteur de programme)</b> : un registre qui contient l’<i>adresse</i> de la prochaine instruction à charger. On l’appelle aussi compteur ordinal.</>}
           />
         </li>
         <li>
           <T
             en={<><b>IR (instruction register)</b>: a register that holds the instruction being worked on right now.</>}
             ja={<><b>IR（命令レジスタ）</b>：いま処理している命令を持つレジスタです。</>}
+            fr={<><b>IR (registre d’instruction)</b> : un registre qui contient l’instruction en cours de traitement.</>}
           />
         </li>
         <li>
           <T
             en={<><b>Control unit</b>: decodes the instruction and tells every other part what to do. It is not a register. It is mostly gates, plus a small counter that remembers which step of fetch, decode, execute it is on.</>}
             ja={<><b>制御装置</b>：命令をデコードして、ほかのすべての部品に何をするかを指示します。レジスタではありません。ほとんどがゲートでできていて、いまフェッチ・デコード・実行のどの段階かを覚えておく小さなカウンタが加わっています。</>}
+            fr={<><b>Unité de contrôle</b> : elle décode l’instruction et dit à chaque autre composant quoi faire. Ce n’est pas un registre. Elle est faite surtout de portes, plus un petit compteur qui retient l’étape en cours : chargement, décodage ou exécution.</>}
           />
         </li>
         <li>
@@ -167,12 +192,20 @@ export default function CpuCycleLesson() {
                 <b>レジスタAとB</b>：CPUの中にある、小さくて速い記憶場所です。前のレッスンで見たフリップフロップでできています。Aは「アキュムレータ」と呼ばれ、計算の途中の結果を持ち続けます。Bは、ALUで使う2つめの数を持ちます。
               </>
             }
+            fr={
+              <>
+                <b>Registres A et B</b> : de petits emplacements de stockage rapides dans le processeur, faits de bascules comme
+                celles de la leçon précédente. A s’appelle l’« accumulateur ». Il garde le résultat en cours. B contient le
+                second nombre pour l’UAL.
+              </>
+            }
           />
         </li>
         <li>
           <T
             en={<><b>ALU (arithmetic logic unit)</b>: does the math. It is not a register. It is built from gates and adders like the one in Lesson 5, so it stores nothing and works out an answer from whatever is on its inputs right now.</>}
             ja={<><b>ALU（算術論理演算装置）</b>：計算をする部分です。レジスタではありません。ゲートと、レッスン5で見たような加算器でできているので、何も記憶せず、いま入力に来ている値から答えを出します。</>}
+            fr={<><b>UAL (unité arithmétique et logique)</b> : elle fait les calculs. Ce n’est pas un registre. Elle est faite de portes et d’additionneurs comme celui de la leçon 5 : elle ne stocke donc rien, et calcule une réponse à partir de ce qui se trouve sur ses entrées à cet instant.</>}
           />
         </li>
         <li>
@@ -187,6 +220,14 @@ export default function CpuCycleLesson() {
             ja={
               <>
                 <b>フラグ</b>：直前のALUの結果を表す、1ビットの値です。フラグはそれぞれ1ビットのレジスタなので、次のALUの結果で書きかわるまで、その値を持ち続けます。Zは「結果が0だった」という意味です。Cは「結果が8ビットに収まらなかった」という意味です。Cは、足し算でいちばん上の桁から繰り上がりが出たときや、引き算の答えが0より小さくなるときに1になります。
+              </>
+            }
+            fr={
+              <>
+                <b>Drapeaux</b> : des valeurs de 1 bit qui décrivent le dernier résultat de l’UAL. Chaque drapeau est un registre
+                d’un bit : il garde cette information jusqu’à ce que le résultat suivant de l’UAL la remplace. Z signifie « le
+                résultat valait zéro ». C signifie « le résultat ne tenait pas sur 8 bits ». C passe à 1 quand une addition
+                produit une retenue au-delà du bit de poids fort, ou quand une soustraction passe sous 0.
               </>
             }
           />
@@ -205,6 +246,13 @@ export default function CpuCycleLesson() {
                 <b>バス</b>：配線の束です。<span style={{ color: "var(--warn)" }}>アドレスバス</span>は、RAMのどの箱を使いたいかを伝えます。<span style={{ color: "var(--electron)" }}>データバス</span>は、数そのものを運びます。
               </>
             }
+            fr={
+              <>
+                <b>Bus</b> : des faisceaux de fils. Le <span style={{ color: "var(--warn)" }}>bus d’adresses</span> indique
+                quelle case de la RAM le processeur veut utiliser. Le <span style={{ color: "var(--electron)" }}>bus de données</span>{" "}
+                transporte le nombre lui-même.
+              </>
+            }
           />
         </li>
       </ul>
@@ -221,11 +269,17 @@ export default function CpuCycleLesson() {
               このあと <code>A ← RAM[14]</code> のような短い書き方が出てきます。矢印は「〜のコピーを受け取る」と読みます。この例では、レジスタAが、RAMの14番の箱に入っている値のコピーを受け取ります。
             </>
           }
+          fr={
+            <>
+              Vous verrez de courtes notations comme <code>A ← RAM[14]</code>. Lisez la flèche comme « reçoit une copie de ».
+              Dans cet exemple, le registre A reçoit une copie du nombre rangé dans la case 14 de la RAM.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="Run a program" ja="プログラムを動かそう" />
+        <T en="Run a program" ja="プログラムを動かそう" fr="Exécuter un programme" />
       </h2>
       <ToyCpu />
       <RealPhotos ids={["core-i7-6700k-top", "core-i7-6700k-bottom", "mos-6502-die", "intel-4004-chip"]} />
@@ -243,6 +297,15 @@ export default function CpuCycleLesson() {
             ja={
               <>
                 <b>ループや<Term def={GLOSSARY.ifStatement}>if文</Term>は、ジャンプで作られています。</b>ジャンプ命令がするのは、PCに新しいアドレスを書き込むことだけです。CPU自体は、ループというものを知りません。CPUは、PCが指しているアドレスから次の命令をフェッチするだけです。
+              </>
+            }
+            fr={
+              <>
+                <b>
+                  Ce sont les sauts qui font marcher les boucles et les <Term def={GLOSSARY.ifStatement}>instructions if</Term>.
+                </b>{" "}
+                Un saut écrit une nouvelle adresse dans le PC, et c’est tout. Le processeur n’a aucune notion de boucle. Il charge
+                simplement l’instruction suivante à l’adresse que contient le PC.
               </>
             }
           />
@@ -264,6 +327,14 @@ export default function CpuCycleLesson() {
                 命令とデータは同じRAMに並んで入っていて、CPUには両者の区別がつきません。<code>0010 1111</code>というバイトは、PCがそこを指せば、命令のADD 15になります。ほかの命令がデータとして読めば、同じバイトが数の47になります。このしくみは<b>フォン・ノイマン型アーキテクチャ</b>と呼ばれ、1940年代の終わりから今まで、ほとんどすべてのコンピュータがこの形をとっています。
               </>
             }
+            fr={
+              <>
+                Les instructions et les données sont côte à côte dans la même RAM, et le processeur ne peut pas les distinguer.
+                L’octet <code>0010 1111</code> est l’instruction ADD 15 quand le PC pointe dessus. Quand une instruction le lit
+                comme une donnée, le même octet est le nombre 47. Cette conception s’appelle l’<b>architecture de von Neumann</b>,
+                et presque tous les ordinateurs l’utilisent depuis la fin des années 1940.
+              </>
+            }
           />
         </p>
       </Callout>
@@ -282,6 +353,15 @@ export default function CpuCycleLesson() {
             ja={
               <>
                 このおもちゃのCPUは、1つの命令に5〜8ティックかかります。本物のコアでは1秒間に何十億ものティックがあり、1回のティックでいくつもの命令を完了させることができます。そのための工夫は2つあります。まず、別々の命令のステップを重ねて同時に進めます。これで、ほぼ毎ティック1つの命令が完了するようになります。これを<b>パイプライン</b>処理と呼び、次のレッスンで学びます。さらに、パイプラインを何本も並べて動かすので、同じティックに複数の命令が完了できます。
+              </>
+            }
+            fr={
+              <>
+                Notre processeur jouet a besoin de 5 à 8 tics d’horloge par instruction. Un vrai cœur fait des milliards de tics
+                par seconde et peut terminer plusieurs instructions à chaque tic. Deux astuces le permettent. D’abord, il fait se
+                chevaucher les étapes de plusieurs instructions, si bien qu’environ une instruction se termine à chaque tic. C’est
+                ce qu’on appelle le <b>pipeline</b>, sujet de la leçon suivante. Ensuite, il fait tourner plusieurs pipelines côte
+                à côte, si bien que plus d’une instruction peut se terminer au même tic.
               </>
             }
           />
@@ -308,17 +388,18 @@ function InstructionEncoder() {
 
   return (
     <Stage
-      title={{ en: "Build an instruction", ja: "命令を作ってみよう" }}
+      title={{ en: "Build an instruction", ja: "命令を作ってみよう", fr: "Construire une instruction" }}
       hint={{
         en: "Flip the bits, or click one of the opcode buttons below. The left 4 bits change what the instruction does, and the right 4 change which address it uses. On the buttons, n stands for that address, and ← means \"gets a copy of\". PC and Z are explained in the next section.",
         ja: "ビットを切り替えるか、下のオペコードのボタンを押してみましょう。左の4ビットで命令の種類が、右の4ビットで使うアドレスが変わります。ボタンのnはそのアドレスを表し、←は「〜のコピーを受け取る」という意味です。PCとZは、次の節で説明します。",
+        fr: "Basculez les bits, ou cliquez sur l’un des boutons de code opération ci-dessous. Les 4 bits de gauche changent ce que fait l’instruction, et les 4 de droite l’adresse qu’elle utilise. Sur les boutons, n désigne cette adresse, et ← signifie « reçoit une copie de ». Le PC et Z sont expliqués dans la section suivante.",
       }}
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-end" }}>
-        <BitGroup label={t({ en: "opcode: what to do", ja: "オペコード：何をするか" })} color="var(--accent-2)">
+        <BitGroup label={t({ en: "opcode: what to do", ja: "オペコード：何をするか", fr: "code opération : quoi faire" })} color="var(--accent-2)">
           {bitRow(4)}
         </BitGroup>
-        <BitGroup label={t({ en: "operand: which address", ja: "オペランド：どのアドレスか" })} color="var(--electron)">
+        <BitGroup label={t({ en: "operand: which address", ja: "オペランド：どのアドレスか", fr: "opérande : quelle adresse" })} color="var(--electron)">
           {bitRow(0)}
         </BitGroup>
       </div>
@@ -358,6 +439,7 @@ function InstructionEncoder() {
               : {
                   en: `${bits(byte >> 4, 4)} isn't an opcode our toy CPU knows. If the CPU tried to run this instruction, it would stop.`,
                   ja: `${bits(byte >> 4, 4)} は、おもちゃのCPUが知らないオペコードです。CPUがこれを実行しようとすると、止まってしまいます。`,
+                  fr: `${bits(byte >> 4, 4)} n’est pas un code opération que notre processeur jouet connaît. S’il essayait d’exécuter cette instruction, le processeur s’arrêterait.`,
                 },
           )}
         </span>
@@ -409,9 +491,9 @@ function BitGroup({ label, color, children }: { label: string; color: string; ch
 }
 
 const SPEEDS: readonly { id: string; label: Bi; ms: number }[] = [
-  { id: "slow", label: { en: "🐢 Slow", ja: "🐢 ゆっくり" }, ms: 1900 },
-  { id: "normal", label: { en: "🚶 Normal", ja: "🚶 ふつう" }, ms: 1150 },
-  { id: "fast", label: { en: "🐇 Fast", ja: "🐇 速い" }, ms: 520 },
+  { id: "slow", label: { en: "🐢 Slow", ja: "🐢 ゆっくり", fr: "🐢 Lent" }, ms: 1900 },
+  { id: "normal", label: { en: "🚶 Normal", ja: "🚶 ふつう", fr: "🚶 Normal" }, ms: 1150 },
+  { id: "fast", label: { en: "🐇 Fast", ja: "🐇 速い", fr: "🐇 Rapide" }, ms: 520 },
 ];
 
 type Run = { cpu: CpuState; prev: CpuState; event: CpuEvent | null; n: number };
@@ -457,10 +539,11 @@ function ToyCpu() {
 
   return (
     <Stage
-      title={{ en: "A toy CPU", ja: "おもちゃのCPU" }}
+      title={{ en: "A toy CPU", ja: "おもちゃのCPU", fr: "Un processeur jouet" }}
       hint={{
         en: 'Each press of Step is one clock tick. Pick "Count down" and watch the PC when JNZ runs.',
         ja: "「ステップ」を1回押すと、クロックが1ティック進みます。「カウントダウン」を選んで、JNZが動くときのPCに注目しましょう。",
+        fr: "Chaque appui sur « Étape » correspond à un tic d’horloge. Choisissez « Compte à rebours » et regardez le PC quand JNZ s’exécute.",
       }}
     >
       <div className="controls" style={{ marginTop: 0 }}>
@@ -501,7 +584,7 @@ function ToyCpu() {
                 letterSpacing: ".06em",
               }}
             >
-              {t(run.event.kind === "halt" ? { en: "halt", ja: "停止" } : PHASE_NAME[PHASE_OF[run.event.kind]])}
+              {t(run.event.kind === "halt" ? { en: "halt", ja: "停止", fr: "arrêt" } : PHASE_NAME[PHASE_OF[run.event.kind]])}
             </b>{" "}
             {t(narrate(run.event))}
           </>
@@ -509,19 +592,20 @@ function ToyCpu() {
           <T
             en="Press Step to begin. The PC starts at 0, so the first instruction comes from address 0."
             ja="「ステップ」を押して始めましょう。PCは0から始まるので、最初の命令はアドレス0から取ってきます。"
+            fr="Appuyez sur « Étape » pour commencer. Le PC part de 0, donc la première instruction vient de l’adresse 0."
           />
         )}
       </div>
 
       <div className="controls">
         <button type="button" className="btn primary" onClick={advance} disabled={run.cpu.halted || playing}>
-          <T en="Step ›" ja="ステップ ›" />
+          <T en="Step ›" ja="ステップ ›" fr="Étape ›" />
         </button>
         <button type="button" className="btn" onClick={() => setPlaying((p) => !p)} disabled={run.cpu.halted}>
-          {playing ? <T en="❚❚ Pause" ja="❚❚ 一時停止" /> : <T en="▶ Play" ja="▶ 再生" />}
+          {playing ? <T en="❚❚ Pause" ja="❚❚ 一時停止" fr="❚❚ Pause" /> : <T en="▶ Play" ja="▶ 再生" fr="▶ Lecture" />}
         </button>
         <button type="button" className="btn" onClick={() => reset(program)}>
-          <T en="↺ Reset" ja="↺ リセット" />
+          <T en="↺ Reset" ja="↺ リセット" fr="↺ Réinitialiser" />
         </button>
         <span style={{ display: "inline-flex", gap: 4, marginLeft: 6 }}>
           {SPEEDS.map((s) => (
@@ -541,8 +625,9 @@ function ToyCpu() {
           {t({
             en: `clock ticks ${run.cpu.ticks} · instructions done ${run.cpu.retired}`,
             ja: `ティック ${run.cpu.ticks} · 完了した命令 ${run.cpu.retired}`,
+            fr: `tics d’horloge ${run.cpu.ticks} · instructions terminées ${run.cpu.retired}`,
           })}
-          {run.cpu.halted && t({ en: " · halted ✓", ja: " · 停止 ✓" })}
+          {run.cpu.halted && t({ en: " · halted ✓", ja: " · 停止 ✓", fr: " · arrêté ✓" })}
         </span>
       </div>
     </Stage>
@@ -579,7 +664,7 @@ function PhaseStrip({ phase }: { phase: Phase | null }) {
         );
       })}
       <span style={{ color: "var(--muted)", fontSize: ".85rem" }}>
-        <T en="↻ repeat" ja="↻ くり返す" />
+        <T en="↻ repeat" ja="↻ くり返す" fr="↻ recommencer" />
       </span>
     </div>
   );
@@ -639,7 +724,7 @@ function scene(e: CpuEvent | null, t: ReturnType<typeof useT>): Scene {
   });
   const addr = (a: number, route: Pt[]): PacketSpec => ({
     route,
-    main: t({ en: `addr ${a}`, ja: `アドレス ${a}` }),
+    main: t({ en: `addr ${a}`, ja: `アドレス ${a}`, fr: `adr ${a}` }),
     sub: bits(a, 4),
     color: "var(--warn)",
   });
@@ -669,7 +754,7 @@ function scene(e: CpuEvent | null, t: ReturnType<typeof useT>): Scene {
               [268, 126],
             ],
             main: bits(e.byte >> 4, 4),
-            sub: t({ en: "opcode", ja: "オペコード" }),
+            sub: t({ en: "opcode", ja: "オペコード", fr: "code op." }),
             color: "var(--accent-2)",
           },
           {
@@ -678,7 +763,7 @@ function scene(e: CpuEvent | null, t: ReturnType<typeof useT>): Scene {
               [388, 126],
             ],
             main: bits(e.byte, 4),
-            sub: t({ en: "operand", ja: "オペランド" }),
+            sub: t({ en: "operand", ja: "オペランド", fr: "opérande" }),
             color: "var(--accent-2)",
           },
         ],
@@ -731,18 +816,21 @@ function narrate(e: CpuEvent): Bi {
       return {
         en: `The PC holds ${e.addr}, so address ${e.addr} (${bits(e.addr, 4)}) travels along the address bus to RAM.`,
         ja: `PCは${e.addr}なので、アドレス${e.addr}（${bits(e.addr, 4)}）がアドレスバスを通ってRAMへ送られます。`,
+        fr: `Le PC contient ${e.addr}, donc l’adresse ${e.addr} (${bits(e.addr, 4)}) part vers la RAM par le bus d’adresses.`,
       };
     case "fetch-read": {
       const ins = decode(e.byte);
       return {
         en: `RAM sends back the byte at address ${e.addr}: ${nibbles(e.byte)}${ins ? ` (${mnemonic(ins)})` : ""}. The IR now holds it.`,
         ja: `RAMがアドレス${e.addr}のバイト ${nibbles(e.byte)}${ins ? `（${mnemonic(ins)}）` : " "}を送り返します。これでIRにそのバイトが入りました。`,
+        fr: `La RAM renvoie l’octet rangé à l’adresse ${e.addr} : ${nibbles(e.byte)}${ins ? ` (${mnemonic(ins)})` : ""}. L’IR le contient maintenant.`,
       };
     }
     case "pc-inc":
       return {
         en: `The CPU adds 1 to the PC (${e.from} → ${e.to}), so it already points at the next instruction.`,
         ja: `PCに1を足します（${e.from} → ${e.to}）。これでPCは、もう次の命令を指しています。`,
+        fr: `Le processeur ajoute 1 au PC (${e.from} → ${e.to}), qui pointe donc déjà sur l’instruction suivante.`,
       };
     case "decode": {
       const op = bits(e.byte >> 4, 4);
@@ -750,28 +838,33 @@ function narrate(e: CpuEvent): Bi {
         return {
           en: `The control unit doesn't recognize opcode ${op}, so the CPU will stop.`,
           ja: `制御装置はオペコード ${op} を知らないので、CPUは止まります。`,
+          fr: `L’unité de contrôle ne reconnaît pas le code opération ${op}, donc le processeur va s’arrêter.`,
         };
       }
       const plan = DOES[e.ins.op](addrOf(e.ins));
       return {
         en: `The control unit splits ${nibbles(e.byte)} into two parts. Opcode ${op} means ${e.ins.op}, and operand ${bits(e.byte, 4)} means ${addrOf(e.ins)}. Plan: ${plan.en}.`,
         ja: `制御装置が ${nibbles(e.byte)} を2つに分けます。オペコード ${op} は ${e.ins.op}、オペランド ${bits(e.byte, 4)} は ${addrOf(e.ins)} という意味です。これからすること：${plan.ja}。`,
+        fr: `L’unité de contrôle sépare ${nibbles(e.byte)} en deux parties. Le code opération ${op} signifie ${e.ins.op}, et l’opérande ${bits(e.byte, 4)} signifie ${addrOf(e.ins)}. À faire : ${plan.fr}.`,
       };
     }
     case "operand-addr":
       return {
         en: `The instruction needs RAM box ${e.addr}, so the control unit puts address ${e.addr} on the address bus.`,
         ja: `この命令はRAMの${e.addr}番の箱を使うので、制御装置がアドレス${e.addr}をアドレスバスに乗せます。`,
+        fr: `L’instruction a besoin de la case ${e.addr} de la RAM, donc l’unité de contrôle place l’adresse ${e.addr} sur le bus d’adresses.`,
       };
     case "read":
       return e.into === "a"
         ? {
             en: `RAM sends ${e.value} back along the data bus into register A.`,
             ja: `RAMが${e.value}をデータバスで送り返し、レジスタAがそれを受け取ります。`,
+            fr: `La RAM renvoie ${e.value} par le bus de données, jusque dans le registre A.`,
           }
         : {
             en: `RAM sends ${e.value} back along the data bus into register B, ready for the ALU.`,
             ja: `RAMが${e.value}をデータバスで送り返し、レジスタBがそれを受け取ります。これでALUで計算する準備ができました。`,
+            fr: `La RAM renvoie ${e.value} par le bus de données, jusque dans le registre B, prêt pour l’UAL.`,
           };
     case "alu": {
       const add = e.op === "ADD";
@@ -779,17 +872,20 @@ function narrate(e: CpuEvent): Bi {
       return {
         en: `The ALU ${add ? "adds" : "subtracts"}: ${sum}.`,
         ja: `ALUが${add ? "足し算" : "引き算"}をします。${sum}。`,
+        fr: `L’UAL ${add ? "additionne" : "soustrait"} : ${sum}.`,
       };
     }
     case "write-back":
       return {
         en: `The result ${e.value} goes back into A. Flags: Z = ${e.flags.z ? "1 (it's zero)" : "0 (not zero)"}, C = ${e.flags.c ? "1 (it didn't fit)" : "0"}.`,
         ja: `結果の${e.value}がAに戻ります。フラグは Z = ${e.flags.z ? "1（0になった）" : "0（0ではない）"}、C = ${e.flags.c ? "1（8ビットに収まらなかった）" : "0"} です。`,
+        fr: `Le résultat ${e.value} retourne dans A. Drapeaux : Z = ${e.flags.z ? "1 (c’est zéro)" : "0 (pas zéro)"}, C = ${e.flags.c ? "1 (ça ne tenait pas)" : "0"}.`,
       };
     case "store":
       return {
         en: `The value in A, ${e.value}, travels along the data bus, and RAM stores it in box ${e.addr}.`,
         ja: `Aの値 ${e.value} がデータバスを通り、RAMがそれを${e.addr}番の箱にしまいます。`,
+        fr: `La valeur de A, ${e.value}, passe par le bus de données, et la RAM la range dans la case ${e.addr}.`,
       };
     case "jump": {
       const z = e.flags.z ? 1 : 0;
@@ -797,16 +893,19 @@ function narrate(e: CpuEvent): Bi {
         return {
           en: `JMP writes ${e.target} into the PC. The next fetch comes from address ${e.target}.`,
           ja: `JMPがPCに${e.target}を書き込みます。次のフェッチはアドレス${e.target}からです。`,
+          fr: `JMP écrit ${e.target} dans le PC. Le prochain chargement se fera à l’adresse ${e.target}.`,
         };
       }
       return e.taken
         ? {
             en: `Z is ${z}, so ${e.op} jumps and the PC becomes ${e.target}. The next fetch comes from address ${e.target}, so the loop runs again.`,
             ja: `Zが${z}なので、${e.op}はジャンプし、PCは${e.target}になります。次のフェッチはアドレス${e.target}からなので、ループがもう一度回ります。`,
+            fr: `Z vaut ${z}, donc ${e.op} saute et le PC devient ${e.target}. Le prochain chargement se fera à l’adresse ${e.target} : la boucle repart.`,
           }
         : {
             en: `Z is ${z}, so ${e.op} does not jump. The PC keeps pointing at the next instruction and the loop ends.`,
             ja: `Zが${z}なので、${e.op}はジャンプしません。PCは次の命令を指したままなので、ループはここで終わります。`,
+            fr: `Z vaut ${z}, donc ${e.op} ne saute pas. Le PC continue de pointer sur l’instruction suivante, et la boucle se termine.`,
           };
     }
     case "halt":
@@ -814,10 +913,12 @@ function narrate(e: CpuEvent): Bi {
         ? {
             en: "The program is finished, so the CPU stops. Look in RAM for the answer!",
             ja: "プログラムが終わったので、CPUは止まります。RAMの中にある答えを見てみましょう！",
+            fr: "Le programme est terminé, donc le processeur s’arrête. Cherchez la réponse dans la RAM !",
           }
         : {
             en: "That byte isn't an instruction, so the CPU stops.",
             ja: "そのバイトは命令ではないので、CPUは止まります。",
+            fr: "Cet octet n’est pas une instruction, donc le processeur s’arrête.",
           };
   }
 }
@@ -850,6 +951,7 @@ function CpuDiagram({
         <T
           en="Scroll the diagram sideways to see all of it, including RAM on the right. →"
           ja="図は横にスクロールできます。右側のRAMまで見てみましょう。→"
+          fr="Faites défiler le schéma sur le côté pour tout voir, y compris la RAM à droite. →"
         />
       </p>
       <svg
@@ -858,6 +960,7 @@ function CpuDiagram({
         aria-label={t({
           en: "Toy CPU diagram with control unit, registers, ALU, buses and RAM",
           ja: "おもちゃのCPUの図。制御装置、レジスタ、ALU、バス、RAMがあります",
+          fr: "Schéma du processeur jouet avec l’unité de contrôle, les registres, l’UAL, les bus et la RAM",
         })}
         style={{ minWidth: 640 }}
       >
@@ -889,7 +992,7 @@ function CpuDiagram({
           RAM
         </text>
         <text x={884} y={34} fill="var(--muted)" fontSize={11} textAnchor="end">
-          {t({ en: "▶ = where PC points", ja: "▶ = PCが指している場所" })}
+          {t({ en: "▶ = where PC points", ja: "▶ = PCが指している場所", fr: "▶ = où pointe le PC" })}
         </text>
 
         <Wire d={`M98 228 V${ADDR_Y} H388`} color="var(--warn)" lit={sc.addr === "pc-ram" || sc.addr === "ir-pc"} />
@@ -911,43 +1014,43 @@ function CpuDiagram({
           lit={false}
         />
         <text x={470} y={ADDR_Y - 8} fill="var(--warn)" fontSize={11} fontWeight={700} letterSpacing=".08em">
-          {t({ en: "ADDRESS BUS", ja: "アドレスバス" })}
+          {t({ en: "ADDRESS BUS", ja: "アドレスバス", fr: "BUS D’ADRESSES" })}
         </text>
         <text x={448} y={DATA_Y + 20} fill="var(--electron)" fontSize={11} fontWeight={700} letterSpacing=".08em">
-          {t({ en: "DATA BUS", ja: "データバス" })}
+          {t({ en: "DATA BUS", ja: "データバス", fr: "BUS DE DONNÉES" })}
         </text>
 
         <Box x={28} y={44} w={572} h={96} lit={on("cu")} glow={glow}>
           <text x={44} y={66} fill="var(--text)" fontSize={13} fontWeight={800} letterSpacing=".08em">
-            {t({ en: "CONTROL UNIT", ja: "制御装置" })}
+            {t({ en: "CONTROL UNIT", ja: "制御装置", fr: "UNITÉ DE CONTRÔLE" })}
           </text>
           <text x={584} y={66} fill="var(--muted)" fontSize={12} textAnchor="end">
             {t(
               cpu.halted
-                ? { en: "stopped", ja: "停止中" }
+                ? { en: "stopped", ja: "停止中", fr: "arrêté" }
                 : !decoded
-                  ? { en: "waiting for an instruction…", ja: "命令を待っています…" }
+                  ? { en: "waiting for an instruction…", ja: "命令を待っています…", fr: "en attente d’une instruction…" }
                   : finished
-                    ? { en: "finished ✓, fetching the next one", ja: "完了 ✓ 次の命令をフェッチします" }
-                    : { en: "decoded ✓", ja: "デコード完了 ✓" },
+                    ? { en: "finished ✓, fetching the next one", ja: "完了 ✓ 次の命令をフェッチします", fr: "terminé ✓, chargement de la suivante" }
+                    : { en: "decoded ✓", ja: "デコード完了 ✓", fr: "décodé ✓" },
             )}
           </text>
           <DecodeCell
             x={44}
-            label={t({ en: "opcode", ja: "オペコード" })}
+            label={t({ en: "opcode", ja: "オペコード", fr: "code opération" })}
             big={decoded ? decoded.op : "—"}
             small={decoded ? bits(OPCODES[decoded.op], 4) : ""}
           />
           <DecodeCell
             x={226}
-            label={t({ en: "operand", ja: "オペランド" })}
+            label={t({ en: "operand", ja: "オペランド", fr: "opérande" })}
             big={decoded && decoded.op !== "HALT" ? String(decoded.addr) : "—"}
             small={decoded ? bits(cpu.ir, 4) : ""}
           />
           <DecodeCell
             x={408}
             w={176}
-            label={t({ en: "action", ja: "動作" })}
+            label={t({ en: "action", ja: "動作", fr: "action" })}
             big={decoded ? t(DOES[decoded.op](addrOf(decoded))) : "—"}
             small=""
             mono
@@ -955,7 +1058,7 @@ function CpuDiagram({
         </Box>
 
         <Box x={28} y={164} w={140} h={64} lit={on("pc")} glow={glow}>
-          <RegTitle x={40} y={182} title="PC" sub={t({ en: "program counter", ja: "プログラムカウンタ" })} />
+          <RegTitle x={40} y={182} title="PC" sub={t({ en: "program counter", ja: "プログラムカウンタ", fr: "compteur ordinal" })} />
           <Value x={98} y={212} value={cpu.pc} width={4} />
           {event?.kind === "pc-inc" && (
             <motion.text
@@ -975,18 +1078,18 @@ function CpuDiagram({
         </Box>
 
         <Box x={208} y={164} w={240} h={64} lit={on("ir")} glow={glow}>
-          <RegTitle x={220} y={182} title="IR" sub={t({ en: "instruction register", ja: "命令レジスタ" })} />
+          <RegTitle x={220} y={182} title="IR" sub={t({ en: "instruction register", ja: "命令レジスタ", fr: "registre d’instruction" })} />
           <line x1={328} y1={186} x2={328} y2={222} stroke="var(--line)" />
           <ValueText key={`op${cpu.ir}`} x={268} y={214} text={bits(cpu.ir >> 4, 4)} color="var(--accent-2)" />
           <ValueText key={`arg${cpu.ir}`} x={388} y={214} text={bits(cpu.ir, 4)} color="var(--electron)" />
         </Box>
 
         <Box x={28} y={290} w={140} h={64} lit={on("a")} glow={glow}>
-          <RegTitle x={40} y={308} title="A" sub={t({ en: "accumulator", ja: "アキュムレータ" })} />
+          <RegTitle x={40} y={308} title="A" sub={t({ en: "accumulator", ja: "アキュムレータ", fr: "accumulateur" })} />
           <Value x={98} y={338} value={cpu.a} width={8} />
         </Box>
         <Box x={208} y={290} w={140} h={64} lit={on("b")} glow={glow}>
-          <RegTitle x={220} y={308} title="B" sub={t({ en: "ALU helper", ja: "ALUの補助" })} />
+          <RegTitle x={220} y={308} title="B" sub={t({ en: "ALU helper", ja: "ALUの補助", fr: "aide de l’UAL" })} />
           <Value x={278} y={338} value={cpu.b} width={8} />
         </Box>
 
@@ -1006,7 +1109,7 @@ function CpuDiagram({
           textAnchor="middle"
           letterSpacing=".1em"
         >
-          ALU
+          {t({ en: "ALU", ja: "ALU", fr: "UAL" })}
         </text>
         {cpu.alu && (
           <motion.text
@@ -1035,7 +1138,7 @@ function CpuDiagram({
             textAnchor="middle"
             letterSpacing=".1em"
           >
-            {t({ en: "FLAGS", ja: "フラグ" })}
+            {t({ en: "FLAGS", ja: "フラグ", fr: "DRAPEAUX" })}
           </text>
           <Flag x={332} label="Z" value={cpu.flags.z} />
           <Flag x={370} label="C" value={cpu.flags.c} />

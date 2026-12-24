@@ -61,20 +61,23 @@ export function NoisyBits() {
       ? {
           en: "The signal has no noise, so every bit reads correctly.",
           ja: "信号にノイズがないので、すべてのビットを正しく読み取れます。",
+          fr: "Le signal n’a pas de bruit : chaque bit est lu correctement.",
         }
       : wrong === 0
         ? {
             en: `All ${bits.length} bits read correctly, even though the wave is noisy.`,
             ja: `波にノイズが乗っていても、${bits.length}ビットすべてを正しく読み取れています。`,
+            fr: `Les ${bits.length} bits sont tous lus correctement, même si l’onde est bruitée.`,
           }
         : {
             en: `${wrong} of ${bits.length} bits misread. The noise pushed the voltage past a threshold.`,
             ja: `${bits.length}ビット中${wrong}ビットを読み間違えました。ノイズで電圧がしきい値を越えたためです。`,
+            fr: `${wrong} bits sur ${bits.length} mal lus. Le bruit a poussé la tension au-delà d’un seuil.`,
           };
 
   return (
     <>
-      <svg viewBox="0 0 640 276" width="100%" role="img" aria-label={t({ en: `Noisy signal, ${wrong} bits misread`, ja: `ノイズのある信号、読み間違い${wrong}ビット` })}>
+      <svg viewBox="0 0 640 276" width="100%" role="img" aria-label={t({ en: `Noisy signal, ${wrong} bits misread`, ja: `ノイズのある信号、読み間違い${wrong}ビット`, fr: `Signal bruité, ${wrong} bits mal lus` })}>
         <rect x={X0} y={vy(1.12)} width={X1 - X0} height={vy(READ_HIGH) - vy(1.12)} fill="var(--accent)" opacity={0.08} />
         <rect x={X0} y={vy(READ_HIGH)} width={X1 - X0} height={vy(READ_LOW) - vy(READ_HIGH)} fill="var(--warn)" opacity={0.08} />
         <rect x={X0} y={vy(READ_LOW)} width={X1 - X0} height={vy(-0.12) - vy(READ_LOW)} fill="var(--off)" opacity={0.25} />
@@ -100,10 +103,10 @@ export function NoisyBits() {
           0.3 V
         </text>
         <text x={8} y={18} fontSize={12} fill="var(--muted)">
-          <T en="sent" ja="送った値" />
+          <T en="sent" ja="送った値" fr="envoyé" />
         </text>
         <text x={8} y={268} fontSize={12} fill="var(--muted)">
-          <T en="read" ja="読んだ値" />
+          <T en="read" ja="読んだ値" fr="lu" />
         </text>
         {bits.map((bit, i) => (
           <text key={i} x={X0 + (i + 0.5) * bitW} y={18} textAnchor="middle" fontSize={14} fontFamily="var(--mono)" fill="var(--muted)">
@@ -123,7 +126,7 @@ export function NoisyBits() {
       <p className={wrong ? "sg-status bad" : "sg-status"}>{t(status)}</p>
       <div className="controls">
         <span className="sg-label">
-          <T en="Bits to send" ja="送るビット" />
+          <T en="Bits to send" ja="送るビット" fr="Bits à envoyer" />
         </span>
         {bits.map((bit, i) => (
           <BitSwitch key={i} value={bit} onToggle={() => setBits(bits.map((b, j) => (j === i ? !b : b)))} />
@@ -131,7 +134,7 @@ export function NoisyBits() {
       </div>
       <div className="controls">
         <label className="sg-slider">
-          <T en="Noise" ja="ノイズ" />
+          <T en="Noise" ja="ノイズ" fr="Bruit" />
           <input type="range" min={0} max={0.5} step={0.01} value={noise} onChange={(e) => setNoise(Number(e.target.value))} />
           <span className="sg-value">±{noise.toFixed(2)} V</span>
         </label>

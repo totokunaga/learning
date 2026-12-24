@@ -13,17 +13,17 @@ export const GATES: Record<GateKind, Gate> = {
   NOT: {
     arity: 1,
     fn: (a) => !a,
-    rule: { en: "flips its input, so 1 becomes 0 and 0 becomes 1.", ja: "は入力を反転させます。1は0に、0は1になります。" },
+    rule: { en: "flips its input, so 1 becomes 0 and 0 becomes 1.", ja: "は入力を反転させます。1は0に、0は1になります。", fr: "inverse son entrée : 1 devient 0 et 0 devient 1." },
   },
   AND: {
     arity: 2,
     fn: (a, b) => a && b,
-    rule: { en: "outputs 1 only when both inputs are 1.", ja: "は、両方の入力が1のときだけ1を出力します。" },
+    rule: { en: "outputs 1 only when both inputs are 1.", ja: "は、両方の入力が1のときだけ1を出力します。", fr: "donne 1 seulement quand les deux entrées valent 1." },
   },
   OR: {
     arity: 2,
     fn: (a, b) => a || b,
-    rule: { en: "outputs 1 when at least one input is 1.", ja: "は、少なくとも1つの入力が1なら1を出力します。" },
+    rule: { en: "outputs 1 when at least one input is 1.", ja: "は、少なくとも1つの入力が1なら1を出力します。", fr: "donne 1 quand au moins une entrée vaut 1." },
   },
   NAND: {
     arity: 2,
@@ -31,6 +31,7 @@ export const GATES: Record<GateKind, Gate> = {
     rule: {
       en: "is AND followed by NOT, so it outputs 0 only when both inputs are 1.",
       ja: "はANDのあとにNOTをつないだものです。そのため、両方の入力が1のときだけ0を出力します。",
+      fr: "est une porte AND suivie d’une porte NOT : elle donne 0 seulement quand les deux entrées valent 1.",
     },
   },
   XOR: {
@@ -39,6 +40,7 @@ export const GATES: Record<GateKind, Gate> = {
     rule: {
       en: "means exclusive OR. It outputs 1 only when the inputs differ.",
       ja: "は exclusive OR（排他的論理和）の略です。2つの入力が異なるときだけ1を出力します。",
+      fr: "veut dire « OU exclusif ». Elle donne 1 seulement quand les entrées sont différentes.",
     },
   },
 };

@@ -72,22 +72,26 @@ function caption(now: number, end: number, trace: readonly FullAdderTrace[]): Bi
     return {
       en: "Press Add to send A and B into the gates. Each step is one gate delay, the time one gate takes to react to its inputs.",
       ja: "「足し算する」を押すと、AとBがゲートに入ります。1ステップは1ゲート遅延、つまりゲート1つが入力に反応するのにかかる時間です。",
+      fr: "Appuyez sur Additionner pour envoyer A et B dans les portes. Chaque étape dure un délai de porte : le temps qu’il faut à une porte pour réagir à ses entrées.",
     };
   const ready = trace.filter((c) => c.sum.t <= now).length;
   if (now < end && now === 1)
     return {
       en: "1 gate delay. The first XOR and AND in every column work at the same moment, because A and B are there from the start.",
       ja: "1ゲート遅延。どの桁でも、最初のXORとANDは同時に動きます。AとBは最初からそろっているからです。",
+      fr: "1 délai de porte. Dans chaque colonne, le premier XOR et le premier AND travaillent au même moment, car A et B sont là dès le départ.",
     };
   if (now < end)
     return {
       en: `${now} gate delays. ${ready} of ${WIDTH} sum bits are ready. The columns further left are still waiting for their carry.`,
       ja: `${now}ゲート遅延。和のビット${WIDTH}つのうち${ready}つが決まりました。それより左の桁は、まだ繰り上がりを待っています。`,
+      fr: `${now} délais de porte. ${ready} bits de somme sur ${WIDTH} sont prêts. Les colonnes plus à gauche attendent encore leur retenue.`,
     };
   const lost = trace.at(-1)!.carryOut.value;
   return {
     en: `Done after ${end} gate delays. Each column finished 2 gate delays after the column on its right, because it had to wait for that column's carry.${lost ? " The last carry has nowhere to go, so it is lost." : ""} A 64-bit adder built this way would need ${BITS_64_DELAY} gate delays.`,
     ja: `${end}ゲート遅延で完了。どの桁も右隣の桁からの繰り上がりを待つので、右隣より2ゲート遅延あとに終わりました。${lost ? "最後の繰り上がりは入る桁がないので消えます。" : ""}この作りの64ビット加算器なら、${BITS_64_DELAY}ゲート遅延かかります。`,
+    fr: `Terminé après ${end} délais de porte. Chaque colonne a fini 2 délais de porte après sa voisine de droite, car elle devait attendre sa retenue.${lost ? " La dernière retenue n'a nulle part où aller : elle est perdue." : ""} Un additionneur de 64 bits construit ainsi demanderait ${BITS_64_DELAY} délais de porte.`,
   };
 }
 
@@ -125,13 +129,14 @@ export function GateRipple({ a, b, onA, onB }: { a: number; b: number; onA: (n: 
           aria-label={t({
             en: `Ripple-carry adder made of gates, ${a} + ${b}, after ${now} gate delays`,
             ja: `ゲートでできたリップルキャリー加算器、${a} + ${b}、${now}ゲート遅延後`,
+            fr: `Additionneur à propagation de retenue fait de portes, ${a} + ${b}, après ${now} délais de porte`,
           })}
         >
           <text x={6} y={TOP + 28} fontSize={13} fontWeight={800} fill="var(--text)">
             A, B
           </text>
           <text x={6} y={TOP + 231} fontSize={13} fontWeight={800} fill="var(--text)">
-            <T en="Sum" ja="和" />
+            <T en="Sum" ja="和" fr="Somme" />
           </text>
           {trace.map((col, i) => {
             const x0 = blockX(i);
@@ -141,7 +146,7 @@ export function GateRipple({ a, b, onA, onB }: { a: number; b: number; onA: (n: 
               <g key={i} transform={`translate(${x0} ${TOP})`}>
                 <rect x={6} y={-16} width={BLOCK - 12} height={262} rx={12} fill="none" stroke="var(--line)" strokeDasharray="2 5" />
                 <text x={BLOCK / 2} y={-2} textAnchor="middle" fontSize={12} fontWeight={700} fontFamily="var(--mono)" fill="var(--accent-2)">
-                  {t({ en: `${place}s`, ja: `${place}の位` })}
+                  {t({ en: `${place}s`, ja: `${place}の位`, fr: `les ${place}` })}
                 </text>
                 {(Object.keys(WIRES) as WireKey[]).flatMap((key) =>
                   WIRES[key].map((d) => (
@@ -176,8 +181,8 @@ export function GateRipple({ a, b, onA, onB }: { a: number; b: number; onA: (n: 
                     </g>
                   );
                 })}
-                <Chip x={40} y={24} sig={col.a} now={Infinity} onClick={flip(a, onA)} label={t({ en: `A ${place}s = ${Number(col.a.value)}`, ja: `A ${place}の位 = ${Number(col.a.value)}` })} />
-                <Chip x={64} y={24} sig={col.b} now={Infinity} onClick={flip(b, onB)} label={t({ en: `B ${place}s = ${Number(col.b.value)}`, ja: `B ${place}の位 = ${Number(col.b.value)}` })} />
+                <Chip x={40} y={24} sig={col.a} now={Infinity} onClick={flip(a, onA)} label={t({ en: `A ${place}s = ${Number(col.a.value)}`, ja: `A ${place}の位 = ${Number(col.a.value)}`, fr: `A, colonne des ${place} = ${Number(col.a.value)}` })} />
+                <Chip x={64} y={24} sig={col.b} now={Infinity} onClick={flip(b, onB)} label={t({ en: `B ${place}s = ${Number(col.b.value)}`, ja: `B ${place}の位 = ${Number(col.b.value)}`, fr: `B, colonne des ${place} = ${Number(col.b.value)}` })} />
                 <Chip x={52} y={227} sig={col.sum} now={now} />
               </g>
             );
@@ -186,10 +191,10 @@ export function GateRipple({ a, b, onA, onB }: { a: number; b: number; onA: (n: 
             <Chip x={30} y={108} sig={trace[0]!.carryIn} now={Infinity} />
             <text x={30} y={136} textAnchor="middle" fontSize={10} fill="var(--muted)">
               <tspan x={30}>
-                <T en="no" ja="繰り上がり" />
+                <T en="no" ja="繰り上がり" fr="pas de" />
               </tspan>
               <tspan x={30} dy={12}>
-                <T en="carry" ja="なし" />
+                <T en="carry" ja="なし" fr="retenue" />
               </tspan>
             </text>
           </g>
@@ -198,7 +203,7 @@ export function GateRipple({ a, b, onA, onB }: { a: number; b: number; onA: (n: 
             <Chip x={-40} y={108} sig={lastCarry} now={now} />
             {lastCarry.value && lastCarry.t <= now && (
               <text x={-40} y={136} textAnchor="middle" fontSize={10} fontWeight={700} fill="var(--bad)">
-                <T en="lost" ja="消えた" />
+                <T en="lost" ja="消えた" fr="perdue" />
               </text>
             )}
           </g>
@@ -209,10 +214,10 @@ export function GateRipple({ a, b, onA, onB }: { a: number; b: number; onA: (n: 
       </p>
       <div className="controls">
         <button className="btn primary" onClick={start} disabled={running}>
-          {t({ en: "Add", ja: "足し算する" })}
+          {t({ en: "Add", ja: "足し算する", fr: "Additionner" })}
         </button>
         <span className="mono" style={{ color: "var(--muted)" }}>
-          {t({ en: `gate delays: ${now} / ${end}`, ja: `ゲート遅延：${now} / ${end}` })}
+          {t({ en: `gate delays: ${now} / ${end}`, ja: `ゲート遅延：${now} / ${end}`, fr: `délais de porte : ${now} / ${end}` })}
         </span>
       </div>
     </>

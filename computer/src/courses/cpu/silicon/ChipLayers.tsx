@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
 import { Scene3D } from "../../../components/Scene3D";
-import { T, useT } from "../../../i18n";
+import { pick, T, useT } from "../../../i18n";
 import { CHIP_VIEW, buildChipLayers } from "./chipLayersScene";
 import { LAYERS, METALS, PAUSE_SECONDS, crossSeconds, type Metal } from "./chipStack";
 
@@ -55,7 +55,7 @@ function SignalStrip({ metal, shorted }: { metal: Metal; shorted: boolean }) {
 
   const color = METALS[metal].color;
   return (
-    <svg viewBox="0 0 640 112" width="100%" role="img" aria-label={t({ en: "Wires A and B seen from above, with a signal pulse on wire A", ja: "上から見た配線AとB。配線Aを信号のパルスが進む" })}>
+    <svg viewBox="0 0 640 112" width="100%" role="img" aria-label={t({ en: "Wires A and B seen from above, with a signal pulse on wire A", ja: "上から見た配線AとB。配線Aを信号のパルスが進む", fr: "Fils A et B vus de dessus, avec une impulsion de signal sur le fil A" })}>
       <defs>
         <filter id="si-pulse-glow" x="-50%" y="-200%" width="200%" height="500%">
           <feGaussianBlur stdDeviation="4" result="blur" />
@@ -66,7 +66,7 @@ function SignalStrip({ metal, shorted }: { metal: Metal; shorted: boolean }) {
         </filter>
       </defs>
       <text x={STRIP.x0} y={24} fontSize={17} fill="var(--muted)">
-        <T en="Wires A and B, seen from above" ja="上から見た配線AとB" />
+        <T en="Wires A and B, seen from above" ja="上から見た配線AとB" fr="Fils A et B, vus de dessus" />
       </text>
       <text x={40} y={STRIP.a + 12} textAnchor="middle" fontSize={18} fontWeight={800} fill="var(--text)">
         A
@@ -115,7 +115,7 @@ export function ChipLayers() {
 
   return (
     <>
-      <div className="si-pills" role="group" aria-label={t({ en: "Chip layers", ja: "チップの層" })}>
+      <div className="si-pills" role="group" aria-label={t({ en: "Chip layers", ja: "チップの層", fr: "Couches de la puce" })}>
         {LAYERS.map((l, i) => (
           <button key={l.name.en} type="button" className={i === selected ? "si-pill active" : "si-pill"} onClick={() => setSelected(i)} aria-pressed={i === selected}>
             <span className="si-pill-num">{i + 1}</span> {t(l.name)}
@@ -130,6 +130,7 @@ export function ChipLayers() {
         title={{
           en: `3D cross-section of a chip, ${layer.name.en} selected${insulated ? "" : ", insulation removed"}, ${METALS[metal].name.en.toLowerCase()} wires`,
           ja: `チップの3D断面図。「${layer.name.ja}」を選択中${insulated ? "" : "、絶縁膜なし"}、${METALS[metal].name.ja}の配線`,
+          fr: `Coupe 3D d’une puce, couche « ${pick(layer.name, "fr")} » sélectionnée${insulated ? "" : ", sans isolant"}, fils en ${pick(METALS[metal].name, "fr").toLowerCase()}`,
         }}
         labels={{
           [layer.id]: <span className="si-3d-layer">{t(layer.name)}</span>,
@@ -141,21 +142,22 @@ export function ChipLayers() {
       <SignalStrip metal={metal} shorted={!insulated} />
       <div className="controls">
         <button type="button" className={insulated ? "btn" : "btn primary"} onClick={() => setInsulated((v) => !v)} aria-pressed={!insulated}>
-          {insulated ? <T en="Remove the insulation" ja="絶縁膜を取り除く" /> : <T en="Put the insulation back" ja="絶縁膜を元に戻す" />}
+          {insulated ? <T en="Remove the insulation" ja="絶縁膜を取り除く" fr="Retirer l’isolant" /> : <T en="Put the insulation back" ja="絶縁膜を元に戻す" fr="Remettre l’isolant" />}
         </button>
         <button type="button" className={metal === "aluminum" ? "btn primary" : "btn"} onClick={() => setMetal((m) => (m === "copper" ? "aluminum" : "copper"))} aria-pressed={metal === "aluminum"}>
-          {metal === "copper" ? <T en="Use aluminum instead of copper" ja="銅の代わりにアルミニウムを使う" /> : <T en="Back to copper" ja="銅に戻す" />}
+          {metal === "copper" ? <T en="Use aluminum instead of copper" ja="銅の代わりにアルミニウムを使う" fr="Passer à l’aluminium" /> : <T en="Back to copper" ja="銅に戻す" fr="Revenir au cuivre" />}
         </button>
       </div>
       <ul className="si-effects">
         <li className={insulated ? "pro" : "con"}>
           <span aria-hidden>{insulated ? "✓" : "✗"}</span>{" "}
           {insulated ? (
-            <T en="Insulation keeps the wires apart. The signal stays on wire A, and wire B gets no signal." ja="絶縁膜が配線どうしを離しています。信号は配線Aだけを進み、配線Bには届きません。" />
+            <T en="Insulation keeps the wires apart. The signal stays on wire A, and wire B gets no signal." ja="絶縁膜が配線どうしを離しています。信号は配線Aだけを進み、配線Bには届きません。" fr="L’isolant sépare les fils. Le signal reste sur le fil A, et le fil B ne reçoit aucun signal." />
           ) : (
             <T
               en="Short circuit. Without insulation, nothing holds the wires apart. Wires A and B touch, so the signal meant for A leaks into B."
               ja="ショート（短絡）です。絶縁膜がないと、配線を離しておくものがありません。配線AとBが触れてしまい、Aに送ったはずの信号がBにも漏れます。"
+              fr="Court-circuit. Sans isolant, rien ne sépare les fils. Les fils A et B se touchent, et le signal destiné à A fuit dans B."
             />
           )}
         </li>
@@ -165,11 +167,13 @@ export function ChipLayers() {
             <T
               en="Copper wires. Resistivity measures how strongly a material resists current. Copper's is 1.7 µΩ·cm, so the pulse crosses quickly."
               ja="銅の配線です。抵抗率は、材料の電流の流れにくさを表す値です。銅の抵抗率は1.7 µΩ·cmと小さいので、パルスはすばやく端まで届きます。"
+              fr="Fils de cuivre. La résistivité mesure à quel point un matériau freine le courant. Celle du cuivre vaut 1,7 µΩ·cm : l’impulsion traverse vite."
             />
           ) : (
             <T
               en={`Aluminum wires. Aluminum's resistivity is 2.7 µΩ·cm and copper's is 1.7, so in this simple model the same pulse takes about ${(METALS.aluminum.resistivity / METALS.copper.resistivity).toFixed(1)} times as long to cross. The dashed box shows where a pulse on copper would be.`}
               ja={`アルミニウムの配線です。アルミニウムの抵抗率は2.7 µΩ·cm、銅は1.7 µΩ·cmです。そのため、この単純なモデルでは、同じパルスが端まで届くのに約${(METALS.aluminum.resistivity / METALS.copper.resistivity).toFixed(1)}倍の時間がかかります。点線の枠は、銅の配線ならパルスがどこまで進んでいるかを表しています。`}
+              fr={`Fils d’aluminium. La résistivité de l’aluminium vaut 2,7 µΩ·cm, et celle du cuivre 1,7. Dans ce modèle simple, la même impulsion met donc environ ${(METALS.aluminum.resistivity / METALS.copper.resistivity).toFixed(1).replace(".", ",")} fois plus de temps à traverser. Le cadre en pointillés montre où serait une impulsion sur du cuivre.`}
             />
           )}
         </li>
@@ -182,13 +186,13 @@ export function ChipLayers() {
         <dl className="si-facts">
           <div>
             <dt>
-              <T en="Made of" ja="材料" />
+              <T en="Made of" ja="材料" fr="Matériau" />
             </dt>
             <dd>{t(layer.material)}</dd>
           </div>
           <div>
             <dt>
-              <T en="Why it is there" ja="なぜ必要か" />
+              <T en="Why it is there" ja="なぜ必要か" fr="À quoi elle sert" />
             </dt>
             <dd>{t(layer.why)}</dd>
           </div>

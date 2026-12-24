@@ -18,37 +18,42 @@ export const LAYERS: readonly Layer[] = [
   {
     id: "transistors",
     kind: "transistors",
-    name: { en: "Transistors", ja: "トランジスタ" },
+    name: { en: "Transistors", ja: "トランジスタ", fr: "Transistors" },
     material: {
       en: "Doped silicon. Each gate sits on a thin insulating layer.",
       ja: "ドーピングしたシリコンです。それぞれのゲートは、薄い絶縁膜の上にのっています。",
+      fr: "Silicium dopé. Chaque grille repose sur une fine couche isolante.",
     },
     why: {
       en: "These are the switches. Every logic gate, adder, and register later in this course is built from them. Lesson 2 shows how one switches.",
       ja: "これがスイッチです。このコースのあとで出てくる論理ゲート、加算器、レジスタは、すべてこれで作られています。スイッチの切り替わり方はレッスン2で学びます。",
+      fr: "Ce sont les interrupteurs. Chaque porte logique, chaque additionneur et chaque registre de la suite du cours en est fait. La leçon 2 montre comment l’un d’eux commute.",
     },
   },
   {
     id: "contacts",
     kind: "contacts",
-    name: { en: "Contacts", ja: "コンタクト" },
-    material: { en: "Tungsten", ja: "タングステン" },
+    name: { en: "Contacts", ja: "コンタクト", fr: "Contacts" },
+    material: { en: "Tungsten", ja: "タングステン", fr: "Tungstène" },
     why: {
       en: "These short vertical plugs connect each transistor to the first layer of wires. Tungsten fills narrow holes without leaving gaps, and it keeps copper away from the silicon. Copper atoms that reach the silicon would ruin the transistors.",
       ja: "トランジスタと1層目の配線をつなぐ、短い縦の柱です。タングステンは、細い穴をすき間なく埋められます。また、銅をシリコンから遠ざけておけます。銅の原子がシリコンに入りこむと、トランジスタがだめになってしまうからです。",
+      fr: "Ces courts plots verticaux relient chaque transistor à la première couche de fils. Le tungstène remplit les trous étroits sans laisser de vide, et il tient le cuivre à l’écart du silicium. Des atomes de cuivre qui atteindraient le silicium ruineraient les transistors.",
     },
   },
   {
     id: "bottom",
     kind: "wires",
-    name: { en: "Thin bottom wires", ja: "下の層の細い配線" },
+    name: { en: "Thin bottom wires", ja: "下の層の細い配線", fr: "Fils fins du bas" },
     material: {
       en: "Copper, wrapped in a thin barrier that keeps copper atoms from leaving the wire",
       ja: "銅です。銅の原子が配線の外へ出ていかないように、薄いバリア膜で包まれています。",
+      fr: "Cuivre, entouré d’une fine couche barrière qui empêche les atomes de cuivre de quitter le fil",
     },
     why: {
       en: "These connect neighboring transistors into logic gates. They are the narrowest wires on the chip. On the newest chips they are less than 20 nanometers wide.",
       ja: "隣り合うトランジスタをつないで、論理ゲートを作ります。チップの中でいちばん細い配線で、最新のチップでは幅が20ナノメートルもありません。",
+      fr: "Ils relient des transistors voisins en portes logiques. Ce sont les fils les plus étroits de la puce. Sur les puces les plus récentes, ils font moins de 20 nanomètres de large.",
     },
     levels: [
       { y: 282, h: 14, w: 20, pitch: 38, start: 40 },
@@ -59,11 +64,12 @@ export const LAYERS: readonly Layer[] = [
   {
     id: "middle",
     kind: "wires",
-    name: { en: "Middle wires", ja: "中間の層の配線" },
-    material: { en: "Copper", ja: "銅" },
+    name: { en: "Middle wires", ja: "中間の層の配線", fr: "Fils du milieu" },
+    material: { en: "Copper", ja: "銅", fr: "Cuivre" },
     why: {
       en: "These wider wires connect circuits in one region of the chip, such as an adder to a register. Small copper posts called vias link each layer to the next.",
       ja: "チップの同じ区域にある回路どうし、たとえば加算器とレジスタをつなぐ、もう少し太い配線です。ビアと呼ばれる小さな銅の柱が、上下の層をつないでいます。",
+      fr: "Ces fils plus larges relient les circuits d’une même région de la puce, par exemple un additionneur à un registre. De petits piliers de cuivre appelés vias relient chaque couche à la suivante.",
     },
     levels: [
       { y: 178, h: 26, w: 30, pitch: 76, start: 78 },
@@ -73,14 +79,16 @@ export const LAYERS: readonly Layer[] = [
   {
     id: "top",
     kind: "wires",
-    name: { en: "Thick top wires", ja: "上の層の太い配線" },
+    name: { en: "Thick top wires", ja: "上の層の太い配線", fr: "Fils épais du haut" },
     material: {
       en: "Copper, much wider and thicker than the bottom wires",
       ja: "銅です。下の層の配線よりずっと太く、厚くなっています。",
+      fr: "Cuivre, bien plus large et plus épais que les fils du bas",
     },
     why: {
       en: "These long wires carry power, the clock signal, and data across the whole chip. A thicker wire has less resistance, so a signal can travel far without slowing down much.",
       ja: "電力、クロック信号、データを、チップ全体に運ぶ長い配線です。太い配線ほど抵抗が小さいので、信号は遠くまで、あまり遅くならずに届きます。",
+      fr: "Ces longs fils transportent l’alimentation, le signal d’horloge et les données à travers toute la puce. Un fil plus épais a moins de résistance : un signal peut aller loin sans trop ralentir.",
     },
     levels: [
       { y: 76, h: 40, w: 56, pitch: 152, start: 78 },
@@ -90,22 +98,24 @@ export const LAYERS: readonly Layer[] = [
   {
     id: "insulation",
     kind: "insulation",
-    name: { en: "Insulation", ja: "絶縁膜" },
+    name: { en: "Insulation", ja: "絶縁膜", fr: "Isolant" },
     material: {
       en: "Silicon dioxide (SiO₂) and newer low-k materials",
       ja: "二酸化ケイ素（SiO₂）と、新しいlow-k材料",
+      fr: "Dioxyde de silicium (SiO₂) et nouveaux matériaux low-k",
     },
     why: {
       en: "It fills every gap around the wires and between the transistors, so each signal stays on its own wire. It also holds the wires in place. Low-k materials let a wire disturb its neighbor less, so signals switch faster.",
       ja: "配線のまわりやトランジスタの間のすき間を、すべて埋めています。そのおかげで、信号はそれぞれ自分の配線だけを通ります。配線を支えて動かないようにする役目もあります。low-k材料を使うと、配線が隣の配線に与える影響が小さくなり、信号が速く切り替わります。",
+      fr: "Il remplit chaque espace autour des fils et entre les transistors, pour que chaque signal reste sur son propre fil. Il maintient aussi les fils en place. Les matériaux low-k permettent à un fil de moins perturber son voisin : les signaux basculent plus vite.",
     },
   },
 ];
 
 export type Metal = "copper" | "aluminum";
 export const METALS: Record<Metal, { name: Bi; resistivity: number; color: string }> = {
-  copper: { name: { en: "Copper", ja: "銅" }, resistivity: 1.7, color: "#d08b4f" },
-  aluminum: { name: { en: "Aluminum", ja: "アルミニウム" }, resistivity: 2.7, color: "#c3c9d2" },
+  copper: { name: { en: "Copper", ja: "銅", fr: "Cuivre" }, resistivity: 1.7, color: "#d08b4f" },
+  aluminum: { name: { en: "Aluminum", ja: "アルミニウム", fr: "Aluminium" }, resistivity: 2.7, color: "#c3c9d2" },
 };
 export const COPPER_CROSS_SECONDS = 1.4;
 export const PAUSE_SECONDS = 0.9;

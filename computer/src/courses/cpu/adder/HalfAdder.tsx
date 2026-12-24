@@ -45,8 +45,8 @@ export function HalfAdder() {
 
   return (
     <Stage
-      title={{ en: "Half adder: one XOR + one AND", ja: "半加算器：XOR 1個 + AND 1個" }}
-      hint={{ en: "Flip A and B. Each input goes to both gates.", ja: "AとBを切り替えてみましょう。それぞれの入力は、両方のゲートにつながっています。" }}
+      title={{ en: "Half adder: one XOR + one AND", ja: "半加算器：XOR 1個 + AND 1個", fr: "Demi-additionneur : un XOR + un AND" }}
+      hint={{ en: "Flip A and B. Each input goes to both gates.", ja: "AとBを切り替えてみましょう。それぞれの入力は、両方のゲートにつながっています。", fr: "Basculez A et B. Chaque entrée va aux deux portes." }}
     >
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 28 }}>
         <WiredInputs
@@ -55,6 +55,7 @@ export function HalfAdder() {
           label={t({
             en: `Half adder: sum ${Number(sum)}, carry ${Number(carry)}`,
             ja: `半加算器：和は${Number(sum)}、繰り上がりは${Number(carry)}`,
+            fr: `Demi-additionneur : somme ${Number(sum)}, retenue ${Number(carry)}`,
           })}
           inputs={[
             { name: "A", y: A_Y, value: a, onToggle: () => setA(!a) },
@@ -71,11 +72,11 @@ export function HalfAdder() {
           <Dot at={{ x: B_BEND, y: B_Y }} on={b} />
           <GateSymbol kind="XOR" box={XOR_BOX} on={sum} />
           <GateSymbol kind="AND" box={AND_BOX} on={carry} />
-          <Led at={{ x: LED_X, y: xor.output.y }} on={sum} label={t({ en: "SUM", ja: "和" })} />
-          <Led at={{ x: LED_X, y: and.output.y }} on={carry} label={t({ en: "CARRY", ja: "繰り上がり" })} />
+          <Led at={{ x: LED_X, y: xor.output.y }} on={sum} label={t({ en: "SUM", ja: "和", fr: "SOMME" })} />
+          <Led at={{ x: LED_X, y: and.output.y }} on={carry} label={t({ en: "CARRY", ja: "繰り上がり", fr: "RETENUE" })} />
         </WiredInputs>
         <TruthTable
-          columns={["A", "B", t({ en: "Carry", ja: "繰り上がり" }), t({ en: "Sum", ja: "和" })]}
+          columns={["A", "B", t({ en: "Carry", ja: "繰り上がり", fr: "Retenue" }), t({ en: "Sum", ja: "和", fr: "Somme" })]}
           rows={ROWS.map(([x, y]) => {
             const r = halfAdd(x, y);
             return [x, y, r.carry, r.sum];
@@ -107,6 +108,16 @@ export function HalfAdder() {
               （2進数）。
               <span style={{ color: "var(--muted)" }}>
                 繰り上がり {Number(carry)}、和 {Number(sum)} で、10進数では {total} です。
+              </span>
+            </>
+          }
+          fr={
+            <>
+              {" "}
+              en binaire
+              <span style={{ color: "var(--muted)" }}>
+                {" "}
+                (retenue {Number(carry)}, somme {Number(sum)}), soit {total} en décimal
               </span>
             </>
           }

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BitSwitch, Stage } from "../../../components/ui";
-import { useT, type Bi } from "../../../i18n";
+import { pick, useT, type Bi } from "../../../i18n";
 import { GATES, type GateKind } from "./logic";
 import { Dot, type Point } from "./svg";
 
@@ -29,11 +29,12 @@ const FROM_LAMP = `M${LAMP.x} ${LAMP.y + LAMP_R}`;
 
 const CIRCUITS: readonly Circuit[] = [
   {
-    wiring: { en: "Series", ja: "直列" },
+    wiring: { en: "Series", ja: "直列", fr: "En série" },
     gate: "AND",
     explain: {
       en: "The two switches are in a row. The current has only one path, through A and then through B, so the lamp lights only when A and B are both on.",
       ja: "2つのスイッチが一列に並んでいます。電流の通り道はAを通ってからBを通る1本だけです。そのため、AとBが両方ONのときだけランプがつきます。",
+      fr: "Les deux interrupteurs sont l’un après l’autre. Le courant n’a qu’un chemin, par A puis par B : la lampe ne s’allume que si A et B sont tous les deux allumés.",
     },
     segments: [
       { d: "M50 100 V40 H170", live: (i) => i.a && i.b },
@@ -48,11 +49,12 @@ const CIRCUITS: readonly Circuit[] = [
     junctions: [],
   },
   {
-    wiring: { en: "Parallel", ja: "並列" },
+    wiring: { en: "Parallel", ja: "並列", fr: "En parallèle" },
     gate: "OR",
     explain: {
       en: "The two switches are side by side. The current can take either path, so the lamp lights when A is on, B is on, or both are on.",
       ja: "2つのスイッチが横に並んでいます。電流はどちらの道を通ってもかまいません。そのため、AがONでも、BがONでも、両方ONでもランプがつきます。",
+      fr: "Les deux interrupteurs sont côte à côte. Le courant peut prendre l’un ou l’autre chemin : la lampe s’allume si A est allumé, si B est allumé, ou si les deux le sont.",
     },
     segments: [
       { d: "M50 100 V40 H150", live: (i) => i.a || i.b },
@@ -73,11 +75,12 @@ const CIRCUITS: readonly Circuit[] = [
     ],
   },
   {
-    wiring: { en: "Shortcut", ja: "近道" },
+    wiring: { en: "Shortcut", ja: "近道", fr: "En dérivation" },
     gate: "NOT",
     explain: {
       en: "Here the switch is a shortcut around the lamp. Turn A on and the current flows through the switch instead of the lamp. So when A is on, the lamp is off, and when A is off, the lamp is on. That is NOT. The resistor, a part that limits current, keeps the current small, so the power line never connects straight to ground.",
       ja: "ここでは、スイッチがランプをよけて通る近道になっています。AをONにすると、電流はランプではなくスイッチのほうを流れます。つまり、AがONならランプは消え、AがOFFならランプはつきます。これがNOTです。抵抗（電流を小さくおさえる部品）があるので、電源線がグラウンドに直接つながることはありません。",
+      fr: "Ici, l’interrupteur est un raccourci autour de la lampe. Allumez A, et le courant passe par l’interrupteur au lieu de la lampe. Donc, quand A est allumé, la lampe est éteinte, et quand A est éteint, la lampe est allumée. C’est NOT. La résistance, un composant qui limite le courant, garde ce courant faible : la ligne d’alimentation n’est jamais reliée directement à la masse.",
     },
     segments: [
       { d: "M50 100 V40 H120", live: always },
@@ -224,7 +227,7 @@ function Lamp({ on }: { on: boolean }) {
         style={{ stroke: on ? "var(--bg)" : "var(--muted)" }}
       />
       <text x={LAMP.x + LAMP_R + 20} y={LAMP.y + 5} fontSize={13} fontWeight={700} style={{ fill: on ? "var(--warn)" : "var(--muted)" }}>
-        {t({ en: "lamp", ja: "ランプ" })}
+        {t({ en: "lamp", ja: "ランプ", fr: "lampe" })}
       </text>
     </g>
   );
@@ -245,8 +248,8 @@ export function SwitchCircuits() {
 
   return (
     <Stage
-      title={{ en: "Transistors as switches", ja: "スイッチとしてのトランジスタ" }}
-      hint={{ en: "Flip A and B. Watch where the current can flow.", ja: "AとBを切り替えて、電流がどこを流れられるか見てみましょう。" }}
+      title={{ en: "Transistors as switches", ja: "スイッチとしてのトランジスタ", fr: "Les transistors comme interrupteurs" }}
+      hint={{ en: "Flip A and B. Watch where the current can flow.", ja: "AとBを切り替えて、電流がどこを流れられるか見てみましょう。", fr: "Basculez A et B. Regardez par où le courant peut passer." }}
     >
       <div className="controls" style={{ marginTop: 0, marginBottom: 12 }} role="tablist">
         {CIRCUITS.map((c, i) => (
@@ -264,6 +267,7 @@ export function SwitchCircuits() {
       <svg viewBox="0 0 600 240" width={600} role="img" aria-label={t({
           en: `${circuit.wiring.en} switches make the ${circuit.gate} gate. Lamp is ${lit ? "on" : "off"}.`,
           ja: `${circuit.wiring.ja}のスイッチで${circuit.gate}ゲートができます。ランプは${lit ? "点灯" : "消灯"}しています。`,
+          fr: `Des interrupteurs ${pick(circuit.wiring, "fr").toLowerCase()} forment la porte ${circuit.gate}. La lampe est ${lit ? "allumée" : "éteinte"}.`,
         })}>
         {circuit.segments.map((s) => (
           <CurrentWire key={s.d} d={s.d} live={s.live(inputs)} />
@@ -272,7 +276,7 @@ export function SwitchCircuits() {
           <g>
             <CurrentWire d={circuit.resistor.d} live={circuit.resistor.live(inputs)} />
             <text x={160} y={72} textAnchor="middle" fontSize={12} style={{ fill: "var(--muted)" }}>
-              {t({ en: "resistor", ja: "抵抗" })}
+              {t({ en: "resistor", ja: "抵抗", fr: "résistance" })}
             </text>
           </g>
         )}
@@ -295,7 +299,7 @@ export function SwitchCircuits() {
           />
         ))}
         <div style={{ fontFamily: "var(--mono)", fontSize: "1.05rem" }}>
-          {expr} = <strong style={{ color: lit ? "var(--warn)" : "var(--muted)" }}>{lit ? t({ en: "1 (lamp on)", ja: "1（ランプ点灯）" }) : t({ en: "0 (lamp off)", ja: "0（ランプ消灯）" })}</strong>
+          {expr} = <strong style={{ color: lit ? "var(--warn)" : "var(--muted)" }}>{lit ? t({ en: "1 (lamp on)", ja: "1（ランプ点灯）", fr: "1 (lampe allumée)" }) : t({ en: "0 (lamp off)", ja: "0（ランプ消灯）", fr: "0 (lampe éteinte)" })}</strong>
         </div>
       </div>
       <p style={{ margin: "12px 0 0" }}>{t(circuit.explain)}</p>

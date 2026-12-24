@@ -26,6 +26,14 @@ export default function GatesLesson() {
               といった質問です。こうした質問の1つに答える回路を<strong>論理ゲート</strong>と呼びます。
             </>
           }
+          fr={
+            <>
+              Un transistor est un interrupteur, et un interrupteur seul ne peut rien décider. Mais reliez-en
+              quelques-uns, et ils se mettent à répondre à de petites questions par oui ou par non : <em>ces
+              deux-là sont-ils allumés ?</em> <em>Au moins un est-il allumé ?</em> Un circuit qui répond à
+              l’une de ces questions s’appelle une <strong>porte logique</strong>.
+            </>
+          }
         />
       </p>
       <p>
@@ -43,11 +51,18 @@ export default function GatesLesson() {
               はOFFです。ONとは、電圧がかかっている状態のことです。下のスイッチは、どれもトランジスタを表しています。横の文字は、そのスイッチをONにする入力の名前です。
             </>
           }
+          fr={
+            <>
+              Gardons la même règle qu’avant : <strong>1</strong> veut dire allumé et <strong>0</strong> veut
+              dire éteint. Allumé signifie qu’une tension est présente. Chaque interrupteur ci-dessous
+              représente un transistor, et la lettre à côté donne le nom de l’entrée qui l’allume.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="Switches in a row, switches side by side" ja="直列のスイッチと並列のスイッチ" />
+        <T en="Switches in a row, switches side by side" ja="直列のスイッチと並列のスイッチ" fr="Interrupteurs en série, interrupteurs en parallèle" />
       </h2>
       <SwitchCircuits />
       <Callout kind="analogy">
@@ -66,13 +81,20 @@ export default function GatesLesson() {
                 1枚が開いていれば通れます。
               </>
             }
+            fr={
+              <>
+                Un montage en série ressemble à un couloir avec deux portes, l’une après l’autre. Vous ne
+                passez que si les <em>deux</em> sont ouvertes. Un montage en parallèle ressemble à deux portes
+                côte à côte. L’<em>une ou l’autre</em> suffit.
+              </>
+            }
           />
         </p>
       </Callout>
       <RealPhotos ids={["zuse-z3-relays"]} />
 
       <h2>
-        <T en="Inside a real gate" ja="本物のゲートの中身" />
+        <T en="Inside a real gate" ja="本物のゲートの中身" fr="Dans une vraie porte" />
       </h2>
       <p>
         <T
@@ -87,6 +109,15 @@ export default function GatesLesson() {
           ja={
             <>
               上のランプの回路は、わかりやすくした模型です。ここで1つ注意があります。ここから先、「ゲート」という言葉は2つの意味で使います。論理ゲートは、回路全体のことです。トランジスタのゲートは、レッスン2で見た、トランジスタを操る部分のことです。チップの中では、論理ゲートの出力は1本の配線で、次の論理ゲートの中にあるトランジスタのゲートにつながっています。この配線は、電源線（約1ボルト）かグラウンド（0ボルト）のどちらかにつながっていなければなりません。
+            </>
+          }
+          fr={
+            <>
+              Les circuits à lampe ci-dessus sont un modèle. Attention à deux mots voisins. Une porte logique
+              est un circuit entier. La grille d’un transistor est sa partie de commande, vue dans la leçon 2.
+              En anglais, les deux s’appellent « gate ». Dans une puce, la sortie d’une porte logique est un
+              fil qui mène aux grilles des transistors de la porte logique suivante. Ce fil doit être relié
+              soit à la ligne d’alimentation, à environ 1 volt, soit à la masse, à 0 volt.
             </>
           }
         />
@@ -115,6 +146,20 @@ export default function GatesLesson() {
               トランジスタはその逆で、ゲートが0のときにONになります。電源線と出力の間に1個、出力とグラウンドの間に1個、トランジスタを置くとします。2個ともnMOSで同じ入力につなぐと、2個は同時にONになり、同時にOFFになってしまいます。入力が1なら電源線とグラウンドが直接つながり、0なら出力がどちらの線にもつながりません。どちらにもつながっていない配線は電圧が決まらないので、次のゲートが0と読むか1と読むかわかりません。nMOSとpMOSを1個ずつ使えば、どんな入力でも、組のうちちょうど1個だけがONになります。だから出力は、いつもどちらか1本の線につながります。
             </>
           }
+          fr={
+            <>
+              Pour choisir entre les deux, il faut un second type de transistor. Les deux types sont apparus
+              dans la leçon 2. Un transistor <strong>nMOS</strong> s’allume quand sa grille est à 1. Un
+              transistor <strong>pMOS</strong> est son image inversée : il s’allume quand sa grille est à 0.
+              Imaginez un transistor entre la ligne d’alimentation et la sortie, et un autre entre la sortie
+              et la masse. S’ils étaient tous les deux nMOS sur la même entrée, ils s’allumeraient et
+              s’éteindraient ensemble. À 1, ils relieraient directement la ligne d’alimentation à la masse. À
+              0, la sortie ne toucherait aucune des deux lignes. Un fil qui ne touche aucune ligne n’a pas de
+              tension définie : la porte suivante pourrait le lire comme 0 ou comme 1. Avec un transistor de
+              chaque type, chaque entrée allume exactement un des deux, et la sortie est toujours reliée à une
+              ligne.
+            </>
+          }
         />
       </p>
       <p>
@@ -135,6 +180,16 @@ export default function GatesLesson() {
               （complementary MOS、相補型MOSの略）と呼びます。今作られているデジタルチップのほとんどが、この方式を使っています。
             </>
           }
+          fr={
+            <>
+              Placez un pMOS entre la ligne d’alimentation et la sortie, un nMOS entre la sortie et la masse,
+              et reliez les deux grilles à la même entrée. L’entrée 1 allume le nMOS : la sortie est reliée à
+              la masse et vaut 0. L’entrée 0 allume le pMOS : la sortie est reliée à la ligne d’alimentation
+              et vaut 1. Cette paire forme une porte NOT. Ce montage s’appelle <strong>CMOS</strong>, pour
+              « MOS complémentaire », et presque toutes les puces numériques fabriquées aujourd’hui
+              l’utilisent.
+            </>
+          }
         />
       </p>
       <CmosGates />
@@ -153,11 +208,22 @@ export default function GatesLesson() {
               もっと大きなゲートも、同じ考え方でできています。NAND（NOT ANDの略）は、両方の入力が1のときだけ0を出すゲートです。NANDでは、2つのnMOSが上のANDの回路と同じように直列に並んでいるので、出力がグラウンドにつながるのはAとBが両方1のときだけです。2つのpMOSは並列に並んでいるので、どちらかの入力が0なら出力は電源線につながります。入力が落ち着くと、電源線からグラウンドへまっすぐ通じる道はなくなります。そのため、じっとしているゲートは電流をほとんど使いません。
             </>
           }
+          fr={
+            <>
+              Les portes plus grandes suivent le même plan. Une porte NAND, pour NOT AND, donne 0 seulement
+              quand les deux entrées valent 1. Dans une NAND, les deux transistors nMOS sont en série, comme
+              dans le circuit AND ci-dessus : la sortie n’atteint la masse que si A et B valent 1 tous les
+              deux. Les deux transistors pMOS sont en parallèle : si l’une des entrées vaut 0, la sortie est
+              reliée à la ligne d’alimentation. Une fois les entrées stables, aucun chemin ne relie
+              directement la ligne d’alimentation à la masse. Une porte au repos ne consomme donc presque
+              aucun courant.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="The gate family" ja="ゲートの仲間たち" />
+        <T en="The gate family" ja="ゲートの仲間たち" fr="La famille des portes" />
       </h2>
       <p>
         <T
@@ -173,6 +239,14 @@ export default function GatesLesson() {
               エンジニアは毎回スイッチを描いたりはしません。ゲートごとに専用の記号があり、その動きは
               <strong>真理値表</strong>
               で表します。真理値表とは、ありうる入力の組み合わせをすべて並べて、それぞれに対するゲートの出力を書いた表です。入力が2つなら組み合わせは00、01、10、11の4通りしかないので、表は4行に収まります。
+            </>
+          }
+          fr={
+            <>
+              Les ingénieurs ne dessinent pas les interrupteurs à chaque fois. Chaque porte a son propre
+              symbole, et on la décrit par une <strong>table de vérité</strong>. Une table de vérité liste
+              toutes les combinaisons d’entrées possibles et la sortie que la porte donne pour chacune. Deux
+              entrées ne peuvent valoir que 00, 01, 10 ou 11 : la table entière tient donc en quatre lignes.
             </>
           }
         />
@@ -194,6 +268,14 @@ export default function GatesLesson() {
                 NANDの2つの入力に同じ信号を入れると、NOTになります。NANDのあとにNOTをつなぐと、ANDになります。NANDゲートさえたくさんあれば、ほかのどのゲートも作れます。それらを組み合わせれば、CPUをまるごと作ることもできます。NANDはトランジスタ4個だけで作れるので、チップの設計者がよく使います。
               </>
             }
+            fr={
+              <>
+                <strong>La porte NAND est universelle.</strong> Envoyez le même signal sur ses deux entrées et
+                vous obtenez NOT. Placez un NOT après une NAND et vous obtenez AND. Avec assez de portes NAND,
+                on peut construire toutes les autres portes, et avec elles un processeur entier. Une NAND ne
+                demande que quatre transistors : les concepteurs de puces l’utilisent donc souvent.
+              </>
+            }
           />
         </p>
       </Callout>
@@ -210,6 +292,12 @@ export default function GatesLesson() {
             <>
               XORに注目してください。XORは、入力が<em>異なる</em>
               ときにだけ1を出力します。次のレッスンでは、このルールを使って数の足し算をします。
+            </>
+          }
+          fr={
+            <>
+              Regardez XOR. Elle donne 1 seulement quand les entrées sont <em>différentes</em>. La leçon
+              suivante se sert de cette règle pour additionner des nombres.
             </>
           }
         />

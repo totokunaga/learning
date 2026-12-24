@@ -21,7 +21,7 @@ export function TruthTable({
   const marker = useId();
   const firstOutput = columns.length - outputs;
   return (
-    <table style={{ borderCollapse: "collapse", fontSize: "1rem" }} aria-label={t({ en: "Truth table", ja: "真理値表" })}>
+    <table style={{ borderCollapse: "collapse", fontSize: "1rem" }} aria-label={t({ en: "Truth table", ja: "真理値表", fr: "Table de vérité" })}>
       <thead>
         <tr>
           <th aria-hidden style={{ width: 18 }} />
