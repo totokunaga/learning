@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
 import { courses, entries } from "./courses";
-import { QuizCard } from "./components/QuizCard";
+import { InterviewCard } from "./components/InterviewCard";
 import { LANGS, T, useLang, useSetLang, useT, type Bi, type Lang } from "./i18n";
 import { THEMES, useTheme, type Theme } from "./theme";
 
@@ -193,7 +193,7 @@ export default function App() {
                 <p className="lesson-tagline">{t(page.tagline)}</p>
               </header>
               <page.Body />
-              {entry.quiz && <QuizCard key={entry.hash} quiz={entry.quiz} />}
+              {entry.interview && <InterviewCard key={entry.hash} hash={entry.hash} interview={entry.interview} />}
             </motion.article>
           </AnimatePresence>
 

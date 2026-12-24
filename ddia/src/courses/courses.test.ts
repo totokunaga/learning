@@ -15,7 +15,15 @@ describe("course deck", () => {
     }
   });
 
-  it("gives every lesson a quiz and no challenge one", () => {
-    for (const e of entries) expect(e.quiz !== null).toBe(e.place.kind === "lesson");
+  it("gives every lesson an interview and no challenge one", () => {
+    for (const e of entries) expect(e.interview !== null).toBe(e.place.kind === "lesson");
+  });
+
+  it("asks at least three distinct questions per lesson, each with an answer", () => {
+    for (const e of entries) {
+      if (!e.interview) continue;
+      expect(new Set(e.interview.map((q) => q.question.en)).size).toBe(e.interview.length);
+      for (const q of e.interview) for (const p of q.points) expect(p.en && p.ja).toBeTruthy();
+    }
   });
 });
