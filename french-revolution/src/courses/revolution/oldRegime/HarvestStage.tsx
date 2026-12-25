@@ -164,6 +164,12 @@ export function HarvestStage() {
       <h4 className="oldr-subhead">
         <T en="Then the king's taxes, paid in money" ja="さらに国王の税を、お金で払う" />
       </h4>
+      <p className="oldr-note">
+        <T
+          en="A livre was the unit of money, worth 20 sous. An unskilled worker in Paris earned about 20 to 30 sous a day."
+          ja="リーヴルはお金の単位で、1リーヴルは20スーです。パリで特別な技術をもたない労働者は、1日に20〜30スーほど稼ぎました。"
+        />
+      </p>
       <div className="oldr-seg" role="group" aria-label={t({ en: "Person", ja: "人物" })}>
         {PERSONS.map((p) => (
           <button key={p} type="button" className={p === person ? "active" : ""} aria-pressed={p === person} onClick={() => setPerson(p)}>

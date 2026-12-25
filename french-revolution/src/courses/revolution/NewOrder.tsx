@@ -14,8 +14,8 @@ export default function NewOrderLesson() {
     <MotionConfig reducedMotion="user">
       <p>
         <T
-          en="Between 1789 and 1791 the National Assembly rebuilt France from the ground up: its map, its Church, its money, and the rules for who could vote. The king had to sign all of it. In June 1791 he showed what he thought of it by running away."
-          ja="1789年から1791年にかけて、国民議会はフランスを土台から作り直しました。地図も、教会も、お金も、だれが投票できるかの決まりもです。国王はそのすべてに署名しなければなりませんでした。そして1791年6月、国王は逃げだすことで、それをどう思っていたかを示しました。"
+          en="In Paris the National Assembly went back to writing the constitution it had sworn to give France. On the night of 4 August 1789 it had swept away privilege, so everything built on privilege needed replacing. Between 1789 and 1791 it rebuilt France from the ground up: its map, its Church, its money, and the rules for who could vote. The king had to sign all of it. In June 1791 he showed what he thought of it by running away."
+          ja="パリに移った国民議会は、誓いどおり憲法づくりを続けました。1789年8月4日の夜、議会は特権を取りはらっていました。そのため、特権の上に成り立っていたものは、すべて作り直さなければなりませんでした。1789年から1791年にかけて、国民議会はフランスを土台から作り直しました。地図も、教会も、お金も、だれが投票できるかの決まりもです。国王はそのすべてに署名しなければなりませんでした。そして1791年6月、国王は逃げだすことで、それをどう思っていたかを示しました。"
         />
       </p>
 
@@ -45,14 +45,14 @@ export default function NewOrderLesson() {
       </h2>
       <p>
         <T
-          en={<>The debt that had brought the crisis was still there. On 2 November 1789, following a proposal made in October by <Who id="talleyrand">Talleyrand</Who>, the bishop of Autun, the Assembly put the Church's land at the disposal of the nation. To raise money on it before it was sold, the Assembly issued assignats: notes backed by that land, 400 million livres' worth from December 1789. In April 1790 they became paper money that everyone had to accept. Another 800 million followed in September 1790, and by September 1791 an assignat bought about a fifth less than its face value.</>}
-          ja={<>危機の原因になった借金は、まだ残っていました。1789年11月2日、オータンの司教<Who id="talleyrand">タレーラン</Who>が10月に出した提案を受けて、議会は教会の土地を国民が自由に使えるものとしました。売れる前からその土地でお金を集めるため、議会はアシニャを発行しました。その土地を裏づけにした証券で、1789年12月から4億リーヴル分が出されました。1790年4月には、だれもが受けとらなければならない紙幣になりました。1790年9月にはさらに8億リーヴル分が刷られ、1791年9月には、アシニャで買えるものは額面よりおよそ5分の1少なくなっていました。</>}
+          en={<>The debt that had brought the crisis was still there. On 2 November 1789, following a proposal made in October by <Who id="talleyrand">Talleyrand</Who>, the bishop of Autun, the Assembly put the Church's land at the disposal of the nation. Talleyrand argued that the Church did not own its land as other owners did, because the land had been given to pay for its work, so the nation could take it if the nation paid for worship and the clergy itself. To raise money on the land before it was sold, the Assembly issued assignats: notes that could be used to buy that land, 400 million livres' worth from December 1789. In April 1790 they became paper money that everyone had to accept. Another 800 million followed in September 1790. As more notes were printed, an assignat bought less, and by September 1791 it bought about a fifth less than its face value.</>}
+          ja={<>危機の原因になった借金は、まだ残っていました。1789年11月2日、オータンの司教<Who id="talleyrand">タレーラン</Who>が10月に出した提案を受けて、議会は教会の土地を国民が自由に使えるものとしました。タレーランは、教会はほかの持ち主と同じように土地をもっているのではなく、その仕事の費用をまかなうために土地をあたえられているのだから、国が礼拝と聖職者の費用を引きうけるなら土地を引きとってよいと論じました。売れる前からその土地でお金を集めるため、議会はアシニャを発行しました。その土地を買うときに代金として使える証券で、1789年12月から4億リーヴル分が出されました。1790年4月には、だれもが受けとらなければならない紙幣になりました。1790年9月にはさらに8億リーヴル分が刷られました。刷られる量がふえるにつれて、アシニャで買えるものは減り、1791年9月には額面よりおよそ5分の1少なくなっていました。</>}
         />
       </p>
       <p>
         <T
-          en="With its land gone, the Church was paid by the state, and the Assembly reorganized it to match. The Civil Constitution of the Clergy, voted on 12 July 1790, gave each department one bishop and had voters elect bishops and parish priests. On 27 November 1790 the Assembly ordered every priest in a public post to swear an oath to the constitution. In March 1791 the Pope condemned the Civil Constitution."
-          ja="土地を失った教会は国から給料を受けとるようになり、議会はそれに合わせて教会を作りかえました。1790年7月12日に決まった聖職者民事基本法は、各県に司教を1人ずつ置き、司教や教区の司祭を選挙で選ぶことにしました。1790年11月27日、議会は公職にあるすべての聖職者に、憲法への忠誠を誓うよう命じました。1791年3月、ローマ教皇は聖職者民事基本法を非難しました。"
+          en="With its land gone, the Church was paid by the state, and the Assembly reorganized it to match. The Civil Constitution of the Clergy, voted on 12 July 1790, gave each department one bishop, had voters elect bishops and parish priests, and left the Pope no say in choosing them. On 27 November 1790 the Assembly ordered every priest in a public post to swear an oath to the constitution, so each priest had to choose between the Assembly and the Pope. In March 1791 the Pope condemned the Civil Constitution, and many Catholics began to see the Revolution as an enemy of their faith."
+          ja="土地を失った教会は国から給料を受けとるようになり、議会はそれに合わせて教会を作りかえました。1790年7月12日に決まった聖職者民事基本法は、各県に司教を1人ずつ置き、司教や教区の司祭を選挙で選ぶことにして、その人選にローマ教皇がかかわる道をなくしました。1790年11月27日、議会は公職にあるすべての聖職者に、憲法への忠誠を誓うよう命じました。司祭はひとりひとり、議会と教皇のどちらにつくかを選ばなければならなくなったのです。1791年3月、教皇は聖職者民事基本法を非難し、多くのカトリック教徒が革命を信仰の敵と見るようになりました。"
         />
       </p>
       <Callout kind="fact">
@@ -68,15 +68,15 @@ export default function NewOrderLesson() {
       </h2>
       <p>
         <T
-          en={<>On 14 July 1790, a year after the Bastille, Paris held the Festival of the Federation on the Champ de Mars. National Guards sent from every department swore loyalty to the Nation, the Law, and the King. Counts of these guards run from 14,000 to more than 50,000. Talleyrand said Mass, and <Who id="louis-xvi">Louis XVI</Who> swore to uphold the constitution, in the rain.</>}
-          ja={<>バスティーユから1年後の1790年7月14日、パリのシャン・ド・マルスで全国連盟祭が開かれました。各県から送られた国民衛兵が、国民と法と国王への忠誠を誓いました。来た衛兵の数は、1万4000人から5万人以上まで、数え方によってちがいます。雨のなか、タレーランがミサをあげ、<Who id="louis-xvi">ルイ16世</Who>は憲法を守ると誓いました。</>}
+          en={<>On 14 July 1790, a year after the Bastille, Paris held the Festival of the Federation on the Champ de Mars. National Guards sent from every department swore loyalty to the Nation, the Law, and the King. Counts of these guards run from 14,000 to more than 50,000. Talleyrand said Mass, and <Who id="louis-xvi">Louis XVI</Who> swore to uphold the constitution the Assembly was still writing, in the rain.</>}
+          ja={<>バスティーユから1年後の1790年7月14日、パリのシャン・ド・マルスで全国連盟祭が開かれました。各県から送られた国民衛兵が、国民と法と国王への忠誠を誓いました。来た衛兵の数は、1万4000人から5万人以上まで、数え方によってちがいます。雨のなか、タレーランがミサをあげ、<Who id="louis-xvi">ルイ16世</Who>は、議会がまだ書いている途中の憲法を守ると誓いました。</>}
         />
       </p>
       <RealPhotos ids={["federation-thevenin"]} />
       <p>
         <T
-          en={<><Who id="mirabeau">Mirabeau</Who> had secretly advised the court since 1790, for pay. He died on 2 April 1791 and became the first man buried in the Panthéon, a new church in Paris that the Assembly had just turned into a tomb for great men. On the night of 20 June 1791 the royal family fled east toward Montmédy, near the border, where General <Who id="bouille">Bouillé</Who> waited with loyal troops. Louis left behind a declaration that condemned much of what the Assembly had done.</>}
-          ja={<><Who id="mirabeau">ミラボー</Who>は1790年から、ひそかに報酬を受けて宮廷に助言していました。彼は1791年4月2日に亡くなり、パンテオンに葬られた最初の人になりました。パンテオンは、議会が偉人の墓所に変えたばかりのパリの新しい教会です。1791年6月20日の夜、国王一家は東へ逃げ、国境近くのモンメディをめざしました。そこでは<Who id="bouille">ブイエ</Who>将軍が忠実な軍とともに待っていました。ルイは、議会のしてきたことの多くを非難する宣言を残していきました。</>}
+          en={<><Who id="mirabeau">Mirabeau</Who> had secretly advised the court since 1790, for pay. He died on 2 April 1791 and became the first man buried in the Panthéon, a new church in Paris that the Assembly had just turned into a tomb for great men. With him the court lost its chief secret adviser in the Assembly. Louis XVI was a devout Catholic and would not take his Easter communion from a priest who had sworn the oath. On 18 April 1791 a crowd and his own National Guards stopped the family from leaving the Tuileries to spend Easter at Saint-Cloud, outside Paris. The king was not free to leave his own capital. On the night of 20 June 1791 the royal family fled east toward Montmédy, near the border, where General <Who id="bouille">Bouillé</Who> waited with loyal troops. Louis left behind a declaration that condemned much of what the Assembly had done.</>}
+          ja={<><Who id="mirabeau">ミラボー</Who>は1790年から、ひそかに報酬を受けて宮廷に助言していました。彼は1791年4月2日に亡くなり、パンテオンに葬られた最初の人になりました。パンテオンは、議会が偉人の墓所に変えたばかりのパリの新しい教会です。宮廷は、議会のなかにいたいちばんの秘密の相談役を失いました。ルイ16世は信心深いカトリック教徒で、宣誓した司祭から復活祭の聖体を受けるのを拒みました。1791年4月18日、復活祭をパリ郊外のサン＝クルーで過ごそうとした一家は、群衆と国王自身の国民衛兵にテュイルリー宮殿から出るのを止められました。国王は、自分の都からさえ自由に出られなかったのです。1791年6月20日の夜、国王一家は東へ逃げ、国境近くのモンメディをめざしました。そこでは<Who id="bouille">ブイエ</Who>将軍が忠実な軍とともに待っていました。ルイは、議会のしてきたことの多くを非難する宣言を残していきました。</>}
         />
       </p>
 
@@ -85,8 +85,8 @@ export default function NewOrderLesson() {
 
       <p>
         <T
-          en={<>The family came back to Paris on 25 June through crowds that kept their hats on in silence. The Assembly said the king had been kidnapped, because its constitution needed a king. On 17 July 1791 about 6,000 people signed a petition on the Champ de Mars asking the Assembly not to restore him. <Who id="bailly">Bailly</Who> declared martial law, which let the Guard break up a crowd by force, and the National Guard under <Who id="lafayette">Lafayette</Who> fired. Accounts of the dead run from about a dozen to about 50, and <Who id="marat">Marat</Who> claimed up to 400.</>}
-          ja={<>一家は6月25日にパリへ戻りました。沿道の群衆は帽子をとらず、黙ったままでした。議会は、自分たちの憲法には国王が必要だったので、国王は誘拐されたのだと言いました。1791年7月17日、シャン・ド・マルスで約6000人が、国王を元の地位に戻さないよう議会に求める請願に署名しました。<Who id="bailly">バイイ</Who>は戒厳令を出し、国民衛兵が力ずくで群衆を解散させられるようにしました。そして<Who id="lafayette">ラファイエット</Who>のひきいる国民衛兵が発砲しました。死者の数は記録によって十数人から約50人まで幅があり、<Who id="marat">マラ</Who>は400人にのぼったと主張しました。</>}
+          en={<>The family came back to Paris on 25 June through crowds that kept their hats on in silence, refusing the king the usual salute. The Assembly suspended the king's powers but said he had been kidnapped, because its constitution needed a king. Some writers and clubs in Paris now openly called for a <strong>republic</strong>, a state with no king, run by representatives the people elect. On 17 July 1791 about 6,000 people signed a petition on the Champ de Mars asking the Assembly not to restore him. That morning a crowd had killed two men found hiding under the altar of the nation on the field. <Who id="bailly">Bailly</Who> declared martial law, which let the Guard break up a crowd by force, and the National Guard under <Who id="lafayette">Lafayette</Who> fired. Accounts of the dead run from about a dozen to about 50, and <Who id="marat">Marat</Who> claimed up to 400.</>}
+          ja={<>一家は6月25日にパリへ戻りました。沿道の群衆は、国王に対するふつうの礼である脱帽をせず、黙ったままでした。議会は国王の権限を一時停止しましたが、自分たちの憲法には国王が必要だったので、国王は誘拐されたのだと言いました。パリでは、文筆家やクラブの一部がおおっぴらに<strong>共和政</strong>を求めるようになりました。共和政とは、国王を置かず、国民が選んだ代表が国を治めるしくみです。1791年7月17日、シャン・ド・マルスで約6000人が、国王を元の地位に戻さないよう議会に求める請願に署名しました。その朝、広場の祖国の祭壇の下に隠れていた2人の男が、群衆に殺されていました。<Who id="bailly">バイイ</Who>は戒厳令を出し、国民衛兵が力ずくで群衆を解散させられるようにしました。そして<Who id="lafayette">ラファイエット</Who>のひきいる国民衛兵が発砲しました。死者の数は記録によって十数人から約50人まで幅があり、<Who id="marat">マラ</Who>は400人にのぼったと主張しました。</>}
         />
       </p>
       <Callout kind="idea">
@@ -116,8 +116,8 @@ export default function NewOrderLesson() {
 
       <p>
         <T
-          en="The Legislative Assembly first met on 1 October 1791. None of its members had sat in the first Assembly, because in May 1791 the old deputies had voted that none of them could stand again."
-          ja="立法議会は1791年10月1日に初めて開かれました。議員のなかに、最初の議会にいた人はひとりもいませんでした。1791年5月、前の議員たちが、自分たちはだれも立候補できないと決めていたからです。"
+          en="The Legislative Assembly first met on 1 October 1791, and none of its deputies had sat in the first Assembly. These new men now had to make the constitution work with a king who had tried to escape it."
+          ja="立法議会は1791年10月1日に初めて開かれ、議員のなかに最初の議会にいた人はひとりもいませんでした。この新しい議員たちが、逃げようとした国王とともに、憲法を動かしていかなければならなくなったのです。"
         />
       </p>
     </MotionConfig>

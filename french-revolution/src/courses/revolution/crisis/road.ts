@@ -17,8 +17,8 @@ export const ROAD_TO_1789: readonly AtlasEvent[] = [
       ja: "国王が選んだ約145人の王族、司教、貴族、判事、市長が、すべての土地の持ち主にかける土地税というカロンヌの計画を聞きます。",
     },
     why: {
-      en: "Calonne hoped that men picked by the king would approve what the Parlement would refuse. Instead they asked to see the accounts.",
-      ja: "国王が選んだ人々なら、高等法院が拒むような案も認めるだろうとカロンヌは考えました。ところが名士たちは、帳簿を見せるよう求めました。",
+      en: "Calonne hoped that men picked by the king would approve what the Parlement would refuse. Instead they balked at the deficit and suspected Calonne himself was to blame.",
+      ja: "国王が選んだ人々なら、高等法院が拒むような案も認めるだろうとカロンヌは考えました。ところが名士たちは赤字の大きさに反発し、カロンヌ自身に責任があるのではと疑いました。",
     },
   },
   {

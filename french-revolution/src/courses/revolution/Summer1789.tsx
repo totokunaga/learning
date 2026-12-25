@@ -44,13 +44,15 @@ export default function Summer1789Lesson() {
               The first fight was over counting. If each order met and voted on its own, clergy and nobles would win
               two votes to one. If all the deputies sat together and voted <strong>by head</strong>, the doubled Third
               Estate needed only a few allies from the other two. For six weeks the Third refused to act as a separate
-              order. On 17 June, joined by a few parish priests, it declared itself the <strong>National Assembly</strong>
-              . Two days later the clergy voted narrowly to join it.
+              order. On 17 June, joined by a few parish priests, it declared itself the <strong>National Assembly</strong>,
+              a name that claimed to speak for the whole nation, with or without the other two orders. It also ruled that
+              the existing taxes could be collected only until the Assembly broke up, so the king could not send it home
+              without losing his income. Two days later the clergy voted narrowly to join it.
             </>
           }
           ja={
             <>
-              最初の争いは、票の数え方をめぐるものでした。身分ごとに集まって投票すれば、聖職者と貴族が2対1で勝ちます。議員全員がいっしょに座って<strong>1人1票</strong>で投票すれば、議員が倍になった第三身分は、ほかの身分から少し味方を得るだけで勝てます。6週間のあいだ、第三身分は1つの身分として別に動くことを拒みました。6月17日、少数の教区司祭とともに、第三身分は自分たちを<strong>国民議会</strong>と宣言します。2日後、聖職者も僅差でこれに加わることを決めました。
+              最初の争いは、票の数え方をめぐるものでした。身分ごとに集まって投票すれば、聖職者と貴族が2対1で勝ちます。議員全員がいっしょに座って<strong>1人1票</strong>で投票すれば、議員が倍になった第三身分は、ほかの身分から少し味方を得るだけで勝てます。6週間のあいだ、第三身分は1つの身分として別に動くことを拒みました。6月17日、少数の教区司祭とともに、第三身分は自分たちを<strong>国民議会</strong>と宣言します。ほかの2つの身分がいてもいなくても、国民全体を代表するという名前です。さらに、今ある税を集めてよいのはこの議会が解散するまでだと決めました。そのため国王は、収入を失わずに議会を解散させることができなくなりました。2日後、聖職者も僅差でこれに加わることを決めました。
             </>
           }
         />
@@ -62,8 +64,9 @@ export default function Summer1789Lesson() {
         <T
           en={
             <>
-              On 20 June the deputies found their hall locked and met in a tennis court nearby. There they swore never to
-              separate until France had a constitution. Three days later the king ordered the orders to meet separately,
+              On 20 June the deputies found their hall shut so that it could be made ready for a royal session, and they
+              met in a tennis court nearby. There they swore never to separate until France had a <strong>constitution</strong>, a written set of rules for how
+              the country is governed, which binds the king too. Three days later the king ordered the orders to meet separately,
               and the Third Estate stayed in its seats. <Who id="mirabeau">Mirabeau</Who> told the king's messenger that they were there "by the
               will of the people" and would leave only "by the power of bayonets". On 27 June <Who id="louis-xvi">Louis XVI</Who> gave way and told
               the clergy and nobles to join.
@@ -71,7 +74,7 @@ export default function Summer1789Lesson() {
           }
           ja={
             <>
-              6月20日、議員たちは議場が閉ざされているのを見て、近くの球戯場に集まりました。そこでかれらは、フランスに憲法ができるまでけっして解散しないと誓いました。3日後、国王は身分ごとに分かれて会議を開くよう命じましたが、第三身分は席を立ちませんでした。<Who id="mirabeau">ミラボー</Who>は国王の使いに、自分たちは「人民の意志によって」ここにいるのであり、「銃剣の力によって」でなければここを去らないと告げました。6月27日、<Who id="louis-xvi">ルイ16世</Who>は折れて、聖職者と貴族に議会へ加わるよう命じました。
+              6月20日、議員たちは、国王の親臨会議の準備のために議場が閉ざされているのを見て、近くの球戯場に集まりました。そこでかれらは、フランスに<strong>憲法</strong>ができるまでけっして解散しないと誓いました。憲法とは、国をどう治めるかを定めた文書の決まりで、国王もそれにしたがわなければなりません。3日後、国王は身分ごとに分かれて会議を開くよう命じましたが、第三身分は席を立ちませんでした。<Who id="mirabeau">ミラボー</Who>は国王の使いに、自分たちは「人民の意志によって」ここにいるのであり、「銃剣の力によって」でなければここを去らないと告げました。6月27日、<Who id="louis-xvi">ルイ16世</Who>は折れて、聖職者と貴族に議会へ加わるよう命じました。
             </>
           }
         />
@@ -107,14 +110,15 @@ export default function Summer1789Lesson() {
               On 11 July the king dismissed <Who id="necker">Necker</Who>. Parisians took it as the first step of a move to dissolve the Assembly
               by force. They hunted for weapons, took muskets from the Invalides, and on 14 July went to the{" "}
               <strong>Bastille</strong>, a royal fortress and prison, for its gunpowder. About a hundred attackers died
-              there. The king pulled back his troops, recalled Necker, and on 17 July came to Paris, where the astronomer{" "}
+              there. Some of the king's own soldiers in Paris, the French Guards, had fought on the crowd's side, and his
+              commanders doubted that the rest would obey. The king pulled back his troops, recalled Necker, and on 17 July came to Paris, where the astronomer{" "}
               <strong>Bailly</strong> was now mayor and <strong><Who id="lafayette">Lafayette</Who></strong>, a hero of the American war, commanded a
               new citizen force, the <strong>National Guard</strong>.
             </>
           }
           ja={
             <>
-              そのあいだに、パリとヴェルサイユのまわりには約2万5000人の兵士が集まっていました。その多くは外国人の連隊でした。7月11日、国王は<Who id="necker">ネッケル</Who>を解任します。パリの人々はこれを、力で議会を解散させる動きの第一歩だと受けとりました。人々は武器をさがし、廃兵院から銃を奪い、7月14日には火薬を求めて、国王の要塞であり牢獄でもある<strong>バスティーユ</strong>へ向かいました。攻めた側の死者は約100人でした。国王は兵士を引きあげさせ、ネッケルを呼びもどし、7月17日にパリを訪れました。パリでは天文学者の<strong>バイイ</strong>が市長になり、アメリカ独立戦争の英雄<strong><Who id="lafayette">ラファイエット</Who></strong>が、新しい市民の軍隊である<strong>国民衛兵</strong>の司令官になっていました。
+              そのあいだに、パリとヴェルサイユのまわりには約2万5000人の兵士が集まっていました。その多くは外国人の連隊でした。7月11日、国王は<Who id="necker">ネッケル</Who>を解任します。パリの人々はこれを、力で議会を解散させる動きの第一歩だと受けとりました。人々は武器をさがし、廃兵院から銃を奪い、7月14日には火薬を求めて、国王の要塞であり牢獄でもある<strong>バスティーユ</strong>へ向かいました。攻めた側の死者は約100人でした。パリにいた国王の兵士の一部、フランス衛兵は群衆の側について戦っていて、指揮官たちは残りの兵士も命令に従うかを疑っていました。国王は兵士を引きあげさせ、ネッケルを呼びもどし、7月17日にパリを訪れました。パリでは天文学者の<strong>バイイ</strong>が市長になり、アメリカ独立戦争の英雄<strong><Who id="lafayette">ラファイエット</Who></strong>が、新しい市民の軍隊である<strong>国民衛兵</strong>の司令官になっていました。
             </>
           }
         />
@@ -157,13 +161,13 @@ export default function Summer1789Lesson() {
               that nobles had hired brigands to destroy the harvest ran from village to village. Peasants armed themselves
               against brigands who never came, and in many places turned on the manor houses instead, burning the records
               of the dues they owed. In 1932 the historian Georges Lefebvre traced this <strong>Great Fear</strong> back to a
-              handful of separate starts. In Champagne, a cloud of dust raised by a flock of sheep was
-              enough.
+              handful of separate starts, so nobody had planned it. Fear for the grain supply and the rumors from Paris had
+              made every region ready to panic. In Champagne, a cloud of dust raised by a flock of sheep was enough.
             </>
           }
           ja={
             <>
-              農村では、パリからの知らせが、飢えや昔からの恐れと混じりあいました。7月20日ごろから8月6日まで、「貴族が盗賊をやとって収穫をだめにしようとしている」といううわさが、村から村へと走りました。農民はやって来ない盗賊にそなえて武装し、多くの場所では、かわりに領主の館をおそって、自分たちが払う地代の記録を焼きました。1932年、歴史家ジョルジュ・ルフェーヴルは、この<strong>大恐怖</strong>をいくつかの別々の始まりにまでたどりました。シャンパーニュでは、羊の群れが上げた土ぼこりだけで十分でした。
+              農村では、パリからの知らせが、飢えや昔からの恐れと混じりあいました。7月20日ごろから8月6日まで、「貴族が盗賊をやとって収穫をだめにしようとしている」といううわさが、村から村へと走りました。農民はやって来ない盗賊にそなえて武装し、多くの場所では、かわりに領主の館をおそって、自分たちが払う地代の記録を焼きました。1932年、歴史家ジョルジュ・ルフェーヴルは、この<strong>大恐怖</strong>をいくつかの別々の始まりにまでたどりました。だれかが計画したのではありません。穀物が足りなくなる不安と、パリからのうわさのせいで、どの地方もパニックを起こしやすくなっていたのです。シャンパーニュでは、羊の群れが上げた土ぼこりだけで十分でした。
             </>
           }
         />
@@ -179,14 +183,15 @@ export default function Summer1789Lesson() {
               two liberal nobles, the <Who id="noailles">Vicomte de Noailles</Who> and the <Who id="aiguillon">Duc d'Aiguillon</Who>, proposed giving up the lords' rights.
               Until two in the morning, speakers competed to give up more: tithes, hunting rights, the lords' courts, the
               sale of offices, the privileges of provinces and towns. The decree written over the next week opened: "The
-              National Assembly hereby completely abolishes the feudal system". In fact it ended personal servitude at
-              once but made peasants buy back most dues on land. Those dues were abolished without payment only in July
+              National Assembly hereby completely abolishes the feudal system", its name for all the lords' rights. In fact
+              it ended at once the duties that bound a person, such as the last traces of serfdom, but made peasants buy
+              back most dues on land, such as the champart. Those dues were abolished without payment only in July
               1793.
             </>
           }
           ja={
             <>
-              ヴェルサイユの議員たちは、農村が手に負えなくなるのを恐れました。8月4日の夜、自由主義的な2人の貴族、<Who id="noailles">ノアイユ子爵</Who>と<Who id="aiguillon">エギュイヨン公</Who>が、領主の権利を放棄しようと提案しました。夜中の2時まで、議員たちは競うように放棄を申し出ました。十分の一税、狩りの権利、領主の裁判所、官職の売買、州や都市の特権です。その後1週間で書かれた法令は「国民議会は封建制を完全に廃止する」と始まります。しかし実際には、人に対する隷属はすぐに廃止したものの、土地にかかる地代のほとんどは、農民が買いもどさなければなりませんでした。それらの地代が無償で廃止されたのは、1793年7月になってからです。
+              ヴェルサイユの議員たちは、農村が手に負えなくなるのを恐れました。8月4日の夜、自由主義的な2人の貴族、<Who id="noailles">ノアイユ子爵</Who>と<Who id="aiguillon">エギュイヨン公</Who>が、領主の権利を放棄しようと提案しました。夜中の2時まで、議員たちは競うように放棄を申し出ました。十分の一税、狩りの権利、領主の裁判所、官職の売買、州や都市の特権です。その後1週間で書かれた法令は「国民議会は封建制を完全に廃止する」と始まります。封建制とは、領主の権利をまとめてよんだ言葉です。しかし実際には、農奴制のなごりのような、人そのものをしばる義務はすぐに廃止したものの、シャンパールなど土地にかかる地代のほとんどは、農民が買いもどさなければなりませんでした。それらの地代が無償で廃止されたのは、1793年7月になってからです。
             </>
           }
         />
@@ -201,16 +206,18 @@ export default function Summer1789Lesson() {
             <>
               On 26 August the Assembly adopted the <strong>Declaration of the Rights of Man and of the Citizen</strong>.
               Its first article reads: "Men are born and remain free and equal in rights. Social distinctions may be based
-              only on considerations of the common good." Its third put sovereignty in the nation, not the king. Louis XVI
-              delayed approving it and the August decrees. On 5 October thousands of Paris women, angry about bread,
-              marched to Versailles, and the National Guard followed. That evening the king accepted the Declaration, and
-              the next day the royal family was taken to Paris. The Assembly followed, and from November met in the Salle
-              du Manège beside the Tuileries.
+              only on considerations of the common good." Its third put <strong>sovereignty</strong>, the highest power in
+              the state, in the nation, not the king. Louis XVI delayed approving it and the August decrees. On 5 October
+              thousands of Paris women, angry about the price of bread and the king's delay, marched to Versailles, and
+              the National Guard followed. That evening the king accepted the Declaration, and the next day the crowd made
+              the royal family move to Paris, where the people could keep watch on him. The Assembly followed, and from
+              November met in the Salle du Manège beside the Tuileries, the royal palace in Paris where the family now
+              lived. There it went back to writing the constitution it had sworn to give France.
             </>
           }
           ja={
             <>
-              8月26日、議会は<strong>人間と市民の権利の宣言</strong>を採択しました。第1条は「人は、自由で、権利において平等なものとして生まれ、そうありつづける。社会的な区別は、共同の利益にもとづくのでなければ設けることができない」と定めます。第3条は、主権が国王ではなく国民にあるとしました。ルイ16世は、宣言と8月の法令を認めるのを先のばしにしました。10月5日、パンのことで怒った何千人ものパリの女性がヴェルサイユへ行進し、国民衛兵もあとを追いました。その夜、国王は宣言を受けいれ、翌日、国王一家はパリへ連れて行かれました。議会もあとを追い、11月からはテュイルリー宮殿のとなりの調馬場（マネージュ）で開かれました。
+              8月26日、議会は<strong>人間と市民の権利の宣言</strong>を採択しました。第1条は「人は、自由で、権利において平等なものとして生まれ、そうありつづける。社会的な区別は、共同の利益にもとづくのでなければ設けることができない」と定めます。第3条は、国のいちばん上の権力である<strong>主権</strong>が、国王ではなく国民にあるとしました。ルイ16世は、宣言と8月の法令を認めるのを先のばしにしました。10月5日、パンの値段と国王の先のばしに怒った何千人ものパリの女性がヴェルサイユへ行進し、国民衛兵もあとを追いました。その夜、国王は宣言を受けいれ、翌日、群衆は国王一家をパリへ移らせました。人々が国王を見張れるようにするためです。議会もあとを追い、11月からは、一家が暮らすことになったパリの王宮、テュイルリー宮殿のとなりの調馬場（マネージュ）で開かれました。議会はそこで、誓いどおり憲法づくりを続けました。
             </>
           }
         />

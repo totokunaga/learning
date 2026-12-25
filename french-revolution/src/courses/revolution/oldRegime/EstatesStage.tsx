@@ -15,7 +15,7 @@ const ESTATE_NAME: Record<Estate, Bi> = {
 };
 
 const BORN: Record<Estate, Bi> = {
-  clergy: { en: "a priest, monk, or nun", ja: "司祭や修道士、修道女" },
+  clergy: { en: "a future priest, monk, or nun", ja: "将来の司祭や修道士、修道女" },
   nobility: { en: "a noble", ja: "貴族" },
   third: { en: "a commoner: most likely a peasant", ja: "平民。おそらく農民" },
 };
@@ -126,8 +126,8 @@ export function EstatesStage() {
               {t({ en: `You are ${BORN[last.estate].en}.`, ja: `あなたは${BORN[last.estate].ja}です。` })}{" "}
               <span className="oldr-tally">
                 {t({
-                  en: `Births so far: ${counts.third} commoners, ${counts.nobility} nobles, ${counts.clergy} clergy.`,
-                  ja: `これまでの誕生：平民${counts.third}人、貴族${counts.nobility}人、聖職者${counts.clergy}人。`,
+                  en: `Births so far: ${counts.third} commoners, ${counts.nobility} nobles, ${counts.clergy} future clergy.`,
+                  ja: `これまでの誕生：平民${counts.third}人、貴族${counts.nobility}人、将来の聖職者${counts.clergy}人。`,
                 })}
               </span>
             </motion.span>

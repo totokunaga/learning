@@ -40,8 +40,8 @@ const TEXT: Record<Attempt["id"], { plan: Bi; result: Bi }> = {
       ja: "貴族も聖職者もふくめ、土地の持ち主全員が払う1つの土地税。カロンヌは、国王が選んだ名士会にこれを認めてもらおうとしました。",
     },
     result: {
-      en: "The Notables met from 22 February 1787. They asked to see the accounts, and many said that only the nation could consent to such a tax. The king dismissed Calonne on 8 April.",
-      ja: "名士会は1787年2月22日から開かれました。名士たちは帳簿を見せるよう求め、その多くが、こうした税に同意できるのは国民だけだと言いました。国王は4月8日にカロンヌを解任しました。",
+      en: "The Notables met from 22 February 1787. They balked at the size of the deficit and suspected Calonne himself was to blame, and many said that only the nation could consent to such a tax. The king dismissed Calonne on 8 April.",
+      ja: "名士会は1787年2月22日から開かれました。名士たちは赤字の大きさに反発し、カロンヌ自身に責任があるのではと疑い、その多くが、こうした税に同意できるのは国民だけだと言いました。国王は4月8日にカロンヌを解任しました。",
     },
   },
   brienne: {
@@ -56,8 +56,8 @@ const TEXT: Record<Attempt["id"], { plan: Bi; result: Bi }> = {
   },
   mayEdicts: {
     plan: {
-      en: "On 8 May 1788 the justice minister Lamoignon took from the Parlements their power to register laws and gave it to a new plenary court.",
-      ja: "1788年5月8日、司法大臣ラモワニョンは、法を登録する権限を高等法院からとりあげ、新しい全院法廷にあたえました。",
+      en: "On 8 May 1788 the justice minister Lamoignon took from the Parlements their power to register laws and gave it to a new plenary court of men the king named, so that no court could refuse his taxes again.",
+      ja: "1788年5月8日、司法大臣ラモワニョンは、法を登録する権限を高等法院からとりあげ、国王が任命した人々でつくる新しい全院法廷にあたえました。もうどの法院にも国王の税を拒ませないためです。",
     },
     result: {
       en: "Towns with a Parlement rose to defend it. At Grenoble on 7 June crowds threw roof tiles at the troops, and on 21 July an assembly of the three orders of Dauphiné met at Vizille and demanded the Estates-General.",

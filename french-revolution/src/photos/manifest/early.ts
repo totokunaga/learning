@@ -25,8 +25,8 @@ export const photos = [
     file: "File:Carte des gabelles, 1788.jpg",
     alt: { en: "A hand-colored map of France divided into zones of different colors", ja: "手で色をぬった、いくつもの色の地域に分かれたフランスの地図" },
     caption: {
-      en: "A hand-colored map of France's salt-tax zones in 1788. The numbers give the price of salt in livres a quintal: about 60 around Paris in the white zone, 1 to 3 in Brittany, shown in red. Bibliothèque nationale de France.",
-      ja: "1788年のフランスの塩税の区分を、手で色をぬって示した地図。数字は塩1キンタルの値段（リーヴル）で、白いパリのまわりでは約60、赤いブルターニュでは1〜3です。フランス国立図書館。",
+      en: "A hand-colored map of France's salt-tax zones in 1788. The numbers give the price of salt in livres and sous a quintal: about 60 livres around Paris in the white zone, 1.5 to 3 livres in Brittany, shown in red. Necker's figures of 1784, used in the map above, give Brittany 2 to 9. Bibliothèque nationale de France.",
+      ja: "1788年のフランスの塩税の区分を、手で色をぬって示した地図。数字は塩1キンタルの値段（リーヴルとスー）で、白いパリのまわりでは約60リーヴル、赤いブルターニュでは1.5〜3リーヴルです。上の地図で使ったネッケルの1784年の数字では、ブルターニュは2〜9リーヴルです。フランス国立図書館。",
     },
   },
   {

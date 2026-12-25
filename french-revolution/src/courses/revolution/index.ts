@@ -68,8 +68,8 @@ export const lessons = [
           ja: "王室の財政が破産寸前で、貴族や高等法院が、国民の同意がなければ新しい税は認めないと拒んだからです。国民の代表を名のれる集まりは、全国三部会しかありませんでした。",
         },
         answer: {
-          en: "France had borrowed heavily to fight Britain in the American War of Independence, and by 1788 interest on the debt took about half of the crown's revenue. In 1787 the controller-general Calonne asked an Assembly of Notables to accept a land tax that nobles would pay too, and they refused.\n\nThe Parlement of Paris, the highest law court, then declared that only the Estates-General could consent to new taxes. In August 1788 the treasury stopped some payments, and Louis XVI set the meeting for May 1789. Once called, it could not easily be sent home.",
-          ja: "フランスはアメリカ独立戦争でイギリスと戦うために多くのお金を借りていて、1788年には借金の利子だけで王室の収入のおよそ半分を占めていました。1787年、財務総監カロンヌは名士会を開き、貴族も払う土地税を認めるよう求めましたが、名士たちは拒みました。\n\nすると最高の法廷であるパリ高等法院が、新しい税に同意できるのは全国三部会だけだと宣言しました。1788年8月に国庫は一部の支払いを止め、ルイ16世は1789年5月に三部会を開くと決めました。いったん召集すると、かんたんには解散させられませんでした。",
+          en: "France had borrowed heavily to fight Britain in the American War of Independence, and by 1788 payments on the debt took about half of the crown's spending. In 1787 the controller-general Calonne asked an Assembly of Notables to accept a land tax that nobles would pay too, and they refused.\n\nThe Parlement of Paris, the highest law court, then declared that only the Estates-General could consent to new taxes. In August 1788 the treasury stopped some payments, and Louis XVI set the meeting for May 1789. Once called, it could not easily be sent home.",
+          ja: "フランスはアメリカ独立戦争でイギリスと戦うために多くのお金を借りていて、1788年には借金の支払いだけで王室の支出のおよそ半分を占めていました。1787年、財務総監カロンヌは名士会を開き、貴族も払う土地税を認めるよう求めましたが、名士たちは拒みました。\n\nすると最高の法廷であるパリ高等法院が、新しい税に同意できるのは全国三部会だけだと宣言しました。1788年8月に国庫は一部の支払いを止め、ルイ16世は1789年5月に三部会を開くと決めました。いったん召集すると、かんたんには解散させられませんでした。",
         },
       },
       {
@@ -83,8 +83,8 @@ export const lessons = [
           ja: "不作が新しい政治の考えを生むわけではありませんが、政治の危機がいちばん高まった時期に、何百万もの人々を飢えさせ、怒らせました。飢えによって、上の人々の争いが街頭の運動に変わったのです。",
         },
         answer: {
-          en: "A hailstorm on 13 July 1788 flattened crops across northern France, and the winter that followed was bitterly cold. Working families in Paris already spent nearly half their income on bread, and by the spring of 1789 prices had risen further, so money for anything else vanished, and workshops lost customers.\n\nPeople blamed hoarders, grain merchants, and the government, and bread riots broke out across the country. The same months saw elections and the writing of grievance lists, so hungry people were also being asked what was wrong with France. The crisis over taxes and the crisis over bread fed each other.",
-          ja: "1788年7月13日のひょうの嵐で、フランス北部の作物はなぎ倒され、続く冬はひどく寒くなりました。パリの働く家族は、もともと収入の半分近くをパンに使っていました。1789年の春にはさらに値上がりしたので、ほかのものを買うお金はなくなり、職人の店からも客が消えました。\n\n人々は、穀物を買いだめする人や穀物商、そして政府を責め、国中でパンをめぐる暴動が起きました。同じ時期に三部会の選挙と陳情書の作成があったので、飢えた人々は「フランスのどこがまちがっているか」を問われてもいました。税の危機とパンの危機は、たがいを大きくしていきました。",
+          en: "A hailstorm on 13 July 1788 flattened crops across northern France, and the winter that followed was bitterly cold. Working families in Paris already spent nearly half their income on bread, and by the spring of 1789 prices had risen further, so money for anything else vanished, and workshops lost customers.\n\nPeople blamed hoarders and grain merchants, and bread riots broke out across the country. The same months saw elections and the writing of grievance lists, so hungry people were also being asked what was wrong with France. The crisis over taxes and the crisis over bread fed each other.",
+          ja: "1788年7月13日のひょうの嵐で、フランス北部の作物はなぎ倒され、続く冬はひどく寒くなりました。パリの働く家族は、もともと収入の半分近くをパンに使っていました。1789年の春にはさらに値上がりしたので、ほかのものを買うお金はなくなり、職人の店からも客が消えました。\n\n人々は、穀物を買いだめする人や穀物商を責め、国中でパンをめぐる暴動が起きました。同じ時期に三部会の選挙と陳情書の作成があったので、飢えた人々は「フランスのどこがまちがっているか」を問われてもいました。税の危機とパンの危機は、たがいを大きくしていきました。",
         },
       },
     ],
@@ -123,7 +123,7 @@ export const lessons = [
         },
         answer: {
           en: "From late July, rumors that nobles had hired brigands to destroy the harvest spread from village to village, and peasants attacked manor houses. The motions on 4 August came from two liberal nobles, the Vicomte de Noailles and the Duc d'Aiguillon, and speakers then competed to give up more.\n\nThe decrees written over the next week were less generous than the night. Personal servitude ended at once, but most dues on land had to be bought back from the lord. They were abolished without payment only in July 1793.",
-          ja: "7月の終わりから、貴族が盗賊をやとって作物をだめにしようとしているといううわさが村から村へ広まり、農民は領主の館をおそいました。8月4日の提案をしたのは、自由主義的な2人の貴族、ノアイユ子爵とエギヨン公でした。そのあと発言者たちは、競うように特権を手放していきました。\n\nけれども、翌週に書かれた法令は、その夜ほど気前のよいものではありませんでした。人に対する隷属はすぐに廃止されましたが、土地にかかる地代の多くは、領主から買いもどさなければなりませんでした。地代が支払いなしで廃止されたのは、1793年7月になってからです。",
+          ja: "7月の終わりから、貴族が盗賊をやとって作物をだめにしようとしているといううわさが村から村へ広まり、農民は領主の館をおそいました。8月4日の提案をしたのは、自由主義的な2人の貴族、ノアイユ子爵とエギュイヨン公でした。そのあと発言者たちは、競うように特権を手放していきました。\n\nけれども、翌週に書かれた法令は、その夜ほど気前のよいものではありませんでした。人に対する隷属はすぐに廃止されましたが、土地にかかる地代の多くは、領主から買いもどさなければなりませんでした。地代が支払いなしで廃止されたのは、1793年7月になってからです。",
         },
       },
     ],
@@ -240,7 +240,7 @@ export const lessons = [
         },
         answer: {
           en: "In the spring of 1793 the armies lost Belgium, and General Dumouriez, a Girondin ally, went over to the Austrians in April. The Vendée rose in March. The assignat, the paper money, kept losing value, and the sans-culottes demanded a ceiling on grain prices, which most Girondins opposed.\n\nThe Girondins hit back at Paris. They had Marat put on trial, and a commission they set up arrested the radical journalist Hébert. The sections answered with an insurrection, and on 2 June the deputies voted the arrests with cannon pointed at the hall. Several departments rose in revolt against Paris that summer.",
-          ja: "1793年の春、軍はベルギーを失い、ジロンド派と近かったデュムーリエ将軍は4月にオーストリア側へ寝返りました。3月にはヴァンデで反乱が起きました。紙幣のアシニャは価値を下げつづけ、サン・キュロットは穀物の最高価格を決めるよう求めましたが、ジロンド派の多くは反対しました。\n\nジロンド派はパリに反撃しました。マラを裁判にかけ、自分たちが作った委員会で急進派の記者エベールを逮捕させました。パリの各地区は蜂起でこたえ、6月2日、議員たちは議場に大砲を向けられながら逮捕を可決しました。その夏、いくつもの県がパリに対して反乱を起こしました。",
+          ja: "1793年の春、軍はベルギーを失い、ジロンド派と近かったデュムリエ将軍は4月にオーストリア側へ寝返りました。3月にはヴァンデで反乱が起きました。紙幣のアシニャは価値を下げつづけ、サン・キュロットは穀物の最高価格を決めるよう求めましたが、ジロンド派の多くは反対しました。\n\nジロンド派はパリに反撃しました。マラを裁判にかけ、自分たちが作った委員会で急進派の記者エベールを逮捕させました。パリの各地区は蜂起でこたえ、6月2日、議員たちは議場に大砲を向けられながら逮捕を可決しました。その夏、いくつもの県がパリに対して反乱を起こしました。",
         },
       },
     ],
@@ -380,8 +380,8 @@ export const lessons = [
           ja: "1789年の文章をそのまま使い、「人（男性）」を「女性」や「男性と女性」に書きかえることで、人権宣言の普遍的な言葉が国民の半分を置き去りにしていることを示しました。いちばん有名な一節は、女性に処刑台にのぼる権利があるなら、演壇にのぼる権利もあるはずだ、というものです。",
         },
         answer: {
-          en: "In French, homme means both a human being and a man, and the 1789 Declaration used it while the constitution of 1791 gave votes only to men. De Gouges dedicated her text to Marie Antoinette and demanded equal rights in marriage, property, and public office.\n\nThe Revolution moved the other way. In October 1793 the Convention banned women's political clubs, and de Gouges was guillotined on 3 November 1793, for writings attacking the Montagnards. French women did not vote in national elections until 1945.",
-          ja: "フランス語の homme は「人間」と「男性」の両方を意味します。1789年の人権宣言はこの言葉を使い、1791年の憲法は男性にだけ選挙権をあたえました。ド・グージュは自分の文章をマリー・アントワネットにささげ、結婚、財産、公職で平等な権利を求めました。\n\n革命は逆の方向へ進みました。1793年10月、国民公会は女性の政治クラブを禁止し、ド・グージュは山岳派を攻撃する文章を書いたために、1793年11月3日にギロチンで処刑されました。フランスの女性が国政選挙で投票できたのは1945年になってからです。",
+          en: "In French, homme means both a human being and a man, and the 1789 Declaration used it while the constitution of 1791 gave votes only to men. De Gouges dedicated her text to Marie Antoinette and demanded equal rights in marriage, property, and public office.\n\nThe Revolution moved the other way. In October 1793 the Convention banned women's political clubs, and de Gouges was guillotined on 3 November 1793, for a poster that offered voters a choice of government and for writings attacking the Montagnards. French women did not vote in national elections until 1945.",
+          ja: "フランス語の homme は「人間」と「男性」の両方を意味します。1789年の人権宣言はこの言葉を使い、1791年の憲法は男性にだけ選挙権をあたえました。ド・グージュは自分の文章をマリー・アントワネットにささげ、結婚、財産、公職で平等な権利を求めました。\n\n革命は逆の方向へ進みました。1793年10月、国民公会は女性の政治クラブを禁止し、ド・グージュは、有権者に政治体制を選ばせようとするポスターと、山岳派を攻撃する文章を書いたために、1793年11月3日にギロチンで処刑されました。フランスの女性が国政選挙で投票できたのは1945年になってからです。",
         },
       },
       {
