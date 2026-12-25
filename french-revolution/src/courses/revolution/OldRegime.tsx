@@ -129,8 +129,8 @@ export default function OldRegimeLesson() {
               A rich commoner could buy his way out. The crown had sold about 51,000 <strong>offices</strong>, posts such
               as judge or tax official, which their owners could resell or leave to their heirs, and some of them made the
               holder noble. The office of king's secretary made a family noble once its holder had served 20 years or died
-              in office, so people nicknamed it the <em>savonnette à vilain</em>, the commoner's soap. <Who id="necker">Necker</Who>, the king's
-              finance minister, wrote in 1784 that nothing seemed "less rational than to make an object of traffic of
+              in office, so people nicknamed it the <em>savonnette à vilain</em>, the commoner's soap. <Who id="necker">Necker</Who>, who had
+              run the king's finances until 1781, wrote in 1784 that nothing seemed "less rational than to make an object of traffic of
               distinctions and privileges".
             </>
           }

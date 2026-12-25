@@ -43,7 +43,7 @@ export default function Summer1789Lesson() {
             <>
               The first fight was over counting. If each order met and voted on its own, clergy and nobles would win
               two votes to one. If all the deputies sat together and voted <strong>by head</strong>, the doubled Third
-              Estate needed only a few allies from the other two. For six weeks the Third refused to act as a separate
+              Estate held 578 of the 1,139 seats. That was just over half, so a few allies from the other orders would make its majority safe. For six weeks the Third refused to act as a separate
               order. On 17 June, joined by a few parish priests, it declared itself the <strong>National Assembly</strong>,
               a name that claimed to speak for the whole nation, with or without the other two orders. It also ruled that
               the existing taxes could be collected only until the Assembly broke up, so the king could not send it home
@@ -52,7 +52,7 @@ export default function Summer1789Lesson() {
           }
           ja={
             <>
-              最初の争いは、票の数え方をめぐるものでした。身分ごとに集まって投票すれば、聖職者と貴族が2対1で勝ちます。議員全員がいっしょに座って<strong>1人1票</strong>で投票すれば、議員が倍になった第三身分は、ほかの身分から少し味方を得るだけで勝てます。6週間のあいだ、第三身分は1つの身分として別に動くことを拒みました。6月17日、少数の教区司祭とともに、第三身分は自分たちを<strong>国民議会</strong>と宣言します。ほかの2つの身分がいてもいなくても、国民全体を代表するという名前です。さらに、今ある税を集めてよいのはこの議会が解散するまでだと決めました。そのため国王は、収入を失わずに議会を解散させることができなくなりました。2日後、聖職者も僅差でこれに加わることを決めました。
+              最初の争いは、票の数え方をめぐるものでした。身分ごとに集まって投票すれば、聖職者と貴族が2対1で勝ちます。議員全員がいっしょに座って<strong>1人1票</strong>で投票すれば、議員が倍になった第三身分は1139議席のうち578議席をもっていました。半分をわずかにこえる数なので、ほかの身分から少し味方が加われば、多数は確かなものになります。6週間のあいだ、第三身分は1つの身分として別に動くことを拒みました。6月17日、少数の教区司祭とともに、第三身分は自分たちを<strong>国民議会</strong>と宣言します。ほかの2つの身分がいてもいなくても、国民全体を代表するという名前です。さらに、今ある税を集めてよいのはこの議会が解散するまでだと決めました。そのため国王は、収入を失わずに議会を解散させることができなくなりました。2日後、聖職者も僅差でこれに加わることを決めました。
             </>
           }
         />
@@ -107,7 +107,7 @@ export default function Summer1789Lesson() {
           en={
             <>
               Meanwhile about 25,000 troops, many of them foreign regiments, were gathering around Paris and Versailles.
-              On 11 July the king dismissed <Who id="necker">Necker</Who>. Parisians took it as the first step of a move to dissolve the Assembly
+              On 11 July the king dismissed <Who id="necker">Necker</Who>, the finance minister he had recalled in August 1788. Parisians took it as the first step of a move to dissolve the Assembly
               by force. They hunted for weapons, took muskets from the Invalides, and on 14 July went to the{" "}
               <strong>Bastille</strong>, a royal fortress and prison, for its gunpowder. About a hundred attackers died
               there. Some of the king's own soldiers in Paris, the French Guards, had fought on the crowd's side, and his
@@ -118,7 +118,7 @@ export default function Summer1789Lesson() {
           }
           ja={
             <>
-              そのあいだに、パリとヴェルサイユのまわりには約2万5000人の兵士が集まっていました。その多くは外国人の連隊でした。7月11日、国王は<Who id="necker">ネッケル</Who>を解任します。パリの人々はこれを、力で議会を解散させる動きの第一歩だと受けとりました。人々は武器をさがし、廃兵院から銃を奪い、7月14日には火薬を求めて、国王の要塞であり牢獄でもある<strong>バスティーユ</strong>へ向かいました。攻めた側の死者は約100人でした。パリにいた国王の兵士の一部、フランス衛兵は群衆の側について戦っていて、指揮官たちは残りの兵士も命令に従うかを疑っていました。国王は兵士を引きあげさせ、ネッケルを呼びもどし、7月17日にパリを訪れました。パリでは天文学者の<strong>バイイ</strong>が市長になり、アメリカ独立戦争の英雄<strong><Who id="lafayette">ラファイエット</Who></strong>が、新しい市民の軍隊である<strong>国民衛兵</strong>の司令官になっていました。
+              そのあいだに、パリとヴェルサイユのまわりには約2万5000人の兵士が集まっていました。その多くは外国人の連隊でした。7月11日、国王は、1788年8月に呼びもどしていた財務長官<Who id="necker">ネッケル</Who>を解任します。パリの人々はこれを、力で議会を解散させる動きの第一歩だと受けとりました。人々は武器をさがし、廃兵院から銃を奪い、7月14日には火薬を求めて、国王の要塞であり牢獄でもある<strong>バスティーユ</strong>へ向かいました。攻めた側の死者は約100人でした。パリにいた国王の兵士の一部、フランス衛兵は群衆の側について戦っていて、指揮官たちは残りの兵士も命令に従うかを疑っていました。国王は兵士を引きあげさせ、ネッケルを呼びもどし、7月17日にパリを訪れました。パリでは天文学者の<strong>バイイ</strong>が市長になり、アメリカ独立戦争の英雄<strong><Who id="lafayette">ラファイエット</Who></strong>が、新しい市民の軍隊である<strong>国民衛兵</strong>の司令官になっていました。
             </>
           }
         />

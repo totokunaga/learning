@@ -192,7 +192,7 @@ export default function CrisisLesson() {
           en={
             <>
               That spring, men of the Third Estate aged 25 and over who paid taxes met in their parishes and guilds to choose the electors who would pick the deputies, and each
-              meeting wrote a <strong>grievance list</strong>, a <em>cahier de doléances</em>. About 60,000 of these lists
+              meeting wrote a <strong>grievance list</strong>, a <em>cahier de doléances</em>. Tens of thousands of these lists
               survive. Many asked for fair taxes and a regular assembly, and many were about village life. The parish of
               Saint-Germain-d'Airan asked that dovecotes be destroyed, or the pigeons shut in "during the times of planting
               and harvest". On 5 May 1789 more than 1,100 deputies met at Versailles, and nobody had yet decided how they
@@ -201,7 +201,7 @@ export default function CrisisLesson() {
           }
           ja={
             <>
-              その春、税を納める第三身分の25歳以上の男性が、教区や同業組合ごとに集まって議員を選ぶ選挙人を選び、集まりごとに<strong>陳情書</strong>（カイエ・ド・ドレアンス）を書きました。陳情書は約6万通が残っています。公平な税や、定期的に開かれる議会を求めるものが多く、村の暮らしについての願いもたくさんありました。サン＝ジェルマン＝ダランの教区は、ハト小屋をこわすか、ハトを「種まきと収穫の時期には」外に出さないよう求めています。1789年5月5日、1100人をこえる議員がヴェルサイユに集まりましたが、どう投票するかはまだ決まっていませんでした。地図で、名士会から全国三部会の開会までの2年間をたどってみましょう。
+              その春、税を納める第三身分の25歳以上の男性が、教区や同業組合ごとに集まって議員を選ぶ選挙人を選び、集まりごとに<strong>陳情書</strong>（カイエ・ド・ドレアンス）を書きました。陳情書は数万通が残っています。公平な税や、定期的に開かれる議会を求めるものが多く、村の暮らしについての願いもたくさんありました。サン＝ジェルマン＝ダランの教区は、ハト小屋をこわすか、ハトを「種まきと収穫の時期には」外に出さないよう求めています。1789年5月5日、1100人をこえる議員がヴェルサイユに集まりましたが、どう投票するかはまだ決まっていませんでした。地図で、名士会から全国三部会の開会までの2年間をたどってみましょう。
             </>
           }
         />

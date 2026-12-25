@@ -30,7 +30,7 @@ export type Duty = "pays" | "light" | "exempt" | "other";
 
 export const DUTIES: Readonly<Record<Person, Readonly<Record<Tax, Duty>>>> = {
   peasant: { taille: "pays", gabelle: "pays", newer: "pays" },
-  breton: { taille: "other", gabelle: "light", newer: "pays" },
+  breton: { taille: "other", gabelle: "exempt", newer: "pays" },
   noble: { taille: "exempt", gabelle: "pays", newer: "light" },
   priest: { taille: "exempt", gabelle: "pays", newer: "other" },
 };

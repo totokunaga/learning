@@ -19,7 +19,7 @@ describe("voting by order or by head", () => {
     expect(tally("head", false, { clergy: 149, nobility: 0 }).passes).toBe(true);
   });
 
-  it("turns the vote by order once most of the clergy side with the Third, as 149 of them did on 19 June", () => {
+  it("turns the vote by order once most of the clergy side with the Third, as 149 of them had by 22 June", () => {
     const t = tally("order", true, { clergy: 149, nobility: 0 });
     expect([t.yes, t.passes]).toEqual([2, true]);
     expect(t.byOrder.clergy).toEqual({ yes: 149, no: 142 });

@@ -37,12 +37,12 @@ const DUTY: Record<Duty, Bi> = {
 const WHY: Record<Person, Record<Tax, Bi>> = {
   peasant: {
     taille: { en: "The biggest direct tax, assessed on commoners.", ja: "平民にかけられた、いちばん大きな直接税です。" },
-    gabelle: { en: "Must buy salt from the king's stores at about 61 livres a quintal, the dearest in France.", ja: "国王の塩倉から、1キンタル約61リーヴルというフランスでいちばん高い値段で塩を買わなければなりません。" },
+    gabelle: { en: "Must buy salt from the king's stores at about 61 livres a quintal, about 49 kg, the dearest in France.", ja: "国王の塩倉から、1キンタル（約49kg）約61リーヴルというフランスでいちばん高い値段で塩を買わなければなりません。" },
     newer: { en: "Pays these too.", ja: "これも払います。" },
   },
   breton: {
     taille: { en: "Pays the direct taxes voted by Brittany's own estates, such as a hearth tax, the fouage.", ja: "ブルターニュ独自の議会が決めた直接税を払います。たとえば、かまどごとにかかるフアージュという税です。" },
-    gabelle: { en: "Brittany never had the gabelle. Salt cost 2 to 9 livres a quintal there.", ja: "ブルターニュにはガベルがありませんでした。塩は1キンタル2〜9リーヴルでした。" },
+    gabelle: { en: "Brittany never had the gabelle, so salt was sold freely there at 2 to 9 livres a quintal.", ja: "ブルターニュにはガベルがなかったので、塩は自由に売られ、1キンタル2〜9リーヴルでした。" },
     newer: { en: "Pays these.", ja: "これは払います。" },
   },
   noble: {

@@ -63,7 +63,7 @@ export default function WarLesson() {
               Koblenz around the king's two brothers. In August 1791, at Pillnitz, the Austrian emperor and the king of
               Prussia had declared that they would help <Who id="louis-xvi">Louis XVI</Who> if the other powers of Europe joined in. The wording was
               cautious, but in Paris it sounded like a threat. Brissot argued that France should strike first. Louis XVI
-              wanted war too, for the opposite reason. On 20 April 1792 the Assembly declared war on Austria's young king,{" "}
+              wanted war too, for the opposite reason. On 20 April 1792 the Assembly declared war on Austria's young ruler,{" "}
               <Who id="francis-ii">Francis</Who>, and only a handful of deputies voted against it. Prussia, Austria's ally since February,
               soon joined the war on Austria's side.
             </>

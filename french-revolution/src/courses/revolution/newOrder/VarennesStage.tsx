@@ -66,7 +66,7 @@ const MOMENT: Record<MomentId, Bi> = {
     ja: "ベルリン馬車はヴァレンヌの町の上手で止まります。替え馬は町の向こう側で待っていたのに、そのことを一行に伝えた者はいませんでした。ドルーエは馬車を追いこして、町に知らせます。",
   },
   stopped: {
-    en: "Sauce, the town's procureur, stops the carriages at 11 p.m. Montmédy is still about 50 km away by road. Next morning the Assembly's messengers arrive, the family leaves for Paris at 7:30, and Bouillé's cavalry reaches Varennes at 9:30, too late.",
+    en: "Sauce, the town's procureur, an elected official of the commune, stops the carriages at 11 p.m. Montmédy is still about 50 km away by road. Next morning the Assembly's messengers arrive, the family leaves for Paris at 7:30, and Bouillé's cavalry reaches Varennes at 9:30, too late.",
     ja: "午後11時、町の検事サースが馬車を止めました。モンメディまでは道のりでまだ約50kmあります。翌朝、議会の使者が着き、一家は午前7時30分にパリへ向けて出発しました。ブイエの騎兵がヴァレンヌに着いたのは午前9時30分で、間に合いませんでした。",
   },
 };
