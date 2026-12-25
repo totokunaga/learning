@@ -1,0 +1,34 @@
+import type { Course, Interview, Page } from "./types";
+import { lessons } from "./revolution";
+
+/** The courses in the order a student takes them. */
+export const courses: readonly Course[] = [
+  { id: "revolution", title: { en: "The French Revolution", ja: "フランス革命" }, lessons, challenges: [] },
+];
+
+/** One page in the deck, with its place inside its course. */
+export type Entry = {
+  course: Course;
+  page: Page;
+  interview: Interview | null;
+  /** The URL hash, `<course>/<page>`. */
+  hash: string;
+  place: { kind: "lesson" | "challenge"; n: number; of: number };
+};
+
+export const entries: readonly Entry[] = courses.flatMap((course) => [
+  ...course.lessons.map((page, i) => ({
+    course,
+    page,
+    interview: page.interview,
+    hash: `${course.id}/${page.id}`,
+    place: { kind: "lesson" as const, n: i + 1, of: course.lessons.length },
+  })),
+  ...course.challenges.map((page, i) => ({
+    course,
+    page,
+    interview: null,
+    hash: `${course.id}/${page.id}`,
+    place: { kind: "challenge" as const, n: i + 1, of: course.challenges.length },
+  })),
+]);
