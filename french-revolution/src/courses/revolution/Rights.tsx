@@ -190,12 +190,12 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              In August 1791 the enslaved rose up. Historians of the revolution such as Carolyn Fick and Laurent Dubois stress that
+              In August 1791 the enslaved rose up. Historians of the Haitian Revolution such as Carolyn Fick and Laurent Dubois stress that
               it was their own work. They planned it on the plantations, and it was led by men such as <Who id="boukman">Boukman</Who>, <Who id="jean-francois">Jean-François</Who>, and{" "}
               <Who id="biassou">Georges Biassou</Who>, and later by <Who id="toussaint-louverture">Toussaint Louverture</Who>, a freed man who became its greatest general. With the uprising
               spreading, the Legislative Assembly gave free men of color the same political rights as whites in April 1792, and
               sent commissioners, among them <Who id="sonthonax">Léger-Félicité Sonthonax</Who>, to enforce the law. In August 1793 Sonthonax freed the
-              enslaved of the north, when the Republic needed their armies against Spain, which held the eastern part of the
+              enslaved of the north. The Republic needed them as soldiers against Spain, which held the eastern part of the
               island, and Britain, which invaded in September. Historians still debate whether his ideals or the need to keep
               the colony moved him more. <Who id="belley">Jean-Baptiste Belley</Who>, who said he was born on the island of Gorée off West Africa and had
               bought his own freedom, came to Paris with two other deputies from Saint-Domingue to defend Sonthonax's decree. On
@@ -204,7 +204,7 @@ export default function RightsLesson() {
           }
           ja={
             <>
-              1791年8月、奴隷たちが蜂起しました。キャロリン・フィックやローラン・デュボワのようなこの革命の歴史家は、それが彼ら自身の行動だったことを強調します。蜂起は農園で計画され、<Who id="boukman">ブクマン</Who>、<Who id="jean-francois">ジャン＝フランソワ</Who>、<Who id="biassou">ジョルジュ・ビアスー</Who>らに率いられ、のちには解放奴隷で最大の将軍となる<Who id="toussaint-louverture">トゥサン・ルーヴェルチュール</Who>に率いられました。蜂起が広がるなか、立法議会は1792年4月、自由有色人の男性に白人と同じ政治的権利をあたえ、それを実行させるために<Who id="sonthonax">レジェ＝フェリシテ・ソントナ</Who>らの委員をサン＝ドマングへ送りました。ソントナは1793年8月、共和国が、島の東側を治めるスペインと、9月に攻めこんでくるイギリスに対抗するために彼らの軍を必要としていたときに、北部の奴隷を解放しました。彼を動かしたのが理想だったのか、植民地を守る必要だったのかは、今も歴史家のあいだで議論があります。西アフリカ沖のゴレ島の生まれだと語り、自分で自由を買い取った元奴隷の<Who id="belley">ジャン＝バティスト・ベレー</Who>は、ソントナの宣言を守るため、ほかの2人の議員とともにサン＝ドマングからパリに来ました。1794年2月4日、彼らが議席についた翌日、国民公会はすべての植民地で奴隷制を廃止しました。
+              1791年8月、奴隷たちが蜂起しました。キャロリン・フィックやローラン・デュボワのようなハイチ革命の歴史家は、それが彼ら自身の行動だったことを強調します。蜂起は農園で計画され、<Who id="boukman">ブクマン</Who>、<Who id="jean-francois">ジャン＝フランソワ</Who>、<Who id="biassou">ジョルジュ・ビアスー</Who>らに率いられ、のちには解放奴隷で最大の将軍となる<Who id="toussaint-louverture">トゥサン・ルーヴェルチュール</Who>に率いられました。蜂起が広がるなか、立法議会は1792年4月、自由有色人の男性に白人と同じ政治的権利をあたえ、それを実行させるために<Who id="sonthonax">レジェ＝フェリシテ・ソントナ</Who>らの委員をサン＝ドマングへ送りました。1793年8月、ソントナは北部の奴隷を解放しました。共和国は、島の東側を治めるスペインと、9月に攻めこんでくることになるイギリスに対抗するため、彼らを兵士として必要としていました。彼を動かしたのが理想だったのか、植民地を守る必要だったのかは、今も歴史家のあいだで議論があります。西アフリカ沖のゴレ島の生まれだと語り、自分で自由を買い取った元奴隷の<Who id="belley">ジャン＝バティスト・ベレー</Who>は、ソントナの宣言を守るため、ほかの2人の議員とともにサン＝ドマングからパリに来ました。1794年2月4日、彼らが議席についた翌日、国民公会はすべての植民地で奴隷制を廃止しました。
             </>
           }
         />

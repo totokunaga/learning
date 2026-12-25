@@ -191,8 +191,8 @@ export default function RepublicLesson() {
         <T
           en={
             <>
-              Prices climbed too. In Paris, 100 livres in the <strong>assignat</strong>, the paper money, bought between 55
-              and 61 livres in coin in January 1793, and about 40 by June. The government kept printing more of it to pay
+              Prices climbed too. In Paris, 100 livres in the <strong>assignat</strong>, the paper money, bought about 72
+              livres in coin in December 1792 and only 36 by June 1793. The government kept printing more of it to pay
               for the war. The <strong>sans-culottes</strong> demanded fixed prices for grain and harsh punishment
               for hoarders. They were the shopkeepers, craftsmen, and workers of the
               Paris sections, named for the long trousers they wore instead of the knee breeches of the rich. Most
@@ -203,7 +203,7 @@ export default function RepublicLesson() {
             <>
               物価も上がりました。パリでは、紙幣の
               <strong>アシニャ</strong>
-              100リーヴルで買える硬貨が、1793年1月には55〜61リーヴル分、6月には約40リーヴル分になりました。戦争の費用をまかなうために、政府がアシニャを刷りつづけたからです。パリの<strong>サン・キュロット</strong>
+              100リーヴルで買える硬貨が、1792年12月には約72リーヴル分でしたが、1793年6月には36リーヴル分になりました。戦争の費用をまかなうために、政府がアシニャを刷りつづけたからです。パリの<strong>サン・キュロット</strong>
               は、穀物の価格を決めることと、買いだめをする者をきびしく罰することを求めました。サン・キュロットとは、パリのセクションの商店主や職人、労働者のことで、金持ちのはく半ズボン（キュロット）ではなく長ズボンをはいていたことから、こうよばれました。ジロンド派の多くは、価格を決めることに反対しました。
             </>
           }

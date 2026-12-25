@@ -61,14 +61,14 @@ export default function ThermidorLesson() {
             <>
               The Republic paid for its war with the <strong>assignat</strong>, paper money counted in livres, the French unit
               of money, and backed by the lands taken from the Church. In 1793 the government had held its value up by force,
-              with the price ceilings of the Maximum and the threat of the Terror. The Thermidorians believed that buyers and
+              with the price ceilings of the Maximum and the threat of the Terror. The Thermidorians, the men who now led the Convention, believed that buyers and
               sellers, not the law, should set prices, and on 24 December 1794 they abolished the Maximum. They also kept
               printing notes to pay the armies, so each note bought less. A bitterly cold winter followed, and prices shot up.
             </>
           }
           ja={
             <>
-              共和国は戦争の費用を<strong>アシニャ</strong>でまかなっていました。フランスのお金の単位であるリーヴルで額を数え、教会から取り上げた土地を裏づけにした紙幣です。1793年、政府は最高価格令による価格の上限と、恐怖政治のおどしによって、その値打ちを力ずくで支えていました。テルミドール派は、値段は法律ではなく売り手と買い手が決めるべきだと考えていて、1794年12月24日に最高価格令を廃止しました。軍に給料を払うため紙幣も刷りつづけたので、1枚の紙幣で買えるものはへっていきました。そのあときびしい寒さの冬が来て、物価ははね上がりました。
+              共和国は戦争の費用を<strong>アシニャ</strong>でまかなっていました。フランスのお金の単位であるリーヴルで額を数え、教会から取り上げた土地を裏づけにした紙幣です。1793年、政府は最高価格令による価格の上限と、恐怖政治のおどしによって、その値打ちを力ずくで支えていました。いま国民公会を率いるテルミドール派は、値段は法律ではなく売り手と買い手が決めるべきだと考えていて、1794年12月24日に最高価格令を廃止しました。軍に給料を払うため紙幣も刷りつづけたので、1枚の紙幣で買えるものはへっていきました。そのあときびしい寒さの冬が来て、物価ははね上がりました。
             </>
           }
         />
@@ -122,8 +122,8 @@ export default function ThermidorLesson() {
             <>
               The new system had a weak point. A third of the councils was elected every year, and the Directors could not
               dissolve the councils, nor the councils remove the Directors. When an election went the wrong way, the
-              constitution offered no lawful way out. In October 1795, at the very start, royalists in Paris rose up. A decree
-              required two thirds of the new councils to come from the Convention's own deputies, so the royalists could not win
+              constitution offered no lawful way out. In October 1795, at the very start, royalists in Paris rose up against a decree
+              that kept two thirds of the new councils for the Convention's own deputies, so that royalists could not win
               a majority in the first election. Barras called on a young general, <Who id="napoleon">Napoleon Bonaparte</Who>, to fire on them. Most of
               the Directors had voted to execute Louis XVI, so they feared the royalist right as much as the Jacobin left. They
               struck at each side in turn, and the see-saw below shows each swing. When elections went against them in 1797 and
@@ -208,12 +208,12 @@ export default function ThermidorLesson() {
                 By 1799 the Directory was losing the war against a second coalition of Britain, Austria, and Russia, and its new
                 forced loan on the rich made it more enemies. <Who id="sieyes">Emmanuel-Joseph Sieyès</Who>, the author of <em>What Is the Third
                 Estate?</em> in 1789, had been elected a Director in May. He wanted a stronger government and needed a general to
-                help him change the constitution. Bonaparte landed in France on 9 October.
+                help him change the constitution. Bonaparte landed in France on 9 October. The next lesson follows what the two men did a month later.
               </>
             }
             ja={
               <>
-                1799年には、総裁政府はイギリス、オーストリア、ロシアの第2回対仏大同盟との戦争に負けかけていて、金持ちに課した新しい強制借款でさらに敵を増やしていました。1789年に『第三身分とは何か』を書いた<Who id="sieyes">エマニュエル＝ジョゼフ・シエイエス</Who>は、5月に総裁になっていました。彼はもっと強い政府を求め、憲法を変えるのに手を貸す将軍を必要としていました。ボナパルトは10月9日にフランスに上陸しました。
+                1799年には、総裁政府はイギリス、オーストリア、ロシアの第2回対仏大同盟との戦争に負けかけていて、金持ちに課した新しい強制借款でさらに敵を増やしていました。1789年に『第三身分とは何か』を書いた<Who id="sieyes">エマニュエル＝ジョゼフ・シエイエス</Who>は、5月に総裁になっていました。彼はもっと強い政府を求め、憲法を変えるのに手を貸す将軍を必要としていました。ボナパルトは10月9日にフランスに上陸しました。それから1か月後に2人が何をしたかを、次のレッスンで見ていきます。
               </>
             }
           />

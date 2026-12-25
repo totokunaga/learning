@@ -59,8 +59,8 @@ export const THERMIDOR: readonly Hour[] = [
     moves: [{ from: P.convention, to: P.luxembourg, side: "neutral" }],
     title: { en: "A prison refuses its prisoner", ja: "監獄が囚人を受け入れない" },
     what: {
-      en: "The Commune of Paris sided with Robespierre and rang the alarm. Each prisoner was sent to a different jail, but the keepers of the Luxembourg, on the Commune's orders, would not lock Robespierre up.",
-      ja: "パリ・コミューンはロベスピエールの側につき、警鐘を鳴らしました。囚人はそれぞれ別の牢獄へ送られましたが、リュクサンブール監獄の看守は、コミューンの命令でロベスピエールを閉じこめることを拒みました。",
+      en: "The Commune of Paris, led by his allies, sided with Robespierre and rang the alarm. Each prisoner was sent to a different jail, but the keepers of the Luxembourg, on the Commune's orders, would not lock Robespierre up.",
+      ja: "ロベスピエールの仲間が率いるパリ・コミューンは彼の側につき、警鐘を鳴らしました。囚人はそれぞれ別の牢獄へ送られましたが、リュクサンブール監獄の看守は、コミューンの命令でロベスピエールを閉じこめることを拒みました。",
     },
   },
   {

@@ -179,7 +179,7 @@ export default function TerrorLesson() {
           <T
             en={
               <>
-                What does "about 17,000" count? In 1935 the historian Donald Greer counted 16,594 people whom courts
+                What does Greer's count of 16,594 include? In 1935 the historian Donald Greer counted the people whom courts
                 sentenced to death and executed between March 1793 and August 1794. His count leaves out people killed
                 without any trial, such as most of the drowned at Nantes and the victims of the infernal columns, and people
                 who died in crowded prisons. Greer guessed that with them the toll reached 35,000 to 40,000. Historians such
@@ -190,7 +190,7 @@ export default function TerrorLesson() {
             }
             ja={
               <>
-                「約1万7000人」とは何を数えた数でしょう？1935年、歴史家ドナルド・グリアは、1793年3月から1794年8月までに法廷で死刑を言いわたされ、処刑された人を数え、1万6594人としました。この数には、ナントで沈められた人の多くや地獄部隊に殺された人のように、裁判なしで殺された人は入っていません。混みあった牢獄で死んだ人も入っていません。グリアは、それを合わせると3万5000人から4万人になるだろうと推定しました。ジャン＝クレマン・マルタンのような歴史家は、根拠がとぼしいので、この大きな数を慎重にあつかっています。ヴァンデの戦争はさらに多くの命をうばいました。人口学者ジャック・ユスネは、反乱地域の人々のうち約17万人がこの戦争で亡くなったと推定しています。
+                グリアの1万6594人という数は、何を数えたものでしょう？1935年、歴史家ドナルド・グリアは、1793年3月から1794年8月までに法廷で死刑を言いわたされ、処刑された人を数えました。この数には、ナントで沈められた人の多くや地獄部隊に殺された人のように、裁判なしで殺された人は入っていません。混みあった牢獄で死んだ人も入っていません。グリアは、それを合わせると3万5000人から4万人になるだろうと推定しました。ジャン＝クレマン・マルタンのような歴史家は、根拠がとぼしいので、この大きな数を慎重にあつかっています。ヴァンデの戦争はさらに多くの命をうばいました。人口学者ジャック・ユスネは、反乱地域の人々のうち約17万人がこの戦争で亡くなったと推定しています。
               </>
             }
           />

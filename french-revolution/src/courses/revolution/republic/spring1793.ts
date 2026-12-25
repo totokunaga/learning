@@ -151,8 +151,8 @@ export const SPRING_1793: readonly AtlasEvent[] = [
       ja: "武装した国民衛兵が、大砲とともに国民公会を取りかこみました。その数は、多くの推定で数万人です。議員たちはジロンド派の議員29人と大臣2人の逮捕を可決しました。",
     },
     why: {
-      en: "The sans-culottes blamed the Girondins for the defeats and for high prices, and the Girondins had tried to break the power of the Paris Commune.",
-      ja: "サン・キュロットは、敗北と物価高をジロンド派のせいにしていました。ジロンド派のほうも、パリ・コミューンの力をくじこうとしていました。",
+      en: "The sans-culottes blamed the Girondins for the defeats and for high prices, and the Girondins had tried to break the power of the Paris Commune, the city government.",
+      ja: "サン・キュロットは、敗北と物価高をジロンド派のせいにしていました。ジロンド派のほうも、パリの市政府であるパリ・コミューンの力をくじこうとしていました。",
     },
   },
 ];

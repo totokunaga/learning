@@ -182,8 +182,8 @@ const LAW_TEXT: Record<LawId, { title: Bi; what: Bi }> = {
   abolition1848: {
     title: { en: "Slavery abolished for good", ja: "奴隷制の最終的な廃止" },
     what: {
-      en: "The new Second Republic, pushed by Victor Schœlcher, abolishes slavery in all French colonies. In Martinique the enslaved rise up on 22 May and win their freedom before the decree arrives. The same spring every Frenchman gets the vote, but no Frenchwoman.",
-      ja: "新しい第二共和政は、ヴィクトル・シュルシェールの働きかけで、すべてのフランス植民地の奴隷制を廃止します。マルティニークでは5月22日に奴隷たちが蜂起し、法令が届く前に自由を勝ち取りました。同じ春、すべてのフランス人男性が選挙権を得ましたが、女性はだれも得られませんでした。",
+      en: "The Second Republic, set up after a revolution in February 1848 and pushed by Victor Schœlcher, abolishes slavery in all French colonies. In Martinique the enslaved rise up on 22 May and win their freedom before the decree arrives. The same spring every Frenchman gets the vote, but no Frenchwoman.",
+      ja: "1848年2月の革命で生まれた第二共和政は、ヴィクトル・シュルシェールの働きかけで、すべてのフランス植民地の奴隷制を廃止します。マルティニークでは5月22日に奴隷たちが蜂起し、法令が届く前に自由を勝ち取りました。同じ春、すべてのフランス人男性が選挙権を得ましたが、女性はだれも得られませんでした。",
     },
   },
 };
