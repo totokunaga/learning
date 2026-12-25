@@ -1,1 +1,422 @@
-[]
+[
+  {
+    "id": "portrait-louis-xvi",
+    "src": "photos/portrait-louis-xvi.jpg",
+    "width": 960,
+    "height": 1334,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Joseph-Siffred Duplessis",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_XVI_painting_by_Joseph-Siffred_Duplessis_(d%C3%A9tail)_Versailles.jpg"
+  },
+  {
+    "id": "portrait-marie-antoinette",
+    "src": "photos/portrait-marie-antoinette.jpg",
+    "width": 960,
+    "height": 1166,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Élisabeth Louise Vigée Le Brun",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vig%C3%A9e-Lebrun_-_Marie-Antoinette_dit_%C2%AB_%C3%A0_la_Rose_%C2%BB_-_Google_Art_Project.jpg"
+  },
+  {
+    "id": "portrait-louis-xvii",
+    "src": "photos/portrait-louis-xvii.jpg",
+    "width": 960,
+    "height": 1178,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Alexander Kucharsky",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_Charles_of_France5.jpg"
+  },
+  {
+    "id": "portrait-turgot",
+    "src": "photos/portrait-turgot.jpg",
+    "width": 960,
+    "height": 1156,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Joseph Ducreux",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Ducreux_-_Portrait_of_Anne_Robert_Jacques_Turgot,_Controller-General_of_France.jpg"
+  },
+  {
+    "id": "portrait-necker",
+    "src": "photos/portrait-necker.jpg",
+    "width": 960,
+    "height": 1390,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Boillet graveur. Upload, stitch and restoration by Jebulon",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Necker,_Jacques,_par_Boillet,_BNF_Gallica.jpg"
+  },
+  {
+    "id": "portrait-calonne",
+    "src": "photos/portrait-calonne.jpg",
+    "width": 960,
+    "height": 1148,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Élisabeth Louise Vigée Le Brun",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Vig%C3%A9e-Lebrun,_Elisabeth-Louise_-_Charles-Alexandre_de_Calonne_(1734-1802)_-_Google_Art_Project.jpg"
+  },
+  {
+    "id": "portrait-brienne",
+    "src": "photos/portrait-brienne.jpg",
+    "width": 960,
+    "height": 1212,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Janinet, Jean-François (1752-1814). Graveur Cossard, Pierre (1720-1784). Peintre du modèle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Et.ne_Ch.es_de_Lomenie-de_Brienne,_-_Archev%C3%AAque_de_Toulouse,_-_Principal_Ministre_d%27%C3%89tat,_et_Chef_du_-_Conseil_Royal_des_Finances,_-_estampe_-_P._Cossard_pinx._;_(grav%C3%A9_par_Jean-Fran%C3%A7ois_Janinet)_-_btv1b10026961p.jpg"
+  },
+  {
+    "id": "portrait-sieyes",
+    "src": "photos/portrait-sieyes.jpg",
+    "width": 960,
+    "height": 1266,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jacques-Louis David",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emmanuel_Joseph_Siey%C3%A8s,_by_Jacques_Louis_David.jpg"
+  },
+  {
+    "id": "portrait-mirabeau",
+    "src": "photos/portrait-mirabeau.jpg",
+    "width": 960,
+    "height": 759,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Joseph Boze",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mirabeau_par_Joseph_Boze.jpg"
+  },
+  {
+    "id": "portrait-lafayette",
+    "src": "photos/portrait-lafayette.jpg",
+    "width": 960,
+    "height": 1172,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Baptiste Weyler",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_Fayette_by_Weyler.jpg"
+  },
+  {
+    "id": "portrait-bailly",
+    "src": "photos/portrait-bailly.png",
+    "width": 960,
+    "height": 1203,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Laurent Mosnier",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Sylvain_Bailly,_Maire_de_Paris.png"
+  },
+  {
+    "id": "portrait-olympe-de-gouges",
+    "src": "photos/portrait-olympe-de-gouges.png",
+    "width": 816,
+    "height": 1090,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Alexander Kucharsky",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Olympe_de_Gouges.png"
+  },
+  {
+    "id": "portrait-robespierre",
+    "src": "photos/portrait-robespierre.jpg",
+    "width": 960,
+    "height": 1187,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Unidentified painter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Robespierre.jpg"
+  },
+  {
+    "id": "portrait-danton",
+    "src": "photos/portrait-danton.jpg",
+    "width": 960,
+    "height": 1186,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "anonymous",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anonyme_-_Portrait_de_Georges_Danton_(1759-1794),_orateur_et_homme_politique_-_P712_-_mus%C3%A9e_Carnavalet.jpg"
+  },
+  {
+    "id": "portrait-marat",
+    "src": "photos/portrait-marat.jpg",
+    "width": 960,
+    "height": 1182,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Joseph Boze",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Paul_Marat_portre.jpg"
+  },
+  {
+    "id": "portrait-corday",
+    "src": "photos/portrait-corday.png",
+    "width": 960,
+    "height": 1187,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Jacques Hauer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charlotte_Corday.PNG"
+  },
+  {
+    "id": "portrait-saint-just",
+    "src": "photos/portrait-saint-just.jpg",
+    "width": 960,
+    "height": 1311,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre-Paul Prud'hon",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Saint-Just-French_anon-MBA_Lyon_1955-2-IMG_0450.jpg"
+  },
+  {
+    "id": "portrait-desmoulins",
+    "src": "photos/portrait-desmoulins.jpg",
+    "width": 960,
+    "height": 1179,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unidentified painter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camille_Desmoulins,_Mus%C3%A9e_Carnavalet.jpg"
+  },
+  {
+    "id": "portrait-hebert",
+    "src": "photos/portrait-hebert.jpg",
+    "width": 960,
+    "height": 1278,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Bovinet, Edme (Chaumont-sur-Loire, 1767 - Creil, entre 1832 et 1837), graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques_Ren%C3%A9_H%C3%A9bert._G.35262.jpg"
+  },
+  {
+    "id": "portrait-brissot",
+    "src": "photos/portrait-brissot.jpg",
+    "width": 960,
+    "height": 1171,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François Bonneville",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Bonneville_-_Portrait_de_Jacques-Pierre_Brissot_de_Warville_(1754-1793),_journaliste_et_conventionnel_-_P2608_-_Mus%C3%A9e_Carnavalet.jpg"
+  },
+  {
+    "id": "portrait-madame-roland",
+    "src": "photos/portrait-madame-roland.jpg",
+    "width": 960,
+    "height": 1428,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Anonymous",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madame_Roland_Conciergerie.jpg"
+  },
+  {
+    "id": "portrait-condorcet",
+    "src": "photos/portrait-condorcet.png",
+    "width": 960,
+    "height": 1186,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unidentified painter / Formerly attributed to Jean-Baptiste Greuze",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_de_Condorcet.PNG"
+  },
+  {
+    "id": "portrait-couthon",
+    "src": "photos/portrait-couthon.jpg",
+    "width": 960,
+    "height": 1150,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François Bonneville",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois_Bonneville_-_Portrait_pr%C3%A9sum%C3%A9_de_Georges_Couthon_(1755-1794),_conventionnel_-_P16_-_Mus%C3%A9e_Carnavalet.jpg"
+  },
+  {
+    "id": "portrait-carnot",
+    "src": "photos/portrait-carnot.jpg",
+    "width": 960,
+    "height": 1292,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Louis-Léopold Boilly",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lazare-Carnot-par-Boilly.jpg"
+  },
+  {
+    "id": "portrait-tallien",
+    "src": "photos/portrait-tallien.jpg",
+    "width": 960,
+    "height": 990,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Dumont, Louis-Paul-Pierre (Paris, en 1822 - après 1880), graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Talien._sic,_G.40052.jpg"
+  },
+  {
+    "id": "portrait-barras",
+    "src": "photos/portrait-barras.jpg",
+    "width": 960,
+    "height": 1298,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Baptiste Compagnie / After François Bonneville",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Compagnie_M_Paul_Barras.jpg"
+  },
+  {
+    "id": "portrait-babeuf",
+    "src": "photos/portrait-babeuf.jpg",
+    "width": 960,
+    "height": 1365,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François Bonneville",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fran%C3%A7ois-No%C3%ABl_Babeuf.jpg"
+  },
+  {
+    "id": "portrait-talleyrand",
+    "src": "photos/portrait-talleyrand.jpg",
+    "width": 960,
+    "height": 1187,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre-Paul Prud'hon",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Talleyrand_01.jpg"
+  },
+  {
+    "id": "portrait-fouche",
+    "src": "photos/portrait-fouche.jpg",
+    "width": 960,
+    "height": 1361,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François Bonneville",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Joseph_Fouch%C3%A9_par_Fran%C3%A7ois_Bonneville.jpg"
+  },
+  {
+    "id": "portrait-napoleon",
+    "src": "photos/portrait-napoleon.jpg",
+    "width": 960,
+    "height": 1178,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Antoine-Jean Gros",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antoine-Jean_Gros_-_Bonaparte_au_pont_d%27Arcole.jpg"
+  },
+  {
+    "id": "portrait-lucien-bonaparte",
+    "src": "photos/portrait-lucien-bonaparte.jpg",
+    "width": 960,
+    "height": 1227,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François-Xavier Fabre",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fabre_-_Lucien_Bonaparte.jpg"
+  },
+  {
+    "id": "portrait-josephine",
+    "src": "photos/portrait-josephine.jpg",
+    "width": 960,
+    "height": 1280,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Baron François Gérard (1770 - 1837) – Painter (French) Born in Rome. Died in Paris. Details on Google Art Project",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Baron_Fran%C3%A7ois_G%C3%A9rard_-_Jos%C3%A9phine_in_coronation_costume_-_Google_Art_Project_(cropped,_Josephine_detail).jpg"
+  },
+  {
+    "id": "portrait-cambaceres",
+    "src": "photos/portrait-cambaceres.jpg",
+    "width": 960,
+    "height": 1234,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Louis-Léopold Boilly",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cambac%C3%A9r%C3%A8s_par_Boilly.jpg"
+  },
+  {
+    "id": "portrait-pius-vii",
+    "src": "photos/portrait-pius-vii.jpg",
+    "width": 960,
+    "height": 1150,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jacques-Louis David",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_018.jpg"
+  },
+  {
+    "id": "portrait-toussaint-louverture",
+    "src": "photos/portrait-toussaint-louverture.jpg",
+    "width": 686,
+    "height": 836,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Alexandre-François-Louis, comte de Girardin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Toussaint_Louverture_-_Girardin.jpg"
+  },
+  {
+    "id": "portrait-dessalines",
+    "src": "photos/portrait-dessalines.jpg",
+    "width": 651,
+    "height": 786,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Louis Rigaud",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Jacques_Dessalines.jpg"
+  },
+  {
+    "id": "portrait-belley",
+    "src": "photos/portrait-belley.jpg",
+    "width": 960,
+    "height": 1367,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Anne-Louis Girodet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Girodet_le_cytoyen_Belley_1798.jpg"
+  },
+  {
+    "id": "portrait-gregoire",
+    "src": "photos/portrait-gregoire.jpg",
+    "width": 960,
+    "height": 1290,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre Joseph Célestin François",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Henri_Gregoire.jpg"
+  },
+  {
+    "id": "portrait-brunswick",
+    "src": "photos/portrait-brunswick.png",
+    "width": 960,
+    "height": 1225,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Inscription:signed: Annetti (fl. 1790/95)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Annetti_-_Charles_William_Ferdinand,_Duke_of_Brunswick.png"
+  },
+  {
+    "id": "portrait-dumouriez",
+    "src": "photos/portrait-dumouriez.jpg",
+    "width": 960,
+    "height": 1354,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Rijksmuseum",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portret_van_Charles_Fran%C3%A7ois_Dumouriez,_RP-P-1910-6634.jpg"
+  },
+  {
+    "id": "portrait-kellermann",
+    "src": "photos/portrait-kellermann.jpg",
+    "width": 960,
+    "height": 1487,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Constance Mayer",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Constance_Mayer-p041-F._Christophe_Kellerman,_duc_de_Valmy.jpg"
+  },
+  {
+    "id": "portrait-philippe-egalite",
+    "src": "photos/portrait-philippe-egalite.jpg",
+    "width": 960,
+    "height": 1288,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "After Joshua Reynolds",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_Philippe_d%27Orl%C3%A9ans_Reynolds_Chantilly_d%C3%A9tail.jpg"
+  }
+]
