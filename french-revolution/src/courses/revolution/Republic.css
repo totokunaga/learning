@@ -1,0 +1,99 @@
+/* The Republican calendar */
+.rep-box { container-type: inline-size; }
+.rep-cal { display: grid; gap: 16px; }
+@container (min-width: 640px) {
+  .rep-cal { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); align-items: center; }
+}
+.rep-cal .rep-wheel { width: 100%; max-width: 340px; margin-inline: auto; }
+.rep-month { stroke: var(--panel); stroke-width: 1.5; opacity: .55; transition: opacity .3s; }
+.rep-month.on { opacity: 1; }
+.rep-month.autumn { fill: var(--warn); }
+.rep-month.winter { fill: var(--electron); }
+.rep-month.spring { fill: var(--good); }
+.rep-month.summer { fill: var(--bad); }
+.rep-month.extra { fill: var(--muted); }
+.rep-season { font-size: 11px; font-weight: 700; }
+.rep-season.autumn { fill: var(--warn); }
+.rep-season.winter { fill: var(--electron); }
+.rep-season.spring { fill: var(--good); }
+.rep-season.summer { fill: var(--bad); }
+.rep-needle { stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; }
+.rep-needle-tip { fill: var(--text); stroke: var(--panel); stroke-width: 2; }
+.rep-hub { fill: var(--panel-2); stroke: var(--line); }
+.rep-day { fill: var(--text); font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rep-month-name { fill: var(--accent); font-size: 12px; font-weight: 700; }
+.rep-year { fill: var(--muted); font-size: 10px; }
+
+.rep-side { display: grid; gap: 12px; min-width: 0; }
+.rep-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rep-chip { padding: 5px 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: inherit; font-size: .82rem; cursor: pointer; transition: background .2s, border-color .2s; }
+.rep-chip:hover { border-color: var(--accent); }
+.rep-chip.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.rep-input { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); }
+.rep-input input { padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; color-scheme: dark; }
+[data-theme="light"] .rep-input input { color-scheme: light; }
+
+.rep-read { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); }
+.rep-old { font-size: .85rem; color: var(--muted); }
+.rep-new { font-size: 1.25rem; font-weight: 800; color: var(--accent); margin: 2px 0 4px; }
+.rep-read p { margin: 0; font-size: .92rem; line-height: 1.55; }
+:lang(ja) .rep-read p { line-height: 1.8; }
+
+.rep-decade { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 3px; }
+.rep-decade li { position: relative; display: grid; place-items: center; aspect-ratio: 1; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line); font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rep-decade li.rest { border-color: var(--good); color: var(--good); }
+.rep-decade li.on { color: var(--on-accent); font-weight: 800; }
+.rep-decade-n { position: relative; z-index: 1; }
+.rep-decade-dot { position: absolute; inset: 2px; border-radius: 4px; background: var(--accent); }
+.rep-decade-name { font-size: .85rem; color: var(--muted); }
+
+/* The four roll calls */
+.rc { container-type: inline-size; display: grid; gap: 14px; }
+.rc-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.rc-tab { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--panel-2); color: var(--text); font: inherit; font-size: .86rem; cursor: pointer; transition: background .2s, border-color .2s; }
+.rc-tab:hover { border-color: var(--accent); }
+.rc-tab.on { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.rc-tab-n { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: .7rem; font-variant-numeric: tabular-nums; }
+.rc-body { display: grid; gap: 14px; }
+@container (min-width: 720px) {
+  .rc-body { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+}
+.rc-hall { margin: 0; min-width: 0; }
+.rc-hall svg { display: block; width: 100%; height: auto; }
+.rc-hall figcaption { font-size: .78rem; color: var(--muted); text-align: center; }
+.rc-seat { transition: fill .45s; }
+.rc-seat.rc-against { fill: var(--bad); }
+.rc-seat.rc-against.light { fill: color-mix(in srgb, var(--bad) 45%, var(--panel)); }
+.rc-seat.rc-between { fill: var(--warn); }
+.rc-seat.rc-between.light { fill: color-mix(in srgb, var(--warn) 45%, var(--panel)); }
+.rc-seat.rc-for { fill: var(--electron); }
+.rc-seat.rc-for.light { fill: color-mix(in srgb, var(--electron) 45%, var(--panel)); }
+.rc-seat.rc-out { fill: var(--off); }
+.rc-line { stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 3; transition: all .45s; }
+.rc-line-label { fill: var(--text); font-size: 13px; font-weight: 700; paint-order: stroke; stroke: var(--panel); stroke-width: 3; }
+.rc-count { fill: var(--text); font-size: 34px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rc-count-of { fill: var(--muted); font-size: 12px; }
+
+.rc-side { display: grid; gap: 10px; min-width: 0; }
+.rc-when { font-size: .8rem; font-weight: 700; color: var(--warn); }
+.rc-side h3 { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+:lang(ja) .rc-side h3 { word-break: auto-phrase; }
+.rc-answers { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.rc-answers li { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px; border: 1px solid transparent; font-size: .9rem; line-height: 1.35; }
+.rc-answers li.carrying { border-color: var(--line); background: var(--panel-2); font-weight: 700; }
+.rc-key { width: 12px; height: 12px; border-radius: 50%; }
+.rc-key.rc-against { background: var(--bad); }
+.rc-key.rc-against.light { background: color-mix(in srgb, var(--bad) 45%, var(--panel)); }
+.rc-key.rc-between { background: var(--warn); }
+.rc-key.rc-between.light { background: color-mix(in srgb, var(--warn) 45%, var(--panel)); }
+.rc-key.rc-for { background: var(--electron); }
+.rc-key.rc-for.light { background: color-mix(in srgb, var(--electron) 45%, var(--panel)); }
+.rc-key.rc-out { background: var(--off); }
+.rc-n { font-variant-numeric: tabular-nums; }
+.rc-toggle { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; cursor: pointer; padding: 8px 10px; border-radius: 10px; border: 1px dashed var(--accent); }
+.rc-toggle input { margin-top: 3px; accent-color: var(--accent); }
+.rc-verdict { margin: 0; font-size: .93rem; line-height: 1.5; }
+.rc-verdict.pass { color: var(--text); }
+.rc-result { margin: 0; font-size: .9rem; line-height: 1.55; color: var(--muted); }
+:lang(ja) .rc-verdict, :lang(ja) .rc-result { line-height: 1.8; }
+.rc-source { margin: 0; font-size: .78rem; line-height: 1.5; color: var(--muted); }

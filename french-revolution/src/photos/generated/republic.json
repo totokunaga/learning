@@ -1,1 +1,122 @@
-[]
+[
+  {
+    "id": "tuileries-bertaux",
+    "src": "photos/tuileries-bertaux.jpg",
+    "width": 960,
+    "height": 632,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jacques Bertaux",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques_Bertaux_-_Prise_du_palais_des_Tuileries_-_1793.jpg"
+  },
+  {
+    "id": "valmy-vernet",
+    "src": "photos/valmy-vernet.jpg",
+    "width": 960,
+    "height": 586,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Horace Vernet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valmy_Battle_painting.jpg"
+  },
+  {
+    "id": "valmy-windmill",
+    "src": "photos/valmy-windmill.jpg",
+    "width": 960,
+    "height": 639,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Хрюша",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Valmy_Windmuehle_01_09.jpg"
+  },
+  {
+    "id": "marseillaise-pils",
+    "src": "photos/marseillaise-pils.jpg",
+    "width": 960,
+    "height": 779,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Isidore Pils",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pils_-_Rouget_de_Lisle_chantant_la_Marseillaise.jpg"
+  },
+  {
+    "id": "armoire-de-fer",
+    "src": "photos/armoire-de-fer.jpg",
+    "width": 960,
+    "height": 1226,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Marechal",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_squelette_de_Mirabeau_sortant_de_l%27armoire_de_fer_(cropped).jpg"
+  },
+  {
+    "id": "calendar-debucourt",
+    "src": "photos/calendar-debucourt.jpg",
+    "width": 960,
+    "height": 1084,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Debucourt, Philibert Louis (Paris, 13–02–1755 - Paris, 22–09–1832), dessinateur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calendrier_R%C3%A9publicain,_G.4140.jpg"
+  },
+  {
+    "id": "execution-louis-xvi",
+    "src": "photos/execution-louis-xvi.jpg",
+    "width": 960,
+    "height": 574,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Isidore Stanislas Helman / After Charles Monnet",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Execution_of_Louis_XVI.jpg"
+  },
+  {
+    "id": "death-of-marat",
+    "src": "photos/death-of-marat.jpg",
+    "width": 960,
+    "height": 1235,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jacques-Louis David",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Death_of_Marat_by_David.jpg"
+  },
+  {
+    "id": "supreme-being",
+    "src": "photos/supreme-being.jpg",
+    "width": 960,
+    "height": 583,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre-Antoine Demachy",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:F%C3%AAte_de_l%27Etre_supr%C3%AAme_2.jpg"
+  },
+  {
+    "id": "guillotine",
+    "src": "photos/guillotine.jpg",
+    "width": 960,
+    "height": 1280,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Christian Ries",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Guillotine_Luxembourg_01.jpg"
+  },
+  {
+    "id": "thermidor-arrest",
+    "src": "photos/thermidor-arrest.jpg",
+    "width": 960,
+    "height": 710,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Tassaert, Jean Joseph François (Paris, en 1765 - Paris, vers 1835), graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:La_nuit_du_9_au_10_Thermidor_an_II._Arrestation_de_Maximilien_Robespierre,_1794,_G.29643.jpg"
+  },
+  {
+    "id": "robespierre-signature",
+    "src": "photos/robespierre-signature.jpg",
+    "width": 960,
+    "height": 725,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Robespierre, Maximilien de (Arras, 06–05–1758 - Paris, 28–07–1794), auteur du texte",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Appel_%C3%A0_la_section_des_Piques_r%C3%A9dig%C3%A9_%C3%A0_l%E2%80%99h%C3%B4tel_de_ville_dans_la_nuit_du_9_thermidor_(27_juillet),_la_signature_de_Robesp,_AUT328(1).jpg"
+  }
+]

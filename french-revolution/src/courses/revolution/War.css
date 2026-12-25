@@ -1,0 +1,59 @@
+/* The invasion map */
+.war-box { container-type: inline-size; }
+.war-invasion { display: grid; gap: 14px; }
+.war-map, .war-side { min-width: 0; }
+@container (min-width: 760px) {
+  .war-invasion { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; }
+}
+.war-legend { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .8rem; }
+.war-key { display: inline-flex; align-items: center; gap: 6px; }
+.war-key i { flex: none; width: 11px; height: 11px; border-radius: 3px; }
+.war-key i { background: var(--electron); }
+.war-key.allies i { background: var(--bad); transform: rotate(45deg) scale(.85); }
+.war-key.kellermann i { border-radius: 50%; }
+
+.war-trail { fill: none; stroke: currentColor; stroke-linecap: round; opacity: .7; }
+.war-army { fill: currentColor; stroke: var(--geo-halo); }
+.war-army-name { fill: currentColor; stroke: var(--geo-halo); paint-order: stroke; stroke-linejoin: round; font-weight: 700; pointer-events: none; }
+.war-reach { fill: none; stroke: currentColor; opacity: .8; }
+.war-reach-text { fill: currentColor; stroke: var(--geo-halo); paint-order: stroke; stroke-linejoin: round; font-weight: 600; font-variant-numeric: tabular-nums; }
+.war-event { fill: currentColor; stroke: var(--geo-halo); }
+.war-event.past { opacity: .55; }
+.war-ring { fill: none; stroke: currentColor; pointer-events: none; }
+
+.war-side { display: grid; gap: 10px; }
+.war-controls { display: flex; align-items: center; gap: 10px; }
+.war-date { display: flex; flex-direction: column; min-width: 0; font-variant-numeric: tabular-nums; }
+.war-date strong { font-size: 1.05rem; }
+.war-dist { font-size: .8rem; color: var(--bad); }
+.war-slider { width: 100%; accent-color: var(--accent); }
+.war-card { display: grid; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); }
+.war-card-body { grid-area: 1 / 1; min-width: 0; }
+.war-ghost { visibility: hidden; }
+.war-when { font-size: .8rem; font-weight: 700; color: var(--warn); }
+.war-card h3 { margin: 4px 0 6px; font-size: 1.08rem; line-height: 1.3; }
+.war-card h4 { margin: 10px 0 2px; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--accent-2); }
+.war-card p { margin: 0; font-size: .93rem; line-height: 1.55; }
+:lang(ja) .war-card p { line-height: 1.8; }
+:lang(ja) .war-card h3 { word-break: auto-phrase; }
+
+/* Who wanted war */
+.war-hopes { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.war-hope { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); perspective: 600px; }
+.war-face { display: block; width: 76px; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: var(--panel); }
+.war-face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x) var(--y); transform: scale(var(--zoom)); transform-origin: var(--x) var(--y); }
+.war-hope-body { min-width: 0; }
+.war-hope-name { font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+.war-hope-ask { display: grid; gap: 8px; font-size: .88rem; color: var(--muted); }
+.war-hope-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.war-hope-buttons .btn { padding: 6px 14px; }
+.war-hope-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 700; font-size: .9rem; }
+.war-hope-verdict.war { color: var(--bad); }
+.war-hope-verdict.peace { color: var(--good); }
+.war-hope-mark { font-size: .72rem; font-weight: 600; padding: 1px 8px; border-radius: 99px; border: 1px solid currentColor; }
+.war-hope-mark.right { color: var(--good); }
+.war-hope-mark.wrong { color: var(--muted); }
+.war-hope p { margin: 6px 0 0; font-size: .88rem; line-height: 1.5; }
+:lang(ja) .war-hope p { line-height: 1.75; }
+.war-hope-outcome { overflow: hidden; padding-top: 6px; border-top: 1px dashed var(--line); }
+.war-score { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: auto; }

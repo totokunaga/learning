@@ -86,7 +86,7 @@ export const REPUBLICAN_MONTHS: readonly Bi[] = [
   { en: "complementary day", ja: "補充日" },
 ];
 
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV"];
+export const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV"];
 
 /** "9 Thermidor Year II" or "共和暦2年テルミドール9日". */
 export function formatRepublican(r: RepublicanDate, lang: Lang): string {

@@ -196,12 +196,12 @@ export const lessons = [
           ja: "1792年9月の初め、パリの群衆は1000人をこえる囚人を殺しました。この九月虐殺を引き起こした恐れは何でしたか？また、理由を説明することは、殺害を許すことになるでしょうか？",
         },
         short: {
-          en: "As Prussian troops took Longwy and closed in on Verdun, Parisians feared that the prisoners would break out and join the enemy once volunteers left for the front. Explaining that fear helps us understand the killings, but it does not make killing unarmed prisoners right.",
+          en: "As Prussian troops took Longwy and besieged Verdun, Parisians feared that the prisoners would break out and join the enemy once volunteers left for the front. Explaining that fear helps us understand the killings, but it does not make killing unarmed prisoners right.",
           ja: "プロイセン軍がロンウィを落としてヴェルダンにせまるなか、パリの人々は、義勇兵が前線へ出発したあとに囚人が脱獄して敵に加わるのではないかと恐れました。この恐れを説明すれば殺害を理解する助けにはなりますが、武器を持たない囚人を殺すことが正しくなるわけではありません。",
         },
         answer: {
-          en: "The Brunswick Manifesto, published in Paris in early August, threatened the city with destruction if the royal family was harmed. After the attack on the Tuileries on 10 August, the prisons filled with priests and suspected royalists. Verdun fell on 2 September, the day the killings began.\n\nBetween 2 and 6 September, makeshift courts in the prisons judged prisoners in minutes, and somewhere between 1,100 and 1,400 people were killed, most of them ordinary criminals. A historian's job is to explain why people acted, and that is different from excusing them. Explaining the massacres also shows why later leaders wanted the state, not crowds, to control punishment.",
-          ja: "8月初めにパリで公表されたブラウンシュヴァイク宣言は、国王一家に危害が加えられればパリを破壊すると脅していました。8月10日のテュイルリー宮殿襲撃のあと、牢獄は司祭や王党派と疑われた人々でいっぱいになりました。ヴェルダンが落ちたのは9月2日、殺害が始まった日です。\n\n9月2日から6日まで、牢獄の中の急ごしらえの法廷が数分で囚人を裁き、1100人から1400人ほどが殺されました。そのほとんどはふつうの犯罪者でした。歴史家の仕事は人々がなぜそう行動したかを説明することで、それは許すこととは別のことです。九月虐殺を説明すると、のちの指導者たちが、罰を群衆ではなく国家の手におさめようとした理由も見えてきます。",
+          en: "The Brunswick Manifesto, published in Paris in early August, threatened the city with destruction if the royal family was harmed. After the attack on the Tuileries on 10 August, the prisons filled with priests and suspected royalists. The killings began on 2 September, when news reached Paris that Verdun, the last fortress on the road to the city, was under siege. Verdun surrendered that same day.\n\nBetween 2 and 6 September, makeshift courts in the prisons judged prisoners in minutes, and somewhere between 1,100 and 1,400 people were killed, most of them ordinary criminals. A historian's job is to explain why people acted, and that is different from excusing them. Explaining the massacres also shows why later leaders wanted the state, not crowds, to control punishment.",
+          ja: "8月初めにパリで公表されたブラウンシュヴァイク宣言は、国王一家に危害が加えられればパリを破壊すると脅していました。8月10日のテュイルリー宮殿襲撃のあと、牢獄は司祭や王党派と疑われた人々でいっぱいになりました。殺害が始まったのは9月2日、パリへの道にある最後の要塞ヴェルダンが包囲されたという知らせが届いた日です。ヴェルダンはその日のうちに降伏しました。\n\n9月2日から6日まで、牢獄の中の急ごしらえの法廷が数分で囚人を裁き、1100人から1400人ほどが殺されました。そのほとんどはふつうの犯罪者でした。歴史家の仕事は人々がなぜそう行動したかを説明することで、それは許すこととは別のことです。九月虐殺を説明すると、のちの指導者たちが、罰を群衆ではなく国家の手におさめようとした理由も見えてきます。",
         },
       },
     ],
@@ -224,8 +224,8 @@ export const lessons = [
           ja: "どの議員がどう投票したかがわかるので、だれが死刑を選び、だれが拘禁を選んだか、そして死刑の多数がどれほどわずかだったかを地図のように示せます。けれども、信念も党派への忠誠も傍聴席の群衆への恐れも名簿の上では同じ1票になるので、なぜそう投票したかはわかりません。",
         },
         answer: {
-          en: "The voting ran from 16 to 17 January 1793 and took more than a day. Of 721 deputies who voted, 361 chose death with no conditions, a bare majority. A last vote on a reprieve failed on 19 January, and Louis XVI was guillotined on 21 January.\n\nHistorians have compared the votes with each deputy's region, profession, and later career. They find patterns, such as Paris deputies voting for death, but a pattern is not a motive. Speeches and letters help, but men wrote them knowing they could be used against them.",
-          ja: "投票は1793年1月16日から17日まで、1日以上続きました。投票した721人のうち、条件をつけずに死刑を選んだのは361人で、ぎりぎりの過半数でした。1月19日には刑の執行猶予をめぐる最後の投票が否決され、ルイ16世は1月21日にギロチンで処刑されました。\n\n歴史家は、票を議員の出身地や職業、その後の経歴とくらべてきました。たとえばパリ選出の議員は死刑に投票したといった傾向は見つかりますが、傾向は動機ではありません。演説や手紙も手がかりになりますが、書いた人は、それがいつか自分に不利に使われうると知っていました。",
+          en: "The voting ran from 16 to 17 January 1793 and took more than a day. Of 721 deputies who voted, 361 chose death with no conditions, exactly the majority needed. The Convention announced 387 for death against 334, because it also counted 26 deputies who asked for a debate on delaying the sentence. A last roll call on a reprieve ran through the night of 19–20 January and failed, and Louis XVI was guillotined on 21 January.\n\nHistorians have compared the votes with each deputy's region, profession, and later career. They find patterns, such as Paris deputies voting for death, but a pattern is not a motive. Speeches and letters help, but men wrote them knowing they could be used against them.",
+          ja: "投票は1793年1月16日から17日まで、1日以上続きました。投票した721人のうち、条件をつけずに死刑を選んだのは361人で、過半数にちょうど届く数でした。国民公会は、執行を遅らせるかどうかの議論を求めた26人も数に入れて、死刑387票、反対334票と発表しました。1月19日の夜から20日にかけて行われた執行猶予をめぐる最後の点呼投票も否決され、ルイ16世は1月21日にギロチンで処刑されました。\n\n歴史家は、票を議員の出身地や職業、その後の経歴とくらべてきました。たとえばパリ選出の議員は死刑に投票したといった傾向は見つかりますが、傾向は動機ではありません。演説や手紙も手がかりになりますが、書いた人は、それがいつか自分に不利に使われうると知っていました。",
         },
       },
       {
@@ -263,8 +263,8 @@ export const lessons = [
           ja: "どちらの見方にも強い根拠があり、今では両方を組み合わせる歴史家が多くなっています。戦争と侵略と反乱が非常事態を生みましたが、共和国には隠れた敵がたくさんいるという考えが、どれほど厳しく対応するかを左右しました。",
         },
         answer: {
-          en: "The older view, often called the thesis of circumstances, points to the map. In 1935 Donald Greer counted about 17,000 official death sentences and found that most came from the regions of civil war, the Vendée in the west and the area around Lyon and Toulon in the southeast. Departments far from the fighting saw few or none.\n\nFrom the 1970s, François Furet and others argued that the language of the Revolution itself, with its single will of the people and its search for traitors, pushed toward terror. The Great Terror in Paris in June and July 1794 came after the armies had started winning, which is hard to explain by circumstances alone.",
-          ja: "古くからの見方は「状況説」とよばれ、地図に注目します。1935年、ドナルド・グリアは約1万7000件の正式な死刑判決を数え、その大部分が内戦の地域、つまり西部のヴァンデと、南東部のリヨンやトゥーロンのあたりで出されたことを示しました。戦いから遠い県では、死刑はほとんど、あるいはまったくありませんでした。\n\n1970年代からは、フランソワ・フュレたちが、人民の意志はただ1つだとして裏切り者を探しつづける革命の言葉そのものが、恐怖政治へ向かわせたと論じました。1794年6月と7月のパリでの「大恐怖政治」は、軍が勝ちはじめたあとに起きていて、状況だけでは説明しにくいのです。",
+          en: "The older view, often called the thesis of circumstances, points to the map. In 1935 Donald Greer counted about 17,000 official death sentences and found that most came from the regions of civil war, the Vendée in the west and the area around Lyon and Toulon in the southeast. Regions far from the fighting saw very few.\n\nFrom the 1970s, François Furet and others argued that the language of the Revolution itself, with its single will of the people and its search for traitors, pushed toward terror. The Great Terror in Paris in June and July 1794 came after the armies had started winning, which is hard to explain by circumstances alone.",
+          ja: "古くからの見方は「状況説」とよばれ、地図に注目します。1935年、ドナルド・グリアは約1万7000件の正式な死刑判決を数え、その大部分が内戦の地域、つまり西部のヴァンデと、南東部のリヨンやトゥーロンのあたりで出されたことを示しました。戦いから遠い地域では、死刑はごくわずかでした。\n\n1970年代からは、フランソワ・フュレたちが、人民の意志はただ1つだとして裏切り者を探しつづける革命の言葉そのものが、恐怖政治へ向かわせたと論じました。1794年6月と7月のパリでの「大恐怖政治」は、軍が勝ちはじめたあとに起きていて、状況だけでは説明しにくいのです。",
         },
       },
       {
