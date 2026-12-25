@@ -67,7 +67,7 @@ function Armies({ day }: { day: number }) {
       {ev >= 0 && (
         <Tinted tone="warn">
           {!reduce && (
-            <Pulse key={`ring-${CAMPAIGN_EVENTS[ev]!.id}`} className="war-ring" at={project(CAMPAIGN_EVENTS[ev]!.at)} from={5 * px} to={20 * px} width={2 * px} period={1.4} peak={0.9} />
+            <Pulse key={`ring-${CAMPAIGN_EVENTS[ev]!.id}`} className="war-ring" at={project(CAMPAIGN_EVENTS[ev]!.at)} from={5 * px} to={20 * px} width={2 * px} peak={0.9} />
           )}
           <circle className="war-event now" cx={project(CAMPAIGN_EVENTS[ev]!.at)[0]} cy={project(CAMPAIGN_EVENTS[ev]!.at)[1]} r={5 * px} strokeWidth={1.5 * px} />
         </Tinted>

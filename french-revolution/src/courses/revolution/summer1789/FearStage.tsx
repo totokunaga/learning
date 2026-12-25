@@ -206,7 +206,7 @@ function FearMarks({ pick, spared }: { pick: StartId; spared: boolean }) {
       </Tinted>
 
       <Tinted tone="warn">
-        <Pulse key={`ring-${pick}`} className="s89-ring" at={project(s.origin.at)} from={4 * px} to={26 * px} width={2 * px} period={1.6} peak={0.9} />
+        <Pulse key={`ring-${pick}`} className="s89-ring" at={project(s.origin.at)} from={4 * px} to={26 * px} width={2 * px} peak={0.9} />
         <circle className="s89-origin now" cx={project(s.origin.at)[0]} cy={project(s.origin.at)[1]} r={6 * px} strokeWidth={1.5 * px} />
       </Tinted>
       <Label at={s.origin.at} text={PLACE[s.origin.id]!} size={12} weight={700} anchor="start" dx={9} dy={-6} />

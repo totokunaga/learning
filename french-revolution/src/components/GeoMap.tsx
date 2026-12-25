@@ -172,7 +172,7 @@ export function Tinted({ tone = "accent", children, className = "" }: { tone?: T
  * Each ring fades in as it leaves the point instead of appearing at full strength, and a second ring runs half a
  * period behind the first, so the loop never visibly restarts. Under reduced motion it draws one still ring.
  */
-export function Pulse({ at: [x, y], from, to, width, period = 1.6, delay = 0, peak = 0.8, className }: {
+export function Pulse({ at: [x, y], from, to, width, period = 2.8, delay = 0, peak = 0.8, className }: {
   at: readonly [number, number];
   from: number;
   to: number;

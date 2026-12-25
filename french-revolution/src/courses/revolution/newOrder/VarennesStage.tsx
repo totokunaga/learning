@@ -308,7 +308,7 @@ function Route({ c, now, labels, escort }: { c: Crop; now: Minutes; labels: type
       )}
       <g className={stopped ? "neword-berline stopped" : "neword-berline"}>
         {!stopped && (
-          <Pulse className="neword-berline-ring" at={[bx, by]} from={5 * px} to={16 * px} width={1.6 * px} period={1.4} peak={0.8} />
+          <Pulse className="neword-berline-ring" at={[bx, by]} from={5 * px} to={16 * px} width={1.6 * px} peak={0.8} />
         )}
         <circle cx={bx} cy={by} r={6 * px} strokeWidth={1.6 * px} />
         {stopped && <path d={`M${bx - 3.5 * px} ${by - 3.5 * px}l${7 * px} ${7 * px}M${bx + 3.5 * px} ${by - 3.5 * px}l${-7 * px} ${7 * px}`} strokeWidth={1.8 * px} className="neword-cross" />}

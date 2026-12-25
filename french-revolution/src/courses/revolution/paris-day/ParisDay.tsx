@@ -80,7 +80,7 @@ function Marks({ hours, index, landmarks }: { hours: readonly Hour[]; index: num
       })}
       <Tinted tone="accent">
         {!reduce && (
-          <Pulse key={`ring-${now.id}`} className="pday-ring" at={[x, y]} from={5 * px} to={22 * px} width={2 * px} period={1.5} peak={0.9} />
+          <Pulse key={`ring-${now.id}`} className="pday-ring" at={[x, y]} from={5 * px} to={22 * px} width={2 * px} peak={0.9} />
         )}
         <circle className="pday-now" cx={x} cy={y} r={6 * px} strokeWidth={2 * px} />
       </Tinted>
