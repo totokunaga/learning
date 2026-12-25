@@ -670,6 +670,16 @@
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boissy_d%27Anglas_D%C3%A9put%C3%A9_du_D%C3%A9pt_de_l%27Ard%C3%A8che_%C3%A0_la_Con_Natle_du_Conseil_des_Cinq-Cents,_G.42115.jpg"
   },
   {
+    "id": "portrait-enghien",
+    "src": "photos/portrait-enghien.jpg",
+    "width": 630,
+    "height": 758,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Nanine Vallain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Duc_d%27Enghien_-_Nanine_Vallain_-_Mus%C3%A9e_Cond%C3%A9.jpeg"
+  },
+  {
     "id": "portrait-rabaut-saint-etienne",
     "src": "photos/portrait-rabaut-saint-etienne.jpg",
     "width": 960,
