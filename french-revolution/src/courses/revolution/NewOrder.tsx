@@ -86,7 +86,7 @@ export default function NewOrderLesson() {
       <p>
         <T
           en={<>The family came back to Paris on 25 June through crowds that kept their hats on in silence, refusing the king the usual salute. The Assembly suspended the king's powers but said he had been kidnapped, because its constitution needed a king. Some writers and political clubs in Paris, societies where citizens met to debate, now openly called for a <strong>republic</strong>, a state with no king, run by representatives the people elect. On 17 July 1791 about 6,000 people signed a petition on the Champ de Mars asking the Assembly not to restore him. That morning a crowd had killed two men found hiding under the altar of the nation, the platform at the center of the field. <Who id="bailly">Bailly</Who> used that killing to declare martial law, which let the Guard break up a crowd by force, and the National Guard under <Who id="lafayette">Lafayette</Who> fired. Accounts of the dead run from about a dozen to about 50, and <Who id="marat">Marat</Who> claimed up to 400.</>}
-          ja={<>一家は6月25日にパリへ戻りました。沿道の群衆は、国王に対するふつうの礼である脱帽をせず、黙ったままでした。議会は国王の権限を一時停止しましたが、自分たちの憲法には国王が必要だったので、国王は誘拐されたのだと言いました。パリでは、文筆家や、市民が集まって政治を論じる政治クラブの一部がおおっぴらに<strong>共和政</strong>を求めるようになりました。共和政とは、国王を置かず、国民が選んだ代表が国を治めるしくみです。1791年7月17日、シャン・ド・マルスで約6000人が、国王を元の地位に戻さないよう議会に求める請願に署名しました。その朝、広場の中央にある壇、祖国の祭壇の下に隠れていた2人の男が、群衆に殺されていました。<Who id="bailly">バイイ</Who>はこの殺害を理由に戒厳令を出し、国民衛兵が力ずくで群衆を解散させられるようにしました。そして<Who id="lafayette">ラファイエット</Who>のひきいる国民衛兵が発砲しました。死者の数は記録によって十数人から約50人まで幅があり、<Who id="marat">マラ</Who>は400人にのぼったと主張しました。</>}
+          ja={<>一家は6月25日にパリへ戻りました。沿道の群衆は、国王に対するふつうの礼である脱帽をせず、黙ったままでした。議会は国王の権限を一時停止しましたが、自分たちの憲法には国王が必要だったので、国王は誘拐されたのだと言いました。パリでは、文筆家や、市民が集まって政治を論じる政治クラブの一部がおおっぴらに<strong>共和政</strong>を求めるようになりました。共和政とは、国王を置かず、国民が選んだ代表が国を治めるしくみです。1791年7月17日、シャン・ド・マルスで約6000人が、国王を元の地位に戻さないよう議会に求める請願に署名しました。その朝、広場の中央にある「祖国の祭壇」という壇の下に隠れていた2人の男が、群衆に殺されていました。<Who id="bailly">バイイ</Who>はこの殺害を理由に戒厳令を出し、国民衛兵が力ずくで群衆を解散させられるようにしました。そして<Who id="lafayette">ラファイエット</Who>のひきいる国民衛兵が発砲しました。死者の数は記録によって十数人から約50人まで幅があり、<Who id="marat">マラ</Who>は400人にのぼったと主張しました。</>}
         />
       </p>
       <Callout kind="idea">
@@ -117,7 +117,7 @@ export default function NewOrderLesson() {
       <p>
         <T
           en="The Legislative Assembly first met on 1 October 1791. None of its deputies had sat in the first Assembly, because in May 1791 the old deputies had voted that none of them could stand again. These new men now had to make the constitution work with a king who had tried to escape it."
-          ja="立法議会は1791年10月1日に初めて開かれました。1791年5月、前の議員たちが、自分たちはだれも立候補できないと決めていたので、議員のなかに最初の議会にいた人はひとりもいませんでした。この新しい議員たちが、逃げようとした国王とともに、憲法を動かしていかなければならなくなったのです。"
+          ja="立法議会は1791年10月1日に初めて開かれました。1791年5月、最初の議会の議員たちが、自分たちはだれも次の議会に立候補できないと決めていたので、議員のなかに最初の議会にいた人はひとりもいませんでした。この新しい議員たちが、逃げようとした国王とともに、憲法を動かしていかなければならなくなったのです。"
         />
       </p>
     </MotionConfig>

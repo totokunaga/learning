@@ -161,8 +161,8 @@ export const lessons = [
           ja: "ルイ16世が革命を受け入れていないことがはっきりし、国王の忠誠を前提にした憲法が作り話のように見えはじめました。パリでは初めて、群衆がおおっぴらに共和政を求めました。",
         },
         answer: {
-          en: "The family left the Tuileries on the night of 20 June 1791, heading for loyal troops near the eastern border. A postmaster, Drouet, recognized the king at Sainte-Menehould, and the family was stopped at Varennes. Louis had left behind a declaration that condemned much of the Revolution's work.\n\nThe Assembly claimed the king had been kidnapped, because it needed him for the new constitution. On 17 July, the National Guard under Lafayette fired on a crowd at the Champ de Mars that was signing a petition against the king, and dozens were killed. The split between constitutional monarchists and republicans never closed.",
-          ja: "一家は1791年6月20日の夜にテュイルリー宮殿を出て、東の国境近くにいる王に忠実な軍のもとへ向かいました。サント＝ムヌーで宿駅長のドルーエが国王に気づき、一家はヴァレンヌで止められました。ルイは、革命のしたことの多くを非難する宣言を残していました。\n\n議会は、新しい憲法に国王が必要だったので、国王は誘拐されたのだと言い張りました。7月17日、ラファイエットのひきいる国民衛兵が、シャン・ド・マルスで国王に反対する請願に署名していた群衆に発砲し、数十人が死にました。立憲君主派と共和派の分裂は、二度とうまりませんでした。",
+          en: "The family left the Tuileries on the night of 20 June 1791, heading for loyal troops near the eastern border. A postmaster, Drouet, recognized the king at Sainte-Menehould, and the family was stopped at Varennes. Louis had left behind a declaration that condemned much of the Revolution's work.\n\nThe Assembly claimed the king had been kidnapped, because it needed him for the new constitution. On 17 July, the National Guard under Lafayette fired on a crowd at the Champ de Mars that was signing a petition against the king, and between about a dozen and 50 people were killed. The split between constitutional monarchists and republicans never closed.",
+          ja: "一家は1791年6月20日の夜にテュイルリー宮殿を出て、東の国境近くにいる王に忠実な軍のもとへ向かいました。サント＝ムヌーで宿駅長のドルーエが国王に気づき、一家はヴァレンヌで止められました。ルイは、革命のしたことの多くを非難する宣言を残していました。\n\n議会は、新しい憲法に国王が必要だったので、国王は誘拐されたのだと言い張りました。7月17日、ラファイエットのひきいる国民衛兵が、シャン・ド・マルスで国王に反対する請願に署名していた群衆に発砲し、十数人から約50人が死にました。立憲君主派と共和派の分裂は、二度とうまりませんでした。",
         },
       },
     ],
