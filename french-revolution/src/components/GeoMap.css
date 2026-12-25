@@ -1,0 +1,55 @@
+.geo {
+  margin: 0;
+  --geo-sea: color-mix(in srgb, var(--electron) 11%, var(--bg));
+  --geo-land: color-mix(in srgb, var(--warn) 6%, var(--line));
+  --geo-water: color-mix(in srgb, var(--electron) 45%, var(--geo-sea));
+  --geo-ink: color-mix(in srgb, var(--muted) 55%, transparent);
+  --geo-halo: var(--geo-land);
+}
+[data-theme="light"] .geo {
+  --geo-sea: color-mix(in srgb, var(--electron) 15%, var(--bg));
+  --geo-land: color-mix(in srgb, var(--warn) 7%, var(--panel));
+  --geo-water: color-mix(in srgb, var(--electron) 50%, var(--geo-sea));
+}
+.geo svg { display: block; width: min(100%, calc(72vh * var(--geo-aspect))); height: auto; margin-inline: auto; border-radius: 10px; overflow: hidden; }
+
+.geo-sea { fill: var(--geo-sea); }
+.geo-body { opacity: 0; transition: opacity .25s; }
+.geo-body.ready { opacity: 1; }
+.geo-land { fill: var(--geo-land); stroke: var(--geo-ink); stroke-width: .6px; vector-effect: non-scaling-stroke; }
+.geo-lake, .geo-water { fill: var(--geo-sea); fill-rule: evenodd; stroke: var(--geo-ink); stroke-width: .5px; vector-effect: non-scaling-stroke; }
+.geo-water { fill: color-mix(in srgb, var(--electron) 30%, var(--geo-sea)); stroke: none; }
+.geo-river { fill: none; stroke: var(--geo-water); stroke-width: 1.2px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.geo-border { fill: none; stroke: color-mix(in srgb, var(--muted) 80%, transparent); stroke-width: 1.2px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.geo-department { fill: none; stroke: color-mix(in srgb, var(--muted) 38%, transparent); stroke-width: .6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.geo-kingdom { fill: color-mix(in srgb, var(--accent-2) 17%, var(--geo-land)); fill-rule: evenodd; }
+.geo-kingdom-edge { fill: none; fill-rule: evenodd; stroke: var(--accent-2); stroke-width: 1.6px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.geo-excluded { fill-rule: evenodd; stroke: color-mix(in srgb, var(--muted) 70%, transparent); stroke-width: .8px; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+.geo-hatch-bg { fill: var(--geo-land); }
+.geo-hatch-line { stroke: color-mix(in srgb, var(--muted) 45%, var(--geo-land)); }
+.geo-wall { fill: none; stroke: var(--warn); stroke-width: 2px; stroke-dasharray: 7 4; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.geo-river-name { fill: var(--geo-water); font-style: italic; stroke: var(--geo-halo); paint-order: stroke; stroke-linejoin: round; pointer-events: none; }
+:lang(ja) .geo-river-name { font-style: normal; }
+
+.geo-tone-text { color: var(--text); }
+.geo-tone-muted { color: var(--muted); }
+.geo-tone-accent { color: var(--accent); }
+.geo-tone-accent-2 { color: var(--accent-2); }
+.geo-tone-warn { color: var(--warn); }
+.geo-tone-bad { color: var(--bad); }
+.geo-tone-good { color: var(--good); }
+.geo-tone-electron { color: var(--electron); }
+
+.geo-label { fill: currentColor; stroke: var(--geo-halo); paint-order: stroke; stroke-linejoin: round; font-weight: 600; pointer-events: none; }
+.geo-pin { fill: currentColor; stroke: var(--geo-halo); }
+.geo-arrow { fill: none; stroke: currentColor; stroke-linecap: round; }
+.geo-arrow-head { fill: currentColor; }
+.geo-area { fill: currentColor; fill-opacity: .22; stroke: currentColor; stroke-linejoin: round; }
+
+.geo-caption { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: .78rem; color: var(--muted); line-height: 1.45; }
+.geo-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text); }
+.geo-key { display: inline-flex; align-items: center; gap: 6px; }
+.geo-swatch { flex: none; display: inline-block; width: 18px; height: 11px; border-radius: 2px; }
+.geo-swatch-kingdom { background: color-mix(in srgb, var(--accent-2) 17%, var(--geo-land)); border: 1.5px solid var(--accent-2); }
+.geo-swatch-excluded { background: repeating-linear-gradient(45deg, var(--geo-land) 0 3px, color-mix(in srgb, var(--muted) 45%, var(--geo-land)) 3px 5px); border: 1px dashed var(--muted); }
+.geo-swatch-wall { height: 0; border-top: 2px dashed var(--warn); border-radius: 0; }

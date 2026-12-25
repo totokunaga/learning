@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "photos": "for g in people early republic after; do bun scripts/photos.ts fetch $g || exit 1; done",
     "lint:i18n": "bun scripts/i18n-lint.ts",
-    "shots": "bun scripts/shots.ts"
+    "shots": "bun scripts/shots.ts",
+    "geo": "bun scripts/geo.ts"
   },
   "dependencies": {
     "motion": "^12.0.0",
@@ -25,6 +26,7 @@
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^5.0.0",
     "playwright-core": "^1.66.1",
+    "polygon-clipping": "^0.15.7",
     "typescript": "~5.9.0",
     "vite": "^7.0.0",
     "vitest": "^3.2.0"

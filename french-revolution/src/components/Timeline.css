@@ -1,0 +1,25 @@
+.tl { display: grid; gap: 4px; user-select: none; -webkit-user-select: none; }
+.tl-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.tl-btn { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-size: .72rem; line-height: 1; transition: border-color .2s, transform .1s; }
+.tl-btn:hover:not(:disabled) { border-color: var(--accent); }
+.tl-btn:active:not(:disabled) { transform: scale(.94); }
+.tl-btn:disabled { opacity: .35; cursor: default; }
+.tl-btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.tl-play { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.tl-date { margin-left: 4px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-count { margin-left: auto; color: var(--muted); font-size: .78rem; white-space: nowrap; }
+
+.tl-track { position: relative; margin: 6px 10px 0; cursor: pointer; touch-action: none; outline: none; }
+.tl-track:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 5px; border-radius: 6px; }
+.tl-line, .tl-done { position: absolute; top: 11px; height: 2px; border-radius: 2px; }
+.tl-line { left: -10px; right: -10px; background: var(--line); }
+.tl-done { left: 0; background: var(--accent); transition: width .35s ease; }
+.tl-dot { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--panel); border: 2px solid var(--muted); transition: background .25s, border-color .25s, opacity .25s; }
+.tl-dot.past { background: var(--accent); border-color: var(--accent); opacity: .5; }
+.tl-dot.now { background: var(--accent); border-color: var(--accent); }
+.tl-thumb { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2px solid var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); pointer-events: none; transition: left .35s cubic-bezier(.3, .7, .4, 1), top .35s; }
+
+.tl-ticks { position: relative; height: 1.4em; margin: 0 10px; font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.tl-ticks span.start { transform: none; }
+.tl-ticks span.end { transform: translateX(-100%); }
