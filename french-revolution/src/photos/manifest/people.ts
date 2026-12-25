@@ -506,4 +506,10 @@ export const photos = [
       ja: "ジョシュア・レノルズが1779年に描いた肖像画の複製の一部です。軽騎兵の軍服を着た公爵の姿です。",
     },
   },
+  {
+    id: "portrait-sonthonax",
+    file: "File:Sonthonax.jpg",
+    alt: { en: "Sonthonax with long hair, in a dark coat and a red sash, holding a document", ja: "長髪で暗い色の上着に赤い帯を締め、書類を持つソントナ" },
+    caption: { en: "A portrait by an unknown painter, late 18th century.", ja: "作者不明の18世紀後半の肖像画です。" },
+  },
 ] as const satisfies readonly PhotoSpec[];

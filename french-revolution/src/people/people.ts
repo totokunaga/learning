@@ -295,6 +295,14 @@ const people = {
     role: { en: "General who declared Haiti independent in 1804", ja: "1804年にハイチの独立を宣言した将軍" },
     photo: "portrait-dessalines",
   },
+  sonthonax: {
+    name: { en: "Léger-Félicité Sonthonax", ja: "レジェ＝フェリシテ・ソントナ" },
+    born: 1763,
+    died: 1813,
+    role: { en: "Commissioner who freed the slaves of northern Saint-Domingue in 1793", ja: "1793年にサン＝ドマング北部の奴隷を解放した弁務官" },
+    photo: "portrait-sonthonax",
+    face: { x: 55, y: 20, zoom: 1.4 },
+  },
   belley: {
     name: { en: "Jean-Baptiste Belley", ja: "ジャン＝バティスト・ベレー" },
     born: 1746,

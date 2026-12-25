@@ -418,5 +418,15 @@
     "licenseUrl": null,
     "author": "After Joshua Reynolds",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis_Philippe_d%27Orl%C3%A9ans_Reynolds_Chantilly_d%C3%A9tail.jpg"
+  },
+  {
+    "id": "portrait-sonthonax",
+    "src": "photos/portrait-sonthonax.jpg",
+    "width": 789,
+    "height": 1024,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unidentified painter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonthonax.jpg"
   }
 ]

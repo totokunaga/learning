@@ -36,7 +36,7 @@ export default function RightsLesson() {
           }
         />
       </p>
-      <Cast ids={["gregoire", "olympe-de-gouges", "condorcet", "belley", "toussaint-louverture", "dessalines", "napoleon"]} />
+      <Cast ids={["gregoire", "olympe-de-gouges", "condorcet", "sonthonax", "belley", "toussaint-louverture", "dessalines", "napoleon"]} />
 
       <h2>
         <T en="Citizens of another faith" ja="ちがう信仰を持つ市民" />

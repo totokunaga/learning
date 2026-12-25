@@ -101,6 +101,7 @@ export const photos = [
   {
     id: "supreme-being",
     file: "File:Fête de l'Etre suprême 2.jpg",
+    author: "Pierre-Antoine Demachy",
     alt: {
       en: "A painting of a vast crowd on the Champ de Mars around an artificial mountain topped by a tree and a column",
       ja: "シャン・ド・マルスの広場で、木と柱を頂に置いた人工の山をとりかこむ大群衆の絵",

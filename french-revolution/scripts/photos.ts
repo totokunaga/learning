@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PhotoMeta, PhotoSpec } from "../src/photos/types";
 
@@ -50,7 +50,9 @@ async function download(url: string): Promise<Response> {
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(url, { headers: { "User-Agent": UA } });
     if (res.status !== 429 || attempt >= 5) return res;
-    await Bun.sleep(3000 * attempt);
+    const wait = Number(res.headers.get("retry-after")) || 3 * attempt;
+    console.log(`429  waiting ${wait}s before retrying ${url}`);
+    await Bun.sleep(Math.min(wait, 900) * 1000);
   }
 }
 
@@ -75,12 +77,16 @@ async function infos(files: readonly string[]): Promise<Map<string, Info>> {
   return out;
 }
 
-function licenseOf(info: Info) {
+/** Commons sometimes gives a bare URL as the artist, which is no credit at all. */
+const isUrl = (s: string) => /^https?:\/\//.test(s);
+
+function licenseOf(info: Info, spec: PhotoSpec) {
   const m = info.imageinfo![0]!.extmetadata;
+  const named = [m.Artist?.value, m.Credit?.value].map((v) => stripHtml(v ?? "")).find((v) => v && !isUrl(v));
   return {
     license: stripHtml(m.LicenseShortName?.value ?? ""),
     licenseUrl: m.LicenseUrl?.value ?? null,
-    author: stripHtml(m.Artist?.value ?? m.Credit?.value ?? "Unknown"),
+    author: spec.author ?? named ?? "Unknown",
   };
 }
 
@@ -91,6 +97,10 @@ async function fetchGroup(group: string) {
     if (ids.has(p.id)) throw new Error(`duplicate id ${p.id}`);
     ids.add(p.id);
   }
+  const out = join(ROOT, `src/photos/generated/${group}.json`);
+  const before = new Map<string, PhotoMeta>(
+    (existsSync(out) ? (JSON.parse(readFileSync(out, "utf8")) as PhotoMeta[]) : []).map((m) => [m.id, m]),
+  );
   const found = await infos(photos.map((p) => p.file));
   const problems: string[] = [];
   const metas: PhotoMeta[] = [];
@@ -101,7 +111,7 @@ async function fetchGroup(group: string) {
       problems.push(`${p.id}: no such file ${p.file}`);
       continue;
     }
-    const lic = licenseOf(info);
+    const lic = licenseOf(info, p);
     if (!ALLOWED.test(lic.license)) {
       problems.push(`${p.id}: license "${lic.license}" is not a free license`);
       continue;
@@ -110,13 +120,18 @@ async function fetchGroup(group: string) {
     const ext = ii.mime === "image/png" ? "png" : "jpg";
     const small = ii.width <= WIDTH;
     const size = small ? { width: ii.width, height: ii.height } : { width: ii.thumbwidth, height: ii.thumbheight };
-    const res = await download(small ? ii.url : ii.thumburl);
-    if (!res.ok) {
-      problems.push(`${p.id}: download failed ${res.status}`);
-      continue;
-    }
     const name = `${p.id}.${ext}`;
-    writeFileSync(join(ROOT, "public/photos", name), Buffer.from(await res.arrayBuffer()));
+    const path = join(ROOT, "public/photos", name);
+    const had = before.get(p.id);
+    if (!(had?.src === `photos/${name}` && had.width === size.width && existsSync(path))) {
+      const res = await download(small ? ii.url : ii.thumburl);
+      if (!res.ok) {
+        problems.push(`${p.id}: download failed ${res.status}`);
+        if (had) metas.push(had);
+        continue;
+      }
+      writeFileSync(path, Buffer.from(await res.arrayBuffer()));
+    }
     metas.push({
       id: p.id,
       src: `photos/${name}`,
@@ -126,7 +141,7 @@ async function fetchGroup(group: string) {
     });
     console.log(`ok   ${p.id}  ${size.width}x${size.height}  ${lic.license}  ${lic.author.slice(0, 40)}`);
   }
-  writeFileSync(join(ROOT, `src/photos/generated/${group}.json`), JSON.stringify(metas, null, 2) + "\n");
+  writeFileSync(out, JSON.stringify(metas, null, 2) + "\n");
   if (problems.length) {
     console.error(problems.map((s) => `FAIL ${s}`).join("\n"));
     process.exit(1);
