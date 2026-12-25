@@ -8,7 +8,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
-    "test": "vitest run && bun scripts/i18n-lint.ts && bun scripts/prose-lint.ts",
+    "test": "vitest run && bun scripts/i18n-lint.ts && bun scripts/prose-lint.ts && bun scripts/math-lint.ts",
     "preview": "vite preview",
     "photos": "for g in foundations distributed derived; do bun scripts/photos.ts fetch $g || exit 1; done",
     "lint:i18n": "bun scripts/i18n-lint.ts",
@@ -16,12 +16,15 @@
     "shots": "bun scripts/shots.ts"
   },
   "dependencies": {
+    "budoux": "^0.11.0",
+    "katex": "^0.19.1",
     "motion": "^12.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@types/katex": "^0.16.8",
     "@types/node": "^22",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
