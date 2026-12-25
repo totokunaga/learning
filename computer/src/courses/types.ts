@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { Bi, Lang } from "../i18n";
+import type { Bi } from "../i18n";
 
 /** Who would be asked this in a job interview. */
 export type Track = "hardware" | "software";
@@ -31,8 +31,6 @@ export type Lesson = Page & { interview: Interview };
 export type Course = {
   id: string;
   title: Bi;
-  /** The languages its text is written in. Every course has English and Japanese. */
-  langs: readonly ["en", "ja", ...Lang[]];
   lessons: readonly Lesson[];
   challenges: readonly Page[];
 };

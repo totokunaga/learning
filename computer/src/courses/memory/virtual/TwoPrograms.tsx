@@ -13,10 +13,10 @@ const PHASES = ["split", "lookup", "frame", "done"] as const;
 type Phase = (typeof PHASES)[number];
 
 export const OWNER: Readonly<Record<Owner, { name: Bi; color: string }>> = {
-  a: { name: { en: "Program A", ja: "プログラムA" }, color: "var(--accent)" },
-  b: { name: { en: "Program B", ja: "プログラムB" }, color: "var(--accent-2)" },
-  os: { name: { en: "OS", ja: "OS" }, color: "var(--muted)" },
-  free: { name: { en: "free", ja: "空き" }, color: "var(--line)" },
+  a: { name: { en: "Program A", ja: "プログラムA", fr: "Programme A" }, color: "var(--accent)" },
+  b: { name: { en: "Program B", ja: "プログラムB", fr: "Programme B" }, color: "var(--accent-2)" },
+  os: { name: { en: "OS", ja: "OS", fr: "OS" }, color: "var(--muted)" },
+  free: { name: { en: "free", ja: "空き", fr: "libre" }, color: "var(--line)" },
 };
 export const PAGE_COLOR = "var(--warn)";
 export const OFFSET_COLOR = "var(--electron)";
@@ -54,18 +54,22 @@ export function TwoPrograms() {
     split: {
       en: `${t(OWNER[pick.program].name)} reads ${hex4(pick.vaddr)}. The first hex digit is the page number, ${page}. The last 3 digits are the offset inside the page, ${hexOffset(offset)}.`,
       ja: `${t(OWNER[pick.program].name)}が ${hex4(pick.vaddr)} を読みます。16進数の最初の1けたがページ番号の${page}、残りの3けたがページの中の位置を表すオフセットの${hexOffset(offset)}です。`,
+      fr: `${t(OWNER[pick.program].name)} lit ${hex4(pick.vaddr)}. Le premier chiffre hexadécimal est le numéro de page, ${page}. Les 3 derniers chiffres sont le décalage dans la page, ${hexOffset(offset)}.`,
     },
     lookup: {
       en: `The CPU looks up page ${page} in the page table of ${t(OWNER[pick.program].name)}.`,
       ja: `CPUは、${t(OWNER[pick.program].name)}のページテーブルでページ${page}を探します。`,
+      fr: `Le processeur cherche la page ${page} dans la table des pages de ${t(OWNER[pick.program].name)}.`,
     },
     frame: {
       en: `The page table shows that page ${page} is in frame ${frame} of RAM.`,
       ja: `ページテーブルを見ると、ページ${page}はRAMのフレーム${frame}にあります。`,
+      fr: `La table des pages indique que la page ${page} est dans le cadre ${frame} de la RAM.`,
     },
     done: {
       en: `Frame ${frame} with the same offset gives physical address ${tr.kind === "ok" ? hex4(tr.paddr) : ""}. Now try the same address in the other program.`,
       ja: `フレーム${frame}に同じオフセットをつけると、物理アドレス ${tr.kind === "ok" ? hex4(tr.paddr) : ""} になります。次は、もう一方のプログラムで同じアドレスを試しましょう。`,
+      fr: `Le cadre ${frame} avec le même décalage donne l’adresse physique ${tr.kind === "ok" ? hex4(tr.paddr) : ""}. Essayez maintenant la même adresse dans l’autre programme.`,
     },
   };
 
@@ -82,10 +86,11 @@ export function TwoPrograms() {
 
   return (
     <Stage
-      title={{ en: "Two programs, one RAM", ja: "2つのプログラム、1つのRAM" }}
+      title={{ en: "Two programs, one RAM", ja: "2つのプログラム、1つのRAM", fr: "Deux programmes, une seule RAM" }}
       hint={{
         en: "Click an address under either program. Then click the same address under the other one.",
         ja: "どちらかのプログラムのアドレスをクリックしましょう。次に、もう一方のプログラムで同じアドレスをクリックしましょう。",
+        fr: "Cliquez sur une adresse sous l’un des programmes. Cliquez ensuite sur la même adresse sous l’autre.",
       }}
     >
       <svg
@@ -95,6 +100,7 @@ export function TwoPrograms() {
         aria-label={t({
           en: `Two page tables and ${FRAMES} frames of RAM. ${t(OWNER[pick.program].name)} reads ${hex4(pick.vaddr)}.`,
           ja: `2つのページテーブルと、RAMの${FRAMES}個のフレーム。${t(OWNER[pick.program].name)}が ${hex4(pick.vaddr)} を読み出し中。`,
+          fr: `Deux tables des pages et ${FRAMES} cadres de RAM. ${t(OWNER[pick.program].name)} lit ${hex4(pick.vaddr)}.`,
         })}
       >
         {PROGRAMS.map((program) => {
@@ -104,12 +110,12 @@ export function TwoPrograms() {
           const mine = pick.program === program;
           return (
             <g key={program}>
-              {header(x, TABLE_W, t(OWNER[program].name), OWNER[program].color, { en: "page table", ja: "ページテーブル" })}
+              {header(x, TABLE_W, t(OWNER[program].name), OWNER[program].color, { en: "page table", ja: "ページテーブル", fr: "table des pages" })}
               <text x={pageX + PAGE_W / 2} y={TOP - 8} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-                {t({ en: "page", ja: "ページ" })}
+                {t({ en: "page", ja: "ページ", fr: "page" })}
               </text>
               <text x={frameX + (TABLE_W - PAGE_W - 4) / 2} y={TOP - 8} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-                {t({ en: "frame", ja: "フレーム" })}
+                {t({ en: "frame", ja: "フレーム", fr: "cadre" })}
               </text>
               {Array.from({ length: PAGES }, (_, p) => {
                 const e = TABLE[program][p]!;
@@ -135,7 +141,7 @@ export function TwoPrograms() {
                       fontSize={13}
                       style={{ fill: e.kind === "ram" ? (lit && reached("frame") ? FRAME_COLOR : "var(--text)") : "var(--muted)" }}
                     >
-                      {e.kind === "ram" ? t({ en: `frame ${e.frame}`, ja: `フレーム${e.frame}` }) : "—"}
+                      {e.kind === "ram" ? t({ en: `frame ${e.frame}`, ja: `フレーム${e.frame}`, fr: `cadre ${e.frame}` }) : "—"}
                     </text>
                   </g>
                 );
@@ -144,7 +150,7 @@ export function TwoPrograms() {
           );
         })}
 
-        {header(RAM_X, RAM_W, "RAM", "var(--text)", { en: "physical frames", ja: "物理フレーム" })}
+        {header(RAM_X, RAM_W, "RAM", "var(--text)", { en: "physical frames", ja: "物理フレーム", fr: "cadres physiques" })}
         {Array.from({ length: FRAMES }, (_, f) => {
           const owner = OWNERS[f]!;
           const lit = f === frame && reached("frame");
@@ -163,7 +169,7 @@ export function TwoPrograms() {
                 }}
               />
               <text x={RAM_X + 10} y={rowY(f) + 17} fontSize={13} style={{ fill: "var(--text)" }}>
-                {t({ en: `frame ${f}`, ja: `フレーム${f}` })}
+                {t({ en: `frame ${f}`, ja: `フレーム${f}`, fr: `cadre ${f}` })}
               </text>
               <text x={RAM_X + RAM_W - 10} y={rowY(f) + 17} textAnchor="end" fontSize={12} fontWeight={800} style={{ fill: OWNER[owner].color }}>
                 {owner === "a" ? "A" : owner === "b" ? "B" : t(OWNER[owner].name)}
@@ -211,18 +217,18 @@ export function TwoPrograms() {
 
       <div className="virtual-readout mono">
         <div>
-          <span className="virtual-readout-label">{t({ en: "virtual", ja: "仮想" })}</span>
+          <span className="virtual-readout-label">{t({ en: "virtual", ja: "仮想", fr: "virtuelle" })}</span>
           <span>0x</span>
           <span style={{ color: PAGE_COLOR }}>{page}</span>
           <span style={{ color: OFFSET_COLOR }}>{hexOffset(offset)}</span>
-          <span className="virtual-readout-note">{t({ en: `page ${page}, offset ${hexOffset(offset)}`, ja: `ページ${page}、オフセット${hexOffset(offset)}` })}</span>
+          <span className="virtual-readout-note">{t({ en: `page ${page}, offset ${hexOffset(offset)}`, ja: `ページ${page}、オフセット${hexOffset(offset)}`, fr: `page ${page}, décalage ${hexOffset(offset)}` })}</span>
         </div>
         <motion.div animate={{ opacity: reached("done") ? 1 : 0.25 }}>
-          <span className="virtual-readout-label">{t({ en: "physical", ja: "物理" })}</span>
+          <span className="virtual-readout-label">{t({ en: "physical", ja: "物理", fr: "physique" })}</span>
           <span>0x</span>
           <span style={{ color: FRAME_COLOR }}>{reached("done") ? frame : "?"}</span>
           <span style={{ color: OFFSET_COLOR }}>{hexOffset(offset)}</span>
-          <span className="virtual-readout-note">{t({ en: `frame ${reached("done") ? frame : "?"}, same offset`, ja: `フレーム${reached("done") ? frame : "?"}、同じオフセット` })}</span>
+          <span className="virtual-readout-note">{t({ en: `frame ${reached("done") ? frame : "?"}, same offset`, ja: `フレーム${reached("done") ? frame : "?"}、同じオフセット`, fr: `cadre ${reached("done") ? frame : "?"}, même décalage` })}</span>
         </motion.div>
       </div>
       <p className="virtual-status" aria-live="polite">

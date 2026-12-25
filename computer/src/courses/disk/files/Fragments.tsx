@@ -95,30 +95,30 @@ export function Fragments() {
     <>
       <div className="controls fs-buttons">
         <button type="button" className="btn" disabled={turn >= TURNS || reading} onClick={grow}>
-          ⬇️ {turn === 0 ? <T en="Start both downloads" ja="2つのダウンロードを始める" /> : <T en="Download 2 more blocks of each" ja="それぞれをあと2ブロックダウンロード" />}
+          ⬇️ {turn === 0 ? <T en="Start both downloads" ja="2つのダウンロードを始める" fr="Lancer les deux téléchargements" /> : <T en="Download 2 more blocks of each" ja="それぞれをあと2ブロックダウンロード" fr="Télécharger 2 blocs de plus pour chacun" />}
         </button>
         <button type="button" className="btn primary" disabled={!video || reading} onClick={() => setFrame(0)}>
-          ▶️ <T en="Read video.mp4" ja="video.mp4を読む" />
+          ▶️ <T en="Read video.mp4" ja="video.mp4を読む" fr="Lire video.mp4" />
         </button>
         <button type="button" className="btn" disabled={!video || reading || packed} onClick={defrag}>
-          🧹 <T en="Defragment" ja="デフラグする" />
+          🧹 <T en="Defragment" ja="デフラグする" fr="Défragmenter" />
         </button>
         <button type="button" className="btn" disabled={reading} onClick={reset}>
-          <T en="Start over" ja="最初から" />
+          <T en="Start over" ja="最初から" fr="Recommencer" />
         </button>
       </div>
       <div className="fs-frag">
         <div className="fs-frag-row">
           <div className="fs-frag-label">
             <strong>HDD</strong>
-            <span>{t({ en: `head jumps: ${jumps}`, ja: `ヘッドのジャンプ: ${jumps}回` })}</span>
+            <span>{t({ en: `head jumps: ${jumps}`, ja: `ヘッドのジャンプ: ${jumps}回`, fr: `sauts de la tête : ${jumps}` })}</span>
           </div>
           <Strip fs={fs} lit={hddLit} head={video ? (frame >= 0 ? frames[frame]!.head : blocks[0]!) : null} />
         </div>
         <div className="fs-frag-row">
           <div className="fs-frag-label">
             <strong>SSD</strong>
-            <span>{t({ en: "no head to move", ja: "動かすヘッドはない" })}</span>
+            <span>{t({ en: "no head to move", ja: "動かすヘッドはない", fr: "aucune tête à déplacer" })}</span>
           </div>
           <Strip fs={fs} lit={ssdLit} head={null} />
         </div>
@@ -129,8 +129,8 @@ export function Fragments() {
           const n = f ? extents(f.inode.blocks).length : 0;
           return (
             <li key={name}>
-              <i style={{ background: look(name).color }} /> {look(name).icon} {name}:{" "}
-              {f ? t({ en: `${f.inode.blocks.length} blocks in ${n} ${n === 1 ? "piece" : "pieces"}`, ja: `${f.inode.blocks.length}ブロック、${n}つのかけら` }) : t({ en: "not started", ja: "まだ始まっていない" })}
+              <i style={{ background: look(name).color }} /> {look(name).icon} {name}{t({ en: ":", ja: ":", fr: "\u00a0:" })}{" "}
+              {f ? t({ en: `${f.inode.blocks.length} blocks in ${n} ${n === 1 ? "piece" : "pieces"}`, ja: `${f.inode.blocks.length}ブロック、${n}つのかけら`, fr: `${f.inode.blocks.length} blocs en ${n} ${n === 1 ? "morceau" : "morceaux"}` }) : t({ en: "not started", ja: "まだ始まっていない", fr: "pas encore commencé" })}
             </li>
           );
         })}
@@ -141,14 +141,16 @@ export function Fragments() {
             ? t({
                 en: `The HDD head jumped ${jumps} times to reach the pieces of video.mp4. Each jump means moving the head and waiting for the platter to turn. The SSD has no head, so scattered pieces cost it almost nothing.`,
                 ja: `video.mp4のかけらを読むために、HDDのヘッドは${jumps}回ジャンプしました。ジャンプのたびに、ヘッドを動かし、プラッタが回ってくるのを待ちます。SSDにはヘッドがないので、かけらが散らばっていてもほとんど遅くなりません。`,
+                fr: `La tête du disque dur a sauté ${jumps} fois pour atteindre les morceaux de video.mp4. Chaque saut veut dire déplacer la tête et attendre que le plateau tourne. Le SSD n’a pas de tête, donc des morceaux dispersés ne lui coûtent presque rien.`,
               })
             : t({
                 en: "video.mp4 is in one piece, so the HDD head read it straight through without jumping.",
                 ja: "video.mp4は1つにつながっているので、HDDのヘッドはジャンプせずに端から順に読みました。",
+                fr: "video.mp4 est d’un seul tenant, donc la tête du disque dur l’a lu d’une traite, sans sauter.",
               })
           : turn === 0
-            ? t({ en: "Two downloads are about to save files at the same time. Each file grows by 2 blocks at a time.", ja: "2つのダウンロードが同時に保存を始めます。どちらのファイルも2ブロックずつ大きくなります。" })
-            : t({ en: "Each time a file grows, the file system gives it the first free blocks it finds, so the two files alternate along the drive.", ja: "ファイルが大きくなるたびに、ファイルシステムは最初に見つけた空きブロックをあたえます。そのため2つのファイルは、ドライブの上で交互に並びます。" })}
+            ? t({ en: "Two downloads are about to save files at the same time. Each file grows by 2 blocks at a time.", ja: "2つのダウンロードが同時に保存を始めます。どちらのファイルも2ブロックずつ大きくなります。", fr: "Deux téléchargements vont enregistrer des fichiers en même temps. Chaque fichier grandit de 2 blocs à la fois." })
+            : t({ en: "Each time a file grows, the file system gives it the first free blocks it finds, so the two files alternate along the drive.", ja: "ファイルが大きくなるたびに、ファイルシステムは最初に見つけた空きブロックをあたえます。そのため2つのファイルは、ドライブの上で交互に並びます。", fr: "Chaque fois qu’un fichier grandit, le système de fichiers lui donne les premiers blocs libres qu’il trouve, donc les deux fichiers alternent le long du disque." })}
       </p>
     </>
   );

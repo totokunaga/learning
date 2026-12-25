@@ -28,11 +28,21 @@ export default function CellLesson() {
               <strong>ワード線</strong>が、このスイッチをONやOFFにします。
             </>
           }
+          fr={
+            <>
+              Dans la leçon précédente, nous avons zoomé jusqu’à une seule cellule. Voyons maintenant comment cette cellule stocke un
+              bit. Une cellule DRAM n’a que deux pièces. Un <strong>condensateur</strong> stocke une charge électrique, comme la
+              grille du transistor dans la leçon « Le transistor, un minuscule interrupteur » de la partie « Au cœur du processeur ».
+              Plein de charge, il vaut 1 ; vide, il vaut 0. Un <strong>transistor</strong> est un interrupteur qui relie le
+              condensateur à un fil appelé <strong>ligne de bit</strong>. Un second fil, la <strong>ligne de mot</strong>, allume et
+              éteint cet interrupteur.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="Writing a bit" ja="ビットを書き込む" />
+        <T en="Writing a bit" ja="ビットを書き込む" fr="Écrire un bit" />
       </h2>
       <p>
         <T
@@ -46,6 +56,14 @@ export default function CellLesson() {
           ja={
             <>
               書き込むときは、まずチップが、ビットの値に合わせて、ビット線を高い電圧か低い電圧にします。次にワード線をONにします。トランジスタがコンデンサとビット線をつなぎます。コンデンサの電圧がビット線と同じになるまで、電荷が流れます。ワード線をOFFにすると、電荷はコンデンサの中に残ります。
+            </>
+          }
+          fr={
+            <>
+              Pour écrire, la puce place d’abord le bit sur la ligne de bit, sous forme de tension haute ou basse. Puis elle allume
+              la ligne de mot. Le transistor relie alors le condensateur à la ligne de bit. La charge circule jusqu’à ce que la
+              tension du condensateur égale celle de la ligne de bit. Quand la ligne de mot s’éteint, la charge reste dans le
+              condensateur.
             </>
           }
         />
@@ -65,12 +83,18 @@ export default function CellLesson() {
                 コンデンサを小さなバケツ、トランジスタを蛇口だと考えてみましょう。ワード線が蛇口を開けます。ビット線は、バケツに水を入れることも、バケツから水を抜くこともできる管です。蛇口を閉めれば、水はそのまま残ります。
               </>
             }
+            fr={
+              <>
+                Imaginez le condensateur comme un minuscule seau, et le transistor comme un robinet. La ligne de mot ouvre le robinet.
+                La ligne de bit est un tuyau qui peut remplir le seau ou le vider. Robinet fermé, l’eau reste où elle est.
+              </>
+            }
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="Reading a bit" ja="ビットを読み出す" />
+        <T en="Reading a bit" ja="ビットを読み出す" fr="Lire un bit" />
       </h2>
       <p>
         <T
@@ -88,13 +112,22 @@ export default function CellLesson() {
               <strong>センスアンプ</strong>という回路がこの小さな変化を検出し、はっきりした0か1に変えます。
             </>
           }
+          fr={
+            <>
+              La lecture est plus délicate. Le condensateur est minuscule, et la ligne de bit est un long fil partagé par de
+              nombreuses cellules. D’abord, la puce met la ligne de bit exactement à mi-tension. Quand la cellule se connecte, sa
+              charge se répartit entre le condensateur et la ligne de bit, si bien que la ligne de bit ne monte ou ne descend que
+              très peu par rapport à la moitié. Un circuit appelé <strong>amplificateur de lecture</strong> détecte ce petit écart
+              et le transforme en un 0 ou un 1 bien net.
+            </>
+          }
         />
       </p>
       <ReadBit />
       <RealPhotos ids={["dram-die-early"]} />
 
       <h2>
-        <T en="A read erases the bit" ja="読み出すとビットが消える" />
+        <T en="A read erases the bit" ja="読み出すとビットが消える" fr="Une lecture efface le bit" />
       </h2>
       <p>
         <T
@@ -108,6 +141,14 @@ export default function CellLesson() {
           ja={
             <>
               3番目の手順をもう一度見てみましょう。セルを開くと、コンデンサとビット線の間で電荷が行き来し、コンデンサの電荷は半分近くになります。読み出しによって、コンデンサにはっきりしたビットが残らなくなるのです。だからDRAMの読み出しは、必ず最後にビットを書き戻します。センスアンプは正しい値を持っています。ワード線がONのうちに、センスアンプがその値をコンデンサに書き戻します。
+            </>
+          }
+          fr={
+            <>
+              Revenez à l’étape 3. En ouvrant la cellule, la puce a partagé la charge entre le condensateur et la ligne de bit : le
+              condensateur s’est retrouvé près de la moitié et ne contient plus un bit net. C’est pourquoi chaque lecture en DRAM se
+              termine par la réécriture du bit. L’amplificateur de lecture garde la valeur complète. Tant que la ligne de mot est
+              encore allumée, il réécrit cette valeur dans le condensateur.
             </>
           }
         />
@@ -125,6 +166,14 @@ export default function CellLesson() {
             ja={
               <>
                 チップは、セルを1個だけ読むことはありません。ワード線を1本ONにすると、その行にある何千個ものセルがいっせいに開きます。ビット線には、1本ごとに専用のセンスアンプがついています。次のレッスンのリフレッシュも、「行、列、そしてバス」のレッスンの読み出しも、行をまるごと1本ずつあつかいます。
+              </>
+            }
+            fr={
+              <>
+                Une puce ne lit jamais une seule cellule. Allumer une ligne de mot ouvre d’un coup toutes les cellules de cette rangée,
+                des milliers. Chaque ligne de bit a son propre amplificateur de lecture. Le rafraîchissement, dans la leçon suivante,
+                et les lectures, dans la leçon « Rangées, colonnes et bus », travaillent donc tous deux sur une rangée entière à la
+                fois.
               </>
             }
           />

@@ -24,11 +24,17 @@ export default function BlocksLesson() {
               これまでのレッスンでは、ドライブの中を見てきました。このレッスンでは、OSと同じように、ドライブを外から見ます。外から見ると、HDDとSSDは同じに見えます。
             </>
           }
+          fr={
+            <>
+              Les leçons précédentes ont regardé l’intérieur des disques. Celle-ci regarde un disque de l’extérieur, comme le
+              voit le système d’exploitation. Vus d’ici, un disque dur et un SSD se ressemblent.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="One long numbered list" ja="番号のついた長い列" />
+        <T en="One long numbered list" ja="番号のついた長い列" fr="Une longue liste numérotée" />
       </h2>
       <p>
         <T
@@ -43,6 +49,14 @@ export default function BlocksLesson() {
           ja={
             <>
               OSから見ると、ドライブは同じ大きさのブロックが0、1、2…と番号順に並んだ列です。この番号が、「フラッシュ変換層」のレッスンで出てきた論理ブロックアドレス（LBA）です。OSは「ブロック1000を読んで」「このバイトをブロック52に書いて」と頼むだけで、あとはドライブにまかせます。
+            </>
+          }
+          fr={
+            <>
+              Pour le système d’exploitation, un disque est une suite de blocs de même taille, numérotés 0, 1, 2, et ainsi de
+              suite. Chaque numéro est l’adresse de bloc logique du bloc, ou LBA, vue dans la leçon « La couche de traduction
+              flash ». Le système d’exploitation dit « lis le bloc 1000 » ou « écris ces octets dans le bloc 52 », et le disque
+              s’occupe du reste.
             </>
           }
         />
@@ -63,13 +77,23 @@ export default function BlocksLesson() {
               ドライブの中のコントローラが、それぞれのLBAを物理的な場所に変えます。HDDは計算で求めます。下の図では簡単にして、プラッタの1つの面のいちばん外側のトラックからセクタを数えはじめ、1本ずつ内側のトラックへ進みます。本物のドライブは、プラッタの面も切りかえながら数えます。外側のトラックほど長いので、たくさんのセクタが入ります。SSDは、フラッシュ変換層の対応表で番号を調べます。
             </>
           }
+          fr={
+            <>
+              Le contrôleur du disque transforme chaque LBA en emplacement physique. Un disque dur fait un calcul. Dans le schéma
+              simplifié ci-dessous, il part du bord extérieur d’une face de plateau et compte les secteurs vers l’intérieur, une
+              piste à la fois. Les vrais disques passent aussi d’une face de plateau à l’autre. Les pistes extérieures sont plus
+              longues, donc elles contiennent plus de secteurs. Un SSD cherche le numéro dans la table de correspondance de sa
+              couche de traduction flash.
+            </>
+          }
         />
       </p>
       <Stage
-        title={{ en: "One address, two drives", ja: "1つのアドレス、2つのドライブ" }}
+        title={{ en: "One address, two drives", ja: "1つのアドレス、2つのドライブ", fr: "Une adresse, deux disques" }}
         hint={{
           en: "Pick a block number and watch each drive find it. Then write the same block again and compare where each drive puts it.",
           ja: "ブロックの番号を選んで、それぞれのドライブがどうやって見つけるかを見てみましょう。次に同じブロックにもう一度書き、それぞれのドライブがどこに置くかを比べましょう。",
+          fr: "Choisissez un numéro de bloc et regardez chaque disque le trouver. Puis écrivez de nouveau le même bloc et comparez où chaque disque le place.",
         }}
       >
         <LbaResolver />
@@ -90,12 +114,21 @@ export default function BlocksLesson() {
                 同じLBAを指定すれば、いつも同じデータが返ってきます。データがどこにあるかを、ドライブはOSに教えません。昔のパソコンは、<Term def={GLOSSARY.cylinder}>シリンダ</Term>・ヘッド（どのプラッタの面か）・セクタの番号をOS側で指定していました。1990年代の半ばには、このやり方はLBAに置きかわりはじめました。ドライブが場所を隠しているので、HDDをSSDに取りかえても、OSは同じように動きます。
               </>
             }
+            fr={
+              <>
+                Le même LBA renvoie toujours les mêmes données. Le disque ne dit jamais au système d’exploitation où se trouvent ces
+                données. Sur les premiers PC, le système d’exploitation désignait le{" "}
+                <Term def={GLOSSARY.cylinder}>cylindre</Term>, la tête (quelle face de plateau) et le secteur lui-même. Dès le
+                milieu des années 1990, le LBA avait commencé à remplacer ce schéma. Comme le disque cache l’emplacement, vous
+                pouvez remplacer un disque dur par un SSD, et le système d’exploitation fonctionne de la même façon.
+              </>
+            }
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="How big is a block?" ja="ブロックの大きさ" />
+        <T en="How big is a block?" ja="ブロックの大きさ" fr="Quelle est la taille d’un bloc ?" />
       </h2>
       <p>
         <T
@@ -115,6 +148,17 @@ export default function BlocksLesson() {
               は、HDDが読み書きできるいちばん小さな単位です。HDDでは、ふつう論理ブロック1つがセクタ1つにあたります。つまり、ブロックの大きさはセクタの大きさです。何十年もの間、1セクタは512バイトでした。2010年ごろ、ドライブのメーカーは4096バイトのセクタに切りかえました。どのセクタにも、データのほかに、すき間と、セクタの始まりをヘッドに知らせる印と、誤り訂正符号がついています。4096バイトのセクタ1個なら、この余分な部分は1回分ですみます。512バイトのセクタ8個では、8回分が必要です。4096バイトのセクタのドライブでも、古いソフトウェアのために512バイトのブロックとして見せるものが多くあります。
             </>
           }
+          fr={
+            <>
+              Un <strong>secteur</strong> est le plus petit morceau qu’un disque dur peut lire ou écrire. Sur un disque dur,
+              chaque bloc logique correspond en général à un secteur, donc la taille de bloc est la taille de secteur. Pendant des
+              décennies, un secteur contenait 512 octets. Vers 2010, les fabricants sont passés à des secteurs de 4096 octets. En
+              plus de ses données, chaque secteur porte un intervalle (gap), une marque qui montre à la tête où commence le
+              secteur, et un code correcteur d’erreurs. Un secteur de 4096 octets n’a besoin de ces ajouts qu’une fois. Huit
+              secteurs de 512 octets en ont besoin huit fois. Beaucoup de disques à secteurs de 4096 octets annoncent encore des
+              blocs de 512 octets pour que les vieux logiciels continuent de fonctionner.
+            </>
+          }
         />
       </p>
       <p>
@@ -129,6 +173,14 @@ export default function BlocksLesson() {
           ja={
             <>
               ドライブの容量は、ブロックの数とブロックの大きさのかけ算です。ドライブのメーカーは、箱に書く容量を1000の累乗で数えます。つまり、1 GBは1,000,000,000バイトです。Windowsなど多くのプログラムは、代わりに1024で割ります。そのため、1 TBのドライブは約931 GBと表示されます。バイトがなくなったわけではありません。数える単位がちがうだけです。
+            </>
+          }
+          fr={
+            <>
+              La taille d’un disque est son nombre de blocs multiplié par sa taille de bloc. Les fabricants comptent la taille
+              inscrite sur la boîte en puissances de 1000, donc 1 GB vaut 1 000 000 000 octets. Windows et beaucoup d’autres
+              programmes divisent plutôt par 1024, donc un disque de 1 TB s’affiche à environ 931 GB. Il ne manque aucun octet.
+              Les deux comptent simplement avec des unités différentes.
             </>
           }
         />
@@ -147,13 +199,21 @@ export default function BlocksLesson() {
               単位について2つ補足します。このコースのページやブロックのKBは、「RAMのしくみ」と同じく1,024バイトです。つまり、4 KBのブロックは4,096バイトです。1024を使う単位の正式な名前は、KiB、GiBです。1 GiBは1024³バイトで、1 GBより約7%大きくなります。
             </>
           }
+          fr={
+            <>
+              Deux remarques sur les unités. Dans ces leçons, KB pour les pages et les blocs veut dire 1 024 octets, comme dans
+              le cours « Au cœur de la RAM », donc un bloc de 4 KB fait 4 096 octets. Les noms stricts des unités en 1024 sont
+              KiB et GiB. 1 GiB vaut 1024³ octets, environ 7 % de plus que 1 GB.
+            </>
+          }
         />
       </p>
       <Stage
-        title={{ en: "Sectors and capacity", ja: "セクタと容量" }}
+        title={{ en: "Sectors and capacity", ja: "セクタと容量", fr: "Secteurs et capacité" }}
         hint={{
           en: "Switch between 512-byte and 4096-byte sectors. The block count changes, but the byte count stays the same. Then try each drive size.",
           ja: "512バイトと4096バイトのセクタを切りかえてみましょう。ブロック数は変わりますが、バイト数は変わりません。次に、それぞれの容量も試してみましょう。",
+          fr: "Passez des secteurs de 512 octets à ceux de 4096 octets. Le nombre de blocs change, mais le nombre d’octets reste le même. Essayez ensuite chaque taille de disque.",
         }}
       >
         <SectorMath />
@@ -172,12 +232,19 @@ export default function BlocksLesson() {
                 古いMBRという<Term def={GLOSSARY.partitionTable}>パーティション表</Term>は、ブロックの番号を32ビットで記録します。ブロックが512バイトなら、届くのは2 TiB（1024⁴バイト）までです。もっと大きなドライブでは、64ビットの番号を記録するGPTというパーティション表を使います。
               </>
             }
+            fr={
+              <>
+                Les anciennes <Term def={GLOSSARY.partitionTable}>tables de partitions</Term> MBR stockent les numéros de bloc sur
+                32 bits. Avec des blocs de 512 octets, cela ne va que jusqu’à 2 TiB (1024⁴ octets). Les disques plus grands
+                utilisent des tables de partitions GPT, qui stockent des numéros de bloc sur 64 bits.
+              </>
+            }
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="The link to the computer" ja="コンピュータとのつなぎ方" />
+        <T en="The link to the computer" ja="コンピュータとのつなぎ方" fr="Le lien avec l’ordinateur" />
       </h2>
       <p>
         <T
@@ -195,13 +262,22 @@ export default function BlocksLesson() {
               を通ってドライブに届きます。ほとんどのHDDと多くのSSDはSATAを使い、細いデータ用ケーブル1本と、別の電源ケーブルでつなぎます。新しいSSDはNVMeを使います。NVMeは、グラフィックスカードと同じ種類の接続であるPCIeを通して、コマンドを送ります。NVMeのドライブは、マザーボードのM.2スロットに直接差しこむことが多く、ケーブルはいりません。
             </>
           }
+          fr={
+            <>
+              Les commandes de lecture et d’écriture voyagent jusqu’au disque par une <strong>interface</strong>. La plupart des
+              disques durs et beaucoup de SSD utilisent le SATA, avec un fin câble de données et un câble d’alimentation séparé.
+              Les SSD plus récents utilisent le NVMe. Le NVMe envoie ses commandes par PCIe, le même type de liaison qu’une carte
+              graphique. Un disque NVMe se branche souvent directement dans un emplacement M.2 de la carte mère, sans câble.
+            </>
+          }
         />
       </p>
       <Stage
-        title={{ en: "SATA and NVMe", ja: "SATAとNVMe" }}
+        title={{ en: "SATA and NVMe", ja: "SATAとNVMe", fr: "SATA et NVMe" }}
         hint={{
           en: "Switch between SATA and NVMe. Each dot is one read or write command on its way to the drive.",
           ja: "SATAとNVMeを切りかえてみましょう。点の1つ1つが、ドライブへ向かう読み書きのコマンドです。",
+          fr: "Passez du SATA au NVMe et inversement. Chaque point est une commande de lecture ou d’écriture en route vers le disque.",
         }}
       >
         <InterfaceLanes />

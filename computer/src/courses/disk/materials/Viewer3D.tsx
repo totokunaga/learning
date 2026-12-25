@@ -229,7 +229,7 @@ export function Viewer3D<Id extends string>({
   if (failed)
     return (
       <p className="m3d-failed">
-        <T en="This browser cannot show 3D. Pick a part from the list instead." ja="このブラウザでは3Dを表示できません。かわりに一覧から部品を選んでください。" />
+        <T en="This browser cannot show 3D. Pick a part from the list instead." ja="このブラウザでは3Dを表示できません。かわりに一覧から部品を選んでください。" fr="Ce navigateur ne peut pas afficher la 3D. Choisissez plutôt une pièce dans la liste." />
       </p>
     );
 
@@ -242,19 +242,19 @@ export function Viewer3D<Id extends string>({
     <div ref={wrap} className="m3d" onPointerLeave={() => setHover(null)}>
       <div ref={host} className={hover ? "m3d-canvas pointing" : "m3d-canvas"} role="img" aria-label={t(label)} />
       <div className="m3d-zoom">
-        <button type="button" className="m3d-btn" onClick={() => zoom(0.8)} aria-label={t({ en: "Zoom in", ja: "拡大" })}>
+        <button type="button" className="m3d-btn" onClick={() => zoom(0.8)} aria-label={t({ en: "Zoom in", ja: "拡大", fr: "Zoom avant" })}>
           +
         </button>
-        <button type="button" className="m3d-btn" onClick={() => zoom(1.25)} aria-label={t({ en: "Zoom out", ja: "縮小" })}>
+        <button type="button" className="m3d-btn" onClick={() => zoom(1.25)} aria-label={t({ en: "Zoom out", ja: "縮小", fr: "Zoom arrière" })}>
           −
         </button>
-        <button type="button" className="m3d-btn" onClick={reset} aria-label={t({ en: "Reset the view", ja: "向きを元にもどす" })}>
+        <button type="button" className="m3d-btn" onClick={reset} aria-label={t({ en: "Reset the view", ja: "向きを元にもどす", fr: "Réinitialiser la vue" })}>
           ⟲
         </button>
       </div>
       {zoomTip && (
         <div className="m3d-zoomtip">
-          <T en="Pinch, or hold Ctrl or ⌘ and scroll, to zoom" ja="ズームするには、ピンチするか、Ctrl か ⌘ を押しながらスクロールします" />
+          <T en="Pinch, or hold Ctrl or ⌘ and scroll, to zoom" ja="ズームするには、ピンチするか、Ctrl か ⌘ を押しながらスクロールします" fr="Pincez, ou maintenez Ctrl ou ⌘ et faites défiler, pour zoomer" />
         </div>
       )}
       {info && (
@@ -265,13 +265,13 @@ export function Viewer3D<Id extends string>({
           <div className="m3d-tip-name">{t(info.name)}</div>
           <div className="m3d-tip-row">
             <span className="m3d-tip-key">
-              <T en="Made of" ja="材料" />
+              <T en="Made of" ja="材料" fr="Matériaux" />
             </span>
             {t(info.material)}
           </div>
           <div className="m3d-tip-row">
             <span className="m3d-tip-key">
-              <T en="Job" ja="役目" />
+              <T en="Job" ja="役目" fr="Rôle" />
             </span>
             {t(info.job)}
           </div>

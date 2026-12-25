@@ -1,7 +1,7 @@
 import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { BitSwitch, Stage, useTicker } from "../../../components/ui";
-import { pick, T, useT, type Bi } from "../../../i18n";
+import { T, useT, type Bi } from "../../../i18n";
 import { GateRipple } from "./GateRipple";
 import { MAX, WIDTH, fromBits, rippleAdd, toBits, type ColumnStep } from "./logic";
 
@@ -40,7 +40,7 @@ function describe(step: ColumnStep): Bi {
   return {
     en: `${step.place}s column: ${terms("carry 1")} = ${total}${inBinary.en}. Write ${sum}${write.en}.`,
     ja: `${step.place}の位：${terms("繰り上がり 1")} = ${total}${inBinary.ja}。${write.ja}`,
-    fr: `Colonne des ${step.place} : ${terms("retenue 1")} = ${total}${pick(inBinary, "fr")}. Écrivez ${sum}${pick(write, "fr")}.`,
+    fr: `Colonne des ${step.place} : ${terms("retenue 1")} = ${total}${inBinary.fr}. Écrivez ${sum}${write.fr}.`,
   };
 }
 

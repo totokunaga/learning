@@ -13,18 +13,18 @@ const TIMES: Readonly<Record<Kind, Readonly<Record<Op, readonly [number, number]
 };
 
 const OPS: readonly { op: Op; name: Bi }[] = [
-  { op: "read", name: { en: "Read a page", ja: "ページを読む" } },
-  { op: "program", name: { en: "Program a page", ja: "ページに書き込む" } },
-  { op: "erase", name: { en: "Erase a block", ja: "ブロックを消去する" } },
+  { op: "read", name: { en: "Read a page", ja: "ページを読む", fr: "Lire une page" } },
+  { op: "program", name: { en: "Program a page", ja: "ページに書き込む", fr: "Programmer une page" } },
+  { op: "erase", name: { en: "Erase a block", ja: "ブロックを消去する", fr: "Effacer un bloc" } },
 ];
 
 const MAX_US = 4500;
 /** Slow motion: one real millisecond plays as one second. */
 const SECONDS_PER_US = 1 / 1000;
 
-const fmt = (us: number) => (us >= 1000 ? `${(us / 1000).toLocaleString("en", { maximumFractionDigits: 2 })} ms` : `${us} µs`);
+const fmt = (us: number, locale = "en") => (us >= 1000 ? `${(us / 1000).toLocaleString(locale, { maximumFractionDigits: 2 })} ms` : `${us} µs`);
 const range = ([lo, hi]: readonly [number, number]): Bi =>
-  lo === hi ? { en: fmt(lo), ja: fmt(lo) } : { en: `${fmt(lo)} to ${fmt(hi)}`, ja: `${fmt(lo)}〜${fmt(hi)}` };
+  lo === hi ? { en: fmt(lo), ja: fmt(lo), fr: fmt(lo, "fr") } : { en: `${fmt(lo)} to ${fmt(hi)}`, ja: `${fmt(lo)}〜${fmt(hi)}`, fr: `${fmt(lo, "fr")} à ${fmt(hi, "fr")}` };
 
 export function TimingBars() {
   const t = useT();
@@ -39,7 +39,7 @@ export function TimingBars() {
 
   return (
     <>
-      <div className="pg-pills" role="radiogroup" aria-label={t({ en: "Cell type", ja: "セルの種類" })}>
+      <div className="pg-pills" role="radiogroup" aria-label={t({ en: "Cell type", ja: "セルの種類", fr: "Type de cellule" })}>
         {(Object.keys(TIMES) as Kind[]).map((k) => (
           <button
             key={k}
@@ -66,7 +66,7 @@ export function TimingBars() {
                 <b>{t(name)}</b>
                 {finished.includes(op) && (
                   <span className="pg-time-done" data-testid={`pg-done-${op}`}>
-                    <T en="done" ja="完了" /> {finished.indexOf(op) + 1}
+                    <T en="done" ja="完了" fr="arrivée n°" /> {finished.indexOf(op) + 1}
                   </span>
                 )}
                 <span className="pg-time-value" data-testid={`pg-time-${op}`}>
@@ -95,12 +95,13 @@ export function TimingBars() {
       </div>
       <div className="controls">
         <button type="button" className="btn primary" onClick={start}>
-          <T en="Start all three at once" ja="3つを同時に始める" />
+          <T en="Start all three at once" ja="3つを同時に始める" fr="Lancer les trois en même temps" />
         </button>
         <span className="pg-note">
           <T
             en="The bars move 1,000 times slower than real time, so 1 ms takes 1 second. The faint part of a bar is the range of typical values."
             ja="バーは実際の1,000分の1の速さで動くので、1 ms が1秒になります。バーのうすい部分は、よくある値の幅です。"
+            fr="Les barres avancent 1 000 fois plus lentement qu’en réalité, donc 1 ms dure 1 seconde. La partie pâle d’une barre montre la plage des valeurs typiques."
           />
         </span>
       </div>

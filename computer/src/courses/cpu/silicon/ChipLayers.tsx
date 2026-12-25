@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
 import { Scene3D } from "../../../components/Scene3D";
-import { pick, T, useT } from "../../../i18n";
+import { T, useT } from "../../../i18n";
 import { CHIP_VIEW, buildChipLayers } from "./chipLayersScene";
 import { LAYERS, METALS, PAUSE_SECONDS, crossSeconds, type Metal } from "./chipStack";
 
@@ -130,7 +130,7 @@ export function ChipLayers() {
         title={{
           en: `3D cross-section of a chip, ${layer.name.en} selected${insulated ? "" : ", insulation removed"}, ${METALS[metal].name.en.toLowerCase()} wires`,
           ja: `チップの3D断面図。「${layer.name.ja}」を選択中${insulated ? "" : "、絶縁膜なし"}、${METALS[metal].name.ja}の配線`,
-          fr: `Coupe 3D d’une puce, couche « ${pick(layer.name, "fr")} » sélectionnée${insulated ? "" : ", sans isolant"}, fils en ${pick(METALS[metal].name, "fr").toLowerCase()}`,
+          fr: `Coupe 3D d’une puce, couche « ${layer.name.fr} » sélectionnée${insulated ? "" : ", sans isolant"}, fils en ${METALS[metal].name.fr.toLowerCase()}`,
         }}
         labels={{
           [layer.id]: <span className="si-3d-layer">{t(layer.name)}</span>,

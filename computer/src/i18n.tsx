@@ -3,14 +3,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 export const LANGS = ["en", "ja", "fr"] as const;
 export type Lang = (typeof LANGS)[number];
 
-/**
- * One piece of content in English and Japanese, and in French where a course has it.
- * `bun run lint:i18n` requires `fr` in the files listed in its `FRENCH` scope.
- */
-export type Bi<V = string> = Readonly<{ en: V; ja: V; fr?: V }>;
-
-/** Content in `lang`, or English where it has no French. */
-export const pick = <V,>(b: Bi<V>, lang: Lang): V => b[lang] ?? b.en;
+/** One piece of content in every supported language. */
+export type Bi<V = string> = Readonly<Record<Lang, V>>;
 
 const STORAGE_KEY = "lang";
 
@@ -43,10 +37,10 @@ export const useSetLang = () => useLangContext().setLang;
 /** Returns a picker for the current language: `t({ en: "Add", ja: "足す", fr: "Additionner" })`. */
 export function useT() {
   const lang = useLang();
-  return <V,>(b: Bi<V>): V => pick(b, lang);
+  return <V,>(b: Bi<V>): V => b[lang];
 }
 
 /** Inline translated JSX: `<T en={<>An <b>AND</b> gate</>} ja={<><b>AND</b> ゲート</>} fr={<>Une porte <b>AND</b></>} />`. */
 export function T(props: Bi<ReactNode>) {
-  return <>{pick(props, useLang())}</>;
+  return <>{props[useLang()]}</>;
 }

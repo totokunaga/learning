@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
-import { T, useT, type Bi } from "../../../i18n";
+import { T, useLang, useT, type Bi } from "../../../i18n";
 import { HDD, NVME, busyChips, doneBy, hddFinishTimes, readOrder, ssdFinishTimes, type Pattern } from "./timing";
 
 const N = 1024;
@@ -9,10 +9,11 @@ const RACE_MS = 5000;
 
 type Fit = "hdd" | "ssd";
 
-function formatMs(ms: number): string {
-  if (ms >= 1000) return `${(ms / 1000).toFixed(1)} s`;
-  if (ms >= 10) return `${ms.toFixed(1)} ms`;
-  return `${ms.toFixed(2)} ms`;
+function formatMs(ms: number, locale = "en"): string {
+  const fixed = (n: number, digits: number) => n.toLocaleString(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  if (ms >= 1000) return `${fixed(ms / 1000, 1)} s`;
+  if (ms >= 10) return `${fixed(ms, 1)} ms`;
+  return `${fixed(ms, 2)} ms`;
 }
 
 function useRaceClock(startedAt: number | null, length: number): number {
@@ -70,12 +71,13 @@ function Chips({ busy }: { busy: ReadonlySet<number> }) {
 }
 
 const PATTERN_TEXT: Record<Pattern, Bi> = {
-  sequential: { en: "In order", ja: "順番に" },
-  random: { en: "Scattered", ja: "ばらばら" },
+  sequential: { en: "In order", ja: "順番に", fr: "Dans l’ordre" },
+  random: { en: "Scattered", ja: "ばらばら", fr: "Dispersés" },
 };
 
 export function Race() {
   const t = useT();
+  const lang = useLang();
   const [pattern, setPattern] = useState<Pattern>("random");
   const [fit, setFit] = useState<Fit>("hdd");
   const [startedAt, setStartedAt] = useState<number | null>(null);
@@ -102,15 +104,15 @@ export function Race() {
     set(v);
     setStartedAt(null);
   };
-  const shown = (total: number) => formatMs(Math.min(now, total));
+  const shown = (total: number) => formatMs(Math.min(now, total), lang);
   const slow = scale < 1 ? Math.round(1 / scale) : null;
 
   return (
     <>
       <div className="sp-pickers">
-        <div className="sp-pills" role="radiogroup" aria-label={t({ en: "How the blocks sit", ja: "ブロックの並び方" })}>
+        <div className="sp-pills" role="radiogroup" aria-label={t({ en: "How the blocks sit", ja: "ブロックの並び方", fr: "Disposition des blocs" })}>
           <span className="sp-pills-label">
-            <T en="1,024 blocks of 4 KB" ja="4 KBのブロック1,024個" />
+            <T en="1,024 blocks of 4 KB" ja="4 KBのブロック1,024個" fr="1 024 blocs de 4 KB" />
           </span>
           {(["sequential", "random"] as const).map((p) => (
             <button key={p} type="button" role="radio" aria-checked={p === pattern} className={p === pattern ? "sp-pill on" : "sp-pill"} onClick={() => choose(setPattern, p)}>
@@ -118,13 +120,13 @@ export function Race() {
             </button>
           ))}
         </div>
-        <div className="sp-pills" role="radiogroup" aria-label={t({ en: "Playback speed", ja: "再生の速さ" })}>
+        <div className="sp-pills" role="radiogroup" aria-label={t({ en: "Playback speed", ja: "再生の速さ", fr: "Vitesse de l’animation" })}>
           <span className="sp-pills-label">
-            <T en="Match the playback speed to" ja="どちらに合わせて再生するか" />
+            <T en="Match the playback speed to" ja="どちらに合わせて再生するか" fr="Caler l’animation sur" />
           </span>
           {(["hdd", "ssd"] as const).map((f) => (
             <button key={f} type="button" role="radio" aria-checked={f === fit} className={f === fit ? "sp-pill on" : "sp-pill"} onClick={() => choose(setFit, f)}>
-              {f === "hdd" ? t({ en: "the HDD", ja: "HDD" }) : t({ en: "the SSD", ja: "SSD" })}
+              {f === "hdd" ? t({ en: "the HDD", ja: "HDD", fr: "le disque dur" }) : t({ en: "the SSD", ja: "SSD", fr: "le SSD" })}
             </button>
           ))}
         </div>
@@ -134,7 +136,7 @@ export function Race() {
         <div className="sp-lane">
           <div className="sp-lane-head">
             <strong>HDD</strong>
-            <span className="mono">{started ? shown(hddTotal) : "0.00 ms"}</span>
+            <span className="mono">{shown(started ? hddTotal : 0)}</span>
           </div>
           <div className="sp-lane-body">
             <Platter radius={radius} active={running && hddDone < N} />
@@ -147,7 +149,7 @@ export function Race() {
         <div className="sp-lane">
           <div className="sp-lane-head">
             <strong>NVMe SSD</strong>
-            <span className="mono">{started ? shown(ssdTotal) : "0.00 ms"}</span>
+            <span className="mono">{shown(started ? ssdTotal : 0)}</span>
           </div>
           <div className="sp-lane-body">
             <Chips busy={busy} />
@@ -161,15 +163,15 @@ export function Race() {
 
       <div className="controls">
         <button type="button" className="btn primary" disabled={running} onClick={() => setStartedAt(performance.now())}>
-          🏁 {over ? <T en="Race again" ja="もう一度" /> : <T en="Start the race" ja="レースを始める" />}
+          🏁 {over ? <T en="Race again" ja="もう一度" fr="Recommencer la course" /> : <T en="Start the race" ja="レースを始める" fr="Lancer la course" />}
         </button>
         <button type="button" className="btn" disabled={!running} onClick={() => setStartedAt(performance.now() - RACE_MS)}>
-          <T en="Skip to the end" ja="最後まで飛ばす" />
+          <T en="Skip to the end" ja="最後まで飛ばす" fr="Aller à la fin" />
         </button>
         <span className="sp-note">
           {slow
-            ? t({ en: `The race plays back ${slow.toLocaleString("en-US")} times slower. The clocks show real drive time.`, ja: `${slow.toLocaleString("en-US")}倍のスロー再生です。時計は本物のドライブの時間を示します。` })
-            : t({ en: `The race plays back ${(scale).toFixed(1)} times faster. The clocks show real drive time.`, ja: `${scale.toFixed(1)}倍の早送りです。時計は本物のドライブの時間を示します。` })}
+            ? t({ en: `The race plays back ${slow.toLocaleString("en-US")} times slower. The clocks show real drive time.`, ja: `${slow.toLocaleString("en-US")}倍のスロー再生です。時計は本物のドライブの時間を示します。`, fr: `La course est jouée ${slow.toLocaleString("fr")} fois plus lentement. Les chronomètres montrent le vrai temps du disque.` })
+            : t({ en: `The race plays back ${(scale).toFixed(1)} times faster. The clocks show real drive time.`, ja: `${scale.toFixed(1)}倍の早送りです。時計は本物のドライブの時間を示します。`, fr: `La course est jouée ${scale.toLocaleString("fr", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} fois plus vite. Les chronomètres montrent le vrai temps du disque.` })}
         </span>
       </div>
       <p className="sp-caption" aria-live="polite">
@@ -177,6 +179,7 @@ export function Race() {
           t({
             en: `The HDD took ${formatMs(hddTotal)} and the SSD took ${formatMs(ssdTotal)}. The SSD finished ${Math.round(hddTotal / ssdTotal)} times sooner.`,
             ja: `HDDは${formatMs(hddTotal)}、SSDは${formatMs(ssdTotal)}かかりました。SSDのほうが${Math.round(hddTotal / ssdTotal)}倍早く終わりました。`,
+            fr: `Le disque dur a mis ${formatMs(hddTotal, "fr")} et le SSD ${formatMs(ssdTotal, "fr")}. Le SSD a fini ${Math.round(hddTotal / ssdTotal)} fois plus tôt.`,
           })}
       </p>
     </>

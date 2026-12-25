@@ -5,7 +5,7 @@ import type { View } from "../../../components/sceneModel";
 import { useTicker } from "../../../components/ui";
 import { RealPhotos } from "../../../components/RealPhotos";
 import type { PhotoId } from "../../../photos";
-import { pick, T, useT, type Bi } from "../../../i18n";
+import { T, useT, type Bi } from "../../../i18n";
 import { DIES, PRINT_LAYERS, buildFabrication, type FabLabel, type FabStepId, type PrintLayerKind } from "./fabricationScene";
 
 const LAYER_NAMES: Record<PrintLayerKind, Bi> = {
@@ -207,7 +207,7 @@ export function Fabrication() {
         build={buildFabrication}
         state={{ step: step.id, phase: printPhase }}
         view={VIEW}
-        title={{ en: `Step ${index + 1}: ${step.label.en}, a 3D model`, ja: `ステップ${index + 1}：${step.label.ja}の3Dモデル`, fr: `Étape ${index + 1} : ${pick(step.label, "fr")}, un modèle 3D` }}
+        title={{ en: `Step ${index + 1}: ${step.label.en}, a 3D model`, ja: `ステップ${index + 1}：${step.label.ja}の3Dモデル`, fr: `Étape ${index + 1} : ${step.label.fr}, un modèle 3D` }}
         labels={stepLabels(printPhase, t)[step.id]}
       />
       <div className="controls">

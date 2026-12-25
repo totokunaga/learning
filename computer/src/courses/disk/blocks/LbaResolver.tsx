@@ -65,9 +65,9 @@ function wedge(r0: number, r1: number, a0: number, a1: number) {
 type HddPhase = "seek" | "spin" | "here";
 
 const HDD_TEXT: Record<HddPhase, (track: number, sector: number) => Bi> = {
-  seek: (t) => ({ en: `Swinging the head to track ${t}…`, ja: `ヘッドをトラック${t}へ動かしています…` }),
-  spin: (_, s) => ({ en: `Waiting for sector ${s} to come around under the head…`, ja: `セクタ${s}がヘッドの下に回ってくるのを待っています…` }),
-  here: (t, s) => ({ en: `Found it at track ${t}, sector ${s}.`, ja: `見つかりました。トラック${t}、セクタ${s}です。` }),
+  seek: (t) => ({ en: `Swinging the head to track ${t}…`, ja: `ヘッドをトラック${t}へ動かしています…`, fr: `Déplacement de la tête vers la piste ${t}…` }),
+  spin: (_, s) => ({ en: `Waiting for sector ${s} to come around under the head…`, ja: `セクタ${s}がヘッドの下に回ってくるのを待っています…`, fr: `Attente du secteur ${s}, qui doit passer sous la tête…` }),
+  here: (t, s) => ({ en: `Found it at track ${t}, sector ${s}.`, ja: `見つかりました。トラック${t}、セクタ${s}です。`, fr: `Trouvé sur la piste ${t}, secteur ${s}.` }),
 };
 
 function HddView({ lba, request }: { lba: number; request: number }) {
@@ -110,7 +110,7 @@ function HddView({ lba, request }: { lba: number; request: number }) {
   return (
     <div className="bk-drive">
       <div className="bk-drive-title">HDD</div>
-      <svg viewBox="0 0 300 250" role="img" aria-label={t({ en: `HDD platter. LBA ${lba} is track ${spot.track}, sector ${spot.sector}.`, ja: `HDDのプラッタ。LBA ${lba}はトラック${spot.track}、セクタ${spot.sector}です。` })}>
+      <svg viewBox="0 0 300 250" role="img" aria-label={t({ en: `HDD platter. LBA ${lba} is track ${spot.track}, sector ${spot.sector}.`, ja: `HDDのプラッタ。LBA ${lba}はトラック${spot.track}、セクタ${spot.sector}です。`, fr: `Plateau de disque dur. Le LBA ${lba} est sur la piste ${spot.track}, secteur ${spot.sector}.` })}>
         <motion.g style={{ rotate: spin }}>
           <circle cx={C.x} cy={C.y} r={R_OUT + 4} fill="#1e293b" stroke="#475569" />
           {TRACKS.map((n, track) =>
@@ -158,16 +158,17 @@ function HddView({ lba, request }: { lba: number; request: number }) {
         <motion.circle cx={sx} cy={sy} r={4} fill="var(--warn)" />
         <circle cx={PIVOT.x} cy={PIVOT.y} r={5} fill="#cbd5e1" />
         <motion.text x={mx} y={my} dy={-9} textAnchor="middle" fontSize={11} fill="var(--warn)">
-          {t({ en: "head", ja: "ヘッド" })}
+          {t({ en: "head", ja: "ヘッド", fr: "tête" })}
         </motion.text>
       </svg>
       <p className="bk-drive-note mono">
-        {t({ en: `track ${spot.track}, sector ${spot.sector}`, ja: `トラック${spot.track}、セクタ${spot.sector}` })}
+        {t({ en: `track ${spot.track}, sector ${spot.sector}`, ja: `トラック${spot.track}、セクタ${spot.sector}`, fr: `piste ${spot.track}, secteur ${spot.sector}` })}
       </p>
       <p className="bk-drive-say">
         {t({
           en: `The drive calculates it. Tracks before track ${spot.track} hold ${before} blocks, and ${lba} − ${before} = ${spot.sector}.`,
           ja: `計算で決まります。トラック${spot.track}より外側のトラックに${before}ブロックあるので、${lba} − ${before} = ${spot.sector}です。`,
+          fr: `Le disque le calcule. Les pistes avant la piste ${spot.track} contiennent ${before} blocs, et ${lba} − ${before} = ${spot.sector}.`,
         })}
       </p>
       <p className="bk-drive-status" aria-live="polite">
@@ -197,13 +198,13 @@ function SsdView({ lba, ssd, moved }: { lba: number; ssd: typeof START_SSD; move
           <tr>
             <th>LBA</th>
             <th>
-              <T en="chip" ja="チップ" />
+              <T en="chip" ja="チップ" fr="puce" />
             </th>
             <th>
-              <T en="block" ja="ブロック" />
+              <T en="block" ja="ブロック" fr="bloc" />
             </th>
             <th>
-              <T en="page" ja="ページ" />
+              <T en="page" ja="ページ" fr="page" />
             </th>
           </tr>
         </thead>
@@ -223,14 +224,14 @@ function SsdView({ lba, ssd, moved }: { lba: number; ssd: typeof START_SSD; move
           })}
         </tbody>
       </table>
-      <svg viewBox="0 0 296 234" role="img" aria-label={t({ en: `Four flash chips. LBA ${lba} is on chip ${here.chip}, block ${here.block}, page ${here.page}.`, ja: `4枚のフラッシュチップ。LBA ${lba}はチップ${here.chip}、ブロック${here.block}、ページ${here.page}にあります。` })}>
+      <svg viewBox="0 0 296 234" role="img" aria-label={t({ en: `Four flash chips. LBA ${lba} is on chip ${here.chip}, block ${here.block}, page ${here.page}.`, ja: `4枚のフラッシュチップ。LBA ${lba}はチップ${here.chip}、ブロック${here.block}、ページ${here.page}にあります。`, fr: `Quatre puces flash. Le LBA ${lba} est sur la puce ${here.chip}, bloc ${here.block}, page ${here.page}.` })}>
         {[0, 1, 2, 3].map((chip) => {
           const o = chipOrigin(chip);
           return (
             <g key={chip}>
               <rect x={o.x} y={o.y} width={CHIP_W} height={CHIP_H} rx={8} fill="#111827" stroke={chip === here.chip ? "var(--accent)" : "#334155"} strokeWidth={chip === here.chip ? 2 : 1} />
               <text x={o.x + 8} y={o.y + 16} fontSize={11} fill="var(--muted)">
-                {t({ en: `chip ${chip}`, ja: `チップ${chip}` })}
+                {t({ en: `chip ${chip}`, ja: `チップ${chip}`, fr: `puce ${chip}` })}
               </text>
             </g>
           );
@@ -266,13 +267,13 @@ function SsdView({ lba, ssd, moved }: { lba: number; ssd: typeof START_SSD; move
         )}
       </svg>
       <p className="bk-drive-note mono">
-        {t({ en: `chip ${here.chip}, block ${here.block}, page ${here.page}`, ja: `チップ${here.chip}、ブロック${here.block}、ページ${here.page}` })}
+        {t({ en: `chip ${here.chip}, block ${here.block}, page ${here.page}`, ja: `チップ${here.chip}、ブロック${here.block}、ページ${here.page}`, fr: `puce ${here.chip}, bloc ${here.block}, page ${here.page}` })}
       </p>
       <p className="bk-drive-say">
-        <T en="The drive looks it up in its mapping table. Each row of 4 pages is one block, and gray pages hold old copies." ja="対応表で調べます。4ページの横の列が1つのブロックで、灰色のページは古いコピーです。" />
+        <T en="The drive looks it up in its mapping table. Each row of 4 pages is one block, and gray pages hold old copies." ja="対応表で調べます。4ページの横の列が1つのブロックで、灰色のページは古いコピーです。" fr="Le disque le cherche dans sa table de correspondance. Chaque rangée de 4 pages est un bloc, et les pages grises contiennent d’anciennes copies." />
       </p>
       <p className="bk-drive-status" aria-live="polite">
-        {t({ en: `Found it in one lookup, with nothing to move or wait for. ${freePages(ssd)} pages are still free.`, ja: `対応表を1回調べるだけで見つかり、動かすものも待つものもありません。空きページは残り${freePages(ssd)}個です。` })}
+        {t({ en: `Found it in one lookup, with nothing to move or wait for. ${freePages(ssd)} pages are still free.`, ja: `対応表を1回調べるだけで見つかり、動かすものも待つものもありません。空きページは残り${freePages(ssd)}個です。`, fr: `Trouvé en une seule recherche, sans rien déplacer ni attendre. Il reste ${freePages(ssd)} pages libres.` })}
       </p>
     </div>
   );
@@ -301,6 +302,7 @@ export function LbaResolver() {
     setSaid({
       en: `The operating system wrote LBA ${lba} again. The HDD wrote over the same sector. The SSD wrote to a free page on chip ${w.to.chip} and marked the old page invalid. The address stayed ${lba}.`,
       ja: `OSがLBA ${lba}にもう一度書き込みました。HDDは同じセクタに上書きしました。SSDはチップ${w.to.chip}の空きページに書き、古いページを無効にしました。アドレスは${lba}のままです。`,
+      fr: `Le système d’exploitation a de nouveau écrit le LBA ${lba}. Le disque dur a écrit par-dessus le même secteur. Le SSD a écrit dans une page libre de la puce ${w.to.chip} et a marqué l’ancienne page comme invalide. L’adresse est restée ${lba}.`,
     });
   };
   const full = freePages(ssd) === 0;
@@ -308,9 +310,9 @@ export function LbaResolver() {
   return (
     <>
       <div className="bk-strip-label">
-        <T en="What the operating system sees: blocks numbered 0 to 39" ja="OSから見えるもの。0から39まで番号のついたブロック" />
+        <T en="What the operating system sees: blocks numbered 0 to 39" ja="OSから見えるもの。0から39まで番号のついたブロック" fr="Ce que voit le système d’exploitation : des blocs numérotés de 0 à 39" />
       </div>
-      <div className="bk-lbas" role="group" aria-label={t({ en: "Logical block addresses", ja: "論理ブロックアドレス" })}>
+      <div className="bk-lbas" role="group" aria-label={t({ en: "Logical block addresses", ja: "論理ブロックアドレス", fr: "Adresses de blocs logiques" })}>
         {Array.from({ length: BLOCKS }, (_, n) => (
           <button key={n} type="button" className={n === lba ? "bk-lba on" : "bk-lba"} onClick={() => pick(n)} aria-pressed={n === lba}>
             {n}
@@ -323,10 +325,10 @@ export function LbaResolver() {
       </div>
       <div className="controls">
         <button type="button" className="btn primary" onClick={rewrite} disabled={full}>
-          {t({ en: `Write LBA ${lba} again`, ja: `LBA ${lba}にもう一度書く` })}
+          {t({ en: `Write LBA ${lba} again`, ja: `LBA ${lba}にもう一度書く`, fr: `Réécrire le LBA ${lba}` })}
         </button>
         <button type="button" className="btn" onClick={() => (setSsd(START_SSD), setMoved(null), setSaid(null))}>
-          <T en="Reset the SSD" ja="SSDを元に戻す" />
+          <T en="Reset the SSD" ja="SSDを元に戻す" fr="Réinitialiser le SSD" />
         </button>
       </div>
       <p className="bk-caption" aria-live="polite">
@@ -334,6 +336,7 @@ export function LbaResolver() {
           <T
             en="No free pages are left. A real SSD would now run garbage collection to erase a block full of old copies."
             ja="空きページがなくなりました。本物のSSDなら、ここでガベージコレクションを動かし、古いコピーでいっぱいのブロックを消去します。"
+            fr="Il ne reste aucune page libre. Un vrai SSD lancerait maintenant le ramasse-miettes pour effacer un bloc plein d’anciennes copies."
           />
         ) : (
           said && t(said)

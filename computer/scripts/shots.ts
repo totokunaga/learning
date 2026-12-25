@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { readdirSync } from "node:fs";
 import { chromium } from "playwright-core";
 import { entries } from "../src/courses";
+import { LANGS } from "../src/i18n";
 
 const [base = "http://localhost:5180", ...ids] = process.argv.slice(2);
 if (ids.length === 0) {
@@ -28,7 +29,7 @@ mkdirSync(out, { recursive: true });
 const browser = await chromium.launch({ executablePath });
 let failures = 0;
 for (const id of ids)
-  for (const lang of entries.find((e) => e.hash === id)!.course.langs)
+  for (const lang of LANGS)
     for (const width of [1280, 420]) {
       const page = await browser.newPage({ viewport: { width, height: 900 } });
       const errors: string[] = [];

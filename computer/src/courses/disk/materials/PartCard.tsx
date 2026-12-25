@@ -15,7 +15,7 @@ export function PartButtons<Id extends string>({
 }) {
   const t = useT();
   return (
-    <div className="mat-pills" role="group" aria-label={t({ en: "Parts", ja: "部品" })}>
+    <div className="mat-pills" role="group" aria-label={t({ en: "Parts", ja: "部品", fr: "Pièces" })}>
       {ids.map((id) => (
         <button key={id} type="button" className={id === selected ? "mat-pill active" : "mat-pill"} aria-pressed={id === selected} onClick={() => onSelect(id === selected ? null : id)}>
           {t(table[id].name)}
@@ -30,7 +30,7 @@ export function PartCard({ info }: { info: PartInfo | null }) {
   if (!info)
     return (
       <p className="mat-card mat-card-empty">
-        <T en="Pick a part to see what it is made of and what it does. The other parts fade so you can see it." ja="部品を選ぶと、何でできていて何をするのかが出ます。ほかの部品はうすくなるので、選んだ部品がよく見えます。" />
+        <T en="Pick a part to see what it is made of and what it does. The other parts fade so you can see it." ja="部品を選ぶと、何でできていて何をするのかが出ます。ほかの部品はうすくなるので、選んだ部品がよく見えます。" fr="Choisissez une pièce pour voir de quoi elle est faite et à quoi elle sert. Les autres pièces s’estompent pour qu’elle reste visible." />
       </p>
     );
   return (
@@ -48,13 +48,13 @@ export function PartCard({ info }: { info: PartInfo | null }) {
         <dl className="mat-facts">
           <div>
             <dt>
-              <T en="Made of" ja="材料" />
+              <T en="Made of" ja="材料" fr="Matériaux" />
             </dt>
             <dd>{t(info.material)}</dd>
           </div>
           <div>
             <dt>
-              <T en="Job" ja="役目" />
+              <T en="Job" ja="役目" fr="Rôle" />
             </dt>
             <dd>{t(info.job)}</dd>
           </div>

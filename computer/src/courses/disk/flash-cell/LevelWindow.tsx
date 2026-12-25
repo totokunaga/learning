@@ -5,10 +5,10 @@ import { BITS, CELL_TYPES, layout, type CellType } from "./levels";
 
 /** Typical program/erase cycles a block survives. */
 const ENDURANCE: Readonly<Record<CellType, Bi>> = {
-  SLC: { en: "50,000 to 100,000", ja: "5万〜10万回" },
-  MLC: { en: "3,000 to 10,000", ja: "3,000〜10,000回" },
-  TLC: { en: "1,000 to 3,000", ja: "1,000〜3,000回" },
-  QLC: { en: "about 1,000 or fewer", ja: "約1,000回以下" },
+  SLC: { en: "50,000 to 100,000", ja: "5万〜10万回", fr: "50 000 à 100 000" },
+  MLC: { en: "3,000 to 10,000", ja: "3,000〜10,000回", fr: "3 000 à 10 000" },
+  TLC: { en: "1,000 to 3,000", ja: "1,000〜3,000回", fr: "1 000 à 3 000" },
+  QLC: { en: "about 1,000 or fewer", ja: "約1,000回以下", fr: "environ 1 000 ou moins" },
 };
 
 const X0 = 20;
@@ -35,7 +35,7 @@ export function LevelWindow() {
 
   return (
     <>
-      <div className="fc-pills" role="radiogroup" aria-label={t({ en: "Bits per cell", ja: "1セルあたりのビット数" })}>
+      <div className="fc-pills" role="radiogroup" aria-label={t({ en: "Bits per cell", ja: "1セルあたりのビット数", fr: "Bits par cellule" })}>
         {CELL_TYPES.map((c) => (
           <button
             key={c}
@@ -45,7 +45,7 @@ export function LevelWindow() {
             className={c === type ? "fc-pill active" : "fc-pill"}
             onClick={() => setType(c)}
           >
-            {c} <span className="fc-pill-bits">{t({ en: `${BITS[c]} bit${BITS[c] > 1 ? "s" : ""}`, ja: `${BITS[c]}ビット` })}</span>
+            {c} <span className="fc-pill-bits">{t({ en: `${BITS[c]} bit${BITS[c] > 1 ? "s" : ""}`, ja: `${BITS[c]}ビット`, fr: `${BITS[c]} bit${BITS[c] > 1 ? "s" : ""}` })}</span>
           </button>
         ))}
       </div>
@@ -56,6 +56,7 @@ export function LevelWindow() {
         aria-label={t({
           en: `${type}: ${n} threshold voltage ranges in the same window, ${n - 1} read voltages`,
           ja: `${type}：同じ幅に ${n} 個のしきい値電圧の範囲、読み出し電圧は ${n - 1} 個`,
+          fr: `${type} : ${n} plages de tension de seuil dans la même fenêtre, ${n - 1} tensions de lecture`,
         })}
       >
         <rect x={X0} y={PEAK - 22} width={W} height={BASE - PEAK + 22} rx={6} fill="var(--panel-2)" />
@@ -103,40 +104,40 @@ export function LevelWindow() {
           })}
         </g>
         <text x={X0 + 4} y={PEAK - 30} fontSize={14} fill="var(--warn)">
-          <T en="dashed lines: read voltages" ja="点線：読み出し電圧" />
+          <T en="dashed lines: read voltages" ja="点線：読み出し電圧" fr="pointillés : tensions de lecture" />
         </text>
         <text x={X0} y={200} fontSize={14} fill="var(--muted)">
-          <T en="◂ fewer electrons" ja="◂ 電子が少ない" />
+          <T en="◂ fewer electrons" ja="◂ 電子が少ない" fr="◂ moins d’électrons" />
         </text>
         <text x={X0 + W} y={200} fontSize={14} fill="var(--muted)" textAnchor="end">
-          <T en="more electrons ▸" ja="電子が多い ▸" />
+          <T en="more electrons ▸" ja="電子が多い ▸" fr="plus d’électrons ▸" />
         </text>
         <text x={X0 + W / 2} y={200} fontSize={14} fill="var(--muted)" textAnchor="middle">
-          <T en="threshold voltage" ja="しきい値電圧" />
+          <T en="threshold voltage" ja="しきい値電圧" fr="tension de seuil" />
         </text>
       </svg>
       <dl className="fc-stats">
         <div>
           <dt>
-            <T en="levels to tell apart" ja="区別するレベルの数" />
+            <T en="levels to tell apart" ja="区別するレベルの数" fr="niveaux à distinguer" />
           </dt>
           <dd>{n}</dd>
         </div>
         <div>
           <dt>
-            <T en="read voltages" ja="読み出し電圧の数" />
+            <T en="read voltages" ja="読み出し電圧の数" fr="tensions de lecture" />
           </dt>
           <dd>{n - 1}</dd>
         </div>
         <div>
           <dt>
-            <T en="bits per cell, compared with SLC" ja="1つのセルに入るビット（SLC比）" />
+            <T en="bits per cell, compared with SLC" ja="1つのセルに入るビット（SLC比）" fr="bits par cellule, par rapport à la SLC" />
           </dt>
           <dd>×{BITS[type]}</dd>
         </div>
         <div>
           <dt>
-            <T en="typical program/erase cycles" ja="書き込み・消去サイクルの目安" />
+            <T en="typical program/erase cycles" ja="書き込み・消去サイクルの目安" fr="cycles d’écriture-effacement typiques" />
           </dt>
           <dd>{t(ENDURANCE[type])}</dd>
         </div>

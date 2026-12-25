@@ -95,7 +95,7 @@ function HddMini({ property, bump }: { property: Property; bump: number }) {
         </motion.g>
       )}
       {property === "bit" && (
-        <Bubble label={<T en="cobalt alloy film" ja="コバルト合金の膜" />}>
+        <Bubble label={<T en="cobalt alloy film" ja="コバルト合金の膜" fr="alliage de cobalt" />}>
           {[0, 1, 2, 3, 4].map((i) => {
             const up = [true, false, false, true, false][i];
             const x = 150 + i * 22;
@@ -135,7 +135,7 @@ function SsdMini({ property, bump }: { property: Property; bump: number }) {
         </motion.g>
       )}
       {property === "bit" && (
-        <Bubble label={<T en="flash cell" ja="フラッシュのセル" />}>
+        <Bubble label={<T en="flash cell" ja="フラッシュのセル" fr="cellule flash" />}>
           <rect x={166} y={22} width={76} height={14} rx={2} fill="#64748b" />
           <rect x={166} y={38} width={76} height={20} rx={2} fill="#1e293b" stroke="var(--electron)" strokeOpacity={0.6} />
           <rect x={166} y={60} width={76} height={16} rx={2} fill="var(--warn)" opacity={0.35} />
@@ -161,7 +161,7 @@ export function Compare() {
 
   return (
     <>
-      <div className="mat-pills" role="group" aria-label={t({ en: "Property to compare", ja: "くらべる性質" })}>
+      <div className="mat-pills" role="group" aria-label={t({ en: "Property to compare", ja: "くらべる性質", fr: "Propriété à comparer" })}>
         {PROPERTIES.map((p) => (
           <button key={p} type="button" className={p === property ? "mat-pill active" : "mat-pill"} aria-pressed={p === property} onClick={() => pick(p)}>
             {t(COMPARE[p].label)}
@@ -169,7 +169,7 @@ export function Compare() {
         ))}
         {property === "shock" && (
           <button type="button" className="btn" onClick={() => setBump((b) => b + 1)}>
-            <T en="Bump again" ja="もう一度ゆらす" />
+            <T en="Bump again" ja="もう一度ゆらす" fr="Nouveau choc" />
           </button>
         )}
       </div>

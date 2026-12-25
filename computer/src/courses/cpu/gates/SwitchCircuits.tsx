@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BitSwitch, Stage } from "../../../components/ui";
-import { pick, useT, type Bi } from "../../../i18n";
+import { useT, type Bi } from "../../../i18n";
 import { GATES, type GateKind } from "./logic";
 import { Dot, type Point } from "./svg";
 
@@ -267,7 +267,7 @@ export function SwitchCircuits() {
       <svg viewBox="0 0 600 240" width={600} role="img" aria-label={t({
           en: `${circuit.wiring.en} switches make the ${circuit.gate} gate. Lamp is ${lit ? "on" : "off"}.`,
           ja: `${circuit.wiring.ja}のスイッチで${circuit.gate}ゲートができます。ランプは${lit ? "点灯" : "消灯"}しています。`,
-          fr: `Des interrupteurs ${pick(circuit.wiring, "fr").toLowerCase()} forment la porte ${circuit.gate}. La lampe est ${lit ? "allumée" : "éteinte"}.`,
+          fr: `Des interrupteurs ${circuit.wiring.fr.toLowerCase()} forment la porte ${circuit.gate}. La lampe est ${lit ? "allumée" : "éteinte"}.`,
         })}>
         {circuit.segments.map((s) => (
           <CurrentWire key={s.d} d={s.d} live={s.live(inputs)} />

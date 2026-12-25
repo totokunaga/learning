@@ -28,11 +28,21 @@ export default function FtlLesson() {
               （FTL）というソフトウェアでこれを解決します。FTLは、それぞれのデータがどこにあるかを記録し、有効なページを別の場所へ写して消去ブロックを空け、すり減り方をチップ全体にならします。
             </>
           }
+          fr={
+            <>
+              La leçon précédente a laissé un problème. Chaque modification laisse derrière elle une page invalide. Le seul
+              moyen de libérer des pages invalides est d’effacer un bloc entier, ce qui efface aussi les pages valides qu’il
+              contient encore. Le contrôleur du SSD résout ce problème avec un logiciel appelé{" "}
+              <strong>couche de traduction flash</strong> (flash translation layer), ou FTL. La FTL sait où se trouve chaque
+              morceau de données, libère des blocs d’effacement en copiant ailleurs leurs pages valides, et répartit l’usure sur
+              toute la puce.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="A map from logical to physical" ja="論理ブロックから物理的な場所への対応表" />
+        <T en="A map from logical to physical" ja="論理ブロックから物理的な場所への対応表" fr="Du logique au physique" />
       </h2>
       <p>
         <T
@@ -53,13 +63,25 @@ export default function FtlLesson() {
               を持っています。論理ブロック1つにつき1つの項目があり、いまどの物理ページに入っているかを記録しています。書き込むたびに、項目が1つ書き換わります。本物のページには4 KBの論理ブロックがいくつも入ります。この図では簡単にするため、論理ブロック1つがページ1つに入るものとしています。
             </>
           }
+          fr={
+            <>
+              Le système d’exploitation demande les données par adresse de bloc logique, ou LBA, un numéro qui part de 0. Un bloc
+              logique est un morceau des données du système d’exploitation, pas un bloc d’effacement. Le système d’exploitation
+              s’attend à relire dans le bloc 7 ce qu’il y a écrit en dernier. Dans le SSD, pourtant, chaque réécriture va dans
+              une nouvelle page. Le contrôleur tient donc une <strong>table de correspondance</strong>. La table a une entrée par
+              bloc logique, et cette entrée indique quelle page physique contient ce bloc en ce moment. Chaque écriture modifie
+              une entrée. Une vraie page contient plusieurs blocs logiques de 4 KB. Pour garder les démos simples, un bloc
+              logique remplit ici une page.
+            </>
+          }
         />
       </p>
       <Stage
-        title={{ en: "The mapping table", ja: "対応表" }}
+        title={{ en: "The mapping table", ja: "対応表", fr: "La table de correspondance" }}
         hint={{
           en: "Write the same logical block a few times and watch its arrow jump to a new page each time.",
           ja: "同じ論理ブロックを何回か書いて、そのたびに矢印が新しいページへ移るのを見てみましょう。",
+          fr: "Écrivez plusieurs fois le même bloc logique et regardez sa flèche sauter vers une nouvelle page à chaque fois.",
         }}
       >
         <MapTable />
@@ -79,13 +101,18 @@ export default function FtlLesson() {
                 のメモリが必要です。Samsungの 1 TB の 870 EVO は、基板に 1 GB のDRAMを積んでいます。
               </>
             }
+            fr={
+              <>
+                La table est grande. Avec une entrée de 4 octets par bloc logique de 4 KB, un disque de 1 TB a besoin d’environ 1 GB de mémoire rien que pour la table. Le 870 EVO de 1 TB de Samsung a 1 GB de DRAM sur sa carte.
+              </>
+            }
           />
         </p>
       </Callout>
       <RealPhotos ids={["ssd-board-controller"]} />
 
       <h2>
-        <T en="Garbage collection" ja="ガベージコレクション" />
+        <T en="Garbage collection" ja="ガベージコレクション" fr="Le ramasse-miettes" />
       </h2>
       <p>
         <T
@@ -102,6 +129,15 @@ export default function FtlLesson() {
               書き直すたびに、空きページは減っていきます。空きの消去ブロックが少なくなると、コントローラは
               <strong>ガベージコレクション</strong>
               を行います。無効なページがいちばん多い消去ブロックを選び、そのブロックの有効なページを別の空きページに写し、対応表を書き換えてから、そのブロックを消去します。「RAMのしくみ」の「ヒープ」のレッスンで見たガベージコレクションと考え方は似ていますが、こちらが空けるのはヒープのメモリではなく、フラッシュのブロックです。
+            </>
+          }
+          fr={
+            <>
+              Les réécritures consomment les pages libres. Quand il reste peu de blocs d’effacement libres, le contrôleur lance le{" "}
+              <strong>ramasse-miettes</strong> (garbage collection). Il choisit le bloc d’effacement qui a le plus de pages
+              invalides, copie les pages valides de ce bloc dans des pages libres ailleurs, met à jour la table et efface le bloc.
+              L’idée ressemble au ramasse-miettes de la leçon « Le tas » du cours « Au cœur de la RAM », mais celui-ci libère des
+              blocs de flash, pas de la mémoire du tas.
             </>
           }
         />
@@ -124,20 +160,32 @@ export default function FtlLesson() {
               といいます。2なら、コンピュータが保存した1バイトが、フラッシュには2回書かれるということです。SSDは、コンピュータからは見えない<strong>予備の領域</strong>をフラッシュの中に持っています。予備の領域が大きいほど、空きブロックがなくなるのが遅くなるので、それぞれのブロックはガベージコレクションに選ばれるまで長く待ちます。そのあいだに無効なページが増えるので、写す有効なページは少なくなり、書き込み増幅も小さくなります。
             </>
           }
+          fr={
+            <>
+              Ces copies sont des écritures que l’ordinateur n’a jamais demandées. La quantité écrite dans la flash divisée par la
+              quantité que l’ordinateur a demandé d’écrire s’appelle l’<strong>amplification d’écriture</strong>. Une valeur de 2
+              signifie que chaque octet enregistré par l’ordinateur est écrit deux fois dans la flash. Les SSD gardent une{" "}
+              <strong>zone de réserve</strong> de flash que l’ordinateur ne voit pas. Avec une zone de réserve plus grande, les
+              blocs libres s’épuisent plus tard, donc chaque bloc attend plus longtemps avant que le ramasse-miettes le choisisse.
+              D’ici là, davantage de ses pages sont devenues invalides, il reste donc moins de pages valides à copier, et
+              l’amplification d’écriture reste plus faible.
+            </>
+          }
         />
       </p>
       <Stage
-        title={{ en: "Garbage collection at work", ja: "ガベージコレクションのようす" }}
+        title={{ en: "Garbage collection at work", ja: "ガベージコレクションのようす", fr: "Le ramasse-miettes à l’œuvre" }}
         hint={{
           en: "Press Keep writing. Write amplification stays at ×1.00 until garbage collection copies its first page, then rises. A gold outline marks the block that garbage collection picked.",
           ja: "「書き続ける」を押しましょう。書き込み増幅は、ガベージコレクションが最初のページを写すまでは×1.00ですが、そのあと上がっていきます。金色の枠は、ガベージコレクションが選んだブロックです。",
+          fr: "Appuyez sur Continuer à écrire. L’amplification d’écriture reste à ×1,00 jusqu’à ce que le ramasse-miettes copie sa première page, puis elle augmente. Un contour doré marque le bloc choisi par le ramasse-miettes.",
         }}
       >
         <GcSim />
       </Stage>
 
       <h2>
-        <T en="Wear leveling" ja="ウェアレベリング" />
+        <T en="Wear leveling" ja="ウェアレベリング" fr="La répartition de l’usure" />
       </h2>
       <p>
         <T
@@ -151,6 +199,13 @@ export default function FtlLesson() {
           ja={
             <>
               消去のたびに、セルのトンネル酸化膜は少しずつ傷みます。TLCのブロックがもつのは、書き込みと消去を1,000〜3,000回くり返すくらいです。1つのファイルをいつも同じいくつかの消去ブロックに保存し直すと、そのブロックだけがすり減り、ほかのブロックは新品のままになります。
+            </>
+          }
+          fr={
+            <>
+              Chaque effacement use un peu l’oxyde tunnel des cellules. Un bloc TLC supporte environ 1 000 à 3 000 cycles
+              d’écriture-effacement. Si un fichier était enregistré encore et encore dans les mêmes quelques blocs d’effacement,
+              ces blocs s’useraient pendant que les autres resteraient neufs.
             </>
           }
         />
@@ -171,13 +226,24 @@ export default function FtlLesson() {
               は、消去の回数をならすしくみです。コントローラは空きブロックが必要になると、消去回数がいちばん少ないものを選びます。ブロックの中には、古い写真のような、まったく変わらないデータが入ったものもあります。そうしたブロックは、ほとんど消去されません。こうしたブロックの消去回数が、いちばんすり減ったブロックよりずっと少なくなると、コントローラはそのデータを消去回数の多いブロックへ動かしてから、あまり使われていなかったブロックを消去します。すり減ったブロックには変わらないデータが入るので、そのブロックは休めます。新しい書き込みは、まだすり減っていないブロックが引き受けます。
             </>
           }
+          fr={
+            <>
+              La <strong>répartition de l’usure</strong> (wear leveling) étale les effacements. Quand le contrôleur a besoin d’un
+              bloc libre, il prend celui qui a été effacé le moins de fois. Certains blocs contiennent des données froides,
+              c’est-à-dire des données qui ne changent jamais, comme de vieilles photos. Ces blocs ne sont presque jamais effacés.
+              Quand l’un d’eux a beaucoup moins d’effacements que le bloc le plus usé, le contrôleur déplace ses données vers un
+              bloc qui a été effacé de nombreuses fois, puis efface le bloc peu utilisé. Le bloc usé contient alors des données
+              qui ne changent jamais, donc il se repose, et le bloc neuf reçoit les nouvelles écritures.
+            </>
+          }
         />
       </p>
       <Stage
-        title={{ en: "Erase counts with and without wear leveling", ja: "ウェアレベリングのあり・なしでの消去回数" }}
+        title={{ en: "Erase counts with and without wear leveling", ja: "ウェアレベリングのあり・なしでの消去回数", fr: "Nombre d’effacements avec et sans répartition de l’usure" }}
         hint={{
           en: "Run the same workload on two drives and compare the most-worn block in each.",
           ja: "2台のドライブに同じ書き込みをして、それぞれのいちばんすり減ったブロックを比べてみましょう。",
+          fr: "Lancez la même charge de travail sur deux disques et comparez le bloc le plus usé de chacun.",
         }}
       >
         <WearMap />
@@ -194,6 +260,12 @@ export default function FtlLesson() {
             ja={
               <>
                 Samsungは、1 TB の 870 EVO について、5年の保証期間中に 600 TB まで書き込めるとしています。ドライブ全体を600回うめつくすのと同じ量です。
+              </>
+            }
+            fr={
+              <>
+                Samsung annonce pour le 870 EVO de 1 TB une endurance de 600 TB écrits sur ses 5 ans de garantie. Cela revient à
+                remplir le disque entier 600 fois.
               </>
             }
           />

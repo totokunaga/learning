@@ -28,16 +28,19 @@ function narrate(lines: number, gc: Gc): Bi {
     return {
       en: `A garbage collector starts from the variables on the stack and follows each pointer. It marks every block it reaches: ${list(MARKED)}.`,
       ja: `ガベージコレクタは、スタックにある変数から出発して、それぞれのポインタをたどります。たどり着いたブロックすべてに印をつけます。${list(MARKED)} です。`,
+      fr: `Un ramasse-miettes part des variables de la pile et suit chaque pointeur. Il marque chaque bloc qu’il atteint : ${list(MARKED)}.`,
     };
   if (gc === "swept")
     return {
       en: `Then it sweeps. It frees every block it did not mark. ${freeBytes(SWEPT.next.heap)} bytes are free again, so the next malloc(16) would work.`,
       ja: `次にスイープします。印のついていないブロックを、すべて解放します。空きが${freeBytes(SWEPT.next.heap)}バイトに戻ったので、次の malloc(16) は成功します。`,
+      fr: `Puis il balaie. Il libère chaque bloc qu’il n’a pas marqué. ${freeBytes(SWEPT.next.heap)} octets sont de nouveau libres : le prochain malloc(16) réussirait donc.`,
     };
   if (lines === 0)
     return {
       en: "main has three pointer variables on the stack, and the heap is empty. Press Next line to run the program.",
       ja: "main には、スタック上にポインタ変数が3つあります。ヒープは空っぽです。「次の行へ」を押して、プログラムを実行しましょう。",
+      fr: "main a trois variables pointeurs sur la pile, et le tas est vide. Appuyez sur Ligne suivante pour exécuter le programme.",
     };
   const line = LEAK_SCRIPT[lines - 1]!;
   const before = WORLDS[lines - 1]!;
@@ -48,22 +51,24 @@ function narrate(lines: number, gc: Gc): Bi {
 
   const what: Bi =
     line.kind === "copy"
-      ? { en: `${line.v} = ${line.from} copies the address. Now ${line.v} and ${line.from} point at the same block.`, ja: `${line.v} = ${line.from} でアドレスを写します。これで ${line.v} と ${line.from} は同じブロックを指します。` }
+      ? { en: `${line.v} = ${line.from} copies the address. Now ${line.v} and ${line.from} point at the same block.`, ja: `${line.v} = ${line.from} でアドレスを写します。これで ${line.v} と ${line.from} は同じブロックを指します。`, fr: `${line.v} = ${line.from} copie l’adresse. ${line.v} et ${line.from} pointent maintenant sur le même bloc.` }
       : target === null || target === undefined
         ? {
             en: `malloc returns NULL, so ${line.v} is NULL. The heap is full, yet ${leakedBytes} of its ${SIZE} bytes are blocks no variable points at.`,
             ja: `malloc が NULL を返したので、${line.v} は NULL です。ヒープはいっぱいですが、${SIZE}バイトのうち${leakedBytes}バイトは、どの変数からも指されていないブロックです。`,
+            fr: `malloc renvoie NULL : ${line.v} vaut donc NULL. Le tas est plein, et pourtant ${leakedBytes} de ses ${SIZE} octets sont des blocs vers lesquels aucune variable ne pointe.`,
           }
-        : { en: `${line.v} gets a ${line.size}-byte block at ${addr(target)}.`, ja: `${line.v} が、${addr(target)} にある${line.size}バイトのブロックを受け取ります。` };
+        : { en: `${line.v} gets a ${line.size}-byte block at ${addr(target)}.`, ja: `${line.v} が、${addr(target)} にある${line.size}バイトのブロックを受け取ります。`, fr: `${line.v} reçoit un bloc de ${line.size} octets à ${addr(target)}.` };
   const leak: Bi = fresh.length
     ? {
         en: ` Nothing points at the block at ${list(fresh)} anymore, so the program can never free it. That block has leaked.`,
         ja: `${list(fresh)} のブロックは、もうどこからも指されていないので、プログラムは二度と解放できません。このブロックはリークしました。`,
+        fr: ` Plus rien ne pointe vers le bloc situé à ${list(fresh)} : le programme ne pourra jamais le libérer. C’est une fuite.`,
       }
-    : { en: "", ja: "" };
+    : { en: "", ja: "", fr: "" };
   const full: Bi =
-    line.kind === "malloc" && target !== null && freeBytes(after.heap) === 0 ? { en: " The heap is now full.", ja: "これでヒープはいっぱいです。" } : { en: "", ja: "" };
-  return { en: what.en + leak.en + full.en, ja: what.ja + leak.ja + full.ja };
+    line.kind === "malloc" && target !== null && freeBytes(after.heap) === 0 ? { en: " The heap is now full.", ja: "これでヒープはいっぱいです。", fr: " Le tas est maintenant plein." } : { en: "", ja: "", fr: "" };
+  return { en: what.en + leak.en + full.en, ja: what.ja + leak.ja + full.ja, fr: what.fr + leak.fr + full.fr };
 }
 
 export function Leaks() {
@@ -85,24 +90,25 @@ export function Leaks() {
   };
   const nextLabel: Bi =
     lines < LEAK_SCRIPT.length
-      ? { en: "Next line ▶", ja: "次の行へ ▶" }
+      ? { en: "Next line ▶", ja: "次の行へ ▶", fr: "Ligne suivante ▶" }
       : gc === "none"
-        ? { en: "Garbage collector: mark ✓", ja: "ガベージコレクタ：マーク ✓" }
-        : { en: "Garbage collector: sweep 🧹", ja: "ガベージコレクタ：スイープ 🧹" };
+        ? { en: "Garbage collector: mark ✓", ja: "ガベージコレクタ：マーク ✓", fr: "Ramasse-miettes : marquer ✓" }
+        : { en: "Garbage collector: sweep 🧹", ja: "ガベージコレクタ：スイープ 🧹", fr: "Ramasse-miettes : balayer 🧹" };
 
   return (
     <Stage
-      title={{ en: "Pointers and leaks", ja: "ポインタとリーク" }}
+      title={{ en: "Pointers and leaks", ja: "ポインタとリーク", fr: "Pointeurs et fuites" }}
       hint={{
         en: "Run the program line by line, and watch for blocks that lose their last arrow. Then pretend this program ran in a language with a garbage collector, and run one to free them.",
         ja: "プログラムを1行ずつ実行して、最後の矢印をなくしたブロックに注目しましょう。そのあと、この言語にガベージコレクタがあるつもりで動かして、それらを解放しましょう。",
+        fr: "Exécutez le programme ligne par ligne, et repérez les blocs qui perdent leur dernière flèche. Imaginez ensuite que ce programme tourne dans un langage doté d’un ramasse-miettes, et lancez-en un pour les libérer.",
       }}
     >
       <div className="heap-split">
         <div className="heap-code">
           <CodeListing
             lines={SOURCE}
-            label={{ en: "A C program that leaks memory", ja: "メモリリークするC言語のプログラム" }}
+            label={{ en: "A C program that leaks memory", ja: "メモリリークするC言語のプログラム", fr: "Un programme C qui a des fuites de mémoire" }}
             active={gc === "none" && lines > 0 ? lines - 1 : null}
           />
         </div>
@@ -114,10 +120,11 @@ export function Leaks() {
           aria-label={t({
             en: `Three pointer variables on the stack and a 64-byte heap. ${lost.length} blocks leaked.`,
             ja: `スタック上の3つのポインタ変数と、64バイトのヒープ。リークしたブロックは${lost.length}個。`,
+            fr: `Trois variables pointeurs sur la pile et un tas de 64 octets. Blocs perdus : ${lost.length}.`,
           })}
         >
           <text x={STRIP_X} y={16} fontSize={12} fontWeight={800} style={{ fill: "var(--accent-2)" }}>
-            {t({ en: "stack: main's frame", ja: "スタック：main のフレーム" })}
+            {t({ en: "stack: main's frame", ja: "スタック：main のフレーム", fr: "pile : cadre de main" })}
           </text>
           {VARS.map((v, i) => {
             const value = world.vars[v];
@@ -136,7 +143,7 @@ export function Leaks() {
           })}
 
           <text x={STRIP_X} y={STRIP_Y - 10} fontSize={12} fontWeight={800} style={{ fill: "var(--warn)" }}>
-            {t({ en: "heap", ja: "ヒープ" })}
+            {t({ en: "heap", ja: "ヒープ", fr: "tas" })}
           </text>
           <HeapStrip
             heap={world.heap}
@@ -145,9 +152,9 @@ export function Leaks() {
             look={(b) => (lost.includes(b.start) ? "leaked" : gc === "marked" && MARKED.includes(b.start) ? "marked" : "used")}
             tag={(b) =>
               lost.includes(b.start)
-                ? t({ en: "leaked", ja: "リーク" })
+                ? t({ en: "leaked", ja: "リーク", fr: "fuite" })
                 : gc === "marked" && MARKED.includes(b.start)
-                  ? t({ en: "✓ marked", ja: "✓ 印あり" })
+                  ? t({ en: "✓ marked", ja: "✓ 印あり", fr: "✓ marqué" })
                   : null
             }
           />
@@ -187,10 +194,10 @@ export function Leaks() {
           }}
           disabled={lines === 0}
         >
-          {t({ en: "Start over", ja: "最初から" })}
+          {t({ en: "Start over", ja: "最初から", fr: "Recommencer" })}
         </button>
         <span className="heap-readout-inline">
-          {t({ en: `Leaked: ${bytesAt(world.heap, lost)} B`, ja: `リーク：${bytesAt(world.heap, lost)}B` })}
+          {t({ en: `Leaked: ${bytesAt(world.heap, lost)} B`, ja: `リーク：${bytesAt(world.heap, lost)}B`, fr: `Fuite : ${bytesAt(world.heap, lost)} B` })}
         </span>
       </div>
     </Stage>

@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BitSwitch } from "../../../components/ui";
-import { pick, T, useT, type Bi } from "../../../i18n";
+import { T, useT, type Bi } from "../../../i18n";
 
 const LINE_Y = 142;
 const GATE_X = 320;
@@ -166,7 +166,7 @@ export function Abstraction() {
           </button>
         ))}
       </div>
-      <svg viewBox="0 0 640 220" width="100%" role="img" aria-label={t({ en: `${view.label.en}, gate ${gate ? 1 : 0}`, ja: `${view.label.ja}、ゲート ${gate ? 1 : 0}`, fr: `${pick(view.label, "fr")}, grille ${gate ? 1 : 0}` })}>
+      <svg viewBox="0 0 640 220" width="100%" role="img" aria-label={t({ en: `${view.label.en}, gate ${gate ? 1 : 0}`, ja: `${view.label.ja}、ゲート ${gate ? 1 : 0}`, fr: `${view.label.fr}, grille ${gate ? 1 : 0}` })}>
         <line x1={40} x2={200} y1={LINE_Y} y2={LINE_Y} stroke="var(--muted)" strokeWidth={3} />
         <line x1={440} x2={600} y1={LINE_Y} y2={LINE_Y} stroke="var(--muted)" strokeWidth={3} />
         <circle cx={40} cy={LINE_Y} r={6} fill="var(--muted)" />

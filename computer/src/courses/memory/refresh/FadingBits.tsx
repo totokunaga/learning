@@ -8,7 +8,7 @@ const ROWS = 6;
 const COLS = 12;
 const TICK_MS = 450;
 
-const LEFT = 70;
+const LEFT = 82;
 const TOP = 12;
 const CELL_W = 40;
 const CELL_H = 42;
@@ -24,25 +24,30 @@ function describe(sim: Sim, refreshOn: boolean, wrong: number): Bi {
     return {
       en: "Every cell holds the bit that was written. The dashed line marks half charge. Press Play and watch the charge leak.",
       ja: "どのセルにも、書き込んだとおりのビットが入っています。点線は電荷が半分の位置です。「再生」を押して、電荷が漏れていく様子を見ましょう。",
+      fr: "Chaque cellule garde le bit qu’on y a écrit. Le trait pointillé marque la moitié de la charge. Appuyez sur « Lancer » et regardez la charge fuir.",
     };
   if (refreshOn && wrong === 0)
     return {
       en: "Refresh rewrites one row per step. Each cell gets back to full charge before it drops below the line. Every bit is still right.",
       ja: "リフレッシュが1ステップに1行ずつ書き戻しています。どのセルも、点線より下がる前に満タンに戻ります。ビットはすべて正しいままです。",
+      fr: "Le rafraîchissement réécrit une rangée par étape. Chaque cellule retrouve sa pleine charge avant de passer sous le trait. Tous les bits restent justes.",
     };
   if (refreshOn)
     return {
       en: `Refresh is on again, but it writes back what it reads. The ${wrong} bits that already flipped stay wrong.`,
       ja: `リフレッシュは再びONですが、読んだ値をそのまま書き戻します。すでに反転した${wrong}個のビットは、まちがったままです。`,
+      fr: `Le rafraîchissement est de nouveau activé, mais il réécrit ce qu’il lit. Les ${wrong} bits déjà inversés restent faux.`,
     };
   if (wrong === 0)
     return {
       en: "Refresh is off. The charge keeps leaking, and nothing restores it.",
       ja: "リフレッシュはOFFです。電荷は漏れ続け、満タンには戻りません。",
+      fr: "Le rafraîchissement est désactivé. La charge continue de fuir, et rien ne la restaure.",
     };
   return {
     en: `${wrong} cells have dropped below the line. They now read as 0, but a 1 was written there. Turn refresh on and see if it helps.`,
     ja: `${wrong}個のセルが点線より下がりました。1を書いたのに、いまは0と読まれます。リフレッシュをONにすると直るでしょうか？`,
+    fr: `${wrong} cellules sont passées sous le trait. Elles se lisent maintenant comme des 0, alors qu’on y avait écrit un 1. Activez le rafraîchissement : est-ce que cela aide ?`,
   };
 }
 
@@ -93,17 +98,18 @@ export function FadingBits() {
 
   return (
     <Stage
-      title={{ en: "Watch the bits fade", ja: "ビットが消えていく様子を見よう" }}
+      title={{ en: "Watch the bits fade", ja: "ビットが消えていく様子を見よう", fr: "Regardez les bits s’effacer" }}
       hint={{
         en: "Press Play with refresh on. Then turn refresh off and count the wrong bits. Turn refresh back on. Do the wrong bits become right again?",
         ja: "リフレッシュONのまま「再生」を押しましょう。次にリフレッシュをOFFにして、まちがったビットを数えましょう。もう一度ONにすると、まちがったビットは元に戻るでしょうか？",
+        fr: "Appuyez sur « Lancer » avec le rafraîchissement activé. Puis désactivez-le et comptez les bits faux. Réactivez le rafraîchissement. Les bits faux redeviennent-ils justes ?",
       }}
     >
       <svg
         viewBox={`0 0 ${W} ${H}`}
         width={W}
         role="img"
-        aria-label={t({ en: `${ROWS} rows of DRAM cells, ${wrong} bits wrong`, ja: `DRAMのセル${ROWS}行、まちがったビット${wrong}個` })}
+        aria-label={t({ en: `${ROWS} rows of DRAM cells, ${wrong} bits wrong`, ja: `DRAMのセル${ROWS}行、まちがったビット${wrong}個`, fr: `${ROWS} rangées de cellules DRAM, ${wrong} bits faux` })}
       >
         {sim.refreshed !== null && (
           <g fill="var(--accent-2)">
@@ -125,7 +131,7 @@ export function FadingBits() {
           return (
             <g key={r} fontSize={12} fontWeight={700} style={{ fill: active ? "var(--accent-2)" : "var(--muted)" }}>
               <text x={LEFT - 24} y={y} textAnchor="end">
-                {t({ en: `row ${r}`, ja: `行 ${r}` })}
+                {t({ en: `row ${r}`, ja: `行 ${r}`, fr: `rangée ${r}` })}
               </text>
               {active && (
                 <text x={LEFT - 8} y={y} textAnchor="end">
@@ -142,25 +148,25 @@ export function FadingBits() {
 
       <div className="refresh-stats">
         <span>
-          <T en="Time passed" ja="経過時間" /> <strong className="mono">{sim.ticks}</strong>
+          <T en="Time passed" ja="経過時間" fr="Temps écoulé" /> <strong className="mono">{sim.ticks}</strong>
         </span>
         <span className={wrong ? "refresh-bad" : undefined}>
-          <T en="Wrong bits" ja="まちがったビット" /> <strong className="mono">{wrong}</strong>
+          <T en="Wrong bits" ja="まちがったビット" fr="Bits faux" /> <strong className="mono">{wrong}</strong>
         </span>
       </div>
 
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => setPlaying((p) => !p)}>
-          {playing ? <T en="Pause" ja="一時停止" /> : <T en="Play" ja="再生" />}
+          {playing ? <T en="Pause" ja="一時停止" fr="Pause" /> : <T en="Play" ja="再生" fr="Lancer" />}
         </button>
         <button type="button" className={refreshOn ? "btn refresh-on" : "btn"} aria-pressed={refreshOn} onClick={() => setRefreshOn((r) => !r)}>
-          {refreshOn ? <T en="Refresh: ON" ja="リフレッシュ：ON" /> : <T en="Refresh: OFF" ja="リフレッシュ：OFF" />}
+          {refreshOn ? <T en="Refresh: ON" ja="リフレッシュ：ON" fr="Rafraîchissement : ON" /> : <T en="Refresh: OFF" ja="リフレッシュ：OFF" fr="Rafraîchissement : OFF" />}
         </button>
         <button type="button" className="btn" onClick={() => setSim((s) => step(s, refreshOn))} disabled={playing}>
-          <T en="One step" ja="1ステップ進める" />
+          <T en="One step" ja="1ステップ進める" fr="Une étape" />
         </button>
         <button type="button" className="btn" onClick={reset}>
-          <T en="Write fresh data" ja="データを書き直す" />
+          <T en="Write fresh data" ja="データを書き直す" fr="Réécrire les données" />
         </button>
       </div>
       <p className="refresh-status" aria-live="polite">

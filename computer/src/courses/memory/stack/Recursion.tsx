@@ -35,21 +35,23 @@ export function Recursion() {
   const start: Bi = {
     en: `Press Run to call fact(${n}). Our toy stack has ${CAPACITY} slots, one value each. Every frame takes 2 slots: its return address and one variable, r in main or n in fact. So ${CAPACITY / 2} frames fit.`,
     ja: `「実行」を押して fact(${n}) を呼びましょう。このおもちゃのスタックには、値を1つずつ入れる枠が${CAPACITY}個あります。フレームは1つにつき2枠使います。戻りアドレスと、変数1つ（main なら r、fact なら n）です。だから、フレームは${CAPACITY / 2}個まで入ります。`,
+    fr: `Appuyez sur Lancer pour appeler fact(${n}). Notre pile jouet a ${CAPACITY} cases, une valeur par case. Chaque cadre prend 2 cases : son adresse de retour et une variable, r dans main ou n dans fact. ${CAPACITY / 2} cadres y tiennent donc.`,
   };
 
   return (
     <Stage
-      title={{ en: "Recursion and stack overflow", ja: "再帰とスタックオーバーフロー" }}
+      title={{ en: "Recursion and stack overflow", ja: "再帰とスタックオーバーフロー", fr: "Récursivité et débordement de pile" }}
       hint={{
         en: "Run it for a small n, then try n = 8, which needs one more frame than the toy stack holds. Then delete the base case and run it again.",
         ja: "小さい n で実行してから、n = 8 を試しましょう。n = 8 では、おもちゃのスタックに入る数より、フレームが1つ多く必要です。次に、終了条件を消してもう一度実行してみましょう。",
+        fr: "Lancez le programme avec un petit n, puis essayez n = 8, qui demande un cadre de plus que ce que la pile jouet peut contenir. Supprimez ensuite le cas de base et relancez.",
       }}
     >
       <div className="stack-split">
         <div className="stack-code">
           <CodeListing
             lines={factSource(n)}
-            label={{ en: "A recursive factorial function in C", ja: "C言語で書いた、再帰で階乗を求める関数" }}
+            label={{ en: "A recursive factorial function in C", ja: "C言語で書いた、再帰で階乗を求める関数", fr: "Une fonction factorielle récursive en C" }}
             active={snap.line}
             struck={baseCase ? NO_LINES : BASE_LINE}
           />
@@ -65,7 +67,7 @@ export function Recursion() {
                   setN(Number(e.target.value));
                   restart();
                 }}
-                aria-label={t({ en: "The value of n", ja: "n の値" })}
+                aria-label={t({ en: "The value of n", ja: "n の値", fr: "La valeur de n" })}
               />
             </label>
             <label className="stack-check">
@@ -77,7 +79,7 @@ export function Recursion() {
                   restart();
                 }}
               />
-              <T en={<>Delete the base case</>} ja={<>終了条件を消す</>} />
+              <T en={<>Delete the base case</>} ja={<>終了条件を消す</>} fr={<>Supprimer le cas de base</>} />
             </label>
           </div>
         </div>
@@ -90,12 +92,13 @@ export function Recursion() {
           label={{
             en: `The stack, with ${snap.m.frames.length} frames${crashed ? ", overflowed" : ""}`,
             ja: `フレームが${snap.m.frames.length}個あるスタック${crashed ? "。オーバーフローしています" : ""}`,
+            fr: `La pile, avec ${snap.m.frames.length} cadres${crashed ? ", débordée" : ""}`,
           }}
         />
       </div>
       <p className={crashed ? "stack-say bad" : "stack-say"} aria-live="polite">
         <span className="stack-step">
-          {t({ en: `${snap.m.sp} of ${CAPACITY} slots`, ja: `${CAPACITY}枠中${snap.m.sp}枠` })}
+          {t({ en: `${snap.m.sp} of ${CAPACITY} slots`, ja: `${CAPACITY}枠中${snap.m.sp}枠`, fr: `${snap.m.sp} cases sur ${CAPACITY}` })}
         </span>
         {t(snap.event ? describe(snap.event, true) : start)}
       </p>
@@ -107,7 +110,7 @@ export function Recursion() {
             setPlaying((p) => !p);
           }}
         >
-          {playing ? t({ en: "⏸ Pause", ja: "⏸ 一時停止" }) : t({ en: "⏵ Run", ja: "⏵ 実行" })}
+          {playing ? t({ en: "⏸ Pause", ja: "⏸ 一時停止", fr: "⏸ Pause" }) : t({ en: "⏵ Run", ja: "⏵ 実行", fr: "⏵ Lancer" })}
         </button>
         <button
           className="btn"
@@ -117,10 +120,10 @@ export function Recursion() {
           }}
           disabled={at === last}
         >
-          {t({ en: "Step", ja: "1手進める" })}
+          {t({ en: "Step", ja: "1手進める", fr: "Étape" })}
         </button>
         <button className="btn" onClick={restart} disabled={at === 0}>
-          {t({ en: "Start over", ja: "最初から" })}
+          {t({ en: "Start over", ja: "最初から", fr: "Recommencer" })}
         </button>
       </div>
     </Stage>

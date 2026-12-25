@@ -21,8 +21,8 @@ const colorOf = (fn: string) => FN_COLOR[fn] ?? "var(--accent)";
 export const frameLabel = (f: { fn: string; args: readonly number[] }) => `${f.fn}(${f.args.join(", ")})`;
 
 function returnText(w: Extract<Word, { kind: "ret" }>): Bi {
-  if (!w.to) return { en: "↩ start code", ja: "↩ 起動コード" };
-  return { en: `↩ ${w.to.fn}, line ${w.to.line + 1}`, ja: `↩ ${w.to.fn} の${w.to.line + 1}行目` };
+  if (!w.to) return { en: "↩ start code", ja: "↩ 起動コード", fr: "↩ code de démarrage" };
+  return { en: `↩ ${w.to.fn}, line ${w.to.line + 1}`, ja: `↩ ${w.to.fn} の${w.to.line + 1}行目`, fr: `↩ ${w.to.fn}, ligne ${w.to.line + 1}` };
 }
 
 export function stackHeight(capacity: number, rowH: number, guard: boolean) {
@@ -68,7 +68,7 @@ export function StackView({
   return (
     <svg viewBox={`0 0 ${VIEW_W} ${height}`} width={VIEW_W} className="stack-view" role="img" aria-label={t(label)}>
       <text x={ROW_X + ROW_W / 2} y={16} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-        {t({ en: "▲ higher addresses", ja: "▲ 大きいアドレス" })}
+        {t({ en: "▲ higher addresses", ja: "▲ 大きいアドレス", fr: "▲ adresses plus hautes" })}
       </text>
 
       {m.words.map((_, i) => (
@@ -128,7 +128,7 @@ export function StackView({
           </defs>
           {!crash && (
             <text x={ROW_X + ROW_W / 2} y={bottom + GUARD_H / 2 + 4} textAnchor="middle" fontSize={11} fontWeight={700} style={{ fill: "var(--bad)" }}>
-              {t({ en: "guard: off limits", ja: "ガード：立ち入り禁止" })}
+              {t({ en: "guard: off limits", ja: "ガード：立ち入り禁止", fr: "page de garde : interdite" })}
             </text>
           )}
         </g>
@@ -183,7 +183,7 @@ export function StackView({
       )}
 
       <text x={ROW_X + ROW_W / 2} y={height - 8} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-        {t({ en: "▼ the stack grows toward lower addresses", ja: "▼ スタックは小さいアドレスへ伸びる" })}
+        {t({ en: "▼ the stack grows toward lower addresses", ja: "▼ スタックは小さいアドレスへ伸びる", fr: "▼ la pile grandit vers les adresses basses" })}
       </text>
     </svg>
   );

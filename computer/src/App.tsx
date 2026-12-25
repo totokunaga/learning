@@ -2,16 +2,12 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion, useReducedMotion } from "motion/react";
 import { courses, entries } from "./courses";
 import { InterviewCard } from "./components/InterviewCard";
-import { LANGS, pick, T, useLang, useSetLang, useT, type Bi, type Lang } from "./i18n";
+import { LANGS, T, useLang, useSetLang, useT, type Bi, type Lang } from "./i18n";
 import { THEMES, useTheme, type Theme } from "./theme";
 
 /** Short codes on the switch, and each language's own name for screen readers. */
 const LANG_LABEL: Record<Lang, string> = { en: "en", ja: "jp", fr: "fr" };
 const LANG_NAME: Record<Lang, string> = { en: "English", ja: "日本語", fr: "Français" };
-/** Shown on a course that has no text in the chosen language. Only French can be missing. */
-const UNTRANSLATED: Partial<Record<Lang, string>> = {
-  fr: "Ce cours n’est pas encore traduit en français. Il s’affiche donc en anglais.",
-};
 const THEME_ICON: Record<Theme, string> = { dark: "☾", light: "☀" };
 const THEME_LABEL: Record<Theme, Bi> = { dark: { en: "Dark", ja: "ダーク", fr: "Sombre" }, light: { en: "Light", ja: "ライト", fr: "Clair" } };
 
@@ -90,7 +86,7 @@ export default function App() {
     });
 
   useEffect(() => {
-    document.title = pick({ en: "Inside the Computer", ja: "コンピュータのしくみ", fr: "Au cœur de l’ordinateur" }, lang);
+    document.title = { en: "Inside the Computer", ja: "コンピュータのしくみ", fr: "Au cœur de l’ordinateur" }[lang];
   }, [lang]);
 
   useEffect(() => {
@@ -179,7 +175,6 @@ export default function App() {
           <AnimatePresence mode="wait">
             <motion.article
               key={entry.hash}
-              lang={course.langs.includes(lang) ? lang : "en"}
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -16 }}
@@ -199,11 +194,6 @@ export default function App() {
                 </h1>
                 <p className="lesson-tagline">{t(page.tagline)}</p>
               </header>
-              {!course.langs.includes(lang) && (
-                <p className="lang-note" lang={lang}>
-                  {UNTRANSLATED[lang]}
-                </p>
-              )}
               <page.Body />
               {entry.interview && <InterviewCard key={entry.hash} id={entry.hash} interview={entry.interview} />}
             </motion.article>
@@ -215,7 +205,7 @@ export default function App() {
             </button>
             <button className="btn primary" onClick={() => go(index + 1)} disabled={index === entries.length - 1}>
               {next
-                ? t({ en: `Next: ${next.title.en} →`, ja: `次へ：${next.title.ja} →`, fr: `Suivant : ${pick(next.title, "fr")} →` })
+                ? t({ en: `Next: ${next.title.en} →`, ja: `次へ：${next.title.ja} →`, fr: `Suivant : ${next.title.fr} →` })
                 : t({ en: "This is the last page", ja: "これが最後のページです", fr: "C’est la dernière page" })}
             </button>
           </footer>

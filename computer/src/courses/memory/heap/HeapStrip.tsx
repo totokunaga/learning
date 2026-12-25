@@ -66,7 +66,7 @@ export function HeapStrip({
         .filter((b) => !b.used)
         .map((b) => (
           <text key={`free-t-${b.start}`} x={xOf(b.start + b.size / 2)} y={y + h / 2 + 4} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-            {b.size >= 16 ? t({ en: `free ${b.size} B`, ja: `空き ${b.size}B` }) : t({ en: "free", ja: "空き" })}
+            {b.size >= 16 ? t({ en: `free ${b.size} B`, ja: `空き ${b.size}B`, fr: `libre ${b.size} B` }) : t({ en: "free", ja: "空き", fr: "libre" })}
           </text>
         ))}
 

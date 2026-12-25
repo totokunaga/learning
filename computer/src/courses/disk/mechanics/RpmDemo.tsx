@@ -52,7 +52,7 @@ export function RpmDemo() {
 
   return (
     <>
-      <div className="mech-pills" role="group" aria-label={t({ en: "Spin speed", ja: "回転数" })}>
+      <div className="mech-pills" role="group" aria-label={t({ en: "Spin speed", ja: "回転数", fr: "Vitesse de rotation" })}>
         {RPMS.map((r) => (
           <button key={r} type="button" className={r === rpm ? "mech-pill active" : "mech-pill"} aria-pressed={r === rpm} onClick={() => choose(r)}>
             {r} RPM
@@ -66,7 +66,7 @@ export function RpmDemo() {
             state={{ platterDeg, waitingDeg: waiting?.sectorDeg ?? null }}
             view={VIEW}
             aspect={1}
-            title={{ en: `3D view of a platter spinning at ${rpm} RPM, with the head over its outer ring`, ja: `${rpm} RPM で回るプラッタと、外側の輪の上にあるヘッドの3D図` }}
+            title={{ en: `3D view of a platter spinning at ${rpm} RPM, with the head over its outer ring`, ja: `${rpm} RPM で回るプラッタと、外側の輪の上にあるヘッドの3D図`, fr: `Vue 3D d’un plateau qui tourne à ${rpm} RPM, avec la tête au-dessus de son anneau extérieur` }}
             labels={{ rpm }}
           />
         </div>
@@ -74,42 +74,43 @@ export function RpmDemo() {
           <dl className="mech-big">
             <div>
               <dt>
-                <T en="One turn" ja="1回転" />
+                <T en="One turn" ja="1回転" fr="Un tour" />
               </dt>
               <dd>{fmtMs(turnMs(rpm))}</dd>
             </div>
             <div>
               <dt>
-                <T en="Average wait, half a turn" ja="平均の待ち時間（半回転）" />
+                <T en="Average wait, half a turn" ja="平均の待ち時間（半回転）" fr="Attente moyenne, un demi-tour" />
               </dt>
               <dd className="accent">{fmtMs(averageWaitMs(rpm))}</dd>
             </div>
           </dl>
           <div className="controls">
             <button type="button" className="btn primary" onClick={readOne} disabled={waiting !== null}>
-              <T en="Read a random sector" ja="ランダムなセクタを読む" />
+              <T en="Read a random sector" ja="ランダムなセクタを読む" fr="Lire un secteur au hasard" />
             </button>
             <button type="button" className="btn" onClick={readMany}>
-              <T en="Read 50 more at once" ja="さらに50個を一度に読む" />
+              <T en="Read 50 more at once" ja="さらに50個を一度に読む" fr="Lire 50 de plus d’un coup" />
             </button>
           </div>
           <p className="mech-status" aria-live="polite">
             {waited !== null
-              ? t({ en: `Waiting for the marked sector: ${fmtMs(waited)}`, ja: `色のついたセクタを待っています：${fmtMs(waited)}` })
+              ? t({ en: `Waiting for the marked sector: ${fmtMs(waited)}`, ja: `色のついたセクタを待っています：${fmtMs(waited)}`, fr: `Attente du secteur marqué : ${fmtMs(waited).replace(".", ",")}` })
               : avg !== null
                 ? t({
                     en: `Average of ${samples.length} ${samples.length === 1 ? "read" : "reads"}: ${fmtMs(avg)}`,
                     ja: `${samples.length}回の読み出しの平均：${fmtMs(avg)}`,
+                    fr: `Moyenne sur ${samples.length} ${samples.length === 1 ? "lecture" : "lectures"} : ${fmtMs(avg).replace(".", ",")}`,
                   })
-                : t({ en: "Read a few sectors and watch the average.", ja: "いくつかのセクタを読んで、平均を見てみましょう。" })}
+                : t({ en: "Read a few sectors and watch the average.", ja: "いくつかのセクタを読んで、平均を見てみましょう。", fr: "Lisez quelques secteurs et observez la moyenne." })}
           </p>
         </div>
       </div>
 
       <p className="mech-chart-title">
-        <T en="Each dot is one wait" ja="点の1つ1つが、1回の待ち時間" />
+        <T en="Each dot is one wait" ja="点の1つ1つが、1回の待ち時間" fr="Chaque point est une attente" />
       </p>
-      <svg viewBox="0 20 640 130" width="100%" role="img" aria-label={t({ en: "Each dot is one wait for a sector", ja: "点の1つ1つが、セクタを待った時間" })}>
+      <svg viewBox="0 20 640 130" width="100%" role="img" aria-label={t({ en: "Each dot is one wait for a sector", ja: "点の1つ1つが、セクタを待った時間", fr: "Chaque point est l’attente d’un secteur" })}>
         <rect x={CHART.x0} y={CHART.top - 6} width={chartX(turnMs(rpm)) - CHART.x0} height={CHART.rows * 9 + 12} rx={6} fill="var(--panel-2)" />
         {samples.map((ms, i) => (
           <circle key={i} cx={chartX(ms)} cy={CHART.top + ((i * 5) % CHART.rows) * 9} r={4} fill="var(--warn)" opacity={0.75} />
@@ -128,13 +129,13 @@ export function RpmDemo() {
       </svg>
       <div className="mech-legend">
         <span>
-          <i className="dash" /> <T en="half a turn" ja="半回転" />
+          <i className="dash" /> <T en="half a turn" ja="半回転" fr="un demi-tour" />
         </span>
         <span>
-          <i className="solid" /> <T en="your average" ja="あなたの平均" />
+          <i className="solid" /> <T en="your average" ja="あなたの平均" fr="votre moyenne" />
         </span>
         <span>
-          <i className="box" /> <T en="one full turn" ja="1回転ぶん" />
+          <i className="box" /> <T en="one full turn" ja="1回転ぶん" fr="un tour complet" />
         </span>
       </div>
     </>

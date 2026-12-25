@@ -56,7 +56,7 @@ export function CellCircuit({ charge, wordLine, bitLine, bitBottom, flow, fillSe
         style={{ fill: wordLine ? "var(--accent-2)" : "var(--off)", transition: "fill .3s" }}
       />
       <text x={556} y={CELL.wordY - 12} textAnchor="end" fontSize={13} fontWeight={700} style={{ fill: wordLine ? "var(--accent-2)" : "var(--muted)" }}>
-        {t(wordLine ? { en: "word line: ON", ja: "ワード線：ON" } : { en: "word line: OFF", ja: "ワード線：OFF" })}
+        {t(wordLine ? { en: "word line: ON", ja: "ワード線：ON", fr: "ligne de mot : ON" } : { en: "word line: OFF", ja: "ワード線：OFF", fr: "ligne de mot : OFF" })}
       </text>
 
       <path
@@ -66,7 +66,7 @@ export function CellCircuit({ charge, wordLine, bitLine, bitBottom, flow, fillSe
         style={{ stroke: level(bitLine), transition: "stroke .4s" }}
       />
       <text x={CELL.bitX + 10} y={CELL.bitTop + 12} fontSize={13} fontWeight={700} fill="var(--muted)">
-        {t({ en: "bit line", ja: "ビット線" })}
+        {t({ en: "bit line", ja: "ビット線", fr: "ligne de bit" })}
       </text>
 
       <path d={`M${CELL.bitX} ${CELL.wireY} H${CELL.body.x}`} stroke="var(--muted)" strokeWidth={4} />
@@ -81,10 +81,10 @@ export function CellCircuit({ charge, wordLine, bitLine, bitBottom, flow, fillSe
         style={{ fill: wordLine ? "color-mix(in srgb, var(--accent-2) 35%, var(--panel))" : "var(--panel-2)", stroke: "var(--muted)", transition: "fill .3s" }}
       />
       <text x={CELL.gateX} y={CELL.body.y + 19} textAnchor="middle" fontSize={11} fontWeight={800} style={{ fill: wordLine ? "var(--text)" : "var(--muted)" }}>
-        {t(wordLine ? { en: "ON", ja: "ON" } : { en: "OFF", ja: "OFF" })}
+        {t(wordLine ? { en: "ON", ja: "ON", fr: "ON" } : { en: "OFF", ja: "OFF", fr: "OFF" })}
       </text>
       <text x={CELL.gateX} y={CELL.body.y + CELL.body.h + 18} textAnchor="middle" fontSize={12} fill="var(--muted)">
-        {t({ en: "transistor", ja: "トランジスタ" })}
+        {t({ en: "transistor", ja: "トランジスタ", fr: "transistor" })}
       </text>
 
       {flow && (
@@ -124,7 +124,7 @@ export function CellCircuit({ charge, wordLine, bitLine, bitBottom, flow, fillSe
         ))}
       </g>
       <text x={CELL.cap.x + CELL.cap.w + 12} y={CELL.cap.y + 18} fontSize={13} fontWeight={700} fill="var(--muted)">
-        {t({ en: "capacitor", ja: "コンデンサ" })}
+        {t({ en: "capacitor", ja: "コンデンサ", fr: "condensateur" })}
       </text>
       <text x={CELL.cap.x + CELL.cap.w + 12} y={CELL.cap.y + 40} fontSize={13} fontFamily="var(--mono)" fill="var(--text)">
         {Math.round(charge * 100)}%

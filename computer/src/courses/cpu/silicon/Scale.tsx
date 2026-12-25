@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate } from "motion/react";
 import { Scene3D } from "../../../components/Scene3D";
 import type { View } from "../../../components/sceneModel";
-import { pick, T, useT, type Bi } from "../../../i18n";
+import { T, useT, type Bi } from "../../../i18n";
 import { MAX_VIEW_NM, THINGS, formatNm, niceLength, viewNm, type ThingId } from "./sizes";
 import { buildScale } from "./scaleScene";
 
@@ -58,7 +58,7 @@ export function ScaleZoom() {
               thing.id,
               <span className="si-zoom-name">
                 <i style={{ background: thing.color }} />
-                {t({ en: `${NAMES[thing.id].en}, ${formatNm(thing.sizeNm)}`, ja: `${NAMES[thing.id].ja} ${formatNm(thing.sizeNm)}`, fr: `${pick(NAMES[thing.id], "fr")}, ${formatNm(thing.sizeNm).replace(".", ",")}` })}
+                {t({ en: `${NAMES[thing.id].en}, ${formatNm(thing.sizeNm)}`, ja: `${NAMES[thing.id].ja} ${formatNm(thing.sizeNm)}`, fr: `${NAMES[thing.id].fr}, ${formatNm(thing.sizeNm).replace(".", ",")}` })}
               </span>,
             ]),
           ),

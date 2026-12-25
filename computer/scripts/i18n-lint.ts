@@ -12,8 +12,6 @@ const isProse = (text: string) => PROSE.test(text) && !JAPANESE.test(text) && !P
 const GLSL = /#include </;
 const SENTENCE = /[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}/;
 const TEXT_ATTRS = new Set(["aria-label", "alt", "title", "placeholder"]);
-/** Files whose text must also be in French: the CPU course and everything the app shows around it. */
-const FRENCH = ["src/App.tsx", "src/glossary.ts", "src/components/", "src/courses/index.ts", "src/courses/cpu/"];
 type Branch = "en" | "ja" | "fr";
 
 type Problem = { file: string; line: number; rule: string; text: string };
@@ -56,7 +54,6 @@ function literalText(n: ts.Expression | undefined): string | undefined {
 function lint(file: string): Problem[] {
   const src = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const out: Problem[] = [];
-  const french = FRENCH.some((f) => file.replace(ROOT, "").startsWith(f));
   const report = (node: ts.Node, rule: string, text: string) =>
     out.push({ file: file.replace(ROOT, ""), line: src.getLineAndCharacterOfPosition(node.getStart()).line + 1, rule, text: text.trim().slice(0, 80) });
 
@@ -71,14 +68,12 @@ function lint(file: string): Problem[] {
       const en = literalText(get("en")?.initializer), ja = literalText(get("ja")?.initializer), fr = literalText(get("fr")?.initializer);
       if (en !== undefined && en === ja && isProse(en)) report(node, "untranslated-pair", en);
       if (en !== undefined && en === fr && SENTENCE.test(en)) report(node, "english-in-fr", en);
-      if (french && get("en") && get("ja") && !get("fr")) report(node, "missing-fr", node.getText());
     }
     if (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) {
       const attr = (k: string) => node.attributes.properties.find((p) => nameOf(p) === k) as ts.JsxAttribute | undefined;
       const en = literalText(attr("en")?.initializer as ts.Expression), ja = literalText(attr("ja")?.initializer as ts.Expression), fr = literalText(attr("fr")?.initializer as ts.Expression);
       if (en !== undefined && en === ja && isProse(en)) report(node, "untranslated-pair", en);
       if (en !== undefined && en === fr && SENTENCE.test(en)) report(node, "english-in-fr", en);
-      if (french && attr("en") && attr("ja") && !attr("fr")) report(node, "missing-fr", node.getText());
     }
 
     if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && !CSS_VALUE.test(node.text) && !GLSL.test(node.text) && branch(node) !== "en" && branch(node) !== "fr" && !exempt(node))

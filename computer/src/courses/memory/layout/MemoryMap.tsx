@@ -30,11 +30,11 @@ export const SEGMENT_COLOR: Record<SegmentId, string> = {
 };
 
 export const SEGMENT_NAME: Record<SegmentId, Bi> = {
-  stack: { en: "stack", ja: "スタック" },
-  heap: { en: "heap", ja: "ヒープ" },
-  bss: { en: "BSS", ja: "BSS" },
-  data: { en: "data", ja: "データ" },
-  text: { en: "text", ja: "テキスト" },
+  stack: { en: "stack", ja: "スタック", fr: "pile" },
+  heap: { en: "heap", ja: "ヒープ", fr: "tas" },
+  bss: { en: "BSS", ja: "BSS", fr: "BSS" },
+  data: { en: "data", ja: "データ", fr: "données" },
+  text: { en: "text", ja: "テキスト", fr: "code" },
 };
 
 /** The vertical center of the row a place's chips sit on. The text segment has a code row and a constants row. */
@@ -86,24 +86,24 @@ export function MemoryMap({
   return (
     <g transform={`translate(${x} ${y})`}>
       <text x={MAP_W / 2} y={14} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-        {t({ en: "▲ high addresses", ja: "▲ 大きいアドレス" })}
+        {t({ en: "▲ high addresses", ja: "▲ 大きいアドレス", fr: "▲ adresses hautes" })}
       </text>
       <text x={MAP_W / 2} y={MAP_H - 6} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-        {t({ en: "▼ low addresses", ja: "▼ 小さいアドレス" })}
+        {t({ en: "▼ low addresses", ja: "▼ 小さいアドレス", fr: "▼ adresses basses" })}
       </text>
 
       <rect x={1} y={GAP.y + 4} width={MAP_W - 2} height={GAP.h - 8} rx={8} strokeDasharray="4 5" style={{ fill: "none", stroke: "var(--line)" }} />
       <text x={MAP_W / 2} y={GAP.y + GAP.h / 2 + 4} textAnchor="middle" fontSize={11} style={{ fill: "var(--muted)" }}>
-        {t({ en: "unused", ja: "未使用" })}
+        {t({ en: "unused", ja: "未使用", fr: "inutilisé" })}
       </text>
       {segments.stack.ready && (
         <text x={14} y={GAP.y + 20} fontSize={11} style={{ fill: SEGMENT_COLOR.stack }}>
-          {t({ en: "↓ grows down", ja: "↓ 下へ伸びる" })}
+          {t({ en: "↓ grows down", ja: "↓ 下へ伸びる", fr: "↓ grandit vers le bas" })}
         </text>
       )}
       {segments.heap.ready && (
         <text x={14} y={GAP.y + GAP.h - 10} fontSize={11} style={{ fill: SEGMENT_COLOR.heap }}>
-          {t({ en: "↑ grows up", ja: "↑ 上へ伸びる" })}
+          {t({ en: "↑ grows up", ja: "↑ 上へ伸びる", fr: "↑ grandit vers le haut" })}
         </text>
       )}
 
@@ -133,7 +133,7 @@ export function MemoryMap({
               <>
                 <line x1={8} x2={MAP_W - 8} y1={b.y + b.h / 2} y2={b.y + b.h / 2} strokeDasharray="3 4" style={{ stroke: color, opacity: 0.6 }} />
                 <text x={12} y={b.y + (b.h * 3) / 4 + 4} fontSize={11} style={{ fill: color }}>
-                  {t({ en: "constants", ja: "定数" })}
+                  {t({ en: "constants", ja: "定数", fr: "constantes" })}
                 </text>
               </>
             )}

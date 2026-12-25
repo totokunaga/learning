@@ -10,7 +10,7 @@ Write for an introductory student of the subject unless the user names another a
 - Lessons ordered so that each one builds on the ones before it, such as by time, by scale, or from simple to complex.
 - Each lesson has 2 to 4 short prose sections, 2 or 3 interactive `Stage`s, one or two `Callout`s, and two or more open questions at the end. The student answers each in their own words, then opens a hidden model answer to compare. In `computer/` they are job interview questions, each tagged with the `Track`s that get asked it. A course on another subject replaces `Track` and its labels in `InterviewCard.tsx`.
 - Real images of what the lesson is about: objects, specimens, places, artworks, maps, documents, or people.
-- English and Japanese for every string a student sees, switched from the sidebar.
+- English and Japanese for every string a student sees, switched from the sidebar. `computer/` also has French. A course copied from it must write French too, because `Bi` requires every language in `LANGS` in `src/i18n.tsx`. Remove `fr` there to drop it.
 - No horizontal page scroll at 1280px or 420px.
 - Prose follows the `unslop` rules.
 

@@ -23,11 +23,19 @@ export default function LayoutLesson() {
               前のレッスンで、どのプログラムも自分専用の仮想アドレスを持つことを学びました。この仮想アドレスの範囲全体を、アドレス空間と呼びます。アドレス空間はとても広く、64ビットのPCの多くでは128 TBあります。プログラムが使うのはそのうちのいくつかの部分だけです。部分ごとに、入れるものの種類が決まっています。どの部分に何が入るかがわかれば、C言語の1行を見て、そのバイトがどこに置かれるかを言えるようになります。
             </>
           }
+          fr={
+            <>
+              Dans la leçon précédente, chaque programme a reçu son propre ensemble d’adresses virtuelles, appelé son espace
+              d’adressage. Cet espace est immense, 128 TB sur la plupart des PC 64 bits, et un programme n’en utilise que quelques
+              parties. Chaque partie contient une seule sorte de choses. Une fois que vous savez quelle partie contient quoi, vous
+              pouvez regarder une ligne de C et dire où ses octets vont se trouver.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="Five segments" ja="5つのセグメント" />
+        <T en="Five segments" ja="5つのセグメント" fr="Cinq segments" />
       </h2>
       <p>
         <T
@@ -39,6 +47,11 @@ export default function LayoutLesson() {
           ja={
             <>
               この部分を<strong>セグメント</strong>と呼びます。アドレスの小さいほうから順に、次のとおりです。
+            </>
+          }
+          fr={
+            <>
+              Ces parties s’appellent des <strong>segments</strong>. Des adresses les plus basses aux plus hautes, ce sont :
             </>
           }
         />
@@ -58,6 +71,14 @@ export default function LayoutLesson() {
                 <strong>テキスト</strong>：すべての<Term def={GLOSSARY.function}>関数</Term>の<Term def={GLOSSARY.machineCode}>機械語</Term>と、<Term def={GLOSSARY.stringLiteral}>文字列リテラル</Term>などの定数です。テキストセグメントは読み取り専用です。本物のプログラムでは、定数をコードのとなりにある別の読み取り専用の部分に置くことがよくあります。
               </>
             }
+            fr={
+              <>
+                <strong>code (text)</strong> : le <Term def={GLOSSARY.machineCode}>code machine</Term> de chaque{" "}
+                <Term def={GLOSSARY.function}>fonction</Term>, plus des constantes comme les{" "}
+                <Term def={GLOSSARY.stringLiteral}>chaînes littérales</Term>. Le segment de code est en lecture seule. Les vrais
+                programmes rangent souvent les constantes dans une partie séparée, elle aussi en lecture seule, à côté du code.
+              </>
+            }
           />
         </li>
         <li>
@@ -70,6 +91,12 @@ export default function LayoutLesson() {
             ja={
               <>
                 <strong>データ</strong>：<code>int count = 5;</code> のように、初期値のある<Term def={GLOSSARY.globalVariable}>グローバル変数</Term>です。
+              </>
+            }
+            fr={
+              <>
+                <strong>données (data)</strong> : les <Term def={GLOSSARY.globalVariable}>variables globales</Term> qui ont une
+                valeur de départ, comme <code>int count = 5;</code>.
               </>
             }
           />
@@ -86,6 +113,11 @@ export default function LayoutLesson() {
                 <strong>BSS</strong>：<code>int total;</code> のように、0から始まるグローバル変数です。
               </>
             }
+            fr={
+              <>
+                <strong>BSS</strong> : les variables globales qui démarrent à zéro, comme <code>int total;</code>.
+              </>
+            }
           />
         </li>
         <li>
@@ -98,6 +130,12 @@ export default function LayoutLesson() {
             ja={
               <>
                 <strong>ヒープ</strong>：プログラムが <Term def={GLOSSARY.malloc}><code>malloc</code></Term> で頼んだブロックです。上に向かって伸びます。
+              </>
+            }
+            fr={
+              <>
+                <strong>tas (heap)</strong> : les blocs que le programme demande avec{" "}
+                <Term def={GLOSSARY.malloc}><code>malloc</code></Term>. Il grandit vers les adresses hautes.
               </>
             }
           />
@@ -116,6 +154,13 @@ export default function LayoutLesson() {
                 <strong>スタック</strong>：関数を呼ぶたびに使う<Term def={GLOSSARY.localVariable}>ローカル変数</Term>です。呼び出しごとに、スタックの中に専用の場所ができます。これを<strong>スタックフレーム</strong>と呼びます。前のレッスンのRAMのフレームとは別のものです。スタックはいちばん上のあたりから始まり、下に向かって伸びます。
               </>
             }
+            fr={
+              <>
+                <strong>pile (stack)</strong> : les <Term def={GLOSSARY.localVariable}>variables locales</Term> de chaque appel de
+                fonction. Chaque appel reçoit son propre bloc de pile, appelé <strong>cadre de pile</strong> (stack frame). Ce n’est
+                pas le cadre de RAM de la leçon précédente. La pile commence près du haut et grandit vers le bas.
+              </>
+            }
           />
         </li>
       </ul>
@@ -131,6 +176,13 @@ export default function LayoutLesson() {
           ja={
             <>
               テキスト、データ、BSSの大きさは、プログラムの実行中ずっと変わりません。ヒープとスタックは大きさが変わり、どこまで大きくなるかは前もってわかりません。そこで、2つは遠く離れた場所から始まり、おたがいに向かって伸びていきます。
+            </>
+          }
+          fr={
+            <>
+              Le code, les données et le BSS gardent la même taille pendant toute l’exécution du programme. Le tas et la pile
+              changent de taille, et personne ne peut savoir à l’avance jusqu’où ils vont grandir. Ils commencent donc loin l’un de
+              l’autre et grandissent l’un vers l’autre.
             </>
           }
         />
@@ -153,12 +205,20 @@ export default function LayoutLesson() {
                 <code>"Ada"</code> は読み取り専用のメモリにあるので、書き込みが失敗し、OSがプログラムを止めます。
               </>
             }
+            fr={
+              <>
+                Si vous ajoutiez la ligne <code>name[0] = 'B';</code>, qui remplace <code>name[0]</code>, la première lettre de{" "}
+                <code>"Ada"</code>, par B, le programme planterait en général sous Linux avec une erreur de segmentation.{" "}
+                <code>"Ada"</code> est dans une mémoire en lecture seule : l’écriture échoue, et le système d’exploitation arrête le
+                programme.
+              </>
+            }
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="Loading a program" ja="プログラムを読み込む" />
+        <T en="Loading a program" ja="プログラムを読み込む" fr="Charger un programme" />
       </h2>
       <p>
         <T
@@ -175,6 +235,15 @@ export default function LayoutLesson() {
               プログラムは、最初はディスクの上のファイルです。実行すると、OSは空っぽのアドレス空間を持つ新しい<Term def={GLOSSARY.process}>プロセス</Term>を作ります。それから、
               <strong>ローダ</strong>
               と呼ばれるOSの一部が、そのアドレス空間の中身を埋めていきます。ファイルには、ヘッダと、<strong>セクション</strong>と呼ばれるいくつかの部分が入っています。ローダは、各セクションをメモリマップの対応するセグメントに写します。そのあとで、ファイルに入っていないセグメントを用意します。
+            </>
+          }
+          fr={
+            <>
+              Au départ, un programme est un fichier sur le disque. Quand vous le lancez, le système d’exploitation crée un nouveau{" "}
+              <Term def={GLOSSARY.process}>processus</Term> avec un espace d’adressage vide. Puis une partie du système
+              d’exploitation appelée <strong>chargeur</strong> (loader) remplit cet espace d’adressage. Le fichier contient un
+              en-tête et quelques parties appelées <strong>sections</strong>. Le chargeur copie chaque section dans le segment
+              correspondant de la carte mémoire, puis met en place les segments que le fichier ne contient pas.
             </>
           }
         />
@@ -196,6 +265,13 @@ export default function LayoutLesson() {
               というグローバル変数を足すと、BSSは1,000,000個 × 4バイト = 4 MB大きくなりますが、プログラムのファイルの大きさはほとんど変わりません。
             </>
           }
+          fr={
+            <>
+              Le BSS est différent. Ses octets valent tous zéro : le fichier ne stocke donc que sa taille. Une variable globale{" "}
+              <code>int big[1000000];</code> ajoute 1 000 000 int × 4 octets = 4 MB au BSS, mais le fichier du programme garde
+              presque la même taille.
+            </>
+          }
         />
       </p>
       <Callout kind="idea">
@@ -212,6 +288,14 @@ export default function LayoutLesson() {
             ja={
               <>
                 本物のローダは、このデモのように最初にファイル全体を写したりはしません。ファイルのどの部分をどのアドレスに置くかを記録しておくだけです。プログラムがあるページを初めて使うとき、ページフォールトが起きます。するとOSが、そのページをファイルから読み込みます。一度も実行されないコードのページは、OSがディスクから一度も読まないこともあります。
+              </>
+            }
+            fr={
+              <>
+                Un vrai chargeur ne copie pas tout le fichier dès le départ, comme le fait cette démo. Il note seulement quelle partie
+                du fichier va à quelle adresse. La première fois que le programme utilise une page, un défaut de page se produit. Le
+                système d’exploitation lit alors cette page dans le fichier. Si une page de code ne s’exécute jamais, le système
+                d’exploitation ne la lira peut-être jamais sur le disque.
               </>
             }
           />

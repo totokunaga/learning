@@ -22,25 +22,25 @@ const SAME_ROW = [3, 3, 3, 3, 3, 3];
 const JUMPING = [3, 6, 1, 6, 3, 1];
 
 const KIND: Readonly<Record<AccessKind, { name: Bi; color: string }>> = {
-  hit: { name: { en: "hit", ja: "ヒット" }, color: "var(--good)" },
-  empty: { name: { en: "closed", ja: "閉じていた" }, color: "var(--warn)" },
-  miss: { name: { en: "miss", ja: "ミス" }, color: "var(--bad)" },
+  hit: { name: { en: "hit", ja: "ヒット", fr: "succès" }, color: "var(--good)" },
+  empty: { name: { en: "closed", ja: "閉じていた", fr: "fermée" }, color: "var(--warn)" },
+  miss: { name: { en: "miss", ja: "ミス", fr: "défaut" }, color: "var(--bad)" },
 };
 
 const COMMAND: Readonly<Record<Command, { name: Bi; does: Bi; color: string }>> = {
   precharge: {
-    name: { en: "precharge", ja: "プリチャージ" },
-    does: { en: "close the open row", ja: "開いている行を閉じる" },
+    name: { en: "precharge", ja: "プリチャージ", fr: "précharge" },
+    does: { en: "close the open row", ja: "開いている行を閉じる", fr: "ferme la rangée ouverte" },
     color: "var(--bad)",
   },
   activate: {
-    name: { en: "activate", ja: "アクティベート" },
-    does: { en: "open a row", ja: "行を開く" },
+    name: { en: "activate", ja: "アクティベート", fr: "activation" },
+    does: { en: "open a row", ja: "行を開く", fr: "ouvre une rangée" },
     color: "var(--warn)",
   },
   read: {
-    name: { en: "read", ja: "リード" },
-    does: { en: "pick a column", ja: "列を選ぶ" },
+    name: { en: "read", ja: "リード", fr: "lecture" },
+    does: { en: "pick a column", ja: "列を選ぶ", fr: "choisit une colonne" },
     color: "var(--good)",
   },
 };
@@ -54,11 +54,13 @@ function caption(run: Run, ns: number): Bi {
       return {
         en: "No row in the bank is open. Click a row to read from it, or press one of the first two buttons.",
         ja: "バンクの行はどれも閉じています。行をクリックして読み出すか、最初の2つのボタンのどちらかを押しましょう。",
+        fr: "Aucune rangée du banc n’est ouverte. Cliquez sur une rangée pour la lire, ou appuyez sur l’un des deux premiers boutons.",
       };
     const count = (k: AccessKind) => run.done.filter((a) => a.kind === k).length;
     return {
       en: `${n} reads gave ${count("hit")} hits, ${count("empty")} with every row closed, and ${count("miss")} misses. Total ${ns} ns.`,
       ja: `${n}回の読み出しは、ヒット${count("hit")}回、行がすべて閉じていたのが${count("empty")}回、ミス${count("miss")}回でした。合計 ${ns} ns です。`,
+      fr: `${n} lectures : ${count("hit")} succès, ${count("empty")} avec toutes les rangées fermées et ${count("miss")} défauts. Total : ${ns} ns.`,
     };
   }
   const { row, kind } = cur.access;
@@ -67,18 +69,21 @@ function caption(run: Run, ns: number): Bi {
     return {
       en: `Row miss. Row ${run.bank.open} is open, but this read needs row ${row}. Precharge closes row ${run.bank.open}.`,
       ja: `行ミスです。いま開いているのは行${run.bank.open}ですが、この読み出しには行${row}が必要です。プリチャージで行${run.bank.open}を閉じます。`,
+      fr: `Défaut de rangée. La rangée ${run.bank.open} est ouverte, mais cette lecture a besoin de la rangée ${row}. La commande Précharge ferme la rangée ${run.bank.open}.`,
     };
   if (command === "activate")
     return {
       en: `Activate opens row ${row} and copies it into the row buffer.`,
       ja: `アクティベートで行${row}を開き、行バッファに写します。`,
+      fr: `La commande Activation ouvre la rangée ${row} et la copie dans le tampon de rangée.`,
     };
   return kind === "hit"
     ? {
         en: `Row hit! Row ${row} is already in the row buffer, so the chip only picks the column.`,
         ja: `行ヒット！ 行${row}はもう行バッファにあるので、チップは列を選ぶだけです。`,
+        fr: `Succès de rangée ! La rangée ${row} est déjà dans le tampon de rangée, donc la puce n’a plus qu’à choisir la colonne.`,
       }
-    : { en: `Read picks the column out of the row buffer.`, ja: `リードで、行バッファから列を選び出します。` };
+    : { en: `Read picks the column out of the row buffer.`, ja: `リードで、行バッファから列を選び出します。`, fr: `La commande Lecture choisit la colonne dans le tampon de rangée.` };
 }
 
 const STRIP_X = 40;
@@ -113,9 +118,9 @@ function BankView({ run, onRow, full }: { run: Run; onRow: (row: number) => void
     ));
 
   return (
-    <svg viewBox="0 0 250 290" className="addressing-bank" role="group" aria-label={t({ en: "One bank with 8 rows", ja: "8行のバンク1つ" })}>
+    <svg viewBox="0 0 250 290" className="addressing-bank" role="group" aria-label={t({ en: "One bank with 8 rows", ja: "8行のバンク1つ", fr: "Un banc de 8 rangées" })}>
       <text x={STRIP_X + STRIP_W / 2} y={20} textAnchor="middle" fontSize={15} fontWeight={800} style={{ fill: "var(--text)" }}>
-        {t({ en: "Bank", ja: "バンク" })}
+        {t({ en: "Bank", ja: "バンク", fr: "Banc" })}
       </text>
       {Array.from({ length: ROWS }, (_, r) => {
         const lit = r === target && command === "activate";
@@ -125,7 +130,7 @@ function BankView({ run, onRow, full }: { run: Run; onRow: (row: number) => void
             className={full ? "addressing-row full" : "addressing-row"}
             role="button"
             tabIndex={full ? -1 : 0}
-            aria-label={t({ en: `Read row ${r}`, ja: `行${r}を読み出す` })}
+            aria-label={t({ en: `Read row ${r}`, ja: `行${r}を読み出す`, fr: `Lire la rangée ${r}` })}
             aria-disabled={full}
             onClick={() => !full && onRow(r)}
             onKeyDown={key(r)}
@@ -179,8 +184,8 @@ function BankView({ run, onRow, full }: { run: Run; onRow: (row: number) => void
       )}
       <text x={STRIP_X + STRIP_W / 2} y={BUFFER_Y + 46} textAnchor="middle" fontSize={13} style={{ fill: "var(--muted)" }}>
         {open === null
-          ? t({ en: "row buffer: empty", ja: "行バッファ：空" })
-          : t({ en: `row buffer: row ${open}`, ja: `行バッファ：行${open}` })}
+          ? t({ en: "row buffer: empty", ja: "行バッファ：空", fr: "tampon de rangée : vide" })
+          : t({ en: `row buffer: row ${open}`, ja: `行バッファ：行${open}`, fr: `tampon de rangée : rangée ${open}` })}
       </text>
     </svg>
   );
@@ -209,12 +214,12 @@ function Timeline({ run }: { run: Run }) {
   const total = run.done.reduce((s, a) => s + a.ns, 0);
 
   return (
-    <svg viewBox="0 0 440 300" className="addressing-timeline" role="img" aria-label={t({ en: `Timeline, ${total} ns so far`, ja: `タイムライン、ここまで ${total} ns` })}>
+    <svg viewBox="0 0 440 300" className="addressing-timeline" role="img" aria-label={t({ en: `Timeline, ${total} ns so far`, ja: `タイムライン、ここまで ${total} ns`, fr: `Chronologie, ${total} ns jusqu’ici` })}>
       <text x={LANE_X} y={20} fontSize={13} fontWeight={700} style={{ fill: "var(--muted)" }}>
-        {t({ en: "time for each read", ja: "読み出しごとの時間" })}
+        {t({ en: "time for each read", ja: "読み出しごとの時間", fr: "temps de chaque lecture" })}
       </text>
       <text x={LANE_X + LANE_W} y={20} textAnchor="end" fontSize={15} fontWeight={800} style={{ fill: "var(--text)", fontFamily: "var(--mono)" }}>
-        {t({ en: `total ${total} ns`, ja: `合計 ${total} ns` })}
+        {t({ en: `total ${total} ns`, ja: `合計 ${total} ns`, fr: `total ${total} ns` })}
       </text>
       {ticks.map((ns) => (
         <g key={ns}>
@@ -225,7 +230,7 @@ function Timeline({ run }: { run: Run }) {
         </g>
       ))}
       <text x={LANE_X + LANE_W} y={AXIS_Y + 34} textAnchor="end" fontSize={11} style={{ fill: "var(--muted)" }}>
-        {t({ en: "nanoseconds", ja: "ナノ秒（ns）" })}
+        {t({ en: "nanoseconds", ja: "ナノ秒（ns）", fr: "nanosecondes" })}
       </text>
       {lanes.map(({ access, shown }, i) => {
         const y = laneY(i);
@@ -233,7 +238,7 @@ function Timeline({ run }: { run: Run }) {
         return (
           <g key={i}>
             <text x={8} y={y + 15} fontSize={12} style={{ fill: "var(--muted)" }}>
-              {t({ en: `row ${access.row}`, ja: `行${access.row}` })}
+              {t({ en: `row ${access.row}`, ja: `行${access.row}`, fr: `rangée ${access.row}` })}
             </text>
             <text x={LANE_X - 8} y={y + 15} textAnchor="end" fontSize={12} fontWeight={800} style={{ fill: KIND[access.kind].color }}>
               {t(KIND[access.kind].name)}
@@ -272,10 +277,11 @@ export function RowHits() {
 
   return (
     <Stage
-      title={{ en: "Row hit or row miss", ja: "行ヒットか、行ミスか" }}
+      title={{ en: "Row hit or row miss", ja: "行ヒットか、行ミスか", fr: "Succès ou défaut de rangée" }}
       hint={{
         en: 'Press "6 reads in row 3", then press "6 reads that change rows", and compare the totals. Each command takes the same time, so count how many commands each read needs. Then click rows yourself and try to get only hits.',
         ja: "「行3から6回読む」を押し、次に「行を変えながら6回読む」を押して、合計の時間を比べましょう。コマンド1つの時間はどれも同じなので、読み出しごとにコマンドがいくつ要るかを数えましょう。次は自分で行をクリックして、ヒットだけを狙ってみましょう。",
+        fr: "Appuyez sur « 6 lectures dans la rangée 3 », puis sur « 6 lectures qui changent de rangée », et comparez les totaux. Chaque commande prend le même temps : comptez donc combien de commandes demande chaque lecture. Ensuite, cliquez vous-même sur des rangées et essayez de n’obtenir que des succès.",
       }}
     >
       <div className="addressing-hits">
@@ -287,25 +293,25 @@ export function RowHits() {
           <span key={c}>
             <i style={{ background: COMMAND[c].color }} />
             <strong>{t(COMMAND[c].name)}</strong> {t(COMMAND[c].does)}
-            {t({ en: ", ", ja: "、" })}
+            {t({ en: ", ", ja: "、", fr: ", " })}
             {COMMAND_NS[c]} ns
           </span>
         ))}
       </div>
       <div className="controls">
         <button type="button" className="btn" onClick={() => setRun(enqueue(IDLE_RUN, SAME_ROW))}>
-          {t({ en: "6 reads in row 3", ja: "行3から6回読む" })}
+          {t({ en: "6 reads in row 3", ja: "行3から6回読む", fr: "6 lectures dans la rangée 3" })}
         </button>
         <button type="button" className="btn" onClick={() => setRun(enqueue(IDLE_RUN, JUMPING))}>
-          {t({ en: "6 reads that change rows", ja: "行を変えながら6回読む" })}
+          {t({ en: "6 reads that change rows", ja: "行を変えながら6回読む", fr: "6 lectures qui changent de rangée" })}
         </button>
         <button type="button" className="btn" onClick={() => setRun(IDLE_RUN)}>
-          {t({ en: "Reset", ja: "リセット" })}
+          {t({ en: "Reset", ja: "リセット", fr: "Réinitialiser" })}
         </button>
       </div>
       <p className="addressing-status" aria-live="polite">
         {t(caption(run, total))}
-        {reads >= MAX_READS && !run.current && t({ en: " Press Reset to start over.", ja: " 「リセット」で最初からやり直せます。" })}
+        {reads >= MAX_READS && !run.current && t({ en: " Press Reset to start over.", ja: " 「リセット」で最初からやり直せます。", fr: " Appuyez sur « Réinitialiser » pour recommencer." })}
       </p>
     </Stage>
   );

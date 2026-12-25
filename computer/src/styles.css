@@ -157,7 +157,6 @@ article h2 { margin-top: 2em; }
 .seg-option.active { color: var(--bg); font-weight: 700; }
 .seg-pill { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px - (var(--n) - 1) * 2px) / var(--n)); border-radius: 8px; background: var(--accent); }
 .seg-label { position: relative; }
-.lang-note { margin: 0 0 18px; padding: 10px 14px; border-radius: 10px; border-left: 3px solid var(--warn); background: var(--panel); color: var(--muted); }
 :lang(ja) article p { line-height: 1.85; }
 :lang(ja) .lesson-kicker { letter-spacing: .04em; }
 :lang(ja) :is(h1, h2, h3, .rail-title, .stage-title, .lesson-tagline, .photos-title, figcaption, .callout) { word-break: auto-phrase; }

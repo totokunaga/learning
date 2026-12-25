@@ -25,11 +25,19 @@ export default function HeapLesson() {
               <strong>ヒープ</strong>からメモリをもらいます。
             </>
           }
+          fr={
+            <>
+              La pile est facile à utiliser, mais elle a deux limites. Tout ce qui est dans un cadre disparaît quand la fonction se
+              termine. Et la pile entière est petite, quelques mégaoctets seulement. Parfois, un programme a besoin d’une mémoire
+              qui reste après la fin d’un appel, ou de plus de mémoire que la pile n’en a, par exemple pour une grande photo. Il
+              prend alors de la mémoire sur le <strong>tas</strong> (heap).
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="malloc and free" ja="malloc と free" />
+        <T en="malloc and free" ja="malloc と free" fr="malloc et free" />
       </h2>
       <p>
         <T
@@ -49,6 +57,17 @@ export default function HeapLesson() {
               に渡すまで予約されたままです。下のおもちゃのヒープは64バイトで、<em>ファーストフィット</em>
               という方法を使います。malloc は、十分に大きい穴のうち、最初に見つかったものを使います。穴とは、空いているバイトのひと続きのことです。穴が必要より大きければ、malloc
               はそれを分けて、残りを空きのままにします。free が空きの穴のとなりのブロックを返すと、2つはつながって1つの穴になります。
+            </>
+          }
+          fr={
+            <>
+              <code>malloc(n)</code> trouve <code>n</code> octets libres sur le tas, les marque comme utilisés et renvoie leur
+              adresse. Le programme garde cette adresse dans un pointeur, le type de variable qui contient une
+              adresse, vu dans la leçon « Octets et adresses ». Le <strong>bloc</strong> reste réservé jusqu’à ce que vous passiez le pointeur à{" "}
+              <code>free</code>. Le tas jouet ci-dessous fait 64 octets et utilise le <em>premier ajustement</em> (first fit) :
+              malloc prend le premier trou assez grand. Un trou est une suite d’octets libres. Si le trou est plus grand que
+              nécessaire, malloc le coupe, et le reste demeure libre. Quand free rend un bloc voisin d’un trou libre, les deux
+              fusionnent en un seul.
             </>
           }
         />
@@ -71,6 +90,14 @@ export default function HeapLesson() {
               <code>b</code> を解放すると穴がつながって48バイトの穴になり、<code>malloc(24)</code> がまた成功します。
             </>
           }
+          fr={
+            <>
+              Après un clic sur « Fragmenter le tas », la moitié du tas est libre, mais en deux trous séparés de 16 octets. Un bloc
+              doit être une suite d’octets d’un seul tenant : <code>malloc(24)</code> échoue donc. C’est ce qu’on appelle la{" "}
+              <strong>fragmentation</strong>. Libérer <code>b</code> réunit les trous en un seul trou de 48 octets, et{" "}
+              <code>malloc(24)</code> fonctionne de nouveau.
+            </>
+          }
         />
       </p>
       <Callout kind="fact">
@@ -89,12 +116,20 @@ export default function HeapLesson() {
                 はOSにページを追加してもらいます。追加できなかったときだけ、NULL（仮想メモリのレッスンで見たヌルポインタ）を返します。
               </>
             }
+            fr={
+              <>
+                Les vrais <Term def={GLOSSARY.allocator}>allocateurs</Term> gardent quelques octets de comptabilité à côté de chaque
+                bloc, comme sa taille. Ils arrondissent aussi les tailles vers le haut. Quand le tas est épuisé, malloc demande des
+                pages en plus au système d’exploitation. Il ne renvoie NULL, le pointeur nul de la leçon « La mémoire virtuelle »,
+                que s’il ne peut pas les obtenir.
+              </>
+            }
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="Leaks and garbage collection" ja="リークとガベージコレクション" />
+        <T en="Leaks and garbage collection" ja="リークとガベージコレクション" fr="Fuites et ramasse-miettes" />
       </h2>
       <p>
         <T
@@ -112,6 +147,14 @@ export default function HeapLesson() {
               を呼ぶまで、ヒープのブロックを解放するものは何もありません。あるブロックを指す最後のポインタを上書きしてしまうと、プログラムはそのブロックを二度と解放できません。これが
               <strong>メモリリーク</strong>
               です。1回のリークなら数バイトで済みます。でも、ループの中のリークは、ループが回るたびに起きます。Webサーバーのように何週間も動き続けるプログラムは、こうして少しずつメモリを使い切ってしまうことがあります。
+            </>
+          }
+          fr={
+            <>
+              Rien ne libère un bloc du tas tant que le programme n’appelle pas <code>free</code>. Si le programme écrase le
+              dernier pointeur vers un bloc, il ne pourra plus jamais libérer ce bloc. C’est une <strong>fuite de mémoire</strong>.
+              Une fuite coûte quelques octets. Une fuite dans une boucle se répète à chaque tour. Un programme qui tourne pendant
+              des semaines, comme un serveur web, peut ainsi épuiser peu à peu toute sa mémoire.
             </>
           }
         />
@@ -132,6 +175,13 @@ export default function HeapLesson() {
               <em>マーク・アンド・スイープ</em>です。下のデモの最後で、この方法を見ることができます。
             </>
           }
+          fr={
+            <>
+              Des langages comme Java et JavaScript ont à la place un <strong>ramasse-miettes</strong> (garbage collector). Il
+              trouve les blocs qu’aucune variable ne peut atteindre et les libère pour vous. Une méthode classique est le{" "}
+              <em>marquage-balayage</em> (mark and sweep). La fin de la démo ci-dessous la montre.
+            </>
+          }
         />
       </p>
       <Leaks />
@@ -148,6 +198,12 @@ export default function HeapLesson() {
               <>
                 ガベージコレクションは、1959年ごろにジョン・マッカーシーが、Lispという言語のために発明しました。それから60年以上たった今も、C言語にはガベージコレクションがありません。だからC言語では、
                 <code>malloc</code> 1回ごとに、対になる <code>free</code> が1回必要です。
+              </>
+            }
+            fr={
+              <>
+                John McCarthy a inventé le ramasse-miettes vers 1959 pour le langage Lisp. Plus de 60 ans plus tard, le C n’en a
+                toujours pas : en C, chaque <code>malloc</code> doit donc avoir son <code>free</code>.
               </>
             }
           />

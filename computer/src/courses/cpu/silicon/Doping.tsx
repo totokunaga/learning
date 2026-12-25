@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Scene3D, useStill } from "../../../components/Scene3D";
 import { useTicker } from "../../../components/ui";
-import { pick, T, useT, type Bi } from "../../../i18n";
+import { T, useT, type Bi } from "../../../i18n";
 import { DOPING_VIEW, buildDoping, type Dopant } from "./dopingScene";
 import { START_HOLES, hop } from "./lattice";
 
@@ -102,7 +102,7 @@ export function Doping() {
         title={{
           en: `3D model of a ${info.label.en} crystal lattice, battery ${battery ? "connected" : "disconnected"}`,
           ja: `${info.label.ja}の結晶格子の3Dモデル、電池は${battery ? "つないだ状態" : "外した状態"}`,
-          fr: `Modèle 3D d’un réseau cristallin, ${pick(info.label, "fr").toLowerCase()}, pile ${battery ? "branchée" : "débranchée"}`,
+          fr: `Modèle 3D d’un réseau cristallin, ${info.label.fr.toLowerCase()}, pile ${battery ? "branchée" : "débranchée"}`,
         }}
         labels={{
           si: "Si",

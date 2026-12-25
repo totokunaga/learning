@@ -37,10 +37,10 @@ const SECTION_COLOR: Record<FileSection, string> = {
   bss: SEGMENT_COLOR.bss,
 };
 const SECTION_NAME: Record<FileSection, Bi> = {
-  header: { en: "header", ja: "ヘッダ" },
-  text: { en: "text", ja: "テキスト" },
-  data: { en: "data", ja: "データ" },
-  bss: { en: "BSS", ja: "BSS" },
+  header: { en: "header", ja: "ヘッダ", fr: "en-tête" },
+  text: { en: "text", ja: "テキスト", fr: "code" },
+  data: { en: "data", ja: "データ", fr: "données" },
+  bss: { en: "BSS", ja: "BSS", fr: "BSS" },
 };
 
 const label = (c: Cell) => (c.value === null ? c.name : `${c.name} = ${c.value}`);
@@ -49,34 +49,42 @@ const STEP_TEXT: readonly Bi[] = [
   {
     en: "The program file is on the disk. The operating system has made a new, empty address space for it. Press Next to load the program.",
     ja: "プログラムのファイルはディスクの上にあります。OSは、このプログラムのために新しい空っぽのアドレス空間を用意しました。「次へ」を押して読み込みましょう。",
+    fr: "Le fichier du programme est sur le disque. Le système d’exploitation lui a créé un nouvel espace d’adressage, vide. Appuyez sur Suivant pour charger le programme.",
   },
   {
     en: "The loader reads the file's header. The header says how big each part is and where in memory it goes.",
     ja: "ローダが、ファイルのヘッダを読みます。ヘッダには、それぞれの部分の大きさと、メモリのどこに置くかが書いてあります。",
+    fr: "Le chargeur lit l’en-tête du fichier. L’en-tête indique la taille de chaque partie et l’endroit de la mémoire où elle va.",
   },
   {
     en: 'The loader copies the text section into the text segment. That section holds the machine code for square and main, and the constant "Ada". This segment is read-only, so a bug cannot overwrite the code.',
     ja: 'ローダは、テキストのセクションをテキストセグメントに写します。セクションに入っているのは、square と main の機械語と、定数 "Ada" です。このセグメントは読み取り専用なので、バグがあってもコードを書き換えられません。',
+    fr: `Le chargeur copie la section de code dans le segment de code. Cette section contient le code machine de square et de main, ainsi que la constante "Ada". Ce segment est en lecture seule : un bug ne peut donc pas écraser le code.`,
   },
   {
     en: "Next it copies the data section. count gets its starting value, 5. name gets the address of \"Ada\".",
     ja: '次に、データのセクションを写します。count には初期値の 5 が入り、name には "Ada" のアドレスが入ります。',
+    fr: `Il copie ensuite la section de données. count reçoit sa valeur de départ, 5. name reçoit l’adresse de "Ada".`,
   },
   {
     en: "The file stores only how big BSS is. total needs 4 bytes, so the loader sets aside 4 bytes and fills them with zeros.",
     ja: "ファイルには、BSSの大きさしか入っていません。total には4バイト必要なので、ローダは4バイトを用意して、0で埋めます。",
+    fr: "Le fichier ne stocke que la taille du BSS. total a besoin de 4 octets : le chargeur réserve donc 4 octets et les remplit de zéros.",
   },
   {
     en: "The heap starts out empty, above BSS. It grows upward when malloc needs more room.",
     ja: "ヒープは、BSSより上に空っぽの状態で用意されます。malloc がもっと場所を必要とすると、上に向かって伸びます。",
+    fr: "Le tas commence vide, au-dessus du BSS. Il grandit vers le haut quand malloc a besoin de plus de place.",
   },
   {
     en: "The stack goes near the top of the address space. It is empty for now and grows downward.",
     ja: "スタックは、アドレス空間のいちばん上のあたりに置かれます。今は空っぽで、下に向かって伸びます。",
+    fr: "La pile se place près du haut de l’espace d’adressage. Elle est vide pour l’instant et grandit vers le bas.",
   },
   {
     en: "Finally the CPU jumps to the program's start code, which calls main. main's stack frame is the first one on the stack. The program is running.",
     ja: "最後に、CPUはプログラムの起動コードにジャンプし、起動コードが main を呼びます。main のスタックフレームが、スタックの最初のフレームです。これでプログラムが動き出しました。",
+    fr: "Enfin, le processeur saute au code de démarrage du programme, qui appelle main. Le cadre de pile de main est le premier sur la pile. Le programme tourne.",
   },
 ];
 
@@ -96,7 +104,7 @@ export function Loader() {
     MAP_ORDER.map((id): [SegmentId, SegmentLook] => {
       const cells = mem[id];
       const empty = cells !== undefined && cells.length === 0;
-      return [id, { ready: cells !== undefined, lit: id === into, note: empty ? t({ en: "empty", ja: "空" }) : undefined }];
+      return [id, { ready: cells !== undefined, lit: id === into, note: empty ? t({ en: "empty", ja: "空", fr: "vide" }) : undefined }];
     }),
   ) as Record<SegmentId, SegmentLook>;
 
@@ -104,7 +112,7 @@ export function Loader() {
     (mem[id] ?? []).map((c) => ({
       key: `${id}/${c.name}`,
       place: { segment: id, part: c.part },
-      label: id === "stack" ? t({ en: `${c.name}'s frame`, ja: `${c.name} のフレーム` }) : label(c),
+      label: id === "stack" ? t({ en: `${c.name}'s frame`, ja: `${c.name} のフレーム`, fr: `cadre de ${c.name}` }) : label(c),
     })),
   );
 
@@ -113,16 +121,17 @@ export function Loader() {
   const packet = flying && {
     from: center(SECTION_BOX[flying.from]),
     to: { x: MAP_X + MAP_W / 2, y: bandOf(flying.into).y + bandOf(flying.into).h / 2 },
-    text: flying.from === "bss" ? t({ en: "4 bytes", ja: "4バイト" }) : t(SECTION_NAME[flying.from]),
+    text: flying.from === "bss" ? t({ en: "4 bytes", ja: "4バイト", fr: "4 octets" }) : t(SECTION_NAME[flying.from]),
     color: SECTION_COLOR[flying.from],
   };
 
   return (
     <Stage
-      title={{ en: "Step through the loader", ja: "ローダを動かそう" }}
+      title={{ en: "Step through the loader", ja: "ローダを動かそう", fr: "Le chargeur pas à pas" }}
       hint={{
         en: "Press Next to step through what the loader does, one part at a time.",
         ja: "「次へ」を押して、ローダの仕事を1つずつ見ていきましょう。",
+        fr: "Appuyez sur Suivant pour suivre ce que fait le chargeur, une partie à la fois.",
       }}
     >
       <svg
@@ -133,10 +142,11 @@ export function Loader() {
         aria-label={t({
           en: `A program file on the left and its memory map on the right. Step ${at} of ${LOAD_STEPS.length}.`,
           ja: `左にプログラムのファイル、右にそのメモリマップ。${LOAD_STEPS.length}手順のうち${at}番目。`,
+          fr: `Un fichier de programme à gauche et sa carte mémoire à droite. Étape ${at} sur ${LOAD_STEPS.length}.`,
         })}
       >
         <text x={FILE_X + FILE_W / 2} y={14} textAnchor="middle" fontSize={12} fontWeight={700} style={{ fill: "var(--text)" }}>
-          {t({ en: "📄 program file", ja: "📄 プログラムのファイル" })}
+          {t({ en: "📄 program file", ja: "📄 プログラムのファイル", fr: "📄 fichier du programme" })}
         </text>
         <rect x={FILE_X} y={26} width={FILE_W} height={326} rx={10} strokeWidth={1.5} style={{ fill: "var(--panel-2)", stroke: "var(--line)" }} />
         {(Object.keys(SECTION_BOX) as FileSection[]).map((id) => {
@@ -164,12 +174,12 @@ export function Loader() {
               </text>
               {id === "header" && (
                 <text x={b.x + 8} y={b.y + 32} fontSize={10} style={{ fill: "var(--muted)" }}>
-                  {t({ en: "sizes and addresses", ja: "大きさと置き場所" })}
+                  {t({ en: "sizes and addresses", ja: "大きさと置き場所", fr: "tailles et adresses" })}
                 </text>
               )}
               {id === "bss" && (
                 <text x={b.x + 8} y={b.y + 38} fontSize={11} style={{ fill: "var(--muted)" }}>
-                  {t({ en: "size only: 4 bytes", ja: "大きさだけ：4バイト" })}
+                  {t({ en: "size only: 4 bytes", ja: "大きさだけ：4バイト", fr: "taille : 4 octets" })}
                 </text>
               )}
               {(id === "text" || id === "data") &&
@@ -210,13 +220,13 @@ export function Loader() {
       </p>
       <div className="controls">
         <button className="btn" onClick={() => go(at - 1)} disabled={at === 0}>
-          {t({ en: "◀ Back", ja: "◀ 戻る" })}
+          {t({ en: "◀ Back", ja: "◀ 戻る", fr: "◀ Retour" })}
         </button>
         <button className="btn primary" onClick={() => go(at + 1)} disabled={at === LOAD_STEPS.length}>
-          {t({ en: "Next ▶", ja: "次へ ▶" })}
+          {t({ en: "Next ▶", ja: "次へ ▶", fr: "Suivant ▶" })}
         </button>
         <button className="btn" onClick={() => go(0)} disabled={at === 0}>
-          {t({ en: "Start over", ja: "最初から" })}
+          {t({ en: "Start over", ja: "最初から", fr: "Recommencer" })}
         </button>
       </div>
     </Stage>

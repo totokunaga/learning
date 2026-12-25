@@ -26,11 +26,12 @@ function say(e: SandboxEvent): Bi {
   switch (e.kind) {
     case "malloc": {
       const rest: Bi = e.split
-        ? { en: " The hole was bigger, so malloc split it and the rest stays free.", ja: "穴のほうが大きかったので、malloc はそれを分けて、残りを空きのままにしました。" }
-        : { en: "", ja: "" };
+        ? { en: " The hole was bigger, so malloc split it and the rest stays free.", ja: "穴のほうが大きかったので、malloc はそれを分けて、残りを空きのままにしました。", fr: " Le trou était plus grand : malloc l’a donc coupé, et le reste demeure libre." }
+        : { en: "", ja: "", fr: "" };
       return {
         en: `malloc(${e.size}) returns ${addr(e.at)}, so ${e.name} points there. It took the first free hole big enough.${rest.en}`,
         ja: `malloc(${e.size}) は ${addr(e.at)} を返し、${e.name} はそこを指します。十分に大きい最初の空きを使いました。${rest.ja}`,
+        fr: `malloc(${e.size}) renvoie ${addr(e.at)} : ${e.name} pointe donc là. Il a pris le premier trou libre assez grand.${rest.fr}`,
       };
     }
     case "malloc-fail":
@@ -38,10 +39,12 @@ function say(e: SandboxEvent): Bi {
         return {
           en: `malloc(${e.size}) returns NULL (the null pointer, 0). Only ${e.free} bytes are free.`,
           ja: `malloc(${e.size}) は NULL（ヌルポインタ、つまり0）を返します。空きが${e.free}バイトしかありません。`,
+          fr: `malloc(${e.size}) renvoie NULL (le pointeur nul, 0). Seuls ${e.free} octets sont libres.`,
         };
       return {
         en: `malloc(${e.size}) returns NULL (the null pointer, 0)! ${e.free} bytes are free in total, but the biggest hole is only ${e.largest} bytes. A block must be in one piece. That is fragmentation.`,
         ja: `malloc(${e.size}) は NULL（ヌルポインタ、つまり0）を返します！ 空きは全部で${e.free}バイトあるのに、いちばん大きい穴は${e.largest}バイトしかありません。ブロックは1つながりでなければなりません。これが断片化です。`,
+        fr: `malloc(${e.size}) renvoie NULL (le pointeur nul, 0) ! ${e.free} octets sont libres au total, mais le plus grand trou ne fait que ${e.largest} octets. Un bloc doit être d’un seul tenant. C’est la fragmentation.`,
       };
     case "free": {
       const merge: Bi =
@@ -49,11 +52,13 @@ function say(e: SandboxEvent): Bi {
           ? {
               en: ` It merges with ${e.merged === 1 ? "the free block next to it" : "the free blocks on both sides"} into one bigger hole.`,
               ja: `${e.merged === 1 ? "となりの空き" : "両どなりの空き"}とつながって、1つの大きな穴になります。`,
+              fr: ` Il fusionne avec ${e.merged === 1 ? "le bloc libre voisin" : "les blocs libres des deux côtés"} en un seul trou plus grand.`,
             }
-          : { en: "", ja: "" };
+          : { en: "", ja: "", fr: "" };
       return {
         en: `free(${e.name}) gives the ${e.size} bytes at ${addr(e.at)} back to the heap.${merge.en}`,
         ja: `free(${e.name}) で、${addr(e.at)} にある${e.size}バイトがヒープに返されます。${merge.ja}`,
+        fr: `free(${e.name}) rend au tas les ${e.size} octets situés à ${addr(e.at)}.${merge.fr}`,
       };
     }
   }
@@ -62,6 +67,7 @@ function say(e: SandboxEvent): Bi {
 const START: Bi = {
   en: "The heap has 64 bytes, all free. Call malloc to take a block. Click a block, or its free button, to give it back.",
   ja: "ヒープには64バイトあり、すべて空いています。malloc でブロックを確保しましょう。ブロックか、その free のボタンをクリックすると返せます。",
+  fr: "Le tas fait 64 octets, tous libres. Appelez malloc pour prendre un bloc. Cliquez sur un bloc, ou sur son bouton free, pour le rendre.",
 };
 
 export function MallocFree() {
@@ -98,10 +104,11 @@ export function MallocFree() {
 
   return (
     <Stage
-      title={{ en: "malloc and free", ja: "malloc と free" }}
+      title={{ en: "malloc and free", ja: "malloc と free", fr: "malloc et free" }}
       hint={{
         en: 'Press "Fragment the heap", then free b and try malloc(24) again.',
         ja: "「ヒープを断片化する」を押してから、b を free して、もう一度 malloc(24) を試しましょう。",
+        fr: "Appuyez sur « Fragmenter le tas », puis libérez b et réessayez malloc(24).",
       }}
     >
       <svg
@@ -112,10 +119,11 @@ export function MallocFree() {
         aria-label={t({
           en: `A 64-byte heap with ${box.ptrs.length} blocks in use and ${freeBytes(box.heap)} bytes free`,
           ja: `64バイトのヒープ。使用中のブロックが${box.ptrs.length}個、空きが${freeBytes(box.heap)}バイト`,
+          fr: `Un tas de 64 octets avec ${box.ptrs.length} blocs utilisés et ${freeBytes(box.heap)} octets libres`,
         })}
       >
         <text x={STRIP_X} y={STRIP_Y - 10} fontSize={12} fontWeight={800} style={{ fill: "var(--warn)" }}>
-          {t({ en: "heap", ja: "ヒープ" })}
+          {t({ en: "heap", ja: "ヒープ", fr: "tas" })}
         </text>
         <HeapStrip
           heap={box.heap}
@@ -136,7 +144,7 @@ export function MallocFree() {
             >
               <rect x={STRIP_X + 2} y={6} width={fail.size * px - 4} height={26} rx={6} strokeDasharray="4 3" style={{ fill: "color-mix(in srgb, var(--bad) 25%, transparent)", stroke: "var(--bad)" }} />
               <text x={STRIP_X + (fail.size * px) / 2} y={23} textAnchor="middle" fontSize={11} fontWeight={800} style={{ fill: "var(--bad)" }}>
-                {t({ en: `${fail.size} B: no fit`, ja: `${fail.size}B：入らない` })}
+                {t({ en: `${fail.size} B: no fit`, ja: `${fail.size}B：入らない`, fr: `${fail.size} B : ne tient pas` })}
               </text>
             </motion.g>
           )}
@@ -145,11 +153,11 @@ export function MallocFree() {
 
       <div className="heap-readout">
         <span>
-          {t({ en: "Free: ", ja: "空き：" })}
+          {t({ en: "Free: ", ja: "空き：", fr: "Libre : " })}
           <b>{freeBytes(box.heap)} B</b>
         </span>
         <span>
-          {t({ en: "Largest hole: ", ja: "いちばん大きい穴：" })}
+          {t({ en: "Largest hole: ", ja: "いちばん大きい穴：", fr: "Plus grand trou : " })}
           <b>{largestHole(box.heap)} B</b>
         </span>
       </div>
@@ -183,14 +191,14 @@ export function MallocFree() {
               }}
               disabled={busy}
             >
-              {t({ en: "Fragment the heap", ja: "ヒープを断片化する" })}
+              {t({ en: "Fragment the heap", ja: "ヒープを断片化する", fr: "Fragmenter le tas" })}
             </button>
             <button className="btn" onClick={reset} disabled={busy || log.length === 0}>
-              {t({ en: "Start over", ja: "最初から" })}
+              {t({ en: "Start over", ja: "最初から", fr: "Recommencer" })}
             </button>
           </div>
         </div>
-        <ol className="heap-log" aria-label={t({ en: "The C calls so far", ja: "ここまでに実行したCの呼び出し" })}>
+        <ol className="heap-log" aria-label={t({ en: "The C calls so far", ja: "ここまでに実行したCの呼び出し", fr: "Les appels C jusqu’ici" })}>
           <AnimatePresence initial={false}>
             {log.map((l) => (
               <motion.li key={l.id} layout initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>

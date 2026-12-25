@@ -1,4 +1,4 @@
-import { pick, type Bi, type Lang } from "../../../i18n";
+import { type Bi, type Lang } from "../../../i18n";
 import type { CheckResult } from "./check";
 import { steps, type Level } from "./levels";
 import type { Signal } from "./simulate";
@@ -25,7 +25,7 @@ export function explain(level: Level, r: Failure): Bi {
           ja: `ステップ${r.row + 1}/${all.length}（${set.join("、")}）で、`,
           fr: `Étape ${r.row + 1} sur ${all.length}, avec ${set.join(", ")} : `,
         };
-  const name = (id: string, lang: Lang) => pick(level.outputs.find((o) => o.id === id)!.name, lang);
+  const name = (id: string, lang: Lang) => level.outputs.find((o) => o.id === id)!.name[lang];
   const wrong = Object.keys(r.expected).filter((o) => r.got[o] !== r.expected[o]);
   const first = wrong[0];
 
@@ -64,8 +64,8 @@ export function explain(level: Level, r: Failure): Bi {
     what = {
       en: `${wrong.map((o) => `${name(o, "en")} should be ${r.expected[o]} but it is ${value(r.got[o]!).en}`).join(", and ")}.`,
       ja: `${wrong.map((o) => `${name(o, "ja")}は${r.expected[o]}になるはずですが、${value(r.got[o]!).ja}になっています`).join("。また、")}。`,
-      fr: `${wrong.map((o) => `${name(o, "fr")} devrait valoir ${r.expected[o]}, mais elle ${pick(value(r.got[o]!), "fr")}`).join(", et ")}.`,
+      fr: `${wrong.map((o) => `${name(o, "fr")} devrait valoir ${r.expected[o]}, mais elle ${value(r.got[o]!).fr}`).join(", et ")}.`,
     };
-  const say = (lang: Lang) => pick(where, lang) + pick(what, lang);
+  const say = (lang: Lang) => where[lang] + what[lang];
   return { en: say("en"), ja: say("ja"), fr: say("fr") };
 }

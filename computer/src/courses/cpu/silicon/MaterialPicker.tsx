@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
-import { pick, T, useT, type Bi } from "../../../i18n";
+import { T, useT, type Bi } from "../../../i18n";
 import { current, freeElectrons, LEAK_FULL, LEAK_START, MATERIAL_IDS, MATERIALS, type MaterialId, type MaterialInfo } from "./materials";
 
 const LOOP = { left: 40, right: 600, top: 40, bottom: 186 } as const;
@@ -179,7 +179,7 @@ export function MaterialPicker() {
         aria-label={t({
           en: `${info.name.en} at ${celsius} °C, switch ${on ? "ON" : "OFF"}, current ${FLOW[flow].en}`,
           ja: `${info.name.ja}、${celsius} °C、スイッチ${on ? "ON" : "OFF"}、電流は${FLOW[flow].ja}`,
-          fr: `${pick(info.name, "fr")} à ${celsius} °C, interrupteur sur ${on ? "ON" : "OFF"}, courant : ${pick(FLOW[flow], "fr")}`,
+          fr: `${info.name.fr} à ${celsius} °C, interrupteur sur ${on ? "ON" : "OFF"}, courant : ${FLOW[flow].fr}`,
         })}
       >
         <rect x={LOOP.left} y={LOOP.top} width={LOOP_W} height={LOOP_H} fill="none" stroke="var(--line)" strokeWidth={6} rx={4} />

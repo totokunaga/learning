@@ -8,26 +8,32 @@ const CAPTION: Readonly<Record<BusStep["kind"] | "idle", (beat: number) => Bi>> 
   idle: () => ({
     en: `The CPU needs ${LINE_BYTES} bytes from RAM. Press Send a read.`,
     ja: `CPUがRAMから${LINE_BYTES}バイトを必要としています。「読み出しを送る」を押しましょう。`,
+    fr: `Le processeur a besoin de ${LINE_BYTES} octets venant de la RAM. Appuyez sur « Envoyer une lecture ».`,
   }),
   activate: () => ({
     en: "The memory controller sends Activate with a bank and a row number. Every chip on the stick opens that row.",
     ja: "メモリコントローラが、バンクと行の番号をつけてアクティベートを送ります。スティックのチップがすべて、その行を開きます。",
+    fr: "Le contrôleur mémoire envoie la commande Activation avec un numéro de banc et un numéro de rangée. Chaque puce de la barrette ouvre cette rangée.",
   }),
   read: () => ({
     en: "Then it sends Read with a column number.",
     ja: "続けて、列の番号をつけてリードを送ります。",
+    fr: "Puis il envoie la commande Lecture avec un numéro de colonne.",
   }),
   wait: () => ({
     en: `The chips need about ${COMMAND_NS.read} ns to get the first bits onto the data bus.`,
     ja: `チップが最初のビットをデータバスにのせるまで、約 ${COMMAND_NS.read} ns かかります。`,
+    fr: `Les puces ont besoin d’environ ${COMMAND_NS.read} ns pour placer les premiers bits sur le bus de données.`,
   }),
   beat: (beat) => ({
     en: `Transfer ${beat + 1} of ${BURST_LENGTH}. Each of the ${CHIPS} chips puts 8 bits on its own 8 wires, so the data bus carries 64 bits at once.`,
     ja: `${BURST_LENGTH}回中${beat + 1}回目の転送です。${CHIPS}個のチップが、それぞれ自分の8本の配線に8ビットずつのせるので、データバスは一度に64ビットを運びます。`,
+    fr: `Transfert ${beat + 1} sur ${BURST_LENGTH}. Chacune des ${CHIPS} puces place 8 bits sur ses 8 fils à elle, donc le bus de données transporte 64 bits à la fois.`,
   }),
   done: () => ({
     en: `${BURST_LENGTH} transfers of ${BYTES_PER_BEAT} bytes make ${LINE_BYTES} bytes, one cache line. Two transfers happen in each clock tick, so the burst took 4 ticks.`,
     ja: `${BYTES_PER_BEAT}バイトの転送を${BURST_LENGTH}回で${LINE_BYTES}バイト、キャッシュライン1本分です。クロック1回につき転送が2回あるので、このバーストは4クロックで終わりました。`,
+    fr: `${BURST_LENGTH} transferts de ${BYTES_PER_BEAT} octets font ${LINE_BYTES} octets, soit une ligne de cache. Il y a deux transferts par tic d’horloge, donc la rafale a duré 4 tics.`,
   }),
 };
 
@@ -81,10 +87,11 @@ export function BusBurst() {
 
   return (
     <Stage
-      title={{ en: "Send one read", ja: "読み出しを1回送ろう" }}
+      title={{ en: "Send one read", ja: "読み出しを1回送ろう", fr: "Envoyer une lecture" }}
       hint={{
         en: "Press Send a read to watch one whole read, or press Step to go one step at a time.",
         ja: "「読み出しを送る」で読み出しを最後まで見られます。「1ステップ」で1つずつ進めることもできます。",
+        fr: "Appuyez sur « Envoyer une lecture » pour voir une lecture entière, ou sur « Une étape » pour avancer étape par étape.",
       }}
     >
       <svg
@@ -94,6 +101,7 @@ export function BusBurst() {
         aria-label={t({
           en: `The CPU and a RAM stick joined by two buses. ${bytesReceived(step)} of ${LINE_BYTES} bytes received.`,
           ja: `2本のバスでつながったCPUとRAMスティック。${LINE_BYTES}バイト中${bytesReceived(step)}バイトを受信済み。`,
+          fr: `Le processeur et une barrette de RAM reliés par deux bus. ${bytesReceived(step)} octets reçus sur ${LINE_BYTES}.`,
         })}
       >
         <rect x={8} y={30} width={CPU_RIGHT - 8} height={180} rx={14} strokeWidth={3} style={{ fill: "var(--panel-2)", stroke: "var(--accent-2)" }} />
@@ -102,25 +110,25 @@ export function BusBurst() {
         </text>
         <rect x={14} y={112} width={130} height={84} rx={10} style={{ fill: "var(--panel)", stroke: "var(--line)" }} />
         <text x={79} y={134} textAnchor="middle" fontSize={13} style={{ fill: "var(--muted)" }}>
-          {t({ en: "memory controller", ja: "メモリコントローラ" })}
+          {t({ en: "memory controller", ja: "メモリコントローラ", fr: "contrôleur mémoire" })}
         </text>
         <text x={79} y={170} textAnchor="middle" fontSize={20} fontWeight={800} style={{ fill: "var(--accent)", fontFamily: "var(--mono)" }}>
-          {t({ en: `${bytesReceived(step)} bytes`, ja: `${bytesReceived(step)}バイト` })}
+          {t({ en: `${bytesReceived(step)} bytes`, ja: `${bytesReceived(step)}バイト`, fr: `${bytesReceived(step)} octets` })}
         </text>
 
         <text x={(CPU_RIGHT + CONTACTS_X) / 2} y={CMD_Y - 12} textAnchor="middle" fontSize={13} style={{ fill: "var(--muted)" }}>
-          {t({ en: "address and command bus", ja: "アドレス・コマンドバス" })}
+          {t({ en: "address and command bus", ja: "アドレス・コマンドバス", fr: "bus d’adresses et de commandes" })}
         </text>
         <line x1={CPU_RIGHT} x2={CONTACTS_X} y1={CMD_Y} y2={CMD_Y} strokeWidth={4} style={{ stroke: "var(--line)" }} />
         {Array.from({ length: CHIPS }, (_, i) => (
           <line key={i} x1={CPU_RIGHT} x2={CONTACTS_X} y1={DATA_Y + i * 4} y2={DATA_Y + i * 4} strokeWidth={2} style={{ stroke: beat >= 0 ? chipColor(i) : "var(--line)" }} />
         ))}
         <text x={(CPU_RIGHT + CONTACTS_X) / 2} y={DATA_Y + 50} textAnchor="middle" fontSize={13} style={{ fill: "var(--muted)" }}>
-          {t({ en: "data bus: 64 wires", ja: "データバス：64本の配線" })}
+          {t({ en: "data bus: 64 wires", ja: "データバス：64本の配線", fr: "bus de données : 64 fils" })}
         </text>
 
         <text x={STICK_X + 60} y={16} textAnchor="middle" fontSize={15} fontWeight={800} style={{ fill: "var(--text)" }}>
-          {t({ en: "RAM stick", ja: "RAMスティック" })}
+          {t({ en: "RAM stick", ja: "RAMスティック", fr: "Barrette de RAM" })}
         </text>
         <rect x={STICK_X} y={24} width={120} height={210} rx={6} style={{ fill: "color-mix(in srgb, var(--good) 22%, var(--panel))", stroke: "var(--line)" }} />
         {Array.from({ length: 21 }, (_, i) => (
@@ -138,7 +146,7 @@ export function BusBurst() {
               transition={kind === "wait" ? { duration: 0.6, repeat: Infinity } : { duration: 0.2 }}
             />
             <text x={CHIP_X + CHIP_W / 2} y={chipY(i) + 14} textAnchor="middle" fontSize={12} style={{ fill: beat >= 0 ? "var(--bg)" : "var(--muted)", fontFamily: "var(--mono)" }}>
-              {t({ en: `chip ${i}`, ja: `チップ${i}` })}
+              {t({ en: `chip ${i}`, ja: `チップ${i}`, fr: `puce ${i}` })}
             </text>
           </g>
         ))}
@@ -147,7 +155,7 @@ export function BusBurst() {
           <motion.g key={kind} initial={{ x: CPU_RIGHT + 4 }} animate={{ x: CONTACTS_X - 96 }} transition={{ duration: 0.9, ease: "easeInOut" }}>
             <rect x={0} y={CMD_Y - 13} width={92} height={26} rx={6} style={{ fill: "var(--accent-2)" }} />
             <text x={46} y={CMD_Y + 5} textAnchor="middle" fontSize={12} fontWeight={800} style={{ fill: "var(--bg)", fontFamily: "var(--mono)" }}>
-              {t(kind === "activate" ? { en: "Activate", ja: "アクティベート" } : { en: "Read", ja: "リード" })}
+              {t(kind === "activate" ? { en: "Activate", ja: "アクティベート", fr: "Activation" } : { en: "Read", ja: "リード", fr: "Lecture" })}
             </text>
           </motion.g>
         )}
@@ -163,6 +171,7 @@ export function BusBurst() {
           {t({
             en: `cache line in the CPU: ${bytesReceived(step)} of ${LINE_BYTES} bytes`,
             ja: `CPUの中のキャッシュライン：${LINE_BYTES}バイト中 ${bytesReceived(step)}バイト`,
+            fr: `ligne de cache du processeur : ${bytesReceived(step)} octets sur ${LINE_BYTES}`,
           })}
         </text>
         {Array.from({ length: BURST_LENGTH }, (_, b) =>
@@ -180,7 +189,7 @@ export function BusBurst() {
         )}
 
         <text x={CLOCK_X - 14} y={CLOCK_LO - 2} textAnchor="end" fontSize={13} style={{ fill: "var(--muted)" }}>
-          {t({ en: "clock", ja: "クロック" })}
+          {t({ en: "clock", ja: "クロック", fr: "horloge" })}
         </text>
         <path d={`M${CLOCK_X} ${CLOCK_LO} ${wave}`} fill="none" strokeWidth={2} style={{ stroke: "var(--muted)" }} />
         {Array.from({ length: BURST_LENGTH }, (_, b) => (
@@ -194,10 +203,10 @@ export function BusBurst() {
       </svg>
       <div className="controls">
         <button type="button" className="btn primary" onClick={send} disabled={playing}>
-          {t({ en: "Send a read", ja: "読み出しを送る" })}
+          {t({ en: "Send a read", ja: "読み出しを送る", fr: "Envoyer une lecture" })}
         </button>
         <button type="button" className="btn" onClick={next} disabled={step >= last}>
-          {t({ en: "Step", ja: "1ステップ" })}
+          {t({ en: "Step", ja: "1ステップ", fr: "Une étape" })}
         </button>
         <button
           type="button"
@@ -207,7 +216,7 @@ export function BusBurst() {
             setStep(-1);
           }}
         >
-          {t({ en: "Reset", ja: "リセット" })}
+          {t({ en: "Reset", ja: "リセット", fr: "Réinitialiser" })}
         </button>
       </div>
       <p className="addressing-status" aria-live="polite">

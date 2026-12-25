@@ -45,12 +45,12 @@ export function FsPanels({ fs, last, ssd = false }: { fs: Fs; last?: FsEvent; ss
     <div className="fs-panels">
       <section className="fs-panel">
         <h4>
-          <T en="Directory" ja="ディレクトリ" />
+          <T en="Directory" ja="ディレクトリ" fr="Répertoire" />
         </h4>
         <ul className="fs-dir">
           {fs.dir.length === 0 && (
             <li className="fs-empty">
-              <T en="(empty)" ja="（空）" />
+              <T en="(empty)" ja="（空）" fr="(vide)" />
             </li>
           )}
           {fs.dir.map((d) => (
@@ -58,34 +58,34 @@ export function FsPanels({ fs, last, ssd = false }: { fs: Fs; last?: FsEvent; ss
               <span>
                 {look(d.name).icon} {d.name}
               </span>
-              <span className="mono">{t({ en: `→ inode ${d.inode}`, ja: `→ ${d.inode}番のinode` })}</span>
+              <span className="mono">{t({ en: `→ inode ${d.inode}`, ja: `→ ${d.inode}番のinode`, fr: `→ inode ${d.inode}` })}</span>
             </motion.li>
           ))}
         </ul>
         <h4>
-          <T en="Inodes" ja="inode" />
+          <T en="Inodes" ja="inode" fr="Inodes" />
         </h4>
         <ol className="fs-inodes">
           {fs.inodes.map((inode, i) => (
             <li key={i} className={is("inode", i) ? "hot" : inode ? undefined : "free"}>
               <span className="mono">{i}</span>
-              <span className="mono">{inode ? t({ en: `blocks ${inode.blocks.join(", ")}`, ja: `ブロック ${inode.blocks.join(", ")}` }) : t({ en: "free", ja: "空き" })}</span>
+              <span className="mono">{inode ? t({ en: `blocks ${inode.blocks.join(", ")}`, ja: `ブロック ${inode.blocks.join(", ")}`, fr: `blocs ${inode.blocks.join(", ")}` }) : t({ en: "free", ja: "空き", fr: "libre" })}</span>
             </li>
           ))}
         </ol>
       </section>
       <section className="fs-panel">
         <h4>
-          <T en="Free-space bitmap" ja="空き領域ビットマップ" />
+          <T en="Free-space bitmap" ja="空き領域ビットマップ" fr="Bitmap de l’espace libre" />
         </h4>
-        <div className="fs-bits" aria-label={t({ en: "One bit per block. 1 means used.", ja: "ブロック1つにつき1ビット。1は使用中です。" })}>
+        <div className="fs-bits" aria-label={t({ en: "One bit per block. 1 means used.", ja: "ブロック1つにつき1ビット。1は使用中です。", fr: "Un bit par bloc. 1 veut dire occupé." })}>
           {fs.bitmap.map((used, b) => (
             <motion.span key={`${b}-${used}`} className={used ? "fs-bit on" : "fs-bit"} {...(is("bitmap", b) ? flash : {})}>
               {used ? 1 : 0}
             </motion.span>
           ))}
         </div>
-        <h4>{ssd ? <T en="Data blocks on the SSD" ja="SSDのデータブロック" /> : <T en="Data blocks" ja="データブロック" />}</h4>
+        <h4>{ssd ? <T en="Data blocks on the SSD" ja="SSDのデータブロック" fr="Blocs de données du SSD" /> : <T en="Data blocks" ja="データブロック" fr="Blocs de données" />}</h4>
         <div className="fs-blocks">
           {fs.cells.map((c, b) => {
             const owned = fs.bitmap[b];

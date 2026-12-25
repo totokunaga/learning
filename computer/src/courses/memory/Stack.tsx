@@ -27,11 +27,19 @@ export default function StackLesson() {
               に置かれます。スタックのメモリは、わざわざ頼んだり返したりする必要がありません。関数を呼べば使われ、関数が戻れば返されます。
             </>
           }
+          fr={
+            <>
+              Chaque fois qu’une fonction s’exécute, elle a besoin d’une place pour ses variables locales. Elle doit aussi retenir
+              où revenir une fois terminée. Elle trouve les deux sur la <strong>pile</strong>, le segment tout en haut de la carte
+              mémoire. Personne n’a besoin de demander de la mémoire de pile ni de la rendre. Appeler une fonction en prend un peu,
+              et en revenir la rend.
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="Frames" ja="フレーム" />
+        <T en="Frames" ja="フレーム" fr="Les cadres" />
       </h2>
       <p>
         <T
@@ -55,6 +63,17 @@ export default function StackLesson() {
               （SP）というレジスタがあり、スタックのいちばん新しい端、つまり使っている中でいちばん小さいアドレスを持っています。フレームをプッシュすると、SPは下へ動きます。なお、<Term def={GLOSSARY.compiler}>コンパイラ</Term>は、変数のいくつかを、フレームではなくCPUのレジスタに置くこともよくあります。
             </>
           }
+          fr={
+            <>
+              Chaque appel <strong>empile</strong> (push) un <strong>cadre de pile</strong>, qui n’a rien à voir avec les cadres
+              de RAM de la leçon « La mémoire virtuelle ». Le cadre de pile contient l’<strong>adresse de retour</strong>,
+              l’endroit de l’appelant où revenir, ainsi que les <Term def={GLOSSARY.parameter}>paramètres</Term> et les variables
+              locales de la fonction. Un registre du processeur appelé <strong>pointeur de pile</strong>, ou SP, contient
+              l’adresse du bout le plus récent de la pile, la plus basse adresse utilisée. Empiler un cadre fait descendre SP. Le{" "}
+              <Term def={GLOSSARY.compiler}>compilateur</Term> garde souvent quelques variables dans des registres du processeur
+              plutôt que dans le cadre.
+            </>
+          }
         />
       </p>
       <p>
@@ -74,10 +93,18 @@ export default function StackLesson() {
               と呼びます。下の写真のいちばん上の皿と同じように、最後にプッシュしたフレームが、いつも最初にポップされます。ただし、メモリの中では、この山は上下さかさまです。いちばん新しいフレームが、いちばん下の小さいアドレスにあり、SPがそこを指しています。
             </>
           }
+          fr={
+            <>
+              Quand la fonction se termine, le processeur saute à l’adresse de retour et SP remonte. On dit que le cadre est{" "}
+              <strong>dépilé</strong> (pop). Le dernier cadre empilé est toujours le premier dépilé, comme l’assiette du dessus sur
+              les photos ci-dessous. Mais en mémoire, la pile est à l’envers. Le cadre le plus récent est en bas, à l’adresse la
+              plus basse, et SP pointe sur lui.
+            </>
+          }
         />
       </p>
       <CallStack />
-      <RealPhotos ids={["dinner-plate-stack", "sushi-plate-stack"]} title={{ en: "Last in, first out", ja: "後入れ先出し" }} />
+      <RealPhotos ids={["dinner-plate-stack", "sushi-plate-stack"]} title={{ en: "Last in, first out", ja: "後入れ先出し", fr: "Dernier entré, premier sorti" }} />
       <Callout kind="idea">
         <p>
           <T
@@ -93,12 +120,19 @@ export default function StackLesson() {
                 関数が戻っても、何かが消されるわけではありません。古い値は、次の呼び出しがその上にフレームを書き込むまでRAMに残っています。だから、C言語の関数は、自分のローカル変数のアドレスを返してはいけません。呼んだ側は、もう存在しないフレームを指すポインタを受け取ることになるからです。
               </>
             }
+            fr={
+              <>
+                Revenir d’une fonction n’efface rien. Les anciennes valeurs restent en RAM jusqu’à ce que l’appel suivant écrive son
+                cadre par-dessus. C’est pourquoi une fonction C ne doit jamais renvoyer l’adresse de l’une de ses variables locales.
+                L’appelant recevrait un pointeur vers un cadre qui a déjà disparu.
+              </>
+            }
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="Recursion" ja="再帰" />
+        <T en="Recursion" ja="再帰" fr="La récursivité" />
       </h2>
       <p>
         <T
@@ -122,6 +156,17 @@ export default function StackLesson() {
               <strong>終了条件</strong>と呼びます。そのあと、フレームは新しいものから順にポップされ、それぞれがかけ算をして値を返します。1、2、6、24です。
             </>
           }
+          fr={
+            <>
+              Une fonction peut s’appeler elle-même. C’est la <strong>récursivité</strong>. Chaque appel reçoit son propre cadre :
+              chacun a donc son propre <code>n</code>. La fonction <code>fact</code> calcule la <strong>factorielle</strong> de{" "}
+              <code>n</code>, le produit de tous les nombres entiers de <code>n</code> jusqu’à 1. Pour n = 4, cela donne
+              4 × 3 × 2 × 1 = 24. <code>fact(4)</code> appelle <code>fact(3)</code>, qui appelle <code>fact(2)</code>, et ainsi de
+              suite jusqu’à <code>fact(1)</code>. <code>fact(1)</code> renvoie 1 sans rien appeler, à cause de la ligne{" "}
+              <code>if (n &lt;= 1) return 1;</code>. Cette ligne est le <strong>cas de base</strong>. Ensuite, les cadres sont
+              dépilés, du plus récent au plus ancien, et chacun fait sa multiplication et renvoie son résultat : 1, 2, 6, 24.
+            </>
+          }
         />
       </p>
       <p>
@@ -139,6 +184,14 @@ export default function StackLesson() {
               スタックには大きさの上限があります。その下には、プログラムが使ってはいけないメモリをOSが置いています。これを<strong>ガード</strong>と呼びます。呼び出しのたびにフレームが増え続けると、次のフレームがそのメモリに重なり、プログラムが止まります。これが
               <strong>スタックオーバーフロー</strong>
               です。よくある原因は、終了条件を書き忘れることです。そうすると、関数は自分自身を永遠に呼び続けます。
+            </>
+          }
+          fr={
+            <>
+              La pile a une taille limite. Juste en dessous, le système d’exploitation laisse une <strong>page de garde</strong>,
+              une zone de mémoire que le programme n’a pas le droit d’utiliser. Si les appels continuent d’ajouter des cadres, le
+              cadre suivant empiète sur cette zone et le programme plante. C’est un <strong>débordement de pile</strong> (stack
+              overflow). L’oubli du cas de base en est la cause habituelle, car la fonction s’appelle alors elle-même sans fin.
             </>
           }
         />
@@ -160,6 +213,14 @@ export default function StackLesson() {
                 Linuxでは、プログラムのメインスレッドのスタックは、ふつう8 MBまでに制限されています。<code>fact</code>{" "}
                 のフレームは数十バイトなので、いっぱいにするには10万回を超える呼び出しが必要です。このおもちゃのスタックには、main のフレームと fact のフレーム7個分、合わせて8個分の場所しかないので、オーバーフローするようすを見ることができます。プログラミングの質問サイト「Stack
                 Overflow」の名前は、この現象から来ています。
+              </>
+            }
+            fr={
+              <>
+                Sous Linux, la pile du thread principal d’un programme est en général limitée à 8 MB. Un cadre de <code>fact</code>{" "}
+                occupe quelques dizaines d’octets : il faudrait donc plus de cent mille appels pour la remplir. Notre pile jouet n’a
+                de place que pour 8 cadres, celui de main et sept de fact : vous pouvez donc la voir déborder. Le site de
+                questions-réponses Stack Overflow doit son nom à ce plantage.
               </>
             }
           />

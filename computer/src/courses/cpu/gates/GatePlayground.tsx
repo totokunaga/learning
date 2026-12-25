@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Stage } from "../../../components/ui";
-import { pick, T, useT } from "../../../i18n";
+import { T, useT } from "../../../i18n";
 import { GATES, GATE_KINDS, rowIndex, truthTable, type GateKind } from "./logic";
 import { GateSymbol, Led, Wire, gatePorts, type Box } from "./svg";
 import { TruthTable } from "./TruthTable";
@@ -82,7 +82,7 @@ export function GatePlayground() {
         <T
           en={<><strong style={{ color: "var(--accent)" }}>{kind}</strong> {gate.rule.en}</>}
           ja={<><strong style={{ color: "var(--accent)" }}>{kind}</strong>{gate.rule.ja}</>}
-          fr={<><strong style={{ color: "var(--accent)" }}>{kind}</strong> {pick(gate.rule, "fr")}</>}
+          fr={<><strong style={{ color: "var(--accent)" }}>{kind}</strong> {gate.rule.fr}</>}
         />
       </p>
     </Stage>

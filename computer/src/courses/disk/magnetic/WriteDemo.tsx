@@ -39,10 +39,10 @@ export function WriteDemo({ written, onWrite, initialDraft }: { written: readonl
   const field = headX === null ? undefined : after[Math.min(after.length - 1, Math.floor(headX))];
   const status =
     headX !== null
-      ? { en: "Writing. The head magnetizes each region in the direction of the current in its coil.", ja: "書き込み中です。ヘッドは、コイルに流れる電流の向きに合わせて、それぞれの領域を磁化します。" }
+      ? { en: "Writing. The head magnetizes each region in the direction of the current in its coil.", ja: "書き込み中です。ヘッドは、コイルに流れる電流の向きに合わせて、それぞれの領域を磁化します。", fr: "Écriture. La tête aimante chaque zone dans le sens du courant qui traverse sa bobine." }
       : same
-        ? { en: "The track holds these bits. Each 1 is a flip in direction, and each 0 is no flip.", ja: "トラックにはこのビットが記録されています。1は向きの反転、0は反転なしです。" }
-        : { en: "Your bits differ from the track. Press Write to record them.", ja: "選んだビットはトラックとちがいます。「書き込む」を押して記録しましょう。" };
+        ? { en: "The track holds these bits. Each 1 is a flip in direction, and each 0 is no flip.", ja: "トラックにはこのビットが記録されています。1は向きの反転、0は反転なしです。", fr: "La piste contient ces bits. Chaque 1 est une inversion de sens, et chaque 0 une absence d’inversion." }
+        : { en: "Your bits differ from the track. Press Write to record them.", ja: "選んだビットはトラックとちがいます。「書き込む」を押して記録しましょう。", fr: "Vos bits diffèrent de ceux de la piste. Appuyez sur Écrire pour les enregistrer." };
 
   return (
     <>
@@ -50,16 +50,16 @@ export function WriteDemo({ written, onWrite, initialDraft }: { written: readonl
         state={{ regions: shown, headX: headX ?? 0, head: "write", field }}
         view={VIEW}
         bits={shownBits}
-        title={{ en: `3D view of one track holding bits ${shownBits.join("")}, with the write head`, ja: `ビット ${shownBits.join("")} を記録したトラックと書き込みヘッドの3D図` }}
+        title={{ en: `3D view of one track holding bits ${shownBits.join("")}, with the write head`, ja: `ビット ${shownBits.join("")} を記録したトラックと書き込みヘッドの3D図`, fr: `Vue 3D d’une piste qui contient les bits ${shownBits.join("")}, avec la tête d’écriture` }}
       />
       <div className="controls mag-controls">
-        <div className="mag-bits" role="group" aria-label={t({ en: "Bits to write", ja: "書き込むビット" })}>
+        <div className="mag-bits" role="group" aria-label={t({ en: "Bits to write", ja: "書き込むビット", fr: "Bits à écrire" })}>
           {draft.map((b, i) => (
             <BitSwitch key={i} value={b === 1} onToggle={headX === null ? () => toggle(i) : undefined} label={`${i + 1}`} />
           ))}
         </div>
         <button type="button" className="btn primary" onClick={write} disabled={headX !== null || same}>
-          <T en="Write" ja="書き込む" />
+          <T en="Write" ja="書き込む" fr="Écrire" />
         </button>
       </div>
       <p className="mag-status" aria-live="polite">

@@ -46,11 +46,11 @@ export function ReadDemo({ written }: { written: readonly Bit[] }) {
       <TrackStage
         state={{ regions, headX: x, head: "read", flipsUpTo: x }}
         view={VIEW}
-        title={{ en: "3D view of the track, with the read head", ja: "トラックと読み出しヘッドの3D図" }}
+        title={{ en: "3D view of the track, with the read head", ja: "トラックと読み出しヘッドの3D図", fr: "Vue 3D de la piste, avec la tête de lecture" }}
       />
-      <svg viewBox={`0 0 ${CHART.width} 160`} width="100%" role="img" aria-label={t({ en: `Read signal of the track, decoded bits ${decoded.map((b) => b ?? "?").join("")}`, ja: `トラックの読み出し信号。読み取ったビット ${decoded.map((b) => b ?? "?").join("")}` })}>
+      <svg viewBox={`0 0 ${CHART.width} 160`} width="100%" role="img" aria-label={t({ en: `Read signal of the track, decoded bits ${decoded.map((b) => b ?? "?").join("")}`, ja: `トラックの読み出し信号。読み取ったビット ${decoded.map((b) => b ?? "?").join("")}`, fr: `Signal de lecture de la piste, bits décodés ${decoded.map((b) => b ?? "?").join("")}` })}>
         <text x={xOf(0)} y={TRACE.y - TRACE.amp - 14} fontSize={16} fill="var(--muted)">
-          <T en="read head signal" ja="読み出しヘッドの信号" />
+          <T en="read head signal" ja="読み出しヘッドの信号" fr="signal de la tête de lecture" />
         </text>
         <line x1={xOf(0)} x2={xOf(end)} y1={TRACE.y} y2={TRACE.y} stroke="var(--line)" strokeWidth={1.5} />
         {regions.slice(1).map((_, i) => (
@@ -69,7 +69,7 @@ export function ReadDemo({ written }: { written: readonly Bit[] }) {
       </svg>
       <div className="controls">
         <button type="button" className="btn primary" onClick={read} disabled={headX !== null && !done}>
-          {done ? <T en="Read again" ja="もう一度読む" /> : <T en="Read the track" ja="トラックを読む" />}
+          {done ? <T en="Read again" ja="もう一度読む" fr="Relire" /> : <T en="Read the track" ja="トラックを読む" fr="Lire la piste" />}
         </button>
       </div>
       <p className="mag-status" aria-live="polite">
@@ -77,10 +77,11 @@ export function ReadDemo({ written }: { written: readonly Bit[] }) {
           ? t({
               en: `Read ${bits.join("")}. A pulse up or down means 1, and no pulse means 0, so these are the bits that were written.`,
               ja: `${bits.join("")} と読み取りました。上向きでも下向きでも、パルスがあれば1、なければ0なので、書き込んだビットと同じです。`,
+              fr: `Lu : ${bits.join("")}. Une impulsion vers le haut ou vers le bas veut dire 1, et l’absence d’impulsion veut dire 0 : ce sont donc bien les bits écrits.`,
             })
           : headX === null
-            ? t({ en: "Press the button to send the read head along the track.", ja: "ボタンを押して、読み出しヘッドをトラックに沿って動かしましょう。" })
-            : t({ en: "Reading. Watch for a pulse at each flip.", ja: "読み出し中です。反転するところでパルスが出るのを見てみましょう。" })}
+            ? t({ en: "Press the button to send the read head along the track.", ja: "ボタンを押して、読み出しヘッドをトラックに沿って動かしましょう。", fr: "Appuyez sur le bouton pour faire passer la tête de lecture le long de la piste." })
+            : t({ en: "Reading. Watch for a pulse at each flip.", ja: "読み出し中です。反転するところでパルスが出るのを見てみましょう。", fr: "Lecture en cours. Guettez une impulsion à chaque inversion." })}
       </p>
     </>
   );

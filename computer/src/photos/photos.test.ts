@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -9,20 +9,6 @@ const publicDir = fileURLToPath(new URL("../../public", import.meta.url));
 
 describe("photos", () => {
   const specs: readonly PhotoSpec[] = Object.values(manifests).flat();
-
-  it("describes every photo on a CPU page in French too", () => {
-    const cpuDir = fileURLToPath(new URL("../courses/cpu", import.meta.url));
-    const source = readdirSync(cpuDir, { recursive: true, encoding: "utf8" })
-      .filter((f) => f.endsWith(".tsx"))
-      .map((f) => readFileSync(join(cpuDir, f), "utf8"))
-      .join("\n");
-    const used = specs.filter((s) => source.includes(`"${s.id}"`));
-    expect(used.length).toBeGreaterThan(0);
-    for (const s of used) {
-      expect(s.alt.fr, `${s.id} alt`).toBeTruthy();
-      expect(s.caption.fr, `${s.id} caption`).toBeTruthy();
-    }
-  });
 
   it("every manifest entry was fetched, with its image on disk and a credit", () => {
     for (const spec of specs) {

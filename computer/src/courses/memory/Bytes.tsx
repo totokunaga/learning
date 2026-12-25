@@ -25,11 +25,21 @@ export default function BytesLesson() {
               おもちゃのチップでは、アドレス1つで1ビットを選びました。本物のメモリでは、「CPUのしくみ」に出てきたおもちゃのCPUのRAMの箱と同じように、アドレス1つに1バイトがまるごと割り当てられています。前のレッスンのバスのデモで見たように、スティックのチップは、いつも8ビットずつまとめて渡します。1ビットだけを渡すことはありません。CPUも、メモリにビットではなくバイトごとに番号をつけます。1バイトを読むときも、前のレッスンで見たように、キャッシュはそのバイトを含む64バイトのラインをまるごと読み、CPUがその中から1バイトを取り出します。では、数や文字列は、バイトの並びにどう収まるのでしょう？
             </>
           }
+          fr={
+            <>
+              Dans la puce jouet, chaque adresse choisissait un bit. La vraie mémoire donne à chaque adresse un octet entier, comme
+              chaque case de RAM du processeur jouet de la partie « Au cœur du processeur ». Comme l’a montré la démo du bus, chaque
+              puce d’une barrette livre 8 bits à la fois, jamais un seul. Le processeur, lui aussi, numérote la mémoire octet par
+              octet, et non bit par bit. Même quand il demande un seul octet, le cache va chercher toute la ligne de 64 octets qui
+              le contient, comme l’a montré la leçon précédente, et le processeur prend cet octet dans la ligne. Alors, comment des
+              nombres et du texte tiennent-ils dans une suite d’octets ?
+            </>
+          }
         />
       </p>
 
       <h2>
-        <T en="One byte per address" ja="アドレス1つに1バイト" />
+        <T en="One byte per address" ja="アドレス1つに1バイト" fr="Un octet par adresse" />
       </h2>
       <p>
         <T
@@ -45,6 +55,16 @@ export default function BytesLesson() {
             <>
               メモリは0、1、2と番号のついたバイトの長い並びです。その番号がバイトのアドレスです。1バイトには、0から255までの数が入ります。プログラマはふつう、バイトを<strong>16進数</strong>
               で書きます。16進数では、数字が0から9まで進んだあと、AからFが続きます。Aは10、Fは15です。前につける0xは、16進数だという印です。16進数の1けたは、ちょうど4ビット（0000〜1111）を表します。だから2けたで1バイトです。たとえば、0x41は4 × 16 + 1 = 65、0xFFは15 × 16 + 15 = 255です。
+            </>
+          }
+          fr={
+            <>
+              La mémoire est une longue liste d’octets numérotés 0, 1, 2, et ainsi de suite. Le numéro d’un octet est son adresse.
+              Un octet contient un nombre de 0 à 255. Les programmeurs écrivent généralement les octets en{" "}
+              <strong>hexadécimal</strong>, c’est-à-dire en base 16. Ses chiffres vont de 0 à 9, puis de A à F : A vaut 10 et F vaut
+              15. Le préfixe 0x indique qu’un nombre est écrit en hexadécimal. Un chiffre hexadécimal représente exactement 4 bits,
+              de 0000 à 1111. Deux chiffres hexadécimaux font donc un octet. Par exemple, 0x41 vaut 4 × 16 + 1 = 65, et 0xFF vaut
+              15 × 16 + 15 = 255.
             </>
           }
         />
@@ -69,6 +89,17 @@ export default function BytesLesson() {
               のCPUは、そこにいちばん上の位のバイトを置きます。<Term def={GLOSSARY.x86}>x86</Term>やほとんどの<Term def={GLOSSARY.arm}>ARM</Term>のCPUは、リトルエンディアンです。下のデモでは、マイナスのない int である <code>unsigned int</code> を使います。4バイトで0から4294967295までの数が入ります。
             </>
           }
+          fr={
+            <>
+              Un <Term def={GLOSSARY.int}>int</Term> en <Term def={GLOSSARY.cLanguage}>C</Term> occupe 4 octets, que le processeur
+              stocke à 4 adresses voisines. Mais quel octet vient en premier ? Un processeur <strong>petit-boutiste</strong>{" "}
+              (little-endian) place l’octet de poids faible, celui qui vaut le moins, à l’adresse la plus basse. Un processeur{" "}
+              <strong>gros-boutiste</strong> (big-endian) y place au contraire l’octet de poids fort. Les processeurs{" "}
+              <Term def={GLOSSARY.x86}>x86</Term> et la plupart des processeurs <Term def={GLOSSARY.arm}>ARM</Term> sont
+              petit-boutistes. La démo ci-dessous utilise un <code>unsigned int</code>, un int sans signe moins. Ses 4 octets
+              contiennent de 0 à 4 294 967 295.
+            </>
+          }
         />
       </p>
       <WriteNumber />
@@ -88,12 +119,20 @@ export default function BytesLesson() {
                 この名前は、1726年の小説『ガリバー旅行記』から来ています。物語の中では、ゆで卵をどちらの端から割るかで、2つの国が戦争をします。1980年に、コンピュータ科学者のダニー・コーエンがこの名前を借りました。インターネットの通信プロトコルでは、数をビッグエンディアンの順番で並べます。そのためリトルエンディアンのコンピュータは、<Term def={GLOSSARY.packetHeader}>パケットのヘッダ</Term>から数を読むとき、バイトを入れかえなければなりません。
               </>
             }
+            fr={
+              <>
+                Ces noms viennent des <em>Voyages de Gulliver</em>, un roman de 1726. Deux nations y entrent en guerre pour savoir par
+                quel bout il faut casser un œuf à la coque. L’informaticien Danny Cohen a repris ces noms en 1980. Les protocoles
+                d’Internet écrivent les nombres dans l’ordre gros-boutiste, donc un ordinateur petit-boutiste doit inverser les
+                octets quand il lit un nombre dans un <Term def={GLOSSARY.packetHeader}>en-tête de paquet</Term>.
+              </>
+            }
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="Text is bytes too" ja="文字列もバイト" />
+        <T en="Text is bytes too" ja="文字列もバイト" fr="Le texte aussi est fait d’octets" />
       </h2>
       <p>
         <T
@@ -113,6 +152,15 @@ export default function BytesLesson() {
               <strong>ヌル終端</strong>と呼びます。C言語ではこのバイトを <code>\0</code> と書きます。プログラムはこの0を探して、文字列がどこで終わるかを知ります。
             </>
           }
+          fr={
+            <>
+              La mémoire ne peut contenir que des nombres, donc chaque lettre reçoit un numéro. L’<strong>ASCII</strong>, un code
+              publié pour la première fois en 1963 puis révisé en 1967 pour ajouter les minuscules, numérote 128 caractères. A vaut
+              65, a vaut 97, le chiffre 0 vaut 48 et l’espace vaut 32. En C, une chaîne de caractères est la suite des octets de ses
+              caractères, suivie d’un octet à 0 appelé <strong>caractère nul de fin</strong>. Le C écrit cet octet{" "}
+              <code>\0</code>. Un programme trouve la fin du texte en cherchant ce 0.
+            </>
+          }
         />
       </p>
       <p>
@@ -129,12 +177,19 @@ export default function BytesLesson() {
               で書かれています。UTF-8では、ASCIIの文字はそのまま同じ1バイトで、日本語の文字はほとんどが3バイトになります。
             </>
           }
+          fr={
+            <>
+              L’ASCII n’a ni caractères japonais ni lettres accentuées comme é. La plupart des textes utilisent aujourd’hui
+              l’<strong>UTF-8</strong>. L’UTF-8 stocke chaque caractère ASCII sous la forme du même octet unique, et utilise 2
+              octets pour é et 3 octets pour la plupart des caractères japonais.
+            </>
+          }
         />
       </p>
       <WriteText />
 
       <h2>
-        <T en="How big is each type?" ja="型ごとの大きさ" />
+        <T en="How big is each type?" ja="型ごとの大きさ" fr="Quelle est la taille de chaque type ?" />
       </h2>
       <p>
         <T
@@ -153,6 +208,14 @@ export default function BytesLesson() {
               は8バイトです。ポインタにはアドレスが入っていて、64ビットのマシンはアドレスを64ビットで持つからです。
             </>
           }
+          fr={
+            <>
+              En C, chaque type a une taille fixe. La plupart des PC actuels sont des machines 64 bits : leurs registres et leurs
+              adresses font 64 bits de large. Sur une machine 64 bits, un <Term def={GLOSSARY.char}>char</Term> occupe 1 octet, un
+              int 4, un <Term def={GLOSSARY.double}>double</Term> 8 et un <strong>pointeur</strong> 8. Un pointeur contient une
+              adresse, et une machine 64 bits stocke chaque adresse sur 64 bits.
+            </>
+          }
         />
       </p>
       <TypeSizes />
@@ -168,6 +231,13 @@ export default function BytesLesson() {
             ja={
               <>
                 メモリは、バイトといっしょに型を記録しません。0x41というバイトは、プログラムがcharとして読めば文字のA、数として読めば65です。バイトをどう読むかを決めるのは、コードに書いた型です。
+              </>
+            }
+            fr={
+              <>
+                La mémoire ne stocke aucun type avec les octets. L’octet 0x41 est la lettre A quand le programme le lit comme un
+                char, et le nombre 65 quand il le lit comme un nombre. C’est le type écrit dans le code qui décide comment le
+                processeur lit les octets.
               </>
             }
           />

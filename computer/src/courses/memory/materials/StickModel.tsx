@@ -71,6 +71,7 @@ export default function StickModel({ apart, picked, onPick, labels }: Props) {
         <T
           en="The 3D model needs WebGL, and this browser cannot use it. The part buttons below still work."
           ja="3Dモデルを表示するにはWebGLが必要ですが、このブラウザでは使えません。下の部品のボタンは使えます。"
+          fr="Le modèle 3D a besoin de WebGL, que ce navigateur ne peut pas utiliser. Les boutons des pièces ci-dessous fonctionnent quand même."
         />
       </p>
     );

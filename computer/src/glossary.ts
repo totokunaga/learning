@@ -110,7 +110,7 @@ export const GLOSSARY = {
   bank: {
     en: "One of the separate grids of cells inside a DRAM chip. Each bank opens and reads its own rows, as the next lesson shows.",
     ja: "DRAMのチップの中にある、いくつかの独立したセルの格子の1つです。次のレッスンで見るように、バンクはそれぞれ自分の行を開いて読み出します。",
-    fr: "L’une des grilles de cellules séparées à l’intérieur d’une puce DRAM. Chaque banc ouvre et lit ses propres lignes, comme le montre la leçon suivante.",
+    fr: "L’une des grilles de cellules séparées à l’intérieur d’une puce DRAM. Chaque banc ouvre et lit ses propres rangées, comme le montre la leçon suivante.",
   },
   array: {
     en: "A list of values of the same kind, such as 1,000 numbers, stored one after another at neighboring addresses.",

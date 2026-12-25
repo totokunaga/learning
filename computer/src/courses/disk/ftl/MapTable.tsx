@@ -21,18 +21,21 @@ function caption(frames: readonly Frame[]): Bi {
     return {
       en: "Each logical block has been written once. Pick one and write it again.",
       ja: "どの論理ブロックも1回ずつ書いてあります。1つ選んで、もう一度書いてみましょう。",
+      fr: "Chaque bloc logique a été écrit une fois. Choisissez-en un et écrivez-le de nouveau.",
     };
   const collected = frames.some((f) => f.event.kind === "collect");
   const moved: Bi = first.from
     ? {
         en: `LBA ${first.lba} was in block ${first.from.block}, page ${first.from.page}. The controller wrote the new data to block ${first.to.block}, page ${first.to.page}, the next free page. The table entry now points there, and the old page is invalid.`,
         ja: `LBA ${first.lba} はブロック ${first.from.block} のページ ${first.from.page} にありました。新しいデータは、次の空きページであるブロック ${first.to.block} のページ ${first.to.page} に書かれました。対応表はそこを指すように変わり、古いページは無効になりました。`,
+        fr: `Le LBA ${first.lba} était dans le bloc ${first.from.block}, page ${first.from.page}. Le contrôleur a écrit les nouvelles données dans le bloc ${first.to.block}, page ${first.to.page}, la page libre suivante. L’entrée de la table pointe maintenant là, et l’ancienne page est invalide.`,
       }
-    : { en: `The controller wrote LBA ${first.lba} to block ${first.to.block}, page ${first.to.page}.`, ja: `LBA ${first.lba} はブロック ${first.to.block} のページ ${first.to.page} に書かれました。` };
+    : { en: `The controller wrote LBA ${first.lba} to block ${first.to.block}, page ${first.to.page}.`, ja: `LBA ${first.lba} はブロック ${first.to.block} のページ ${first.to.page} に書かれました。`, fr: `Le contrôleur a écrit le LBA ${first.lba} dans le bloc ${first.to.block}, page ${first.to.page}.` };
   if (!collected) return moved;
   return {
     en: `${moved.en} Few free blocks were left, so the controller also ran garbage collection, which moved some arrows. The next section shows how.`,
     ja: `${moved.ja} 空きブロックが少なくなったので、コントローラはガベージコレクションも行い、いくつかの矢印が動きました。そのしくみは次で見ます。`,
+    fr: `${moved.fr} Il restait peu de blocs libres, donc le contrôleur a aussi lancé le ramasse-miettes, qui a déplacé quelques flèches. La section suivante montre comment.`,
   };
 }
 
@@ -59,13 +62,14 @@ export function MapTable() {
         aria-label={t({
           en: `Mapping table: ${ftl.map.map((at, l) => `LBA ${l} at ${at ? where(at) : "nowhere"}`).join(", ")}`,
           ja: `対応表：${ftl.map.map((at, l) => `LBA ${l} は ${at ? where(at) : "なし"}`).join("、")}`,
+          fr: `Table de correspondance : ${ftl.map.map((at, l) => `LBA ${l} en ${at ? where(at) : "aucun emplacement"}`).join(", ")}`,
         })}
       >
         <text x={10} y={28} fontSize={14} fontWeight={700} fill="var(--accent-2)">
-          <T en="Mapping table" ja="対応表" />
+          <T en="Mapping table" ja="対応表" fr="Table de correspondance" />
         </text>
         <text x={262} y={28} fontSize={14} fontWeight={700} fill="var(--accent-2)">
-          <T en="Flash pages" ja="フラッシュのページ" />
+          <T en="Flash pages" ja="フラッシュのページ" fr="Pages flash" />
         </text>
 
         {ftl.blocks.map((b, block) => (
@@ -150,7 +154,7 @@ export function MapTable() {
       </svg>
       <div className="controls">
         <span className="ftl-label">
-          <T en="Write logical block" ja="論理ブロックを書く" />
+          <T en="Write logical block" ja="論理ブロックを書く" fr="Écrire le bloc logique" />
         </span>
         {ftl.map.map((_, lba) => (
           <button key={lba} type="button" className={lba === last ? "btn primary" : "btn"} onClick={() => write(lba)}>
@@ -170,19 +174,19 @@ export function Legend() {
   return (
     <div className="ftl-legend">
       <span className="ftl-key valid">
-        <T en="valid" ja="有効" />
+        <T en="valid" ja="有効" fr="valide" />
       </span>
       <span className="ftl-key invalid">
-        <T en="invalid" ja="無効" />
+        <T en="invalid" ja="無効" fr="invalide" />
       </span>
       <span className="ftl-key free">
-        <T en="free" ja="空き" />
+        <T en="free" ja="空き" fr="libre" />
       </span>
       <span className="ftl-key active">
-        <T en="block being written" ja="書き込み中のブロック" />
+        <T en="block being written" ja="書き込み中のブロック" fr="bloc en cours d’écriture" />
       </span>
       <span>
-        <T en="The number in a page is the LBA it holds. B1·P2 means block 1, page 2." ja="ページの中の数字は、そのページが持つLBAです。B1·P2は、ブロック1のページ2という意味です。" />
+        <T en="The number in a page is the LBA it holds. B1·P2 means block 1, page 2." ja="ページの中の数字は、そのページが持つLBAです。B1·P2は、ブロック1のページ2という意味です。" fr="Le nombre dans une page est le LBA qu’elle contient. B1·P2 signifie bloc 1, page 2." />
       </span>
     </div>
   );
