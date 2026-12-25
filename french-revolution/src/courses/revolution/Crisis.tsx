@@ -127,14 +127,14 @@ export default function CrisisLesson() {
               On 13 July 1788, just before the harvest, a hailstorm crossed northern France in two long bands and
               flattened the grain around Pontoise and Chartres. The winter that followed was so cold that the Seine froze
               from Paris to the sea. Bread prices climbed through the spring of 1789, and by July bread in Paris cost more
-              than at any time since the reign of Louis XIV. Working families already spent nearly half their income on
+              than at any time since the reign of <Who id="louis-xiv">Louis XIV</Who>. Working families already spent nearly half their income on
               bread, so they had little left for anything else, and the workshops that made clothes and furniture lost
               their customers.
             </>
           }
           ja={
             <>
-              1788年7月13日、収穫の直前に、ひょうの嵐が2本の長い帯になってフランス北部を横切り、ポントワーズやシャルトルのまわりの麦をなぎ倒しました。続く冬はひどく寒く、セーヌ川はパリから海まで凍りました。1789年の春にかけてパンの値段は上がりつづけ、7月にはパリのパンは、ルイ14世の時代以来もっとも高くなりました。働く家族はもともと収入の半分近くをパンに使っていたので、ほかのものに使えるお金はほとんど残らず、服や家具を作る職人の店は客を失いました。
+              1788年7月13日、収穫の直前に、ひょうの嵐が2本の長い帯になってフランス北部を横切り、ポントワーズやシャルトルのまわりの麦をなぎ倒しました。続く冬はひどく寒く、セーヌ川はパリから海まで凍りました。1789年の春にかけてパンの値段は上がりつづけ、7月にはパリのパンは、<Who id="louis-xiv">ルイ14世</Who>の時代以来もっとも高くなりました。働く家族はもともと収入の半分近くをパンに使っていたので、ほかのものに使えるお金はほとんど残らず、服や家具を作る職人の店は客を失いました。
             </>
           }
         />

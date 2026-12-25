@@ -89,7 +89,7 @@ export default function TerrorLesson() {
               On 23 August the Convention decreed the <strong>levée en masse</strong>: "From this moment until our enemies
               have been driven from the territory of the Republic, all the French are in permanent requisition for the
               service of the armies." On 5 September crowds of sans-culottes filled the hall, demanding bread and
-              punishment for traitors. Barère, speaking for the Committee of Public Safety, answered: "Let us make terror
+              punishment for traitors. <Who id="barere">Barère</Who>, speaking for the Committee of Public Safety, answered: "Let us make terror
               the order of the day." No law ever made that phrase official, but laws followed it. The{" "}
               <strong>Law of Suspects</strong> of 17 September allowed the arrest of anyone whose conduct, connections,
               words, or writings marked them as enemies of liberty. The <strong>General Maximum</strong> of 29 September
@@ -100,7 +100,7 @@ export default function TerrorLesson() {
           ja={
             <>
               8月23日、国民公会は<strong>国民総動員令</strong>
-              を出しました。「今このときから、敵が共和国の領土から追いはらわれるときまで、すべてのフランス人は、軍の役に立つよう常に徴発の対象となる」。9月5日、サン・キュロットの群衆が議場をうめ、パンと、裏切り者を罰することを求めました。公安委員会を代表してバレールはこう答えました。「恐怖を議事日程にのせよう」。この言葉を正式にした法律はありませんでしたが、そのあとに法律が続きました。9月17日の
+              を出しました。「今このときから、敵が共和国の領土から追いはらわれるときまで、すべてのフランス人は、軍の役に立つよう常に徴発の対象となる」。9月5日、サン・キュロットの群衆が議場をうめ、パンと、裏切り者を罰することを求めました。公安委員会を代表して<Who id="barere">バレール</Who>はこう答えました。「恐怖を議事日程にのせよう」。この言葉を正式にした法律はありませんでしたが、そのあとに法律が続きました。9月17日の
               <strong>反革命容疑者法</strong>
               は、ふるまい、つきあい、言葉、書いたものから自由の敵とみなされる人をだれでも逮捕できるようにしました。9月29日の
               <strong>一般最高価格令</strong>
@@ -115,16 +115,16 @@ export default function TerrorLesson() {
             <>
               In Paris, the Revolutionary Tribunal sent <Who id="marie-antoinette">Marie Antoinette</Who> to the guillotine on 16 October, then the leading
               Girondin deputies on 31 October, <Who id="madame-roland">Madame Roland</Who> on 8 November, and <Who id="bailly">Bailly</Who>, the first mayor of Paris, on 12 November. In
-              the provinces, deputies on mission crushed the revolts. At Lyon, under Collot d'Herbois and <Who id="fouche">Fouché</Who>, special
+              the provinces, deputies on mission crushed the revolts. At Lyon, under <Who id="collot-dherbois">Collot d'Herbois</Who> and <Who id="fouche">Fouché</Who>, special
               courts passed nearly 1,900 death sentences, and on 4 and 5 December prisoners were shot in groups with
-              cannon. At Nantes, the deputy Carrier had prisoners drowned in the Loire over the winter, between 1,800 and
+              cannon. At Nantes, the deputy <Who id="carrier">Carrier</Who> had prisoners drowned in the Loire over the winter, between 1,800 and
               4,800 of them. From January 1794 columns of soldiers marched through the Vendée burning villages. Historians
               estimate that these "infernal columns" killed between 20,000 and 50,000 people, many of them not fighters.
             </>
           }
           ja={
             <>
-              パリでは、革命裁判所が10月16日に<Who id="marie-antoinette">マリー・アントワネット</Who>を、10月31日にジロンド派のおもな議員たちを、11月8日に<Who id="madame-roland">ロラン夫人</Who>を、11月12日にパリの最初の市長<Who id="bailly">バイイ</Who>をギロチンに送りました。地方では、派遣議員が反乱をおさえつけました。リヨンでは、コロー・デルボワと<Who id="fouche">フーシェ</Who>のもとで特別な法廷が2000人近くに死刑を言いわたし、12月4日と5日には囚人がまとめて大砲で撃たれました。ナントでは、議員のカリエが冬のあいだに囚人をロワール川に沈めさせ、その数は1800人から4800人とされます。1794年1月からは、兵士の部隊が村を焼きながらヴァンデを進みました。歴史家の推定では、この「地獄部隊」に殺された人は2万人から5万人で、その多くは戦闘員ではありませんでした。
+              パリでは、革命裁判所が10月16日に<Who id="marie-antoinette">マリー・アントワネット</Who>を、10月31日にジロンド派のおもな議員たちを、11月8日に<Who id="madame-roland">ロラン夫人</Who>を、11月12日にパリの最初の市長<Who id="bailly">バイイ</Who>をギロチンに送りました。地方では、派遣議員が反乱をおさえつけました。リヨンでは、<Who id="collot-dherbois">コロー・デルボワ</Who>と<Who id="fouche">フーシェ</Who>のもとで特別な法廷が2000人近くに死刑を言いわたし、12月4日と5日には囚人がまとめて大砲で撃たれました。ナントでは、議員の<Who id="carrier">カリエ</Who>が冬のあいだに囚人をロワール川に沈めさせ、その数は1800人から4800人とされます。1794年1月からは、兵士の部隊が村を焼きながらヴァンデを進みました。歴史家の推定では、この「地獄部隊」に殺された人は2万人から5万人で、その多くは戦闘員ではありませんでした。
             </>
           }
         />
@@ -200,17 +200,17 @@ export default function TerrorLesson() {
           en={
             <>
               On 8 June Robespierre led the Festival of the Supreme Being, a civic religion of a God and an immortal soul,
-              staged by the painter David. Two days later the Convention passed the <strong>law of 22 Prairial</strong>. It
+              staged by the painter <Who id="david">David</Who>. Two days later the Convention passed the <strong>law of 22 Prairial</strong>. It
               took away the accused's right to a defense lawyer, let the Tribunal convict on moral proof alone, and left it
-              two verdicts, acquittal or death. On 26 June General Jourdan beat the Austrians at Fleurus, in Belgium, while
+              two verdicts, acquittal or death. On 26 June General <Who id="jourdan">Jourdan</Who> beat the Austrians at Fleurus, in Belgium, while
               a balloon watched their lines. The danger of invasion had passed, yet in Paris the executions sped up.
             </>
           }
           ja={
             <>
-              6月8日、ロベスピエールは、画家ダヴィッドが演出した「最高存在の祭典」を率いました。神と魂の不滅を信じる、市民のための宗教です。その2日後、国民公会は
+              6月8日、ロベスピエールは、画家<Who id="david">ダヴィッド</Who>が演出した「最高存在の祭典」を率いました。神と魂の不滅を信じる、市民のための宗教です。その2日後、国民公会は
               <strong>プレリアル22日法</strong>
-              を可決しました。被告から弁護人をつける権利をうばい、道徳的な確信だけで有罪にできるようにし、判決は無罪か死刑かの2つだけにしました。6月26日、ジュルダン将軍はベルギーのフルーリュスで、気球から敵の陣地を見張りながらオーストリア軍を破りました。侵攻の危険は去りましたが、パリでは処刑がかえって速まりました。
+              を可決しました。被告から弁護人をつける権利をうばい、道徳的な確信だけで有罪にできるようにし、判決は無罪か死刑かの2つだけにしました。6月26日、<Who id="jourdan">ジュルダン</Who>将軍はベルギーのフルーリュスで、気球から敵の陣地を見張りながらオーストリア軍を破りました。侵攻の危険は去りましたが、パリでは処刑がかえって速まりました。
             </>
           }
         />

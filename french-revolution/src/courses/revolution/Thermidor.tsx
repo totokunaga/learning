@@ -100,13 +100,13 @@ export default function ThermidorLesson() {
               authors wanted to prevent both a dictator like Robespierre and rule by the crowd. Power was split between two
               elected councils, the Council of Five Hundred, which proposed laws, and the Council of Ancients, which approved
               them, and a <strong>Directory</strong> of five Directors, who ran the government. Men who paid a direct tax could
-              vote, but only richer men could serve as electors, who chose the deputies. The deputy Boissy d'Anglas explained the
+              vote, but only richer men could serve as electors, who chose the deputies. The deputy <Who id="boissy-danglas">Boissy d'Anglas</Who> explained the
               idea in June 1795: a country governed by property owners is in the social order.
             </>
           }
           ja={
             <>
-              1795年8月、国民公会は新しい憲法、<strong>共和暦3年憲法</strong>を採択しました。作った人々は、ロベスピエールのような独裁者も、群衆による支配も防ぎたいと考えました。権力は、選挙で選ばれる2つの議会と、5人の総裁からなる<strong>総裁政府</strong>に分けられました。法律を提案するのは五百人会、それを認めるのは元老会、政治を動かすのは総裁たちです。直接税を払う男性は投票できましたが、議員を選ぶ「選挙人」になれるのは、もっと豊かな男性だけでした。議員のボワシー・ダングラは1795年6月に、財産を持つ人が治める国こそ社会の秩序にかなっている、とその考えを説明しました。
+              1795年8月、国民公会は新しい憲法、<strong>共和暦3年憲法</strong>を採択しました。作った人々は、ロベスピエールのような独裁者も、群衆による支配も防ぎたいと考えました。権力は、選挙で選ばれる2つの議会と、5人の総裁からなる<strong>総裁政府</strong>に分けられました。法律を提案するのは五百人会、それを認めるのは元老会、政治を動かすのは総裁たちです。直接税を払う男性は投票できましたが、議員を選ぶ「選挙人」になれるのは、もっと豊かな男性だけでした。議員の<Who id="boissy-danglas">ボワシー・ダングラ</Who>は1795年6月に、財産を持つ人が治める国こそ社会の秩序にかなっている、とその考えを説明しました。
             </>
           }
         />

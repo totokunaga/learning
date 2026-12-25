@@ -2,9 +2,14 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
+import { courses as deck } from "../courses";
 import { LANGS, type Lang } from "../i18n";
-import { ALIASES } from "./aliases";
-import { firstMentions, lessonMentions, scanFile, wrapMentions, type Mention } from "./mentions";
+import { manifests } from "../photos";
+import { ALIASES, UNWRAPPED } from "./aliases";
+import { BIOS } from "./bios";
+import { unknownNames, vocabulary } from "./census";
+import { firstMentions, formsPattern, lessonBranches, lessonMentions, scanFile, wrapMentions, type Mention } from "./mentions";
+import { NOT_PEOPLE, ORDINARY } from "./notPeople";
 import type { PersonId } from "./people";
 
 const SRC = join(__dirname, "..");
@@ -85,6 +90,14 @@ describe("scanFile", () => {
     expect(found(source, scanFile(source).mentions)).toEqual([["napoleon", "ja", "ボナパルト", false]]);
   });
 
+  it("reads each branch of a <T> as the text it shows, broken at expressions and controls", () => {
+    const source = `<T en={<>Jacques{" "}\n  <strong><Who id="necker">Necker</Who></strong> met {x} and <button>Danton</button></>} ja="ネッケル" />`;
+    expect(scanFile(source).branches.map((b) => [b.lang, b.text])).toEqual([
+      ["en", "Jacques Necker met ¦ and ¦"],
+      ["ja", "ネッケル"],
+    ]);
+  });
+
   it("counts a name as wrapped only inside a <Who> with its own id", () => {
     const source = t(`<Who id="marat">Marat</Who> and <strong><Who id="danton">Robespierre</Who></strong>`);
     const scan = scanFile(source);
@@ -157,6 +170,12 @@ describe("wrapMentions", () => {
 });
 
 describe("aliases", () => {
+  it("gives no NOT_PEOPLE or UNWRAPPED name to a person", () => {
+    const names = [...Object.keys(NOT_PEOPLE.en), ...Object.keys(UNWRAPPED.en)];
+    const people = names.flatMap((name) => scanFile(`<T en="${name}" />`).mentions.map((m) => `${name}: ${m.person}`));
+    expect(people).toEqual([]);
+  });
+
   it("reads every name of every person as that person, whole", () => {
     for (const [id, forms] of Object.entries(ALIASES) as [PersonId, (typeof ALIASES)[PersonId]][])
       for (const lang of LANGS)
@@ -181,6 +200,30 @@ describe("lessons", () => {
         .map((m) => `${where(m.file, m.start)} ${m.lang} ${m.person}`),
     );
     expect(bare).toEqual([]);
+  });
+
+  it("names no one in English prose who is in neither PEOPLE nor NOT_PEOPLE. Add the person, or a NOT_PEOPLE entry", () => {
+    const prose = lessons.flatMap((lesson) => lessonBranches(lesson, read)).filter((b) => b.lang === "en");
+    // Every English text the course shows, for the words it writes in lowercase.
+    const vocab = vocabulary([
+      ...prose.map((b) => b.text),
+      ...deck.flatMap((c) => c.lessons.flatMap((l) => l.interview.flatMap((q) => [q.question.en, q.short.en, q.answer.en]))),
+      ...Object.values(BIOS).map((b) => b.en),
+      ...Object.values(manifests).flat().flatMap((p) => [p.alt.en, p.caption.en]),
+      ...ORDINARY,
+    ]);
+    const known = formsPattern([...Object.values(ALIASES).flatMap((f) => f.en), ...Object.keys(UNWRAPPED.en), ...Object.keys(NOT_PEOPLE.en)], "en");
+    const unknown = prose.flatMap((b) => unknownNames(b.text, known, vocab).map((n) => `${where(b.file, b.start)} ${n.text}`));
+    expect([...new Set(unknown)]).toEqual([]);
+  });
+
+  it("finds in a lesson's Japanese prose everyone its English prose names. Fix with a Japanese form in aliases.ts", () => {
+    const missing = lessons.flatMap((lesson) => {
+      const mentions = lessonMentions(lesson, read);
+      const ja = new Set(mentions.filter((m) => m.lang === "ja").map((m) => m.person));
+      return firstMentions(mentions.filter((m) => m.lang === "en" && !ja.has(m.person))).map((m) => `${where(m.file, m.start)} ${m.person}`);
+    });
+    expect(missing).toEqual([]);
   });
 
   it("puts in each <Who> one of that person's names", () => {

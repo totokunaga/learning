@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { faceCrop } from "../people/face";
-import { PEOPLE, lifespan, type PersonId } from "../people/people";
-import { PHOTOS } from "../photos";
+import { NO_PORTRAIT, PEOPLE, lifespan, type PersonId } from "../people/people";
+import { portraitOf } from "../people/portrait";
 import type { Photo } from "../photos/types";
 import { useT, type Bi } from "../i18n";
 import { Lightbox } from "./RealPhotos";
@@ -29,9 +29,24 @@ export function Cast({ ids, title = WHO }: { ids: readonly PersonId[]; title?: B
       <ul className="cast-grid">
         {ids.map((id, i) => {
           const person = PEOPLE[id];
-          const photo = PHOTOS.get(person.photo);
-          if (!photo) throw new Error(`Portrait "${person.photo}" is in the people manifest but was not fetched. Run: bun run photos`);
+          const photo = portraitOf(person);
           const years = lifespan(person);
+          const text = (
+            <>
+              <span className="cast-name">{t(person.name)}</span>
+              <span className="cast-years">{t(years)}</span>
+              <span className="cast-role">{t(person.role)}</span>
+            </>
+          );
+          if (!photo)
+            return (
+              <motion.li key={id} {...entrance(i)}>
+                <div className="cast-card cast-card-none">
+                  <span className="cast-frame cast-none">{t(NO_PORTRAIT)}</span>
+                  {text}
+                </div>
+              </motion.li>
+            );
           const label: Bi = {
             en: `${person.name.en}, ${years.en}. ${person.role.en}. Enlarge portrait`,
             ja: `${person.name.ja}（${years.ja}）。${person.role.ja}。肖像画を拡大`,
@@ -42,9 +57,7 @@ export function Cast({ ids, title = WHO }: { ids: readonly PersonId[]; title?: B
                 <span className="cast-frame" style={faceCrop(person)}>
                   <img src={`${import.meta.env.BASE_URL}${photo.src}`} alt={t(photo.alt)} loading="lazy" decoding="async" />
                 </span>
-                <span className="cast-name">{t(person.name)}</span>
-                <span className="cast-years">{t(years)}</span>
-                <span className="cast-role">{t(person.role)}</span>
+                {text}
               </button>
             </motion.li>
           );

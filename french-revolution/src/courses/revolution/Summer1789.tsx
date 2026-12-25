@@ -83,13 +83,13 @@ export default function Summer1789Lesson() {
             <>
               <Who id="bailly">Bailly</Who> read the oath standing on a table: "We swear never to separate ourselves from the National Assembly,
               and to reassemble wherever circumstances require, until the constitution of the realm is drawn up and fixed
-              upon solid foundations." One deputy, Joseph Martin-Dauch, signed with the word <em>opposant</em>, against,
+              upon solid foundations." One deputy, <Who id="martin-dauch">Joseph Martin-Dauch</Who>, signed with the word <em>opposant</em>, against,
               and the Assembly kept his signature to show that opinion was free.
             </>
           }
           ja={
             <>
-              <Who id="bailly">バイイ</Who>はテーブルの上に立って誓いを読みあげました。「われわれは、国民議会からけっして離れず、状況が求めるところならどこにでも集まり、王国の憲法が定められ、しっかりした土台の上に固まるまで、集まりつづけることを誓う。」議員ジョゼフ・マルタン＝ドーシュだけは、署名に「反対」と書きそえました。議会は、意見の自由を示すために、その署名を残しました。
+              <Who id="bailly">バイイ</Who>はテーブルの上に立って誓いを読みあげました。「われわれは、国民議会からけっして離れず、状況が求めるところならどこにでも集まり、王国の憲法が定められ、しっかりした土台の上に固まるまで、集まりつづけることを誓う。」議員<Who id="martin-dauch">ジョゼフ・マルタン＝ドーシュ</Who>だけは、署名に「反対」と書きそえました。議会は、意見の自由を示すために、その署名を残しました。
             </>
           }
         />
@@ -176,7 +176,7 @@ export default function Summer1789Lesson() {
           en={
             <>
               In Versailles, the deputies feared the countryside was slipping out of control. On the evening of 4 August
-              two liberal nobles, the Vicomte de Noailles and the Duc d'Aiguillon, proposed giving up the lords' rights.
+              two liberal nobles, the <Who id="noailles">Vicomte de Noailles</Who> and the <Who id="aiguillon">Duc d'Aiguillon</Who>, proposed giving up the lords' rights.
               Until two in the morning, speakers competed to give up more: tithes, hunting rights, the lords' courts, the
               sale of offices, the privileges of provinces and towns. The decree written over the next week opened: "The
               National Assembly hereby completely abolishes the feudal system". In fact it ended personal servitude at
@@ -186,7 +186,7 @@ export default function Summer1789Lesson() {
           }
           ja={
             <>
-              ヴェルサイユの議員たちは、農村が手に負えなくなるのを恐れました。8月4日の夜、自由主義的な2人の貴族、ノアイユ子爵とエギュイヨン公が、領主の権利を放棄しようと提案しました。夜中の2時まで、議員たちは競うように放棄を申し出ました。十分の一税、狩りの権利、領主の裁判所、官職の売買、州や都市の特権です。その後1週間で書かれた法令は「国民議会は封建制を完全に廃止する」と始まります。しかし実際には、人に対する隷属はすぐに廃止したものの、土地にかかる地代のほとんどは、農民が買いもどさなければなりませんでした。それらの地代が無償で廃止されたのは、1793年7月になってからです。
+              ヴェルサイユの議員たちは、農村が手に負えなくなるのを恐れました。8月4日の夜、自由主義的な2人の貴族、<Who id="noailles">ノアイユ子爵</Who>と<Who id="aiguillon">エギュイヨン公</Who>が、領主の権利を放棄しようと提案しました。夜中の2時まで、議員たちは競うように放棄を申し出ました。十分の一税、狩りの権利、領主の裁判所、官職の売買、州や都市の特権です。その後1週間で書かれた法令は「国民議会は封建制を完全に廃止する」と始まります。しかし実際には、人に対する隷属はすぐに廃止したものの、土地にかかる地代のほとんどは、農民が買いもどさなければなりませんでした。それらの地代が無償で廃止されたのは、1793年7月になってからです。
             </>
           }
         />

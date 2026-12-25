@@ -6,16 +6,17 @@ import { PEOPLE, lifespan, type Person } from "./people";
 const people = Object.entries(PEOPLE) as [string, Person][];
 
 describe("people", () => {
-  it("every person has a fetched portrait from the people manifest", () => {
+  it("every portrait a person points at is in the people manifest and fetched", () => {
     const manifest = new Set<string>(portraits.map((p) => p.id));
     for (const [id, person] of people) {
+      if (!person.photo) continue;
       expect(manifest.has(person.photo), `${id}: ${person.photo} is not in manifest/people.ts`).toBe(true);
       expect(PHOTOS.get(person.photo), `${id}: ${person.photo} was not fetched`).toBeDefined();
     }
   });
 
   it("no two people share a portrait, and no portrait is left without a person", () => {
-    const used = people.map(([, p]) => p.photo);
+    const used = people.flatMap(([, p]) => (p.photo ? [p.photo] : []));
     expect(new Set(used).size).toBe(used.length);
     expect(new Set(used)).toEqual(new Set(portraits.map((p) => p.id)));
   });
@@ -24,11 +25,13 @@ describe("people", () => {
     for (const [id] of people) expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
   });
 
-  it("everyone was born before they died and was alive during 1774–1804", () => {
+  it("everyone was born before they died, lived at most 100 years, and was alive during 1700–1815", () => {
     for (const [id, p] of people) {
+      expect(p.died, id).toBeGreaterThanOrEqual(1700);
+      if (p.born === null) continue;
       expect(p.born, id).toBeLessThan(p.died);
-      expect(p.died, id).toBeGreaterThanOrEqual(1774);
-      expect(p.born, id).toBeLessThanOrEqual(1804);
+      expect(p.died - p.born, id).toBeLessThanOrEqual(100);
+      expect(p.born, id).toBeLessThanOrEqual(1815);
     }
   });
 
@@ -46,5 +49,7 @@ describe("people", () => {
   it("life years read the way a card shows them", () => {
     expect(lifespan(PEOPLE.robespierre)).toEqual({ en: "1758–1794", ja: "1758〜1794年" });
     expect(lifespan(PEOPLE["toussaint-louverture"])).toEqual({ en: "c. 1743–1803", ja: "1743年頃〜1803年" });
+    const unknownBirth = { ...PEOPLE.robespierre, born: null, died: 1805, diedCirca: true } as const;
+    expect(lifespan(unknownBirth)).toEqual({ en: "d. c. 1805", ja: "1805年頃没" });
   });
 });

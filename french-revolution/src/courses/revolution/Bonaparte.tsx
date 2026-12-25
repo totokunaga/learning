@@ -125,12 +125,12 @@ export default function BonaparteLesson() {
               property, families, and contracts, the same for the whole country. A commission of four lawyers drafted it in 1800,
               building on earlier drafts by Cambacérès, and Bonaparte sat in on many of the Council of State's debates. The Code kept much of the Revolution's
               civil equality. It also made wives obey their husbands and made workers' word count for less than their masters'.
-              The same day, the Duke of Enghien, a Bourbon prince kidnapped from Baden, was shot at Vincennes after a night trial.
+              The same day, the <Who id="enghien">Duke of Enghien</Who>, a Bourbon prince kidnapped from Baden, was shot at Vincennes after a night trial.
             </>
           }
           ja={
             <>
-              1804年3月21日、政府は<strong>民法典</strong>を公布しました。人、財産、家族、契約についての2281条の法律で、国じゅうで同じものです。1800年に4人の法律家の委員会が、カンバセレスが以前に作った草案をもとに案をまとめ、ボナパルトは国務院での議論の多くに出席しました。民法典は、革命がもたらした市民としての平等の多くを残しました。一方で、妻には夫に従うことを求め、働き手の言葉を雇い主の言葉より軽く扱いました。同じ日、バーデンから連れ去られたブルボン家の王族、アンガン公が、夜の裁判のあとヴァンセンヌで銃殺されました。
+              1804年3月21日、政府は<strong>民法典</strong>を公布しました。人、財産、家族、契約についての2281条の法律で、国じゅうで同じものです。1800年に4人の法律家の委員会が、カンバセレスが以前に作った草案をもとに案をまとめ、ボナパルトは国務院での議論の多くに出席しました。民法典は、革命がもたらした市民としての平等の多くを残しました。一方で、妻には夫に従うことを求め、働き手の言葉を雇い主の言葉より軽く扱いました。同じ日、バーデンから連れ去られたブルボン家の王族、<Who id="enghien">アンガン公</Who>が、夜の裁判のあとヴァンセンヌで銃殺されました。
             </>
           }
         />
@@ -160,13 +160,13 @@ export default function BonaparteLesson() {
             en={
               <>
                 A popular story says Napoleon snatched the crown from the Pope's hands. In fact the ceremony had been planned in
-                advance: Pius VII blessed the crowns, and Napoleon placed one on his own head and then crowned <Who id="josephine">Joséphine</Who>. David
+                advance: Pius VII blessed the crowns, and Napoleon placed one on his own head and then crowned <Who id="josephine">Joséphine</Who>. <Who id="david">David</Who>{" "}
                 first sketched the Emperor crowning himself, then chose to paint the moment he crowns Joséphine.
               </>
             }
             ja={
               <>
-                ナポレオンが教皇の手から冠をうばい取った、という話がよく語られます。実際には、式の進め方は前もって決められていました。ピウス7世が冠を祝福し、ナポレオンが自分の頭に冠をのせ、それから<Who id="josephine">ジョゼフィーヌ</Who>に冠をさずけたのです。ダヴィッドは最初、皇帝が自分に冠をかぶせる場面を下絵にしましたが、のちにジョゼフィーヌに冠をさずける瞬間を描くことにしました。
+                ナポレオンが教皇の手から冠をうばい取った、という話がよく語られます。実際には、式の進め方は前もって決められていました。ピウス7世が冠を祝福し、ナポレオンが自分の頭に冠をのせ、それから<Who id="josephine">ジョゼフィーヌ</Who>に冠をさずけたのです。<Who id="david">ダヴィッド</Who>は最初、皇帝が自分に冠をかぶせる場面を下絵にしましたが、のちにジョゼフィーヌに冠をさずける瞬間を描くことにしました。
               </>
             }
           />

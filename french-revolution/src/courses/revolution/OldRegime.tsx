@@ -145,15 +145,15 @@ export default function OldRegimeLesson() {
           en={
             <>
               <Who id="louis-xvi">Louis XVI</Who> became king in 1774, at 19. He ruled from <strong>Versailles</strong>, the palace about 20 km west
-              of Paris where Louis XIV had moved the court and the government in 1682. In theory his power was absolute: no
-              assembly shared it. His wife, <strong><Who id="marie-antoinette">Marie Antoinette</Who></strong>, was a daughter of the Austrian empress Maria
-              Theresa. Pamphlets blamed her for the court's spending, and attacks on her grew after the Diamond Necklace
+              of Paris where <Who id="louis-xiv">Louis XIV</Who> had moved the court and the government in 1682. In theory his power was absolute: no
+              assembly shared it. His wife, <strong><Who id="marie-antoinette">Marie Antoinette</Who></strong>, was a daughter of the Austrian empress <Who id="maria-theresa">Maria
+              Theresa</Who>. Pamphlets blamed her for the court's spending, and attacks on her grew after the Diamond Necklace
               affair of 1785, a fraud carried out in her name in which she had no part.
             </>
           }
           ja={
             <>
-              <Who id="louis-xvi">ルイ16世</Who>は1774年、19歳で国王になりました。国王は<strong>ヴェルサイユ</strong>から国を治めました。パリの西約20kmにあるこの宮殿に、ルイ14世が1682年に宮廷と政府を移していたのです。たてまえでは国王の力は絶対で、その力を分けあう議会はありませんでした。王妃の<strong><Who id="marie-antoinette">マリー・アントワネット</Who></strong>は、オーストリアの女帝マリア・テレジアの娘でした。パンフレットは宮廷のぜいたくを王妃のせいにしました。王妃への攻撃は、1785年の首飾り事件のあとさらにふえました。王妃の名をかたった詐欺事件で、王妃本人は関わっていませんでした。
+              <Who id="louis-xvi">ルイ16世</Who>は1774年、19歳で国王になりました。国王は<strong>ヴェルサイユ</strong>から国を治めました。パリの西約20kmにあるこの宮殿に、<Who id="louis-xiv">ルイ14世</Who>が1682年に宮廷と政府を移していたのです。たてまえでは国王の力は絶対で、その力を分けあう議会はありませんでした。王妃の<strong><Who id="marie-antoinette">マリー・アントワネット</Who></strong>は、オーストリアの女帝<Who id="maria-theresa">マリア・テレジア</Who>の娘でした。パンフレットは宮廷のぜいたくを王妃のせいにしました。王妃への攻撃は、1785年の首飾り事件のあとさらにふえました。王妃の名をかたった詐欺事件で、王妃本人は関わっていませんでした。
             </>
           }
         />
@@ -164,13 +164,13 @@ export default function OldRegimeLesson() {
             <>
               The kingdom had been put together over eight centuries, province by province, and many provinces had kept
               their own laws and privileges when they joined. Some still had <strong>provincial estates</strong>, assemblies
-              that bargained with the king over taxes and raised them themselves. Voltaire repeated the common count of 144 local codes of law,
+              that bargained with the king over taxes and raised them themselves. <Who id="voltaire">Voltaire</Who> repeated the common count of 144 local codes of law,
               where historians count about 300, and wrote in 1771 that a traveler in France "changes law almost as often as he changes post horses".
             </>
           }
           ja={
             <>
-              この王国は800年ほどかけて、州を1つずつ加えてできあがりました。多くの州は、王国に加わるときに自分たちの法や特権を残しました。いくつかの州には、今も<strong>州の議会</strong>がありました。州の議会は税について国王と交渉し、自分たちで税を集めました。ヴォルテールは、地方ごとの法は144あるという当時の言い方をくり返し（歴史家は約300と数えます）、1771年に、フランスを旅する人は「駅馬を乗りかえるのとほとんど同じくらいの回数、法を乗りかえる」と書きました。
+              この王国は800年ほどかけて、州を1つずつ加えてできあがりました。多くの州は、王国に加わるときに自分たちの法や特権を残しました。いくつかの州には、今も<strong>州の議会</strong>がありました。州の議会は税について国王と交渉し、自分たちで税を集めました。<Who id="voltaire">ヴォルテール</Who>は、地方ごとの法は144あるという当時の言い方をくり返し（歴史家は約300と数えます）、1771年に、フランスを旅する人は「駅馬を乗りかえるのとほとんど同じくらいの回数、法を乗りかえる」と書きました。
             </>
           }
         />
@@ -187,16 +187,16 @@ export default function OldRegimeLesson() {
           en={
             <>
               In the 1700s writers of the <strong>Enlightenment</strong> began to judge laws by whether they were reasonable
-              and useful, not by how old they were. Montesquieu argued in <em>The Spirit of the Laws</em> (1748) that
-              liberty needs power divided, so that one power can check another. Diderot and d'Alembert's{" "}
-              <em>Encyclopédie</em>, published from 1751 to 1772, gathered the knowledge of the age in 28 volumes. Rousseau
+              and useful, not by how old they were. <Who id="montesquieu">Montesquieu</Who> argued in <em>The Spirit of the Laws</em> (1748) that
+              liberty needs power divided, so that one power can check another. <Who id="diderot">Diderot</Who> and <Who id="dalembert">d'Alembert</Who>'s{" "}
+              <em>Encyclopédie</em>, published from 1751 to 1772, gathered the knowledge of the age in 28 volumes. <Who id="rousseau">Rousseau</Who>{" "}
               wrote in <em>The Social Contract</em> (1762) that a law is legitimate only if it expresses the general will of
               the people.
             </>
           }
           ja={
             <>
-              1700年代、<strong>啓蒙思想</strong>の書き手たちは、法を古さではなく、理にかなっていて役に立つかどうかで判断しはじめました。モンテスキューは『法の精神』（1748年）で、自由を守るには権力を分け、1つの権力がほかの権力をおさえるようにしなければならないと論じました。ディドロとダランベールの『百科全書』は1751年から1772年にかけて出版され、その時代の知識を28巻にまとめました。ルソーは『社会契約論』（1762年）で、法が正当なのは人民の一般意志を表すときだけだと書きました。
+              1700年代、<strong>啓蒙思想</strong>の書き手たちは、法を古さではなく、理にかなっていて役に立つかどうかで判断しはじめました。<Who id="montesquieu">モンテスキュー</Who>は『法の精神』（1748年）で、自由を守るには権力を分け、1つの権力がほかの権力をおさえるようにしなければならないと論じました。<Who id="diderot">ディドロ</Who>と<Who id="dalembert">ダランベール</Who>の『百科全書』は1751年から1772年にかけて出版され、その時代の知識を28巻にまとめました。<Who id="rousseau">ルソー</Who>は『社会契約論』（1762年）で、法が正当なのは人民の一般意志を表すときだけだと書きました。
             </>
           }
         />

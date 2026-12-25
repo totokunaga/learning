@@ -20,15 +20,22 @@ export type Mention = Span & {
 /** A `<Who>` element: its `id`, the branch it sits in (null outside a `<T>`), and its text with JSX whitespace collapsed. */
 export type WhoTag = { readonly id: string; readonly lang: Lang | null; readonly text: string; readonly start: number };
 
+/**
+ * The text one branch of a `<T>` shows, such as its `en`, with whitespace collapsed. An expression that is not a string,
+ * and an element a `<Who>` cannot go inside, read as "¦", so that no name runs across them.
+ */
+export type Branch = { readonly lang: Lang; readonly text: string; readonly start: number };
+
 /** What one file holds. `renders` lists each element whose component the file imports from a relative path. */
 export type FileScan = {
+  readonly branches: readonly Branch[];
   readonly mentions: readonly Mention[];
   readonly whos: readonly WhoTag[];
   readonly renders: readonly { readonly at: number; readonly module: string }[];
 };
 
-/** A mention and the file it is in. */
-export type Located = Mention & { readonly file: string };
+/** A mention, or a branch, and the file it is in. */
+export type Located<T = Mention> = T & { readonly file: string };
 
 /** A name must not continue a longer word: no letter next to it in English, and no katakana, ・ or ＝ in Japanese. */
 const EDGE: Record<Lang, string> = { en: "\\p{L}\\p{M}\\p{N}", ja: "\\u30A0-\\u30FF\\u31F0-\\u31FF\\uFF66-\\uFF9F＝" };
@@ -39,6 +46,16 @@ const NO_WHO = new Set(["a", "button", "g", "label", "option", "select", "svg", 
 const collapse = (s: string) => s.replace(/\s+/g, " ");
 const isLang = (s: string): s is Lang => (LANGS as readonly string[]).includes(s);
 
+/**
+ * Finds any of `forms` as a whole name. At any one position the longest form wins, so "Lucien Bonaparte" beats
+ * "Bonaparte". A space in a form matches a line break too.
+ */
+export function formsPattern(forms: Iterable<string>, lang: Lang): RegExp {
+  const sorted = [...forms].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+"));
+  const edge = EDGE[lang];
+  return new RegExp(`(?<![${edge}])(?:${sorted.join("|")})(?![${edge}])`, "gu");
+}
+
 function matcher(lang: Lang) {
   const owner = new Map<string, PersonId>();
   for (const [id, forms] of Object.entries(ALIASES) as [PersonId, (typeof ALIASES)[PersonId]][])
@@ -47,10 +64,7 @@ function matcher(lang: Lang) {
       if (other) throw new Error(`"${form}" is a name of both ${other} and ${id}`);
       owner.set(form, id);
     }
-  // Longest first, so that at any one position "Lucien Bonaparte" wins over "Bonaparte". A space matches a line break too.
-  const forms = [...owner.keys()].sort((a, b) => b.length - a.length).map((f) => f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/ /g, "\\s+"));
-  const edge = EDGE[lang];
-  return { re: new RegExp(`(?<![${edge}])(?:${forms.join("|")})(?![${edge}])`, "gu"), owner };
+  return { re: formsPattern(owner.keys(), lang), owner };
 }
 const MATCHERS = Object.fromEntries(LANGS.map((l) => [l, matcher(l)])) as Record<Lang, ReturnType<typeof matcher>>;
 
@@ -93,6 +107,19 @@ function textOf(node: ts.Node): string {
   return s;
 }
 
+const BREAK = " ¦ ";
+
+/** What a `<T>` branch shows, for `Branch`. */
+function shown(node: ts.Node): string {
+  if (ts.isJsxText(node)) return node.getFullText();
+  if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) return node.text;
+  if (ts.isJsxExpression(node)) return node.expression ? shown(node.expression) : "";
+  if (ts.isParenthesizedExpression(node)) return shown(node.expression);
+  if (ts.isJsxElement(node)) return NO_WHO.has(tagOf(node.openingElement)) ? BREAK : node.children.map(shown).join("");
+  if (ts.isJsxFragment(node)) return node.children.map(shown).join("");
+  return BREAK;
+}
+
 /** The names in one file's prose, its `<Who>` elements, and the components it renders from relative imports, in source order. */
 export function scanFile(source: string): FileScan {
   const file = ts.createSourceFile("file.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -108,6 +135,7 @@ export function scanFile(source: string): FileScan {
   }
 
   const mentions: Mention[] = [];
+  const branches: Branch[] = [];
   const whos: WhoTag[] = [];
   const renders: { at: number; module: string }[] = [];
   const visit = (node: ts.Node) => {
@@ -120,13 +148,16 @@ export function scanFile(source: string): FileScan {
           mentions.push({ person: n.person, lang, start: node.pos + n.start, end: node.pos + n.end, wrapped: who === n.person, host });
       }
     }
-    if (ts.isJsxAttribute(node) && node.initializer && ts.isStringLiteral(node.initializer)) {
+    if (ts.isJsxAttribute(node) && node.initializer) {
       const name = node.name.getText();
       if (isLang(name) && tagOf(node.parent.parent) === "T" && !blocked(node)) {
-        const lit = node.initializer;
-        const host = { kind: "attr", start: lit.getStart(), end: lit.end } as const;
-        for (const n of names(source.slice(host.start + 1, host.end - 1), name))
-          mentions.push({ person: n.person, lang: name, start: host.start + 1 + n.start, end: host.start + 1 + n.end, wrapped: false, host });
+        branches.push({ lang: name, text: collapse(shown(node.initializer)).trim(), start: node.initializer.getStart() });
+        if (ts.isStringLiteral(node.initializer)) {
+          const lit = node.initializer;
+          const host = { kind: "attr", start: lit.getStart(), end: lit.end } as const;
+          for (const n of names(source.slice(host.start + 1, host.end - 1), name))
+            mentions.push({ person: n.person, lang: name, start: host.start + 1 + n.start, end: host.start + 1 + n.end, wrapped: false, host });
+        }
       }
     }
     if (ts.isJsxElement(node) && tagOf(node.openingElement) === "Who")
@@ -138,16 +169,16 @@ export function scanFile(source: string): FileScan {
     node.forEachChild(visit);
   };
   visit(file);
-  return { mentions, whos, renders };
+  return { branches, mentions, whos, renders };
 }
 
 /**
- * The names a lesson shows, in the order it renders them. The lesson's file reads top to bottom, and each component it
- * renders from a relative import, such as `<HarvestStage />`, adds its own names at that point, read the same way.
- * `read` returns a file's source, or undefined when there is no such file.
+ * What `pick` takes from each file a lesson renders, in the order the lesson shows it. The lesson's file reads top to
+ * bottom, and each component it renders from a relative import, such as `<HarvestStage />`, adds its own items at that
+ * point, read the same way. `read` returns a file's source, or undefined when there is no such file.
  */
-export function lessonMentions(entry: string, read: (file: string) => string | undefined): Located[] {
-  const out: Located[] = [];
+function inLesson<T extends { readonly start: number }>(entry: string, read: (file: string) => string | undefined, pick: (scan: FileScan) => readonly T[]): Located<T>[] {
+  const out: Located<T>[] = [];
   const seen = new Set<string>();
   const scans = new Map<string, FileScan | null>();
   const scan = (file: string) => {
@@ -160,8 +191,7 @@ export function lessonMentions(entry: string, read: (file: string) => string | u
   const walk = (file: string, stack: readonly string[]) => {
     const found = stack.includes(file) ? null : scan(file);
     if (!found) return;
-    const { mentions, renders } = found;
-    const steps = [...mentions.map((m) => ({ at: m.start, m })), ...renders.map((r) => ({ at: r.at, r }))].sort((a, b) => a.at - b.at);
+    const steps = [...pick(found).map((m) => ({ at: m.start, m })), ...found.renders.map((r) => ({ at: r.at, r }))].sort((a, b) => a.at - b.at);
     for (const step of steps) {
       if ("r" in step) walk(join(dirname(file), `${step.r.module}.tsx`), [...stack, file]);
       else if (!seen.has(`${file}:${step.at}`)) {
@@ -173,6 +203,12 @@ export function lessonMentions(entry: string, read: (file: string) => string | u
   walk(entry, []);
   return out;
 }
+
+/** The names a lesson shows, in the order it renders them. */
+export const lessonMentions = (entry: string, read: (file: string) => string | undefined) => inLesson(entry, read, (s) => s.mentions);
+
+/** The `<T>` branches a lesson shows, in the order it renders them. */
+export const lessonBranches = (entry: string, read: (file: string) => string | undefined) => inLesson(entry, read, (s) => s.branches);
 
 /** The first mention of each person in each language, keeping the order of `mentions`. */
 export function firstMentions<M extends Mention>(mentions: readonly M[]): M[] {

@@ -68,7 +68,7 @@ export default function RepublicLesson() {
           en={
             <>
               A new era needed a new calendar. In October 1793 the Convention adopted one drawn up by a committee led by
-              the mathematician Gilbert Romme, with month names by the poet Fabre d'Églantine. Its years counted from 22 September 1792. Each
+              the mathematician <Who id="romme">Gilbert Romme</Who>, with month names by the poet <Who id="fabre-deglantine">Fabre d'Églantine</Who>. Its years counted from 22 September 1792. Each
               of its twelve months had 30 days, in three weeks of ten days called <strong>décades</strong>, and five or six
               extra days closed the year. The months were named after the weather and the work of the farm, and the
               calendar left out Sundays and saints' days on purpose. France used it until 1806.
@@ -76,7 +76,7 @@ export default function RepublicLesson() {
           }
           ja={
             <>
-              新しい時代には新しい暦が必要だと考えられました。1793年10月、国民公会は、数学者ジルベール・ロンムを中心とする委員会がつくり、詩人ファーブル・デグランティーヌが月の名前をつけた暦を採用しました。年は1792年9月22日から数えます。12の月はどれも30日で、10日ずつの3つの週に分かれ、この10日を
+              新しい時代には新しい暦が必要だと考えられました。1793年10月、国民公会は、数学者<Who id="romme">ジルベール・ロンム</Who>を中心とする委員会がつくり、詩人<Who id="fabre-deglantine">ファーブル・デグランティーヌ</Who>が月の名前をつけた暦を採用しました。年は1792年9月22日から数えます。12の月はどれも30日で、10日ずつの3つの週に分かれ、この10日を
               <strong>デカード</strong>
               とよびました。年の終わりには5日か6日の追加の日が置かれました。月の名前は天気や農作業からとられ、日曜日や聖人の祝日はわざと外されました。フランスはこの暦を1806年まで使いました。
             </>
@@ -136,12 +136,12 @@ export default function RepublicLesson() {
               <>
                 One deputy for Paris was the king's own cousin, the former Duke of Orléans, who now called himself <Who id="philippe-egalite">Philippe
                 Égalité</Who>, "Equality." He voted for death. He was guillotined himself in November 1793, and in 1830 his son
-                became King Louis-Philippe.
+                became <Who id="louis-philippe">King Louis-Philippe</Who>.
               </>
             }
             ja={
               <>
-                パリ選出の議員の1人は、国王のいとこで元オルレアン公の、<Who id="philippe-egalite">フィリップ・エガリテ</Who>（「平等」）と名のる人物でした。彼は死刑に投票しました。彼自身も1793年11月にギロチンで処刑され、1830年には彼の息子がルイ＝フィリップ王になりました。
+                パリ選出の議員の1人は、国王のいとこで元オルレアン公の、<Who id="philippe-egalite">フィリップ・エガリテ</Who>（「平等」）と名のる人物でした。彼は死刑に投票しました。彼自身も1793年11月にギロチンで処刑され、1830年には彼の息子が<Who id="louis-philippe">ルイ＝フィリップ王</Who>になりました。
               </>
             }
           />

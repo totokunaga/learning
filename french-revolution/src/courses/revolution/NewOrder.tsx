@@ -26,8 +26,8 @@ export default function NewOrderLesson() {
       </h2>
       <p>
         <T
-          en="Before 1789, France was a patchwork of provinces, each with its own courts, taxes, and customs. On 29 September 1789 the deputy Jacques-Guillaume Thouret presented the constitution committee's plan: cut the kingdom into 80 squares of 18 leagues a side, with Paris as an 81st. Deputies from every region objected, and the lines were bent to fit rivers, hills, and old borders. The Assembly fixed the number at 83 on 15 January 1790 and the borders on 26 February."
-          ja="1789年より前のフランスは、裁判所も税も慣習もそれぞれちがう州の寄せ集めでした。1789年9月29日、議員ジャック＝ギヨーム・トゥーレが憲法委員会の案を出しました。王国を1辺18リューの正方形80個に区切り、パリを81番目にするという案です。各地の議員が反対し、線は川や丘、古い境に合わせて曲げられました。議会は1790年1月15日に数を83と決め、2月26日に境を定めました。"
+          en={<>Before 1789, France was a patchwork of provinces, each with its own courts, taxes, and customs. On 29 September 1789 the deputy <Who id="thouret">Jacques-Guillaume Thouret</Who> presented the constitution committee's plan: cut the kingdom into 80 squares of 18 leagues a side, with Paris as an 81st. Deputies from every region objected, and the lines were bent to fit rivers, hills, and old borders. The Assembly fixed the number at 83 on 15 January 1790 and the borders on 26 February.</>}
+          ja={<>1789年より前のフランスは、裁判所も税も慣習もそれぞれちがう州の寄せ集めでした。1789年9月29日、議員<Who id="thouret">ジャック＝ギヨーム・トゥーレ</Who>が憲法委員会の案を出しました。王国を1辺18リューの正方形80個に区切り、パリを81番目にするという案です。各地の議員が反対し、線は川や丘、古い境に合わせて曲げられました。議会は1790年1月15日に数を83と決め、2月26日に境を定めました。</>}
         />
       </p>
       <p>
@@ -75,8 +75,8 @@ export default function NewOrderLesson() {
       <RealPhotos ids={["federation-thevenin"]} />
       <p>
         <T
-          en={<><Who id="mirabeau">Mirabeau</Who> had secretly advised the court since 1790, for pay. He died on 2 April 1791 and became the first man buried in the Panthéon, a new church in Paris that the Assembly had just turned into a tomb for great men. On the night of 20 June 1791 the royal family fled east toward Montmédy, near the border, where General Bouillé waited with loyal troops. Louis left behind a declaration that condemned much of what the Assembly had done.</>}
-          ja={<><Who id="mirabeau">ミラボー</Who>は1790年から、ひそかに報酬を受けて宮廷に助言していました。彼は1791年4月2日に亡くなり、パンテオンに葬られた最初の人になりました。パンテオンは、議会が偉人の墓所に変えたばかりのパリの新しい教会です。1791年6月20日の夜、国王一家は東へ逃げ、国境近くのモンメディをめざしました。そこではブイエ将軍が忠実な軍とともに待っていました。ルイは、議会のしてきたことの多くを非難する宣言を残していきました。</>}
+          en={<><Who id="mirabeau">Mirabeau</Who> had secretly advised the court since 1790, for pay. He died on 2 April 1791 and became the first man buried in the Panthéon, a new church in Paris that the Assembly had just turned into a tomb for great men. On the night of 20 June 1791 the royal family fled east toward Montmédy, near the border, where General <Who id="bouille">Bouillé</Who> waited with loyal troops. Louis left behind a declaration that condemned much of what the Assembly had done.</>}
+          ja={<><Who id="mirabeau">ミラボー</Who>は1790年から、ひそかに報酬を受けて宮廷に助言していました。彼は1791年4月2日に亡くなり、パンテオンに葬られた最初の人になりました。パンテオンは、議会が偉人の墓所に変えたばかりのパリの新しい教会です。1791年6月20日の夜、国王一家は東へ逃げ、国境近くのモンメディをめざしました。そこでは<Who id="bouille">ブイエ</Who>将軍が忠実な軍とともに待っていました。ルイは、議会のしてきたことの多くを非難する宣言を残していきました。</>}
         />
       </p>
 

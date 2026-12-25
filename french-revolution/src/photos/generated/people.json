@@ -428,5 +428,265 @@
     "licenseUrl": null,
     "author": "Unidentified painter",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sonthonax.jpg"
+  },
+  {
+    "id": "portrait-montesquieu",
+    "src": "photos/portrait-montesquieu.png",
+    "width": 960,
+    "height": 1151,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "After Jacques-Antoine Dassier",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Montesquieu_-_Versailles_MV_2976.png"
+  },
+  {
+    "id": "portrait-voltaire",
+    "src": "photos/portrait-voltaire.jpg",
+    "width": 960,
+    "height": 1279,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Nicolas de Largillière",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_(1694-1778)_en_1718_-_P208_-_mus%C3%A9e_Carnavalet_-_5_(cropped).jpg"
+  },
+  {
+    "id": "portrait-diderot",
+    "src": "photos/portrait-diderot.jpg",
+    "width": 960,
+    "height": 1198,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Louis-Michel van Loo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Denis_Diderot_by_Louis-Michel_van_Loo.jpg"
+  },
+  {
+    "id": "portrait-dalembert",
+    "src": "photos/portrait-dalembert.jpg",
+    "width": 960,
+    "height": 1214,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Maurice Quentin de La Tour",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_d%27Alembert.jpeg"
+  },
+  {
+    "id": "portrait-rousseau",
+    "src": "photos/portrait-rousseau.jpg",
+    "width": 960,
+    "height": 1337,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Maurice Quentin de La Tour",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Jacques_Rousseau_(painted_portrait).jpg"
+  },
+  {
+    "id": "portrait-louis-xiv",
+    "src": "photos/portrait-louis-xiv.jpg",
+    "width": 960,
+    "height": 1188,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Charles Le Brun; photo by Matthieu.lett.ube",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charles_Le_Brun,_Portrait_de_Louis_XIV_au_pastel,_1667,_Paris,_mus%C3%A9e_du_Louvre,_d%C3%A9partement_des_arts_graphiques,_INV._29874.jpg"
+  },
+  {
+    "id": "portrait-maria-theresa",
+    "src": "photos/portrait-maria-theresa.jpg",
+    "width": 960,
+    "height": 1190,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Martin van Meytens",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kaiserin_Maria_Theresia_(HRR).jpg"
+  },
+  {
+    "id": "portrait-noailles",
+    "src": "photos/portrait-noailles.jpg",
+    "width": 960,
+    "height": 1213,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Gilbert Stuart",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Louis-Marie,_Vicomte_de_Noailles_MET_DT11172.jpg"
+  },
+  {
+    "id": "portrait-aiguillon",
+    "src": "photos/portrait-aiguillon.jpg",
+    "width": 960,
+    "height": 1388,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Vérité, Jean-Baptiste (1756-1837). Graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Duc_d%27Aiguillon_-_D%C3%A9put%C3%A9_de_la_S%C3%A9n%C3%A9chauss%C3%A9e_d%27Agen..._-_estampe_-_Dessin%C3%A9_d%27apr%C3%A8s_nature_;_Grav%C3%A9_par_Verit%C3%A9_-_btv1b6943313j.jpg"
+  },
+  {
+    "id": "portrait-thouret",
+    "src": "photos/portrait-thouret.jpg",
+    "width": 960,
+    "height": 1242,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Fiesinger, Frantz Gabriel (11–03–1723 - Londres, 02–02–1807), graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques_Guillaume_Thouret_d%C3%A9put%C3%A9_de_la_Ville_de_Rouen_%C3%A0_l%E2%80%99Assembl%C3%A9e_nationale_en_1789_%E2%80%A6,_G.39645.jpg"
+  },
+  {
+    "id": "portrait-bouille",
+    "src": "photos/portrait-bouille.jpg",
+    "width": 960,
+    "height": 1190,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Print made by: Pierre Louis Grevedon (Henri Grevedon) Printed by: Delpech",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:F.ois_C.de_Am.our_Marquis_de_Bouill%C3%A9_(BM_1872,1012.3939).jpg"
+  },
+  {
+    "id": "portrait-francis-ii",
+    "src": "photos/portrait-francis-ii.jpg",
+    "width": 960,
+    "height": 1214,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Joseph Kreutzinger",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Franz_II._(Joseph_Kreutzinger,_um_1805).jpg"
+  },
+  {
+    "id": "portrait-dillon",
+    "src": "photos/portrait-dillon.jpg",
+    "width": 960,
+    "height": 1604,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown engraver, Walker's Hibernian Magazine",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_brave_but_unfortunate_Count_Dillon,_a_general_in_the_French_service_who_fell_a_victim_to_the_mistaken_rage_of_his_own_soldiers_on_the_29th_April,_1792_(NYPL_b12349155-421550).jpg"
+  },
+  {
+    "id": "portrait-rouget-de-lisle",
+    "src": "photos/portrait-rouget-de-lisle.jpg",
+    "width": 960,
+    "height": 976,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "David d'Angers, Pierre-Jean (Angers, 12–03–1788 - Paris, 05–01–1856), sculpteur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portrait_de_claude-Joseph_Rouget_De_Lisle_(1760-1836),_po%C3%A8te_et_auteur_dramatique,_S356.jpg"
+  },
+  {
+    "id": "portrait-goethe",
+    "src": "photos/portrait-goethe.jpg",
+    "width": 960,
+    "height": 1184,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Joseph Karl Stieler",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Goethe_(Stieler_1828).jpg"
+  },
+  {
+    "id": "portrait-romme",
+    "src": "photos/portrait-romme.jpg",
+    "width": 697,
+    "height": 893,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jules Porreau (18..-18..? ; graveur)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Romme.jpg"
+  },
+  {
+    "id": "portrait-fabre-deglantine",
+    "src": "photos/portrait-fabre-deglantine.jpg",
+    "width": 960,
+    "height": 1157,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre Augustin Thomire; photo by Didier Descouens",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beaux-Arts_de_Carcassonne_-_Portrait_de_Philippe_Fran%C3%A7ois_Nazaire_Fabre_d%27Eglantine_1793_-_Pierre_Augustin_Thomire_-_Joconde04400000569.jpg"
+  },
+  {
+    "id": "portrait-louis-philippe",
+    "src": "photos/portrait-louis-philippe.jpg",
+    "width": 960,
+    "height": 1293,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre-Roch Vigneron",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pierre_Roch_Vigneron_-_Portrait_de_Louis-Philippe_Ier_(1773-1850),_roi_des_fran%C3%A7ais_-_P850_-_Mus%C3%A9e_Carnavalet.jpg"
+  },
+  {
+    "id": "portrait-barere",
+    "src": "photos/portrait-barere.jpg",
+    "width": 960,
+    "height": 1299,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Louis Laneuville",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barere.jpg"
+  },
+  {
+    "id": "portrait-collot-dherbois",
+    "src": "photos/portrait-collot-dherbois.jpg",
+    "width": 960,
+    "height": 1443,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François Bonneville",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Marie_Collot_d%27Herbois.jpg"
+  },
+  {
+    "id": "portrait-carrier",
+    "src": "photos/portrait-carrier.jpg",
+    "width": 800,
+    "height": 544,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Vivant Denon",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carrier_par_Vivant_Denon.jpg"
+  },
+  {
+    "id": "portrait-david",
+    "src": "photos/portrait-david.jpg",
+    "width": 960,
+    "height": 1348,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jacques-Louis David",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:David_Self_Portrait.jpg"
+  },
+  {
+    "id": "portrait-jourdan",
+    "src": "photos/portrait-jourdan.jpg",
+    "width": 960,
+    "height": 1373,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Coqueret, Pierre-Charles (1761-1832). Graveur Lachaussée, Laurent Pierre (17..-1782). Graveur Le Dru, Hilaire (1769-1840). Dessinateur du modèle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jourdan_-_estampe_-_Dessin%C3%A9_par_Hilaire_Le_Dru_;_Grav%C3%A9_par_Coqueret_et_Lachauss%C3%A9e_-_btv1b6953711c.jpg"
+  },
+  {
+    "id": "portrait-boissy-danglas",
+    "src": "photos/portrait-boissy-danglas.jpg",
+    "width": 960,
+    "height": 1281,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Bonneville, François, graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Boissy_d%27Anglas_D%C3%A9put%C3%A9_du_D%C3%A9pt_de_l%27Ard%C3%A8che_%C3%A0_la_Con_Natle_du_Conseil_des_Cinq-Cents,_G.42115.jpg"
+  },
+  {
+    "id": "portrait-rabaut-saint-etienne",
+    "src": "photos/portrait-rabaut-saint-etienne.jpg",
+    "width": 960,
+    "height": 1368,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Vérité, Jean-Baptiste (1756-1837). Graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean_Paul_Rabaud_de_St_Etienne_-_bourgeois_d%C3%A9put%C3%A9_de_N%C3%AEmes,_%C3%A9lu_pr%C3%A9sident_%C3%A0_l%27Assembl%C3%A9e_nat.ale..._-_estampe_-_dessin%C3%A9_d%27apr%C3%A8s_nature_;_grav%C3%A9_par_V%C3%A9rit%C3%A9_-_btv1b69506914.jpg"
+  },
+  {
+    "id": "portrait-clermont-tonnerre",
+    "src": "photos/portrait-clermont-tonnerre.jpg",
+    "width": 960,
+    "height": 1427,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Vérité, Jean-Baptiste (1756-1837). Graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clermont-Tonnerre._-_%C3%A9lu_pr%C3%A9sident_%C3%A0_l%27Assembl%C3%A9e_nationale..._-_estampe_-_D..._fe._;_Verit%C3%A9_sculp._-_btv1b6943325r.jpg"
   }
 ]

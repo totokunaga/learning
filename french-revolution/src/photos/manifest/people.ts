@@ -512,4 +512,344 @@ export const photos = [
     alt: { en: "Sonthonax with long hair, in a dark coat and a red sash, holding a document", ja: "長髪で暗い色の上着に赤い帯を締め、書類を持つソントナ" },
     caption: { en: "A portrait by an unknown painter, late 18th century.", ja: "作者不明の18世紀後半の肖像画です。" },
   },
+  {
+    id: "portrait-montesquieu",
+    file: "File:Montesquieu - Versailles MV 2976.png",
+    alt: {
+      en: "Montesquieu in profile, with short grey curls and an ochre cloak, in an oval above his name and the date 1728",
+      ja: "短い灰色の巻き毛で黄土色のマントをまとった、横顔のモンテスキュー。楕円形の画面の下に名前と1728年の文字がある",
+    },
+    caption: {
+      en: "An unknown painter copied this profile from a medal that Jacques-Antoine Dassier made of Montesquieu in 1753. It belongs to a series of portraits of members of the Académie française.",
+      ja: "作者不明の画家が、ジャック＝アントワーヌ・ダシエが1753年に作ったモンテスキューのメダルをもとに描いた横顔です。アカデミー・フランセーズ会員の肖像画シリーズの1枚です。",
+    },
+  },
+  {
+    id: "portrait-voltaire",
+    file: "File:Nicolas de Largillière - Portrait de Voltaire (1694-1778) en 1718 - P208 - musée Carnavalet - 5 (cropped).jpg",
+    alt: {
+      en: "Young Voltaire in a long grey curled wig, a dark blue velvet coat over a red waistcoat, and a lace cravat",
+      ja: "長い灰色の巻き毛のかつらをつけ、赤いベストの上に紺色のビロードの上着を着て、レースの襟飾りをつけた若いヴォルテール",
+    },
+    caption: {
+      en: "Nicolas de Largillière painted Voltaire around 1720, when he was in his twenties. The portrait is in the Musée Carnavalet in Paris.",
+      ja: "ニコラ・ド・ラルジリエールが1720年ごろに描いた、20代のヴォルテールです。パリのカルナヴァレ博物館にあります。",
+    },
+  },
+  {
+    id: "portrait-diderot",
+    file: "File:Denis Diderot by Louis-Michel van Loo.jpg",
+    author: "Louis-Michel van Loo",
+    alt: {
+      en: "Diderot with untidy grey hair, in a shiny blue-grey dressing gown, seated at a desk with a quill in his hand",
+      ja: "乱れた灰色の髪で、光沢のある青灰色の部屋着を着て、羽根ペンを手に机に向かうディドロ",
+    },
+    caption: {
+      en: "Louis-Michel van Loo painted Diderot at his desk in 1767. The portrait is in the Louvre.",
+      ja: "ルイ＝ミシェル・ヴァン・ローが1767年に描いた、机に向かうディドロです。ルーヴル美術館にあります。",
+    },
+  },
+  {
+    id: "portrait-dalembert",
+    file: "File:Jean d'Alembert.jpeg",
+    alt: {
+      en: "D'Alembert smiling, in a white powdered wig, a plum-colored coat and a blue bow at his neck, with a black hat under his arm",
+      ja: "白い髪粉のかつらに赤紫色の上着、首に青いリボンをつけ、黒い帽子を脇にかかえてほほえむダランベール",
+    },
+    caption: {
+      en: "Maurice Quentin de La Tour drew d'Alembert in pastel in 1753. The portrait is in the Louvre.",
+      ja: "モーリス・カンタン・ド・ラ・トゥールが1753年にパステルで描いたダランベールです。ルーヴル美術館にあります。",
+    },
+  },
+  {
+    id: "portrait-rousseau",
+    file: "File:Jean-Jacques Rousseau (painted portrait).jpg",
+    alt: {
+      en: "Rousseau smiling, in a grey powdered wig, a brown coat and a high white neckcloth",
+      ja: "灰色の髪粉のかつらに茶色の上着、白い襟巻きを高く巻いてほほえむルソー",
+    },
+    caption: {
+      en: "Maurice Quentin de La Tour made this pastel as a copy of the portrait of Rousseau he showed at the Salon of 1753. It is in the Musée Antoine-Lécuyer in Saint-Quentin.",
+      ja: "モーリス・カンタン・ド・ラ・トゥールが、1753年のサロンに出したルソーの肖像を自ら写したパステル画です。サン＝カンタンのアントワーヌ・レキュイエ美術館にあります。",
+    },
+  },
+  {
+    id: "portrait-louis-xiv",
+    file: "File:Charles Le Brun, Portrait de Louis XIV au pastel, 1667, Paris, musée du Louvre, département des arts graphiques, INV. 29874.jpg",
+    author: "Charles Le Brun; photo by Matthieu.lett.ube",
+    alt: {
+      en: "Louis XIV with a huge mass of long dark curls, a lace cravat tied with a red ribbon, and a gold-embroidered coat",
+      ja: "長く黒い巻き毛を大きく広げ、赤いリボンで結んだレースの襟飾りと金の刺繍の上着をつけたルイ14世",
+    },
+    caption: {
+      en: "Charles Le Brun drew Louis XIV in pastel in 1667, fifteen years before the king moved his court to Versailles. It is in the Louvre.",
+      ja: "シャルル・ル・ブランが1667年にパステルで描いたルイ14世です。国王が宮廷をヴェルサイユに移す15年前の姿で、ルーヴル美術館にあります。",
+    },
+  },
+  {
+    id: "portrait-maria-theresa",
+    file: "File:Kaiserin Maria Theresia (HRR).jpg",
+    alt: {
+      en: "Maria Theresa seated in a pale blue silk dress trimmed with lace, under a gold cloak lined with red, holding a scepter beside a crown",
+      ja: "レースで飾った淡い青の絹のドレスに、赤い裏地の金色のマントをはおり、王冠のそばで笏を持って座るマリア・テレジア",
+    },
+    caption: {
+      en: "Martin van Meytens painted the empress in 1759, for the opening of the new building of the Academy of Fine Arts in Vienna.",
+      ja: "マルティン・ファン・メイテンスが1759年に描いた女帝です。ウィーン美術アカデミーの新しい建物が開かれたときの作品です。",
+    },
+  },
+  {
+    id: "portrait-noailles",
+    file: "File:Louis-Marie, Vicomte de Noailles MET DT11172.jpg",
+    alt: {
+      en: "Noailles standing in a dark green uniform with gold braid and a red waistcoat, one hand on a grey horse, with a battle in the distance",
+      ja: "金の飾りひものついた深緑の軍服に赤いベストを着て、灰色の馬に手をかけて立つノアイユ。遠くで戦いが描かれている",
+    },
+    caption: {
+      en: "The American painter Gilbert Stuart painted Noailles in 1798, when both men lived in the United States. The portrait is in the Metropolitan Museum of Art in New York.",
+      ja: "アメリカの画家ギルバート・スチュアートが1798年に描いたノアイユです。このころ2人ともアメリカ合衆国に住んでいました。ニューヨークのメトロポリタン美術館にあります。",
+    },
+  },
+  {
+    id: "portrait-aiguillon",
+    file: "File:Le Duc d'Aiguillon - Député de la Sénéchaussée d'Agen... - estampe - Dessiné d'après nature ; Gravé par Verité - btv1b6943313j.jpg",
+    alt: {
+      en: "Colored engraving of the Duc d'Aiguillon, a round-faced young man in a powdered wig and a dark blue coat, in an oval above a verse",
+      ja: "髪粉をふったかつらに紺色の上着を着た、丸顔の若いエギュイヨン公の彩色版画。楕円形の枠の下に詩がある",
+    },
+    caption: {
+      en: "Engraving by Jean-Baptiste Vérité from 1789 or 1790. The text under it says it was drawn from life and calls the duke deputy for Agen.",
+      ja: "ジャン＝バティスト・ヴェリテによる1789年か1790年の版画です。下の文字は、本人を前にして描いたとし、公爵をアジャン選出の議員と呼んでいます。",
+    },
+  },
+  {
+    id: "portrait-thouret",
+    file: "File:Jacques Guillaume Thouret député de la Ville de Rouen à l’Assemblée nationale en 1789 …, G.39645.jpg",
+    alt: {
+      en: "Engraving of Thouret in profile, in a powdered wig and a dark coat with a ruffled shirt, in an oval above his name",
+      ja: "髪粉をふったかつらに暗い色の上着とひだ飾りのシャツを着た、横顔のトゥーレの版画。楕円形の枠の下に名前がある",
+    },
+    caption: {
+      en: "Engraving by Franz Gabriel Fiesinger after a drawing signed J. Guérin. The text calls Thouret deputy for Rouen and notes his election as president of the Assembly on 11 November, so it dates from after 1789.",
+      ja: "J・ゲランの署名がある素描をもとに、フランツ・ガブリエル・フィージンガーが彫った版画です。文字はトゥーレをルーアン選出の議員と呼び、11月11日に議長に選ばれたと記しているので、1789年11月より後の作品です。",
+    },
+  },
+  {
+    id: "portrait-bouille",
+    file: "File:F.ois C.de Am.our Marquis de Bouillé (BM 1872,1012.3939).jpg",
+    alt: {
+      en: "Lithograph of Bouillé in a powdered wig, a lace cravat and a coat with medals, with a cloak over his shoulders",
+      ja: "髪粉をふったかつらにレースの襟飾り、勲章のついた上着をつけ、肩にマントをかけたブイエの石版画",
+    },
+    caption: {
+      en: "Henri Grévedon made this lithograph in 1823, 23 years after Bouillé died, so it is not a portrait from life.",
+      ja: "アンリ・グレヴドンが1823年に作った石版画です。ブイエの死から23年後の作品なので、本人を前にして描いたものではありません。",
+    },
+  },
+  {
+    id: "portrait-francis-ii",
+    file: "File:Franz II. (Joseph Kreutzinger, um 1805).jpg",
+    alt: {
+      en: "Francis with powdered hair and a high forehead, in armour with a white ruff and a red cloak, with crowns and a sceptre beside him",
+      ja: "髪粉をふった髪で額の広いフランツ。白いひだ襟のついた鎧に赤いマントをはおり、そばに冠と笏がある",
+    },
+    caption: {
+      en: "Joseph Kreutzinger painted the emperor around 1805, in armour, with crowns and a sceptre beside him.",
+      ja: "ヨーゼフ・クロイツィンガーが1805年ごろに描いた皇帝です。鎧を着て、そばに冠と笏が置かれています。",
+    },
+  },
+  {
+    id: "portrait-dillon",
+    file: "File:The brave but unfortunate Count Dillon, a general in the French service who fell a victim to the mistaken rage of his own soldiers on the 29th April, 1792 (NYPL b12349155-421550).jpg",
+    author: "Unknown engraver, Walker's Hibernian Magazine",
+    alt: {
+      en: "Engraving of Dillon standing in a tricorne hat and a long uniform coat, holding a cane, above a few lines of text",
+      ja: "三角帽をかぶり、丈の長い軍服を着て杖を持って立つディロンの版画。下に数行の文字がある",
+    },
+    caption: {
+      en: "A plate from Walker's Hibernian Magazine, published in Dublin in July 1792, three months after his death. It is not known whether the artist ever saw him.",
+      ja: "彼の死から3か月後の1792年7月に、ダブリンの雑誌『ウォーカーズ・ハイバーニアン・マガジン』に載った版画です。画家が本人を見たことがあるかどうかはわかりません。",
+    },
+  },
+  {
+    id: "portrait-rouget-de-lisle",
+    file: "File:Portrait de claude-Joseph Rouget De Lisle (1760-1836), poète et auteur dramatique, S356.jpg",
+    alt: {
+      en: "Round bronze-colored medallion with Rouget de Lisle's head in profile and his name along the left edge",
+      ja: "ルージェ・ド・リールの横顔を浮き彫りにした、ブロンズ色の円いメダル。左の縁に名前が刻まれている",
+    },
+    caption: {
+      en: "Pierre-Jean David d'Angers made this medallion of Rouget de Lisle in 1835, the year before he died. It is in the Musée Carnavalet in Paris.",
+      ja: "ピエール＝ジャン・ダヴィッド・ダンジェが1835年に作ったメダルです。ルージェ・ド・リールが亡くなる前の年の作品で、パリのカルナヴァレ博物館にあります。",
+    },
+  },
+  {
+    id: "portrait-goethe",
+    file: "File:Goethe (Stieler 1828).jpg",
+    alt: {
+      en: "Goethe with grey hair, in a dark coat and a white cravat, holding a sheet of paper",
+      ja: "灰色の髪で、暗い色の上着に白い襟飾りをつけ、紙を1枚持つゲーテ",
+    },
+    caption: {
+      en: "Joseph Karl Stieler painted Goethe in 1828, four years before he died. King Ludwig I of Bavaria bought the portrait from him that year.",
+      ja: "ヨーゼフ・カール・シュティーラーが1828年に描いたゲーテです。亡くなる4年前の姿で、バイエルン王ルートヴィヒ1世がその年に画家から買い取りました。",
+    },
+  },
+  {
+    id: "portrait-romme",
+    file: "File:Romme.jpg",
+    alt: {
+      en: "Engraving of Romme, a heavy man going bald on top, with curly hair at the sides, in a dark coat and a high collar",
+      ja: "頭頂がはげ、両側に巻き毛のある太った男性ロンムの版画。暗い色の上着に高い襟",
+    },
+    caption: {
+      en: "Jules Porreau made this engraving in 1853, 58 years after Romme died, so it is not a portrait from life.",
+      ja: "ジュール・ポローが1853年に作った版画です。ロンムの死から58年後の作品なので、本人を見て描いたものではありません。",
+    },
+  },
+  {
+    id: "portrait-fabre-deglantine",
+    file: "File:Beaux-Arts de Carcassonne - Portrait de Philippe François Nazaire Fabre d'Eglantine 1793 - Pierre Augustin Thomire - Joconde04400000569.jpg",
+    author: "Pierre Augustin Thomire; photo by Didier Descouens",
+    alt: {
+      en: "Fabre d'Églantine with long grey hair, in a brown coat and a white cravat, holding a sprig of small flowers and a letter",
+      ja: "長い灰色の髪で、茶色の上着に白い襟飾りをつけ、小さな花の枝と手紙を持つファーブル・デグランティーヌ",
+    },
+    caption: {
+      en: "Pierre Augustin Thomire painted Fabre in 1793. He holds a silvered sprig of eglantine, the flower in his name.",
+      ja: "ピエール・オーギュスタン・トミールが1793年に描いたファーブルです。名前にある野バラ（エグランティーヌ）の銀色の小枝を手にしています。",
+    },
+  },
+  {
+    id: "portrait-louis-philippe",
+    file: "File:Pierre Roch Vigneron - Portrait de Louis-Philippe Ier (1773-1850), roi des français - P850 - Musée Carnavalet.jpg",
+    alt: {
+      en: "Louis-Philippe with dark curly hair and long side whiskers, in a dark coat and a high white cravat",
+      ja: "黒い巻き毛と長いもみあげで、暗い色の上着に高い白の襟飾りをつけたルイ＝フィリップ",
+    },
+    caption: {
+      en: "Pierre-Roch Vigneron painted the king in 1831, the year after he came to the throne, and showed the portrait at the Salon that year.",
+      ja: "ピエール＝ロック・ヴィニュロンが1831年に描いた国王です。即位の翌年で、この年のサロンに出品されました。",
+    },
+  },
+  {
+    id: "portrait-barere",
+    file: "File:Barere.jpg",
+    alt: {
+      en: "Barère standing at a table in a dark coat and a red waistcoat, one hand on his hip and the other on a pile of papers",
+      ja: "暗い色の上着に赤いベストを着て机の前に立ち、片手を腰に、もう片手を書類の束にのせたバレール",
+    },
+    caption: {
+      en: "Jean-Louis Laneuville painted Barère in 1793 or 1794, while he sat on the Committee of Public Safety. The papers under his hand include a speech on the judgment of Louis Capet, the name the revolutionaries gave the king.",
+      ja: "ジャン＝ルイ・ラヌヴィルが1793年か1794年、バレールが公安委員会にいたころに描いた肖像画です。手の下の書類には、革命派が国王を呼んだ名「ルイ・カペー」の裁判についての演説が見えます。",
+    },
+  },
+  {
+    id: "portrait-collot-dherbois",
+    file: "File:Jean Marie Collot d'Herbois.jpg",
+    alt: {
+      en: "Engraving of Collot d'Herbois with untidy dark hair and an open collar, in an oval above several lines of text",
+      ja: "乱れた黒髪で襟もとを開けたコロー・デルボワの版画。楕円形の枠の下に数行の文字がある",
+    },
+    caption: {
+      en: "François Bonneville drew and engraved this portrait. The text calls Collot a deputy for Paris sentenced to deportation, so it dates from 1795 or later.",
+      ja: "フランソワ・ボヌヴィルが描いて彫った版画です。文字はコロー・デルボワを、流刑を言いわたされたパリ選出の国民公会議員と呼んでいるので、1795年以降の作です。",
+    },
+  },
+  {
+    id: "portrait-carrier",
+    file: "File:Carrier par Vivant Denon.jpg",
+    alt: {
+      en: "Sketch of two heads of Carrier side by side, one in profile and one facing forward, with his name written below",
+      ja: "カリエの頭部を横顔と正面の2つならべた素描。下に名前が書かれている",
+    },
+    caption: {
+      en: "Vivant Denon sketched Carrier from the side and from the front during his trial in late 1794.",
+      ja: "ヴィヴァン・ドノンが1794年の終わり、裁判中のカリエを横と正面から素描したものです。",
+    },
+  },
+  {
+    id: "portrait-david",
+    file: "File:David Self Portrait.jpg",
+    alt: {
+      en: "David with curly brown hair, in a brown coat over a white cravat, holding a palette and brushes",
+      ja: "茶色の巻き毛で、白い襟飾りの上に茶色の上着をはおり、パレットと絵筆を持つダヴィッド",
+    },
+    caption: {
+      en: "David painted this self-portrait in 1794, while he was held in prison after Robespierre's fall. It is in the Louvre.",
+      ja: "ダヴィッドが1794年、ロベスピエールが倒れたあと獄中にいたときに描いた自画像です。ルーヴル美術館にあります。",
+    },
+  },
+  {
+    id: "portrait-jourdan",
+    file: "File:Jourdan - estampe - Dessiné par Hilaire Le Dru ; Gravé par Coqueret et Lachaussée - btv1b6953711c.jpg",
+    alt: {
+      en: "Engraving of Jourdan standing in a general's coat with a wide sash, leaning on a tree",
+      ja: "幅の広い帯を締めた将軍の上着姿で、木にもたれて立つジュルダンの版画",
+    },
+    caption: {
+      en: "Engraving by Pierre-Charles Coqueret after a drawing by Hilaire Le Dru, made between 1796 and 1799, while Jourdan was a general of the Republic.",
+      ja: "イレール・ル・ドリュの素描をもとにピエール＝シャルル・コクレが彫った、1796〜1799年の版画です。ジュルダンが共和国の将軍だったころの姿です。",
+    },
+  },
+  {
+    id: "portrait-boissy-danglas",
+    file: "File:Boissy d'Anglas Député du Dépt de l'Ardèche à la Con Natle du Conseil des Cinq-Cents, G.42115.jpg",
+    alt: {
+      en: "Engraving of Boissy d'Anglas in profile, with long dark hair and a high collar, in an oval above his name",
+      ja: "長い黒髪で高い襟の服を着たボワシー・ダングラの横顔の版画。楕円形の枠の下に名前がある",
+    },
+    caption: {
+      en: "François Bonneville drew and etched this portrait. The text calls Boissy d'Anglas a deputy for the Ardèche in the Convention and in the Council of Five Hundred, so it dates from 1795 or later.",
+      ja: "フランソワ・ボヌヴィルが描いて彫った版画です。文字は彼をアルデシュ県選出の国民公会議員、五百人会議員と呼んでいるので、1795年以降の作です。",
+    },
+  },
+  {
+    id: "portrait-enghien",
+    file: "File:Duc d'Enghien - Nanine Vallain - Musée Condé.jpeg",
+    alt: {
+      en: "The young duke in a powdered wig, a yellow coat with a red collar and a blue sash, in an oval",
+      ja: "髪粉をふったかつらに、赤い襟の黄色い上着と青い綬をつけた若い公爵。楕円形の画面",
+    },
+    caption: {
+      en: "Nanine Vallain painted the duke in 1789, shortly before his family left France. She kept the portrait for 25 years, and it is now in the Musée Condé at Chantilly.",
+      ja: "ナニーヌ・ヴァランが1789年、家族がフランスを離れる直前に描いた公爵です。画家はこの絵を25年間手もとに置き、今はシャンティイのコンデ美術館にあります。",
+    },
+  },
+  {
+    id: "portrait-rabaut-saint-etienne",
+    file: "File:Jean Paul Rabaud de St Etienne - bourgeois député de Nîmes, élu président à l'Assemblée nat.ale... - estampe - dessiné d'après nature ; gravé par Vérité - btv1b69506914.jpg",
+    alt: {
+      en: "Colored engraving of Rabaut Saint-Étienne in a powdered wig, a brown coat and a white ruffled cravat, in an oval above a verse",
+      ja: "髪粉をふったかつらに茶色の上着、白いひだ飾りの襟飾りをつけたラボー・サン＝テティエンヌの彩色版画。楕円形の枠の下に詩がある",
+    },
+    caption: {
+      en: "Jean-Baptiste Vérité engraved this portrait, drawn from life, between 1790 and 1792. Its title calls Rabaut the deputy of Nîmes elected president of the National Assembly.",
+      ja: "ジャン＝バティスト・ヴェリテが1790〜1792年に彫った版画で、本人を見て描いた絵がもとになっています。題は、ラボーを国民議会の議長に選ばれたニームの議員と呼んでいます。",
+    },
+  },
+  {
+    id: "portrait-clermont-tonnerre",
+    file: "File:Clermont-Tonnerre. - élu président à l'Assemblée nationale... - estampe - D... fe. ; Verité sculp. - btv1b6943325r.jpg",
+    alt: {
+      en: "Colored engraving of Clermont-Tonnerre in a powdered wig and a black coat with embroidered bands, in an oval above a verse",
+      ja: "髪粉をふったかつらに、刺繍の帯のついた黒い上着を着たクレルモン＝トネールの彩色版画。楕円形の枠の下に詩がある",
+    },
+    caption: {
+      en: "Jean-Baptiste Vérité engraved this portrait in 1789. The title under it says Clermont-Tonnerre was elected president of the National Assembly.",
+      ja: "ジャン＝バティスト・ヴェリテが1789年に彫った版画です。下の題は、クレルモン＝トネールが国民議会の議長に選ばれたことを記しています。",
+    },
+  },
+  {
+    id: "portrait-oge",
+    file: "File:Vincent Ogé by Gilles-Louis Chrétien.jpg",
+    alt: {
+      en: "Engraved profile of Ogé in a powdered wig and a uniform with an epaulette, in a circle ringed with lettering",
+      ja: "髪粉をふったかつらに肩章のついた軍服を着たオジェの横顔の版画。円形の枠のまわりに文字がある",
+    },
+    caption: {
+      en: "A profile made in Paris around 1790 with the physionotrace, a device that traced the sitter's outline. Fouquet drew it, Gilles-Louis Chrétien engraved it, and the lettering reads \"Vincent Ogé jeune, colon de St Domingue\".",
+      ja: "1790年ごろパリで、モデルの輪郭をなぞる器具「フィジオノトラース」を使って作られた横顔の肖像です。フーケが描き、ジル＝ルイ・クレティアンが彫りました。文字には「サン＝ドマングの入植者、ヴァンサン・オジェ・ジュヌ」とあります。",
+    },
+  },
 ] as const satisfies readonly PhotoSpec[];

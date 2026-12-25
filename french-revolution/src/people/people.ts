@@ -6,13 +6,17 @@ type PortraitId = (typeof photos)[number]["id"];
 
 export type Person = {
   readonly name: Bi;
-  readonly born: number;
+  /** Null when no source gives a birth year, as for Boukman. */
+  readonly born: number | null;
   /** Sources disagree on the birth year, so it shows as "c. 1743". */
   readonly bornCirca?: true;
   readonly died: number;
+  /** Sources disagree on the death year. */
+  readonly diedCirca?: true;
   /** One line on what the person was in the Revolution. */
   readonly role: Bi;
-  readonly photo: PortraitId;
+  /** Left out when no freely licensed likeness made in the person's lifetime is available, and then a card shows `NO_PORTRAIT`. */
+  readonly photo?: PortraitId;
   /**
    * Where the face sits in the portrait, in percent from the top left, and how far a card zooms in on it.
    * Leave it out for a head-and-shoulders portrait, which the card frames on its own.
@@ -351,6 +355,282 @@ const people = {
     photo: "portrait-philippe-egalite",
     face: { x: 50, y: 15, zoom: 1.6 },
   },
+  montesquieu: {
+    name: { en: "Montesquieu", ja: "モンテスキュー" },
+    born: 1689,
+    died: 1755,
+    role: { en: "Philosopher who argued for separating powers in The Spirit of the Laws (1748)", ja: "『法の精神』（1748年）で権力の分立を説いた思想家" },
+    photo: "portrait-montesquieu",
+    face: { x: 38, y: 36, zoom: 1.5 },
+  },
+  voltaire: {
+    name: { en: "Voltaire", ja: "ヴォルテール" },
+    born: 1694,
+    died: 1778,
+    role: { en: "Enlightenment writer who fought for religious tolerance", ja: "宗教的寛容を訴えた啓蒙思想家" },
+    photo: "portrait-voltaire",
+    face: { x: 52, y: 22, zoom: 1.2 },
+  },
+  diderot: {
+    name: { en: "Denis Diderot", ja: "ドゥニ・ディドロ" },
+    born: 1713,
+    died: 1784,
+    role: { en: "Chief editor of the Encyclopédie", ja: "『百科全書』の編集長" },
+    photo: "portrait-diderot",
+    face: { x: 56, y: 28, zoom: 1.8 },
+  },
+  dalembert: {
+    name: { en: "Jean le Rond d'Alembert", ja: "ジャン・ル・ロン・ダランベール" },
+    born: 1717,
+    died: 1783,
+    role: { en: "Mathematician and co-editor of the Encyclopédie", ja: "『百科全書』の共同編集者をつとめた数学者" },
+    photo: "portrait-dalembert",
+    face: { x: 52, y: 30, zoom: 1.6 },
+  },
+  rousseau: {
+    name: { en: "Jean-Jacques Rousseau", ja: "ジャン＝ジャック・ルソー" },
+    born: 1712,
+    died: 1778,
+    role: { en: "Philosopher who wrote The Social Contract (1762)", ja: "『社会契約論』（1762年）を書いた思想家" },
+    photo: "portrait-rousseau",
+  },
+  "louis-xiv": {
+    name: { en: "Louis XIV", ja: "ルイ14世" },
+    born: 1638,
+    died: 1715,
+    role: { en: "King of France, 1643–1715, who moved the court to Versailles", ja: "フランス国王（在位1643〜1715年）。宮廷をヴェルサイユに移した" },
+    photo: "portrait-louis-xiv",
+    face: { x: 52, y: 38, zoom: 1.4 },
+  },
+  "maria-theresa": {
+    name: { en: "Maria Theresa", ja: "マリア・テレジア" },
+    born: 1717,
+    died: 1780,
+    role: { en: "Ruler of the Habsburg lands, 1740–1780, Marie Antoinette's mother", ja: "ハプスブルク家の領地の君主（1740〜1780年）、マリー・アントワネットの母" },
+    photo: "portrait-maria-theresa",
+    face: { x: 53, y: 27, zoom: 2 },
+  },
+  "martin-dauch": {
+    name: { en: "Joseph Martin-Dauch", ja: "ジョゼフ・マルタン＝ドーシュ" },
+    born: 1741,
+    died: 1801,
+    role: { en: "The only deputy who refused the Tennis Court Oath", ja: "球戯場の誓いをただ一人拒んだ議員" },
+  },
+  noailles: {
+    name: { en: "Vicomte de Noailles", ja: "ノアイユ子爵" },
+    born: 1756,
+    died: 1804,
+    role: { en: "Noble who first proposed giving up the lords' rights on 4 August 1789", ja: "1789年8月4日の夜、最初に領主の権利の放棄を提案した貴族" },
+    photo: "portrait-noailles",
+    face: { x: 54, y: 39, zoom: 4 },
+  },
+  aiguillon: {
+    name: { en: "Duc d'Aiguillon", ja: "エギュイヨン公" },
+    born: 1761,
+    died: 1800,
+    role: { en: "Rich duke who proposed buying out the lords' dues on 4 August 1789", ja: "1789年8月4日の夜、領主への地代の買いもどしを提案した富裕な公爵" },
+    photo: "portrait-aiguillon",
+    face: { x: 51, y: 25, zoom: 2.2 },
+  },
+  thouret: {
+    name: { en: "Jacques-Guillaume Thouret", ja: "ジャック＝ギヨーム・トゥーレ" },
+    born: 1746,
+    died: 1794,
+    role: { en: "Deputy who presented the plan for departments in 1789", ja: "1789年に県の区分案を議会に出した議員" },
+    photo: "portrait-thouret",
+    face: { x: 50, y: 37, zoom: 2.4 },
+  },
+  bouille: {
+    name: { en: "Marquis de Bouillé", ja: "ブイエ侯爵" },
+    born: 1739,
+    died: 1800,
+    role: { en: "General who waited for the royal family at Montmédy in 1791", ja: "1791年にモンメディで国王一家を待った将軍" },
+    photo: "portrait-bouille",
+    face: { x: 50, y: 28, zoom: 1.6 },
+  },
+  "francis-ii": {
+    name: { en: "Francis II", ja: "フランツ2世" },
+    born: 1768,
+    died: 1835,
+    role: { en: "Habsburg ruler at war with France from 1792, the last Holy Roman Emperor", ja: "1792年からフランスと戦ったハプスブルク家の君主、最後の神聖ローマ皇帝" },
+    photo: "portrait-francis-ii",
+    face: { x: 100, y: 24, zoom: 1.6 },
+  },
+  dillon: {
+    name: { en: "Théobald Dillon", ja: "テオバルド・ディロン" },
+    born: 1745,
+    died: 1792,
+    role: { en: "General killed by his own troops near Lille in April 1792", ja: "1792年4月にリール近くで自分の部下に殺された将軍" },
+    photo: "portrait-dillon",
+    face: { x: 49, y: 19, zoom: 2.4 },
+  },
+  "rouget-de-lisle": {
+    name: { en: "Claude Joseph Rouget de Lisle", ja: "クロード・ジョゼフ・ルージェ・ド・リール" },
+    born: 1760,
+    died: 1836,
+    role: { en: "Army engineer who wrote the Marseillaise in 1792", ja: "1792年にラ・マルセイエーズをつくった工兵将校" },
+    photo: "portrait-rouget-de-lisle",
+    face: { x: 58, y: 45, zoom: 1.2 },
+  },
+  goethe: {
+    name: { en: "Johann Wolfgang von Goethe", ja: "ヨハン・ヴォルフガング・フォン・ゲーテ" },
+    born: 1749,
+    died: 1832,
+    role: { en: "German poet who watched the Battle of Valmy", ja: "ヴァルミーの戦いを見届けたドイツの詩人" },
+    photo: "portrait-goethe",
+    face: { x: 58, y: 20, zoom: 1.6 },
+  },
+  romme: {
+    name: { en: "Gilbert Romme", ja: "ジルベール・ロンム" },
+    born: 1750,
+    died: 1795,
+    role: { en: "Mathematician and deputy who led the work on the Republican calendar", ja: "共和暦づくりを率いた数学者・議員" },
+    photo: "portrait-romme",
+    face: { x: 45, y: 28, zoom: 1.3 },
+  },
+  "fabre-deglantine": {
+    name: { en: "Fabre d'Églantine", ja: "ファーブル・デグランティーヌ" },
+    born: 1750,
+    bornCirca: true,
+    died: 1794,
+    role: { en: "Poet and deputy who named the months of the Republican calendar", ja: "共和暦の月の名前をつけた詩人・議員" },
+    photo: "portrait-fabre-deglantine",
+    face: { x: 45, y: 20, zoom: 1.5 },
+  },
+  "louis-philippe": {
+    name: { en: "Louis-Philippe", ja: "ルイ＝フィリップ" },
+    born: 1773,
+    died: 1850,
+    role: { en: "Son of Philippe Égalité, King of the French 1830–1848", ja: "フィリップ・エガリテの息子。1830〜1848年のフランス国王" },
+    photo: "portrait-louis-philippe",
+    face: { x: 50, y: 24, zoom: 1.5 },
+  },
+  barere: {
+    name: { en: "Bertrand Barère", ja: "ベルトラン・バレール" },
+    born: 1755,
+    died: 1841,
+    role: { en: "Committee of Public Safety member who made terror the order of the day", ja: "「恐怖を議事日程にのせよう」と呼びかけた公安委員会委員" },
+    photo: "portrait-barere",
+    face: { x: 53, y: 25, zoom: 1.9 },
+  },
+  "collot-dherbois": {
+    name: { en: "Jean-Marie Collot d'Herbois", ja: "ジャン＝マリー・コロー・デルボワ" },
+    born: 1749,
+    bornCirca: true,
+    died: 1796,
+    role: { en: "Actor turned deputy who led the repression at Lyon in 1793", ja: "1793年にリヨンの弾圧を率いた、俳優出身の議員" },
+    photo: "portrait-collot-dherbois",
+    face: { x: 45, y: 28, zoom: 1.8 },
+  },
+  carrier: {
+    name: { en: "Jean-Baptiste Carrier", ja: "ジャン＝バティスト・カリエ" },
+    born: 1756,
+    died: 1794,
+    role: { en: "Deputy who had prisoners drowned at Nantes, 1793–1794", ja: "1793〜1794年にナントで囚人を溺死させた議員" },
+    photo: "portrait-carrier",
+    face: { x: 62, y: 42, zoom: 2.4 },
+  },
+  david: {
+    name: { en: "Jacques-Louis David", ja: "ジャック＝ルイ・ダヴィッド" },
+    born: 1748,
+    died: 1825,
+    role: { en: "Painter who staged the Republic's festivals and painted Napoleon's coronation", ja: "共和国の祭典を演出し、ナポレオンの戴冠式を描いた画家" },
+    photo: "portrait-david",
+    face: { x: 52, y: 22, zoom: 1.4 },
+  },
+  jourdan: {
+    name: { en: "Jean-Baptiste Jourdan", ja: "ジャン＝バティスト・ジュルダン" },
+    born: 1762,
+    died: 1833,
+    role: { en: "General who won the Battle of Fleurus in 1794", ja: "1794年のフルーリュスの戦いで勝った将軍" },
+    photo: "portrait-jourdan",
+    face: { x: 48, y: 12, zoom: 2.4 },
+  },
+  "boissy-danglas": {
+    name: { en: "François-Antoine de Boissy d'Anglas", ja: "フランソワ＝アントワーヌ・ド・ボワシー・ダングラ" },
+    born: 1756,
+    died: 1826,
+    role: { en: "Deputy who helped write the Constitution of Year III", ja: "共和暦3年憲法の起草にかかわった議員" },
+    photo: "portrait-boissy-danglas",
+    face: { x: 53, y: 31, zoom: 2.2 },
+  },
+  enghien: {
+    name: { en: "Duke of Enghien", ja: "アンガン公" },
+    born: 1772,
+    died: 1804,
+    role: { en: "Bourbon prince shot at Vincennes on Bonaparte's orders in 1804", ja: "1804年にボナパルトの命令でヴァンセンヌで銃殺されたブルボン家の王族" },
+    photo: "portrait-enghien",
+    face: { x: 48, y: 30, zoom: 1.5 },
+  },
+  "rabaut-saint-etienne": {
+    name: { en: "Jean-Paul Rabaut Saint-Étienne", ja: "ジャン＝ポール・ラボー・サン＝テティエンヌ" },
+    born: 1743,
+    died: 1793,
+    role: { en: "Protestant pastor elected president of the National Assembly in March 1790", ja: "1790年3月に国民議会の議長に選ばれたプロテスタントの牧師" },
+    photo: "portrait-rabaut-saint-etienne",
+    face: { x: 51, y: 31, zoom: 2.4 },
+  },
+  "clermont-tonnerre": {
+    name: { en: "Count of Clermont-Tonnerre", ja: "クレルモン＝トネール伯爵" },
+    born: 1757,
+    died: 1792,
+    role: { en: "Liberal noble deputy who spoke for the rights of Jews in 1789", ja: "1789年にユダヤ人の権利を訴えた自由主義的な貴族の議員" },
+    photo: "portrait-clermont-tonnerre",
+    face: { x: 47, y: 23, zoom: 2.4 },
+  },
+  "pauline-leon": {
+    name: { en: "Pauline Léon", ja: "ポーリーヌ・レオン" },
+    born: 1768,
+    died: 1838,
+    role: { en: "Co-founder of the Society of Revolutionary Republican Women in May 1793", ja: "1793年5月に「革命共和主義女性協会」を共同で設立" },
+  },
+  "claire-lacombe": {
+    name: { en: "Claire Lacombe", ja: "クレール・ラコンブ" },
+    born: 1765,
+    died: 1826,
+    role: { en: "Actress who led the Society of Revolutionary Republican Women in 1793", ja: "1793年に「革命共和主義女性協会」を率いた女優" },
+  },
+  amar: {
+    name: { en: "André Amar", ja: "アンドレ・アマール" },
+    born: 1755,
+    died: 1816,
+    role: { en: "Committee of General Security member who reported the ban on women's clubs", ja: "女性のクラブの禁止を報告した保安委員会の委員" },
+  },
+  raimond: {
+    name: { en: "Julien Raimond", ja: "ジュリアン・レモン" },
+    born: 1744,
+    died: 1801,
+    role: { en: "Free man of color from Saint-Domingue who lobbied in Paris for equal rights", ja: "パリで平等な権利を求めて働きかけたサン＝ドマングの自由有色人" },
+  },
+  oge: {
+    name: { en: "Vincent Ogé", ja: "ヴァンサン・オジェ" },
+    born: 1757,
+    bornCirca: true,
+    died: 1791,
+    role: { en: "Free man of color who took up arms for equal rights in 1790", ja: "1790年に平等な権利を求めて武器を取った自由有色人" },
+    photo: "portrait-oge",
+    face: { x: 56, y: 30, zoom: 1.4 },
+  },
+  boukman: {
+    name: { en: "Boukman", ja: "ブクマン" },
+    born: null,
+    died: 1791,
+    role: { en: "Leader of the uprising of the enslaved in August 1791", ja: "1791年8月の奴隷蜂起の指導者" },
+  },
+  "jean-francois": {
+    name: { en: "Jean-François", ja: "ジャン＝フランソワ" },
+    born: null,
+    died: 1805,
+    diedCirca: true,
+    role: { en: "Leader of the 1791 uprising, then a general in the service of Spain", ja: "1791年の蜂起の指導者。のちにスペインに仕えた将軍" },
+  },
+  biassou: {
+    name: { en: "Georges Biassou", ja: "ジョルジュ・ビアスー" },
+    born: 1741,
+    bornCirca: true,
+    died: 1801,
+    role: { en: "Leader of the 1791 uprising, later head of Spain's Black militia in Florida", ja: "1791年の蜂起の指導者。のちにスペイン領フロリダの黒人民兵隊を指揮" },
+  },
 } satisfies Record<string, Person>;
 
 export type PersonId = keyof typeof people;
@@ -358,8 +638,12 @@ export type PersonId = keyof typeof people;
 /** Everyone the course names, keyed by a kebab-case id such as "louis-xvi". */
 export const PEOPLE: Readonly<Record<PersonId, Person>> = people;
 
-/** Life years as a card shows them: "1758–1794", or "c. 1743–1803" when the birth year is uncertain. */
-export const lifespan = (p: Person): Bi => ({
-  en: `${p.bornCirca ? "c. " : ""}${p.born}–${p.died}`,
-  ja: `${p.born}${p.bornCirca ? "年頃" : ""}〜${p.died}年`,
-});
+/** What a card shows in place of a portrait for a person with no `photo`. */
+export const NO_PORTRAIT: Bi = { en: "No portrait from life is available", ja: "生前に描かれた肖像画はありません" };
+
+/** Life years as a card shows them: "1758–1794", "c. 1743–1803" when a year is uncertain, or "d. 1791" with no birth year. */
+export function lifespan(p: Person): Bi {
+  const died = { en: `${p.diedCirca ? "c. " : ""}${p.died}`, ja: `${p.died}年${p.diedCirca ? "頃" : ""}` };
+  if (p.born === null) return { en: `d. ${died.en}`, ja: `${died.ja}没` };
+  return { en: `${p.bornCirca ? "c. " : ""}${p.born}–${died.en}`, ja: `${p.born}${p.bornCirca ? "年頃" : ""}〜${died.ja}` };
+}

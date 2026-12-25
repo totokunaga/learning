@@ -62,14 +62,14 @@ export default function WarLesson() {
               Koblenz around the king's two brothers. In August 1791, at Pillnitz, the Austrian emperor and the king of
               Prussia had declared that they would help <Who id="louis-xvi">Louis XVI</Who> if the other powers of Europe joined in. The wording was
               cautious, but in Paris it sounded like a threat. Brissot argued that France should strike first. Louis XVI
-              wanted war too, for the opposite reason. On 20 April 1792 the Assembly declared war on Austria's young king,
-              Francis, and only a handful of deputies voted against it.
+              wanted war too, for the opposite reason. On 20 April 1792 the Assembly declared war on Austria's young king,{" "}
+              <Who id="francis-ii">Francis</Who>, and only a handful of deputies voted against it.
             </>
           }
           ja={
             <>
               ライン川の向こうでは、革命から逃げた貴族、つまり<strong>亡命貴族</strong>
-              が何千人も、国王の2人の弟のもとでコブレンツに集まっていました。1791年8月、オーストリア皇帝とプロイセン国王はピルニッツで、ヨーロッパのほかの国々も加わるなら<Who id="louis-xvi">ルイ16世</Who>を助けるために動く、と宣言しました。言葉は慎重でしたが、パリでは脅しに聞こえました。ブリソは、フランスが先に攻めるべきだと主張しました。ルイ16世も戦争を望みましたが、その理由は正反対でした。1792年4月20日、議会はオーストリアの若い君主フランツに宣戦し、反対したのはほんの数人の議員だけでした。
+              が何千人も、国王の2人の弟のもとでコブレンツに集まっていました。1791年8月、オーストリア皇帝とプロイセン国王はピルニッツで、ヨーロッパのほかの国々も加わるなら<Who id="louis-xvi">ルイ16世</Who>を助けるために動く、と宣言しました。言葉は慎重でしたが、パリでは脅しに聞こえました。ブリソは、フランスが先に攻めるべきだと主張しました。ルイ16世も戦争を望みましたが、その理由は正反対でした。1792年4月20日、議会はオーストリアの若い君主<Who id="francis-ii">フランツ</Who>に宣戦し、反対したのはほんの数人の議員だけでした。
             </>
           }
         />
@@ -85,7 +85,7 @@ export default function WarLesson() {
           en={
             <>
               The first French attack into the Austrian Netherlands, today's Belgium, collapsed at the end of April. Near
-              Lille, soldiers who believed they had been betrayed murdered their own general, Théobald Dillon. In June the
+              Lille, soldiers who believed they had been betrayed murdered their own general, <Who id="dillon">Théobald Dillon</Who>. In June the
               king vetoed two decrees of the Assembly and dismissed his Girondin ministers. On 20 June a crowd forced its way
               into the Tuileries palace and made him put on the red cap of liberty. On 11 July the Assembly declared the
               homeland in danger and called for volunteers.
@@ -93,7 +93,7 @@ export default function WarLesson() {
           }
           ja={
             <>
-              オーストリア領ネーデルラント、つまり今のベルギーへのフランス軍の最初の攻撃は、4月の終わりにくずれました。リール近くでは、裏切られたと思いこんだ兵士たちが、自分たちの将軍テオバルド・ディロンを殺しました。6月、国王は議会の2つの法令に拒否権を使い、ジロンド派の大臣たちを辞めさせました。6月20日には群衆がテュイルリー宮殿に押し入り、国王に自由の象徴である赤い帽子をかぶらせました。7月11日、議会は「祖国は危機にあり」と宣言して義勇兵をよびかけました。
+              オーストリア領ネーデルラント、つまり今のベルギーへのフランス軍の最初の攻撃は、4月の終わりにくずれました。リール近くでは、裏切られたと思いこんだ兵士たちが、自分たちの将軍<Who id="dillon">テオバルド・ディロン</Who>を殺しました。6月、国王は議会の2つの法令に拒否権を使い、ジロンド派の大臣たちを辞めさせました。6月20日には群衆がテュイルリー宮殿に押し入り、国王に自由の象徴である赤い帽子をかぶらせました。7月11日、議会は「祖国は危機にあり」と宣言して義勇兵をよびかけました。
             </>
           }
         />
@@ -123,14 +123,14 @@ export default function WarLesson() {
           <T
             en={
               <>
-                The song the Marseille volunteers sang was written in Strasbourg in April 1792 by an army engineer, Claude
-                Joseph Rouget de Lisle. He called it a War Song for the Army of the Rhine. Parisians named it after the men
+                The song the Marseille volunteers sang was written in Strasbourg in April 1792 by an army engineer, <Who id="rouget-de-lisle">Claude
+                Joseph Rouget de Lisle</Who>. He called it a War Song for the Army of the Rhine. Parisians named it after the men
                 who brought it, <em>La Marseillaise</em>, and in 1795 it became France's national anthem.
               </>
             }
             ja={
               <>
-                マルセイユの義勇兵が歌った歌は、1792年4月にストラスブールで、工兵将校のクロード・ジョゼフ・ルージェ・ド・リールがつくったものです。彼はこれを「ライン軍のための軍歌」とよびました。パリの人々は、歌を運んできた人々にちなんで<em>ラ・マルセイエーズ</em>
+                マルセイユの義勇兵が歌った歌は、1792年4月にストラスブールで、工兵将校の<Who id="rouget-de-lisle">クロード・ジョゼフ・ルージェ・ド・リール</Who>がつくったものです。彼はこれを「ライン軍のための軍歌」とよびました。パリの人々は、歌を運んできた人々にちなんで<em>ラ・マルセイエーズ</em>
                 と名づけ、1795年にこの歌はフランスの国歌になりました。
               </>
             }
@@ -207,7 +207,7 @@ export default function WarLesson() {
           <T
             en={
               <>
-                The German poet Goethe watched Valmy from the Prussian side. Thirty years later he wrote that he had told his
+                The German poet <Who id="goethe">Goethe</Who> watched Valmy from the Prussian side. Thirty years later he wrote that he had told his
                 companions that evening: from this place and this day a new era in the history of the world begins. He may
                 have sharpened the line with hindsight. Still, a revolutionary army had turned back a Prussian invasion, and
                 the next day the Convention abolished the monarchy.
@@ -215,7 +215,7 @@ export default function WarLesson() {
             }
             ja={
               <>
-                ドイツの詩人ゲーテは、プロイセン軍の側からヴァルミーの戦いを見ていました。30年後、彼はその晩、仲間に「ここから、そして今日から、世界史の新しい時代が始まる」と言ったと書いています。あとから言葉をみがいたのかもしれません。それでも、革命の軍がプロイセンの侵攻を押しかえし、その翌日に国民公会が王政を廃止したのは事実です。
+                ドイツの詩人<Who id="goethe">ゲーテ</Who>は、プロイセン軍の側からヴァルミーの戦いを見ていました。30年後、彼はその晩、仲間に「ここから、そして今日から、世界史の新しい時代が始まる」と言ったと書いています。あとから言葉をみがいたのかもしれません。それでも、革命の軍がプロイセンの侵攻を押しかえし、その翌日に国民公会が王政を廃止したのは事実です。
               </>
             }
           />

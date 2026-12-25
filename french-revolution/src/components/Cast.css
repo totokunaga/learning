@@ -4,11 +4,13 @@
 .cast-grid > li { display: flex; min-width: 0; }
 
 .cast-card { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 0 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); font: inherit; text-align: left; cursor: zoom-in; overflow: hidden; transition: border-color .2s, transform .2s; }
-.cast-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.cast-card:not(.cast-card-none):hover { border-color: var(--accent); transform: translateY(-2px); }
+.cast-card-none { cursor: default; }
 .cast-card:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; border-color: var(--accent); }
 
 /* --x and --y put the sitter's face at the crop's anchor; --zoom enlarges a full-length portrait around it. */
 .cast-frame { display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--panel-2); margin-bottom: 8px; }
+.cast-none { display: flex; align-items: center; justify-content: center; padding: 12px; font-size: .8rem; line-height: 1.35; text-align: center; color: var(--muted); }
 .cast-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x) var(--y); transform: scale(var(--zoom)); transform-origin: var(--x) var(--y); transition: transform .3s; }
 .cast-card:is(:hover, :focus-visible) .cast-frame img { transform: scale(calc(var(--zoom) * 1.05)); }
 

@@ -3,8 +3,8 @@ import { createPortal } from "react-dom";
 import { useT } from "../i18n";
 import { BIOS } from "../people/bios";
 import { faceCrop } from "../people/face";
-import { PEOPLE, lifespan, type PersonId } from "../people/people";
-import { PHOTOS } from "../photos";
+import { NO_PORTRAIT, PEOPLE, lifespan, type PersonId } from "../people/people";
+import { portraitOf } from "../people/portrait";
 import "./Who.css";
 
 /** Pixels between the name and the card, and between the card and the edge of the window. */
@@ -44,8 +44,7 @@ export function Who({ id, children }: { id: PersonId; children: ReactNode }) {
   const [at, setAt] = useState<{ left: number; top: number } | null>(null);
 
   const person = PEOPLE[id];
-  const photo = PHOTOS.get(person.photo);
-  if (!photo) throw new Error(`Portrait "${person.photo}" is in the people manifest but was not fetched. Run: bun run photos`);
+  const photo = portraitOf(person);
   const bio = t(BIOS[id]);
 
   useLayoutEffect(() => {
@@ -92,7 +91,11 @@ export function Who({ id, children }: { id: PersonId; children: ReactNode }) {
         createPortal(
           <div ref={card} id={cardId} role="tooltip" className="who-card" style={at ?? { visibility: "hidden" }}>
             <span className="who-frame" style={faceCrop(person)}>
-              <img src={`${import.meta.env.BASE_URL}${photo.src}`} alt="" decoding="async" />
+              {photo ? (
+                <img src={`${import.meta.env.BASE_URL}${photo.src}`} alt="" decoding="async" />
+              ) : (
+                <span className="who-none">{t(NO_PORTRAIT)}</span>
+              )}
             </span>
             <span className="who-head">
               <strong className="who-name">{t(person.name)}</strong>

@@ -14,7 +14,7 @@ const LABEL: Record<Choice, { en: string; ja: string }> = {
 function Face({ who }: { who: PersonId }) {
   const t = useT();
   const person = PEOPLE[who];
-  const photo = PHOTOS.get(person.photo);
+  const photo = person.photo && PHOTOS.get(person.photo);
   if (!photo) throw new Error(`Portrait "${person.photo}" was not fetched. Run: bun run photos`);
   const face = person.face ?? { x: 50, y: 20, zoom: 1 };
   const style = { "--x": `${face.x}%`, "--y": `${face.y}%`, "--zoom": face.zoom } as CSSProperties;
