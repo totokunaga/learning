@@ -21,16 +21,18 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              The Declaration of 1789 said that men are born and remain free and equal in rights. It did not say which men. For the
+              This lesson goes back to 1789. The Declaration of the Rights of Man and of the Citizen, adopted that August, said
+              that men are born and remain free and equal in rights. It did not say which men. For the
               next fifteen years, deputies, petitioners, and rebels fought over the answer, one group at a time. Protestants and Jews
-              asked whether a citizen had to be Catholic. Free people of color asked whether he had to be white. Women asked why the
+              asked whether a citizen had to be Catholic. Free people of color, people of African or mixed descent in the
+              colonies who were not enslaved, asked whether he had to be white. Women asked why the
               word <em>homme</em>, which means both "human being" and "man", seemed to mean only men. And the enslaved people of
               Saint-Domingue answered with an uprising that ended slavery there and made a new country.
             </>
           }
           ja={
             <>
-              1789年の宣言は、人は自由で権利において平等なものとして生まれ、そうありつづけると述べました。けれども、それがどの「人」なのかは書いていません。それから15年のあいだ、議員や請願者や反乱者が、集団ごとにその答えをめぐって争いました。プロテスタントとユダヤ人は、市民はカトリックでなければならないのかと問いました。自由有色人は、市民は白人でなければならないのかと問いました。女性たちは、「人間」と「男性」の両方を意味する
+              このレッスンでは1789年にもどります。その年の8月に採択された人権宣言は、人は自由で権利において平等なものとして生まれ、そうありつづけると述べました。けれども、それがどの「人」なのかは書いていません。それから15年のあいだ、議員や請願者や反乱者が、集団ごとにその答えをめぐって争いました。プロテスタントとユダヤ人は、市民はカトリックでなければならないのかと問いました。自由有色人、つまり植民地に住む、奴隷ではないアフリカ系や混血の人々は、市民は白人でなければならないのかと問いました。女性たちは、「人間」と「男性」の両方を意味する
               <em>homme</em>
               という語が、なぜ男性だけを指すように見えるのかと問いました。そしてサン＝ドマングの奴隷たちは、蜂起によって答えました。その蜂起は島の奴隷制を終わらせ、新しい国を生みました。
             </>
@@ -46,15 +48,17 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              Since <Who id="louis-xiv">Louis XIV</Who> revoked the Edict of Nantes in 1685, Protestant worship had been banned in France. In November 1787{" "}
+              In 1685 <Who id="louis-xiv">Louis XIV</Who> revoked the Edict of Nantes, the law of 1598 that had let Protestants worship in set places,
+              and from then on Protestant worship was banned in France. In November 1787{" "}
               <Who id="louis-xvi">Louis XVI</Who> let Protestants register their marriages and births, but still kept them out of public worship and office. On
-              24 December 1789 the Assembly opened every post to non-Catholics. Three months later it chose a Protestant pastor,{" "}
+              24 December 1789 the Assembly opened every post to non-Catholics, but said it was deciding nothing yet about the
+              Jews. Three months later it chose a Protestant pastor,{" "}
               <Who id="rabaut-saint-etienne">Jean-Paul Rabaut Saint-Étienne</Who>, as its president.
             </>
           }
           ja={
             <>
-              1685年に<Who id="louis-xiv">ルイ14世</Who>がナントの勅令を廃止してから、フランスではプロテスタントの礼拝が禁じられていました。1787年11月、<Who id="louis-xvi">ルイ16世</Who>はプロテスタントが結婚と出生を届け出ることを認めましたが、公の礼拝と公職からは締め出したままでした。1789年12月24日、議会はすべての職をカトリック以外の人々に開きます。その3か月後、議会はプロテスタントの牧師<Who id="rabaut-saint-etienne">ジャン＝ポール・ラボー・サン＝テティエンヌ</Who>を議長に選びました。
+              1685年、<Who id="louis-xiv">ルイ14世</Who>は、決められた場所でプロテスタントに礼拝を認めていた1598年のナントの勅令を廃止し、それからフランスではプロテスタントの礼拝が禁じられていました。1787年11月、<Who id="louis-xvi">ルイ16世</Who>はプロテスタントが結婚と出生を届け出ることを認めましたが、公の礼拝と公職からは締め出したままでした。1789年12月24日、議会はすべての職をカトリック以外の人々に開きます。ただし、ユダヤ人についてはまだ何も決めないとしました。その3か月後、議会はプロテスタントの牧師<Who id="rabaut-saint-etienne">ジャン＝ポール・ラボー・サン＝テティエンヌ</Who>を議長に選びました。
             </>
           }
         />
@@ -63,16 +67,17 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              The Jews of France were harder for the deputies to accept. A few thousand Sephardic Jews lived in Bordeaux and Bayonne.
-              Most of the rest were Ashkenazic Jews in Alsace and Lorraine, poorer, speaking Yiddish, and resented by many Christian
-              neighbors. In the debate of December 1789 the <Who id="clermont-tonnerre">Count of Clermont-Tonnerre</Who> stated the bargain:{" "}
+              The Jews of France were harder for the deputies to accept. A few thousand Sephardic Jews, whose families had come
+              from Spain and Portugal, lived in Bordeaux and Bayonne. Most of the rest were Ashkenazic Jews, whose families had
+              come from the German lands. They lived in Alsace and Lorraine on the eastern border, were poorer, spoke Yiddish,
+              and were resented by many Christian neighbors. In the debate of December 1789 the <Who id="clermont-tonnerre">Count of Clermont-Tonnerre</Who> stated the bargain:{" "}
               <q lang="fr">{CLERMONT.quote}</q> Everything must be refused to the Jews as a nation, and everything granted to them as
               individuals. Equality would cost them their own courts and their community's self-rule.
             </>
           }
           ja={
             <>
-              議員たちにとって、フランスのユダヤ人を受け入れるのはもっとむずかしいことでした。ボルドーとバイヨンヌには数千人のセファルディム系ユダヤ人が住み、残りの多くはアルザスとロレーヌのアシュケナジム系ユダヤ人でした。彼らはより貧しく、イディッシュ語を話し、多くのキリスト教徒の隣人から反感を持たれていました。1789年12月の討論で、<Who id="clermont-tonnerre">クレルモン＝トネール伯爵</Who>は
+              議員たちにとって、フランスのユダヤ人を受け入れるのはもっとむずかしいことでした。ボルドーとバイヨンヌには、先祖がスペインやポルトガルから来た数千人のセファルディム系ユダヤ人が住んでいました。残りの多くは、先祖がドイツ語圏から来たアシュケナジム系ユダヤ人で、東の国境にあるアルザスとロレーヌに住んでいました。彼らはより貧しく、イディッシュ語を話し、多くのキリスト教徒の隣人から反感を持たれていました。1789年12月の討論で、<Who id="clermont-tonnerre">クレルモン＝トネール伯爵</Who>は
               <q lang="fr">{CLERMONT.quote}</q>
               と、取り引きの中身を述べました。民族としてのユダヤ人にはすべてを拒み、個人としてのユダヤ人にはすべてをあたえねばならない、という意味です。平等の代わりに、彼らは自分たちの裁判所と共同体の自治を手放すことになります。
             </>
@@ -83,14 +88,15 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              The Sephardim became citizens in January 1790, the Jews of the east only in September 1791. The abbé <Who id="gregoire">Henri Grégoire</Who>, who
+              The Sephardim became citizens in January 1790, the Jews of the east only in September 1791, over the protests of
+              deputies from Alsace. The priest <Who id="gregoire">Henri Grégoire</Who>, who
               pushed for both, also wanted Jews to give up much of what made them different. Historians still argue whether to read
               him as a champion of equality or as a reformer who wanted Jews to vanish into the nation.
             </>
           }
           ja={
             <>
-              セファルディムは1790年1月に市民となり、東部のユダヤ人は1791年9月になってようやく市民となりました。両方を後押しした<Who id="gregoire">グレゴワール神父</Who>は、ユダヤ人にほかの人とちがう暮らし方の多くを捨ててほしいとも考えていました。彼を平等の擁護者と読むか、ユダヤ人を国民のなかに溶かして消そうとした改革者と読むかは、今も歴史家のあいだで意見が分かれています。
+              セファルディムは1790年1月に市民となりましたが、東部のユダヤ人が市民となったのは、アルザスの議員たちの反対をおしきった1791年9月になってからでした。両方を後押しした<Who id="gregoire">グレゴワール神父</Who>は、ユダヤ人にほかの人とちがう暮らし方の多くを捨ててほしいとも考えていました。彼を平等の擁護者と読むか、ユダヤ人を国民のなかに溶かして消そうとした改革者と読むかは、今も歴史家のあいだで意見が分かれています。
             </>
           }
         />
@@ -124,15 +130,18 @@ export default function RightsLesson() {
             <>
               Women did take part in politics. They marched on Versailles in October 1789, joined clubs, and signed petitions. In May
               1793 <Who id="pauline-leon">Pauline Léon</Who> and <Who id="claire-lacombe">Claire Lacombe</Who> founded the Society of Revolutionary Republican Women. That autumn the Jacobins
-              turned on it, and on 30 October 1793 the Convention banned all women's clubs. The deputy <Who id="amar">André Amar</Who> asked it whether women
+              turned on it for siding with the Enragés, radicals who demanded harsher punishments for hoarders and speculators
+              than the government wanted. After its members came to blows with market women in late October, the Convention
+              banned all women's clubs on 30 October 1793. The deputy <Who id="amar">André Amar</Who> asked it whether women
               had the moral and physical strength that political rights required, and answered that public opinion said no. Four
-              days later de Gouges was guillotined for a poster that
-              asked voters to choose their own form of government.
+              days later de Gouges was guillotined for a poster that asked voters to choose their own form of government. One
+              of the choices was a constitutional monarchy, and a law of March 1793 made calling for a king's return a crime
+              punished by death.
             </>
           }
           ja={
             <>
-              女性たちは実際に政治に加わっていました。1789年10月にはヴェルサイユへ行進し、クラブに入り、請願書に署名しました。1793年5月、<Who id="pauline-leon">ポーリーヌ・レオン</Who>と<Who id="claire-lacombe">クレール・ラコンブ</Who>は「革命共和主義女性協会」をつくります。その秋、ジャコバン派はこの協会を攻撃し、1793年10月30日、国民公会は女性のクラブをすべて禁止しました。議員<Who id="amar">アンドレ・アマール</Who>は、女性に政治上の権利を使うだけの精神と体の力があるのかと問い、世の意見はそれを認めないと答えました。その4日後、ド・グージュは、政治体制を有権者自身に選ばせようと呼びかけるポスターを書いたために、ギロチンで処刑されました。
+              女性たちは実際に政治に加わっていました。1789年10月にはヴェルサイユへ行進し、クラブに入り、請願書に署名しました。1793年5月、<Who id="pauline-leon">ポーリーヌ・レオン</Who>と<Who id="claire-lacombe">クレール・ラコンブ</Who>は「革命共和主義女性協会」をつくります。その秋、ジャコバン派はこの協会を攻撃しました。協会が、買い占めをする者や投機をする者に政府よりきびしい罰を求めた急進派「アンラジェ（過激派）」の側についていたからです。10月の終わりに会員たちが市場の女性たちとなぐり合いになると、1793年10月30日、国民公会は女性のクラブをすべて禁止しました。議員<Who id="amar">アンドレ・アマール</Who>は、女性に政治上の権利を使うだけの精神と体の力があるのかと問い、世の意見はそれを認めないと答えました。その4日後、ド・グージュは、政治体制を有権者自身に選ばせようと呼びかけるポスターを書いたために、ギロチンで処刑されました。選択肢の1つは立憲君主政で、1793年3月の法律は、国王の復活を求めることを死刑にあたる罪としていました。
             </>
           }
         />
@@ -163,8 +172,8 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              Saint-Domingue, the western third of the island of Hispaniola, produced more sugar and coffee than any other colony in
-              the world. In 1789 it held about 465,000 enslaved people, most of them born in Africa, beside about 30,000 whites and
+              Saint-Domingue, today's Haiti, was the French colony on the western third of Hispaniola, an island in the
+              Caribbean. It produced more sugar and coffee than any other colony in the world. In 1789 it held about 465,000 enslaved people, most of them born in Africa, beside about 30,000 whites and
               about 28,000 free people of color, some of whom owned plantations and enslaved people themselves. Free men of color
               such as <Who id="raimond">Julien Raimond</Who>, himself the owner of more than a hundred enslaved people, lobbied in Paris for equal rights. When <Who id="oge">Vincent Ogé</Who> took up arms for those rights in 1790, the
               colony's court had him broken on the wheel.
@@ -172,7 +181,7 @@ export default function RightsLesson() {
           }
           ja={
             <>
-              サン＝ドマングは、イスパニョーラ島の西の3分の1をしめる植民地で、世界のどの植民地よりも多くの砂糖とコーヒーを生産していました。1789年、そこには約46万5000人の奴隷がいて、その多くはアフリカ生まれでした。ほかに白人が約3万人、自由有色人が約2万8000人いて、自由有色人のなかには農園と奴隷を持つ人もいました。自分も100人以上の奴隷を持っていた<Who id="raimond">ジュリアン・レモン</Who>のような自由有色人の男性は、パリで平等な権利を求めて働きかけました。1790年に<Who id="oge">ヴァンサン・オジェ</Who>がその権利のために武器を取ると、植民地の裁判所は彼を車裂きの刑に処しました。
+              サン＝ドマングは、今のハイチにあたるフランスの植民地で、カリブ海のイスパニョーラ島の西の3分の1をしめていました。世界のどの植民地よりも多くの砂糖とコーヒーを生産していました。1789年、そこには約46万5000人の奴隷がいて、その多くはアフリカ生まれでした。ほかに白人が約3万人、自由有色人が約2万8000人いて、自由有色人のなかには農園と奴隷を持つ人もいました。自分も100人以上の奴隷を持っていた<Who id="raimond">ジュリアン・レモン</Who>のような自由有色人の男性は、パリで平等な権利を求めて働きかけました。1790年に<Who id="oge">ヴァンサン・オジェ</Who>がその権利のために武器を取ると、植民地の裁判所は彼を車裂きの刑に処しました。
             </>
           }
         />
@@ -183,15 +192,19 @@ export default function RightsLesson() {
             <>
               In August 1791 the enslaved rose up. Historians of the revolution such as Carolyn Fick and Laurent Dubois stress that
               it was their own work. They planned it on the plantations, and it was led by men such as <Who id="boukman">Boukman</Who>, <Who id="jean-francois">Jean-François</Who>, and{" "}
-              <Who id="biassou">Georges Biassou</Who>, and later by <Who id="toussaint-louverture">Toussaint Louverture</Who>, a freed man who became its greatest general. The French commissioner <Who id="sonthonax">Léger-Félicité
-              Sonthonax</Who> freed them in 1793, when the Republic needed their armies against Spain and Britain. Historians still debate whether his ideals or the need to keep the colony moved him more. On 4 February 1794, the day after <Who id="belley">Jean-Baptiste
-              Belley</Who>, who said he was born on the island of Gorée off West Africa and had bought his own freedom, took his seat for Saint-Domingue, the Convention abolished slavery in every
-              colony.
+              <Who id="biassou">Georges Biassou</Who>, and later by <Who id="toussaint-louverture">Toussaint Louverture</Who>, a freed man who became its greatest general. With the uprising
+              spreading, the Legislative Assembly gave free men of color the same political rights as whites in April 1792, and
+              sent commissioners, among them <Who id="sonthonax">Léger-Félicité Sonthonax</Who>, to enforce the law. In August 1793 Sonthonax freed the
+              enslaved of the north, when the Republic needed their armies against Spain, which held the eastern part of the
+              island, and Britain, which invaded in September. Historians still debate whether his ideals or the need to keep
+              the colony moved him more. <Who id="belley">Jean-Baptiste Belley</Who>, who said he was born on the island of Gorée off West Africa and had
+              bought his own freedom, came to Paris with two other deputies from Saint-Domingue to defend Sonthonax's decree. On
+              4 February 1794, the day after they took their seats, the Convention abolished slavery in every colony.
             </>
           }
           ja={
             <>
-              1791年8月、奴隷たちが蜂起しました。キャロリン・フィックやローラン・デュボワのようなこの革命の歴史家は、それが彼ら自身の行動だったことを強調します。蜂起は農園で計画され、<Who id="boukman">ブクマン</Who>、<Who id="jean-francois">ジャン＝フランソワ</Who>、<Who id="biassou">ジョルジュ・ビアスー</Who>らに率いられ、のちには解放奴隷で最大の将軍となる<Who id="toussaint-louverture">トゥサン・ルーヴェルチュール</Who>に率いられました。フランスの委員<Who id="sonthonax">レジェ＝フェリシテ・ソントナ</Who>は1793年、共和国がスペインとイギリスに対抗するために彼らの軍を必要としていたときに、彼らを解放しました。彼を動かしたのが理想だったのか、植民地を守る必要だったのかは、今も歴史家のあいだで議論があります。1794年2月4日、西アフリカ沖のゴレ島の生まれだと語り、自分で自由を買い取った元奴隷の<Who id="belley">ジャン＝バティスト・ベレー</Who>がサン＝ドマングの議員として議席についた翌日、国民公会はすべての植民地で奴隷制を廃止しました。
+              1791年8月、奴隷たちが蜂起しました。キャロリン・フィックやローラン・デュボワのようなこの革命の歴史家は、それが彼ら自身の行動だったことを強調します。蜂起は農園で計画され、<Who id="boukman">ブクマン</Who>、<Who id="jean-francois">ジャン＝フランソワ</Who>、<Who id="biassou">ジョルジュ・ビアスー</Who>らに率いられ、のちには解放奴隷で最大の将軍となる<Who id="toussaint-louverture">トゥサン・ルーヴェルチュール</Who>に率いられました。蜂起が広がるなか、立法議会は1792年4月、自由有色人の男性に白人と同じ政治的権利をあたえ、それを実行させるために<Who id="sonthonax">レジェ＝フェリシテ・ソントナ</Who>らの委員をサン＝ドマングへ送りました。ソントナは1793年8月、共和国が、島の東側を治めるスペインと、9月に攻めこんでくるイギリスに対抗するために彼らの軍を必要としていたときに、北部の奴隷を解放しました。彼を動かしたのが理想だったのか、植民地を守る必要だったのかは、今も歴史家のあいだで議論があります。西アフリカ沖のゴレ島の生まれだと語り、自分で自由を買い取った元奴隷の<Who id="belley">ジャン＝バティスト・ベレー</Who>は、ソントナの宣言を守るため、ほかの2人の議員とともにサン＝ドマングからパリに来ました。1794年2月4日、彼らが議席についた翌日、国民公会はすべての植民地で奴隷制を廃止しました。
             </>
           }
         />
@@ -200,13 +213,15 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              In 1802 <Who id="napoleon">Bonaparte</Who> restored slavery in Guadeloupe and sent an army to Saint-Domingue. The people who had lived free for
-              nearly ten years beat it, and on 1 January 1804 <Who id="dessalines">Jean-Jacques Dessalines</Who> declared Haiti independent.
+              In 1802 <Who id="napoleon">Bonaparte</Who> sent an army to take back Saint-Domingue, and that summer he restored slavery in Guadeloupe. When
+              the news reached Saint-Domingue, the people who had lived free for nearly ten years turned on the French army,
+              which yellow fever was already killing. They beat it, and on 1 January 1804 <Who id="dessalines">Jean-Jacques Dessalines</Who> declared
+              Haiti independent.
             </>
           }
           ja={
             <>
-              1802年、<Who id="napoleon">ボナパルト</Who>はグアドループで奴隷制を復活させ、サン＝ドマングに軍を送ります。10年近く自由に生きてきた人々はその軍を打ち破り、1804年1月1日、<Who id="dessalines">ジャン＝ジャック・デサリーヌ</Who>がハイチの独立を宣言しました。
+              1802年、<Who id="napoleon">ボナパルト</Who>はサン＝ドマングを取りもどすために軍を送り、その夏にはグアドループで奴隷制を復活させます。その知らせがサン＝ドマングに届くと、10年近く自由に生きてきた人々は、すでに黄熱病で多くの兵を失っていたフランス軍に立ち向かいました。彼らはその軍を打ち破り、1804年1月1日、<Who id="dessalines">ジャン＝ジャック・デサリーヌ</Who>がハイチの独立を宣言しました。
             </>
           }
         />
@@ -230,14 +245,15 @@ export default function RightsLesson() {
           en={
             <>
               The grid below puts the groups side by side. Rights for religious minorities came early and mostly stayed.
-              Rights for people of color came late, through war and uprising, and in Guadeloupe and Martinique were taken back or never
-              arrived until 1848. Women's rights in the family grew a little in 1792 and shrank again under Napoleon, and no woman in
-              France voted until 1945.
+              Rights for people of color came late, through war and uprising. Guadeloupe lost them in 1802, and in Martinique,
+              which Britain held from 1794 to 1802, slavery lasted until 1848. Women's rights in the family grew a little in
+              1792, when a law let wives seek divorce on the same grounds as husbands, and shrank again under Napoleon. No woman
+              in France voted until 1945.
             </>
           }
           ja={
             <>
-              下の表は、集団をならべて示します。宗教的少数派の権利は早く認められ、おおむね続きました。有色人の権利は戦争と蜂起を通じておそく認められ、グアドループとマルティニークでは取り上げられたり、1848年まで届かなかったりしました。家族のなかの女性の権利は1792年に少し広がり、ナポレオンのもとでまた狭まりました。そしてフランスの女性は、1945年まで一人も投票できませんでした。
+              下の表は、集団をならべて示します。宗教的少数派の権利は早く認められ、おおむね続きました。有色人の権利は戦争と蜂起を通じておそく認められました。グアドループでは1802年に取り上げられ、1794年から1802年までイギリスが占領していたマルティニークでは、奴隷制が1848年まで続きました。家族のなかの女性の権利は、1792年に妻も夫と同じ理由で離婚を求められる法律ができて少し広がり、ナポレオンのもとでまた狭まりました。そしてフランスの女性は、1945年まで一人も投票できませんでした。
             </>
           }
         />
@@ -260,6 +276,24 @@ export default function RightsLesson() {
           }
         />
       </Callout>
+      <p>
+        <T
+          en={
+            <>
+              Here the course ends. In 1789 France had a king, and its people were divided into three estates with different
+              privileges. By 1804 it had an emperor and one Civil Code for the whole country, which kept much of the equality
+              before the law won in 1789 but made wives obey their husbands. Its richest colony had become Haiti, freed by
+              the people once enslaved there. The Revolution's words outlived the governments that wrote them. In 1848 the decree that ended slavery in the French
+              colonies for good called slavery a flagrant violation of the republican motto, Liberty, Equality, Fraternity.
+            </>
+          }
+          ja={
+            <>
+              このコースはここで終わります。1789年のフランスには国王がいて、人々はそれぞれ特権のちがう3つの身分に分かれていました。1804年のフランスには皇帝と、国じゅうで同じ1つの民法典がありました。民法典は1789年に勝ち取られた法の前の平等の多くを残しましたが、妻には夫に従うことを求めました。いちばん豊かな植民地は、かつて奴隷にされていた人々の手でハイチになりました。革命の言葉は、それを書いた政府がたおれたあとも生きのこりました。1848年、フランスの植民地で奴隷制を最終的に廃止した法令は、奴隷制を共和国の標語「自由・平等・友愛」へのあからさまな違反だとよびました。
+            </>
+          }
+        />
+      </p>
     </MotionConfig>
   );
 }

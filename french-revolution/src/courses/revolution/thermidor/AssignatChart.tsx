@@ -122,7 +122,10 @@ export function AssignatChart() {
   return (
     <Stage
       title={{ en: "What a 100-livre note was worth in coin", ja: "100リーヴル紙幣は硬貨でいくらになったか" }}
-      hint={{ en: "Drag across the chart, use the arrow keys, or press play.", ja: "グラフの上をドラッグするか、矢印キーか再生ボタンを使ってみましょう。" }}
+      hint={{
+        en: "Drag across the chart, use the arrow keys, or press play. The line is what 100 livres of paper bought in coin, and the bars are how much paper was in circulation. Notice where the line rose in late 1793, and how fast it fell after the Maximum ended in December 1794.",
+        ja: "グラフの上をドラッグするか、矢印キーか再生ボタンを使ってみましょう。線は100リーヴルの紙幣が硬貨でいくらになったか、棒は出回っている紙幣の量です。1793年の終わりに線が上がったところと、1794年12月に最高価格令がなくなってから線がどれほど速く下がったかに注目してください。",
+      }}
     >
       <div className="th-chart" ref={box}>
         <svg

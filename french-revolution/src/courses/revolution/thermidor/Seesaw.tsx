@@ -143,7 +143,10 @@ export function Seesaw() {
   return (
     <Stage
       title={{ en: "The see-saw: five years of balancing", ja: "シーソー：5年間のつり合い" }}
-      hint={{ en: "Click each crisis in turn and watch which way the plank tips and what the government does.", ja: "危機を1つずつクリックして、板がどちらにかたむき、政府が何をしたかを見てみましょう。" }}
+      hint={{
+        en: "The Directory sat in the middle, between the Jacobin left and the royalist right. Click each crisis in turn and watch which way the plank tips and what the government does.",
+        ja: "総裁政府は、左のジャコバン派と右の王党派のあいだのまん中にいました。危機を1つずつクリックして、板がどちらにかたむき、政府が何をしたかを見てみましょう。",
+      }}
     >
       <div className="th-seesaw">
         <div className="th-camps" aria-hidden>

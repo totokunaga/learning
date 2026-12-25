@@ -7,8 +7,8 @@ export const photos = [
     file: "File:FRA-A82-République Française-10000 Francs (1795).jpg",
     alt: { en: "A printed assignat for 10,000 francs", ja: "1万フランのアシニャ紙幣" },
     caption: {
-      en: "An assignat for 10,000 francs, created on 18 Nivôse Year III, 7 January 1795. The corners warn that the law punishes forgers with death and that the nation rewards whoever reports them. As the paper lost value, the state printed larger and larger sums on each note.",
-      ja: "共和暦3年ニヴォーズ18日、1795年1月7日に作られた1万フランのアシニャ。四すみには「法は偽造者を死刑に処す」「国は密告者に報いる」と書かれています。紙幣の値打ちが下がるにつれて、国は1枚の紙幣にどんどん大きな額を刷るようになりました。",
+      en: "An assignat for 10,000 francs, created on 18 Nivôse Year III, 7 January 1795. The corners warn that the law punishes forgers with death and that the nation rewards whoever reports them. As the paper lost value, the state printed larger and larger sums on each note. Francs and livres were almost the same amount of money, and a law of 1795 replaced the livre with the franc.",
+      ja: "共和暦3年ニヴォーズ18日、1795年1月7日に作られた1万フランのアシニャ。四すみには「法は偽造者を死刑に処す」「国は密告者に報いる」と書かれています。紙幣の値打ちが下がるにつれて、国は1枚の紙幣にどんどん大きな額を刷るようになりました。フランとリーヴルはほぼ同じ額のお金で、1795年の法律でリーヴルはフランに置きかえられました。",
     },
   },
   {
@@ -34,8 +34,8 @@ export const photos = [
     file: "File:Rosetta Stone.JPG",
     alt: { en: "A dark stone slab carved with three bands of writing", ja: "3段の文字が刻まれた黒っぽい石板" },
     caption: {
-      en: "The Rosetta Stone, found by French soldiers near Rosetta in mid-July 1799. The same decree of 196 BCE appears in hieroglyphs, in Demotic script, and in Greek. British Museum, London.",
-      ja: "1799年7月なかばにロゼッタの近くでフランス兵が見つけたロゼッタ・ストーン。紀元前196年の同じ布告が、象形文字、民衆文字（デモティック）、ギリシア文字で刻まれています。ロンドン、大英博物館。",
+      en: "The Rosetta Stone, found by French soldiers near Rosetta in mid-July 1799. The same decree of 196 BCE appears in hieroglyphs, in Demotic script, and in Greek. Its Greek text helped Jean-François Champollion work out how to read hieroglyphs in 1822. Britain took the stone when the French army in Egypt surrendered in 1801. British Museum, London.",
+      ja: "1799年7月なかばにロゼッタの近くでフランス兵が見つけたロゼッタ・ストーン。紀元前196年の同じ布告が、象形文字、民衆文字（デモティック）、ギリシア文字で刻まれています。ギリシア文字の文を手がかりの1つにして、1822年、ジャン＝フランソワ・シャンポリオンが象形文字の読み方を解き明かしました。1801年にエジプトのフランス軍が降伏したとき、イギリスがこの石を手に入れました。ロンドン、大英博物館。",
     },
   },
   {
