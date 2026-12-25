@@ -1,0 +1,67 @@
+/* Status fills, shared by the bars, the chips, and the legend. "none" is hatched so that it
+   reads without color. */
+.ri-none { background: repeating-linear-gradient(135deg, var(--bad) 0 3px, color-mix(in srgb, var(--bad) 30%, var(--panel)) 3px 6px); }
+.ri-limited { background: var(--warn); }
+.ri-equal { background: var(--good); }
+.ri-independent { background: var(--accent-2); }
+
+/* Who had which rights */
+.ri-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 12px; }
+.ri-nav, .ri-zoom { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ri-nav .btn { min-width: 42px; }
+.ri-count { margin-left: 4px; color: var(--muted); font-size: .82rem; font-variant-numeric: tabular-nums; }
+
+.ri-grid { position: relative; display: grid; gap: 10px; padding: 4px 0 0; cursor: ew-resize; touch-action: pan-y; outline: none; user-select: none; -webkit-user-select: none; }
+.ri-grid:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 6px; border-radius: 6px; }
+.ri-group { display: grid; gap: 6px; }
+.ri-group-name { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+:lang(ja) .ri-group-name { letter-spacing: .02em; }
+.ri-lane { display: grid; gap: 3px; }
+.ri-lane-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; font-size: .86rem; }
+.ri-lane-name { min-width: 0; transition: color .3s; }
+.ri-lane.changed .ri-lane-name { color: var(--accent); font-weight: 700; }
+.ri-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 1px 9px 1px 6px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: .76rem; font-weight: 700; white-space: nowrap; }
+.ri-chip .ri-swatch { width: 14px; height: 10px; }
+.ri-lane.changed .ri-chip { box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px var(--accent); }
+
+.ri-bar { position: relative; height: 14px; border-radius: 4px; overflow: hidden; background: var(--panel-2); }
+.ri-seg { position: absolute; top: 0; bottom: 0; box-shadow: inset -2px 0 0 var(--panel); }
+.ri-veil { position: absolute; top: 0; bottom: 0; right: 0; background: color-mix(in srgb, var(--panel) 72%, transparent); pointer-events: none; }
+.ri-cursor { position: absolute; top: -2px; bottom: -2px; width: 3px; margin-left: -1.5px; background: var(--text); border-radius: 2px; pointer-events: none; }
+
+.ri-axis { position: relative; height: 26px; margin-top: 2px; border-top: 1px solid var(--line); }
+.ri-tick { position: absolute; top: 0; width: 1px; height: 6px; background: var(--muted); }
+.ri-tick.now { width: 3px; height: 9px; margin-left: -1px; background: var(--accent); }
+.ri-year { position: absolute; top: 9px; transform: translateX(-50%); font-size: .72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ri-year.end { transform: translateX(-100%); }
+
+.ri-law { margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); min-height: 170px; }
+.ri-law-date { display: flex; flex-wrap: wrap; gap: 2px 12px; font-weight: 700; color: var(--accent); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.ri-law-rep { font-weight: 500; color: var(--muted); }
+.ri-law h4 { margin: 4px 0 4px; font-size: 1.02rem; }
+:lang(ja) .ri-law h4 { word-break: auto-phrase; }
+.ri-law p { margin: 0; font-size: .93rem; }
+.ri-law-rows { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: .78rem; }
+.ri-law-label { color: var(--muted); }
+.ri-law-row { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--text); }
+
+.ri-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 12px 0 0; padding: 0; list-style: none; font-size: .8rem; }
+.ri-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.ri-swatch { flex: none; width: 22px; height: 12px; border-radius: 3px; }
+.ri-note { margin: 10px 0 0; color: var(--muted); font-size: .8rem; }
+
+/* Two declarations */
+.ri-articles, .ri-modes, .ri-mode-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.ri-modes { justify-content: space-between; margin: 8px 0 12px; }
+.ri-decl { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); min-height: 150px; }
+.ri-decl-head { font-size: .75rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.ri-text { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 1.04rem; line-height: 1.6; overflow-wrap: anywhere; }
+.ri-text.marking .ri-removed { color: var(--bad); text-decoration: line-through; text-decoration-thickness: 2px; }
+.ri-text.marking .ri-added { background: color-mix(in srgb, var(--good) 28%, transparent); border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ri-text.final .ri-added { text-decoration: underline 2px color-mix(in srgb, var(--good) 70%, transparent); text-underline-offset: 3px; }
+.ri-trans { display: grid; gap: 6px; margin-top: 10px; font-size: .9rem; }
+.ri-trans p { margin: 0; }
+.ri-trans-year { display: inline-block; min-width: 3.2em; margin-right: 6px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+.ri-notice { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); display: grid; gap: 6px; font-size: .9rem; }
+.ri-notice p { margin: 0; color: var(--muted); }
+.ri-kept strong { font-size: 1.15rem; color: var(--accent); font-variant-numeric: tabular-nums; }

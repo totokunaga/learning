@@ -1,1 +1,112 @@
-[]
+[
+  {
+    "id": "assignat-10000",
+    "src": "photos/assignat-10000.jpg",
+    "width": 960,
+    "height": 631,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "National Museum of American History",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FRA-A82-R%C3%A9publique_Fran%C3%A7aise-10000_Francs_(1795).jpg"
+  },
+  {
+    "id": "mandat-500",
+    "src": "photos/mandat-500.jpg",
+    "width": 960,
+    "height": 415,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Trésorerie nationale, autorité émettrice",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Promesse_de_mandat_territorial_de_500_francs,_n%C2%B0974,_28_vent%C3%B4se_an_4,_GB164.jpg"
+  },
+  {
+    "id": "arcole",
+    "src": "photos/arcole.jpg",
+    "width": 960,
+    "height": 1363,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Antoine-Jean Gros",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:1801_Antoine-Jean_Gros_-_Bonaparte_on_the_Bridge_at_Arcole.jpg"
+  },
+  {
+    "id": "rosetta-stone",
+    "src": "photos/rosetta-stone.jpg",
+    "width": 960,
+    "height": 1123,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Hans Hillewaert",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rosetta_Stone.JPG"
+  },
+  {
+    "id": "brumaire-bouchot",
+    "src": "photos/brumaire-bouchot.jpg",
+    "width": 960,
+    "height": 1023,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "François Bouchot",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bouchot_-_Le_general_Bonaparte_au_Conseil_des_Cinq-Cents.jpg"
+  },
+  {
+    "id": "concordat-wicar",
+    "src": "photos/concordat-wicar.jpg",
+    "width": 960,
+    "height": 1160,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Baptiste Wicar",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Signature_du_Concordat.jpg"
+  },
+  {
+    "id": "code-civil-1804",
+    "src": "photos/code-civil-1804.png",
+    "width": 636,
+    "height": 762,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Imprimerie nationale",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Code_Civil_1804.png"
+  },
+  {
+    "id": "coronation",
+    "src": "photos/coronation.jpg",
+    "width": 960,
+    "height": 604,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jacques-Louis David / Georges Rouget",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Coronation_of_Napoleon_(1805-1807).jpg"
+  },
+  {
+    "id": "women-club",
+    "src": "photos/women-club.jpg",
+    "width": 960,
+    "height": 872,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Baptiste Lesueur (1749-1826) / Pierre-Etienne Lesueur († 1802)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lesueur_-_Club_Patriotique_de_Femmes.jpg"
+  },
+  {
+    "id": "abolition-decree",
+    "src": "photos/abolition-decree.jpg",
+    "width": 960,
+    "height": 1445,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "République française, Convention nationale, 16 pluviose, an II",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:D%C3%A9cret_d%27abolition_de_l%E2%80%99esclavage_par_la_Convention-_Archives_nationales-BB-34-1-58.jpg"
+  },
+  {
+    "id": "haiti-independence",
+    "src": "photos/haiti-independence.jpg",
+    "width": 960,
+    "height": 1201,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Deklarasyon_Endepandans_Ayiti.jpg"
+  }
+]
