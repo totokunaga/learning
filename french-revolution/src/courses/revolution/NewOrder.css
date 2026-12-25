@@ -1,0 +1,144 @@
+/* From provinces to departments */
+.neword-phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+.neword-phase { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; text-align: left; font-size: .9rem; line-height: 1.3; transition: border-color .2s, background .2s; }
+.neword-phase:hover { border-color: var(--accent); }
+.neword-phase.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.neword-phase-when { font-size: .72rem; font-variant-numeric: tabular-nums; opacity: .8; }
+.neword-phase:focus-visible, .neword-colorby button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+.neword-remap-wrap { container-type: inline-size; }
+.neword-remap { display: grid; gap: 14px; }
+@container (min-width: 700px) {
+  .neword-remap { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+}
+.neword-remap-map, .neword-remap-panel { min-width: 0; }
+.neword-remap-panel { display: grid; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); }
+.neword-count { font-size: 1.5rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.neword-phase-text { margin: 0; font-size: .93rem; line-height: 1.55; }
+:lang(ja) .neword-phase-text { line-height: 1.8; }
+
+.neword-colorby { display: flex; flex-wrap: wrap; gap: 6px; }
+.neword-colorby button { padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-size: .85rem; }
+.neword-colorby button.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); font-weight: 700; }
+
+.neword-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .88rem; }
+.neword-legend li { display: flex; align-items: center; gap: 8px; }
+.neword-legend i { flex: none; width: 14px; height: 14px; border-radius: 3px; }
+.neword-legend b { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+.neword-picker { display: grid; gap: 4px; font-size: .78rem; color: var(--muted); }
+.neword-picker select { width: 100%; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-size: .9rem; }
+
+.neword-card { border-top: 1px solid var(--line); padding-top: 10px; font-size: .9rem; }
+.neword-card h4 { margin: 0 0 4px; font-size: 1.05rem; }
+.neword-card p { margin: 0 0 4px; }
+.neword-card ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.neword-card li { display: inline-flex; align-items: center; gap: 6px; }
+.neword-card dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+.neword-card dt { color: var(--muted); }
+.neword-card dd { margin: 0; font-weight: 600; }
+.neword-chip { flex: none; width: 12px; height: 12px; border-radius: 3px; background: color-mix(in srgb, hsl(var(--h) 62% var(--l)) 70%, var(--geo-land, var(--panel))); }
+
+.neword-fill { fill: color-mix(in srgb, hsl(var(--h) 62% var(--l)) 52%, var(--geo-land)); stroke: none; cursor: pointer; transition: fill .9s ease; }
+.neword-shapes.grid .neword-fill { fill: color-mix(in srgb, hsl(var(--h) 62% var(--l)) 22%, var(--geo-land)); }
+.neword-fill:hover { filter: brightness(1.12); }
+.neword-edges path, .neword-provinces path, .neword-grid, .neword-selected path { fill: none; stroke: currentColor; stroke-linejoin: round; pointer-events: none; }
+.neword-edges { opacity: .55; }
+.neword-grid { stroke-linecap: square; }
+
+/* The flight to Varennes */
+.neword-clockbar { display: grid; grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "play time scrub" ". . ticks"; align-items: center; gap: 4px 14px; margin-bottom: 12px; }
+.neword-play { grid-area: play; min-width: 7.5em; }
+.neword-time { grid-area: time; display: flex; flex-direction: column; line-height: 1.2; min-width: 7.5em; }
+.neword-time strong { font-size: 1.25rem; font-variant-numeric: tabular-nums; color: var(--accent); }
+.neword-time span { font-size: .75rem; color: var(--muted); }
+.neword-scrub { grid-area: scrub; width: 100%; min-width: 0; accent-color: var(--accent); }
+.neword-ticks { grid-area: ticks; position: relative; height: 12px; margin-inline: 8px; }
+.neword-ticks button { position: absolute; top: 0; width: 9px; height: 9px; margin-left: -4.5px; padding: 0; border-radius: 50%; border: 1.5px solid var(--muted); background: var(--panel); cursor: pointer; transition: background .2s, border-color .2s; }
+.neword-ticks button.on { background: var(--accent); border-color: var(--accent); }
+@media (max-width: 560px) {
+  .neword-clockbar { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "play time" "scrub scrub" "ticks ticks"; }
+}
+
+.neword-flight-wrap { container-type: inline-size; }
+.neword-flight { display: grid; gap: 12px; grid-template-areas: "road" "side" "inset"; }
+@container (min-width: 700px) {
+  .neword-flight { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "road road" "inset side"; align-items: start; }
+}
+.neword-road { grid-area: road; }
+.neword-flight-side { grid-area: side; display: grid; gap: 10px; min-width: 0; }
+.neword-inset { grid-area: inset; min-width: 0; }
+.neword-crop { min-width: 0; }
+.neword-moment { margin: 0; min-height: 7.5em; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); font-size: .93rem; line-height: 1.55; }
+:lang(ja) .neword-moment { line-height: 1.8; }
+.neword-inset { display: grid; gap: 4px; align-content: start; }
+.neword-inset-title { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.neword-facts { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: .86rem; }
+.neword-facts dt { color: var(--muted); }
+.neword-facts dd { margin: 0; font-weight: 700; }
+.neword-escort.waiting { color: var(--good); }
+.neword-escort.gone { color: var(--bad); }
+.neword-credit { margin: 10px 0 0; font-size: .78rem; line-height: 1.45; color: var(--muted); }
+
+.neword-zoombox { fill: none; stroke: var(--muted); }
+.neword-plan { fill: none; stroke: color-mix(in srgb, var(--muted) 70%, transparent); stroke-linejoin: round; }
+.neword-trail { fill: none; stroke: var(--accent); stroke-linejoin: round; stroke-linecap: round; }
+.neword-drouet-trail { fill: none; stroke: var(--bad); stroke-linecap: round; }
+.neword-stop { fill: var(--geo-land); stroke: var(--muted); }
+.neword-stop.done { fill: var(--accent); stroke: var(--geo-halo); }
+.neword-goal { fill: var(--warn); stroke: var(--warn); stroke-linejoin: round; }
+.neword-place { fill: var(--muted); stroke: var(--geo-halo); paint-order: stroke; stroke-linejoin: round; font-weight: 600; pointer-events: none; }
+.neword-place.done { fill: var(--text); }
+.neword-berline circle { fill: var(--accent); stroke: var(--geo-halo); }
+.neword-berline .neword-berline-ring { fill: none; stroke: var(--accent); }
+.neword-berline.stopped circle { fill: var(--bad); }
+.neword-cross { stroke: var(--geo-halo); stroke-linecap: round; }
+.neword-rider circle { fill: var(--bad); stroke: var(--geo-halo); }
+.neword-escort-mark circle { fill: color-mix(in srgb, var(--good) 25%, transparent); stroke: var(--good); }
+.neword-escort-mark path { fill: var(--good); stroke: var(--good); stroke-linejoin: round; }
+.neword-escort-mark.gone circle { fill: none; stroke: var(--muted); }
+
+/* Who could vote in 1791 */
+.neword-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+.neword-steps button { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; text-align: left; font-size: .88rem; line-height: 1.3; transition: border-color .2s, background .2s; }
+.neword-steps button:hover { border-color: var(--accent); }
+.neword-steps button.active { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.neword-steps button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.neword-step-n { flex: none; display: inline-grid; place-items: center; width: 1.5em; height: 1.5em; border-radius: 50%; border: 1.5px solid currentColor; font-size: .78rem; font-weight: 700; }
+@media (max-width: 560px) {
+  .neword-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.neword-sieve-wrap { container-type: inline-size; }
+.neword-sieve { display: grid; gap: 14px; }
+@container (min-width: 680px) {
+  .neword-sieve { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+}
+.neword-dots { position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; max-width: 420px; width: 100%; margin-inline: auto; }
+.neword-dot { display: block; aspect-ratio: 1; border-radius: 50%; }
+.neword-dot.active { background: var(--good); }
+.neword-dot.passive { background: var(--warn); }
+.neword-dot.excluded { background: var(--muted); }
+.neword-sieve-key .neword-dot { flex: none; width: 12px; height: 12px; }
+
+.neword-zoom { position: absolute; inset: 6% 8%; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 14px; border-radius: 14px; border: 2px solid var(--good); background: color-mix(in srgb, var(--panel) 94%, transparent); }
+.neword-zoom-title, .neword-zoom-note { font-size: .85rem; font-weight: 700; text-align: center; }
+.neword-zoom-note { color: var(--accent-2); }
+.neword-zoom-grid { display: grid; grid-template-columns: repeat(10, 12px); gap: 4px; }
+.neword-mini { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--good) 55%, var(--panel)); }
+.neword-mini.elector { background: var(--accent-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-2) 35%, transparent); }
+@container (max-width: 460px) {
+  .neword-zoom { inset: 2% 3%; padding: 8px; gap: 5px; }
+  .neword-zoom-title, .neword-zoom-note { font-size: .78rem; }
+  .neword-zoom-grid { grid-template-columns: repeat(10, 9px); gap: 3px; }
+  .neword-mini { width: 9px; height: 9px; }
+}
+
+.neword-sieve-panel { display: grid; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); min-width: 0; }
+.neword-left { font-size: 1.4rem; font-weight: 800; color: var(--accent); line-height: 1.25; }
+.neword-share { font-size: .85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.neword-rule { margin: 8px 0 0; font-size: .93rem; line-height: 1.55; }
+:lang(ja) .neword-rule { line-height: 1.8; }
+.neword-sieve-key { list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--line); display: grid; gap: 4px; font-size: .85rem; }
+.neword-sieve-key li { display: flex; align-items: center; gap: 8px; }
+.neword-per { color: var(--muted); }

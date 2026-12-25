@@ -1,1 +1,152 @@
-[]
+[
+  {
+    "id": "three-orders",
+    "src": "photos/three-orders.jpg",
+    "width": 960,
+    "height": 1340,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Anonyme, graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:R%C3%A9volution_fran%C3%A7aise._Ancien_R%C3%A9gime._Caricature_sur_les_Trois-Ordres_Le_Tiers-Etat_portant_sur_son_dos_le_Clerg%C3%A9_et_la,_G.23830.jpg"
+  },
+  {
+    "id": "deliver-us",
+    "src": "photos/deliver-us.jpg",
+    "width": 960,
+    "height": 1274,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Anonyme, graveur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Des_Barri%C3%A8res_.._-_Des_Capitaineries_et_Gardes_de_Chasses_.._-_De_la_Milice_.._-_Des_Suppots_de_la_Chicane_D%C3%A9livrez_nous,_G.23034.jpg"
+  },
+  {
+    "id": "gabelle-map",
+    "src": "photos/gabelle-map.jpg",
+    "width": 960,
+    "height": 1267,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Anonymous",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carte_des_gabelles,_1788.jpg"
+  },
+  {
+    "id": "versailles-martin",
+    "src": "photos/versailles-martin.jpg",
+    "width": 960,
+    "height": 895,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Pierre-Denis Martin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Versailles_Pierre-Denis_Martin.jpg"
+  },
+  {
+    "id": "notables-1787",
+    "src": "photos/notables-1787.jpg",
+    "width": 960,
+    "height": 692,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Jean-Michel Moreau",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assembl%C3%A9e_des_Notables,_Versailles,_1787_MET_DP811940.jpg"
+  },
+  {
+    "id": "tiles-debelle",
+    "src": "photos/tiles-debelle.jpg",
+    "width": 960,
+    "height": 734,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Alexandre Debelle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Journ%C3%A9e_des_Tuiles_(Alexandre_Debelle),_Mus%C3%A9e_de_la_R%C3%A9volution_fran%C3%A7aise_-_Vizille.jpg"
+  },
+  {
+    "id": "estates-general-couder",
+    "src": "photos/estates-general-couder.jpg",
+    "width": 960,
+    "height": 532,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Auguste Couder",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Couder_Stati_generali.jpg"
+  },
+  {
+    "id": "tennis-court-david",
+    "src": "photos/tennis-court-david.jpg",
+    "width": 960,
+    "height": 634,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jacques-Louis David",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Serment_du_Jeu_de_Paume_-_Jacques-Louis_David.jpg"
+  },
+  {
+    "id": "bastille-houel",
+    "src": "photos/bastille-houel.jpg",
+    "width": 960,
+    "height": 730,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Pierre Houël",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Prise_de_la_Bastille.jpg"
+  },
+  {
+    "id": "declaration-lebarbier",
+    "src": "photos/declaration-lebarbier.jpg",
+    "width": 960,
+    "height": 1217,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Jean-Jacques-François Le Barbier",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jean-Jacques_Le_Barbier_-_D%C3%A9claration_des_droits_de_l%27homme_et_du_citoyen_-_P708_-_Mus%C3%A9e_Carnavalet.jpg"
+  },
+  {
+    "id": "march-prieur",
+    "src": "photos/march-prieur.jpg",
+    "width": 960,
+    "height": 676,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Berthault, Pierre-Gabriel (1737-1831). Graveur Duplessi-Bertaux, Jean (1750?-1819). Graveur Prieur, Jean-Louis (1759-1795). Dessinateur du modèle",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Les_Dames_de_la_Halle_partant_pour_aller_chercher_le_roi_%C3%A0_Versailles_-_le_5_octobre_1789_-_estampe_-_Prieur_inv._%26_del._;_Berthault_sculp._;_(eau-forte_par_Duplessi-Bertaux)_-_btv1b6944179x.jpg"
+  },
+  {
+    "id": "federation-thevenin",
+    "src": "photos/federation-thevenin.jpg",
+    "width": 960,
+    "height": 649,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Charles Thévenin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Charles_Th%C3%A9venin_-_La_f%C3%AAte_de_la_F%C3%A9d%C3%A9ration,_le_14_juillet_1790,_au_Champ-de-Mars,_actuel_7%C3%A8me_arrondissement_-_La_F%C3%AAte_de_la_F%C3%A9d%C3%A9ration,_le_14_juillet_1790,_au_Champ-de-Mars_-_Mus%C3%A9e_Carnavalet_-_2.jpg"
+  },
+  {
+    "id": "departments-1790",
+    "src": "photos/departments-1790.jpg",
+    "width": 960,
+    "height": 761,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Dépôt de l'atlas national, Paris",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Carte_de_la_France_divis%C3%A9e_en_ses_83_D%C3%A9partemens_-_1790_-_btv1b8493178s.jpg"
+  },
+  {
+    "id": "assignat-1791",
+    "src": "photos/assignat-1791.jpg",
+    "width": 960,
+    "height": 629,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Caisse de l'Extraordinaire, autorité émettrice",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assignat_de_10_livres,_s%C3%A9rie_1490me,_1791,_GB300.jpg"
+  },
+  {
+    "id": "varennes-lesueur",
+    "src": "photos/varennes-lesueur.jpg",
+    "width": 960,
+    "height": 684,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Lesueur, Jean-Baptiste (Paris, en 1749 - Plailly, en 1826), dessinateur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arrestation_de_Louis_XVI_%C3%A0_Varennes,_21-22_juin_1791._D.9095.jpg"
+  }
+]

@@ -14,10 +14,12 @@ import { projection, type LonLat, type XY } from "../src/geo/project";
 import { centroid, clipLine, encodePath, ringArea, simplifyLine, simplifyRing, type Rect, type Ring } from "../src/geo/shape";
 import { VIEWS, type View } from "../src/geo/views";
 import type { Department, ViewData } from "../src/geo/data";
+import { DEPARTMENTS_1790, PROVINCES, type Department1790Id, type France1790, type ProvinceId } from "../src/courses/revolution/newOrder/france1790";
 
 const ROOT = new URL("../", import.meta.url).pathname;
 const CACHE = join(ROOT, "node_modules/.cache/geo");
 const OUT = join(ROOT, "src/geo/generated");
+const OUT_1790 = join(ROOT, "src/courses/revolution/newOrder/generated/france1790.json");
 const NATURAL_EARTH = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson";
 const OVERPASS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
 const AGENT = { "User-Agent": "learning-course-geo/1.0" };
@@ -196,17 +198,24 @@ async function sources() {
     ["seine", `(relation["natural"="water"]["water"="river"](48.74,2.0,48.93,2.5);way["natural"="water"]["water"="river"](48.74,2.0,48.93,2.5););out geom;`],
     ["ile-aux-cygnes", `way["place"="islet"]["name"="Île aux Cygnes"](48.84,2.27,48.86,2.30);out geom;`],
     ["metro-2-6", `relation["type"="route"]["route"="subway"]["ref"~"^(2|6)$"](48.80,2.20,48.91,2.47);out geom;`],
+    // Tarn-et-Garonne was made in 1808, so the 1790 map splits it between Lot and Haute-Garonne.
+    ["arrondissements-82", `${ADMIN}["admin_level"="7"]["ref:INSEE"~"^(821|822)$"];out geom;`],
   ] as const;
   const osmData: OsmElement[][] = [];
   for (const [name, query] of queries) osmData.push(await osm(name, query));
-  const [arrondissements, communes, water, cygnes, metroLines] = osmData as [OsmElement[], OsmElement[], OsmElement[], OsmElement[], OsmElement[]];
+  const [arrondissementsNiceApt, communes, water, cygnes, metroLines, arrondissements82] = osmData as [OsmElement[], OsmElement[], OsmElement[], OsmElement[], OsmElement[], OsmElement[]];
+  const arrondissements = [...arrondissementsNiceApt, ...arrondissements82];
 
   const commune = (name: string) => {
     const e = communes.find((c) => c.tags?.name === name);
     if (!e) throw new Error(`OpenStreetMap has no commune named ${name}`);
     return areaOf(e);
   };
-  const arrondissement = (ref: string) => areaOf(arrondissements.find((a) => a.tags?.["ref:INSEE"] === ref)!);
+  const arrondissement = (ref: string) => {
+    const e = arrondissements.find((a) => a.tags?.["ref:INSEE"] === ref);
+    if (!e) throw new Error(`OpenStreetMap has no arrondissement ${ref}`);
+    return areaOf(e);
+  };
 
   // France in 1789: today's mainland and Corsica, minus what the king did not rule.
   const savoy = union(dept("73"), dept("74"));
@@ -247,6 +256,8 @@ async function sources() {
     excluded,
     seine,
     wall,
+    dept,
+    arrondissement,
   };
 }
 
@@ -260,17 +271,16 @@ const boundsOf = (m: MultiPolygon) => {
   return { w, s, e, n };
 };
 
-function build(view: View, src: Sources): ViewData {
-  const { width, height, project } = projection(view);
+/** Paths for one view: `area` unions shapes cut to the view, and `overlaps` says whether a shape reaches into it. */
+function painter(view: View) {
+  const { project } = projection(view);
   const padLon = (view.east - view.west) * 0.02, padLat = (view.north - view.south) * 0.02;
   const box = { w: view.west - padLon, e: view.east + padLon, s: view.south - padLat, n: view.north + padLat };
   const boxPolygon: Polygon = [[[box.w, box.s], [box.e, box.s], [box.e, box.n], [box.w, box.n], [box.w, box.s]]];
-  const rect: Rect = { x0: -width * 0.02, y0: -height * 0.02, x1: width * 1.02, y1: height * 1.02 };
   const overlaps = (m: MultiPolygon) => {
     const b = boundsOf(m);
     return b.e > box.w && b.w < box.e && b.n > box.s && b.s < box.n;
   };
-
   const area = (parts: MultiPolygon[]): string => {
     const inside = parts.filter((p) => p.length && overlaps(p)).map((p) => intersection(p, boxPolygon));
     const merged = unionAll(inside);
@@ -282,16 +292,25 @@ function build(view: View, src: Sources): ViewData {
       }
     return encodePath(out, true);
   };
+  return { area, overlaps };
+}
+
+const round = (v: number, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
+
+/** The center of a shape's largest piece, for a label. */
+const lonLatOf = (m: MultiPolygon): LonLat => {
+  const biggest = [...m].sort((a, b) => ringArea(b[0]!) - ringArea(a[0]!))[0]![0]!;
+  const [lon, lat] = centroid(biggest);
+  return [round(lon, 3), round(lat, 3)];
+};
+
+function build(view: View, src: Sources): ViewData {
+  const { width, height, project } = projection(view);
+  const rect: Rect = { x0: -width * 0.02, y0: -height * 0.02, x1: width * 1.02, y1: height * 1.02 };
+  const { area, overlaps } = painter(view);
 
   const lines = (ls: readonly Line[]): XY[][] =>
     ls.flatMap((l) => clipLine(l.map((p) => project(p)), rect)).map((l) => simplifyLine(l, TOLERANCE));
-
-  const round = (v: number, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
-  const lonLatOf = (m: MultiPolygon): LonLat => {
-    const biggest = [...m].sort((a, b) => ringArea(b[0]!) - ringArea(a[0]!))[0]![0]!;
-    const [lon, lat] = centroid(biggest);
-    return [round(lon, 3), round(lat, 3)];
-  };
 
   if (view.kind === "city") {
     return {
@@ -335,6 +354,28 @@ function build(view: View, src: Sources): ViewData {
     water: "",
     wall: "",
   };
+}
+
+/**
+ * The 83 departments of 1790 and the provinces they were carved from, on the FRANCE view. Each
+ * department is the union of its modern parts, less the lands the king did not rule.
+ */
+function build1790(src: Sources): France1790 {
+  const { area } = painter(VIEWS.france);
+  const notFrench = unionAll(Object.values(src.excluded));
+  const partOf = (part: string): MultiPolygon => {
+    const [code, arr] = part.split(":") as [string, string | undefined];
+    return arr ? intersection(src.dept(code), src.arrondissement(arr)) : src.dept(code);
+  };
+  const shapes = new Map<Department1790Id, MultiPolygon>();
+  for (const [id, dep] of Object.entries(DEPARTMENTS_1790) as [Department1790Id, (typeof DEPARTMENTS_1790)[Department1790Id]][])
+    shapes.set(id, dropSlivers(difference(unionAll(dep.parts.map(partOf)), notFrench)));
+  const departments = [...shapes].map(([id, m]) => ({ id, d: area([m]), at: lonLatOf(m) }));
+  const provinces = (Object.keys(PROVINCES) as ProvinceId[]).map((id) => {
+    const m = unionAll([...shapes].filter(([d]) => DEPARTMENTS_1790[d].province === id).map(([, m]) => m));
+    return { id, d: area([m]), at: lonLatOf(m) };
+  });
+  return { provinces, departments };
 }
 
 /** Where to write a river's name: halfway along its longest piece, turned to follow it and never upside down. */
@@ -421,4 +462,8 @@ if (process.argv[2] === "places") {
     console.log(`${view.id.padEnd(18)} ${(json.length / 1024).toFixed(0).padStart(4)} KB`);
   }
   console.log(`${"total".padEnd(18)} ${(total / 1024).toFixed(0).padStart(4)} KB`);
+  const json1790 = JSON.stringify(build1790(src));
+  mkdirSync(join(OUT_1790, ".."), { recursive: true });
+  writeFileSync(OUT_1790, `${json1790}\n`);
+  console.log(`${"france 1790".padEnd(18)} ${(json1790.length / 1024).toFixed(0).padStart(4)} KB`);
 }

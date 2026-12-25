@@ -1,0 +1,94 @@
+/* Shared controls */
+.oldr-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.oldr-seg button { padding: 6px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: .88rem; }
+.oldr-seg button.active { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.oldr-seg button:focus-visible, .oldr-born .btn:focus-visible, .oldr-harvest-controls .btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.oldr-note { margin: 8px 0 12px; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.oldr-clergy { --oldr-c: var(--accent-2); }
+.oldr-nobility { --oldr-c: var(--warn); }
+.oldr-third { --oldr-c: var(--accent); }
+
+/* Count the kingdom */
+.oldr-estates-wrap { container-type: inline-size; }
+.oldr-estates { display: grid; gap: 14px; align-items: center; }
+@container (min-width: 620px) {
+  .oldr-estates { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+.stage .oldr-dots { width: 100%; max-width: 460px; }
+.oldr-dot { fill: var(--oldr-c); transition: fill .5s ease; }
+.oldr-dot.oldr-third { fill: color-mix(in srgb, var(--accent) 55%, var(--panel)); }
+.oldr-ring { fill: none; stroke: var(--text); stroke-width: 2.4; }
+.oldr-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .9rem; }
+.oldr-legend li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 8px; align-items: baseline; }
+.oldr-legend b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.oldr-legend small { grid-column: 2 / 4; color: var(--muted); font-variant-numeric: tabular-nums; }
+.oldr-swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--oldr-c); align-self: center; }
+.oldr-born { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 12px; }
+.oldr-born-text { flex: 1 1 260px; min-width: 0; font-size: .93rem; line-height: 1.55; }
+.oldr-tally { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Who takes a share of the harvest? */
+.oldr-harvest-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 10px; }
+.oldr-select { display: grid; gap: 4px; font-size: .78rem; color: var(--muted); min-width: 0; max-width: 100%; }
+.oldr-select select { min-width: 0; max-width: 100%; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font: inherit; font-size: .9rem; }
+.oldr-check { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; cursor: pointer; }
+.oldr-check input { flex: none; accent-color: var(--accent); width: 16px; height: 16px; }
+.stage .oldr-harvest { width: 100%; max-width: 620px; }
+.oldr-harvest-head { fill: var(--muted); font-size: 12px; font-weight: 700; }
+.oldr-bin { fill: var(--panel-2); stroke: var(--line); stroke-dasharray: 4 3; }
+.oldr-sheaf { transition: transform .9s cubic-bezier(.3, .7, .3, 1); }
+.oldr-sheaf path { fill: color-mix(in srgb, var(--warn) 70%, var(--panel)); transition: fill .6s; }
+.oldr-sheaf line { stroke: var(--panel); stroke-width: 1.2; }
+.oldr-sheaf.to-church path { fill: var(--accent-2); }
+.oldr-sheaf.to-lord path { fill: var(--bad); }
+.oldr-subhead { margin: 18px 0 8px; font-size: .95rem; }
+.oldr-taxes { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.oldr-tax { display: grid; gap: 4px; align-content: start; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); border-top: 4px solid var(--oldr-duty); background: var(--panel-2); }
+.oldr-tax.pays { --oldr-duty: var(--bad); }
+.oldr-tax.light { --oldr-duty: var(--warn); }
+.oldr-tax.exempt { --oldr-duty: var(--good); }
+.oldr-tax.other { --oldr-duty: var(--electron); }
+.oldr-tax-name { font-weight: 700; }
+.oldr-duty { color: var(--oldr-duty); font-weight: 700; font-size: .85rem; }
+.oldr-tax-why { font-size: .88rem; line-height: 1.5; color: var(--muted); }
+
+/* A map full of exceptions */
+.oldr-map-wrap { container-type: inline-size; margin-top: 12px; --oldr-land: color-mix(in srgb, var(--warn) 6%, var(--line)); }
+[data-theme="light"] .oldr-map-wrap { --oldr-land: color-mix(in srgb, var(--warn) 7%, var(--panel)); }
+.oldr-map-grid { display: grid; gap: 14px; }
+@container (min-width: 700px) {
+  .oldr-map-grid { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+}
+.oldr-map, .oldr-panel { min-width: 0; }
+.oldr-panel { display: grid; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); }
+.oldr-provinces {
+  --oldr-estates: color-mix(in srgb, var(--accent) 58%, var(--geo-land));
+  --oldr-restored: color-mix(in srgb, var(--accent) 24%, var(--geo-land));
+  --oldr-none: var(--geo-land);
+}
+.oldr-province { fill: color-mix(in oklab, var(--bad) var(--k, 0%), color-mix(in srgb, var(--warn) 30%, var(--geo-land))); stroke: var(--geo-ink, var(--line)); stroke-linejoin: round; cursor: pointer; transition: fill .7s ease; }
+.oldr-province:hover { filter: brightness(1.12); }
+.oldr-province.unlisted { fill: var(--oldr-none); stroke-dasharray: 3 2; }
+.oldr-picked path { fill: none; stroke: currentColor; stroke-linejoin: round; pointer-events: none; }
+.oldr-smuggler { fill: currentColor; }
+.oldr-legend-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: .88rem; }
+.oldr-legend-list li { display: flex; align-items: center; gap: 8px; }
+.oldr-legend-list b { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.oldr-legend-foot { color: var(--muted); font-size: .8rem; }
+.oldr-key { flex: none; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--line); }
+.oldr-key.salt { background: color-mix(in oklab, var(--bad) var(--k, 0%), color-mix(in srgb, var(--warn) 30%, var(--oldr-land))); }
+.oldr-key.estates-yes { background: color-mix(in srgb, var(--accent) 58%, var(--oldr-land)); }
+.oldr-key.estates-restored1788 { background: color-mix(in srgb, var(--accent) 24%, var(--oldr-land)); }
+.oldr-key.estates-no { background: var(--oldr-land); }
+.oldr-card-empty { margin: 0; color: var(--muted); font-size: .9rem; }
+.oldr-card { border-top: 1px solid var(--line); padding-top: 10px; font-size: .9rem; }
+.oldr-card h4 { margin: 0 0 2px; font-size: 1.05rem; }
+.oldr-joined { margin: 0 0 8px; color: var(--muted); font-size: .84rem; }
+.oldr-card dl { margin: 0; display: grid; gap: 4px; }
+.oldr-card dt { color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+.oldr-card dt.on { color: var(--accent); font-weight: 700; }
+.oldr-card dd { margin: 0 0 6px; display: grid; gap: 3px; line-height: 1.5; }
+.oldr-card dd span { color: var(--muted); font-size: .86rem; }
+.oldr-card dd .oldr-price { color: var(--text); font-variant-numeric: tabular-nums; }
+.oldr-smuggle { margin: 12px 0 0; font-size: .93rem; line-height: 1.6; }
+:lang(ja) .oldr-smuggle, :lang(ja) .oldr-born-text, :lang(ja) .oldr-tax-why { line-height: 1.8; }

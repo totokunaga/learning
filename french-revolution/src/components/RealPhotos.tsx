@@ -36,11 +36,12 @@ const IN_REAL_LIFE: Bi = { en: "In real life", ja: "本物を見てみよう" };
 export function RealPhotos({ ids, title = IN_REAL_LIFE }: { ids: readonly PhotoId[]; title?: Bi }) {
   const t = useT();
   const [open, setOpen] = useState<Photo | null>(null);
-  const photos = ids.map((id) => {
+  const photos = ids.flatMap((id) => {
     const p = PHOTOS.get(id);
-    if (!p) throw new Error(`Photo "${id}" is in a manifest but was not fetched. Run: bun run photos`);
-    return p;
+    if (!p) console.error(`Photo "${id}" is in a manifest but was not fetched. Run: bun run photos`);
+    return p ? [p] : [];
   });
+  if (!photos.length) return null;
 
   return (
     <section className="photos" aria-label={t(title)}>

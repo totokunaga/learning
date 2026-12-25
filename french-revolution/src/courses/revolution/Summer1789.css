@@ -1,0 +1,68 @@
+/* Count the vote two ways */
+.s89-vote-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 10px; }
+.s89-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.s89-seg button { padding: 6px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: .88rem; }
+.s89-seg button.active { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.s89-seg button:focus-visible, .s89-presets .btn:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.s89-check { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; cursor: pointer; }
+.s89-check input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+.stage .s89-vote-svg { width: 100%; max-width: 640px; margin: 0 auto; }
+.s89-vote-head { fill: var(--muted); font-weight: 700; }
+.s89-dot { stroke-width: 1.2; fill: var(--panel); transition: transform .9s cubic-bezier(.3, .7, .3, 1), fill .4s, opacity .5s; }
+.s89-clergy { stroke: var(--accent-2); }
+.s89-nobility { stroke: var(--warn); }
+.s89-third { stroke: var(--accent); }
+.s89-clergy.yes { fill: var(--accent-2); }
+.s89-nobility.yes { fill: var(--warn); }
+.s89-third.yes { fill: var(--accent); }
+.s89-stamp rect { fill: var(--panel-2); stroke: var(--bad); stroke-width: 1.5; }
+.s89-stamp text { fill: var(--bad); font-weight: 700; }
+.s89-stamp.yes rect { stroke: var(--good); }
+.s89-stamp.yes text { fill: var(--good); }
+
+.s89-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 6px 0 12px; padding: 10px 14px; border-radius: 10px; border-left: 4px solid var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
+.s89-verdict.pass { border-color: var(--good); background: color-mix(in srgb, var(--good) 10%, var(--panel)); }
+.s89-verdict strong { font-size: 1.1rem; }
+.s89-verdict span { color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.s89-sliders { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.s89-slider { display: grid; gap: 4px; font-size: .88rem; }
+.s89-slider span { display: flex; justify-content: space-between; gap: 8px; }
+.s89-slider b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.s89-slider input { width: 100%; accent-color: var(--accent); }
+.s89-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.s89-presets .btn { font-size: .85rem; padding: 6px 12px; }
+.s89-note { margin: 10px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.55; }
+:lang(ja) .s89-note { line-height: 1.75; }
+
+/* A panic with six starting points */
+.s89-starts { margin-bottom: 12px; }
+.s89-fear-wrap { container-type: inline-size; }
+.s89-fear { display: grid; gap: 14px; }
+@container (min-width: 700px) {
+  .s89-fear { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+}
+.s89-fear-map, .s89-fear-panel { min-width: 0; }
+.s89-fear-panel { display: grid; gap: 10px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); }
+.s89-fear-card h4 { margin: 0 0 6px; font-size: 1.05rem; }
+.s89-fear-card p { margin: 0 0 8px; font-size: .92rem; line-height: 1.55; }
+:lang(ja) .s89-fear-card p { line-height: 1.8; }
+.s89-spared { stroke: var(--good); stroke-dasharray: 3 2; }
+.s89-dot { fill: var(--good); opacity: 0.8; }
+.s89-swatch {
+  display: inline-block; width: 14px; height: 11px; flex: none; border-radius: 2px;
+  border: 1px dashed var(--good);
+  background: radial-gradient(circle, var(--good) 1px, transparent 1.4px) 0 0 / 4px 4px;
+}
+.s89-origin { fill: currentColor; stroke: var(--geo-halo); }
+.s89-ring { fill: none; stroke: currentColor; }
+.s89-fear-arrow { fill: none; stroke: currentColor; stroke-linecap: round; }
+.s89-fear-head { fill: currentColor; }
+.s89-clock { margin-top: 6px; }
+.s89-clock-track { position: relative; height: 64px; margin: 8px 18px 0; border-top: 2px solid var(--line); }
+.s89-clock-stop { position: absolute; top: -7px; transform: translateX(-50%); font-size: .78rem; white-space: nowrap; }
+.s89-clock-pop { display: grid; justify-items: center; gap: 2px; }
+.s89-clock-stop i { width: 12px; height: 12px; border-radius: 50%; background: var(--warn); }
+.s89-clock-stop span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.s89-clock-note { margin: 4px 0 0; font-size: .86rem; color: var(--muted); line-height: 1.55; }

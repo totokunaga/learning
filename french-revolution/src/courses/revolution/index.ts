@@ -68,23 +68,23 @@ export const lessons = [
           ja: "王室の財政が破産寸前で、貴族や高等法院が、国民の同意がなければ新しい税は認めないと拒んだからです。国民の代表を名のれる集まりは、全国三部会しかありませんでした。",
         },
         answer: {
-          en: "France had borrowed heavily to fight Britain in the American War of Independence, and by 1788 interest on the debt took about half of the crown's spending. In 1787 the controller-general Calonne asked an Assembly of Notables to accept a land tax that nobles would pay too, and they refused.\n\nThe Parlement of Paris, the highest law court, then declared that only the Estates-General could consent to new taxes. In August 1788 the treasury stopped some payments, and Louis XVI set the meeting for May 1789. Once called, it could not easily be sent home.",
-          ja: "フランスはアメリカ独立戦争でイギリスと戦うために多くのお金を借りていて、1788年には借金の利子だけで王室の支出のおよそ半分を占めていました。1787年、財務総監カロンヌは名士会を開き、貴族も払う土地税を認めるよう求めましたが、名士たちは拒みました。\n\nすると最高の法廷であるパリ高等法院が、新しい税に同意できるのは全国三部会だけだと宣言しました。1788年8月に国庫は一部の支払いを止め、ルイ16世は1789年5月に三部会を開くと決めました。いったん召集すると、かんたんには解散させられませんでした。",
+          en: "France had borrowed heavily to fight Britain in the American War of Independence, and by 1788 interest on the debt took about half of the crown's revenue. In 1787 the controller-general Calonne asked an Assembly of Notables to accept a land tax that nobles would pay too, and they refused.\n\nThe Parlement of Paris, the highest law court, then declared that only the Estates-General could consent to new taxes. In August 1788 the treasury stopped some payments, and Louis XVI set the meeting for May 1789. Once called, it could not easily be sent home.",
+          ja: "フランスはアメリカ独立戦争でイギリスと戦うために多くのお金を借りていて、1788年には借金の利子だけで王室の収入のおよそ半分を占めていました。1787年、財務総監カロンヌは名士会を開き、貴族も払う土地税を認めるよう求めましたが、名士たちは拒みました。\n\nすると最高の法廷であるパリ高等法院が、新しい税に同意できるのは全国三部会だけだと宣言しました。1788年8月に国庫は一部の支払いを止め、ルイ16世は1789年5月に三部会を開くと決めました。いったん召集すると、かんたんには解散させられませんでした。",
         },
       },
       {
         lenses: ["cause", "perspective"],
         question: {
-          en: "The harvest of 1788 failed, and bread in Paris reached its highest price of the century in July 1789. How can a bad harvest help bring about a revolution without being its cause?",
-          ja: "1788年の収穫は不作で、パリのパンの値段は1789年7月に18世紀でいちばん高くなりました。不作は革命の原因そのものではないのに、どうやって革命を後押しできたのでしょう？",
+          en: "The harvest of 1788 failed, and bread in Paris reached its highest price since the reign of Louis XIV in July 1789. How can a bad harvest help bring about a revolution without being its cause?",
+          ja: "1788年の収穫は不作で、パリのパンの値段は1789年7月に、ルイ14世の時代以来もっとも高くなりました。不作は革命の原因そのものではないのに、どうやって革命を後押しできたのでしょう？",
         },
         short: {
           en: "A bad harvest does not create new political ideas, but it made millions of people hungry and angry just as the political crisis peaked. Hunger turned a quarrel among the elite into a movement in the streets.",
           ja: "不作が新しい政治の考えを生むわけではありませんが、政治の危機がいちばん高まった時期に、何百万もの人々を飢えさせ、怒らせました。飢えによって、上の人々の争いが街頭の運動に変わったのです。",
         },
         answer: {
-          en: "A hailstorm on 13 July 1788 flattened crops across northern France, and the winter that followed was bitterly cold. A Paris laborer could spend more than half of a day's wage on bread by the spring of 1789, so money for anything else vanished, and workshops lost customers.\n\nPeople blamed hoarders, grain merchants, and the government, and bread riots broke out across the country. The same months saw elections and the writing of grievance lists, so hungry people were also being asked what was wrong with France. The crisis over taxes and the crisis over bread fed each other.",
-          ja: "1788年7月13日のひょうの嵐で、フランス北部の作物はなぎ倒され、続く冬はひどく寒くなりました。1789年の春には、パリの労働者は1日の賃金の半分以上をパンに使うこともあり、ほかのものを買うお金はなくなり、職人の店からも客が消えました。\n\n人々は、穀物を買いだめする人や穀物商、そして政府を責め、国中でパンをめぐる暴動が起きました。同じ時期に三部会の選挙と陳情書の作成があったので、飢えた人々は「フランスのどこがまちがっているか」を問われてもいました。税の危機とパンの危機は、たがいを大きくしていきました。",
+          en: "A hailstorm on 13 July 1788 flattened crops across northern France, and the winter that followed was bitterly cold. Working families in Paris already spent nearly half their income on bread, and by the spring of 1789 prices had risen further, so money for anything else vanished, and workshops lost customers.\n\nPeople blamed hoarders, grain merchants, and the government, and bread riots broke out across the country. The same months saw elections and the writing of grievance lists, so hungry people were also being asked what was wrong with France. The crisis over taxes and the crisis over bread fed each other.",
+          ja: "1788年7月13日のひょうの嵐で、フランス北部の作物はなぎ倒され、続く冬はひどく寒くなりました。パリの働く家族は、もともと収入の半分近くをパンに使っていました。1789年の春にはさらに値上がりしたので、ほかのものを買うお金はなくなり、職人の店からも客が消えました。\n\n人々は、穀物を買いだめする人や穀物商、そして政府を責め、国中でパンをめぐる暴動が起きました。同じ時期に三部会の選挙と陳情書の作成があったので、飢えた人々は「フランスのどこがまちがっているか」を問われてもいました。税の危機とパンの危機は、たがいを大きくしていきました。",
         },
       },
     ],
@@ -107,8 +107,8 @@ export const lessons = [
           ja: "パリの人々が国王の兵に勝ち、国王が武力でおさえこまずに引き下がったからです。バスティーユは裁判なしで人を閉じこめる王の力の象徴でもあったので、その陥落は革命の始まりを表す場面になりました。",
         },
         answer: {
-          en: "The crowd went to the Bastille for gunpowder, because royal troops were gathering around Paris and the king had just dismissed Necker, the popular finance minister. Around a hundred attackers died, and the governor, de Launay, was killed.\n\nWhat followed mattered most. On 15 July Louis XVI told the Assembly he would pull back the troops, he recalled Necker, and on 17 July he came to Paris and accepted the red, white, and blue cockade. Violence by ordinary people had saved the Assembly, a lesson both sides remembered.",
-          ja: "群衆がバスティーユに向かったのは、火薬を手に入れるためでした。国王の軍隊がパリのまわりに集まり、人気のあった財務長官ネッケルを国王が辞めさせたばかりだったからです。攻めた側では約100人が死に、要塞の司令官ド・ローネーも殺されました。\n\n大事なのはその後です。7月15日、ルイ16世は議会に軍を引き上げると伝え、ネッケルを呼びもどし、7月17日にはパリに来て、赤・白・青の帽章を受け取りました。ふつうの人々の暴力が議会を救ったということを、どちらの側も忘れませんでした。",
+          en: "The crowd went to the Bastille for gunpowder, because royal troops were gathering around Paris and the king had just dismissed Necker, the popular finance minister. Around a hundred attackers died, and the governor, de Launay, was killed.\n\nWhat followed mattered most. On 15 July Louis XVI told the Assembly he would pull back the troops, he recalled Necker, and on 17 July he came to Paris and pinned on the cockade of the new Paris militia. Accounts differ on its colors that day. Violence by ordinary people had saved the Assembly, a lesson both sides remembered.",
+          ja: "群衆がバスティーユに向かったのは、火薬を手に入れるためでした。国王の軍隊がパリのまわりに集まり、人気のあった財務長官ネッケルを国王が辞めさせたばかりだったからです。攻めた側では約100人が死に、要塞の司令官ド・ローネーも殺されました。\n\n大事なのはその後です。7月15日、ルイ16世は議会に軍を引き上げると伝え、ネッケルを呼びもどし、7月17日にはパリに来て、新しいパリ民兵の帽章を身につけました。その日の帽章の色については、記録によって説明がちがいます。ふつうの人々の暴力が議会を救ったということを、どちらの側も忘れませんでした。",
         },
       },
       {
@@ -142,8 +142,8 @@ export const lessons = [
           ja: "国民議会が、フランスの古い州を、ほぼ同じ大きさの83の県に置きかえたのはなぜですか？",
         },
         short: {
-          en: "Because each province had its own laws, taxes, and privileges, and the deputies wanted one nation where the same rules held everywhere. The departments were drawn so that a citizen could reach the main town of his department within about a day's ride.",
-          ja: "州ごとに法律も税も特権もちがっていて、議員たちは、どこでも同じ決まりが通じる1つの国民をつくりたかったからです。県は、住民が1日ほど馬で行けば県の中心の町に着けるように区切られました。",
+          en: "Because each province had its own laws, taxes, and privileges, and the deputies wanted one nation where the same rules held everywhere. The departments were drawn to be roughly equal in size, each with a main town that everyone in it could reach.",
+          ja: "州ごとに法律も税も特権もちがっていて、議員たちは、どこでも同じ決まりが通じる1つの国民をつくりたかったからです。県はほぼ同じ大きさに区切られ、どの住民も行ける距離に県の中心の町が置かれました。",
         },
         answer: {
           en: "Brittany, Languedoc, and other provinces had their own estates and charters, and the old map also overlapped separate districts for justice, taxes, and the Church. The Assembly swept all of it away, and the law of February 1790 created 83 departments.\n\nMost departments were named after rivers, mountains, or coasts, such as Seine-Inférieure or Hautes-Pyrénées, rather than after historic regions. The names made loyalty to the nation replace loyalty to a province. Most of today's departments still follow the lines drawn in 1790.",

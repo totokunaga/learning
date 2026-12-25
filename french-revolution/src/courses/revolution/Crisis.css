@@ -1,0 +1,56 @@
+/* Two accounts of the royal treasury */
+.crisis-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-bottom: 10px; }
+.crisis-seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.crisis-seg button { padding: 6px 12px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer; font-size: .88rem; }
+.crisis-seg button.active { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.crisis-seg button:focus-visible, .crisis-next .btn:focus-visible, .crisis-readout .btn:focus-visible, .crisis-attempt:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.crisis-check { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; cursor: pointer; }
+.crisis-check.off { color: var(--muted); cursor: default; }
+.crisis-check input { flex: none; accent-color: var(--accent); width: 16px; height: 16px; }
+
+.crisis-accounts-wrap { container-type: inline-size; }
+.crisis-accounts { display: grid; gap: 14px; align-items: center; }
+@container (min-width: 620px) {
+  .crisis-accounts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+.stage .crisis-bars { width: 100%; max-width: 380px; margin: 0 auto; }
+.crisis-axis { stroke: var(--line); stroke-width: 1.5; }
+.crisis-bar-label { fill: var(--muted); font-size: 13px; font-weight: 700; text-anchor: middle; }
+.crisis-in rect { fill: var(--good); }
+.crisis-loan rect { fill: color-mix(in srgb, var(--warn) 75%, var(--panel)); }
+.crisis-ordinary rect { fill: var(--bad); }
+.crisis-extra rect { fill: color-mix(in srgb, var(--bad) 55%, var(--panel)); }
+.crisis-hatch-bg { fill: var(--panel); }
+.crisis-hatch-line { stroke: color-mix(in srgb, var(--bad) 70%, var(--panel)); }
+.crisis-gap { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.crisis-num text { fill: var(--on-accent); font-size: 12.5px; font-weight: 800; text-anchor: middle; font-variant-numeric: tabular-nums; }
+.crisis-readout { display: grid; gap: 8px; justify-items: start; min-width: 0; }
+.crisis-balance { margin: 0; font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.crisis-balance.good { color: var(--good); }
+.crisis-balance.bad { color: var(--bad); }
+.crisis-note { margin: 0; font-size: .92rem; line-height: 1.55; }
+.crisis-unit { margin: 0; color: var(--muted); font-size: .8rem; }
+
+/* Every way out, blocked */
+.crisis-blockers { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.crisis-blockers li span { display: inline-block; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); color: var(--muted); font-size: .85rem; font-weight: 600; transition: background .3s, color .3s, border-color .3s; }
+.crisis-blockers li.on span { background: color-mix(in srgb, var(--bad) 18%, var(--panel)); border-color: var(--bad); color: var(--bad); }
+.crisis-blockers li.goal { margin-left: auto; }
+.crisis-blockers li.goal.on span { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.crisis-attempts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.crisis-attempt { --crisis-c: var(--bad); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid var(--crisis-c); background: var(--panel-2); cursor: pointer; overflow: hidden; }
+.crisis-attempt.postponed { --crisis-c: var(--warn); }
+.crisis-attempt.summoned { --crisis-c: var(--accent); }
+.crisis-attempt.open { background: var(--panel); cursor: default; }
+.crisis-attempt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.crisis-when { font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.crisis-who { font-weight: 700; }
+.crisis-stamp { margin-left: auto; padding: 2px 8px; border: 2px solid var(--crisis-c); border-radius: 6px; color: var(--crisis-c); font-size: .78rem; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+:lang(ja) .crisis-stamp { text-transform: none; letter-spacing: 0; }
+.crisis-attempt-body p { margin: 8px 0 0; font-size: .92rem; line-height: 1.55; }
+:lang(ja) .crisis-attempt-body p, :lang(ja) .crisis-note { line-height: 1.8; }
+.crisis-next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; }
+.crisis-count { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) {
+  .crisis-stamp { margin-left: 0; white-space: normal; }
+}
