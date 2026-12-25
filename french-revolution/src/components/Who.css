@@ -1,5 +1,5 @@
-/* A person's name has a solid underline in the accent color. A glossary Term has a dashed one in the second accent. */
-.who { text-decoration: underline solid var(--accent) 2px; text-underline-offset: .22em; text-decoration-skip-ink: none; border-radius: 3px; cursor: help; transition: background-color .15s; }
+/* A person's name has a dotted underline in the accent color. A glossary Term has a dashed one in the second accent. */
+.who { text-decoration: underline dotted var(--accent) 2px; text-underline-offset: .22em; text-decoration-skip-ink: none; border-radius: 3px; cursor: help; transition: background-color .15s; }
 .who:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
 .who:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
