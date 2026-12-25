@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { T, useT } from "../../../i18n";
 import { Stage } from "../../../components/ui";
 import { PEOPLE, type PersonId } from "../../../people/people";
-import { PHOTOS } from "../../../photos";
+import { portraitOf } from "../../../people/portrait";
 import { STANCES, score, type Choice, type Stance } from "./hopes";
 
 const LABEL: Record<Choice, { en: string; ja: string }> = {
@@ -14,8 +14,8 @@ const LABEL: Record<Choice, { en: string; ja: string }> = {
 function Face({ who }: { who: PersonId }) {
   const t = useT();
   const person = PEOPLE[who];
-  const photo = person.photo && PHOTOS.get(person.photo);
-  if (!photo) throw new Error(`Portrait "${person.photo}" was not fetched. Run: bun run photos`);
+  const photo = portraitOf(person);
+  if (!photo) return <span className="war-face" />;
   const face = person.face ?? { x: 50, y: 20, zoom: 1 };
   const style = { "--x": `${face.x}%`, "--y": `${face.y}%`, "--zoom": face.zoom } as CSSProperties;
   return (
@@ -34,6 +34,7 @@ function Card({ stance, guess, onGuess, showOutcome }: { stance: Stance; guess: 
       <Face who={stance.who} />
       <div className="war-hope-body">
         <div className="war-hope-name">{t(person.name)}</div>
+        <div className="war-hope-role">{t(stance.role)}</div>
         <AnimatePresence mode="wait" initial={false}>
           {guess === undefined ? (
             <motion.div key="ask" className="war-hope-ask" exit={{ opacity: 0, rotateX: 90 }} transition={{ duration: 0.18 }}>

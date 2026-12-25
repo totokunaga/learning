@@ -72,6 +72,6 @@ export const FAMOUS: readonly { date: IsoDate; title: Bi }[] = [
   { date: "1793-01-21", title: { en: "Louis XVI is executed", ja: "ルイ16世の処刑" } },
   { date: "1793-10-16", title: { en: "Marie Antoinette is executed", ja: "マリー・アントワネットの処刑" } },
   { date: "1794-07-27", title: { en: "Robespierre falls", ja: "ロベスピエールの失脚" } },
-  { date: "1799-11-09", title: { en: "Bonaparte's coup", ja: "ボナパルトのクーデタ" } },
+  { date: "1799-11-09", title: { en: "Bonaparte takes power", ja: "ボナパルトが権力をにぎる" } },
   { date: "1805-12-31", title: { en: "The calendar's last day", ja: "共和暦の最後の日" } },
 ];

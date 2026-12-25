@@ -42,8 +42,8 @@ export default function TerrorLesson() {
         <T
           en={
             <>
-              The purge set off revolts. In Lyon, Marseille, Bordeaux, Caen, and then Toulon, local leaders refused to obey
-              a Convention that they said Paris held hostage. The Mountain called them <strong>federalists</strong>, people
+              The purge turned local quarrels into open revolt. Lyon had already thrown out its Jacobins on 29 May. After 2
+              June, in Lyon, Marseille, Bordeaux, Caen, and then Toulon, local leaders refused to obey a Convention that they said Paris held hostage. The Mountain called them <strong>federalists</strong>, people
               who wanted to break France into separate states, though most of them said they only wanted to free the
               Convention. In the west, the Vendée rebels beat one republican army after another. Foreign armies took
               fortresses on the northern border, and in August the rebels of Toulon handed the port and much of the French
@@ -52,7 +52,7 @@ export default function TerrorLesson() {
           }
           ja={
             <>
-              追放は反乱を引きおこしました。リヨン、マルセイユ、ボルドー、カーン、そしてトゥーロンで、地元の指導者たちは、パリに人質にとられた国民公会にはしたがわないと言いました。山岳派は彼らを
+              追放は、各地の争いを公然の反乱に変えました。リヨンでは5月29日に、すでにジャコバン派がたおされていました。6月2日のあと、リヨン、マルセイユ、ボルドー、カーン、そしてトゥーロンで、地元の指導者たちは、パリに人質にとられた国民公会にはしたがわないと言いました。山岳派は彼らを
               <strong>フェデラリスト（連邦主義者）</strong>
               とよびました。フランスをばらばらの国に分けようとする者、という意味です。けれども彼らの多くは、国民公会を自由にしたいだけだと言っていました。西部では、ヴァンデの反乱軍が共和国の軍を次々に破りました。外国の軍は北の国境の要塞を落とし、8月にはトゥーロンの反乱者が、港とフランス海軍の地中海艦隊の多くをイギリスにわたしました。
             </>
@@ -86,25 +86,45 @@ export default function TerrorLesson() {
         <T
           en={
             <>
-              On 23 August the Convention decreed the <strong>levée en masse</strong>: "From this moment until our enemies
-              have been driven from the territory of the Republic, all the French are in permanent requisition for the
-              service of the armies." On 5 September crowds of sans-culottes filled the hall, demanding bread and
+              <Who id="robespierre">Robespierre</Who> joined the Committee of Public Safety on 27 July. By September it had twelve members, among them{" "}
+              <Who id="saint-just">Saint-Just</Who>, <Who id="couthon">Couthon</Who>, and <Who id="carnot">Carnot</Who>, who organized the armies. The Committee acted as the government, and
+              the Convention renewed its powers every month. On 23 August the Convention decreed the{" "}
+              <strong>levée en masse</strong>: "From this moment until our enemies have been driven from the territory of
+              the Republic, all the French are in permanent requisition for the service of the armies." The first to go were
+              unmarried men from 18 to 25. Married men were to forge weapons, and women were to sew tents and clothes.
+            </>
+          }
+          ja={
+            <>
+              7月27日、<Who id="robespierre">ロベスピエール</Who>が公安委員会に加わりました。9月までに委員は12人になり、そのなかには<Who id="saint-just">サン＝ジュスト</Who>や<Who id="couthon">クートン</Who>、そして軍を組織した<Who id="carnot">カルノー</Who>もいました。公安委員会が事実上の政府になり、国民公会は毎月その権限を更新しました。8月23日、国民公会は<strong>国民総動員令</strong>
+              を出しました。「今このときから、敵が共和国の領土から追いはらわれるときまで、すべてのフランス人は、軍の役に立つよう常に徴発の対象となる」。まず18歳から25歳の未婚の男性が出征し、結婚した男性は武器をつくり、女性はテントや衣服をぬうことになりました。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              On 5 September crowds of sans-culottes filled the hall, demanding bread and
               punishment for traitors. <Who id="barere">Barère</Who>, speaking for the Committee of Public Safety, answered: "Let us make terror
               the order of the day." No law ever made that phrase official, but laws followed it. The{" "}
               <strong>Law of Suspects</strong> of 17 September allowed the arrest of anyone whose conduct, connections,
               words, or writings marked them as enemies of liberty. The <strong>General Maximum</strong> of 29 September
               capped the prices of food and other essentials, and wages too. On 10 October the Convention declared the
-              government "revolutionary until the peace," and set the new constitution aside.
+              government "revolutionary until the peace," and set aside the <strong>Constitution of 1793</strong>. The
+              Convention had passed that constitution in June, and voters had approved it in the summer. It gave the vote
+              to every man over 21, but it never came into force.
             </>
           }
           ja={
             <>
-              8月23日、国民公会は<strong>国民総動員令</strong>
-              を出しました。「今このときから、敵が共和国の領土から追いはらわれるときまで、すべてのフランス人は、軍の役に立つよう常に徴発の対象となる」。9月5日、サン・キュロットの群衆が議場をうめ、パンと、裏切り者を罰することを求めました。公安委員会を代表して<Who id="barere">バレール</Who>はこう答えました。「恐怖を議事日程にのせよう」。この言葉を正式にした法律はありませんでしたが、そのあとに法律が続きました。9月17日の
+              9月5日、サン・キュロットの群衆が議場をうめ、パンと、裏切り者を罰することを求めました。公安委員会を代表して<Who id="barere">バレール</Who>はこう答えました。「恐怖を議事日程にのせよう」。この言葉を正式にした法律はありませんでしたが、そのあとに法律が続きました。9月17日の
               <strong>反革命容疑者法</strong>
               は、ふるまい、つきあい、言葉、書いたものから自由の敵とみなされる人をだれでも逮捕できるようにしました。9月29日の
               <strong>一般最高価格令</strong>
-              は、食料などの必需品の価格に上限を設け、賃金にも上限を設けました。10月10日、国民公会は政府を「平和が来るまで革命的」と宣言し、新しい憲法の実施を棚上げにしました。
+              は、食料などの必需品の価格に上限を設け、賃金にも上限を設けました。10月10日、国民公会は政府を「平和が来るまで革命的」と宣言し、<strong>1793年憲法</strong>
+              の実施を棚上げにしました。この憲法は、国民公会が6月に可決し、その夏に有権者が承認したものです。21歳以上のすべての男性に投票権をあたえる憲法でしたが、一度も実施されませんでした。
             </>
           }
         />
@@ -114,17 +134,19 @@ export default function TerrorLesson() {
           en={
             <>
               In Paris, the Revolutionary Tribunal sent <Who id="marie-antoinette">Marie Antoinette</Who> to the guillotine on 16 October, then the leading
-              Girondin deputies on 31 October, <Who id="madame-roland">Madame Roland</Who> on 8 November, and <Who id="bailly">Bailly</Who>, the first mayor of Paris, on 12 November. In
-              the provinces, deputies on mission crushed the revolts. At Lyon, under <Who id="collot-dherbois">Collot d'Herbois</Who> and <Who id="fouche">Fouché</Who>, special
+              Girondin deputies on 31 October, <Who id="madame-roland">Madame Roland</Who> on 8 November, and <Who id="bailly">Bailly</Who> on 12 November. Bailly was the mayor
+              who had declared martial law before the shooting on the Champ de Mars in 1791, and he was executed on that
+              same field. In the provinces, deputies on mission crushed the revolts. At Lyon, under <Who id="collot-dherbois">Collot d'Herbois</Who> and <Who id="fouche">Fouché</Who>, special
               courts passed nearly 1,900 death sentences, and on 4 and 5 December prisoners were shot in groups with
               cannon. At Nantes, the deputy <Who id="carrier">Carrier</Who> had prisoners drowned in the Loire over the winter, between 1,800 and
-              4,800 of them. From January 1794 columns of soldiers marched through the Vendée burning villages. Historians
+              4,800 of them. The rebels' main army was destroyed at Savenay in December, yet from January 1794 columns of
+              soldiers marched through the Vendée burning villages. Historians
               estimate that these "infernal columns" killed between 20,000 and 50,000 people, many of them not fighters.
             </>
           }
           ja={
             <>
-              パリでは、革命裁判所が10月16日に<Who id="marie-antoinette">マリー・アントワネット</Who>を、10月31日にジロンド派のおもな議員たちを、11月8日に<Who id="madame-roland">ロラン夫人</Who>を、11月12日にパリの最初の市長<Who id="bailly">バイイ</Who>をギロチンに送りました。地方では、派遣議員が反乱をおさえつけました。リヨンでは、<Who id="collot-dherbois">コロー・デルボワ</Who>と<Who id="fouche">フーシェ</Who>のもとで特別な法廷が2000人近くに死刑を言いわたし、12月4日と5日には囚人がまとめて大砲で撃たれました。ナントでは、議員の<Who id="carrier">カリエ</Who>が冬のあいだに囚人をロワール川に沈めさせ、その数は1800人から4800人とされます。1794年1月からは、兵士の部隊が村を焼きながらヴァンデを進みました。歴史家の推定では、この「地獄部隊」に殺された人は2万人から5万人で、その多くは戦闘員ではありませんでした。
+              パリでは、革命裁判所が10月16日に<Who id="marie-antoinette">マリー・アントワネット</Who>を、10月31日にジロンド派のおもな議員たちを、11月8日に<Who id="madame-roland">ロラン夫人</Who>を、11月12日に<Who id="bailly">バイイ</Who>をギロチンに送りました。バイイは、1791年にシャン・ド・マルスで発砲が起きる前に戒厳令を出した元パリ市長で、その同じ広場で処刑されました。地方では、派遣議員が反乱をおさえつけました。リヨンでは、<Who id="collot-dherbois">コロー・デルボワ</Who>と<Who id="fouche">フーシェ</Who>のもとで特別な法廷が1900人近くに死刑を言いわたし、12月4日と5日には囚人がまとめて大砲で撃たれました。ナントでは、議員の<Who id="carrier">カリエ</Who>が冬のあいだに囚人をロワール川に沈めさせ、その数は1800人から4800人とされます。反乱軍の主力は12月にサヴネで壊滅していましたが、1794年1月からは、兵士の部隊が村を焼きながらヴァンデを進みました。歴史家の推定では、この「地獄部隊」に殺された人は2万人から5万人で、その多くは戦闘員ではありませんでした。
             </>
           }
         />
@@ -133,15 +155,18 @@ export default function TerrorLesson() {
         <T
           en={
             <>
-              The same months brought a campaign against the Church. In November 1793 a Festival of Reason was held in
+              The same months brought a campaign against the Church. <Who id="hebert">Hébert</Who> and his allies in the Paris Commune, the city
+              government, led it with some deputies on mission, because they saw the Church as an enemy of the Revolution.
+              In November 1793 a Festival of Reason was held in
               Notre-Dame, and across France many churches were closed. And on 4 February 1794 the Convention abolished
-              slavery in all French colonies, after the enslaved people of Saint-Domingue had risen in 1791 and won their
+              slavery in all French colonies, after the enslaved people of Saint-Domingue, France's richest Caribbean colony
+              and today's Haiti, had risen in 1791 and won their
               freedom there.
             </>
           }
           ja={
             <>
-              同じ時期には、教会に対する運動も起きました。1793年11月にはノートルダム大聖堂で「理性の祭典」が開かれ、フランスじゅうで多くの教会が閉じられました。そして1794年2月4日、国民公会はすべてのフランス植民地で奴隷制を廃止しました。その前に、サン＝ドマングの奴隷にされていた人々が1791年に立ちあがり、そこで自由を勝ちとっていました。
+              同じ時期には、教会に対する運動も起きました。中心になったのは、パリの市政府であるパリ・コミューンの<Who id="hebert">エベール</Who>とその仲間、そして一部の派遣議員です。彼らは教会を革命の敵とみなしていました。1793年11月にはノートルダム大聖堂で「理性の祭典」が開かれ、フランスじゅうで多くの教会が閉じられました。そして1794年2月4日、国民公会はすべてのフランス植民地で奴隷制を廃止しました。その前に、フランスでいちばん豊かなカリブ海の植民地で、今のハイチにあたるサン＝ドマングの奴隷にされていた人々が1791年に立ちあがり、そこで自由を勝ちとっていました。
             </>
           }
         />
@@ -180,9 +205,10 @@ export default function TerrorLesson() {
         <T
           en={
             <>
-              In the spring of 1794 the revolutionaries turned on each other. <Who id="hebert">Hébert</Who> and his allies, who demanded more
-              terror and an end to Christian worship, went to the guillotine on 24 March. <Who id="danton">Danton</Who> and <Who id="desmoulins">Desmoulins</Who>, who had
-              called for mercy, followed on 5 April. Two months earlier <Who id="robespierre">Robespierre</Who> had explained his thinking to the
+              In the spring of 1794 the Committee of Public Safety struck at its critics on both sides. Hébert and his
+              allies demanded more terror and an end to Christian worship. In early March they called for a new uprising,
+              and on 24 March they went to the guillotine. <Who id="danton">Danton</Who> and <Who id="desmoulins">Desmoulins</Who>, who called for mercy and an end to
+              the Terror, followed on 5 April. Two months earlier Robespierre had explained his thinking to the
               Convention: "If the mainspring of popular government in peacetime is virtue, the mainspring of popular
               government in revolution is at once virtue and terror: virtue, without which terror is fatal; terror, without
               which virtue is powerless."
@@ -190,7 +216,7 @@ export default function TerrorLesson() {
           }
           ja={
             <>
-              1794年の春、革命家たちはたがいに争いはじめました。もっと恐怖を、そしてキリスト教の礼拝をやめさせることを求めた<Who id="hebert">エベール</Who>とその仲間は、3月24日にギロチンにかけられました。寛大さを求めた<Who id="danton">ダントン</Who>と<Who id="desmoulins">デムーラン</Who>が、4月5日に続きました。その2か月前、<Who id="robespierre">ロベスピエール</Who>は国民公会で自分の考えをこう説明していました。「平時における人民の政府の原動力が徳であるとすれば、革命における人民の政府の原動力は、徳と恐怖の両方である。徳がなければ恐怖は災いとなり、恐怖がなければ徳は無力である」。
+              1794年の春、公安委員会は、自分たちを両側から批判する人々をたおしにかかりました。エベールとその仲間は、もっと恐怖を、そしてキリスト教の礼拝をやめさせることを求めていました。彼らは3月初めに新しい蜂起をよびかけ、3月24日にギロチンにかけられました。寛大さと恐怖政治の終わりを求めた<Who id="danton">ダントン</Who>と<Who id="desmoulins">デムーラン</Who>が、4月5日に続きました。その2か月前、ロベスピエールは国民公会で自分の考えをこう説明していました。「平時における人民の政府の原動力が徳であるとすれば、革命における人民の政府の原動力は、徳と恐怖の両方である。徳がなければ恐怖は災いとなり、恐怖がなければ徳は無力である」。
             </>
           }
         />
@@ -200,17 +226,19 @@ export default function TerrorLesson() {
           en={
             <>
               On 8 June Robespierre led the Festival of the Supreme Being, a civic religion of a God and an immortal soul,
-              staged by the painter <Who id="david">David</Who>. Two days later the Convention passed the <strong>law of 22 Prairial</strong>. It
-              took away the accused's right to a defense lawyer, let the Tribunal convict on moral proof alone, and left it
-              two verdicts, acquittal or death. On 26 June General <Who id="jourdan">Jourdan</Who> beat the Austrians at Fleurus, in Belgium, while
+              staged by the painter <Who id="david">David</Who>. Two days later, on 10 June, the Convention passed the{" "}
+              <strong>law of 22 Prairial</strong>, named for its date in the Republican calendar. It took away the accused's
+              right to a defense lawyer, let the Tribunal convict on moral proof alone, and left it two verdicts, acquittal
+              or death. Since the spring nearly all political trials had been moved to Paris, so the new law applied
+              mostly there. On 26 June General <Who id="jourdan">Jourdan</Who> beat the Austrians at Fleurus, in Belgium, while
               a balloon watched their lines. The danger of invasion had passed, yet in Paris the executions sped up.
             </>
           }
           ja={
             <>
-              6月8日、ロベスピエールは、画家<Who id="david">ダヴィッド</Who>が演出した「最高存在の祭典」を率いました。神と魂の不滅を信じる、市民のための宗教です。その2日後、国民公会は
+              6月8日、ロベスピエールは、画家<Who id="david">ダヴィッド</Who>が演出した「最高存在の祭典」を率いました。神と魂の不滅を信じる、市民のための宗教です。その2日後の6月10日、国民公会は、共和暦の日付から名づけられた
               <strong>プレリアル22日法</strong>
-              を可決しました。被告から弁護人をつける権利をうばい、道徳的な確信だけで有罪にできるようにし、判決は無罪か死刑かの2つだけにしました。6月26日、<Who id="jourdan">ジュルダン</Who>将軍はベルギーのフルーリュスで、気球から敵の陣地を見張りながらオーストリア軍を破りました。侵攻の危険は去りましたが、パリでは処刑がかえって速まりました。
+              を可決しました。被告から弁護人をつける権利をうばい、道徳的な確信だけで有罪にできるようにし、判決は無罪か死刑かの2つだけにしました。その春から政治裁判のほとんどはパリに集められていたので、この法律はおもにパリで使われました。6月26日、<Who id="jourdan">ジュルダン</Who>将軍はベルギーのフルーリュスで、気球から敵の陣地を見張りながらオーストリア軍を破りました。侵攻の危険は去りましたが、パリでは処刑がかえって速まりました。
             </>
           }
         />
@@ -221,13 +249,14 @@ export default function TerrorLesson() {
           en={
             <>
               On 26 July, 8 Thermidor, Robespierre told the Convention that there were traitors in the government, but he
-              would not name them. Deputies who feared they were on his list, among them <Who id="tallien">Tallien</Who>, Fouché, and <Who id="barras">Barras</Who>, spent
+              would not name them. Deputies who feared they were on his list, among them <Who id="tallien">Tallien</Who>, Fouché, and <Who id="barras">Barras</Who>, whom the Committee had called back from bloody
+              missions in the provinces, spent
               the night looking for allies on the Plain. The next day is told below hour by hour.
             </>
           }
           ja={
             <>
-              7月26日、つまりテルミドール8日、ロベスピエールは国民公会で、政府のなかに裏切り者がいると言いましたが、名前は言いませんでした。自分がその名簿に入っているのではと恐れた議員たち、<Who id="tallien">タリアン</Who>、フーシェ、<Who id="barras">バラス</Who>らは、その夜、平原派に味方を探してまわりました。次の日のできごとを、下で1時間ごとに追います。
+              7月26日、つまりテルミドール8日、ロベスピエールは国民公会で、政府のなかに裏切り者がいると言いましたが、名前は言いませんでした。自分がその名簿に入っているのではと恐れた議員たち、つまり地方での血なまぐさい任務から公安委員会に呼びもどされていた<Who id="tallien">タリアン</Who>、フーシェ、<Who id="barras">バラス</Who>らは、その夜、平原派に味方を探してまわりました。次の日のできごとを、下で1時間ごとに追います。
             </>
           }
         />
@@ -320,12 +349,13 @@ export default function TerrorLesson() {
                 Test each explanation against the evidence in this lesson. Circumstances explain why the West and the
                 Southeast saw most of the death sentences, but they struggle with the Great Terror in Paris after Fleurus.
                 Ideas explain the hunt for hidden enemies, but they struggle with regions like the Centre, where 13
-                departments together saw 124 death sentences, though the same laws and speeches reached them.
+                departments together saw 124 death sentences, though the same laws and speeches reached them. The next
+                lesson follows the men who brought Robespierre down, and the Republic they built after the Terror.
               </>
             }
             ja={
               <>
-                それぞれの説明を、このレッスンの証拠でためしてみましょう。状況による説明は、西部と南東部で死刑判決が多かった理由を説明できますが、フルーリュスのあとのパリの「大恐怖政治」は説明しにくいのです。考え方による説明は、隠れた敵さがしを説明できますが、中部のような地域は説明しにくいのです。そこでは同じ法律と演説がとどいたのに、13の県を合わせても死刑判決は124件でした。
+                それぞれの説明を、このレッスンの証拠でためしてみましょう。状況による説明は、西部と南東部で死刑判決が多かった理由を説明できますが、フルーリュスのあとのパリの「大恐怖政治」は説明しにくいのです。考え方による説明は、隠れた敵さがしを説明できますが、中部のような地域は説明しにくいのです。そこでは同じ法律と演説がとどいたのに、13の県を合わせても死刑判決は124件でした。次のレッスンでは、ロベスピエールをたおした人々と、彼らが恐怖政治のあとにつくった共和国を見ていきます。
               </>
             }
           />

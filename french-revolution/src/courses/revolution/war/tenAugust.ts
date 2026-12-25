@@ -61,8 +61,8 @@ export const TEN_AUGUST: readonly Hour[] = [
     ],
     title: { en: "Two columns march on the palace", ja: "2つの隊列が宮殿へ向かう" },
     what: {
-      en: "Armed men from the eastern Faubourg Saint-Antoine came along the right bank. From the Left Bank came the Faubourg Saint-Marcel and the fédérés from Marseille and Brest, volunteers who had come to Paris on their way to the front. Inside the palace waited between 800 and 900 Swiss Guards, some armed nobles, and National Guards whose loyalty was wavering.",
-      ja: "東のフォーブール・サン＝タントワーヌから、武装した人々がセーヌ右岸を進みました。左岸からはフォーブール・サン＝マルセルの人々と、前線へ向かう途中でパリに来ていたマルセイユとブレストの連盟兵が来ました。宮殿の中では、800人から900人のスイス衛兵と武装した貴族たち、そして忠誠のゆらぐ国民衛兵が待っていました。",
+      en: "Armed men from the eastern Faubourg Saint-Antoine came along the right bank. From the Left Bank came the Faubourg Saint-Marcel and the fédérés from Marseille and Brest, volunteers who had come to Paris on their way to the front. Inside the palace waited some armed nobles, National Guards whose loyalty was wavering, and between 800 and 900 Swiss Guards, soldiers hired from Switzerland who had guarded French kings for generations.",
+      ja: "東のフォーブール・サン＝タントワーヌから、武装した人々がセーヌ右岸を進みました。左岸からはフォーブール・サン＝マルセルの人々と、前線へ向かう途中でパリに来ていたマルセイユとブレストの連盟兵が来ました。宮殿の中では、武装した貴族たちと忠誠のゆらぐ国民衛兵、そして800人から900人のスイス衛兵が待っていました。スイス衛兵は、何世代にもわたってフランス国王を守ってきた、スイスからやとわれた兵士です。",
     },
   },
   {

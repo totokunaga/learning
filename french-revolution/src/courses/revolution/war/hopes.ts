@@ -3,12 +3,13 @@ import type { PersonId } from "../../../people/people";
 
 export type Choice = "war" | "peace";
 
-/** What one person wanted in the spring of 1792, why, and what the war did to them. */
-export type Stance = { who: PersonId; wanted: Choice; hope: Bi; outcome: Bi };
+/** Who one person was in the spring of 1792, what they wanted, why, and what the war did to them. */
+export type Stance = { who: PersonId; role: Bi; wanted: Choice; hope: Bi; outcome: Bi };
 
 export const STANCES: readonly Stance[] = [
   {
     who: "brissot",
+    role: { en: "Deputy for Paris and journalist", ja: "パリ選出の議員、ジャーナリスト" },
     wanted: "war",
     hope: {
       en: "A war would carry liberty to peoples ruled by kings, break up the émigré army at Koblenz, and force Louis XVI to show whose side he was on.",
@@ -21,6 +22,7 @@ export const STANCES: readonly Stance[] = [
   },
   {
     who: "louis-xvi",
+    role: { en: "King under the constitution of 1791", ja: "1791年憲法のもとの国王" },
     wanted: "war",
     hope: {
       en: "Many officers had emigrated, so the army looked weak. He hoped it would lose quickly and that victorious Austrians would give him back his power.",
@@ -33,6 +35,7 @@ export const STANCES: readonly Stance[] = [
   },
   {
     who: "marie-antoinette",
+    role: { en: "Queen of France, born in Austria", ja: "オーストリア生まれのフランス王妃" },
     wanted: "war",
     hope: {
       en: "The queen was born an Austrian archduchess, and Austria's ruler was her nephew. She hoped his armies would rescue the royal family, and she sent French military plans to the Austrian side in secret letters.",
@@ -45,6 +48,7 @@ export const STANCES: readonly Stance[] = [
   },
   {
     who: "lafayette",
+    role: { en: "General commanding an army on the northeastern frontier", ja: "北東の国境で軍を率いる将軍" },
     wanted: "war",
     hope: {
       en: "He wanted a short, limited war. Victory would give the generals the authority to restore order and save the constitutional monarchy.",
@@ -57,14 +61,15 @@ export const STANCES: readonly Stance[] = [
   },
   {
     who: "robespierre",
+    role: { en: "Former deputy who spoke at the Jacobin Club, not a member of the new Assembly", ja: "ジャコバン・クラブで演説した元議員。新しい議会の議員ではない" },
     wanted: "peace",
     hope: {
       en: "He warned that the court and the generals would use a war against the Revolution, and that foreign peoples would not welcome French armies. No one, he said, loves armed missionaries.",
       ja: "宮廷と将軍たちが戦争を革命に対して使うだろうし、外国の人々はフランス軍を歓迎しないと警告しました。「武装した宣教師を好む者はいない」と彼は言いました。",
     },
     outcome: {
-      en: "He was right about the generals: Lafayette and later Dumouriez turned against Paris. The war also brought him to power on the Committee of Public Safety in 1793.",
-      ja: "将軍たちについては彼の言うとおりで、ラファイエットも、のちにはデュムリエもパリにそむきました。そして戦争は、1793年に彼を公安委員会の一員として権力の座につけました。",
+      en: "He was right about the generals: Lafayette and later Dumouriez turned against Paris. The war also brought him to power in 1793, on the committee that ran the war government.",
+      ja: "将軍たちについては彼の言うとおりで、ラファイエットも、のちにはデュムリエもパリにそむきました。そして戦争は、1793年に彼を、戦時の政府を動かした公安委員会の一員として権力の座につけました。",
     },
   },
 ];
