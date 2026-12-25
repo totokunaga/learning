@@ -5,7 +5,7 @@ import { courses, entries } from ".";
 
 describe("course deck", () => {
   it("keeps the space between English words and an inline tag on the next line", () => {
-    const tag = "strong|code|em|Term|a|b|i";
+    const tag = "strong|code|em|Term|Who|a|b|i";
     const before = new RegExp(`[A-Za-z0-9,.;:)]\\n\\s*<(${tag})\\b[^>]*>[A-Za-z0-9]`, "g");
     const after = new RegExp(`[A-Za-z0-9.]</(${tag})>\\n\\s*[A-Za-z0-9(]`, "g");
     const files = readdirSync(__dirname, { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx"));

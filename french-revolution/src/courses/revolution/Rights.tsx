@@ -3,6 +3,7 @@ import { Callout, Stage } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { EventAtlas } from "../../components/EventAtlas";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { CARIBBEAN } from "../../geo/views";
 import { T } from "../../i18n";
 import { CARIBBEAN_EVENTS } from "./rights/caribbean";
@@ -45,15 +46,15 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              Since Louis XIV revoked the Edict of Nantes in 1685, Protestant worship had been banned in France. In November 1787
-              Louis XVI let Protestants register their marriages and births, but still kept them out of public worship and office. On
+              Since Louis XIV revoked the Edict of Nantes in 1685, Protestant worship had been banned in France. In November 1787{" "}
+              <Who id="louis-xvi">Louis XVI</Who> let Protestants register their marriages and births, but still kept them out of public worship and office. On
               24 December 1789 the Assembly opened every post to non-Catholics. Three months later it chose a Protestant pastor,
               Jean-Paul Rabaut Saint-Étienne, as its president.
             </>
           }
           ja={
             <>
-              1685年にルイ14世がナントの勅令を廃止してから、フランスではプロテスタントの礼拝が禁じられていました。1787年11月、ルイ16世はプロテスタントが結婚と出生を届け出ることを認めましたが、公の礼拝と公職からは締め出したままでした。1789年12月24日、議会はすべての職をカトリック以外の人々に開きます。その3か月後、議会はプロテスタントの牧師ジャン＝ポール・ラボー・サン＝テティエンヌを議長に選びました。
+              1685年にルイ14世がナントの勅令を廃止してから、フランスではプロテスタントの礼拝が禁じられていました。1787年11月、<Who id="louis-xvi">ルイ16世</Who>はプロテスタントが結婚と出生を届け出ることを認めましたが、公の礼拝と公職からは締め出したままでした。1789年12月24日、議会はすべての職をカトリック以外の人々に開きます。その3か月後、議会はプロテスタントの牧師ジャン＝ポール・ラボー・サン＝テティエンヌを議長に選びました。
             </>
           }
         />
@@ -82,14 +83,14 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              The Sephardim became citizens in January 1790, the Jews of the east only in September 1791. The abbé Henri Grégoire, who
+              The Sephardim became citizens in January 1790, the Jews of the east only in September 1791. The abbé <Who id="gregoire">Henri Grégoire</Who>, who
               pushed for both, also wanted Jews to give up much of what made them different. Historians still argue whether to read
               him as a champion of equality or as a reformer who wanted Jews to vanish into the nation.
             </>
           }
           ja={
             <>
-              セファルディムは1790年1月に市民となり、東部のユダヤ人は1791年9月になってようやく市民となりました。両方を後押ししたグレゴワール神父は、ユダヤ人にほかの人とちがう暮らし方の多くを捨ててほしいとも考えていました。彼を平等の擁護者と読むか、ユダヤ人を国民のなかに溶かして消そうとした改革者と読むかは、今も歴史家のあいだで意見が分かれています。
+              セファルディムは1790年1月に市民となり、東部のユダヤ人は1791年9月になってようやく市民となりました。両方を後押しした<Who id="gregoire">グレゴワール神父</Who>は、ユダヤ人にほかの人とちがう暮らし方の多くを捨ててほしいとも考えていました。彼を平等の擁護者と読むか、ユダヤ人を国民のなかに溶かして消そうとした改革者と読むかは、今も歴史家のあいだで意見が分かれています。
             </>
           }
         />
@@ -102,16 +103,16 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              A few revolutionaries saw the gap. In July 1790 the mathematician Condorcet asked why women, who could become pregnant
+              A few revolutionaries saw the gap. In July 1790 the mathematician <Who id="condorcet">Condorcet</Who> asked why women, who could become pregnant
               or fall ill for a while, should lose rights that no one dreamed of denying to men who had gout every winter. In
-              September 1791, the month the first constitution became law with votes for men only, the playwright Olympe de Gouges
+              September 1791, the month the first constitution became law with votes for men only, the playwright <Who id="olympe-de-gouges">Olympe de Gouges</Who>{" "}
               published the <strong>Declaration of the Rights of Woman and of the Female Citizen</strong>. She took the 1789 text and
               rewrote it article by article.
             </>
           }
           ja={
             <>
-              このすき間に気づいた革命家もわずかにいました。1790年7月、数学者コンドルセは、妊娠したり一時的に体をこわしたりすることがあるからといって、なぜ女性が権利を失わなければならないのか、毎年冬に痛風になる男性からその権利を取り上げようとはだれも考えないのに、と問いかけました。1791年9月、男性にだけ選挙権をあたえる最初の憲法が成立したその月に、劇作家オランプ・ド・グージュは<strong>『女性および女性市民の権利宣言』</strong>を発表しました。彼女は1789年の文章を、条文ごとに書きかえたのです。
+              このすき間に気づいた革命家もわずかにいました。1790年7月、数学者<Who id="condorcet">コンドルセ</Who>は、妊娠したり一時的に体をこわしたりすることがあるからといって、なぜ女性が権利を失わなければならないのか、毎年冬に痛風になる男性からその権利を取り上げようとはだれも考えないのに、と問いかけました。1791年9月、男性にだけ選挙権をあたえる最初の憲法が成立したその月に、劇作家<Who id="olympe-de-gouges">オランプ・ド・グージュ</Who>は<strong>『女性および女性市民の権利宣言』</strong>を発表しました。彼女は1789年の文章を、条文ごとに書きかえたのです。
             </>
           }
         />
@@ -182,15 +183,15 @@ export default function RightsLesson() {
             <>
               In August 1791 the enslaved rose up. Historians of the revolution such as Carolyn Fick and Laurent Dubois stress that
               it was their own work. They planned it on the plantations, and it was led by men such as Boukman, Jean-François, and
-              Georges Biassou, and later by Toussaint Louverture, a freed man who became its greatest general. The French commissioner Léger-Félicité
-              Sonthonax freed them in 1793 because the Republic needed their armies. On 4 February 1794, the day after Jean-Baptiste
-              Belley, who said he was born on the island of Gorée off West Africa and had bought his own freedom, took his seat for Saint-Domingue, the Convention abolished slavery in every
+              Georges Biassou, and later by <Who id="toussaint-louverture">Toussaint Louverture</Who>, a freed man who became its greatest general. The French commissioner <Who id="sonthonax">Léger-Félicité
+              Sonthonax</Who> freed them in 1793, when the Republic needed their armies against Spain and Britain. Historians still debate whether his ideals or the need to keep the colony moved him more. On 4 February 1794, the day after <Who id="belley">Jean-Baptiste
+              Belley</Who>, who said he was born on the island of Gorée off West Africa and had bought his own freedom, took his seat for Saint-Domingue, the Convention abolished slavery in every
               colony.
             </>
           }
           ja={
             <>
-              1791年8月、奴隷たちが蜂起しました。キャロリン・フィックやローラン・デュボワのようなこの革命の歴史家は、それが彼ら自身の行動だったことを強調します。蜂起は農園で計画され、ブクマン、ジャン＝フランソワ、ジョルジュ・ビアスーらに率いられ、のちには解放奴隷で最大の将軍となるトゥサン・ルーヴェルチュールに率いられました。フランスの委員レジェ＝フェリシテ・ソントナが1793年に彼らを解放したのは、共和国が彼らの軍を必要としていたからです。1794年2月4日、西アフリカ沖のゴレ島の生まれだと語り、自分で自由を買い取った元奴隷のジャン＝バティスト・ベレーがサン＝ドマングの議員として議席についた翌日、国民公会はすべての植民地で奴隷制を廃止しました。
+              1791年8月、奴隷たちが蜂起しました。キャロリン・フィックやローラン・デュボワのようなこの革命の歴史家は、それが彼ら自身の行動だったことを強調します。蜂起は農園で計画され、ブクマン、ジャン＝フランソワ、ジョルジュ・ビアスーらに率いられ、のちには解放奴隷で最大の将軍となる<Who id="toussaint-louverture">トゥサン・ルーヴェルチュール</Who>に率いられました。フランスの委員<Who id="sonthonax">レジェ＝フェリシテ・ソントナ</Who>は1793年、共和国がスペインとイギリスに対抗するために彼らの軍を必要としていたときに、彼らを解放しました。彼を動かしたのが理想だったのか、植民地を守る必要だったのかは、今も歴史家のあいだで議論があります。1794年2月4日、西アフリカ沖のゴレ島の生まれだと語り、自分で自由を買い取った元奴隷の<Who id="belley">ジャン＝バティスト・ベレー</Who>がサン＝ドマングの議員として議席についた翌日、国民公会はすべての植民地で奴隷制を廃止しました。
             </>
           }
         />
@@ -199,13 +200,13 @@ export default function RightsLesson() {
         <T
           en={
             <>
-              In 1802 Bonaparte restored slavery in Guadeloupe and sent an army to Saint-Domingue. The people who had lived free for
-              nearly ten years beat it, and on 1 January 1804 Jean-Jacques Dessalines declared Haiti independent.
+              In 1802 <Who id="napoleon">Bonaparte</Who> restored slavery in Guadeloupe and sent an army to Saint-Domingue. The people who had lived free for
+              nearly ten years beat it, and on 1 January 1804 <Who id="dessalines">Jean-Jacques Dessalines</Who> declared Haiti independent.
             </>
           }
           ja={
             <>
-              1802年、ボナパルトはグアドループで奴隷制を復活させ、サン＝ドマングに軍を送ります。10年近く自由に生きてきた人々はその軍を打ち破り、1804年1月1日、ジャン＝ジャック・デサリーヌがハイチの独立を宣言しました。
+              1802年、<Who id="napoleon">ボナパルト</Who>はグアドループで奴隷制を復活させ、サン＝ドマングに軍を送ります。10年近く自由に生きてきた人々はその軍を打ち破り、1804年1月1日、<Who id="dessalines">ジャン＝ジャック・デサリーヌ</Who>がハイチの独立を宣言しました。
             </>
           }
         />

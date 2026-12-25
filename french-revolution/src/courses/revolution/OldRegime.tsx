@@ -3,6 +3,7 @@ import { T } from "../../i18n";
 import { Callout } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { EstatesStage } from "./oldRegime/EstatesStage";
 import { HarvestStage } from "./oldRegime/HarvestStage";
 import { ExceptionsMap } from "./oldRegime/ExceptionsMap";
@@ -57,13 +58,13 @@ export default function OldRegimeLesson() {
             <>
               Each estate had its own <strong>privileges</strong>, rights in law that belonged to one group and not to
               others. Towns, guilds, and whole provinces had privileges too. The two privileged estates were small. In 1789
-              the writer Sieyès counted fewer than 200,000 privileged people. Historians count more, because they define a
+              the writer <Who id="sieyes">Sieyès</Who> counted fewer than 200,000 privileged people. Historians count more, because they define a
               noble family differently. Even the highest count puts clergy and nobles together at about 2 percent of the people.
             </>
           }
           ja={
             <>
-              それぞれの身分には<strong>特権</strong>がありました。特権とは、ある集団だけがもち、ほかの人はもたない、法律上の権利です。都市や同業組合、州全体も特権をもっていました。特権をもつ2つの身分は小さな集団でした。1789年、文筆家のシエイエスは、特権身分は20万人もいないと数えました。歴史家は貴族の家族の数え方がちがうので、もっと多く見積もります。それでもいちばん多い推計で、聖職者と貴族を合わせて人口の約2％です。
+              それぞれの身分には<strong>特権</strong>がありました。特権とは、ある集団だけがもち、ほかの人はもたない、法律上の権利です。都市や同業組合、州全体も特権をもっていました。特権をもつ2つの身分は小さな集団でした。1789年、文筆家の<Who id="sieyes">シエイエス</Who>は、特権身分は20万人もいないと数えました。歴史家は貴族の家族の数え方がちがうので、もっと多く見積もります。それでもいちばん多い推計で、聖職者と貴族を合わせて人口の約2％です。
             </>
           }
         />
@@ -122,14 +123,14 @@ export default function OldRegimeLesson() {
               A rich commoner could buy his way out. The crown had sold about 51,000 <strong>offices</strong>, posts such
               as judge or tax official, which their owners could resell or leave to their heirs, and some of them made the
               holder noble. The office of king's secretary made a family noble once its holder had served 20 years or died
-              in office, so people nicknamed it the <em>savonnette à vilain</em>, the commoner's soap. Necker, the king's
+              in office, so people nicknamed it the <em>savonnette à vilain</em>, the commoner's soap. <Who id="necker">Necker</Who>, the king's
               finance minister, wrote in 1784 that nothing seemed "less rational than to make an object of traffic of
               distinctions and privileges".
             </>
           }
           ja={
             <>
-              豊かな平民は、お金で抜け道を買うことができました。国王は約5万1000の<strong>官職</strong>を売っていました。裁判官や税の役人などの役職で、持ち主は転売したり、子に相続させたりできました。なかには、つくと貴族になれる官職もありました。国王秘書官の職は、20年つとめるか、在職中に亡くなると家族が貴族になれたので、「サヴォネット・ア・ヴィラン（平民を洗う石けん）」とあだ名されました。国王の財務長官だったネッケルは1784年に、「身分の区別や特権を売り買いの品にすることほど、理にかなわないものはない」と書いています。
+              豊かな平民は、お金で抜け道を買うことができました。国王は約5万1000の<strong>官職</strong>を売っていました。裁判官や税の役人などの役職で、持ち主は転売したり、子に相続させたりできました。なかには、つくと貴族になれる官職もありました。国王秘書官の職は、20年つとめるか、在職中に亡くなると家族が貴族になれたので、「サヴォネット・ア・ヴィラン（平民を洗う石けん）」とあだ名されました。国王の財務長官だった<Who id="necker">ネッケル</Who>は1784年に、「身分の区別や特権を売り買いの品にすることほど、理にかなわないものはない」と書いています。
             </>
           }
         />
@@ -143,16 +144,16 @@ export default function OldRegimeLesson() {
         <T
           en={
             <>
-              Louis XVI became king in 1774, at 19. He ruled from <strong>Versailles</strong>, the palace about 20 km west
+              <Who id="louis-xvi">Louis XVI</Who> became king in 1774, at 19. He ruled from <strong>Versailles</strong>, the palace about 20 km west
               of Paris where Louis XIV had moved the court and the government in 1682. In theory his power was absolute: no
-              assembly shared it. His wife, <strong>Marie Antoinette</strong>, was a daughter of the Austrian empress Maria
+              assembly shared it. His wife, <strong><Who id="marie-antoinette">Marie Antoinette</Who></strong>, was a daughter of the Austrian empress Maria
               Theresa. Pamphlets blamed her for the court's spending, and attacks on her grew after the Diamond Necklace
               affair of 1785, a fraud carried out in her name in which she had no part.
             </>
           }
           ja={
             <>
-              ルイ16世は1774年、19歳で国王になりました。国王は<strong>ヴェルサイユ</strong>から国を治めました。パリの西約20kmにあるこの宮殿に、ルイ14世が1682年に宮廷と政府を移していたのです。たてまえでは国王の力は絶対で、その力を分けあう議会はありませんでした。王妃の<strong>マリー・アントワネット</strong>は、オーストリアの女帝マリア・テレジアの娘でした。パンフレットは宮廷のぜいたくを王妃のせいにしました。王妃への攻撃は、1785年の首飾り事件のあとさらにふえました。王妃の名をかたった詐欺事件で、王妃本人は関わっていませんでした。
+              <Who id="louis-xvi">ルイ16世</Who>は1774年、19歳で国王になりました。国王は<strong>ヴェルサイユ</strong>から国を治めました。パリの西約20kmにあるこの宮殿に、ルイ14世が1682年に宮廷と政府を移していたのです。たてまえでは国王の力は絶対で、その力を分けあう議会はありませんでした。王妃の<strong><Who id="marie-antoinette">マリー・アントワネット</Who></strong>は、オーストリアの女帝マリア・テレジアの娘でした。パンフレットは宮廷のぜいたくを王妃のせいにしました。王妃への攻撃は、1785年の首飾り事件のあとさらにふえました。王妃の名をかたった詐欺事件で、王妃本人は関わっていませんでした。
             </>
           }
         />
@@ -204,7 +205,7 @@ export default function OldRegimeLesson() {
         <T
           en={
             <>
-              Some of the king's ministers shared these ideas. <strong>Turgot</strong>, made controller-general of finances
+              Some of the king's ministers shared these ideas. <strong><Who id="turgot">Turgot</Who></strong>, made controller-general of finances
               in August 1774, freed the trade in grain that September. After a poor harvest, prices rose, and in the spring of
               1775 riots spread around Paris. In 1776 he abolished the guilds and the royal corvée, the forced labor
               peasants owed on the roads. The Parlement of Paris, the highest law court, protested, and courtiers who lost
@@ -214,7 +215,7 @@ export default function OldRegimeLesson() {
           }
           ja={
             <>
-              国王の大臣のなかにも、こうした考えをもつ人がいました。1774年8月に財務総監になった<strong>テュルゴー</strong>は、その年の9月に穀物の取引を自由にしました。ところが不作のあとで値段が上がり、1775年の春にはパリのまわりで暴動が広がりました。1776年、テュルゴーは同業組合と、農民が道路工事にかりだされる国王の賦役を廃止しました。最高の法廷であるパリ高等法院は抗議し、改革で損をする宮廷の人々は国王をテュルゴーから引きはなしました。ルイ16世は1776年5月にテュルゴーを解任し、改革の多くはとり消されました。上からの改革はすでに試みられ、特権に負けていたのです。
+              国王の大臣のなかにも、こうした考えをもつ人がいました。1774年8月に財務総監になった<strong><Who id="turgot">テュルゴー</Who></strong>は、その年の9月に穀物の取引を自由にしました。ところが不作のあとで値段が上がり、1775年の春にはパリのまわりで暴動が広がりました。1776年、テュルゴーは同業組合と、農民が道路工事にかりだされる国王の賦役を廃止しました。最高の法廷であるパリ高等法院は抗議し、改革で損をする宮廷の人々は国王をテュルゴーから引きはなしました。ルイ16世は1776年5月にテュルゴーを解任し、改革の多くはとり消されました。上からの改革はすでに試みられ、特権に負けていたのです。
             </>
           }
         />

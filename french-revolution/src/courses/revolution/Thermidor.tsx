@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { Callout } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { T } from "../../i18n";
 import { AssignatChart } from "./thermidor/AssignatChart";
 import { Campaigns } from "./thermidor/Campaigns";
@@ -15,15 +16,15 @@ export default function ThermidorLesson() {
         <T
           en={
             <>
-              The deputies who brought down Robespierre on 9 Thermidor Year II, 27 July 1794, were not peacemakers. Jean-Lambert
-              Tallien, Paul Barras, and Joseph Fouché had run the Terror in the provinces themselves. They turned on Robespierre
+              The deputies who brought down <Who id="robespierre">Robespierre</Who> on 9 Thermidor Year II, 27 July 1794, were not peacemakers. <Who id="tallien">Jean-Lambert
+              Tallien</Who>, <Who id="barras">Paul Barras</Who>, and <Who id="fouche">Joseph Fouché</Who> had run the Terror in the provinces themselves. They turned on Robespierre
               because they feared they would be next. Within weeks, though, the Terror they had served came apart. The Law of 22
               Prairial was repealed on 1 August, and thousands of suspects walked out of prison.
             </>
           }
           ja={
             <>
-              共和暦2年テルミドール9日、1794年7月27日にロベスピエールを倒した議員たちは、平和を求める人々ではありませんでした。ジャン＝ランベール・タリアン、ポール・バラス、ジョゼフ・フーシェは、自分たちも地方で恐怖政治を行っていました。彼らがロベスピエールにそむいたのは、次は自分が処刑されると恐れたからです。それでも数週間のうちに、彼らが支えてきた恐怖政治はくずれていきました。8月1日にプレリアル22日法が廃止され、何千人もの容疑者が牢獄から出てきました。
+              共和暦2年テルミドール9日、1794年7月27日に<Who id="robespierre">ロベスピエール</Who>を倒した議員たちは、平和を求める人々ではありませんでした。<Who id="tallien">ジャン＝ランベール・タリアン</Who>、<Who id="barras">ポール・バラス</Who>、<Who id="fouche">ジョゼフ・フーシェ</Who>は、自分たちも地方で恐怖政治を行っていました。彼らがロベスピエールにそむいたのは、次は自分が処刑されると恐れたからです。それでも数週間のうちに、彼らが支えてきた恐怖政治はくずれていきました。8月1日にプレリアル22日法が廃止され、何千人もの容疑者が牢獄から出てきました。
             </>
           }
         />
@@ -117,12 +118,12 @@ export default function ThermidorLesson() {
               The new system had a weak point. A third of the councils was elected every year, and the Directors could not
               dissolve the councils, nor the councils remove the Directors. When an election went the wrong way, the
               constitution offered no lawful way out. In October 1795, at the very start, royalists in Paris rose up, and
-              Barras called on a young general, Napoleon Bonaparte, to fire on them.
+              Barras called on a young general, <Who id="napoleon">Napoleon Bonaparte</Who>, to fire on them.
             </>
           }
           ja={
             <>
-              この新しいしくみには弱点がありました。議会は毎年3分の1ずつ選びなおされ、総裁は議会を解散できず、議会も総裁をやめさせることができませんでした。選挙の結果が思わしくないとき、憲法のなかには合法的な出口がなかったのです。発足したばかりの1795年10月にパリで王党派が蜂起すると、バラスは若い将軍ナポレオン・ボナパルトに、彼らに向けて大砲を撃たせました。
+              この新しいしくみには弱点がありました。議会は毎年3分の1ずつ選びなおされ、総裁は議会を解散できず、議会も総裁をやめさせることができませんでした。選挙の結果が思わしくないとき、憲法のなかには合法的な出口がなかったのです。発足したばかりの1795年10月にパリで王党派が蜂起すると、バラスは若い将軍<Who id="napoleon">ナポレオン・ボナパルト</Who>に、彼らに向けて大砲を撃たせました。
             </>
           }
         />
@@ -156,15 +157,15 @@ export default function ThermidorLesson() {
         <T
           en={
             <>
-              While the Directors balanced at home, the war went on abroad. In 1796 Bonaparte, now 26 and newly married to
-              Joséphine de Beauharnais, took over the Army of Italy. In eighteen months he beat Piedmont and Austria and set up
+              While the Directors balanced at home, the war went on abroad. In 1796 Bonaparte, now 26 and newly married to{" "}
+              <Who id="josephine">Joséphine de Beauharnais</Who>, took over the Army of Italy. In eighteen months he beat Piedmont and Austria and set up
               republics in northern Italy that France controlled. He also sent home money and works of art, and he negotiated
               peace on his own terms. A government that could not pay its soldiers now depended on a general who could.
             </>
           }
           ja={
             <>
-              総裁たちが国内でつり合いを取っているあいだも、国外では戦争が続いていました。1796年、26歳で、ジョゼフィーヌ・ド・ボアルネと結婚したばかりのボナパルトが、イタリア方面軍の指揮をとりました。1年半のうちに彼はピエモンテとオーストリアを破り、フランスが動かす共和国を北イタリアに作りました。お金や美術品を本国へ送り、和平の交渉も自分の条件で進めました。兵士に給料を払えない政府が、それを払える将軍にたよるようになったのです。
+              総裁たちが国内でつり合いを取っているあいだも、国外では戦争が続いていました。1796年、26歳で、<Who id="josephine">ジョゼフィーヌ・ド・ボアルネ</Who>と結婚したばかりのボナパルトが、イタリア方面軍の指揮をとりました。1年半のうちに彼はピエモンテとオーストリアを破り、フランスが動かす共和国を北イタリアに作りました。お金や美術品を本国へ送り、和平の交渉も自分の条件で進めました。兵士に給料を払えない政府が、それを払える将軍にたよるようになったのです。
             </>
           }
         />
@@ -173,14 +174,14 @@ export default function ThermidorLesson() {
         <T
           en={
             <>
-              In 1798 the Directory and its foreign minister, Charles-Maurice de Talleyrand, sent him to Egypt, a province of the
+              In 1798 the Directory and its foreign minister, <Who id="talleyrand">Charles-Maurice de Talleyrand</Who>, sent him to Egypt, a province of the
               Ottoman Empire, to threaten Britain's route to India. The army won its battles on land, but the British navy
               destroyed its fleet, and the army was stranded. In August 1799 Bonaparte left it behind and sailed for France.
             </>
           }
           ja={
             <>
-              1798年、総裁政府と外務大臣シャルル＝モーリス・ド・タレーランは、イギリスのインドへの道をおびやかすため、彼をオスマン帝国の領土だったエジプトへ送りました。軍は陸の戦いでは勝ちましたが、イギリス海軍に艦隊を沈められ、エジプトに取り残されました。1799年8月、ボナパルトは軍を残してフランスへ向かいました。
+              1798年、総裁政府と外務大臣<Who id="talleyrand">シャルル＝モーリス・ド・タレーラン</Who>は、イギリスのインドへの道をおびやかすため、彼をオスマン帝国の領土だったエジプトへ送りました。軍は陸の戦いでは勝ちましたが、イギリス海軍に艦隊を沈められ、エジプトに取り残されました。1799年8月、ボナパルトは軍を残してフランスへ向かいました。
             </>
           }
         />
@@ -193,14 +194,14 @@ export default function ThermidorLesson() {
             en={
               <>
                 By 1799 the Directory was losing the war against a second coalition of Britain, Austria, and Russia, and its new
-                forced loan on the rich made it more enemies. Emmanuel-Joseph Sieyès, the author of <em>What Is the Third
+                forced loan on the rich made it more enemies. <Who id="sieyes">Emmanuel-Joseph Sieyès</Who>, the author of <em>What Is the Third
                 Estate?</em> in 1789, had been elected a Director in May. He wanted a stronger government and needed a general to
                 help him change the constitution. Bonaparte landed in France on 9 October.
               </>
             }
             ja={
               <>
-                1799年には、総裁政府はイギリス、オーストリア、ロシアの第2回対仏大同盟との戦争に負けかけていて、金持ちに課した新しい強制借款でさらに敵を増やしていました。1789年に『第三身分とは何か』を書いたエマニュエル＝ジョゼフ・シエイエスは、5月に総裁になっていました。彼はもっと強い政府を求め、憲法を変えるのに手を貸す将軍を必要としていました。ボナパルトは10月9日にフランスに上陸しました。
+                1799年には、総裁政府はイギリス、オーストリア、ロシアの第2回対仏大同盟との戦争に負けかけていて、金持ちに課した新しい強制借款でさらに敵を増やしていました。1789年に『第三身分とは何か』を書いた<Who id="sieyes">エマニュエル＝ジョゼフ・シエイエス</Who>は、5月に総裁になっていました。彼はもっと強い政府を求め、憲法を変えるのに手を貸す将軍を必要としていました。ボナパルトは10月9日にフランスに上陸しました。
               </>
             }
           />

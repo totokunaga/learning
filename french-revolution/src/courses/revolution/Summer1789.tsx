@@ -4,6 +4,7 @@ import { Callout } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { EventAtlas } from "../../components/EventAtlas";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { PARIS_VERSAILLES } from "../../geo/views";
 import { VoteStage } from "./summer1789/VoteStage";
 import { FearStage } from "./summer1789/FearStage";
@@ -63,14 +64,14 @@ export default function Summer1789Lesson() {
             <>
               On 20 June the deputies found their hall locked and met in a tennis court nearby. There they swore never to
               separate until France had a constitution. Three days later the king ordered the orders to meet separately,
-              and the Third Estate stayed in its seats. Mirabeau told the king's messenger that they were there "by the
-              will of the people" and would leave only "by the power of bayonets". On 27 June Louis XVI gave way and told
+              and the Third Estate stayed in its seats. <Who id="mirabeau">Mirabeau</Who> told the king's messenger that they were there "by the
+              will of the people" and would leave only "by the power of bayonets". On 27 June <Who id="louis-xvi">Louis XVI</Who> gave way and told
               the clergy and nobles to join.
             </>
           }
           ja={
             <>
-              6月20日、議員たちは議場が閉ざされているのを見て、近くの球戯場に集まりました。そこでかれらは、フランスに憲法ができるまでけっして解散しないと誓いました。3日後、国王は身分ごとに分かれて会議を開くよう命じましたが、第三身分は席を立ちませんでした。ミラボーは国王の使いに、自分たちは「人民の意志によって」ここにいるのであり、「銃剣の力によって」でなければここを去らないと告げました。6月27日、ルイ16世は折れて、聖職者と貴族に議会へ加わるよう命じました。
+              6月20日、議員たちは議場が閉ざされているのを見て、近くの球戯場に集まりました。そこでかれらは、フランスに憲法ができるまでけっして解散しないと誓いました。3日後、国王は身分ごとに分かれて会議を開くよう命じましたが、第三身分は席を立ちませんでした。<Who id="mirabeau">ミラボー</Who>は国王の使いに、自分たちは「人民の意志によって」ここにいるのであり、「銃剣の力によって」でなければここを去らないと告げました。6月27日、<Who id="louis-xvi">ルイ16世</Who>は折れて、聖職者と貴族に議会へ加わるよう命じました。
             </>
           }
         />
@@ -80,7 +81,7 @@ export default function Summer1789Lesson() {
         <T
           en={
             <>
-              Bailly read the oath standing on a table: "We swear never to separate ourselves from the National Assembly,
+              <Who id="bailly">Bailly</Who> read the oath standing on a table: "We swear never to separate ourselves from the National Assembly,
               and to reassemble wherever circumstances require, until the constitution of the realm is drawn up and fixed
               upon solid foundations." One deputy, Joseph Martin-Dauch, signed with the word <em>opposant</em>, against,
               and the Assembly kept his signature to show that opinion was free.
@@ -88,7 +89,7 @@ export default function Summer1789Lesson() {
           }
           ja={
             <>
-              バイイはテーブルの上に立って誓いを読みあげました。「われわれは、国民議会からけっして離れず、状況が求めるところならどこにでも集まり、王国の憲法が定められ、しっかりした土台の上に固まるまで、集まりつづけることを誓う。」議員ジョゼフ・マルタン＝ドーシュだけは、署名に「反対」と書きそえました。議会は、意見の自由を示すために、その署名を残しました。
+              <Who id="bailly">バイイ</Who>はテーブルの上に立って誓いを読みあげました。「われわれは、国民議会からけっして離れず、状況が求めるところならどこにでも集まり、王国の憲法が定められ、しっかりした土台の上に固まるまで、集まりつづけることを誓う。」議員ジョゼフ・マルタン＝ドーシュだけは、署名に「反対」と書きそえました。議会は、意見の自由を示すために、その署名を残しました。
             </>
           }
         />
@@ -103,17 +104,17 @@ export default function Summer1789Lesson() {
           en={
             <>
               Meanwhile about 25,000 troops, many of them foreign regiments, were gathering around Paris and Versailles.
-              On 11 July the king dismissed Necker. Parisians took it as the first step of a move to dissolve the Assembly
+              On 11 July the king dismissed <Who id="necker">Necker</Who>. Parisians took it as the first step of a move to dissolve the Assembly
               by force. They hunted for weapons, took muskets from the Invalides, and on 14 July went to the{" "}
               <strong>Bastille</strong>, a royal fortress and prison, for its gunpowder. About a hundred attackers died
               there. The king pulled back his troops, recalled Necker, and on 17 July came to Paris, where the astronomer{" "}
-              <strong>Bailly</strong> was now mayor and <strong>Lafayette</strong>, a hero of the American war, commanded a
+              <strong>Bailly</strong> was now mayor and <strong><Who id="lafayette">Lafayette</Who></strong>, a hero of the American war, commanded a
               new citizen force, the <strong>National Guard</strong>.
             </>
           }
           ja={
             <>
-              そのあいだに、パリとヴェルサイユのまわりには約2万5000人の兵士が集まっていました。その多くは外国人の連隊でした。7月11日、国王はネッケルを解任します。パリの人々はこれを、力で議会を解散させる動きの第一歩だと受けとりました。人々は武器をさがし、廃兵院から銃を奪い、7月14日には火薬を求めて、国王の要塞であり牢獄でもある<strong>バスティーユ</strong>へ向かいました。攻めた側の死者は約100人でした。国王は兵士を引きあげさせ、ネッケルを呼びもどし、7月17日にパリを訪れました。パリでは天文学者の<strong>バイイ</strong>が市長になり、アメリカ独立戦争の英雄<strong>ラファイエット</strong>が、新しい市民の軍隊である<strong>国民衛兵</strong>の司令官になっていました。
+              そのあいだに、パリとヴェルサイユのまわりには約2万5000人の兵士が集まっていました。その多くは外国人の連隊でした。7月11日、国王は<Who id="necker">ネッケル</Who>を解任します。パリの人々はこれを、力で議会を解散させる動きの第一歩だと受けとりました。人々は武器をさがし、廃兵院から銃を奪い、7月14日には火薬を求めて、国王の要塞であり牢獄でもある<strong>バスティーユ</strong>へ向かいました。攻めた側の死者は約100人でした。国王は兵士を引きあげさせ、ネッケルを呼びもどし、7月17日にパリを訪れました。パリでは天文学者の<strong>バイイ</strong>が市長になり、アメリカ独立戦争の英雄<strong><Who id="lafayette">ラファイエット</Who></strong>が、新しい市民の軍隊である<strong>国民衛兵</strong>の司令官になっていました。
             </>
           }
         />

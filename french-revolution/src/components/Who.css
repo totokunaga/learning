@@ -1,0 +1,19 @@
+/* A person's name has a solid underline in the accent color. A glossary Term has a dashed one in the second accent. */
+.who { text-decoration: underline solid var(--accent) 2px; text-underline-offset: .22em; text-decoration-skip-ink: none; border-radius: 3px; cursor: help; transition: background-color .15s; }
+.who:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.who:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.who-card { position: fixed; z-index: 40; width: min(340px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow: hidden; display: grid; grid-template-columns: 84px 1fr; gap: 10px 12px; align-items: start; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); color: var(--text); box-shadow: 0 10px 30px rgb(0 0 0 / .3); font-size: .88rem; font-weight: 400; font-style: normal; line-height: 1.55; text-align: left; pointer-events: none; animation: who-in .15s ease-out; }
+@keyframes who-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .who-card { animation: none; } }
+
+/* The same crop as a Cast card: --x and --y anchor the face, --zoom enlarges a full-length portrait. */
+.who-frame { display: block; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 8px; background: var(--panel-2); }
+.who-frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--x) var(--y); transform: scale(var(--zoom)); transform-origin: var(--x) var(--y); }
+
+.who-head { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.who-name { font-size: .98rem; line-height: 1.3; overflow-wrap: anywhere; }
+.who-years { font-family: var(--mono); font-size: .78rem; color: var(--muted); }
+.who-role { font-size: .82rem; line-height: 1.4; color: var(--muted); }
+.who-bio { grid-column: 1 / -1; margin: 0; }
+:lang(ja) :is(.who-name, .who-role) { word-break: auto-phrase; }

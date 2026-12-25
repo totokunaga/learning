@@ -1,5 +1,6 @@
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { motion } from "motion/react";
+import { faceCrop } from "../people/face";
 import { PEOPLE, lifespan, type PersonId } from "../people/people";
 import { PHOTOS } from "../photos";
 import type { Photo } from "../photos/types";
@@ -30,8 +31,6 @@ export function Cast({ ids, title = WHO }: { ids: readonly PersonId[]; title?: B
           const person = PEOPLE[id];
           const photo = PHOTOS.get(person.photo);
           if (!photo) throw new Error(`Portrait "${person.photo}" is in the people manifest but was not fetched. Run: bun run photos`);
-          const face = person.face ?? { x: 50, y: 20, zoom: 1 };
-          const frame = { "--x": `${face.x}%`, "--y": `${face.y}%`, "--zoom": face.zoom } as CSSProperties;
           const years = lifespan(person);
           const label: Bi = {
             en: `${person.name.en}, ${years.en}. ${person.role.en}. Enlarge portrait`,
@@ -40,7 +39,7 @@ export function Cast({ ids, title = WHO }: { ids: readonly PersonId[]; title?: B
           return (
             <motion.li key={id} {...entrance(i)}>
               <button type="button" className="cast-card" aria-haspopup="dialog" aria-label={t(label)} onClick={() => setOpen(photo)}>
-                <span className="cast-frame" style={frame}>
+                <span className="cast-frame" style={faceCrop(person)}>
                   <img src={`${import.meta.env.BASE_URL}${photo.src}`} alt={t(photo.alt)} loading="lazy" decoding="async" />
                 </span>
                 <span className="cast-name">{t(person.name)}</span>

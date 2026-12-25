@@ -2,6 +2,7 @@ import { MotionConfig } from "motion/react";
 import { Callout } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { T } from "../../i18n";
 import { BrumaireMap } from "./bonaparte/BrumaireMap";
 import { Plebiscites } from "./bonaparte/Plebiscites";
@@ -15,15 +16,15 @@ export default function BonaparteLesson() {
         <T
           en={
             <>
-              In the autumn of 1799, Sieyès had a plan to give the Republic a stronger government, and he needed a general to
-              protect it. He had a candidate in mind, but that general was killed in battle in August. Then Bonaparte came home from Egypt. On 18 and 19 Brumaire
+              In the autumn of 1799, <Who id="sieyes">Sieyès</Who> had a plan to give the Republic a stronger government, and he needed a general to
+              protect it. He had a candidate in mind, but that general was killed in battle in August. Then <Who id="napoleon">Bonaparte</Who> came home from Egypt. On 18 and 19 Brumaire
               Year VIII, 9 and 10 November 1799, the two men overthrew the Directory. It took them two days, and on the second
               day the coup nearly failed.
             </>
           }
           ja={
             <>
-              1799年の秋、シエイエスは共和国にもっと強い政府をあたえる計画を持っていて、それを守ってくれる将軍を必要としていました。目をつけていた将軍は8月に戦死しましたが、そこへボナパルトがエジプトから帰ってきました。共和暦8年ブリュメール18日と19日、1799年11月9日と10日、2人は総裁政府をたおしました。それには2日かかり、2日目にはクーデタはあやうく失敗するところでした。
+              1799年の秋、<Who id="sieyes">シエイエス</Who>は共和国にもっと強い政府をあたえる計画を持っていて、それを守ってくれる将軍を必要としていました。目をつけていた将軍は8月に戦死しましたが、そこへ<Who id="napoleon">ボナパルト</Who>がエジプトから帰ってきました。共和暦8年ブリュメール18日と19日、1799年11月9日と10日、2人は総裁政府をたおしました。それには2日かかり、2日目にはクーデタはあやうく失敗するところでした。
             </>
           }
         />
@@ -39,13 +40,13 @@ export default function BonaparteLesson() {
             <>
               The plotters wanted their coup to look lawful. The councils would vote to change the constitution themselves,
               away from the crowds of Paris and under the guard of soldiers. On the second day, the deputies of the Council of
-              Five Hundred refused. What saved the coup was not the general but his younger brother Lucien, aged 24, who
+              Five Hundred refused. What saved the coup was not the general but his younger brother <Who id="lucien-bonaparte">Lucien</Who>, aged 24, who
               presided over the very council that was resisting.
             </>
           }
           ja={
             <>
-              陰謀を計画した人々は、クーデタを合法に見せたいと考えました。パリの群衆から離れ、兵士に守られた場所で、議会そのものに憲法を変える採決をさせるつもりだったのです。ところが2日目、五百人会の議員たちはこれをこばみました。クーデタを救ったのは将軍ではなく、24歳の弟リュシアンでした。彼は、まさに抵抗していたその議会の議長だったのです。
+              陰謀を計画した人々は、クーデタを合法に見せたいと考えました。パリの群衆から離れ、兵士に守られた場所で、議会そのものに憲法を変える採決をさせるつもりだったのです。ところが2日目、五百人会の議員たちはこれをこばみました。クーデタを救ったのは将軍ではなく、24歳の弟<Who id="lucien-bonaparte">リュシアン</Who>でした。彼は、まさに抵抗していたその議会の議長だったのです。
             </>
           }
         />
@@ -63,14 +64,14 @@ export default function BonaparteLesson() {
               Sieyès drafted a constitution full of checks, but Bonaparte rewrote it around himself. Under the{" "}
               <strong>Constitution of Year VIII</strong>, dated 13 December 1799, three <strong>consuls</strong> led the
               Republic, and the First Consul, Bonaparte, held the real power. He proposed the laws, appointed the ministers and
-              officials, and commanded the army. The Second Consul, the lawyer Jean-Jacques-Régis de Cambacérès, advised him. Four
+              officials, and commanded the army. The Second Consul, the lawyer <Who id="cambaceres">Jean-Jacques-Régis de Cambacérès</Who>, advised him. Four
               assemblies shared out what was left. One drafted laws, one debated them without voting, one voted on them without
               debating, and a Senate guarded the constitution.
             </>
           }
           ja={
             <>
-              シエイエスは権力をたがいにおさえ合う憲法の案を作りましたが、ボナパルトはそれを自分を中心に書きかえました。1799年12月13日付けの<strong>共和暦8年憲法</strong>のもとで、共和国は3人の<strong>統領</strong>が率い、本当の権力は第一統領のボナパルトがにぎりました。彼は法律を提案し、大臣や役人を任命し、軍を指揮しました。第二統領の法律家ジャン＝ジャック＝レジス・ド・カンバセレスは彼の相談役でした。残りの権限は4つの議会で分けられました。1つは法案を作り、1つは採決せずに議論し、1つは議論せずに採決し、元老院が憲法を見守りました。
+              シエイエスは権力をたがいにおさえ合う憲法の案を作りましたが、ボナパルトはそれを自分を中心に書きかえました。1799年12月13日付けの<strong>共和暦8年憲法</strong>のもとで、共和国は3人の<strong>統領</strong>が率い、本当の権力は第一統領のボナパルトがにぎりました。彼は法律を提案し、大臣や役人を任命し、軍を指揮しました。第二統領の法律家<Who id="cambaceres">ジャン＝ジャック＝レジス・ド・カンバセレス</Who>は彼の相談役でした。残りの権限は4つの議会で分けられました。1つは法案を作り、1つは採決せずに議論し、1つは議論せずに採決し、元老院が憲法を見守りました。
             </>
           }
         />
@@ -98,7 +99,7 @@ export default function BonaparteLesson() {
           en={
             <>
               Many people did want what Bonaparte offered. In June 1800 he beat the Austrians at Marengo in Italy. In July 1801
-              the <strong>Concordat</strong> with Pope Pius VII let Catholics worship openly again. It called Catholicism the
+              the <strong>Concordat</strong> with <Who id="pius-vii">Pope Pius VII</Who> let Catholics worship openly again. It called Catholicism the
               religion of the great majority of French citizens, not the religion of the state, and it left the Church lands
               sold since 1790 with their buyers. In March 1802 the Peace of Amiens ended the war with Britain for about a year. That
               summer the second plebiscite made Bonaparte consul for life.
@@ -106,7 +107,7 @@ export default function BonaparteLesson() {
           }
           ja={
             <>
-              ボナパルトが差し出したものを、多くの人は本当に望んでいました。1800年6月、彼はイタリアのマレンゴでオーストリア軍を破りました。1801年7月には、教皇ピウス7世との<strong>政教協約（コンコルダ）</strong>によって、カトリック信者はふたたびおおっぴらに礼拝できるようになりました。この協約は、カトリックを国の宗教ではなく「フランス市民の大多数の宗教」とよび、1790年から売られてきた教会の土地は買い手のものとして残しました。1802年3月のアミアンの和約で、イギリスとの戦争はおよそ1年のあいだ止まりました。その夏、2回目の国民投票でボナパルトは終身統領になりました。
+              ボナパルトが差し出したものを、多くの人は本当に望んでいました。1800年6月、彼はイタリアのマレンゴでオーストリア軍を破りました。1801年7月には、<Who id="pius-vii">教皇ピウス7世</Who>との<strong>政教協約（コンコルダ）</strong>によって、カトリック信者はふたたびおおっぴらに礼拝できるようになりました。この協約は、カトリックを国の宗教ではなく「フランス市民の大多数の宗教」とよび、1790年から売られてきた教会の土地は買い手のものとして残しました。1802年3月のアミアンの和約で、イギリスとの戦争はおよそ1年のあいだ止まりました。その夏、2回目の国民投票でボナパルトは終身統領になりました。
             </>
           }
         />
@@ -159,13 +160,13 @@ export default function BonaparteLesson() {
             en={
               <>
                 A popular story says Napoleon snatched the crown from the Pope's hands. In fact the ceremony had been planned in
-                advance: Pius VII blessed the crowns, and Napoleon placed one on his own head and then crowned Joséphine. David
+                advance: Pius VII blessed the crowns, and Napoleon placed one on his own head and then crowned <Who id="josephine">Joséphine</Who>. David
                 first sketched the Emperor crowning himself, then chose to paint the moment he crowns Joséphine.
               </>
             }
             ja={
               <>
-                ナポレオンが教皇の手から冠をうばい取った、という話がよく語られます。実際には、式の進め方は前もって決められていました。ピウス7世が冠を祝福し、ナポレオンが自分の頭に冠をのせ、それからジョゼフィーヌに冠をさずけたのです。ダヴィッドは最初、皇帝が自分に冠をかぶせる場面を下絵にしましたが、のちにジョゼフィーヌに冠をさずける瞬間を描くことにしました。
+                ナポレオンが教皇の手から冠をうばい取った、という話がよく語られます。実際には、式の進め方は前もって決められていました。ピウス7世が冠を祝福し、ナポレオンが自分の頭に冠をのせ、それから<Who id="josephine">ジョゼフィーヌ</Who>に冠をさずけたのです。ダヴィッドは最初、皇帝が自分に冠をかぶせる場面を下絵にしましたが、のちにジョゼフィーヌに冠をさずける瞬間を描くことにしました。
               </>
             }
           />

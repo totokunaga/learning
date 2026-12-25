@@ -4,6 +4,7 @@ import { Callout } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { EventAtlas } from "../../components/EventAtlas";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { FRANCE } from "../../geo/views";
 import { AccountsStage } from "./crisis/AccountsStage";
 import { AttemptsStage } from "./crisis/AttemptsStage";
@@ -42,14 +43,14 @@ export default function CrisisLesson() {
             <>
               From 1778 to 1783 France fought Britain on the side of the American colonists. The war helped win American
               independence, and historians put its cost to France at between 1.3 and 1.5 billion livres. Jacques{" "}
-              <strong>Necker</strong>, a banker from Geneva who ran the king's finances from 1777, paid for it with loans
+              <strong><Who id="necker">Necker</Who></strong>, a banker from Geneva who ran the king's finances from 1777, paid for it with loans
               instead of new taxes. In 1781 he published an account of the treasury that showed a surplus, because it left
               the war out.
             </>
           }
           ja={
             <>
-              1778年から1783年まで、フランスはアメリカの植民地の人々の側に立ってイギリスと戦いました。この戦争はアメリカの独立を助けましたが、歴史家はフランスの戦費を13億〜15億リーヴルと見積もっています。1777年から国王の財政をまかされていたジュネーヴ出身の銀行家<strong>ネッケル</strong>は、新しい税ではなく借金で戦費をまかないました。1781年、ネッケルは国庫の報告書を公表し、黒字を示しました。戦争の費用を入れていなかったからです。
+              1778年から1783年まで、フランスはアメリカの植民地の人々の側に立ってイギリスと戦いました。この戦争はアメリカの独立を助けましたが、歴史家はフランスの戦費を13億〜15億リーヴルと見積もっています。1777年から国王の財政をまかされていたジュネーヴ出身の銀行家<strong><Who id="necker">ネッケル</Who></strong>は、新しい税ではなく借金で戦費をまかないました。1781年、ネッケルは国庫の報告書を公表し、黒字を示しました。戦争の費用を入れていなかったからです。
             </>
           }
         />
@@ -79,16 +80,16 @@ export default function CrisisLesson() {
         <T
           en={
             <>
-              In August 1786 the controller-general, <strong>Calonne</strong>, told the king that the crown was close to
+              In August 1786 the controller-general, <strong><Who id="calonne">Calonne</Who></strong>, told the king that the crown was close to
               bankruptcy. His answer was a single land tax that every landowner would pay, nobles and clergy too. Rather
               than face the Parlement, he asked a hand-picked <strong>Assembly of Notables</strong> to approve it in
-              February 1787. They refused. His successor, Archbishop <strong>Loménie de Brienne</strong>, sent the tax to
+              February 1787. They refused. His successor, Archbishop <strong><Who id="brienne">Loménie de Brienne</Who></strong>, sent the tax to
               the Parlement of Paris, which declared that only the Estates-General could consent to new taxes.
             </>
           }
           ja={
             <>
-              1786年8月、財務総監<strong>カロンヌ</strong>は国王に、王室は破産寸前だと伝えました。カロンヌの案は、貴族も聖職者もふくめ、土地の持ち主全員が払う1つの土地税でした。カロンヌは高等法院と争うかわりに、1787年2月、国王が選んだ<strong>名士会</strong>にこの案を認めてもらおうとしましたが、名士たちは拒みました。あとをついだ大司教<strong>ロメニー・ド・ブリエンヌ</strong>は税をパリ高等法院に送りましたが、高等法院は、新しい税に同意できるのは全国三部会だけだと宣言しました。
+              1786年8月、財務総監<strong><Who id="calonne">カロンヌ</Who></strong>は国王に、王室は破産寸前だと伝えました。カロンヌの案は、貴族も聖職者もふくめ、土地の持ち主全員が払う1つの土地税でした。カロンヌは高等法院と争うかわりに、1787年2月、国王が選んだ<strong>名士会</strong>にこの案を認めてもらおうとしましたが、名士たちは拒みました。あとをついだ大司教<strong><Who id="brienne">ロメニー・ド・ブリエンヌ</Who></strong>は税をパリ高等法院に送りましたが、高等法院は、新しい税に同意できるのは全国三部会だけだと宣言しました。
             </>
           }
         />
@@ -150,13 +151,13 @@ export default function CrisisLesson() {
               should meet as in 1614, with the three orders voting separately, so that clergy and nobles could outvote the
               Third Estate two to one. In December the king's council gave the Third Estate as many deputies as the other
               two together, but said nothing about how they would vote. In January 1789 the priest Emmanuel Joseph{" "}
-              <strong>Sieyès</strong> answered in a pamphlet that the Third Estate was the nation. Estimates of how many
+              <strong><Who id="sieyes">Sieyès</Who></strong> answered in a pamphlet that the Third Estate was the nation. Estimates of how many
               copies sold range from 30,000 to 300,000.
             </>
           }
           ja={
             <>
-              全国三部会の召集が決まると、次はどう開くかが問題になりました。1788年9月、高等法院は1614年と同じ形で開くべきだと決めました。3つの身分が別々に投票するので、聖職者と貴族が2対1で第三身分を負かせる形です。12月、国王の顧問会議は第三身分の議員の数をほかの2つの身分を合わせた数と同じにしましたが、どう投票するかは決めませんでした。1789年1月、聖職者のエマニュエル・ジョゼフ・<strong>シエイエス</strong>は、パンフレットで「第三身分こそが国民だ」と答えました。売れた部数の推計は、3万部から30万部まで開きがあります。
+              全国三部会の召集が決まると、次はどう開くかが問題になりました。1788年9月、高等法院は1614年と同じ形で開くべきだと決めました。3つの身分が別々に投票するので、聖職者と貴族が2対1で第三身分を負かせる形です。12月、国王の顧問会議は第三身分の議員の数をほかの2つの身分を合わせた数と同じにしましたが、どう投票するかは決めませんでした。1789年1月、聖職者のエマニュエル＝ジョゼフ・<strong><Who id="sieyes">シエイエス</Who></strong>は、パンフレットで「第三身分こそが国民だ」と答えました。売れた部数の推計は、3万部から30万部まで開きがあります。
             </>
           }
         />

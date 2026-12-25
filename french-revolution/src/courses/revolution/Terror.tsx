@@ -3,6 +3,7 @@ import { T } from "../../i18n";
 import { Callout } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { ParisDay } from "./paris-day/ParisDay";
 import { Besieged } from "./terror/Besieged";
 import { Sentences } from "./terror/Sentences";
@@ -62,14 +63,14 @@ export default function TerrorLesson() {
         <T
           en={
             <>
-              On 13 July Charlotte Corday, a 24-year-old from Normandy who admired the Girondins, talked her way into
-              Marat's rooms and stabbed him in his bath. At her trial she said she had killed one man to save a hundred
+              On 13 July <Who id="corday">Charlotte Corday</Who>, a 24-year-old from Normandy who admired the Girondins, talked her way into{" "}
+              <Who id="marat">Marat</Who>'s rooms and stabbed him in his bath. At her trial she said she had killed one man to save a hundred
               thousand. She was guillotined four days later, and Marat became a martyr of the Revolution.
             </>
           }
           ja={
             <>
-              7月13日、ジロンド派をしたっていたノルマンディー出身の24歳、シャルロット・コルデーが、うまく言いくるめてマラの部屋に入り、浴槽の中の彼を刺しました。裁判で彼女は、10万人を救うために1人を殺したと述べました。彼女は4日後にギロチンで処刑され、マラは革命の殉教者になりました。
+              7月13日、ジロンド派をしたっていたノルマンディー出身の24歳、<Who id="corday">シャルロット・コルデー</Who>が、うまく言いくるめて<Who id="marat">マラ</Who>の部屋に入り、浴槽の中の彼を刺しました。裁判で彼女は、10万人を救うために1人を殺したと述べました。彼女は4日後にギロチンで処刑され、マラは革命の殉教者になりました。
             </>
           }
         />
@@ -112,9 +113,9 @@ export default function TerrorLesson() {
         <T
           en={
             <>
-              In Paris, the Revolutionary Tribunal sent Marie Antoinette to the guillotine on 16 October, then the leading
-              Girondin deputies on 31 October, Madame Roland on 8 November, and Bailly, the first mayor of Paris, on 12 November. In
-              the provinces, deputies on mission crushed the revolts. At Lyon, under Collot d'Herbois and Fouché, special
+              In Paris, the Revolutionary Tribunal sent <Who id="marie-antoinette">Marie Antoinette</Who> to the guillotine on 16 October, then the leading
+              Girondin deputies on 31 October, <Who id="madame-roland">Madame Roland</Who> on 8 November, and <Who id="bailly">Bailly</Who>, the first mayor of Paris, on 12 November. In
+              the provinces, deputies on mission crushed the revolts. At Lyon, under Collot d'Herbois and <Who id="fouche">Fouché</Who>, special
               courts passed nearly 1,900 death sentences, and on 4 and 5 December prisoners were shot in groups with
               cannon. At Nantes, the deputy Carrier had prisoners drowned in the Loire over the winter, between 1,800 and
               4,800 of them. From January 1794 columns of soldiers marched through the Vendée burning villages. Historians
@@ -123,7 +124,7 @@ export default function TerrorLesson() {
           }
           ja={
             <>
-              パリでは、革命裁判所が10月16日にマリー・アントワネットを、10月31日にジロンド派のおもな議員たちを、11月8日にロラン夫人を、11月12日にパリの最初の市長バイイをギロチンに送りました。地方では、派遣議員が反乱をおさえつけました。リヨンでは、コロー・デルボワとフーシェのもとで特別な法廷が2000人近くに死刑を言いわたし、12月4日と5日には囚人がまとめて大砲で撃たれました。ナントでは、議員のカリエが冬のあいだに囚人をロワール川に沈めさせ、その数は1800人から4800人とされます。1794年1月からは、兵士の部隊が村を焼きながらヴァンデを進みました。歴史家の推定では、この「地獄部隊」に殺された人は2万人から5万人で、その多くは戦闘員ではありませんでした。
+              パリでは、革命裁判所が10月16日に<Who id="marie-antoinette">マリー・アントワネット</Who>を、10月31日にジロンド派のおもな議員たちを、11月8日に<Who id="madame-roland">ロラン夫人</Who>を、11月12日にパリの最初の市長<Who id="bailly">バイイ</Who>をギロチンに送りました。地方では、派遣議員が反乱をおさえつけました。リヨンでは、コロー・デルボワと<Who id="fouche">フーシェ</Who>のもとで特別な法廷が2000人近くに死刑を言いわたし、12月4日と5日には囚人がまとめて大砲で撃たれました。ナントでは、議員のカリエが冬のあいだに囚人をロワール川に沈めさせ、その数は1800人から4800人とされます。1794年1月からは、兵士の部隊が村を焼きながらヴァンデを進みました。歴史家の推定では、この「地獄部隊」に殺された人は2万人から5万人で、その多くは戦闘員ではありませんでした。
             </>
           }
         />
@@ -179,9 +180,9 @@ export default function TerrorLesson() {
         <T
           en={
             <>
-              In the spring of 1794 the revolutionaries turned on each other. Hébert and his allies, who demanded more
-              terror and an end to Christian worship, went to the guillotine on 24 March. Danton and Desmoulins, who had
-              called for mercy, followed on 5 April. Two months earlier Robespierre had explained his thinking to the
+              In the spring of 1794 the revolutionaries turned on each other. <Who id="hebert">Hébert</Who> and his allies, who demanded more
+              terror and an end to Christian worship, went to the guillotine on 24 March. <Who id="danton">Danton</Who> and <Who id="desmoulins">Desmoulins</Who>, who had
+              called for mercy, followed on 5 April. Two months earlier <Who id="robespierre">Robespierre</Who> had explained his thinking to the
               Convention: "If the mainspring of popular government in peacetime is virtue, the mainspring of popular
               government in revolution is at once virtue and terror: virtue, without which terror is fatal; terror, without
               which virtue is powerless."
@@ -189,7 +190,7 @@ export default function TerrorLesson() {
           }
           ja={
             <>
-              1794年の春、革命家たちはたがいに争いはじめました。もっと恐怖を、そしてキリスト教の礼拝をやめさせることを求めたエベールとその仲間は、3月24日にギロチンにかけられました。寛大さを求めたダントンとデムーランが、4月5日に続きました。その2か月前、ロベスピエールは国民公会で自分の考えをこう説明していました。「平時における人民の政府の原動力が徳であるとすれば、革命における人民の政府の原動力は、徳と恐怖の両方である。徳がなければ恐怖は災いとなり、恐怖がなければ徳は無力である」。
+              1794年の春、革命家たちはたがいに争いはじめました。もっと恐怖を、そしてキリスト教の礼拝をやめさせることを求めた<Who id="hebert">エベール</Who>とその仲間は、3月24日にギロチンにかけられました。寛大さを求めた<Who id="danton">ダントン</Who>と<Who id="desmoulins">デムーラン</Who>が、4月5日に続きました。その2か月前、<Who id="robespierre">ロベスピエール</Who>は国民公会で自分の考えをこう説明していました。「平時における人民の政府の原動力が徳であるとすれば、革命における人民の政府の原動力は、徳と恐怖の両方である。徳がなければ恐怖は災いとなり、恐怖がなければ徳は無力である」。
             </>
           }
         />
@@ -220,13 +221,13 @@ export default function TerrorLesson() {
           en={
             <>
               On 26 July, 8 Thermidor, Robespierre told the Convention that there were traitors in the government, but he
-              would not name them. Deputies who feared they were on his list, among them Tallien, Fouché, and Barras, spent
+              would not name them. Deputies who feared they were on his list, among them <Who id="tallien">Tallien</Who>, Fouché, and <Who id="barras">Barras</Who>, spent
               the night looking for allies on the Plain. The next day is told below hour by hour.
             </>
           }
           ja={
             <>
-              7月26日、つまりテルミドール8日、ロベスピエールは国民公会で、政府のなかに裏切り者がいると言いましたが、名前は言いませんでした。自分がその名簿に入っているのではと恐れた議員たち、タリアン、フーシェ、バラスらは、その夜、平原派に味方を探してまわりました。次の日のできごとを、下で1時間ごとに追います。
+              7月26日、つまりテルミドール8日、ロベスピエールは国民公会で、政府のなかに裏切り者がいると言いましたが、名前は言いませんでした。自分がその名簿に入っているのではと恐れた議員たち、<Who id="tallien">タリアン</Who>、フーシェ、<Who id="barras">バラス</Who>らは、その夜、平原派に味方を探してまわりました。次の日のできごとを、下で1時間ごとに追います。
             </>
           }
         />

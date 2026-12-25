@@ -4,6 +4,7 @@ import { Callout, Stage } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { EventAtlas } from "../../components/EventAtlas";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { FRANCE } from "../../geo/views";
 import { CalendarDial } from "./republic/CalendarDial";
 import { RollCall } from "./republic/RollCall";
@@ -43,9 +44,9 @@ export default function RepublicLesson() {
         <T
           en={
             <>
-              The deputies sat on rising tiers. Robespierre, Danton, Marat, and most of the deputies for Paris took the high
-              benches on the left, so they were called the <strong>Mountain</strong>. Facing them were Brissot's friends,
-              the Girondins, who met at the home of Madame Roland. The deputies in between were called the{" "}
+              The deputies sat on rising tiers. <Who id="robespierre">Robespierre</Who>, <Who id="danton">Danton</Who>, <Who id="marat">Marat</Who>, and most of the deputies for Paris took the high
+              benches on the left, so they were called the <strong>Mountain</strong>. Facing them were <Who id="brissot">Brissot</Who>'s friends,
+              the Girondins, who met at the home of <Who id="madame-roland">Madame Roland</Who>. The deputies in between were called the{" "}
               <strong>Plain</strong>. There were no party lists, so historians count the groups differently. Alison Patrick
               counted about 300 deputies with the Mountain and 178 with the Girondins, which left the Plain to decide most
               votes.
@@ -53,9 +54,9 @@ export default function RepublicLesson() {
           }
           ja={
             <>
-              議員たちは階段状の席に座りました。ロベスピエール、ダントン、マラ、そしてパリ選出の議員の多くは左側の高い席に座ったので、
+              議員たちは階段状の席に座りました。<Who id="robespierre">ロベスピエール</Who>、<Who id="danton">ダントン</Who>、<Who id="marat">マラ</Who>、そしてパリ選出の議員の多くは左側の高い席に座ったので、
               <strong>山岳派</strong>
-              とよばれました。その向かいには、ロラン夫人の家に集まるブリソの仲間、ジロンド派がいました。そのあいだに座った議員たちは
+              とよばれました。その向かいには、<Who id="madame-roland">ロラン夫人</Who>の家に集まる<Who id="brissot">ブリソ</Who>の仲間、ジロンド派がいました。そのあいだに座った議員たちは
               <strong>平原派</strong>
               とよばれました。党の名簿はなかったので、歴史家によってグループの数え方はちがいます。アリソン・パトリックの数えたところでは、山岳派は約300人、ジロンド派は178人で、多くの採決は平原派しだいでした。
             </>
@@ -94,15 +95,15 @@ export default function RepublicLesson() {
           en={
             <>
               The constitution of 1791 said the king's person was inviolable. The worst it allowed was to remove him from
-              the throne, and that had already happened. On 13 November 1792 Louis Antoine de Saint-Just, 25 years old,
+              the throne, and that had already happened. On 13 November 1792 <Who id="saint-just">Louis Antoine de Saint-Just</Who>, 25 years old,
               told the Convention that Louis should not be tried at all, but fought as an enemy, because no one can reign
               innocently. A week later a locksmith showed a minister a hidden iron chest in the walls of the Tuileries. Its
-              papers showed that the king had paid for secret advice, including from Mirabeau, the great speaker of 1789.
+              papers showed that the king had paid for secret advice, including from <Who id="mirabeau">Mirabeau</Who>, the great speaker of 1789.
             </>
           }
           ja={
             <>
-              1791年の憲法は、国王の身体は不可侵だと定めていました。許されたいちばん重い処分は王位から退けることで、それはもう行われていました。1792年11月13日、25歳のルイ・アントワーヌ・ド・サン＝ジュストは、ルイを裁判にかける必要はなく、敵として戦うべきだと国民公会で述べました。罪なく王として治めることはできない、というのです。その1週間後、1人の錠前師が、テュイルリー宮殿の壁に隠された鉄の戸棚を大臣に教えました。中の書類から、国王が1789年の名演説家ミラボーなどに金をはらって、ひそかに助言を受けていたことがわかりました。
+              1791年の憲法は、国王の身体は不可侵だと定めていました。許されたいちばん重い処分は王位から退けることで、それはもう行われていました。1792年11月13日、25歳の<Who id="saint-just">ルイ・アントワーヌ・ド・サン＝ジュスト</Who>は、ルイを裁判にかける必要はなく、敵として戦うべきだと国民公会で述べました。罪なく王として治めることはできない、というのです。その1週間後、1人の錠前師が、テュイルリー宮殿の壁に隠された鉄の戸棚を大臣に教えました。中の書類から、国王が1789年の名演説家<Who id="mirabeau">ミラボー</Who>などに金をはらって、ひそかに助言を受けていたことがわかりました。
             </>
           }
         />
@@ -133,14 +134,14 @@ export default function RepublicLesson() {
           <T
             en={
               <>
-                One deputy for Paris was the king's own cousin, the former Duke of Orléans, who now called himself Philippe
-                Égalité, "Equality." He voted for death. He was guillotined himself in November 1793, and in 1830 his son
+                One deputy for Paris was the king's own cousin, the former Duke of Orléans, who now called himself <Who id="philippe-egalite">Philippe
+                Égalité</Who>, "Equality." He voted for death. He was guillotined himself in November 1793, and in 1830 his son
                 became King Louis-Philippe.
               </>
             }
             ja={
               <>
-                パリ選出の議員の1人は、国王のいとこで元オルレアン公の、フィリップ・エガリテ（「平等」）と名のる人物でした。彼は死刑に投票しました。彼自身も1793年11月にギロチンで処刑され、1830年には彼の息子がルイ＝フィリップ王になりました。
+                パリ選出の議員の1人は、国王のいとこで元オルレアン公の、<Who id="philippe-egalite">フィリップ・エガリテ</Who>（「平等」）と名のる人物でした。彼は死刑に投票しました。彼自身も1793年11月にギロチンで処刑され、1830年には彼の息子がルイ＝フィリップ王になりました。
               </>
             }
           />
@@ -151,11 +152,11 @@ export default function RepublicLesson() {
         <T
           en={
             <>
-              Louis XVI was guillotined at 10:22 in the morning on 21 January 1793, on the Place de la Révolution, today's
+              <Who id="louis-xvi">Louis XVI</Who> was guillotined at 10:22 in the morning on 21 January 1793, on the Place de la Révolution, today's
               Place de la Concorde.
             </>
           }
-          ja={<>ルイ16世は1793年1月21日の午前10時22分、革命広場（今のコンコルド広場）でギロチンにかけられました。</>}
+          ja={<><Who id="louis-xvi">ルイ16世</Who>は1793年1月21日の午前10時22分、革命広場（今のコンコルド広場）でギロチンにかけられました。</>}
         />
       </p>
       <RealPhotos ids={["execution-louis-xvi"]} />
@@ -190,7 +191,7 @@ export default function RepublicLesson() {
               The Convention answered with new tools of emergency rule: deputies sent out to the departments, a{" "}
               <strong>Revolutionary Tribunal</strong>, and a <strong>Committee of Public Safety</strong>. The Girondins
               blamed Paris for the disorder. They had Marat tried, though the Tribunal acquitted him, and a commission they
-              set up arrested the journalist Hébert. The sections answered with an insurrection. Step through the spring to
+              set up arrested the journalist <Who id="hebert">Hébert</Who>. The sections answered with an insurrection. Step through the spring to
               see how each blow led to the next.
             </>
           }
@@ -198,7 +199,7 @@ export default function RepublicLesson() {
             <>
               国民公会は、非常時の政治のための新しい道具でこたえました。各県へ送られる議員、<strong>革命裁判所</strong>
               、そして<strong>公安委員会</strong>
-              です。ジロンド派は、混乱はパリのせいだと責めました。マラを裁判にかけましたが、革命裁判所は彼を無罪にしました。ジロンド派がつくった委員会は、記者のエベールを逮捕しました。パリのセクションは蜂起でこたえました。春の出来事を1つずつ進めて、それぞれの打撃が次の出来事をどう生んだかを見てください。
+              です。ジロンド派は、混乱はパリのせいだと責めました。マラを裁判にかけましたが、革命裁判所は彼を無罪にしました。ジロンド派がつくった委員会は、記者の<Who id="hebert">エベール</Who>を逮捕しました。パリのセクションは蜂起でこたえました。春の出来事を1つずつ進めて、それぞれの打撃が次の出来事をどう生んだかを見てください。
             </>
           }
         />

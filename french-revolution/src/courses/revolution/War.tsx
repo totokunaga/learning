@@ -3,6 +3,7 @@ import { T } from "../../i18n";
 import { Callout } from "../../components/ui";
 import { Cast } from "../../components/Cast";
 import { RealPhotos } from "../../components/RealPhotos";
+import { Who } from "../../components/Who";
 import { ParisDay } from "./paris-day/ParisDay";
 import { Invasion } from "./war/Invasion";
 import { WarHopes } from "./war/WarHopes";
@@ -42,13 +43,13 @@ export default function WarLesson() {
             <>
               The deputies soon split into groups. The <strong>Feuillants</strong> wanted to keep the constitution and the
               king as they were. On the left sat members of the Jacobin Club, and among them a circle of gifted speakers
-              around the journalist Jacques Pierre Brissot. Historians call this circle the <strong>Girondins</strong>,
+              around the journalist <Who id="brissot">Jacques Pierre Brissot</Who>. Historians call this circle the <strong>Girondins</strong>,
               because several of its best speakers came from the Gironde, the department around Bordeaux.
             </>
           }
           ja={
             <>
-              議員たちはまもなくいくつかのグループに分かれました。<strong>フイヤン派</strong>は、憲法と国王を今のまま守ろうとしました。左側にはジャコバン・クラブの会員が座り、そのなかにはジャーナリストのジャック・ピエール・ブリソを中心とする、弁の立つ議員のグループがいました。歴史家はこのグループを<strong>ジロンド派</strong>とよびます。すぐれた弁士の何人かが、ボルドーのまわりのジロンド県から来ていたからです。
+              議員たちはまもなくいくつかのグループに分かれました。<strong>フイヤン派</strong>は、憲法と国王を今のまま守ろうとしました。左側にはジャコバン・クラブの会員が座り、そのなかにはジャーナリストの<Who id="brissot">ジャック・ピエール・ブリソ</Who>を中心とする、弁の立つ議員のグループがいました。歴史家はこのグループを<strong>ジロンド派</strong>とよびます。すぐれた弁士の何人かが、ボルドーのまわりのジロンド県から来ていたからです。
             </>
           }
         />
@@ -59,7 +60,7 @@ export default function WarLesson() {
             <>
               Across the Rhine, thousands of <strong>émigrés</strong>, nobles who had fled the Revolution, gathered at
               Koblenz around the king's two brothers. In August 1791, at Pillnitz, the Austrian emperor and the king of
-              Prussia had declared that they would help Louis XVI if the other powers of Europe joined in. The wording was
+              Prussia had declared that they would help <Who id="louis-xvi">Louis XVI</Who> if the other powers of Europe joined in. The wording was
               cautious, but in Paris it sounded like a threat. Brissot argued that France should strike first. Louis XVI
               wanted war too, for the opposite reason. On 20 April 1792 the Assembly declared war on Austria's young king,
               Francis, and only a handful of deputies voted against it.
@@ -68,7 +69,7 @@ export default function WarLesson() {
           ja={
             <>
               ライン川の向こうでは、革命から逃げた貴族、つまり<strong>亡命貴族</strong>
-              が何千人も、国王の2人の弟のもとでコブレンツに集まっていました。1791年8月、オーストリア皇帝とプロイセン国王はピルニッツで、ヨーロッパのほかの国々も加わるならルイ16世を助けるために動く、と宣言しました。言葉は慎重でしたが、パリでは脅しに聞こえました。ブリソは、フランスが先に攻めるべきだと主張しました。ルイ16世も戦争を望みましたが、その理由は正反対でした。1792年4月20日、議会はオーストリアの若い君主フランツに宣戦し、反対したのはほんの数人の議員だけでした。
+              が何千人も、国王の2人の弟のもとでコブレンツに集まっていました。1791年8月、オーストリア皇帝とプロイセン国王はピルニッツで、ヨーロッパのほかの国々も加わるなら<Who id="louis-xvi">ルイ16世</Who>を助けるために動く、と宣言しました。言葉は慎重でしたが、パリでは脅しに聞こえました。ブリソは、フランスが先に攻めるべきだと主張しました。ルイ16世も戦争を望みましたが、その理由は正反対でした。1792年4月20日、議会はオーストリアの若い君主フランツに宣戦し、反対したのはほんの数人の議員だけでした。
             </>
           }
         />
@@ -103,7 +104,7 @@ export default function WarLesson() {
             <>
               Volunteers from the provinces, called <strong>fédérés</strong>, came through Paris on their way to the front.
               The battalion from Marseille arrived on 30 July singing a new war song. Days later, Paris read a manifesto
-              signed by the Duke of Brunswick, who commanded the Prussian and Austrian armies. If the royal family were
+              signed by the <Who id="brunswick">Duke of Brunswick</Who>, who commanded the Prussian and Austrian armies. If the royal family were
               harmed, it said, Paris would suffer military execution and total destruction. It was meant to protect the
               king, but it made him look like the enemy's ally. On 10 August the Paris sections and the fédérés attacked his
               palace.
@@ -112,7 +113,7 @@ export default function WarLesson() {
           ja={
             <>
               地方から来た義勇兵は<strong>連盟兵（フェデレ）</strong>
-              とよばれ、前線へ向かう途中でパリを通りました。マルセイユの大隊は7月30日、新しい軍歌を歌いながら到着しました。その数日後、パリの人々はプロイセン軍とオーストリア軍を率いるブラウンシュヴァイク公が署名した宣言を読みました。国王一家に危害が加えられれば、パリを軍事的に罰し、完全に破壊するというのです。国王を守るための宣言でしたが、かえって国王を敵の仲間のように見せました。8月10日、パリのセクションと連盟兵は国王の宮殿を襲いました。
+              とよばれ、前線へ向かう途中でパリを通りました。マルセイユの大隊は7月30日、新しい軍歌を歌いながら到着しました。その数日後、パリの人々はプロイセン軍とオーストリア軍を率いる<Who id="brunswick">ブラウンシュヴァイク公</Who>が署名した宣言を読みました。国王一家に危害が加えられれば、パリを軍事的に罰し、完全に破壊するというのです。国王を守るための宣言でしたが、かえって国王を敵の仲間のように見せました。8月10日、パリのセクションと連盟兵は国王の宮殿を襲いました。
             </>
           }
         />
@@ -183,7 +184,7 @@ export default function WarLesson() {
         <T
           en={
             <>
-              On 20 September the Prussians met the armies of Dumouriez and Kellermann at Valmy, about 180 km east of Paris.
+              On 20 September the Prussians met the armies of <Who id="dumouriez">Dumouriez</Who> and <Who id="kellermann">Kellermann</Who> at Valmy, about 180 km east of Paris.
               The battle was mostly an artillery duel, and only a few hundred men fell. But the French line held, and ten
               days later the Prussians began to retreat. On the day of the battle, the new <strong>National Convention</strong>{" "}
               met in Paris. On 21 September it abolished the monarchy.
@@ -191,7 +192,7 @@ export default function WarLesson() {
           }
           ja={
             <>
-              9月20日、プロイセン軍は、パリから東へ約180kmのヴァルミーで、デュムリエとケレルマンの軍とぶつかりました。戦いはおもに大砲の撃ち合いで、たおれた兵は数百人ほどでした。それでもフランス軍の戦列は持ちこたえ、10日後、プロイセン軍は退却を始めました。戦いの日、パリでは新しい<strong>国民公会</strong>
+              9月20日、プロイセン軍は、パリから東へ約180kmのヴァルミーで、<Who id="dumouriez">デュムリエ</Who>と<Who id="kellermann">ケレルマン</Who>の軍とぶつかりました。戦いはおもに大砲の撃ち合いで、たおれた兵は数百人ほどでした。それでもフランス軍の戦列は持ちこたえ、10日後、プロイセン軍は退却を始めました。戦いの日、パリでは新しい<strong>国民公会</strong>
               が初めて集まりました。9月21日、国民公会は王政を廃止しました。
             </>
           }
