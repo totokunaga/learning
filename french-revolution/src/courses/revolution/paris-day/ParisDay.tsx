@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { GeoMap, Label, Tinted, useGeo, type Tone } from "../../../components/GeoMap";
+import { GeoMap, Label, Pulse, Tinted, useGeo, type Tone } from "../../../components/GeoMap";
 import { Stage, useTicker } from "../../../components/ui";
 import { formatDate } from "../../../geo/dates";
 import { arc, arrowHead, type LonLat } from "../../../geo/project";
@@ -80,16 +80,7 @@ function Marks({ hours, index, landmarks }: { hours: readonly Hour[]; index: num
       })}
       <Tinted tone="accent">
         {!reduce && (
-          <motion.circle
-            key={`ring-${now.id}`}
-            className="pday-ring"
-            cx={x}
-            cy={y}
-            strokeWidth={2 * px}
-            initial={{ r: 5 * px, opacity: 0.9 }}
-            animate={{ r: 22 * px, opacity: 0 }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
-          />
+          <Pulse key={`ring-${now.id}`} className="pday-ring" at={[x, y]} from={5 * px} to={22 * px} width={2 * px} period={1.5} peak={0.9} />
         )}
         <circle className="pday-now" cx={x} cy={y} r={6 * px} strokeWidth={2 * px} />
       </Tinted>

@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type 
 import { AnimatePresence, motion } from "motion/react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { Stage, useTicker } from "../../../components/ui";
+import { Pulse } from "../../../components/GeoMap";
 import { loadView, loadedView, type ViewData } from "../../../geo/data";
 import { projection, type Bounds, type LonLat, type XY } from "../../../geo/project";
 import { NORTHEAST } from "../../../geo/views";
@@ -307,15 +308,7 @@ function Route({ c, now, labels, escort }: { c: Crop; now: Minutes; labels: type
       )}
       <g className={stopped ? "neword-berline stopped" : "neword-berline"}>
         {!stopped && (
-          <motion.circle
-            className="neword-berline-ring"
-            cx={bx}
-            cy={by}
-            strokeWidth={1.6 * px}
-            initial={{ r: 5 * px, opacity: 0.8 }}
-            animate={{ r: 16 * px, opacity: 0 }}
-            transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
-          />
+          <Pulse className="neword-berline-ring" at={[bx, by]} from={5 * px} to={16 * px} width={1.6 * px} period={1.4} peak={0.8} />
         )}
         <circle cx={bx} cy={by} r={6 * px} strokeWidth={1.6 * px} />
         {stopped && <path d={`M${bx - 3.5 * px} ${by - 3.5 * px}l${7 * px} ${7 * px}M${bx + 3.5 * px} ${by - 3.5 * px}l${-7 * px} ${7 * px}`} strokeWidth={1.8 * px} className="neword-cross" />}

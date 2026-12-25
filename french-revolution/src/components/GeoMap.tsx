@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { T, useT, type Bi } from "../i18n";
 import { loadView, loadedView, type ViewData } from "../geo/data";
 import { EXCLUSIONS, RIVERS, type ExclusionId } from "../geo/names";
@@ -164,6 +165,43 @@ function Caption({ kind, kingdom, wall, departments, credit }: { kind: View["kin
 /** Draws in one color. Colors go on this plain group, never on a `motion` element inside it. */
 export function Tinted({ tone = "accent", children, className = "" }: { tone?: Tone; children: ReactNode; className?: string }) {
   return <g className={`geo-tone-${tone} ${className}`}>{children}</g>;
+}
+
+/**
+ * Rings that spread from a point and fade, to mark where things are happening now. `at` and the radii are in SVG units.
+ * Each ring fades in as it leaves the point instead of appearing at full strength, and a second ring runs half a
+ * period behind the first, so the loop never visibly restarts. Under reduced motion it draws one still ring.
+ */
+export function Pulse({ at: [x, y], from, to, width, period = 1.6, delay = 0, peak = 0.8, className }: {
+  at: readonly [number, number];
+  from: number;
+  to: number;
+  width: number;
+  period?: number;
+  delay?: number;
+  peak?: number;
+  className?: string;
+}) {
+  if (useReducedMotion()) return <circle className={className} cx={x} cy={y} r={(from + to) / 2} strokeWidth={width} opacity={peak / 2} />;
+  return (
+    <>
+      {[0, 0.5].map((phase) => (
+        <motion.circle
+          key={phase}
+          className={className}
+          cx={x}
+          cy={y}
+          strokeWidth={width}
+          initial={{ r: from, opacity: 0 }}
+          animate={{ r: [from, to], opacity: [0, peak, 0] }}
+          transition={{
+            r: { duration: period, ease: [0.25, 0.6, 0.4, 1], repeat: Infinity, delay: delay + phase * period },
+            opacity: { duration: period, times: [0, 0.18, 1], ease: "easeInOut", repeat: Infinity, delay: delay + phase * period },
+          }}
+        />
+      ))}
+    </>
+  );
 }
 
 /** Text with a halo so that it reads over coastlines and rivers. */

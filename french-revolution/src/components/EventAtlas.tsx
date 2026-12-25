@@ -5,7 +5,7 @@ import { formatDate, formatRepublican, toRepublican, type IsoDate } from "../geo
 import { arc, arrowHead, projection, type LonLat } from "../geo/project";
 import { sortByDate } from "../geo/timeline";
 import type { View } from "../geo/views";
-import { GeoMap, Label, Tinted, useGeo, type Layer } from "./GeoMap";
+import { GeoMap, Label, Pulse, Tinted, useGeo, type Layer } from "./GeoMap";
 import { Timeline } from "./Timeline";
 import "./EventAtlas.css";
 
@@ -108,20 +108,7 @@ function Marks({ events, index, onPick }: { events: readonly AtlasEvent[]; index
         </Tinted>
       )}
       <Tinted tone="accent">
-        {reduce ? (
-          <circle className="atlas-ring" cx={x} cy={y} r={r * 2.2} strokeWidth={1.5 * px} />
-        ) : (
-          <motion.circle
-            key={`pulse-${now.id}`}
-            className="atlas-ring"
-            cx={x}
-            cy={y}
-            strokeWidth={2 * px}
-            initial={{ r, opacity: 0.8 }}
-            animate={{ r: r * 3.2, opacity: 0 }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut", delay: moved ? 0.8 : 0 }}
-          />
-        )}
+        <Pulse key={`pulse-${now.id}`} className="atlas-ring" at={[x, y]} from={r} to={r * 3.2} width={2 * px} delay={moved ? 0.8 : 0} />
         <motion.circle
           key={`pin-${now.id}`}
           className="atlas-pin now"

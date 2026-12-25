@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { GeoMap, Label, Tinted, useGeo } from "../../../components/GeoMap";
+import { GeoMap, Label, Pulse, Tinted, useGeo } from "../../../components/GeoMap";
 import { Stage } from "../../../components/ui";
 import { arc, arrowHead } from "../../../geo/project";
 import { FRANCE } from "../../../geo/views";
@@ -206,16 +206,7 @@ function FearMarks({ pick, spared }: { pick: StartId; spared: boolean }) {
       </Tinted>
 
       <Tinted tone="warn">
-        <motion.circle
-          key={`ring-${pick}`}
-          className="s89-ring"
-          cx={project(s.origin.at)[0]}
-          cy={project(s.origin.at)[1]}
-          strokeWidth={2 * px}
-          initial={{ r: 4 * px, opacity: 0.9 }}
-          animate={{ r: 26 * px, opacity: 0 }}
-          transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
-        />
+        <Pulse key={`ring-${pick}`} className="s89-ring" at={project(s.origin.at)} from={4 * px} to={26 * px} width={2 * px} period={1.6} peak={0.9} />
         <circle className="s89-origin now" cx={project(s.origin.at)[0]} cy={project(s.origin.at)[1]} r={6 * px} strokeWidth={1.5 * px} />
       </Tinted>
       <Label at={s.origin.at} text={PLACE[s.origin.id]!} size={12} weight={700} anchor="start" dx={9} dy={-6} />

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Area, GeoMap, Label, Pin, Tinted, useGeo } from "../../../components/GeoMap";
+import { Area, GeoMap, Label, Pin, Pulse, Tinted, useGeo } from "../../../components/GeoMap";
 import type { AtlasEvent } from "../../../components/EventAtlas";
 import { Stage, useTicker } from "../../../components/ui";
 import "../../../components/Timeline.css";
@@ -67,16 +67,7 @@ function Armies({ day }: { day: number }) {
       {ev >= 0 && (
         <Tinted tone="warn">
           {!reduce && (
-            <motion.circle
-              key={`ring-${CAMPAIGN_EVENTS[ev]!.id}`}
-              className="war-ring"
-              cx={project(CAMPAIGN_EVENTS[ev]!.at)[0]}
-              cy={project(CAMPAIGN_EVENTS[ev]!.at)[1]}
-              strokeWidth={2 * px}
-              initial={{ r: 5 * px, opacity: 0.9 }}
-              animate={{ r: 20 * px, opacity: 0 }}
-              transition={{ duration: 1.4, repeat: Infinity, ease: "easeOut" }}
-            />
+            <Pulse key={`ring-${CAMPAIGN_EVENTS[ev]!.id}`} className="war-ring" at={project(CAMPAIGN_EVENTS[ev]!.at)} from={5 * px} to={20 * px} width={2 * px} period={1.4} peak={0.9} />
           )}
           <circle className="war-event now" cx={project(CAMPAIGN_EVENTS[ev]!.at)[0]} cy={project(CAMPAIGN_EVENTS[ev]!.at)[1]} r={5 * px} strokeWidth={1.5 * px} />
         </Tinted>
