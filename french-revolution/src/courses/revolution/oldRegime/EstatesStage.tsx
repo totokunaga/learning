@@ -126,7 +126,7 @@ export function EstatesStage() {
               {t({ en: `You are ${BORN[last.estate].en}.`, ja: `あなたは${BORN[last.estate].ja}です。` })}{" "}
               <span className="oldr-tally">
                 {t({
-                  en: `Births so far: ${counts.third} commoners, ${counts.nobility} nobles, ${counts.clergy} future clergy.`,
+                  en: `Births so far: ${counts.third} ${counts.third === 1 ? "commoner" : "commoners"}, ${counts.nobility} ${counts.nobility === 1 ? "noble" : "nobles"}, ${counts.clergy} future clergy.`,
                   ja: `これまでの誕生：平民${counts.third}人、貴族${counts.nobility}人、将来の聖職者${counts.clergy}人。`,
                 })}
               </span>
