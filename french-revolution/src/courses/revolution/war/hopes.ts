@@ -30,7 +30,7 @@ export const STANCES: readonly Stance[] = [
     },
     outcome: {
       en: "Each defeat made him look like a traitor. Paris overthrew him on 10 August 1792, and he was executed in January 1793.",
-      ja: "負けるたびに、国王は裏切り者のように見えました。1792年8月10日にパリが国王をたおし、国王は1793年1月に処刑されました。",
+      ja: "負けるたびに、国王は裏切り者のように見えました。1792年8月10日にはパリで王座を追われ、1793年1月に処刑されました。",
     },
   },
   {
@@ -39,7 +39,7 @@ export const STANCES: readonly Stance[] = [
     wanted: "war",
     hope: {
       en: "The queen was born an Austrian archduchess, and Austria's ruler was her nephew. She hoped his armies would rescue the royal family, and she sent French military plans to the Austrian side in secret letters.",
-      ja: "王妃はオーストリアの皇女として生まれ、オーストリアの君主は彼女のおいでした。その軍が国王一家を救ってくれると期待し、フランス軍の作戦を秘密の手紙でオーストリア側に送りました。",
+      ja: "王妃はオーストリアの皇女として生まれ、オーストリアの君主はそのおいでした。おいの軍が国王一家を救ってくれることを期待し、フランス軍の作戦を秘密の手紙でオーストリア側に送ってもいました。",
     },
     outcome: {
       en: "She was imprisoned with the king in August 1792 and guillotined in October 1793.",
@@ -55,8 +55,8 @@ export const STANCES: readonly Stance[] = [
       ja: "短く、範囲を限った戦争を望みました。勝てば将軍たちに秩序を取りもどす力がつき、立憲君主政を守れると考えました。",
     },
     outcome: {
-      en: "After 10 August his soldiers would not march on Paris. He fled across the frontier on 19 August 1792, where the Austrians arrested him, and he spent five years in Austrian and Prussian prisons.",
-      ja: "8月10日のあと、兵士たちはパリへ進もうとしませんでした。彼は1792年8月19日に国境の向こうへ逃れましたが、そこでオーストリア軍に捕らえられ、オーストリアとプロイセンの牢獄で5年を過ごしました。",
+      en: "After 10 August his soldiers would not march on Paris, so on 19 August 1792 he fled across the frontier. The Austrians arrested him there, and he spent five years in Austrian and Prussian prisons.",
+      ja: "8月10日のあと、兵士たちがパリへの進軍を拒んだため、1792年8月19日に国境の向こうへ逃れました。しかしそこでオーストリア軍に捕らえられ、オーストリアとプロイセンの牢獄で5年を過ごしました。",
     },
   },
   {
@@ -65,11 +65,11 @@ export const STANCES: readonly Stance[] = [
     wanted: "peace",
     hope: {
       en: "He warned that the court and the generals would use a war against the Revolution, and that foreign peoples would not welcome French armies. No one, he said, loves armed missionaries.",
-      ja: "宮廷と将軍たちが戦争を革命に対して使うだろうし、外国の人々はフランス軍を歓迎しないと警告しました。「武装した宣教師を好む者はいない」と彼は言いました。",
+      ja: "宮廷と将軍たちは戦争を利用して革命にさからうだろう、外国の人々もフランス軍を歓迎しないだろう、と警告しました。「武装した宣教師を好む者はいない」というのです。",
     },
     outcome: {
-      en: "He was right about the generals: Lafayette and later Dumouriez turned against Paris. The war also brought him to power in 1793, on the committee that ran the war government.",
-      ja: "将軍たちについては彼の言うとおりで、ラファイエットも、のちにはデュムリエもパリにそむきました。そして戦争は、1793年に彼を、戦時の政府を動かした公安委員会の一員として権力の座につけました。",
+      en: "He was right about the generals. Lafayette and later Dumouriez turned against Paris. Yet the war also brought him to power in 1793, as a member of the committee that ran the war government.",
+      ja: "将軍たちについては彼の言うとおりで、ラファイエットも、のちにはデュムリエもパリにそむきました。その一方で、戦争は彼自身を権力の座につけました。1793年、戦時の政府を動かした公安委員会に入ったのです。",
     },
   },
 ];

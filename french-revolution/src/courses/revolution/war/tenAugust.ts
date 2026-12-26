@@ -34,8 +34,8 @@ export const TEN_AUGUST: readonly Hour[] = [
     ],
     title: { en: "The alarm bells ring", ja: "警鐘が鳴る" },
     what: {
-      en: "Around midnight, church bells rang the alarm across the city. Delegates from the Paris sections met at the Hôtel de Ville and pushed aside the elected city council. They formed a new, insurrectionary Commune.",
-      ja: "真夜中ごろ、町じゅうの教会の鐘が警鐘を鳴らしました。パリの各セクションの代表がパリ市庁舎に集まり、選ばれていた市議会を押しのけて、蜂起のための新しいコミューンをつくりました。",
+      en: "Around midnight, church bells rang the alarm across the city. Delegates from the Paris sections met at the Hôtel de Ville, pushed aside the elected city council, and formed a new, insurrectionary Commune.",
+      ja: "真夜中ごろ、町じゅうの教会で警鐘が鳴りひびきました。パリの各セクションの代表がパリ市庁舎に集まり、選ばれていた市議会を押しのけて、蜂起のための新しいコミューンをつくりました。",
     },
   },
   {
@@ -46,8 +46,8 @@ export const TEN_AUGUST: readonly Hour[] = [
     moves: [{ from: P.tuileries, to: P.hotelDeVille, side: "defend" }],
     title: { en: "The palace loses its commander", ja: "宮殿が指揮官を失う" },
     what: {
-      en: "Mandat, the commander of the National Guard, had placed guns to defend the palace. The new Commune summoned him to the Hôtel de Ville, removed him, and he was shot as he was led away. The brewer Santerre took his place.",
-      ja: "国民衛兵の司令官マンダは、宮殿を守るために大砲を配置していました。新しいコミューンは彼を市庁舎によび出して解任し、連れ出されたところで彼は撃ち殺されました。ビール醸造業者のサンテールが後をつぎました。",
+      en: "Mandat, the commander of the National Guard, had placed guns to defend the palace. The new Commune summoned him to the Hôtel de Ville and removed him, and as he was led away he was shot. The brewer Santerre took his place.",
+      ja: "国民衛兵の司令官マンダは、宮殿を守るために大砲を配置していました。新しいコミューンはマンダを市庁舎によび出して解任し、マンダは連れ出される途中で撃ち殺されました。ビール醸造業者のサンテールが後をつぎました。",
     },
   },
   {
@@ -61,8 +61,8 @@ export const TEN_AUGUST: readonly Hour[] = [
     ],
     title: { en: "Two columns march on the palace", ja: "2つの隊列が宮殿へ向かう" },
     what: {
-      en: "Armed men from the eastern Faubourg Saint-Antoine came along the right bank. From the Left Bank came the Faubourg Saint-Marcel and the fédérés from Marseille and Brest, volunteers who had come to Paris on their way to the front. Inside the palace waited some armed nobles, National Guards whose loyalty was wavering, and between 800 and 900 Swiss Guards, soldiers hired from Switzerland who had guarded French kings for generations.",
-      ja: "東のフォーブール・サン＝タントワーヌから、武装した人々がセーヌ右岸を進みました。左岸からはフォーブール・サン＝マルセルの人々と、前線へ向かう途中でパリに来ていたマルセイユとブレストの連盟兵が来ました。宮殿の中では、武装した貴族たちと忠誠のゆらぐ国民衛兵、そして800人から900人のスイス衛兵が待っていました。スイス衛兵は、何世代にもわたってフランス国王を守ってきた、スイスからやとわれた兵士です。",
+      en: "Armed men from the eastern Faubourg Saint-Antoine came along the right bank. From the Left Bank came the Faubourg Saint-Marcel and the fédérés from Marseille and Brest, volunteers who had stopped in Paris on their way to the front. Inside the palace waited some armed nobles, National Guards whose loyalty was wavering, and between 800 and 900 Swiss Guards, soldiers hired from Switzerland who had guarded French kings for generations.",
+      ja: "東のフォーブール・サン＝タントワーヌから、武装した人々がセーヌ右岸を進みました。左岸からはフォーブール・サン＝マルセルの人々と、前線へ向かう途中でパリに立ち寄っていたマルセイユとブレストの連盟兵が進んできました。宮殿の中では、武装した貴族たちと忠誠のゆらぐ国民衛兵、そして800人から900人のスイス衛兵が待ちかまえていました。スイス衛兵は、何世代にもわたってフランス国王を守ってきた、スイスからやとわれた兵士です。",
     },
   },
   {
@@ -74,7 +74,7 @@ export const TEN_AUGUST: readonly Hour[] = [
     title: { en: "The king leaves the palace", ja: "国王が宮殿を出る" },
     what: {
       en: "The king's advisers told him the palace could not be held. Louis XVI, Marie Antoinette, and their children walked across the garden and asked the Legislative Assembly for protection. The defenders were left without orders.",
-      ja: "側近たちは国王に、宮殿は守りきれないと伝えました。ルイ16世とマリー・アントワネット、子どもたちは庭を歩いて横切り、立法議会に保護を求めました。守備兵たちは命令がないまま残されました。",
+      ja: "側近たちは国王に、宮殿は守りきれないと伝えました。ルイ16世とマリー・アントワネット、子どもたちは庭を歩いて横切り、立法議会に保護を求めました。守備兵たちは、命令のないまま取り残されました。",
     },
   },
   {
@@ -88,7 +88,7 @@ export const TEN_AUGUST: readonly Hour[] = [
     ],
     title: { en: "Fighting at the Tuileries", ja: "テュイルリー宮殿での戦闘" },
     what: {
-      en: "The attackers pushed into the courtyard. The Swiss opened fire and drove them back, then the attackers returned with cannon. The king sent a written order to stop firing. Hundreds of Swiss were killed, many as they obeyed it and withdrew. Estimates of the Swiss dead run from about 300 to 600, and of the attackers' dead from 200 to 400.",
+      en: "The attackers pushed into the courtyard. The Swiss opened fire and drove them back, but the attackers returned with cannon. The king sent a written order to stop firing. Hundreds of Swiss were killed, many as they obeyed it and withdrew. Estimates of the Swiss dead run from about 300 to 600, and of the attackers' dead from 200 to 400.",
       ja: "攻撃側は中庭に押し入りました。スイス衛兵が発砲して押しもどしましたが、攻撃側は大砲を持ってもどってきました。国王は撃つのをやめるよう書面で命じました。何百人ものスイス衛兵が殺され、その多くは命令にしたがって退くところでした。スイス衛兵の死者は約300人から600人、攻撃側の死者は200人から400人と見つもられています。",
     },
   },
@@ -100,7 +100,7 @@ export const TEN_AUGUST: readonly Hour[] = [
     moves: [],
     title: { en: "The Assembly suspends the king", ja: "議会が王権を停止する" },
     what: {
-      en: "From a small reporters' box beside the hall, the royal family listened as the Assembly suspended the king. It called for a National Convention, elected by almost all adult men, to write a new constitution.",
+      en: "From a small reporters' box beside the hall, the royal family listened as the Assembly suspended the king. It then called for a National Convention, elected by almost all adult men, to write a new constitution.",
       ja: "議場の横にある記者用の小さな席から、国王一家は議会が王権を停止するのを聞いていました。議会は、新しい憲法をつくる国民公会を開くことを決め、ほとんどすべての成人男性がその議員を選べるようにしました。",
     },
   },

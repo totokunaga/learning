@@ -137,7 +137,7 @@ export const CAMPAIGN_EVENTS: readonly AtlasEvent[] = [
     },
     why: {
       en: "Koblenz was the émigrés' capital, and they helped write the text. It promised Paris military execution if the royal family were harmed, which made the king look like the invaders' ally.",
-      ja: "コブレンツは亡命貴族の拠点で、宣言の文には彼らも手を加えました。国王一家に危害が加えられればパリを軍事的に罰すると約束したので、国王は侵略者の仲間のように見えました。",
+      ja: "コブレンツは亡命貴族の拠点で、宣言の文には彼らも手を加えました。国王一家に危害が加えられればパリを軍事的に罰すると脅していたので、国王は侵略者の仲間のように見えました。",
     },
   },
   {
@@ -152,7 +152,7 @@ export const CAMPAIGN_EVENTS: readonly AtlasEvent[] = [
     },
     why: {
       en: "The manifesto had reached Paris, and the Prussian army was on the march. Many Parisians believed the king was on the enemy's side.",
-      ja: "宣言はパリに届き、プロイセン軍は進軍していました。多くのパリの人々は、国王が敵の味方だと信じていました。",
+      ja: "宣言はすでにパリに届き、プロイセン軍は進軍中でした。パリの人々の多くは、国王は敵の味方だと信じていました。",
     },
   },
   {
@@ -227,7 +227,7 @@ export const CAMPAIGN_EVENTS: readonly AtlasEvent[] = [
     },
     why: {
       en: "The Argonne was a ridge of thick woods that an army with heavy guns could cross only by a few roads. Dumouriez had tried to hold all of them with too few men.",
-      ja: "アルゴンヌは深い森の丘で、重い大砲を持つ軍が通れる道はわずかしかありません。デュムリエは少ない兵でそのすべてを守ろうとしていました。",
+      ja: "アルゴンヌは深い森におおわれた丘で、重い大砲を持つ軍が通れる道はわずかしかありませんでした。デュムリエは、足りない兵でそのすべてを守ろうとしていたのです。",
     },
   },
   {
@@ -238,7 +238,7 @@ export const CAMPAIGN_EVENTS: readonly AtlasEvent[] = [
     title: { en: "The cannonade of Valmy", ja: "ヴァルミーの砲撃戦" },
     what: {
       en: "About 36,000 men under Kellermann held the hill by the windmill of Valmy through a long artillery duel against about 34,000 Prussians. The Prussian infantry began to advance, then stopped. About 300 French and 200 Prussians were killed or wounded.",
-      ja: "ケレルマンの率いる約3万6000人は、約3万4000人のプロイセン軍との長い砲撃の撃ち合いのあいだ、ヴァルミーの風車がある丘を守りぬきました。プロイセンの歩兵は前進を始めましたが、止まりました。死傷者はフランス軍が約300人、プロイセン軍が約200人でした。",
+      ja: "ケレルマンの率いる約3万6000人は、約3万4000人のプロイセン軍と長い砲撃戦をくりひろげ、そのあいだヴァルミーの風車のある丘を守りぬきました。プロイセンの歩兵はいったん前進を始めましたが、途中で止まりました。死傷者はフランス軍が約300人、プロイセン軍が約200人でした。",
     },
     why: {
       en: "By then the Prussians had come round the forest and stood between the French and Paris. Brunswick's men were sick and short of food, and he would not risk his army against a line that held.",

@@ -197,8 +197,8 @@ function Who() {
       </ul>
       <p className="ter-note">
         <T
-          en="Peasants, artisans, workers, and the middle classes together make 85 percent: the Third Estate. Nobles and clergy were a far larger share of the dead than of the population, but most of the people sentenced were commoners."
-          ja="農民、職人、労働者、中流の人々を合わせると85%、つまり第三身分です。貴族と聖職者は、人口のなかの割合よりずっと大きな割合をしめましたが、死刑を言いわたされた人の大部分は平民でした。"
+          en="Peasants, artisans, workers, and the middle classes together make up the 85 percent who came from the Third Estate. Nobles and clergy were a far larger share of the dead than of the population, but most of the people sentenced were commoners."
+          ja="農民、職人、労働者、中流の人々を合わせると85%、つまり第三身分です。貴族と聖職者が死者にしめる割合は、人口にしめる割合よりずっと大きかったのですが、死刑を言いわたされた人の大部分は平民でした。"
         />
       </p>
     </div>

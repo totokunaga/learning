@@ -48,7 +48,7 @@ export const REVOLTS: readonly Revolt[] = [
     to: "1793-08-02",
     what: {
       en: "Girondin deputies who escaped arrest gathered at Caen and raised a small army. It broke up after a skirmish near Pacy-sur-Eure on 13 July, and republican troops entered Caen on 2 August.",
-      ja: "逮捕をのがれたジロンド派の議員がカーンに集まり、小さな軍をつくりました。この軍は7月13日のパシー＝シュル＝ウール近くでの小競り合いのあと、ばらばらになり、8月2日には共和国軍がカーンに入りました。",
+      ja: "逮捕をのがれたジロンド派の議員がカーンに集まり、小さな軍をつくりました。この軍は7月13日、パシー＝シュル＝ウールの近くで小競り合いをしたあと散りぢりになり、8月2日には共和国軍がカーンに入りました。",
     },
   },
   {
@@ -152,7 +152,7 @@ export const REVOLTS: readonly Revolt[] = [
     to: "1794-05-01",
     what: {
       en: "A Spanish army crossed the Pyrenees and held part of the department until the French victory at Le Boulou in May 1794.",
-      ja: "スペイン軍がピレネー山脈を越え、1794年5月のル・ブールーでのフランス軍の勝利まで、県の一部をおさえていました。",
+      ja: "スペイン軍がピレネー山脈を越えて県の一部をおさえ、1794年5月にフランス軍がル・ブールーで勝つまで居すわりました。",
     },
   },
 ];

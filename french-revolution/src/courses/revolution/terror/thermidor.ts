@@ -36,7 +36,7 @@ export const THERMIDOR: readonly Hour[] = [
     title: { en: "Saint-Just is shouted down", ja: "サン＝ジュストの演説がさえぎられる" },
     what: {
       en: "The day before, Robespierre had told the Convention that traitors sat among the deputies, but he would not name them. Now Saint-Just began a speech in his defense. Within minutes Tallien interrupted him, and deputy after deputy attacked Robespierre, who could not make himself heard.",
-      ja: "前の日、ロベスピエールは国民公会で、議員のなかに裏切り者がいると言いながら、その名前を言いませんでした。この日、サン＝ジュストが彼を弁護する演説を始めると、数分のうちにタリアンがそれをさえぎり、議員が次々にロベスピエールを攻撃しました。ロベスピエールは発言を聞いてもらえませんでした。",
+      ja: "前の日、ロベスピエールは国民公会で、議員のなかに裏切り者がいると言いながら、名前はあげませんでした。この日、サン＝ジュストが彼を弁護する演説を始めると、数分のうちにタリアンがそれをさえぎり、議員が次々にロベスピエールを攻撃しました。ロベスピエールが発言しようとしても、その声はかき消されました。",
     },
   },
   {
@@ -72,7 +72,7 @@ export const THERMIDOR: readonly Hour[] = [
     title: { en: "Waiting at the mairie", ja: "市長庁舎で待つ" },
     what: {
       en: "Robespierre was taken instead to the mayor's offices on the Île de la Cité, where the police of the city still treated him as a free man. For hours he stayed there, perhaps unwilling to act against the Convention.",
-      ja: "ロベスピエールはかわりにシテ島の市長庁舎へ連れていかれました。パリの警察は、そこで彼を自由な人としてあつかいました。彼は何時間もそこにとどまりました。国民公会にさからう行動をためらったのかもしれません。",
+      ja: "ロベスピエールはかわりにシテ島の市長庁舎へ連れていかれました。そこではパリの警察が、彼をまだ自由の身としてあつかいました。彼は何時間もそこにとどまりました。国民公会にさからう行動をためらったのかもしれません。",
     },
   },
   {
@@ -96,7 +96,7 @@ export const THERMIDOR: readonly Hour[] = [
     title: { en: "Robespierre joins the Commune", ja: "ロベスピエールがコミューンに加わる" },
     what: {
       en: "Robespierre went to the Hôtel de Ville, where the others had gathered. Between 2,000 and 3,000 armed men with about 30 cannon stood on the square outside. But only 16 of the 48 sections answered the Commune's call, and it did not march on the Convention.",
-      ja: "ロベスピエールは、ほかの仲間が集まっていたパリ市庁舎へ行きました。前の広場には、武装した2000人から3000人ほどと、大砲約30門がありました。けれども、コミューンのよびかけにこたえたのは48のセクションのうち16だけで、コミューンは国民公会へ進みませんでした。",
+      ja: "ロベスピエールは、ほかの仲間が集まっていたパリ市庁舎へ行きました。前の広場には、武装した2000人から3000人ほどが、約30門の大砲とともに集まっていました。けれども、コミューンのよびかけにこたえたのは48のセクションのうち16だけで、コミューンは国民公会へ進みませんでした。",
     },
   },
   {
@@ -108,7 +108,7 @@ export const THERMIDOR: readonly Hour[] = [
     title: { en: "The square empties", ja: "広場から人が消える" },
     what: {
       en: "With no orders, and hearing that the men inside were outlaws, the National Guards on the square drifted home. By 1 or 2 in the morning about 400 were left.",
-      ja: "命令もなく、中の人々が法の保護の外におかれたと聞いた国民衛兵は、広場から家へ帰っていきました。夜中の1時か2時には、残っていたのは400人ほどでした。",
+      ja: "命令は来ず、中にいる人々が法の保護の外におかれたという知らせも届きました。広場の国民衛兵は、ばらばらと家へ帰っていきました。夜中の1時か2時には、残っていたのは400人ほどでした。",
     },
   },
   {
@@ -132,7 +132,7 @@ export const THERMIDOR: readonly Hour[] = [
     title: { en: "On a table in the Tuileries", ja: "テュイルリー宮殿の机の上で" },
     what: {
       en: "Before dawn Robespierre was carried to an antechamber of the committee rooms in the Tuileries, near where he had worked for a year. He lay there on a table for hours, wounded and unable to speak.",
-      ja: "夜明け前、ロベスピエールは、1年間働いてきた場所の近く、テュイルリー宮殿の委員会の部屋の控えの間へ運ばれました。彼は傷を負い、口もきけないまま、何時間も机の上に横たわっていました。",
+      ja: "夜明け前、ロベスピエールはテュイルリー宮殿へ運ばれ、委員会の部屋に続く控えの間に置かれました。そこは、彼が1年間働いてきた場所のすぐ近くでした。傷を負い、口もきけないまま、彼は何時間も机の上に横たわっていました。",
     },
   },
   {

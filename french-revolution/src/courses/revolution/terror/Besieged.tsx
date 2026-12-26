@@ -90,7 +90,7 @@ export function Besieged() {
               layers={["rivers", "borders"]}
               credit={{
                 en: "A tinted department had fighting or rebel rule in part of it, not all",
-                ja: "色のついた県は、その一部で戦いや反乱者の支配があったことを示し、県全体ではありません",
+                ja: "色のついた県は、県全体ではなく、その一部で戦いや反乱者の支配があったことを示します",
               }}
             >
               <Fronts day={day} />

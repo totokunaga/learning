@@ -32,7 +32,7 @@ export const SPRING_1793: readonly AtlasEvent[] = [
     },
     why: {
       en: "French armies had overrun Belgium in the autumn and opened the river Scheldt to shipping, which threatened the ports of the Dutch and the British.",
-      ja: "フランス軍は前の年の秋にベルギーを占領し、スヘルデ川を船に開いていました。これはオランダとイギリスの港をおびやかすものでした。",
+      ja: "フランス軍は前の年の秋にベルギーを占領し、スヘルデ川の航行を自由にしていました。これはオランダとイギリスの港をおびやかすものでした。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const SPRING_1793: readonly AtlasEvent[] = [
     title: { en: "A levy of 300,000 men", ja: "30万人の徴兵" },
     what: {
       en: "The Convention ordered each department to send a quota of unmarried men to the armies. If too few volunteered, the rest would be chosen locally.",
-      ja: "国民公会は、各県が決められた数の未婚の男性を軍に送るよう命じました。志願者が足りなければ、残りは地元で選ばれました。",
+      ja: "国民公会は、各県が決められた数の未婚の男性を軍に送るよう命じました。志願者が足りなければ、残りは地元で選ばれることになっていました。",
     },
     why: {
       en: "Many volunteers of 1792 had gone home after their year of service, and the war now faced most of Europe.",
@@ -73,11 +73,11 @@ export const SPRING_1793: readonly AtlasEvent[] = [
     title: { en: "The Vendée rises", ja: "ヴァンデの反乱" },
     what: {
       en: "Peasants in the west attacked the officials who came to draw lots for the levy. At Machecoul they killed about 160 republicans, by the count of the historian Jean-Clément Martin. Within weeks rebel bands held much of the countryside south of the Loire.",
-      ja: "西部の農民は、徴兵のくじ引きに来た役人を襲いました。マシュクールでは、歴史家ジャン＝クレマン・マルタンの数えたところで、約160人の共和派が殺されました。数週間のうちに、反乱軍はロワール川の南の農村の多くを支配しました。",
+      ja: "西部の農民は、徴兵のくじ引きに来た役人を襲いました。マシュクールでは、歴史家ジャン＝クレマン・マルタンの数えたところでは、約160人の共和派が殺されました。数週間のうちに、反乱軍はロワール川の南の農村の多くを支配しました。",
     },
     why: {
       en: "The levy came on top of years of anger at the new taxes, at town officials, and at the laws against priests who refused the oath to the constitution.",
-      ja: "徴兵は、それまで何年も積もっていた怒りに火をつけました。新しい税への怒り、町の役人への怒り、憲法への宣誓を拒んだ司祭を罰する法律への怒りです。",
+      ja: "徴兵の前から、人々のあいだには何年も怒りが積もっていました。新しい税への怒り、町の役人への怒り、憲法への宣誓を拒んだ司祭を罰する法律への怒りです。",
     },
   },
   {
@@ -103,7 +103,7 @@ export const SPRING_1793: readonly AtlasEvent[] = [
     title: { en: "Dumouriez goes over to the enemy", ja: "デュムリエが敵側へ寝返る" },
     what: {
       en: "On 1 April the general handed the war minister and four deputies sent to arrest him to the Austrians. When his army would not march on Paris, he crossed the lines himself on 5 April. Some accounts give 4 April.",
-      ja: "4月1日、将軍は自分を逮捕しに来た陸軍大臣と4人の議員をオーストリア軍に引きわたしました。軍がパリへ進むことを拒むと、4月5日に彼は自分で敵の陣地へ逃れました。4月4日とする記録もあります。",
+      ja: "4月1日、将軍は自分を逮捕しに来た陸軍大臣と4人の議員をオーストリア軍に引きわたしました。軍がパリへ進むことを拒むと、4月5日には自ら敵の陣地へ逃れました。4月4日とする記録もあります。",
     },
     why: {
       en: "He wanted to restore the monarchy with his army behind him. He had been close to the Girondins, so his treason fell on them.",
@@ -148,7 +148,7 @@ export const SPRING_1793: readonly AtlasEvent[] = [
     title: { en: "The purge of the Girondins", ja: "ジロンド派の追放" },
     what: {
       en: "Armed National Guards surrounded the Convention with cannon. Most estimates put them in the tens of thousands. The deputies voted to arrest 29 Girondin deputies and two ministers.",
-      ja: "武装した国民衛兵が、大砲とともに国民公会を取りかこみました。その数は、多くの推定で数万人です。議員たちはジロンド派の議員29人と大臣2人の逮捕を可決しました。",
+      ja: "武装した国民衛兵が、大砲とともに国民公会を取りかこみました。その数は、多くの推定では数万人にのぼります。議員たちはジロンド派の議員29人と大臣2人の逮捕を可決しました。",
     },
     why: {
       en: "The sans-culottes blamed the Girondins for the defeats and for high prices, and the Girondins had tried to break the power of the Paris Commune, the city government.",

@@ -23,7 +23,7 @@ export const photos = [
     },
     caption: {
       en: "Horace Vernet painted the battle of Valmy in 1826, more than thirty years later. The windmill marks the French position.",
-      ja: "オラース・ヴェルネが30年以上あとの1826年に描いたヴァルミーの戦いです。風車のところがフランス軍の陣地です。",
+      ja: "ヴァルミーの戦いを、30年以上たった1826年にオラース・ヴェルネが描いた絵です。風車のところがフランス軍の陣地です。",
     },
   },
   {
@@ -47,7 +47,7 @@ export const photos = [
     },
     caption: {
       en: "In 1849 Isidore Pils imagined Rouget de Lisle singing his song for the first time, at the house of the mayor of Strasbourg, Dietrich, who had asked for it.",
-      ja: "1849年にイジドール・ピルスが描いた絵です。ルージェ・ド・リールが、歌をたのんだストラスブール市長ディートリッシュの家で、初めて歌う場面を想像しています。",
+      ja: "1849年にイジドール・ピルスが描いた絵で、ルージェ・ド・リールが自分の歌を初めて歌う場面を想像しています。場所は、歌をたのんだストラスブール市長、ディートリッシュの家です。",
     },
   },
   {
@@ -132,7 +132,7 @@ export const photos = [
     },
     caption: {
       en: "The arrest of Robespierre at the Hôtel de Ville, engraved by Jean-Joseph Tassaert after Fulchran-Jean Harriet in the 1790s. It shows the gendarme's shot, one of two accounts of how Robespierre was wounded.",
-      ja: "パリ市庁舎でのロベスピエールの逮捕を、フュルクラン＝ジャン・アリエの下絵をもとにジャン＝ジョゼフ・タサールが1790年代に版画にしたものです。憲兵が撃った場面を描いていますが、これはロベスピエールが負傷した理由についての2つの説のうちの1つです。",
+      ja: "パリ市庁舎でのロベスピエールの逮捕を、フュルクラン＝ジャン・アリエの下絵をもとにジャン＝ジョゼフ・タサールが1790年代に版画にしたものです。描かれているのは憲兵が撃った場面ですが、ロベスピエールがどう傷を負ったかについては2つの説があり、これはその1つです。",
     },
   },
   {
