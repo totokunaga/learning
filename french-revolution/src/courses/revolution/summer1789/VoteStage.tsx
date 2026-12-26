@@ -154,8 +154,8 @@ export function VoteStage() {
       </div>
       <p className="s89-note">
         <T
-          en="Seats as elected: 291 clergy, 270 nobles, 578 Third Estate (Jouanna). On 19 June the clergy voted 141 to 134 to join the Third, and 149 of them came over on 22 June. Accounts of 25 June give about 40 or 47 nobles. Unticking the box shows what the Third would have had without the doubling, which never happened."
-          ja="議席は選ばれたときの数で、聖職者291、貴族270、第三身分578です（ジュアンナ）。6月19日、聖職者は141票対134票で第三身分への合流を決め、6月22日に149人が加わりました。6月25日に加わった貴族は、記録によって約40人とも47人ともいわれます。チェックを外すと、倍増がなかった場合の第三身分の議席を示します（実際にはおこっていません）。"
+          en="Seats as elected: 291 clergy, 270 nobles, 578 Third Estate (Jouanna). On 19 June the clergy voted 141 to 134 to join the Third, and 149 of them came over on 22 June. Accounts of 25 June give about 40 or 47 nobles. With the box unticked, you see the seats the Third would have had without the doubling, a case that never happened."
+          ja="議席は選ばれたときの数で、聖職者291、貴族270、第三身分578です（ジュアンナ）。6月19日、聖職者は141票対134票で第三身分への合流を決め、6月22日に149人が加わりました。6月25日に加わった貴族は、記録によって約40人とも47人ともいわれます。チェックを外すと、実際にはなかった「倍増なし」の場合の、第三身分の議席が表示されます。"
         />
       </p>
     </Stage>

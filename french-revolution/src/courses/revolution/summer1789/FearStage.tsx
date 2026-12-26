@@ -38,7 +38,7 @@ const TEXT: Record<StartId, { spark: Bi; spread: Bi }> = {
   "franche-comte": {
     spark: {
       en: "On the night of 19 to 20 July, gunpowder exploded at the château of Quincey, near Vesoul, and killed four people. Rumor called it a plot, and peasants burned châteaux across the north of the province.",
-      ja: "7月19日から20日にかけての夜、ヴズール近くのカンセの城で火薬が爆発し、4人が亡くなりました。うわさはこれを陰謀だと言い、農民は州の北部で次々に城を焼きました。",
+      ja: "7月19日から20日にかけての夜、ヴズール近くのカンセの城で火薬が爆発し、4人が亡くなりました。これは陰謀だといううわさが広まり、農民は州の北部で次々に城を焼きました。",
     },
     spread: {
       en: "The fear ran south down the Saône and Rhône valleys toward Provence, east to the Alps, and west into the centre of France.",
@@ -250,7 +250,7 @@ function Clock({ stops }: { stops: readonly Stop[] }) {
       <p className="s89-clock-note">
         {t({
           en: `Crépy to Soissons is about ${Math.round(d)} km in a straight line. Covering it in five hours means at least ${v.toFixed(0)} km an hour, faster than a person walks, so people on horseback probably carried it.`,
-          ja: `クレピーからソワソンまでは直線で約${Math.round(d)}kmです。5時間で届いたということは、少なくとも時速${v.toFixed(0)}kmで、人が歩くより速い速さです。おそらく馬に乗った人がうわさを運んだのでしょう。`,
+          ja: `クレピーからソワソンまでは直線で約${Math.round(d)}kmです。5時間で届いたのなら、うわさは少なくとも時速${v.toFixed(0)}kmで、人が歩くより速く進んだことになります。おそらく馬に乗った人が運んだのでしょう。`,
         })}
       </p>
     </div>

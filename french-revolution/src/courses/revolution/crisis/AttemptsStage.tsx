@@ -20,7 +20,7 @@ const TEXT: Record<Attempt["id"], { plan: Bi; result: Bi }> = {
       ja: "お金を節約し、経済を育てる。穀物の取引を自由にし、同業組合を廃止し、道路の賦役のかわりに土地の持ち主への税をかける。",
     },
     result: {
-      en: "The Parlement of Paris protested, and the king forced the edicts through on 12 March 1776. Courtiers who lost by the reforms turned the king against Turgot, and most of his edicts were undone after he fell.",
+      en: "The Parlement of Paris protested, and the king forced the edicts through on 12 March 1776. Courtiers whom the reforms hurt turned the king against Turgot, and most of his edicts were undone after he fell.",
       ja: "パリ高等法院が抗議し、国王は1776年3月12日に勅令を強引に登録させました。改革で損をする宮廷の人々が国王をテュルゴーから引きはなし、テュルゴーが失脚すると勅令の多くはとり消されました。",
     },
   },
@@ -30,7 +30,7 @@ const TEXT: Record<Attempt["id"], { plan: Bi; result: Bi }> = {
       ja: "アメリカでの戦争の費用を、新しい税ではなく借金でまかなう。ネッケルは約5億2000万〜5億3000万リーヴルを借り、1781年の報告書では国民に黒字を見せました。",
     },
     result: {
-      en: "Nobody blocked it, so the bill came later: every loan added interest to pay each year. Necker was dismissed after he demanded a seat on the king's council.",
+      en: "Nobody blocked it, and the bill came later. Every loan added interest that had to be paid each year. Necker was dismissed after he demanded a seat on the king's council.",
       ja: "だれも止めなかったので、つけはあとで回ってきました。借金のたびに、毎年払う利子がふえたのです。ネッケルは国王の顧問会議の席を求めたあと、解任されました。",
     },
   },
@@ -95,7 +95,7 @@ export function AttemptsStage() {
   return (
     <Stage
       title={{ en: "Every way out, blocked", ja: "どの出口もふさがれた" }}
-      hint={{ en: "Try each plan in turn and watch who says no. The chips at the top light up as each one refuses.", ja: "計画を順に試して、だれが拒んだのかを見ましょう。拒んだ相手は、上の札が光ります。" }}
+      hint={{ en: "Try each plan in turn and watch who says no. The chips at the top light up as each one refuses.", ja: "計画を順に試して、だれが拒んだのかを見ましょう。拒んだ相手の札が、上で光ります。" }}
     >
       <ul className="crisis-blockers" aria-label={t({ en: "Who said no", ja: "拒んだ相手" })}>
         {BLOCKERS.map((b) => (

@@ -47,7 +47,7 @@ const WHY: Record<Person, Record<Tax, Bi>> = {
   },
   noble: {
     taille: { en: "Exempt by law, because he is noble.", ja: "貴族なので、法律で免除されています。" },
-    gabelle: { en: "Buys his salt in Anjou, like everyone there.", ja: "アンジューの人はみな同じで、塩を買います。" },
+    gabelle: { en: "Buys his salt in Anjou, like everyone there.", ja: "アンジューのほかの人々と同じように、塩を買います。" },
     newer: { en: "Pays them, but is often assessed lightly.", ja: "払いますが、軽く見積もられることがよくあります。" },
   },
   priest: {
@@ -108,7 +108,7 @@ export function HarvestStage() {
   return (
     <Stage
       title={{ en: "Who takes a share of the harvest?", ja: "収穫の分け前を取るのはだれ？" }}
-      hint={{ en: "Pick a region and bring in the harvest. Then switch person to see who owed the king's taxes.", ja: "地方を選んで収穫してみましょう。そのあと人物を切りかえて、国王の税をだれが払ったのかを見てみましょう。" }}
+      hint={{ en: "Pick a region and bring in the harvest. Then switch between the people to see who owed the king's taxes.", ja: "地方を選んで収穫してみましょう。そのあと人物を切りかえて、国王の税をだれが払ったのかを見てみましょう。" }}
     >
       <div className="oldr-harvest-controls">
         <label className="oldr-select">

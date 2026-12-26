@@ -89,7 +89,7 @@ export const photos = [
     alt: { en: "The articles of the Declaration painted on two stone tablets under an eye in a triangle", ja: "三角形のなかの目の下に、2枚の石板に書かれた宣言の条文" },
     caption: {
       en: "The Declaration of the Rights of Man and of the Citizen, painted by Jean-Jacques Le Barbier about 1789. The articles are written on two tablets, like the Ten Commandments. On the left, France holds the chains she has broken. Musée Carnavalet, Paris.",
-      ja: "ジャン＝ジャック・ル・バルビエが1789年ごろに描いた「人間と市民の権利の宣言」。条文は、十戒のように2枚の石板に書かれています。左のフランスの姿をした女性は、断ち切った鎖を手にしています。パリ、カルナヴァレ博物館。",
+      ja: "ジャン＝ジャック・ル・バルビエが1789年ごろに描いた「人間と市民の権利の宣言」。条文は、十戒のように2枚の石板に書かれています。左にいるのはフランスを表す女性で、断ち切った鎖を手にしています。パリ、カルナヴァレ博物館。",
     },
   },
   {
@@ -135,7 +135,7 @@ export const photos = [
     alt: { en: "A man in a red coat faces an official in a tricolor sash, with two women and two children behind him and guards with pikes beside", ja: "赤い上着の男が三色の飾り帯の役人と向きあい、うしろに2人の女性と2人の子ども、横にやりをもった衛兵がいる" },
     caption: {
       en: "The arrest of Louis XVI at Varennes, 21 to 22 June 1791, in cut-out gouache figures by Jean-Baptiste Lesueur. The king, in a red coat, faces a town official wearing a tricolor sash, with his family behind him. Musée Carnavalet, Paris.",
-      ja: "ジャン＝バティスト・ルシュウールが切り抜きのグワッシュ画で表した、1791年6月21日から22日にかけてのヴァレンヌでのルイ16世の逮捕。赤い上着の国王が、三色の飾り帯をつけた町の役人と向きあい、うしろに家族がいます。パリ、カルナヴァレ博物館。",
+      ja: "1791年6月21日から22日にかけて、ヴァレンヌでルイ16世が逮捕された場面。ジャン＝バティスト・ルシュウールによる切り抜きのグワッシュ画です。赤い上着の国王が、三色の飾り帯をつけた町の役人と向きあい、うしろに家族がいます。パリ、カルナヴァレ博物館。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];

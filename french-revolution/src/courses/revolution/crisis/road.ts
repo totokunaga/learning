@@ -107,7 +107,7 @@ export const ROAD_TO_1789: readonly AtlasEvent[] = [
       ja: "ドーフィネの聖職者・貴族・平民約490人がグルノーブル近くの城に集まり、全国三部会の召集と、第三身分の議員をほかの2つの身分を合わせた数と同じにすることを求めます。",
     },
     why: {
-      en: "Dauphiné had had no estates of its own since the 1600s, so its three orders met on their own authority, and spoke for the whole kingdom.",
+      en: "Dauphiné had had no estates of its own since the 1600s, so its three orders met on their own authority and spoke for the whole kingdom.",
       ja: "ドーフィネには1600年代から州の議会がありませんでした。そこで3つの身分の代表は自分たちの判断で集まり、王国全体のために声をあげたのです。",
     },
   },
@@ -164,7 +164,7 @@ export const ROAD_TO_1789: readonly AtlasEvent[] = [
     title: { en: "The Réveillon riot", ja: "レヴェイヨン事件" },
     what: {
       en: "Workers sack the house of the wallpaper maker Réveillon, rumored to have said that a worker could live on less. Troops fire on the crowd on 28 April. Counts of the dead run from 25 to 900.",
-      ja: "壁紙製造業者レヴェイヨンが「労働者はもっと少ない賃金で暮らせる」と言ったといううわさが広まり、労働者たちがその屋敷をおそいます。4月28日、兵士が群衆に発砲しました。死者の数は25人から900人まで、記録によって大きくちがいます。",
+      ja: "壁紙製造業者レヴェイヨンが「労働者はもっと少ない賃金で暮らせる」と言ったといううわさが広まり、労働者たちがその屋敷をおそいます。4月28日、兵士が群衆に発砲します。死者の数は25人から900人まで、記録によって大きくちがいます。",
     },
     why: {
       en: "Bread was at its dearest in decades, and Paris was in the middle of electing its deputies.",

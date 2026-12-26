@@ -64,7 +64,7 @@ export const SUMMER_1789: readonly AtlasEvent[] = [
     place: menus,
     title: { en: "The royal session", ja: "国王の親臨会議" },
     what: {
-      en: "Louis XVI orders the orders to meet separately and leaves. The Third Estate stays in its seats, and Mirabeau tells the king's master of ceremonies that only bayonets will move them.",
+      en: "Louis XVI orders the three orders to meet separately and leaves. The Third Estate stays in its seats, and Mirabeau tells the king's master of ceremonies that only bayonets will move them.",
       ja: "ルイ16世は身分ごとに分かれて会議を開くよう命じて退出します。第三身分は席を立たず、ミラボーは国王の式部官に、自分たちを動かせるのは銃剣だけだと言いはなちます。",
     },
     why: {
@@ -114,7 +114,7 @@ export const SUMMER_1789: readonly AtlasEvent[] = [
     },
     why: {
       en: "The Palais-Royal belonged to the king's cousin, the Duke of Orléans, and the police could not freely enter it, so it had become Paris's open-air debating hall.",
-      ja: "パレ・ロワイヤルは国王のいとこのオルレアン公のもので、警察が自由に入れなかったので、パリの青空の討論場になっていました。",
+      ja: "パレ・ロワイヤルは国王のいとこのオルレアン公のもので、警察も自由には入れませんでした。そのため、パリの青空の討論場になっていたのです。",
     },
   },
   {

@@ -22,7 +22,7 @@ const ZONE: Record<SaltZone, { name: Bi; text: Bi }> = {
   },
   salines: {
     name: { en: "Salt-spring country", ja: "製塩所地域" },
-    text: { en: "Supplied from the salt springs of Franche-Comté and Lorraine, at a lower price.", ja: "フランシュ＝コンテとロレーヌの塩泉から塩が届き、値段は低めでした。" },
+    text: { en: "Salt came from the salt springs of Franche-Comté and Lorraine and cost less.", ja: "フランシュ＝コンテとロレーヌの塩泉から塩が届き、値段は低めでした。" },
   },
   quartBouillon: {
     name: { en: "Quart-bouillon", ja: "カール・ブイヨン地域" },

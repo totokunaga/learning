@@ -21,7 +21,7 @@ const RULE: Record<Step, { button: Bi; rule: Bi; result: Bi }> = {
   active: {
     button: { en: "Active citizens", ja: "能動市民" },
     rule: {
-      en: "He also had to pay direct tax worth at least three days' wages, and he could not be a servant. Those who passed were active citizens. The rest, about 3 million, were passive citizens: protected by the law, but with no vote.",
+      en: "He also had to pay direct tax worth at least three days' wages, and he could not be a servant. Those who passed were active citizens. The rest, about 3 million, were passive citizens, protected by the law but with no vote.",
       ja: "さらに、3日分の賃金以上の直接税を納め、使用人ではないことが条件でした。条件を満たした人が能動市民です。満たさなかった約300万人は受動市民で、法律に守られても投票はできませんでした。",
     },
     result: { en: "4,298,360 active citizens", ja: "能動市民4,298,360人" },
@@ -30,7 +30,7 @@ const RULE: Record<Step, { button: Bi; rule: Bi; result: Bi }> = {
     button: { en: "Electors", ja: "選挙人" },
     rule: {
       en: "Active citizens did not choose the deputies. They chose electors, about 1 in 100 of them, who had to own or rent property worth 100 to 400 days' wages a year, depending on the place. The electors then chose the 745 deputies.",
-      ja: "能動市民が議員を直接選んだのではありません。能動市民が選んだのは選挙人で、およそ100人に1人でした。選挙人には、土地によって年100〜400日分の賃金にあたる財産を持つか借りていることが求められました。その選挙人が745人の議員を選びました。",
+      ja: "能動市民が議員を直接選んだのではありません。能動市民が選んだのは選挙人で、およそ100人に1人でした。選挙人には、地域によって年100〜400日分の賃金にあたる財産を持つか借りていることが求められました。その選挙人が745人の議員を選びました。",
     },
     result: { en: "about 43,000 electors", ja: "選挙人約4万3000人" },
   },

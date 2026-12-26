@@ -18,15 +18,15 @@ const NAME: Record<AccountId, { label: Bi; note: Bi }> = {
   necker1781: {
     label: { en: "Necker, 1781", ja: "ネッケル（1781年）" },
     note: {
-      en: "Necker's Compte rendu, printed in 20,000 copies, told the public that ordinary receipts beat ordinary spending. It left out the cost of the war. Calonne later said the true balance for 1781 was a deficit of about 50 million.",
-      ja: "ネッケルの『国王への財政報告書』は2万部刷られ、ふだんの収入はふだんの支出より多いと国民に伝えました。戦争の費用は入っていません。のちにカロンヌは、1781年の本当の収支は約5000万リーヴルの赤字だったと述べています。",
+      en: "Necker's Compte rendu, printed in 20,000 copies, told the public that ordinary receipts were larger than ordinary spending, but it left out the cost of the war. Calonne later said the true balance for 1781 was a deficit of about 50 million.",
+      ja: "ネッケルの『国王への財政報告書』は2万部刷られ、ふだんの収入はふだんの支出より多いと国民に伝えました。ただし、戦争の費用は入っていませんでした。のちにカロンヌは、1781年の本当の収支は約5000万リーヴルの赤字だったと述べています。",
     },
   },
   brienne1788: {
     label: { en: "Brienne, 1788", ja: "ブリエンヌ（1788年）" },
     note: {
       en: "Brienne published a new account in March 1788. Even the ordinary spending, before any one-off costs or repayments, was larger than what came in.",
-      ja: "ブリエンヌは1788年3月に新しい報告書を公表しました。一時的な支出や借金の返済をのぞいた、ふだんの支出だけでも、入ってくるお金より大きかったのです。",
+      ja: "ブリエンヌは1788年3月に新しい報告書を公表しました。それによると、一時的な支出や借金の返済を入れなくても、ふだんの支出だけで、入ってくるお金を上回っていました。",
     },
   },
 };

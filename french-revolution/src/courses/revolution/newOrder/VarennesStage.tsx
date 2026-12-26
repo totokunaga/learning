@@ -39,7 +39,7 @@ const MOMENT: Record<MomentId, Bi> = {
   },
   expected: {
     en: "About now, the Duke of Choiseul's hussars at Pont-de-Somme-Vesle expect the king. They have waited there since about 11 a.m. The berline is still far to the west.",
-    ja: "このころ、ポン＝ド＝ソム＝ヴェルで待つショワズール公の軽騎兵は、国王の到着を待っていました。午前11時ごろから待っていましたが、ベルリン馬車はまだずっと西にいます。",
+    ja: "このころ、ポン＝ド＝ソム＝ヴェルにいるショワズール公の軽騎兵は、国王がそろそろ着くはずだと見ていました。午前11時ごろから待っていましたが、ベルリン馬車はまだずっと西にいます。",
   },
   chalons: {
     en: "The berline passes Châlons a little after 4 p.m., more than three hours late.",
@@ -55,7 +55,7 @@ const MOMENT: Record<MomentId, Bi> = {
   },
   recognized: {
     en: "At Sainte-Menehould the postmaster, Jean-Baptiste Drouet, looks into the coach while its horses are changed. In a well-known story, he matches the king's face to the portrait on an assignat. The berline leaves about 8 p.m.",
-    ja: "サント＝ムヌーで馬を替えるあいだ、宿駅長のジャン＝バティスト・ドルーエが馬車の中をのぞきます。よく知られた話では、彼は国王の顔をアシニャ紙幣の肖像と見くらべて気づいたといいます。馬車は午後8時ごろに出発しました。",
+    ja: "サント＝ムヌーで馬を替えるあいだ、宿駅長のジャン＝バティスト・ドルーエが馬車の中をのぞきます。よく知られた話では、ドルーエは国王の顔をアシニャ紙幣の肖像と見くらべて気づいたといいます。馬車は午後8時ごろに出発しました。",
   },
   chase: {
     en: "At 9 p.m. Drouet and a friend, Guillaume, ride after the berline. They cut across the Argonne forest while the berline takes the road through Clermont.",
