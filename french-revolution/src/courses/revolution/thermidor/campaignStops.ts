@@ -59,7 +59,7 @@ export const ITALY: readonly AtlasEvent[] = [
     },
     why: {
       en: "The Directory was nearly bankrupt. Money from Italy paid the army and helped the treasury in Paris, which made the general harder for the Directors to control.",
-      ja: "総裁政府はほとんど破産していました。イタリアからのお金は軍の給料になり、パリの国庫も助けたので、総裁たちはこの将軍をますます押さえにくくなりました。",
+      ja: "総裁政府は破産寸前でした。イタリアからのお金は軍の給料になり、パリの国庫も助けたので、総裁たちはこの将軍をますます押さえにくくなりました。",
     },
   },
   {
@@ -104,7 +104,7 @@ export const ITALY: readonly AtlasEvent[] = [
     },
     why: {
       en: "Bonaparte did not wait for orders from Paris. He was now acting as a statesman as well as a general, and the Directors could not easily overrule a winner.",
-      ja: "ボナパルトはパリからの命令を待ちませんでした。彼はもう将軍としてだけでなく政治家としても動いていて、総裁たちは勝ちつづける将軍の決定をくつがえせませんでした。",
+      ja: "ボナパルトはパリからの命令を待ちませんでした。彼はもう将軍としてだけでなく政治家としても動いていて、総裁たちは勝ちつづける将軍の決定をかんたんにはくつがえせませんでした。",
     },
   },
   {
@@ -227,8 +227,8 @@ export const EGYPT: readonly AtlasEvent[] = [
       ja: "フランス軍はヤッファを攻め落とします。そのあとボナパルトは、降伏した何千人もの捕虜を浜辺で処刑させます。軍のなかにはペストが広がります。",
     },
     why: {
-      en: "An Ottoman army was gathering in Syria to win back Egypt. Bonaparte marched north along the coast road to strike it first. He said he could neither feed nor guard so many prisoners.",
-      ja: "オスマン帝国はエジプトを取りもどすため、シリアで軍を集めていました。ボナパルトは先に攻めようと、海岸の道を北へ進みました。彼は、これほど多くの捕虜に食べさせることも見張ることもできないと言いました。",
+      en: "An Ottoman army was gathering in Syria to win back Egypt. Bonaparte marched north along the coast road to strike it first. As for the prisoners, he said he could neither feed nor guard so many.",
+      ja: "オスマン帝国はエジプトを取りもどすため、シリアで軍を集めていました。ボナパルトは先に攻めようと、海岸の道を北へ進みました。捕虜については、これほど多くの人数に食べさせることも見張ることもできない、と彼は言いました。",
     },
   },
   {
@@ -258,7 +258,7 @@ export const EGYPT: readonly AtlasEvent[] = [
     },
     why: {
       en: "The British navy controlled the sea and could carry an Ottoman army to any point on the coast. Aboukir Bay, where the French fleet had been destroyed a year before, was the nearest good landing to Alexandria.",
-      ja: "海をおさえていたイギリス海軍は、オスマン軍を海岸のどこへでも運べました。1年前にフランス艦隊が沈められたアブキール湾は、アレクサンドリアにいちばん近い上陸に向いた場所でした。",
+      ja: "海をおさえていたイギリス海軍は、オスマン軍を海岸のどこへでも運べました。1年前にフランス艦隊が沈められたアブキール湾は、上陸に向いた場所のうちアレクサンドリアにいちばん近いところでした。",
     },
   },
   {

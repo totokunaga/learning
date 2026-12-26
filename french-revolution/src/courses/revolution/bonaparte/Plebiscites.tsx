@@ -10,7 +10,7 @@ const QUESTION: Record<PlebisciteId, { year: Bi; question: Bi; note: Bi }> = {
     year: { en: "1800, Year VIII", ja: "1800年（共和暦8年）" },
     question: { en: "Accept the Constitution of Year VIII?", ja: "共和暦8年憲法を受け入れるか？" },
     note: {
-      en: "The constitution had already been in force for six weeks when the result was announced. In 1972 the historian Claude Langlois went back to the registers, department by department, and showed that the interior ministry had inflated the totals. Its minister since 25 December 1799 was Lucien Bonaparte.",
+      en: "The constitution had already been in force for six weeks when the result was announced. In 1972 the historian Claude Langlois went back to the registers, department by department, and showed that the interior ministry had inflated the totals. The interior minister since 25 December 1799 was Lucien Bonaparte.",
       ja: "結果が発表されたとき、この憲法はすでに6週間前から実施されていました。1972年、歴史家クロード・ラングロワは県ごとに名簿を調べなおし、内務省が票数を水増ししていたことを示しました。1799年12月25日から内務大臣だったのは、リュシアン・ボナパルトです。",
     },
   },
@@ -109,7 +109,7 @@ export function Plebiscites() {
               {estimate && x && (
                 <motion.p className="bo-pleb-x" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                   <T
-                    en={`The official yes count was ${x.toFixed(1)} times Langlois's estimate of about 1.55 million: roughly double.`}
+                    en={`The official yes count was ${x.toFixed(1)} times Langlois's estimate of about 1.55 million, roughly double.`}
                     ja={`公式の賛成票は、ラングロワが推定した約155万票の${x.toFixed(1)}倍で、ほぼ2倍でした。`}
                   />
                 </motion.p>

@@ -15,7 +15,7 @@ export const CARIBBEAN_EVENTS: readonly AtlasEvent[] = [
     title: { en: "The enslaved rise", ja: "奴隷たちの蜂起" },
     what: {
       en: "On the night of 22 August, enslaved people on the sugar estates of Acul and Limbé set fire to cane fields and mills. Within days the revolt covers the plain around Le Cap. Tradition says its leaders, Boukman among them, met a week earlier at a ceremony at Bois Caïman. Historians still debate when that ceremony happened and what took place there.",
-      ja: "8月22日の夜、アキュルとランベの砂糖農園で、奴隷たちがサトウキビ畑と製糖所に火を放ちます。数日のうちに、反乱はル・カップのまわりの平野全体に広がりました。言い伝えでは、ブクマンたち指導者がその1週間前にボワ・カイマンでの儀式に集まったとされます。その儀式がいつ行われ、何があったのかは、今も歴史家のあいだで議論されています。",
+      ja: "8月22日の夜、アキュルとランベの砂糖農園で、奴隷たちがサトウキビ畑と製糖所に火を放ちます。数日のうちに、反乱はル・カップのまわりの平野全体に広がります。言い伝えでは、ブクマンたち指導者がその1週間前にボワ・カイマンでの儀式に集まったとされます。その儀式がいつ行われ、何があったのかは、今も歴史家のあいだで議論されています。",
     },
     why: {
       en: "The Northern Plain held the biggest sugar estates in the colony. Many of the people who worked them had been born in Africa, and some had been soldiers there before they were captured. They planned and led the uprising themselves. No law from Paris had freed them, and the Assembly would not discuss slavery.",
@@ -30,11 +30,11 @@ export const CARIBBEAN_EVENTS: readonly AtlasEvent[] = [
     title: { en: "Freedom proclaimed in the North", ja: "北部で自由が宣言される" },
     what: {
       en: "The civil commissioner Léger-Félicité Sonthonax declares every enslaved person in the North Province free and a French citizen. His fellow commissioner Étienne Polverel does the same in the West and the South by the end of October.",
-      ja: "民政委員レジェ＝フェリシテ・ソントナが、北部州のすべての奴隷は自由でありフランス市民であると宣言します。同じ委員のエティエンヌ・ポルヴェレルも、10月の終わりまでに西部と南部で同じ宣言を出しました。",
+      ja: "民政委員レジェ＝フェリシテ・ソントナが、北部州のすべての奴隷は自由でありフランス市民であると宣言します。同じ委員のエティエンヌ・ポルヴェレルも、10月の終わりまでに西部と南部で同じ宣言を出します。",
     },
     why: {
       en: "Spain had taken the insurgent leaders, Toussaint among them, into its army, and a British invasion was coming. In June, in a battle in Le Cap's streets, the commissioners had already promised freedom to Black fighters who took their side. To hold the colony, the Republic needed the people who had freed themselves.",
-      ja: "スペインはトゥサンをふくむ反乱の指導者たちを自国の軍に迎え入れ、イギリスの侵攻もせまっていました。6月にル・カップの街なかで戦いが起きたとき、委員たちはすでに、自分たちの側について戦う黒人に自由を約束していました。植民地を守るには、共和国は自分の力で自由になった人々を必要としていたのです。",
+      ja: "スペインはトゥサンをふくむ反乱の指導者たちを自国の軍に迎え入れ、イギリスの侵攻もせまっていました。6月にル・カップの街なかで戦いが起きたとき、委員たちはすでに、自分たちの側について戦う黒人に自由を約束していました。共和国が植民地を守るには、自分の力で自由になった人々の助けが必要だったのです。",
     },
   },
   {
@@ -45,11 +45,11 @@ export const CARIBBEAN_EVENTS: readonly AtlasEvent[] = [
     title: { en: "The decree crosses the Atlantic", ja: "法令が大西洋をわたる" },
     what: {
       en: "Victor Hugues lands in Guadeloupe, which British troops had taken in April, carrying the decree of 4 February that abolished slavery. He frees the enslaved and arms the men. By December the British have left the island.",
-      ja: "ヴィクトル・ユーグが、4月にイギリス軍に占領されていたグアドループに上陸します。持ってきたのは、奴隷制を廃止した2月4日の法令です。彼は奴隷を解放し、男たちに武器をわたしました。12月までにイギリス軍は島を去ります。",
+      ja: "ヴィクトル・ユーグが、4月にイギリス軍に占領されていたグアドループに上陸します。持ってきたのは、奴隷制を廃止した2月4日の法令です。ユーグは奴隷を解放し、男たちに武器をわたします。12月までにイギリス軍は島を去ります。",
     },
     why: {
       en: "The new citizens became the soldiers who won the island back. Even so, Hugues ordered most of them back to the plantations to work for pay, under strict rules that punished anyone who left the plantation. They were free citizens, but not free to choose their work.",
-      ja: "新しい市民たちが、島を取りもどした兵士になりました。それでもユーグは、その多くに農園へもどって報酬のために働くよう命じ、農園を離れた人を罰するきびしい規則をつくりました。彼らは自由な市民になりましたが、自分の仕事を選ぶ自由はありませんでした。",
+      ja: "島を取りもどした兵士は、この新しい市民たちでした。それでもユーグは、その多くに農園へもどって報酬のために働くよう命じ、農園を離れた人を罰するきびしい規則をつくりました。彼らは自由な市民になりましたが、自分の仕事を選ぶ自由はありませんでした。",
     },
   },
   {
@@ -120,7 +120,7 @@ export const CARIBBEAN_EVENTS: readonly AtlasEvent[] = [
     title: { en: "Haiti", ja: "ハイチ" },
     what: {
       en: "At Gonaïves, Dessalines and his generals declare the colony independent under the name Haiti, from Ayiti, the island's name in the language of the Taíno who lived there before Columbus. They swear to give up France forever or die.",
-      ja: "ゴナイーヴで、デサリーヌと将軍たちは植民地の独立を宣言し、国の名をハイチとします。コロンブスより前に島に住んでいたタイノの人々のことばで、島をアイティとよんでいたことに由来します。彼らは、永遠にフランスを捨てるか、さもなくば死ぬと誓いました。",
+      ja: "ゴナイーヴで、デサリーヌと将軍たちは植民地の独立を宣言し、国の名をハイチとします。この名は、コロンブスより前から島に住んでいたタイノの人々が、そのことばで島をアイティとよんでいたことに由来します。そして、永遠にフランスを捨てるか、さもなくば死ぬと誓いました。",
     },
     why: {
       en: "It was the first state founded by people who had freed themselves from slavery, and the second independent country in the Americas, after the United States. Its declaration was written by Dessalines's secretary, Louis Boisrond-Tonnerre.",

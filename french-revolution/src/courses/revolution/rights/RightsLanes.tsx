@@ -148,7 +148,7 @@ const LAW_TEXT: Record<LawId, { title: Bi; what: Bi }> = {
     title: { en: "Haiti", ja: "ハイチ" },
     what: {
       en: "Dessalines declares Haiti independent. Its people, formerly enslaved and free people of color alike, leave French rule for good. In 1825 France made Haiti pay 150 million francs in exchange for recognizing it.",
-      ja: "デサリーヌがハイチの独立を宣言します。かつて奴隷だった人も自由有色人も、その住民はフランスの支配を永遠に離れました。1825年、フランスはハイチを承認するかわりに、1億5000万フランを支払わせました。",
+      ja: "デサリーヌがハイチの独立を宣言します。かつて奴隷だった人も自由有色人も、ハイチの住民はみなフランスの支配から永遠に離れました。1825年、フランスはハイチを承認するかわりに、1億5000万フランを支払わせました。",
     },
   },
   code1804: {

@@ -7,8 +7,8 @@ export const photos = [
     file: "File:FRA-A82-République Française-10000 Francs (1795).jpg",
     alt: { en: "A printed assignat for 10,000 francs", ja: "1万フランのアシニャ紙幣" },
     caption: {
-      en: "An assignat for 10,000 francs, created on 18 Nivôse Year III, 7 January 1795. The corners warn that the law punishes forgers with death and that the nation rewards whoever reports them. As the paper lost value, the state printed larger and larger sums on each note. Francs and livres were almost the same amount of money, and a law of 1795 replaced the livre with the franc.",
-      ja: "共和暦3年ニヴォーズ18日、1795年1月7日に作られた1万フランのアシニャ。四すみには「法は偽造者を死刑に処す」「国は密告者に報いる」と書かれています。紙幣の値打ちが下がるにつれて、国は1枚の紙幣にどんどん大きな額を刷るようになりました。フランとリーヴルはほぼ同じ額のお金で、1795年の法律でリーヴルはフランに置きかえられました。",
+      en: "An assignat for 10,000 francs, created on 18 Nivôse Year III, 7 January 1795. The corners warn that the law punishes forgers with death and that the nation rewards whoever reports them. As the paper lost value, the state printed larger and larger sums on each note. A franc was worth almost the same as a livre, and a law of 1795 replaced the livre with the franc.",
+      ja: "共和暦3年ニヴォーズ18日、1795年1月7日に作られた1万フランのアシニャ。四すみには「法は偽造者を死刑に処す」「国は密告者に報いる」と書かれています。紙幣の値打ちが下がるにつれて、国は1枚の紙幣にどんどん大きな額を刷るようになりました。フランはリーヴルとほぼ同じ値打ちのお金で、1795年の法律でリーヴルはフランに置きかえられました。",
     },
   },
   {
@@ -89,7 +89,7 @@ export const photos = [
     alt: { en: "A decree with a printed heading and a handwritten text, signatures, and a seal", ja: "印刷された見出しの下に、手書きの本文と署名、印章がある法令" },
     caption: {
       en: "A copy of the decree of 16 Pluviôse Year II, 4 February 1794, abolishing slavery in all the French colonies, checked against the original and signed by the Convention's president and secretaries on 22 Germinal, 11 April 1794. Archives nationales, Paris.",
-      ja: "すべてのフランス植民地で奴隷制を廃止した、共和暦2年プリュヴィオーズ16日、1794年2月4日の法令の写し。ジェルミナル22日、1794年4月11日に、国民公会の議長と書記が原本と照らし合わせて署名しました。パリ、国立公文書館。",
+      ja: "すべてのフランス植民地で奴隷制を廃止した、共和暦2年プリュヴィオーズ16日、1794年2月4日の法令の写し。ジェルミナール22日、1794年4月11日に、国民公会の議長と書記が原本と照らし合わせて署名しました。パリ、国立公文書館。",
     },
   },
   {

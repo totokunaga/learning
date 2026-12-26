@@ -31,7 +31,7 @@ const TEXT: Record<SwingId, Text> = {
     },
     answer: {
       en: "Paul Barras puts the 26-year-old General Bonaparte in charge. His cannon fire grapeshot into the rebels near the church of Saint-Roch.",
-      ja: "ポール・バラスは26歳のボナパルト将軍に指揮をまかせます。彼の大砲が、サン＝ロック教会の近くで反乱者たちにぶどう弾を撃ちこみます。",
+      ja: "ポール・バラスは26歳のボナパルト将軍に指揮をまかせます。ボナパルトの大砲が、サン＝ロック教会の近くで反乱者たちにぶどう弾を撃ちこみます。",
     },
     after: {
       en: "The rising collapses in a day. Bonaparte is promoted and becomes known all over Paris.",
@@ -60,12 +60,12 @@ const TEXT: Record<SwingId, Text> = {
       ja: "1797年4月の選挙で、王党派とその仲間が2つの議会の多数を取ります。",
     },
     answer: {
-      en: "Three Directors call in General Augereau, sent from Italy by Bonaparte. Soldiers occupy the councils. The elections are annulled in 49 departments. Historians count from 140 to more than 200 deputies who lost their seats.",
-      ja: "3人の総裁は、イタリアからボナパルトが送ったオージュロー将軍を呼びます。兵士たちが議会を占拠します。49の県で選挙が無効にされます。議席を失った議員の数は、歴史家によって140人から200人以上まで分かれます。",
+      en: "Three Directors call in General Augereau, whom Bonaparte has sent from Italy. Soldiers occupy the councils, and the elections are annulled in 49 departments. Historians count from 140 to more than 200 deputies who lost their seats.",
+      ja: "3人の総裁は、ボナパルトがイタリアから送ってきたオージュロー将軍を呼び寄せます。兵士たちが議会を占拠し、49の県で選挙が無効にされます。議席を失った議員の数は、歴史家によって140人から200人以上までと幅があります。",
     },
     after: {
-      en: "Two Directors are purged. Carnot escapes abroad. The other, Barthélemy, is among those shipped to Guiana in South America.",
-      ja: "総裁のうち2人が追放されます。カルノーは国外へ逃れます。もう1人のバルテルミーは、南アメリカのギアナへ送られた人々のなかにいました。",
+      en: "Two Directors are purged. Carnot escapes abroad, and the other, Barthélemy, is among those shipped to Guiana in South America.",
+      ja: "総裁のうち2人が追放されます。カルノーは国外へ逃れ、もう1人のバルテルミーは、南アメリカのギアナへ送られる人々にふくまれていました。",
     },
   },
   floreal6: {
@@ -87,7 +87,7 @@ const TEXT: Record<SwingId, Text> = {
     name: { en: "30 Prairial: the councils strike back", ja: "プレリアル30日：議会の反撃" },
     threat: {
       en: "French armies are losing in Italy and Germany. The councils blame the Directors.",
-      ja: "フランス軍はイタリアとドイツで負けつづけています。議会は総裁たちに責任があると責めます。",
+      ja: "フランス軍はイタリアとドイツで負けつづけています。議会はその責任を総裁たちに問います。",
     },
     answer: {
       en: "On 16 June the councils cancel Treilhard's election as a Director. Two days later they force La Révellière-Lépeaux and Merlin de Douai to resign.",
@@ -145,7 +145,7 @@ export function Seesaw() {
       title={{ en: "The see-saw: five years of balancing", ja: "シーソー：5年間のつり合い" }}
       hint={{
         en: "The Directory sat in the middle, between the Jacobin left and the royalist right. Click each crisis in turn and watch which way the plank tips and what the government does.",
-        ja: "総裁政府は、左のジャコバン派と右の王党派のあいだのまん中にいました。危機を1つずつクリックして、板がどちらにかたむき、政府が何をしたかを見てみましょう。",
+        ja: "総裁政府は、左のジャコバン派と右の王党派のまん中にいました。危機を1つずつクリックして、板がどちらにかたむき、政府が何をするかを見てみましょう。",
       }}
     >
       <div className="th-seesaw">

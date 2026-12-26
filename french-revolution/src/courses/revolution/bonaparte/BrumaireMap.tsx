@@ -13,7 +13,7 @@ const TEXT: Record<MomentId, Text> = {
   ancientsVote: {
     title: { en: "The Ancients vote to leave Paris", ja: "元老会がパリを離れると決める" },
     what: {
-      en: "Called to the Tuileries before daylight, the Council of Ancients votes to move both councils to the palace of Saint-Cloud, west of Paris, and to sit there no earlier than noon the next day. It gives Bonaparte command of the troops in Paris. The reason given is a Jacobin plot. It was a pretext.",
+      en: "Called to the Tuileries before daylight, the Council of Ancients votes to move both councils to the palace of Saint-Cloud, west of Paris, and to sit there no earlier than noon the next day. It also gives Bonaparte command of the troops in Paris. The reason given is a Jacobin plot, but that was a pretext.",
       ja: "夜明け前にテュイルリーに呼び集められた元老会は、2つの議会をパリの西にあるサン＝クルー宮殿へ移し、そこで翌日の正午より前には開かないと決めます。そしてボナパルトにパリの軍隊の指揮をまかせます。理由はジャコバン派の陰謀だとされましたが、それは口実でした。",
     },
     why: {
@@ -29,7 +29,7 @@ const TEXT: Record<MomentId, Text> = {
     },
     why: {
       en: "The Directory had lost battles and was short of money. Bonaparte presented himself as the man who had won while it failed.",
-      ja: "総裁政府は戦いに負け、お金にも困っていました。ボナパルトは、政府が失敗するあいだにも勝ちつづけた人物として、自分を見せたのです。",
+      ja: "総裁政府は戦いに負け、お金にも困っていました。ボナパルトは、政府が失敗するあいだも勝ちつづけた人物として、自分を印象づけたのです。",
     },
     quote: "Qu'avez-vous fait de cette France que je vous ai laissée si brillante ?",
   },
@@ -107,8 +107,8 @@ const TEXT: Record<MomentId, Text> = {
       ja: "外に出たリュシアンは馬に乗り、議会の護衛兵に語りかけます。短剣を持った少数の議員、きっとイギリスに金をもらった悪党どもが、ほかの議員をおどしているのだ、と。のちの記録では、彼は兄の胸に剣を向け、兄が自由をそこなうことがあれば自分が刺し殺すと誓ったとも伝えられています。",
     },
     why: {
-      en: "This guard served the councils, not the general, and it hesitated. Coming from the council's own president, the order to clear the hall looked lawful.",
-      ja: "この護衛兵は将軍ではなく議会に仕える兵士で、ためらっていました。議会の議長自身からの命令なら、議場から人を出すことも合法に見えたのです。",
+      en: "This guard served the councils, not the general, and it hesitated. But coming from the council's own president, the order to clear the hall looked lawful.",
+      ja: "この護衛兵は将軍ではなく議会に仕える兵士で、ためらっていました。けれども議会の議長自身からの命令なら、議場から人を出すことも合法に見えたのです。",
     },
     quote: "ces audacieux brigands, sans doute soldés par l'Angleterre",
   },

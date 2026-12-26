@@ -39,7 +39,7 @@ const CARDS: Record<PrincipleId, Card> = {
   feudal: {
     name: { en: "No more lords' dues or Church tithe", ja: "領主への地代も十分の一税もなし" },
     evidence: {
-      en: "Peasants kept their land free of the dues that the Revolution abolished. The Concordat did not bring back the tithe. The state paid the clergy's salaries instead.",
+      en: "Peasants kept their land free of the dues that the Revolution abolished. The Concordat did not bring back the tithe either, and the state paid the clergy's salaries instead.",
       ja: "農民は、革命が廃止した地代を払わずに土地を持ちつづけました。政教協約も十分の一税を復活させず、かわりに国が聖職者に給料を払いました。",
     },
   },

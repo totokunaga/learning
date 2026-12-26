@@ -34,12 +34,12 @@ const NOTES: readonly Bi[] = [
     ja: "1792年秋のヴァルミーとジュマップの勝利で、しばらくのあいだ信用が回復しました。",
   },
   {
-    en: "Civil war, revolt in the provinces, and a flood of new notes. In September 1793 the Convention answered with the General Maximum.",
-    ja: "内戦、地方の反乱、そして新しい紙幣の洪水。1793年9月、国民公会は一般最高価格令でこれに応えました。",
+    en: "France faced civil war and revolt in the provinces, and a flood of new notes poured out. In September 1793 the Convention answered with the General Maximum.",
+    ja: "内戦と地方の反乱が起き、新しい紙幣が洪水のように出回りました。1793年9月、国民公会は一般最高価格令でこれに応えました。",
   },
   {
-    en: "Under the Terror it was a crime to refuse assignats or to charge more in paper than in coin. The paper's value in coin rose.",
-    ja: "恐怖政治のもとでは、アシニャを受け取らないことや、紙幣で払う客に硬貨より高い値段をつけることは犯罪でした。紙幣の硬貨での値打ちは上がりました。",
+    en: "Under the Terror it was a crime to refuse assignats or to charge more in paper than in coin. So the paper's value in coin rose.",
+    ja: "恐怖政治のもとでは、アシニャを受け取らないことや、紙幣で払う客に硬貨より高い値段をつけることは犯罪でした。そのため、硬貨に換えたときの紙幣の値打ちは上がりました。",
   },
   {
     en: "Robespierre fell at the end of the month. The fear that had propped up the paper went with him.",
@@ -47,7 +47,7 @@ const NOTES: readonly Bi[] = [
   },
   {
     en: "The new leaders stopped enforcing price controls but kept printing notes to pay for the war.",
-    ja: "新しい指導者たちは価格の統制を取り締まらなくなりましたが、戦費のために紙幣は刷りつづけました。",
+    ja: "新しい指導者たちは価格の統制を守らせなくなりましたが、戦費のために紙幣は刷りつづけました。",
   },
   {
     en: "The Jacobin Club was closed on 12 November 1794.",
@@ -124,7 +124,7 @@ export function AssignatChart() {
       title={{ en: "What a 100-livre note was worth in coin", ja: "100リーヴル紙幣は硬貨でいくらになったか" }}
       hint={{
         en: "Drag across the chart, use the arrow keys, or press play. The line is what 100 livres of paper bought in coin, and the bars are how much paper was in circulation. Notice where the line rose in late 1793, and how fast it fell after the Maximum ended in December 1794.",
-        ja: "グラフの上をドラッグするか、矢印キーか再生ボタンを使ってみましょう。線は100リーヴルの紙幣が硬貨でいくらになったか、棒は出回っている紙幣の量です。1793年の終わりに線が上がったところと、1794年12月に最高価格令がなくなってから線がどれほど速く下がったかに注目してください。",
+        ja: "グラフの上をドラッグするか、矢印キーか再生ボタンを使ってみましょう。線は100リーヴルの紙幣が硬貨でいくらになったかを、棒は出回っている紙幣の量を示します。1793年の終わりに線が上がったところと、1794年12月に最高価格令がなくなってから線がどれほど速く下がったかに注目してください。",
       }}
     >
       <div className="th-chart" ref={box}>
