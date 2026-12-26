@@ -274,8 +274,8 @@ export const photos = [
       ja: "金色のかつらをつけ、赤いベストに暗い色の上着を着た男性",
     },
     caption: {
-      en: "François Bonneville, 1790. The Musée Carnavalet calls it a presumed portrait of Couthon, so the sitter is not certain.",
-      ja: "フランソワ・ボヌヴィル作、1790年。カルナヴァレ博物館はクートンと推定される肖像画としており、モデルは確かではありません。",
+      en: "François Bonneville made this portrait in 1790. The Musée Carnavalet calls it a presumed portrait of Couthon, so the sitter is not certain.",
+      ja: "フランソワ・ボヌヴィルによる1790年の肖像です。カルナヴァレ博物館はクートンと推定される肖像画としており、モデルは確かではありません。",
     },
   },
   {
@@ -595,7 +595,7 @@ export const photos = [
     },
     caption: {
       en: "Martin van Meytens painted the empress in 1759, for the opening of the new building of the Academy of Fine Arts in Vienna.",
-      ja: "マルティン・ファン・メイテンスが1759年に描いた女帝です。ウィーン美術アカデミーの新しい建物が開かれたときの作品です。",
+      ja: "マルティン・ファン・メイテンスが1759年に描いた女帝です。ウィーン美術アカデミーの新しい建物の開館に合わせて描かれました。",
     },
   },
   {
@@ -607,7 +607,7 @@ export const photos = [
     },
     caption: {
       en: "The American painter Gilbert Stuart painted Noailles in 1798, when both men lived in the United States. The portrait is in the Metropolitan Museum of Art in New York.",
-      ja: "アメリカの画家ギルバート・スチュアートが1798年に描いたノアイユです。このころ2人ともアメリカ合衆国に住んでいました。ニューヨークのメトロポリタン美術館にあります。",
+      ja: "アメリカの画家ギルバート・スチュアートが1798年に描いたノアイユです。当時は2人ともアメリカ合衆国に住んでいました。絵はニューヨークのメトロポリタン美術館にあります。",
     },
   },
   {
@@ -765,7 +765,7 @@ export const photos = [
     },
     caption: {
       en: "Vivant Denon sketched Carrier from the side and from the front during his trial in late 1794.",
-      ja: "ヴィヴァン・ドノンが1794年の終わり、裁判中のカリエを横と正面から素描したものです。",
+      ja: "ヴィヴァン・ドノンが1794年の終わりに、裁判中のカリエを横と正面から描いた素描です。",
     },
   },
   {
@@ -825,7 +825,7 @@ export const photos = [
     },
     caption: {
       en: "Jean-Baptiste Vérité engraved this portrait, drawn from life, between 1790 and 1792. Its title calls Rabaut the deputy of Nîmes elected president of the National Assembly.",
-      ja: "ジャン＝バティスト・ヴェリテが1790〜1792年に彫った版画で、本人を見て描いた絵がもとになっています。題は、ラボーを国民議会の議長に選ばれたニームの議員と呼んでいます。",
+      ja: "ジャン＝バティスト・ヴェリテが1790〜1792年に彫った版画で、本人を見て描いた絵がもとになっています。題名は、ラボーを国民議会の議長に選ばれたニームの議員と呼んでいます。",
     },
   },
   {
@@ -837,7 +837,7 @@ export const photos = [
     },
     caption: {
       en: "Jean-Baptiste Vérité engraved this portrait in 1789. The title under it says Clermont-Tonnerre was elected president of the National Assembly.",
-      ja: "ジャン＝バティスト・ヴェリテが1789年に彫った版画です。下の題は、クレルモン＝トネールが国民議会の議長に選ばれたことを記しています。",
+      ja: "ジャン＝バティスト・ヴェリテが1789年に彫った版画です。下の題名は、クレルモン＝トネールが国民議会の議長に選ばれたことを記しています。",
     },
   },
   {
