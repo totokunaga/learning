@@ -216,8 +216,9 @@ export default function DistillationLesson() {
           en={
             <>
               Stanford's Alpaca (2023) tuned LLaMA 7B on 52,000 answers written by OpenAI's text-davinci-003, for less than $600 in all. Its authors noted that
-              OpenAI's terms forbid using the outputs to build competing models, so distillation is also a legal question. In 2025, DeepSeek generated 800,000
-              samples with its <Term id="reasoningModel">reasoning model</Term> DeepSeek-R1 and used only SFT on them to tune smaller Qwen and Llama models. Their 32B student scored 72.6% on the
+              OpenAI's terms forbid using the outputs to build competing models, so distillation is also a legal question. In 2025, DeepSeek used SFT alone to tune
+              smaller Qwen and Llama models on 800,000 samples curated with its <Term id="reasoningModel">reasoning model</Term> DeepSeek-R1. About 600,000 were
+              reasoning answers sampled from R1 partway through its training, and about 200,000 came from DeepSeek-V3's fine-tuning data and methods. Their 32B student scored 72.6% on the
               AIME 2024 math exam, while the same base model trained with large-scale reinforcement learning scored 47.0%. The <a href="#align/rlvr">last page</a>{" "}
               of this phase returns to that comparison. A student can also be a smaller copy for speed: DistilBERT (2019) was 40% smaller and 60% faster than
               BERT, a Transformer <Term id="encoder">encoder</Term> from 2018, and kept 97% of its language understanding.
@@ -225,9 +226,9 @@ export default function DistillationLesson() {
           }
           ja={
             <>
-              スタンフォード大学のAlpaca（2023年）は、OpenAIのtext-davinci-003が書いた52,000件の答えでLLaMA 7Bをファインチューニングしたモデルで、費用は全部で600ドル未満でした。著者たちは、OpenAIの規約が、その出力を競合するモデルの開発に使うことを禁じている、と注意を促しています。つまり、蒸留は法律の問題でもあります。2025年には、DeepSeekが
+              スタンフォード大学のAlpaca（2023年）は、OpenAIのtext-davinci-003が書いた52,000件の答えでLLaMA 7Bをファインチューニングしたモデルで、費用は全部で600ドル未満でした。著者たちは、OpenAIの規約が、その出力を競合するモデルの開発に使うことを禁じている、と注意を促しています。つまり、蒸留は法律の問題でもあります。2025年には、DeepSeekが、
               <Term id="reasoningModel">推論モデル</Term>
-              DeepSeek-R1に800,000件のサンプルを生成させ、それを使ったSFTだけで、より小さなQwenとLlamaのモデルをファインチューニングしました。32Bの生徒は、AIME
+              DeepSeek-R1を使って集めた800,000件のサンプルで、より小さなQwenとLlamaのモデルをSFTだけでファインチューニングしました。そのうち約600,000件は、学習途中のR1からサンプリングした推論の答えで、残りの約200,000件は、DeepSeek-V3のファインチューニング用のデータとその作り方から得たものです。32Bの生徒は、AIME
               2024という数学の試験で72.6%を取りました。同じベースモデルを大規模な強化学習で学習させた場合は47.0%でした。この比較には、このフェーズの
               <a href="#align/rlvr">最後のページ</a>
               でもう一度戻ります。生徒モデルは、速く動かすための小さなコピーとして作ることもできます。DistilBERT（2019年）は、2018年のTransformerの

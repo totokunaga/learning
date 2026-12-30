@@ -138,8 +138,13 @@ export function Analogy() {
                 en={`The answer is "${top.word}", but you would expect "${question.hope}". Close words such as these share so much context that the arrow cannot tell them apart.`}
                 ja={`答えは「${top.word}」ですが、期待されるのは「${question.hope}」です。この2つはとても似た文脈で使われるので、矢印だけでは区別できません。`}
               />
-            ) : (
+            ) : question ? (
               <T en={`The answer is "${top.word}". The step from the first word to the second also works from the third.`} ja={`答えは「${top.word}」です。1つ目の単語から2つ目への矢印が、3つ目の単語からでも使えました。`} />
+            ) : (
+              <T
+                en={`The answer is "${top.word}". If that is the word you expected, the step from the first word to the second also works from the third.`}
+                ja={`答えは「${top.word}」です。これが期待どおりの単語なら、1つ目の単語から2つ目への矢印が、3つ目の単語からでも使えたことになります。`}
+              />
             )}
           </Readout>
         </>

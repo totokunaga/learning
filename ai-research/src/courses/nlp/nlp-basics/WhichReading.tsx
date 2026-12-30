@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { Choice, Readout } from "../../../components/viz";
 import { Sentence, type Arc } from "../shared/Sentence";
-import { CASES, ICONS, judge, type CaseId, type Side } from "./readings";
+import { CASES, ICONS, judge, linkMoves, type CaseId, type Side } from "./readings";
 
 const NAMES = Object.fromEntries(CASES.map((c) => [c.id, c.name])) as Record<CaseId, Bi>;
 
@@ -87,8 +87,8 @@ export function WhichReading() {
         )}
         {verdict === "wrong" && (
           <T
-            en={`With "${filler!.text}" this reading no longer makes sense. One word changed, and the link has to move.`}
-            ja={`「${filler!.text}」が入ると、この読み方では意味が通りません。言葉が1つ変わっただけで、つながる相手が変わるのです。`}
+            en={`With "${filler!.text}" this reading no longer makes sense. One word changed, and ${linkMoves(c, lang) ? "the link has to move" : `the meaning of "${words[ask]}" has to change`}.`}
+            ja={`「${filler!.text}」が入ると、この読み方では意味が通りません。言葉が1つ変わっただけで、${linkMoves(c, lang) ? "つながる相手" : `「${words[ask]}」の意味`}が変わるのです。`}
           />
         )}
       </Readout>

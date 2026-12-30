@@ -4,7 +4,7 @@ import { NEW_PAIR } from "../language-models/places";
 import { Tape } from "../shared/grad";
 import { countWeights, PRESETS } from "./count";
 import { canRead, SIDES } from "./sight";
-import { create, guess, run, tables } from "./tiny";
+import { create, guess, keepsAnswer, run, tables } from "./tiny";
 import { startTraining, STEPS, type Trained } from "./train";
 
 describe("the backpropagation engine", () => {
@@ -55,7 +55,17 @@ describe.each(["en", "ja"] as const)("the trained model (%s)", (l) => {
     const without = see(["attention1"]);
     expect(without.kitchen).toBeLessThan(0.3);
     expect(without.others).toBeGreaterThan(0.6);
+    const chances = (cut: string[]) => {
+      const n = run(trained.model, text.map((w) => trained.id.get(w)!), new Tape(), new Set(cut)).logits;
+      return softmax([...n.v.subarray(last * n.c, (last + 1) * n.c)]);
+    };
+    expect(keepsAnswer(chances([]), chances(["attention1"]))).toBe(false);
   });
+});
+
+it("keeps an answer whose two nearly tied words swap, but not one that loses its chance", () => {
+  expect(keepsAnswer([0.37, 0.36, 0.27], [0.36, 0.37, 0.27])).toBe(true);
+  expect(keepsAnswer([0.9, 0.1], [0.5, 0.5])).toBe(false);
 });
 
 it("counts exactly the parameters of the published GPT-2 models", () => {

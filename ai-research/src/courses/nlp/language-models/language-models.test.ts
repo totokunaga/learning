@@ -3,7 +3,7 @@ import { range, rng, softmax } from "../../../lib/math";
 import { BOOK, pieces } from "../shared/corpus";
 import { chance, copiedRuns, countNGrams, follow, onlyOneChoice, perplexityOf, write } from "./ngram";
 import { create, logitsAfter, lossAndGradient, trainNeural } from "./neural";
-import { allScenes, isHeldOut, NEW_PAIR, trainingSentences } from "./places";
+import { allScenes, isHeldOut, NEW_PAIR, placeInWindow, placesGuessed, trainingSentences } from "./places";
 
 const LANGS = ["en", "ja"] as const;
 
@@ -78,5 +78,19 @@ describe("the neural language model", () => {
     };
     expect(share(6)).toBeGreaterThan(0.85);
     expect(share(2)).toBeLessThan(0.55);
+  });
+  it.each(LANGS)("says the place is hidden only when it has left the window and the guess is about things (%s)", (l) => {
+    const guess = (window: number, history: readonly string[]) => {
+      const m = trainNeural(trainingSentences(l), { window, size: 6, hidden: 16, seed: 1 }, 12);
+      const p = softmax(logitsAfter(m, history));
+      return placesGuessed(l, history, window, m.words.map((word, i) => ({ word, p: p[i]! })));
+    };
+    const beforeThing = l === "en" ? [...NEW_PAIR.en, "sees", "the"] : [...NEW_PAIR.ja];
+    const beforeVerb = l === "en" ? [...NEW_PAIR.en] : [...NEW_PAIR.ja, "スープ", "を"];
+    expect(placeInWindow(l, beforeThing, 6)).toBe(true);
+    expect(guess(6, beforeThing)).toBe(0);
+    expect(guess(2, beforeThing)).toBeGreaterThanOrEqual(2);
+    // The next word is a verb, which does not depend on the place.
+    expect(guess(1, beforeVerb)).toBe(0);
   });
 });

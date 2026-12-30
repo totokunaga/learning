@@ -164,8 +164,8 @@ export default function RewardModelsLesson() {
       <Stage
         title={{ en: "Optimize a policy for a flawed reward", ja: "欠陥のある報酬で方策を最適化する" }}
         hint={{
-          en: "With β = 0, drag the steps to the end. Where does the true quality peak, and what happens to the length after that? Then try β = 0.5 and β = 2. Which one ends closest to the best true quality?",
-          ja: "β = 0で、ステップを最後まで進めましょう。本当の質の最高点はどこで、そのあと長さはどうなりますか？次に、β = 0.5とβ = 2を試します。学習の終わりに、本当の質が最高点にいちばん近いのはどれでしょうか？",
+          en: "With β = 0, drag the steps to the end. Where does the true quality peak, and what happens to the length after that? Then try β = 0.5 and β = 2. Which one ends with the highest true quality?",
+          ja: "β = 0で、ステップを最後まで進めましょう。本当の質の最高点はどこで、そのあと長さはどうなりますか？次に、β = 0.5とβ = 2を試します。学習の終わりに、本当の質がいちばん高いのはどれでしょうか？",
         }}
       >
         <OveroptimizeStage />

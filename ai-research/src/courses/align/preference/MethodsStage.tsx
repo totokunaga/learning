@@ -39,7 +39,11 @@ export function MethodsStage() {
   const recipe = RECIPES[method];
   const roleOf = (m: ModelId): Role => (verifier && m === "reward" ? "program" : recipe.roles[m]);
   const sum = total(gb);
-  const others = METHODS.filter((m) => m !== method).map((m) => ({ m, gb: total(memory(m, billions, m === "grpo" && scorer === "program")) }));
+  /** The other methods, with GRPO scored the way it was last set, and named so. */
+  const others = METHODS.filter((m) => m !== method).map((m) => ({
+    name: m === "grpo" ? { en: `GRPO with ${SCORERS[scorer].en}`, ja: `${SCORERS[scorer].ja}で採点するGRPO` } : { en: m.toUpperCase(), ja: m.toUpperCase() },
+    gb: total(memory(m, billions, m === "grpo" && scorer === "program")),
+  }));
   const inMemory = MODELS.filter((m) => gb[m] > 0).length;
 
   return (
@@ -81,8 +85,8 @@ export function MethodsStage() {
       <Readout>
         {method === "ppo" ? (
           <T
-            en={`PPO keeps four models. Two of them train, the policy and a critic as large as the policy, and each trained parameter costs 16 bytes. At ${billions}B that is ${sum.toLocaleString("en-US")} GB before any activations, against ${others.map((o) => `${o.gb.toLocaleString("en-US")} GB for ${o.m.toUpperCase()}`).join(" and ")}.`}
-            ja={`PPOは4つのモデルを保持します。そのうち学習するのは、方策と、方策と同じ大きさのクリティックの2つで、学習するパラメータには1つあたり16バイトが必要です。${billions}Bなら、アクティベーションを数える前で${sum.toLocaleString("en-US")} GBです。一方、${others.map((o) => `${o.m.toUpperCase()}は${o.gb.toLocaleString("en-US")} GB`).join("、")}です。`}
+            en={`PPO keeps four models. Two of them train, the policy and a critic as large as the policy, and each trained parameter costs 16 bytes. At ${billions}B that is ${sum.toLocaleString("en-US")} GB before any activations, against ${others.map((o) => `${o.gb.toLocaleString("en-US")} GB for ${o.name.en}`).join(" and ")}.`}
+            ja={`PPOは4つのモデルを保持します。そのうち学習するのは、方策と、方策と同じ大きさのクリティックの2つで、学習するパラメータには1つあたり16バイトが必要です。${billions}Bなら、アクティベーションを数える前で${sum.toLocaleString("en-US")} GBです。一方、${others.map((o) => `${o.name.ja}は${o.gb.toLocaleString("en-US")} GB`).join("、")}です。`}
           />
         ) : method === "dpo" ? (
           <T

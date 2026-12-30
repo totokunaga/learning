@@ -6,7 +6,7 @@ import { NEW_PAIR } from "../language-models/places";
 import { type Node, Tape } from "../shared/grad";
 import { Sentence } from "../shared/Sentence";
 import { startTraining, STEPS } from "./train";
-import { guess, run, type Stop } from "./tiny";
+import { guess, keepsAnswer, run, type Stop } from "./tiny";
 
 const TEXT: Bi<readonly string[]> = { en: [...NEW_PAIR.en, "sees", "the"], ja: NEW_PAIR.ja };
 const nameOf = (s: Stop): Bi =>
@@ -49,6 +49,7 @@ export function BlocksStage() {
       stops: trace.stops.map((s) => ({ ...s, stream: row(s.x), adds: row(s.added), best: best(guess(model, s.x, tape)) })),
       end: best(trace.logits),
       normal: best(whole.logits),
+      kept: keepsAnswer(softmax([...row(whole.logits)]), softmax([...row(trace.logits)])),
     };
   }, [trained, words, token, cut]);
 
@@ -62,10 +63,10 @@ export function BlocksStage() {
     setCut(next);
     if (id.startsWith("attention")) setShown(id);
   };
-  const [first, usual] = [view.end[0]!, view.normal[0]!];
   /** The guess before any part has added anything. */
   const start = view.stops[0]!.best[0]!.word;
-  const list = (b: readonly { word: string }[]) => b.map((x) => x.word).join(t({ en: ", ", ja: "、" }));
+  /** Each word in quotes, since a guess can be a particle such as が or a mark such as ".". */
+  const list = (b: readonly { word: string }[]) => t({ en: b.map((x) => `"${x.word}"`).join(", "), ja: b.map((x) => `「${x.word}」`).join("") });
 
   return (
     <div>
@@ -150,12 +151,12 @@ export function BlocksStage() {
             en={`At the start the vector is only the word "${words[token]}" and its place, so ${start === words[token] ? "the guess is the word itself" : `the guess, "${start}", comes from these two alone`}. The parts add to it one after another, and the model ends with ${list(view.end)}. No training sentence had this pair of place and person.`}
             ja={`最初のベクトルには、「${words[token]}」という単語とその位置しか入っていないので、${start === words[token] ? "予測も同じ単語になります" : `予測の「${start}」も、この2つだけから出たものです`}。そこに部品が順に情報を足していき、最後の予測は${list(view.end)}になりました。この場所と人の組み合わせは、学習用の文に一度も出てきません。`}
           />
-        ) : first.word === usual.word && first.p > usual.p * 0.7 ? (
+        ) : view.kept ? (
           <T en={`The answer hardly changes, still ${list(view.end)}. For this token the model does not need what you cut out.`} ja={`答えはほとんど変わらず、${list(view.end)}のままです。このトークンの予測に、切り取った部品は必要ないようです。`} />
         ) : (
           <T
-            en={`Without it the model ends with ${list(view.end)}, instead of ${list(view.normal)}. The part you cut out was carrying something the later parts needed.`}
-            ja={`切り取ると、最後の予測は${list(view.normal)}から${list(view.end)}に変わりました。切り取った部品は、あとの部品に必要な情報を運んでいたのです。`}
+            en={`Without ${cut.size > 1 ? "them" : "it"} the model ends with ${list(view.end)}, instead of ${list(view.normal)}. The ${cut.size > 1 ? "parts you cut out were" : "part you cut out was"} adding something this answer needed.`}
+            ja={`切り取ると、最後の予測は${list(view.normal)}から${list(view.end)}に変わりました。切り取った部品は、この答えに必要な情報を足していたのです。`}
           />
         )}
       </Readout>

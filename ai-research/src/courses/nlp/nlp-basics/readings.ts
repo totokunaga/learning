@@ -1,4 +1,4 @@
-import type { Bi } from "../../../i18n";
+import type { Bi, Lang } from "../../../i18n";
 
 export type CaseId = "pronoun" | "phrase" | "sense";
 /** Which of the two readings fits. */
@@ -102,3 +102,6 @@ export const ICONS: Bi<Partial<Record<CaseId, readonly [string, string]>>> = {
 type Verdict = "open" | "ask" | "right" | "wrong";
 /** `open`: the deciding word is hidden, so both readings stand. */
 export const judge = (filler: Filler | null, picked: Side | null): Verdict => (filler === null ? "open" : picked === null ? "ask" : picked === filler.picks ? "right" : "wrong");
+
+/** Whether the two readings tie the marked word to different words. When they do not, only its meaning changes. */
+export const linkMoves = (c: Case, lang: Lang) => c.readings[0].to[lang] !== c.readings[1].to[lang];

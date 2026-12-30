@@ -47,3 +47,18 @@ export function trainingSentences(lang: Lang): string[][] {
     .sort((a, b) => a.r - b.r)
     .map(({ s }) => s.words);
 }
+
+/** Where the place word stands in a sentence: "kitchen" in English, 台所 in Japanese. */
+const PLACE_AT: Bi<number> = { en: 2, ja: 0 };
+/** Whether the place word is still inside a window of the last `window` words. */
+export const placeInWindow = (lang: Lang, words: readonly string[], window: number) => words.length - window <= PLACE_AT[lang];
+/** The place a thing can be found in, or -1 for any other word. */
+export const placeOf = (lang: Lang, word: string) => PLACES[lang].findIndex((p) => p.things.includes(word));
+/**
+ * Once the place word has left the window, the number of places whose things share the guess for the next word, each
+ * thing counted from a chance of 5%. It is 0 while the place is in view, or when the next word is not a thing.
+ */
+export function placesGuessed(lang: Lang, words: readonly string[], window: number, options: readonly { word: string; p: number }[]): number {
+  if (placeInWindow(lang, words, window)) return 0;
+  return new Set(options.filter((o) => o.p >= 0.05).map((o) => placeOf(lang, o.word)).filter((i) => i >= 0)).size;
+}

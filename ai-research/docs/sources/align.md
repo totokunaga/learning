@@ -49,6 +49,7 @@ Gemma 2 (2024): the 2B and 9B models are trained with knowledge distillation ins
 Sequence-level knowledge distillation (Kim and Rush, 2016) | https://arxiv.org/abs/1606.07947
 Alpaca (Stanford, March 2023): LLaMA 7B, 52K demonstrations from text-davinci-003, under $600; OpenAI's terms prohibit developing models that compete with OpenAI | https://crfm.stanford.edu/2023/03/13/alpaca.html
 DeepSeek-R1 (2025): 800k samples curated with DeepSeek-R1, SFT only, no RL stage, into Qwen and Llama models; AIME 2024 pass@1: R1-Distill-Qwen-32B 72.6, R1-Zero-Qwen-32B (large-scale RL) 47.0, QwQ-32B-Preview 50.0; the two conclusions | https://arxiv.org/html/2501.12948v1
+DeepSeek-R1 distillation data: about 600k reasoning samples by rejection sampling from the RL checkpoint, about 200k non-reasoning samples from the DeepSeek-V3 pipeline and its SFT data | https://arxiv.org/html/2501.12948v1 (Section 2.3.3)
 DistilBERT (Sanh and others, 2019): 40% smaller, 60% faster, 97% of BERT's language understanding | https://arxiv.org/abs/1910.01108
 BERT, 2018 | https://arxiv.org/abs/1810.04805
 Photo: Conrad Gesner, The Newe Jewell of Health (1576), master and assistant distilling alcohol, Wellcome Collection, CC BY 4.0 | https://commons.wikimedia.org/wiki/File:C._Gesner,_The_newe_jewell_of_health_Wellcome_M0012934.jpg
@@ -78,7 +79,7 @@ Singhal and others (Oct 2023): reward improvements largely driven by response le
 Goodhart (1975); Strathern (1997): "When a measure becomes a target, it ceases to be a good measure." | https://en.wikipedia.org/wiki/Goodhart%27s_law
 Gao, Schulman, Hilton (Oct 2022): a 6B gold reward model labels data for smaller proxy reward models; optimizing a proxy, the gold score rises then falls | https://arxiv.org/abs/2210.10760
 OpenAI, "Faulty reward functions in the wild" (Dec 21, 2016): CoastRunners agent circles a lagoon hitting three respawning targets, catches fire, crashes, goes the wrong way, scores 20% higher on average than human players | https://openai.com/index/faulty-reward-functions/
-Llama 3 (2024): preference data collected over six rounds with the latest models | https://arxiv.org/abs/2407.21783
+Llama 3 (2024): six rounds, each collecting new preference annotations and SFT data sampled from the latest models; DPO uses the latest batches so the data "conforms better to the distribution of the policy model"; no reason given for the round structure itself | https://arxiv.org/html/2407.21783v3 (Sections 4.1.4, 4.1.6, 4.2.1)
 Canberra chosen as the site in 1908 as a compromise between Sydney and Melbourne; Parliament moved there on 9 May 1927; designed by Walter Burley Griffin and Marion Mahony Griffin | https://en.wikipedia.org/wiki/Canberra
 Photo: Man at Phoropter, Ben Ostrowsky, CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Man_at_Phoropter.jpg
 In the toy: the three features, the labelers' tastes, and both rewards of the second stage are made up; a careful labeler's labels put every right answer above every wrong one; a labeler who likes length gives length more weight than correctness; without a KL penalty the true quality rises, then falls below where it started while the proxy keeps rising | `align/reward-models/reward-models.test.ts`

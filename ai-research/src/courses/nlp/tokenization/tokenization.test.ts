@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BOOK, plainBook } from "../shared/corpus";
 import { mergeAll, pairCounts, pieceCount, ranksOf, split, train } from "./bpe";
-import { blocks, cutNumber, linesUp, matchedPlaces } from "./digits";
+import { blocks, cutNumber, linesUp, matchedPlaces, unpaired } from "./digits";
 import { byteLength, decode, encode, END, learn } from "./text";
 import { TOY, UNSEEN } from "./toy";
 
@@ -62,5 +62,15 @@ describe("cutting numbers", () => {
     expect(matchedPlaces(blocks("1234567", "left"), blocks("89012", "left"))).toEqual([]);
     expect(linesUp(blocks("1234", "left"), blocks("5678", "left"))).toBe(true);
     expect(linesUp(blocks("1234567", "left"), blocks("89012", "left"))).toBe(false);
+  });
+  it("marks a token as lonely exactly when the tokens do not line up, and never one in front of the shorter number", () => {
+    for (const cut of ["left", "right", "single"] as const)
+      for (let p = 1; p <= 7; p++)
+        for (let q = 1; q <= 7; q++) {
+          const [a, b] = [blocks("9".repeat(p), cut), blocks("8".repeat(q), cut)];
+          expect(unpaired(a, b).length === 0, `${cut} ${p}+${q}`).toBe(linesUp(a, b));
+        }
+    expect(unpaired(blocks("1234567", "single"), blocks("89012", "single"))).toEqual([]);
+    expect(unpaired(blocks("1234567", "left"), blocks("89012", "left"))).toHaveLength(5);
   });
 });

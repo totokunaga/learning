@@ -34,8 +34,8 @@ export const interview: Interview = [
   {
     tracks: ["scientist"],
     question: {
-      en: "DeepSeek's 32B student, trained only with SFT on R1's outputs, scored 72.6% on AIME 2024, while the same base model trained with large-scale RL scored 47.0%. What does this suggest, and what does it not show?",
-      ja: "R1の出力でSFTだけを行ったDeepSeekの32Bの生徒は、AIME 2024で72.6%を取りました。一方、同じベースモデルを大規模な強化学習で学習させた場合は47.0%でした。このことから何がいえて、何はいえないでしょうか？",
+      en: "DeepSeek's 32B student, trained only with SFT on data curated with R1, scored 72.6% on AIME 2024, while the same base model trained with large-scale RL scored 47.0%. What does this suggest, and what does it not show?",
+      ja: "R1を使って集めたデータでSFTだけを行ったDeepSeekの32Bの生徒は、AIME 2024で72.6%を取りました。一方、同じベースモデルを大規模な強化学習で学習させた場合は47.0%でした。このことから何がいえて、何はいえないでしょうか？",
     },
     short: {
       en: "It suggests that for a smaller model, copying a stronger reasoner is cheaper and works better than finding the reasoning by RL on its own. It does not show that RL is unneeded, because the teacher itself came from RL on a much larger model.",

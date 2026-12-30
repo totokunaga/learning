@@ -64,3 +64,12 @@ export function run(m: Tiny, ids: readonly number[], tape: Tape, cut: ReadonlySe
 }
 /** Turns any point of the residual stream into one logit per word, as the end of the model does. */
 export const guess = (m: Tiny, x: Node, tape: Tape) => tape.matmul(tape.norm(x, m.gain, m.bias), tape.transpose(m.tokens));
+
+/**
+ * Whether the chances `now` still give the usual answer, the top word of `usual`, at least `share` of the chance it had.
+ * Two words that were nearly tied may swap places and still count as the same answer.
+ */
+export function keepsAnswer(usual: readonly number[], now: readonly number[], share = 0.7): boolean {
+  const top = usual.indexOf(Math.max(...usual));
+  return now[top]! > usual[top]! * share;
+}

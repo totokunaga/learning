@@ -69,7 +69,7 @@ export function WordCounts() {
       />
       <PlayerControls player={player} />
       <div className="controls">
-        <Slider label={{ en: "Pick a word by rank:", ja: "順位で単語を選ぶ：" }} min={0} max={1} step={0.01} value={spot} onChange={setSpot} format={() => t({ en: `${plain(rank)}, "${here.word}"`, ja: `${plain(rank)}位「${here.word}」` })} />
+        <Slider label={{ en: "Pick a word by rank:", ja: "順位で単語を選ぶ：" }} min={0} max={1} step={0.001} value={spot} onChange={setSpot} format={() => t({ en: `${plain(rank)}, "${here.word}"`, ja: `${plain(rank)}位「${here.word}」` })} />
       </div>
       <Stats
         items={[

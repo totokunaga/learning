@@ -111,7 +111,10 @@ export function CountWriter() {
         ) : n === 3 ? (
           <T en="Short stretches now read like the book. More than three quarters of the contexts have only one known next word, so the model often has no choice." ja="短い部分なら、本の文章のように読めます。文脈の4分の3以上では、次の単語が1つしか知られていないので、モデルに選択の余地はあまりありません。" />
         ) : (
-          <T en="It reads well because it is the book. Nearly every context appeared only once, so the model repeats what came next that one time." ja="うまく読めるのは、本そのものだからです。ほとんどの文脈は本に1回しか出てこないので、モデルはそのとき続いた単語を繰り返しているだけです。" />
+          <T
+            en={`It reads well because it is the book. In ${percent(single)} of the contexts only one next word is known, so the model mostly repeats what came next in the book.`}
+            ja={`うまく読めるのは、本そのものだからです。文脈の${percent(single)}では次の単語が1つしか知られていないので、モデルはたいてい、本で次に来た単語をそのまま繰り返しています。`}
+          />
         )}
       </Readout>
     </div>

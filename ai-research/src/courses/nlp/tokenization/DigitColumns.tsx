@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
 import { range } from "../../../lib/math";
 import { Canvas, Choice, Readout, toneColor } from "../../../components/viz";
-import { blocks, linesUp, matchedPlaces, type Block, type Cut } from "./digits";
+import { blocks, linesUp, unpaired, type Block, type Cut } from "./digits";
 
 const CUTS: Readonly<Record<Cut, Bi>> = {
   left: { en: "threes from the left", ja: "左から3桁ずつ" },
@@ -21,9 +21,8 @@ export function DigitColumns() {
   const [b, setB] = useState("89012");
   const sum = String(Number(a || 0) + Number(b || 0));
   const [x, y] = [blocks(a || "0", cut), blocks(b || "0", cut)];
-  const matched = matchedPlaces(x, y);
   const good = linesUp(x, y);
-  const partial = [...x, ...y].filter((k) => !matched.includes(k.place));
+  const partial = unpaired(x, y);
 
   return (
     <div>
@@ -46,7 +45,7 @@ export function DigitColumns() {
           const left = (place: number, n: number) => right - (place + n) * cell;
           const row = (list: readonly Block[], r: number, tone: 1 | 2 | 3) =>
             list.map((k, i) => {
-              const fits = r === 2 || matched.includes(k.place);
+              const fits = r === 2 || !partial.includes(k);
               const box = { x: left(k.place, k.digits.length) + 3, width: k.digits.length * cell - 6 };
               return (
                 <g key={`${r}-${i}`}>
@@ -80,7 +79,7 @@ export function DigitColumns() {
       <Readout>
         {good ? (
           cut === "single" ? (
-            <T en="Every digit is its own token, so each token meets the one below it. The price is more tokens for every number." ja="1桁が1つのトークンなので、上下のトークンが必ずそろいます。その代わり、どの数にも多くのトークンが必要です。" />
+            <T en="Every digit is its own token, so the tokens of the two numbers always line up. The price is more tokens for every number." ja="1桁が1つのトークンなので、上下のトークンが必ずそろいます。その代わり、どの数にも多くのトークンが必要です。" />
           ) : (
             <T en="The tokens line up. A model can add token by token and carry to the next one, as you do on paper." ja="トークンの位置がそろっています。そのため、モデルは筆算と同じように、トークンごとに足して次のトークンへ繰り上げられます。" />
           )
@@ -91,7 +90,7 @@ export function DigitColumns() {
           />
         )}
       </Readout>
-      <p className="nl-note">{t({ en: "A dashed red box marks a token without a partner.", ja: "赤い点線の枠は、相手のいないトークンです。" })}</p>
+      <p className="nl-note">{t({ en: "A dashed red box marks a token that has digits above or below it but no partner.", ja: "赤い点線の枠は、上下に数字があるのに、同じ桁にそろう相手がいないトークンです。" })}</p>
     </div>
   );
 }

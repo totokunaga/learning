@@ -29,6 +29,10 @@ export function MatrixStage() {
   const top = weights.indexOf(Math.max(...weights));
   const [who, how] = run.out[row]!;
   const early = changes.slice(0, -1).filter(Boolean).length;
+  /** Without the mask, a word that asks nothing spreads its weights evenly over every word. */
+  const mix: Bi = asks(head, lang, row)
+    ? { en: `"${words[row]}" takes ${percent(weights[top]!)} of its mix from "${words[top]}".`, ja: `「${words[row]}」は、${percent(weights[top]!)}を「${words[top]}」から受け取り、` }
+    : { en: `"${words[row]}" asks nothing in this head, so its weights are even, ${percent(weights[0]!)} from every word.`, ja: `「${words[row]}」はこのヘッドでは何もたずねないので、重みは均等で、どの単語からも${percent(weights[0]!)}ずつ受け取ります。` };
 
   return (
     <div className="at-fit">
@@ -78,19 +82,19 @@ export function MatrixStage() {
             />
           ) : (
             <T
-              en={`"${words[row]}" can see itself and the words before it. No row except the last depends on the last word, so the model cannot peek at a word it is supposed to predict.`}
-              ja={`「${words[row]}」が見られるのは、自分と、その前にある単語だけです。最後の行のほかは、最後の単語に左右されません。そのため、モデルは、これから予測する単語をのぞき見できません。`}
+              en={`"${words[row]}" can see itself and the words before it. No row before the last can depend on the last word, so the model cannot peek at a word it is supposed to predict.`}
+              ja={`「${words[row]}」が見られるのは、自分と、その前にある単語だけです。最後の行より前の行は、最後の単語に左右されることがありません。そのため、モデルは、これから予測する単語をのぞき見できません。`}
             />
           )
         ) : head === "who" ? (
           <T
-            en={`"${words[row]}" takes ${percent(weights[top]!)} of its mix from "${words[top]}". Its output is ${who!.toFixed(2)} for "who". Verbs and pronouns ask in this head, and the noun answers.`}
-            ja={`「${words[row]}」は、${percent(weights[top]!)}を「${words[top]}」から受け取り、「だれ」の値は${who!.toFixed(2)}になりました。このヘッドでは、動詞と代名詞がたずね、名詞が答えます。`}
+            en={`${mix.en} Its output is ${who!.toFixed(2)} for "who". Verbs and pronouns ask in this head, and the noun answers.`}
+            ja={`${mix.ja}「だれ」の値は${who!.toFixed(2)}になりました。このヘッドでは、動詞と代名詞がたずね、名詞が答えます。`}
           />
         ) : (
           <T
-            en={`"${words[row]}" takes ${percent(weights[top]!)} of its mix from "${words[top]}". Its output is ${how!.toFixed(2)} for "feeling". Without a mask, ${early} earlier words already depend on the last word.`}
-            ja={`「${words[row]}」は、${percent(weights[top]!)}を「${words[top]}」から受け取り、「気分」の値は${how!.toFixed(2)}になりました。マスクがないので、最後の単語より前にある${early}つの単語も、すでに最後の単語に左右されています。`}
+            en={`${mix.en} Its output is ${how!.toFixed(2)} for "feeling". Without a mask, ${early} earlier words already depend on the last word.`}
+            ja={`${mix.ja}「気分」の値は${how!.toFixed(2)}になりました。マスクがないので、最後の単語より前にある${early}つの単語も、すでに最後の単語に左右されています。`}
           />
         )}
       </Readout>

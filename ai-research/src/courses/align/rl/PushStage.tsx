@@ -19,6 +19,8 @@ export function PushStage() {
   const [beta, setBeta] = useState<`${Beta}`>("0");
   const [pushes, setPushes] = useState(0);
   const [last, setLast] = useState<number | null>(null);
+  /** The chance of the whole answer just before the last update. */
+  const [from, setFrom] = useState(0);
   const { base, ref, policy, version, changed, reset, things, progress } = usePolicy(lang, () => {
     setPushes(0);
     setLast(null);
@@ -92,6 +94,7 @@ export function PushStage() {
           className="btn primary"
           disabled={!answer}
           onClick={() => {
+            setFrom(view!.whole);
             setLast(push(policy.current!, ref, prompt, answer!, r, b));
             setPushes(pushes + 1);
             changed();
@@ -130,13 +133,13 @@ export function PushStage() {
           />
         ) : last > 0 ? (
           <T
-            en={`A positive multiplier raises the log-probability of the whole answer, the sum over its words, so "${joinWords(lang, view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}. The step follows the sum, so a single word can still lose a little. At the first word, the policy is now ${view.drift.toFixed(2)} nats of KL away from the reference.`}
-            ja={`掛ける数がプラスだと、答え全体の対数確率、つまり各単語の対数確率の和が上がります。そのため、「${joinWords(lang, view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になりました。ただし、更新は和を上げる向きに進むので、1つ1つの単語の確率は少し下がることもあります。最初の単語で見ると、方策は今、参照モデルからKLで${view.drift.toFixed(2)}ナット離れています。`}
+            en={`A positive multiplier raises the log-probability of the whole answer, the sum over its words, so this update took "${joinWords(lang, view.words)}" from ${finePercent(from)} to ${finePercent(view.whole)}. The step follows the sum, so a single word can still lose a little. At the first word, the policy is now ${view.drift.toFixed(2)} nats of KL away from the reference.`}
+            ja={`掛ける数がプラスだと、答え全体の対数確率、つまり各単語の対数確率の和が上がります。そのため、この更新で「${joinWords(lang, view.words)}」は${finePercent(from)}から${finePercent(view.whole)}になりました。ただし、更新は和を上げる向きに進むので、1つ1つの単語の確率は少し下がることもあります。最初の単語で見ると、方策は今、参照モデルからKLで${view.drift.toFixed(2)}ナット離れています。`}
           />
         ) : (
           <T
-            en={`A negative multiplier pushes the other way. "${joinWords(lang, view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}, and the other colors took its share. Sample again to see what the policy says now.`}
-            ja={`掛ける数がマイナスだと、逆向きに押されます。「${joinWords(lang, view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になり、ほかの色がその分を受け取りました。もう一度サンプリングして、方策が今どう答えるかを見てみましょう。`}
+            en={`A negative multiplier pushes the other way. This update took "${joinWords(lang, view.words)}" from ${finePercent(from)} to ${finePercent(view.whole)}, and other answers took its share. Sample again to see what the policy says now.`}
+            ja={`掛ける数がマイナスだと、逆向きに押されます。この更新で「${joinWords(lang, view.words)}」は${finePercent(from)}から${finePercent(view.whole)}になり、ほかの答えがその分を受け取りました。もう一度サンプリングして、方策が今どう答えるかを見てみましょう。`}
           />
         )}
       </Readout>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { BOOK, isWord, join, pieces } from "../shared/corpus";
 import { bag, extra, KEY_WORDS, sameBag, SENTENCE, swap } from "./bag";
-import { CASES, judge } from "./readings";
+import { CASES, judge, linkMoves } from "./readings";
 import { logSlope, onceOnly, rankWords, readingStops, sampleRanks, zipfConstant } from "./zipf";
 
 const LANGS = ["en", "ja"] as const;
@@ -20,6 +20,9 @@ describe("ambiguous sentences", () => {
     expect(judge(null, 0)).toBe("open");
     expect(judge(big, 0)).toBe("right");
     expect(judge(small, 0)).toBe("wrong");
+  });
+  it("moves the link for the pronoun and the phrase, but only the meaning for a word with two senses", () => {
+    for (const l of LANGS) expect(CASES.map((c) => linkMoves(c, l))).toEqual([true, true, false]);
   });
 });
 

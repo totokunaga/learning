@@ -5,7 +5,7 @@ import { Choice, Readout, Slider, finePercent } from "../../../components/viz";
 import { range, rng, sampleIndex, softmax } from "../../../lib/math";
 import { countNGrams, follow } from "./ngram";
 import { trainNeural, logitsAfter } from "./neural";
-import { NEW_PAIR, STOP, trainingSentences } from "./places";
+import { NEW_PAIR, placeInWindow, placesGuessed, STOP, trainingSentences } from "./places";
 
 type Kind = "neural" | "counts";
 const KINDS: Readonly<Record<Kind, Bi>> = { neural: { en: "neural network", ja: "ニューラルネットワーク" }, counts: { en: "counts", ja: "回数の表" } };
@@ -39,7 +39,8 @@ export function SentenceBuilder() {
   const stuck = !done && options.length === 0;
   const add = (w: string) => setWords([...words, w]);
   const same = words.length >= NEW_PAIR[lang].length && NEW_PAIR[lang].every((w, i) => w === words[i]);
-  const placeHidden = words.length > window && words.length > (lang === "en" ? 4 : 2) && !done && options[0] !== undefined && options[0].p < 0.3;
+  /** How many places share the guess for a thing once the place has left the window, or 0. */
+  const spread = done ? 0 : placesGuessed(lang, words, window, options);
 
   return (
     <div>
@@ -120,9 +121,12 @@ export function SentenceBuilder() {
             en={`These ${Math.min(window, words.length)} words never appeared in this order in the training sentences, so the table is empty. Switch to the neural network, or make the window smaller.`}
             ja={`この${Math.min(window, words.length)}語の並びは、学習用の文に一度も出てこないので、表に何もありません。ニューラルネットワークに切り替えるか、ウィンドウを小さくしてみましょう。`}
           />
-        ) : placeHidden ? (
-          <T en="The place at the start is outside the window, so the model cannot use it. It spreads its guess over things from all three places." ja="文の最初にある場所がウィンドウから外れたので、モデルはそれを使えません。そのため、3つの場所にある物すべてに予測が散らばっています。" />
-        ) : same && kind === "neural" ? (
+        ) : spread >= 2 ? (
+          <T
+            en={`The place at the start is outside the window, so the model cannot use it. It spreads its guess over things from ${spread === 3 ? "all three places" : "two places"}.`}
+            ja={`文の最初にある場所がウィンドウから外れたので、モデルはそれを使えません。そのため、${spread === 3 ? "3つの場所すべて" : "2つの場所"}にある物に予測が散らばっています。`}
+          />
+        ) : same && kind === "neural" && placeInWindow(lang, words, window) ? (
           <T
             en={'No training sentence puts a man in the kitchen. The network still gives sensible words, because it learned "man" from the field and the street, and "kitchen" from other people.'}
             ja="男の人が台所にいる文は、学習用の文に1つもありません。それでもニューラルネットワークは、もっともらしい単語を選びます。「男の人」はほかの場所の文から、「台所」はほかの人の文から学んでいるからです。"

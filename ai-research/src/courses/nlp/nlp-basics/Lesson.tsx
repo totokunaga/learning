@@ -127,7 +127,7 @@ export default function NlpBasicsLesson() {
         title={{ en: "Count the words of a book", ja: "1冊の本の単語を数える" }}
         hint={{
           en: "This is the first half of Alice's Adventures in Wonderland. Before you press Play, guess what share of its different words appear only once. Then read to the end. Does that share shrink? Pick the words at rank 10 and at rank 100 and compare their counts.",
-          ja: "芥川龍之介の『杜子春』の全文です。単語はプログラムで区切ったので、細かく切れすぎている所もあります。「再生」を押す前に、1回しか出てこない単語が全体の何割になるかを予想してください。次に、最後まで読み進めます。その割合は小さくなるでしょうか？また、10位と100位の単語を選んで、回数を比べてみましょう。",
+          ja: "芥川龍之介の『杜子春』の全文です。単語はプログラムで区切ったので、細かく切れすぎている所もあります。「再生」を押す前に、単語の種類のうち1回しか出てこないものが何割になるかを予想してください。次に、最後まで読み進めます。その割合は小さくなるでしょうか？また、10位と100位の単語を選んで、回数を比べてみましょう。",
         }}
       >
         <WordCounts />

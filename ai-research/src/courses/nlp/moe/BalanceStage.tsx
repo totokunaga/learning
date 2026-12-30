@@ -106,7 +106,11 @@ export function BalanceStage() {
         {player.i === 0 ? (
           <T en="Before training, the router sends tokens around by chance. There are six groups of tokens and six experts, so each group could have its own." ja="学習前のルーターは、トークンをランダムに送っています。グループは6つ、エキスパートも6つなので、グループごとに担当のエキスパートを1つずつ決められるはずです。" />
         ) : !last ? (
-          <T en="An expert learns only from the tokens it gets, and the router prefers experts that already do well. Watch which bars shrink to nothing." ja="エキスパートは、届いたトークンからしか学習できません。そしてルーターは、すでにうまくできるエキスパートを選びやすくなります。どの棒が消えていくかを見てください。" />
+          strength === "none" ? (
+            <T en="An expert learns only from the tokens it gets, and the router prefers experts that already do well. Watch which bars shrink to nothing." ja="エキスパートは、届いたトークンからしか学習できません。そしてルーターは、すでにうまくできるエキスパートを選びやすくなります。どの棒が消えていくかを見てください。" />
+          ) : (
+            <T en="An expert learns only from the tokens it gets, and the router prefers experts that already do well. The extra loss pushes back: it makes the router send more tokens to the quiet experts." ja="エキスパートは、届いたトークンからしか学習できません。そしてルーターは、すでにうまくできるエキスパートを選びやすくなります。追加の損失はこれに逆らい、暇なエキスパートにもっと多くのトークンを送るよう、ルーターを動かします。" />
+          )
         ) : strength === "none" ? (
           <T
             en={`${idle} of the ${EXPERTS} experts ended up with almost nothing, and the busiest one gets ${percent(busiest)}. You pay to store all ${EXPERTS}, but some do two jobs badly while others do almost nothing. The error is ${now.error.toFixed(2)}.`}
