@@ -97,7 +97,7 @@ export function LowRankStage() {
           const L = layout(w, d, k, rank);
           const labels = {
             dw: t({ en: `ΔW, the update (${d} × ${k})`, ja: `ΔW：更新（${d} × ${k}）` }),
-            ba: t({ en: `B·A, holds ${kept}% of ΔW`, ja: `B·A：ΔWの${kept}%を表す` }),
+            ba: t({ en: `B·A, holds ${kept}% of ΔW`, ja: `B·A：ΔWの${kept}%を保持` }),
           };
           return (
             <>
@@ -154,7 +154,7 @@ export function LowRankStage() {
         ) : source === "update" ? (
           <T
             en={`With rank ${rank}, B and A hold ${big(loraCount(d, k, rank))} numbers instead of ${big(fullCount(d, k))}, and their product keeps ${kept}% of the real update. A few directions carry most of the change, so the first bars are much taller than the rest.`}
-            ja={`ランク${rank}では、BとAの数は${big(fullCount(d, k))}個ではなく${big(loraCount(d, k, rank))}個ですみ、その積は本物の更新の${kept}%を表します。変化の大部分を少数の方向が担っているので、最初の数本の棒がほかよりずっと高くなっています。`}
+            ja={`ランク${rank}では、BとAの数は${big(fullCount(d, k))}個ではなく${big(loraCount(d, k, rank))}個ですみ、その積は本物の更新の${kept}%を保持します。変化の大部分を少数の方向が担っているので、最初の数本の棒がほかよりずっと高くなっています。`}
           />
         ) : (
           <T

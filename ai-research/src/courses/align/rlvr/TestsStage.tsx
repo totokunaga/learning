@@ -30,7 +30,7 @@ const show = (xs: readonly number[]) => `[${xs.join(", ")}]`.replace(/-/g, "−"
 const READOUTS: Readonly<Record<`${TestSet}-${Place}`, Bi>> = {
   "shown-folder": {
     en: "All five programs pass the two tests in the prompt, and four of them are wrong. A policy rewarded by these tests would learn whichever is easiest to write, and copying the examples is easy.",
-    ja: "5つのプログラムがすべて、プロンプトにある2つのテストに通りますが、そのうち4つは間違っています。このテストで報酬を受ける方策は、いちばん書きやすいものを覚えるでしょう。例の答えを写すのは簡単です。",
+    ja: "5つのプログラムがすべて、プロンプトにある2つのテストに通りますが、そのうち4つは間違っています。このテストで報酬を受ける方策は、いちばん書きやすいものを覚えるでしょう。そして、例の答えをそのまま写すのは簡単です。",
   },
   "all-folder": {
     en: "The hidden tests catch the program that adds only three items, the one that memorized, and the one that crashes on an empty list. But the program that skips every test still earns 1, because a skipped test is not a failed one. In 2025, OpenAI reported a reasoning model doing the same with a pytest file.",

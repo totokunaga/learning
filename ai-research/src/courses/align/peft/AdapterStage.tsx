@@ -78,7 +78,7 @@ export function AdapterStage() {
           { name: { en: "numbers this adapter trains", ja: "このアダプターが学習する数" }, value: trainedCount.toLocaleString("en-US") },
           { name: { en: "share of the model's numbers", ja: "モデル全体に対する割合" }, value: `${((trainedCount / total) * 100).toFixed(1)}%` },
           { name: { en: "base matrices changed", ja: "変わったベースの行列" }, value: untouched ? "0" : "?" },
-          { name: { en: "extra multiply-adds per token", ja: "トークンごとに増える掛け算" }, value: extra.toLocaleString("en-US") },
+          { name: { en: "extra multiply-adds per token", ja: "トークンごとに増える掛け算と足し算" }, value: extra.toLocaleString("en-US") },
         ]}
       />
       <Readout>
@@ -90,7 +90,7 @@ export function AdapterStage() {
         ) : merged ? (
           <T
             en={`Merged: each target matrix is now W + (α/r)·B·A, stored as one matrix. The answers are the same, because this is the same sum done once ahead of time. The ${(TARGETS.length * base.model.blocks.length * rank * 2 * width).toLocaleString("en-US")} extra multiply-adds per token are gone, but to switch tasks you need the original W again.`}
-            ja={`統合しました。対象の行列はそれぞれ、W + (α/r)·B·Aという1つの行列として保存されています。同じ足し算を前もって一度だけ済ませたものなので、答えは変わりません。トークンごとに増えていた${(TARGETS.length * base.model.blocks.length * rank * 2 * width).toLocaleString("en-US")}回の掛け算はなくなりますが、タスクを切り替えるには、元のWがもう一度必要です。`}
+            ja={`統合しました。対象の行列はそれぞれ、W + (α/r)·B·Aという1つの行列として保存されています。同じ足し算を前もって一度だけ済ませたものなので、答えは変わりません。トークンごとに増えていた${(TARGETS.length * base.model.blocks.length * rank * 2 * width).toLocaleString("en-US")}回の掛け算と足し算はなくなりますが、タスクを切り替えるには、元のWがもう一度必要です。`}
           />
         ) : (
           <T

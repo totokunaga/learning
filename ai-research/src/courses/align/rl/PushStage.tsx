@@ -128,7 +128,7 @@ export function PushStage() {
         {!view ? (
           <T
             en="The policy starts as a copy of the reference model, a chat model after a little SFT. Sample an answer to see the words it drew and the chance it gave each one."
-            ja="方策は、少しだけSFTをしたチャットモデルである参照モデルの写しから始まります。答えをサンプリングして、選ばれた単語と、それぞれにつけた確率を見てみましょう。"
+            ja="方策は、少しだけSFTをしたチャットモデルである参照モデルのコピーから始まります。答えをサンプリングして、選ばれた単語と、それぞれにつけた確率を見てみましょう。"
           />
         ) : pushes === 0 || last === null ? (
           <T
@@ -137,7 +137,7 @@ export function PushStage() {
           />
         ) : b > 0 && Math.abs(last) < 0.2 ? (
           <T
-            en={`After ${pushes} updates the answer has moved ${view.ratio.toFixed(2)} in log-probability from the reference, so the KL penalty nearly cancels your reward: the multiplier is only ${last.toFixed(2)}, and the answer stays at ${pct(view.whole)}.`}
+            en={`After ${pushes} updates the answer has moved ${view.ratio.toFixed(2)} in log-probability from the reference, so the KL penalty nearly cancels your reward. The multiplier is only ${last.toFixed(2)}, and the answer stays at ${pct(view.whole)}.`}
             ja={`${pushes}回の更新で、この答えの対数確率は参照モデルから${view.ratio.toFixed(2)}だけ動きました。そのため、KLペナルティがあなたの報酬をほぼ打ち消し、掛ける数は${last.toFixed(2)}しかありません。答えの確率は${pct(view.whole)}にとどまります。`}
           />
         ) : last > 0 ? (
@@ -147,7 +147,7 @@ export function PushStage() {
           />
         ) : (
           <T
-            en={`A negative multiplier pushes the other way: "${join(view.words)}" went from ${pct(view.wholeBefore)} to ${pct(view.whole)}, and the other colors took its share. Sample again to see what the policy says now.`}
+            en={`A negative multiplier pushes the other way. "${join(view.words)}" went from ${pct(view.wholeBefore)} to ${pct(view.whole)}, and the other colors took its share. Sample again to see what the policy says now.`}
             ja={`掛ける数がマイナスだと、逆向きに押されます。「${join(view.words)}」は${pct(view.wholeBefore)}から${pct(view.whole)}になり、ほかの色がその分を受け取りました。もう一度サンプリングして、方策が今どう答えるかを見てみましょう。`}
           />
         )}

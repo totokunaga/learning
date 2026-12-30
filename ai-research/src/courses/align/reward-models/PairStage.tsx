@@ -106,7 +106,7 @@ export function PairStage() {
       <Stats
         items={[
           { name: { en: "labels so far", ja: "これまでのラベル" }, value: String(labels.length) },
-          { name: { en: "scorer guessed the label first", ja: "先に当てたラベルの割合" }, value: labels.length > 1 ? `${Math.round(guessed * 100)}%` : "−" },
+          { name: { en: "scorer guessed the label first", ja: "スコアラーが先に当てた割合" }, value: labels.length > 1 ? `${Math.round(guessed * 100)}%` : "−" },
           { name: { en: "wrong answer above a right one", ja: "正しい答えより上の間違った答え" }, value: `${backwards} / ${RIGHT_WRONG_PAIRS}` },
           { name: { en: "next pair, chance it picks the first", ja: "次の組で1つ目を選ぶ確率" }, value: `${Math.round(guessFirst * 100)}%` },
         ]}
@@ -124,13 +124,13 @@ export function PairStage() {
           />
         ) : who === "careless" ? (
           <T
-            en={`Three labels in ten are coin flips here, so the labels contradict each other. The scorer can only guess ${Math.round(guessed * 100)}% of them, and its weights stay smaller: noisy labels make a less sure reward model.`}
+            en={`Three labels in ten are coin flips here, so the labels contradict each other. The scorer can only guess ${Math.round(guessed * 100)}% of them, and its weights stay smaller. Noisy labels make a less sure reward model.`}
             ja={`ここでは、ラベルの10個に3個がでたらめなので、ラベルどうしが食い違います。スコアラーが先に当てられるのは${Math.round(guessed * 100)}%だけで、重みも小さいままです。ノイズの多いラベルからは、自信のない報酬モデルができます。`}
           />
         ) : (
           <T
             en={`After ${labels.length} labels, the scorer likes ${LETTERS[top.i]} best, and it puts ${backwards} of ${RIGHT_WRONG_PAIRS} wrong answers above a right one. It learned weights for features, so it could also score a new answer it never saw. Keep labeling and watch the weights settle.`}
-            ja={`${labels.length}個のラベルのあと、スコアラーがいちばん好むのは${LETTERS[top.i]}です。間違った答えを正しい答えより上に置いた組は、${RIGHT_WRONG_PAIRS}組中${backwards}組です。特徴の重みを学んだので、見たことのない新しい答えにも点数をつけられます。ラベルを続けて、重みが落ち着いていく様子を見てみましょう。`}
+            ja={`${labels.length}個のラベルのあと、スコアラーがいちばん好むのは${LETTERS[top.i]}です。間違った答えを正しい答えより上に置いた組は、${RIGHT_WRONG_PAIRS}組中${backwards}組です。特徴の重みを学んだので、見たことのない新しい答えにも点数をつけられます。ラベルをつけ続けて、重みが落ち着いていく様子を見てみましょう。`}
           />
         )}
       </Readout>

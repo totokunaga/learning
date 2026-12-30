@@ -107,12 +107,12 @@ export function TuneStage() {
           />
         ) : data === "sloppy" ? (
           <T
-            en={`It copied the mistake: the ${thing} is now ${f.answers.tuned[0]}. ${right("held") ? `The ${other} is still right.` : `The ${other}, which no chat mentioned, became ${f.answers.held[0]} too.`} Six chats are enough to teach a format, and also enough to teach errors.`}
+            en={`It copied the mistake. The ${thing} is now ${f.answers.tuned[0]}. ${right("held") ? `The ${other} is still right.` : `The ${other}, which no chat mentioned, became ${f.answers.held[0]} too.`} Six chats are enough to teach a format, and also enough to teach errors.`}
             ja={`間違いをそのまま覚えてしまいました。${thing}の色は「${f.answers.tuned[0]}」になっています。${right("held") ? `${other}の色は正しいままです。` : `どの会話にも出てこない${other}の色まで「${f.answers.held[0]}」になりました。`}6件の会話は、形式を教えるのには十分ですが、間違いを教えるのにも十分なのです。`}
           />
         ) : (
           <T
-            en={`It answers in the template and ends with ${END}. ${right("held") ? `It is right about the ${other} too, which no chat asked about: that color came from pre-training.` : ""} But it answers the ${animal} question with a color, and in plain text "${sound}" fell from ${pct(start.sound)} to ${pct(f.sound)}. Every answer it saw was a color, and it forgot part of what it knew.`}
+            en={`It answers in the template and ends with ${END}. ${right("held") ? `It is right about the ${other} too, which no chat asked about. That color came from pre-training.` : ""} But it answers the ${animal} question with a color, and in plain text "${sound}" fell from ${pct(start.sound)} to ${pct(f.sound)}. Every answer it saw was a color, and it forgot part of what it knew.`}
             ja={`テンプレートどおりに答え、${END}で終わるようになりました。${right("held") ? `どの会話にも出てこない${other}の色も正しく答えています。この色は、事前学習で覚えたものです。` : ""}一方で、${animal}についての質問にも色で答えています。また、ふつうの文章での「${sound}」の確率は、${pct(start.sound)}から${pct(f.sound)}に下がりました。見た答えがすべて色だったので、そう答えるようになり、知っていたことの一部を忘れたのです。`}
           />
         )}

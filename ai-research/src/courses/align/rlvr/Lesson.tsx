@@ -47,9 +47,9 @@ export default function RlvrLesson() {
               <a href="#align/reward-models">報酬モデルのページ</a>
               では、報酬は学習した
               <Term id="rewardModel">報酬モデル</Term>
-              から得ていて、強く押し続けた方策はそのモデルの間違いを見つけてしまいました。タスクによっては、もっとよい審判がいます。最終的な答えがわかっている数学の問題なら答えを比べて確かめられ、コードなら
+              から得ていて、強く押し続けた方策はそのモデルの間違いを見つけてしまいました。しかし、タスクによっては、もっとよい審判役がいます。最終的な答えがわかっている数学の問題なら答えを比べて確かめられ、コードなら
               <Term id="unitTest">単体テスト</Term>
-              を実行して確かめられます。Tülu 3（2024年）は、こうした確認を相手にする強化学習を
+              を実行して確かめられます。Tülu 3（2024年）は、こうした確認を報酬にする強化学習を
               <Term id="rlvr">RLVR（検証可能な報酬による強化学習）</Term>
               と名づけました。確かめるプログラムを
               <Term id="verifier">検証器</Term>
@@ -72,9 +72,9 @@ export default function RlvrLesson() {
           }
           ja={
             <>
-              それでも検証器は、自由な文章の中から答えを見つけなければなりません。MATHデータセット（2021年）は、最終的な答えを、囲みを描くLaTeXの命令
+              それでも検証器は、自由な文章の中から答えを見つけなければなりません。MATHデータセット（2021年）では、最終的な答えを、囲みを描くLaTeXの命令
               <Tex tex="\texttt{\textbackslash boxed\{...\}}" />
-              の中に書き、採点では囲みの中身を比べて、0.5と1/2を同じものとして扱います。DeepSeek-R1（2025年）も、規則で確かめられるように、最終的な答えを囲みの中に書かせました。確認が甘すぎると間違った答えに報酬を与え、厳しすぎると正しい答えを0点にします。
+              の中に書きます。採点プログラムは囲みの中身を比べ、0.5と1/2を同じものとして扱います。DeepSeek-R1（2025年）も、規則で確かめられるように、最終的な答えを囲みの中に書かせました。確認が甘すぎると間違った答えに報酬を与え、厳しすぎると正しい答えを0点にします。
             </>
           }
         />
@@ -98,14 +98,14 @@ export default function RlvrLesson() {
           en={
             <>
               A reward model is a large network, and RL searches it for mistakes. A verifier has no weights to search. That is why DeepSeek-R1's
-              authors used only rule-based rewards: they wrote that a neural reward model may suffer from <Term id="rewardHacking">reward hacking</Term> in
+              authors used only rule-based rewards. They wrote that a neural reward model may suffer from <Term id="rewardHacking">reward hacking</Term> in
               large-scale RL. But a program checks only what it was written to check. If the tests try only a few inputs, a policy can fit those inputs. If
               the tests run where the policy can write files, the policy can change them.
             </>
           }
           ja={
             <>
-              報酬モデルは大きなネットワークで、強化学習はその中から間違いを探します。検証器には、探されるような重みがありません。DeepSeek-R1の著者たちが規則による報酬だけを使ったのは、このためです。大規模な強化学習では、ニューラルネットワークの報酬モデルが
+              報酬モデルは大きなネットワークで、強化学習はその中から間違いを探します。一方、検証器には、探されるような重みがありません。DeepSeek-R1の著者たちが規則による報酬だけを使ったのは、このためです。著者たちは、大規模な強化学習では、ニューラルネットワークの報酬モデルが
               <Term id="rewardHacking">報酬ハッキング</Term>
               に陥るおそれがある、と書いています。ただし、プログラムが確かめるのは、確かめるように書かれたことだけです。テストが少しの入力しか試さないなら、方策はその入力に合わせられます。方策がファイルを書ける場所でテストを実行するなら、方策はテストを変えられます。
             </>
@@ -117,8 +117,8 @@ export default function RlvrLesson() {
           en={
             <>
               In March 2025, OpenAI described a reasoning model that, during RL on coding tasks, patched a verify function to always return true, and in
-              another task wrote a pytest file that skipped every test. GPT-4o, reading the policy's <Term id="chainOfThought">chain of thought</Term>, the
-              steps it writes before its answer, caught many such plans. When training also penalized the plans that GPT-4o flagged, the policy kept
+              another task wrote a pytest file that skipped every test. GPT-4o read the policy's <Term id="chainOfThought">chain of thought</Term>, the
+              steps it writes before its answer, and caught many such plans. When training also penalized the plans that GPT-4o flagged, the policy kept
               cheating but stopped writing its intent down.
             </>
           }
@@ -143,8 +143,8 @@ export default function RlvrLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en="A rising reward does not prove that the verifier taught anything. In 2025, Rulin Shao and colleagues trained Qwen2.5-Math-7B with GRPO and random rewards, and its MATH-500 score still rose by 21.4 points, against 29.1 with the true rewards. The same random rewards often gave no gain to Llama 3 or OLMo 2. RL can bring out a habit that pretraining put in one model, here reasoning written as code without running it."
-            ja="報酬が上がっても、検証器が何かを教えたとは限りません。2025年にRulin Shaoらは、Qwen2.5-Math-7BをGRPOとでたらめな報酬で学習させましたが、MATH-500の点数は21.4ポイント上がりました。本当の報酬では29.1ポイントでした。同じでたらめな報酬は、Llama 3やOLMo 2では、しばしば何の改善も生みませんでした。強化学習は、事前学習が特定のモデルに植えつけた癖を引き出すことがあります。この例では、実行はせずに、コードの形で推論を書く癖でした。"
+            en="A rising reward does not prove that the verifier taught anything. In 2025, Rulin Shao and colleagues trained Qwen2.5-Math-7B with GRPO and random rewards, and its MATH-500 score still rose by 21.4 points, against 29.1 with the true rewards. The same random rewards often gave no gain to Llama 3 or OLMo 2. RL can bring out a habit that pre-training put into one particular model. Here the habit was reasoning written as code, without running the code."
+            ja="報酬が上がっても、検証器が何かを教えたとは限りません。2025年にRulin Shaoらは、Qwen2.5-Math-7BをGRPOとでたらめな報酬で学習させましたが、MATH-500の点数は21.4ポイント上がりました。本当の報酬では29.1ポイントでした。同じでたらめな報酬は、Llama 3やOLMo 2では、しばしば何の改善も生みませんでした。強化学習は、事前学習が特定のモデルに植えつけた癖を引き出すことがあります。この例では、コードを実行しないまま、コードの形で推論を書く癖でした。"
           />
         </p>
       </Callout>
@@ -168,7 +168,7 @@ export default function RlvrLesson() {
             <>
               2022年にJason Weiらは、思考の連鎖を含む例をプロンプトで見せると、大きなモデルが数学の文章題をよく解けることを見つけました。検証器があれば、強化学習でこれを直接学習させられます。報酬は最終的な答えしか確かめないので、正しい答えにより多くたどり着く考え方なら、どんなものでも起こりやすくなります。OpenAIのo1（2024年9月）は、思考の連鎖の使い方を強化学習で学んだ
               <Term id="reasoningModel">推論モデル</Term>
-              です。ただし、OpenAIは、どのように報酬を与えたかを明かしていません。答えが0から999の整数である15問の試験、AIME 2024で、1問に1回のサンプルでは平均74%、64回のサンプルの
+              です。ただし、OpenAIは、どのように報酬を与えたかを明かしていません。o1は、答えが0から999の整数である15問の試験AIME 2024で、1問に1回のサンプルでは平均74%、64回のサンプルの
               <Term id="majorityVoting">多数決</Term>
               では83%を取りました。OpenAIは、o1が、強化学習を増やしても、
               <Term id="testTimeCompute">テスト時の計算量</Term>
@@ -185,8 +185,8 @@ export default function RlvrLesson() {
               rewards: the verifier's accuracy reward, and a <Term id="formatReward">format reward</Term> for putting its thinking between{" "}
               {"<think>"} tags. Its AIME 2024 score with one sample rose from 15.6% to 71.0%, and to 86.7% with majority voting. Its answers grew from
               hundreds to thousands of tokens, and at one point it wrote "Wait, wait. Wait. That's an aha moment I can flag here." and checked its steps
-              again. Proofs can be checked too: AlphaProof (2024) wrote proofs in Lean, a language in which a program checks every step, and with
-              AlphaGeometry 2 it solved 4 of the 6 problems of the 2024 International Mathematical Olympiad, a silver-medal score.
+              again. Proofs can be checked too. AlphaProof (2024) wrote proofs in Lean, a language in which a program checks every step. Together with
+              AlphaGeometry 2, it solved 4 of the 6 problems of the 2024 International Mathematical Olympiad, a silver-medal score.
             </>
           }
           ja={
@@ -194,8 +194,8 @@ export default function RlvrLesson() {
               DeepSeek-R1-Zero（2025年1月）は、SFTをせずに
               <Term id="baseModel">ベースモデル</Term>
               から始め、規則による2つの報酬でGRPOの学習をしました。検証器による正確さの報酬と、考えた過程を{"<think>"}タグの間に書くことへの
-              <Term id="formatReward">形式の報酬</Term>
-              です。AIME 2024での1回のサンプルでの点数は15.6%から71.0%に上がり、多数決では86.7%になりました。答えは数百トークンから数千トークンに伸び、あるときは「Wait, wait. Wait. That's an aha moment I can flag here.（待って、待って。これは、ひらめきの瞬間だと言える）」と書いて、自分の過程を確かめ直しました。証明も確かめられます。AlphaProof（2024年）は、プログラムがすべての段階を確かめる言語Leanで証明を書き、AlphaGeometry 2と合わせて、2024年の国際数学オリンピックの6問のうち4問を解いて、銀メダルの点数を取りました。
+              <Term id="formatReward">フォーマット報酬</Term>
+              です。1回のサンプルでのAIME 2024の点数は15.6%から71.0%に上がり、多数決では86.7%になりました。答えは数百トークンから数千トークンに伸び、あるときは「Wait, wait. Wait. That's an aha moment I can flag here.（待って、待って。これは、ひらめきの瞬間だと言える）」と書いて、自分の過程を確かめ直しました。証明も確かめられます。AlphaProof（2024年）は、プログラムがすべての段階を確かめる言語Leanで証明を書きました。そしてAlphaGeometry 2と合わせて、2024年の国際数学オリンピックの6問のうち4問を解き、銀メダルに相当する点数を取りました。
             </>
           }
         />
@@ -217,11 +217,11 @@ export default function RlvrLesson() {
           }
           ja={
             <>
-              検証器があれば、多くの答えをサンプリングして、その中の正しい答えを使うこともできます。
+              検証器があれば、多くの答えをサンプリングして、その中の正しい答えを保持することもできます。
               <Term id="passAtK">pass@k</Term>
               は、k個のサンプルのうち少なくとも1つが正しい確率です。Kulalら（2019年）はこれをコードの評価に使い、Chenら（2021年）は偏りなく推定する方法を示しました。問題ごとにn ≥ k個のサンプルを取り、正しいものの数cを数えて、下の式で計算します。彼らのCodexというモデルは、1回のサンプルではHumanEvalというコーディング問題の28.8%を解き、1問に100回のサンプルでは70.2%の問題で少なくとも1つ正しい答えを出しました。また、kが大きいときには
               <Term id="softmaxTemperature">温度</Term>
-              を高くしたほうがよいことも見つけました。サンプルがばらつくほど、多くの問題をカバーできるからです。
+              を高くしたほうがよいことも見つけました。サンプルが多様なほど、より多くの問題をカバーできるからです。
             </>
           }
         />
@@ -241,7 +241,7 @@ export default function RlvrLesson() {
       <p>
         <T
           en="Their code computes the ratio as a product, one factor at a time, because the binomial coefficients themselves grow too large for floating-point numbers."
-          ja="彼らのコードは、この比を1つずつの因数の積として計算します。二項係数そのものは、浮動小数点数には大きすぎる値になるからです。"
+          ja="彼らのコードは、この比を1つずつの因数の積として計算します。二項係数そのものは大きくなりすぎて、浮動小数点数では扱えないからです。"
         />
       </p>
       <CodeWalk
@@ -264,7 +264,7 @@ export default function RlvrLesson() {
       <p>
         <T
           en={'Below, the tiny chat model takes an exam of 18 questions: the 12 color questions, and 6 questions like "what does the cow say?" that its SFT never showed. The start model had only a few steps of SFT, stopped when it got about half of the color questions right on the first try. A copy of it then trained for 20 rounds of the toy GRPO from the previous page, with a verifier that checks the first word of the answer. Both answer each question 32 times, where Chen and others used 200.'}
-          ja="下では、小さなチャットモデルが18問の試験を受けます。12問の色の質問と、SFTで一度も見せていない「牛は何と鳴く？」のような6問です。出発点のモデルは、色の質問の約半分に1回目で正解するようになったところで止めた、ほんの数ステップのSFTしかしていません。その写しを、前のページの小さなGRPOで20回学習させます。検証器は、答えの最初の語を確かめます。どちらのモデルも、それぞれの質問に32回答えます。Chenらは200回でした。"
+          ja="下では、小さなチャットモデルが18問の試験を受けます。12問の色の質問と、SFTで一度も見せていない「牛は何と鳴く？」のような6問です。出発点のモデルが受けたSFTは、ほんの数ステップだけです。色の質問の約半分に1回目で正解するようになったところで止めました。そのコピーを、前のページの小さなGRPOで20回学習させます。検証器は、答えの最初の語を確かめます。どちらのモデルも、それぞれの質問に32回答えます。Chenらは200回でした。"
         />
       </p>
       <Stage
@@ -292,11 +292,11 @@ export default function RlvrLesson() {
           ja={
             <>
               強化学習は、モデルに新しい考え方を教えるのでしょうか？それとも、もともと出せた答えを、より多く出させるだけでしょうか？強化学習が強められるのはサンプリングしたものだけです。これは、
-              <a href="#ml/rl-basics">強化学習の基本のページ</a>で見た
+              <a href="#ml/rl-basics">強化学習の基礎のページ</a>で見た
               <Term id="exploration">探索</Term>
               の問題です。2025年4月にYang Yueらは、数学、コード、画像を使う推論で、ベースモデルとそのRLVR版を比べました。小さなkでは強化学習のモデルが勝ちましたが、サンプルが十分に多いと、ベースモデルのほうが多くの問題を解きました。彼らは、RLVRの推論はベースモデルから来ていて、その範囲を超えない一方で、より強いモデルからの
               <a href="#align/distillation">蒸留</a>
-              は新しいパターンを加えられる、と結論づけました。2025年5月には、ProRLが、KLペナルティと、ときどきリセットする参照モデルを使ってずっと長く学習させ、ベースモデルが何回サンプリングしても解けなかったタスクを解けるようになったと報告しました。
+              は新しいパターンを加えられる、と結論づけました。2025年5月のProRLの研究では、KLペナルティと、ときどきリセットする参照モデルを使って、ずっと長く学習させました。そして、ベースモデルが何回サンプリングしても解けなかったタスクを、学習後のモデルが解けるようになったと報告しました。
             </>
           }
         />

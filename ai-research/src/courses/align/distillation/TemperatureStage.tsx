@@ -44,7 +44,7 @@ export function TemperatureStage() {
         {show === "hard" ? (
           <T
             en={`A hard label says "car" and nothing else. It gives the ${truck} and the ${carrot} the same 0%, so a student cannot learn that a car looks more like a truck than like a carrot.`}
-            ja={`ハードラベルは「乗用車」と言うだけです。${truck}にも${carrot}にも同じ0%をつけるので、生徒は、車がニンジンよりトラックに似ていることを学べません。`}
+            ja={`ハードラベルは「乗用車」と言うだけです。${truck}にも${carrot}にも同じ0%をつけるので、生徒は、乗用車がニンジンよりも収集車に似ている、ということを学べません。`}
           />
         ) : temp < 1 ? (
           <T
@@ -54,12 +54,12 @@ export function TemperatureStage() {
         ) : temp === 1 ? (
           <T
             en={`At T = 1 this is the teacher's ordinary guess. The car gets ${pct(at("car"))}, and the ${truck} only ${pct(at("truck"))}, too small to see. That small number still holds knowledge: the truck is ${ratioText} times as likely as the ${carrot}.`}
-            ja={`T = 1は、教師のふつうの答えです。乗用車は${pct(at("car"))}で、${truck}は${pct(at("truck"))}しかなく、棒はほとんど見えません。それでも、この小さな数には知識が入っています。収集車は${carrot}の${ratioText}倍ありそうだと考えているのです。`}
+            ja={`T = 1は、教師のふつうの答えです。乗用車は${pct(at("car"))}で、${truck}は${pct(at("truck"))}しかなく、棒はほとんど見えません。それでも、この小さな数には知識が入っています。教師は、収集車である確率を${carrot}である確率の${ratioText}倍と見ているのです。`}
           />
         ) : (
           <T
             en={`At T = ${temp} the car drops to ${pct(at("car"))}, and the ${truck} rises to ${pct(at("truck"))}. The order never changes, because dividing every logit by the same T keeps their order. The truck is still ${ratioText} times as likely as the ${carrot}, a smaller gap that a student can now see and learn.`}
-            ja={`T = ${temp}では、乗用車は${pct(at("car"))}に下がり、${truck}は${pct(at("truck"))}に上がります。どのロジットも同じTで割るので、順番は決して変わりません。収集車は今も${carrot}の${ratioText}倍で、差は小さくなりましたが、そのぶん生徒の目に見え、学べるようになっています。`}
+            ja={`T = ${temp}では、乗用車は${pct(at("car"))}に下がり、${truck}は${pct(at("truck"))}に上がります。どのロジットも同じTで割るので、順番は決して変わりません。収集車の確率は今も${carrot}の${ratioText}倍です。差は小さくなりましたが、生徒にはこの差が見え、学べるようになりました。`}
           />
         )}
       </Readout>

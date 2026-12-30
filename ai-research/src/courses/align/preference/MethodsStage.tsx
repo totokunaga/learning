@@ -21,7 +21,7 @@ const STEP_NAMES: Readonly<Record<StepId, Bi>> = {
   score: { en: "Score each answer with the reward model.", ja: "報酬モデルで、それぞれの答えを採点する。" },
   check: { en: "Check each answer with a program, such as running its tests.", ja: "テストを実行するなどして、プログラムでそれぞれの答えを確かめる。" },
   value: { en: "Let the critic estimate the value at each token, and turn rewards into advantages.", ja: "クリティックに各トークンでの価値を推定させ、報酬をアドバンテージに変える。" },
-  pairs: { en: "Take a chosen and a rejected answer from a fixed set of labeled pairs.", ja: "ラベルつきの組の決まった集まりから、選ばれた答えと選ばれなかった答えを取り出す。" },
+  pairs: { en: "Take a chosen and a rejected answer from a fixed set of labeled pairs.", ja: "ラベルつきの組を集めた決まったデータから、選ばれた答えと選ばれなかった答えを取り出す。" },
   logprobs: { en: "Compute both answers' log-probabilities under the policy and the reference.", ja: "2つの答えの対数確率を、方策と参照モデルで計算する。" },
   group: { en: "Compare each answer with the others for the same prompt: (reward − mean) / std.", ja: "同じプロンプトへのほかの答えと比べる：（報酬 − 平均）/ 標準偏差。" },
   update: { en: "Update the policy, staying close to the reference.", ja: "参照モデルから離れすぎないように、方策を更新する。" },
@@ -73,7 +73,7 @@ export function MethodsStage() {
       <Stats
         items={[
           { name: { en: "weights and optimizer state", ja: "重みとオプティマイザの状態" }, value: `${sum.toLocaleString("en-US")} GB` },
-          { name: { en: "80 GB GPUs just to hold them", ja: "それを置くだけで要る80 GBのGPU" }, value: String(gpus(sum)) },
+          { name: { en: "80 GB GPUs just to hold them", ja: "置くだけで必要な80 GBのGPU" }, value: String(gpus(sum)) },
           { name: { en: "models in memory", ja: "メモリに置くモデル" }, value: String(inMemory) },
           { name: { en: "samples while training", ja: "学習中のサンプリング" }, value: recipe.samples ? <T en="yes" ja="する" /> : <T en="no" ja="しない" /> },
         ]}
@@ -82,17 +82,17 @@ export function MethodsStage() {
         {method === "ppo" ? (
           <T
             en={`PPO keeps four models. Two of them train, the policy and a critic as large as the policy, and each trained parameter costs 16 bytes. At ${billions}B that is ${sum.toLocaleString("en-US")} GB before any activations, against ${others.map((o) => `${o.gb.toLocaleString("en-US")} GB for ${o.m.toUpperCase()}`).join(" and ")}.`}
-            ja={`PPOは4つのモデルを持ちます。そのうち方策と、方策と同じ大きさのクリティックの2つが学習し、学習するパラメータは1つ16バイトかかります。${billions}Bなら、アクティベーションを数える前で${sum.toLocaleString("en-US")} GBです。${others.map((o) => `${o.m.toUpperCase()}は${o.gb.toLocaleString("en-US")} GB`).join("、")}です。`}
+            ja={`PPOは4つのモデルを保持します。そのうち学習するのは、方策と、方策と同じ大きさのクリティックの2つで、学習するパラメータには1つあたり16バイトが必要です。${billions}Bなら、アクティベーションを数える前で${sum.toLocaleString("en-US")} GBです。一方、${others.map((o) => `${o.m.toUpperCase()}は${o.gb.toLocaleString("en-US")} GB`).join("、")}です。`}
           />
         ) : method === "dpo" ? (
           <T
-            en={`DPO needs no reward model and no critic, and it never samples during training: it reads fixed pairs. Only the policy trains, so ${billions}B takes ${sum.toLocaleString("en-US")} GB. The price is that it never sees its own new answers.`}
+            en={`DPO needs no reward model and no critic, and it never samples during training. It reads fixed pairs. Only the policy trains, so ${billions}B takes ${sum.toLocaleString("en-US")} GB. The price is that it never sees its own new answers.`}
             ja={`DPOには報酬モデルもクリティックもいらず、学習中にサンプリングもしません。決まった組を読むだけです。学習するのは方策だけなので、${billions}Bで${sum.toLocaleString("en-US")} GBです。その代わり、自分が新しく書いた答えを見ることはありません。`}
           />
         ) : (
           <T
-            en={`GRPO drops the critic: the other answers in the group serve as the baseline. It still samples and scores, ${verifier ? "here with a program that checks the answer, which has no weights at all" : "here with a frozen reward model"}. At ${billions}B it holds ${sum.toLocaleString("en-US")} GB.`}
-            ja={`GRPOはクリティックを使わず、グループのほかの答えをベースラインにします。サンプリングと採点は行い、${verifier ? "ここでは答えを確かめるプログラムを使います。これには重みがまったくありません" : "ここでは固定した報酬モデルで採点します"}。${billions}Bで${sum.toLocaleString("en-US")} GBです。`}
+            en={`GRPO drops the critic. The other answers in the group are its baseline. It still samples and scores, ${verifier ? "here with a program that checks the answer, which has no weights at all" : "here with a frozen reward model"}. At ${billions}B it holds ${sum.toLocaleString("en-US")} GB.`}
+            ja={`GRPOはクリティックを使わず、グループのほかの答えをベースラインにします。サンプリングと採点はこれまでどおり行います。${verifier ? "ここでは答えを確かめるプログラムで採点するので、採点役には重みがまったくありません" : "ここでは固定した報酬モデルで採点します"}。${billions}Bで${sum.toLocaleString("en-US")} GBです。`}
           />
         )}
       </Readout>

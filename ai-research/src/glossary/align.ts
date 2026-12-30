@@ -44,17 +44,17 @@ export const terms = {
   frozenWeights: {
     home: "align/peft",
     term: { en: "frozen weights", ja: "固定された重み" },
-    def: { en: "Weights that are kept as they are during training: they get no updates, so they need no gradients or optimizer state.", ja: "学習中もそのままにしておく重みです。更新しないので、勾配もオプティマイザの状態も必要ありません。" },
+    def: { en: "Weights that are kept as they are during training. They get no updates, so they need no gradients or optimizer state.", ja: "学習中も変えずに保持される重みです。更新しないので、勾配もオプティマイザの状態も必要ありません。" },
   },
   peft: {
     home: "align/peft",
     term: { en: "parameter-efficient fine-tuning (PEFT)", ja: "パラメータ効率のよいファインチューニング（PEFT）" },
-    def: { en: "Fine-tuning that freezes the model and trains only a small number of new or chosen parameters.", ja: "モデルを固定し、新しく足した、または選んだ少しのパラメータだけを学習するファインチューニングです。" },
+    def: { en: "Fine-tuning that freezes the model and trains only a small number of new or chosen parameters.", ja: "モデルを固定し、新しく足したパラメータか、選んだ一部のパラメータだけを学習するファインチューニングです。" },
   },
   adapter: {
     home: "align/peft",
     term: { en: "adapter", ja: "アダプター" },
-    def: { en: "A small set of trainable weights added to a frozen model, so it learns one task. Adapters for different tasks can be swapped on the same model.", ja: "固定されたモデルに足す、学習可能な小さな重みのまとまりです。これでタスクを1つ学びます。同じモデルに、タスクごとのアダプターを付け替えられます。" },
+    def: { en: "A small set of trainable weights added to a frozen model, so it learns one task. Adapters for different tasks can be swapped on the same model.", ja: "固定されたモデルに足す、学習できる小さな重みのまとまりで、これを使ってタスクを1つ学びます。同じモデルで、タスクごとにアダプターを付け替えられます。" },
   },
   lora: {
     home: "align/peft",
@@ -69,7 +69,7 @@ export const terms = {
   qlora: {
     home: "align/peft",
     term: { en: "QLoRA", ja: "QLoRA" },
-    def: { en: "LoRA on a frozen model whose weights are stored in 4 bits each, which cuts the memory for fine-tuning further.", ja: "重みを1つ4ビットで保存した固定モデルに、LoRAをつける方法です。ファインチューニングに必要なメモリがさらに減ります。" },
+    def: { en: "LoRA on a frozen model whose weights are stored in 4 bits each, which cuts the memory for fine-tuning further.", ja: "重みを1つあたり4ビットで保存した固定モデルに、LoRAをつける方法です。ファインチューニングに必要なメモリがさらに減ります。" },
   },
   nf4: {
     home: "align/peft",
@@ -84,7 +84,7 @@ export const terms = {
   teacherModel: {
     home: "align/distillation",
     term: { en: "teacher model", ja: "教師モデル" },
-    def: { en: "In distillation, the big trained model whose outputs become the targets.", ja: "蒸留で、出力を目標として使う、学習ずみの大きなモデルです。" },
+    def: { en: "In distillation, the big trained model whose outputs become the targets.", ja: "蒸留で、その出力を生徒の目標として使う、学習済みの大きなモデルです。" },
   },
   studentModel: {
     home: "align/distillation",
@@ -129,12 +129,12 @@ export const terms = {
   advantage: {
     home: "align/rl",
     term: { en: "advantage", ja: "アドバンテージ" },
-    def: { en: "How much better an action turned out than expected: its reward minus a baseline. Positive makes the action more likely, negative less.", ja: "ある行動が、期待よりどれだけよかったかです。報酬からベースラインを引いた値で、正ならその行動は起こりやすく、負なら起こりにくくなります。" },
+    def: { en: "How much better an action turned out than expected, measured as its reward minus a baseline. Positive makes the action more likely, negative less.", ja: "ある行動が、期待よりどれだけよかったかです。報酬からベースラインを引いた値で、正ならその行動は起こりやすく、負なら起こりにくくなります。" },
   },
   referenceModel: {
     home: "align/rl",
     term: { en: "reference model", ja: "参照モデル" },
-    def: { en: "A frozen copy of the model from before RL, usually the SFT model, that the policy is compared with.", ja: "強化学習を始める前のモデルを固定した写しで、ふつうはSFTのモデルです。方策と比べるのに使います。" },
+    def: { en: "A frozen copy of the model from before RL, usually the SFT model, that the policy is compared with.", ja: "強化学習を始める前のモデルを固定したコピーで、ふつうはSFTのモデルです。方策と比べるのに使います。" },
   },
   klPenalty: {
     home: "align/rl",
@@ -154,7 +154,7 @@ export const terms = {
   bradleyTerry: {
     home: "align/reward-models",
     term: { en: "Bradley–Terry model", ja: "Bradley–Terryモデル" },
-    def: { en: "A model of pairwise comparisons: each item has a score, and the chance that one beats another is the sigmoid of the difference of their scores.", ja: "一対比較のモデルです。それぞれの項目に点数があり、一方が他方に勝つ確率は、点数の差のシグモイドで表されます。" },
+    def: { en: "A model of pairwise comparisons. Each item has a score, and the chance that one beats another is the sigmoid of the difference of their scores.", ja: "一対比較のモデルです。それぞれの項目に点数があり、一方が他方に勝つ確率は、点数の差のシグモイドで表されます。" },
   },
   labelNoise: {
     home: "align/reward-models",
@@ -184,7 +184,7 @@ export const terms = {
   ppo: {
     home: "align/preference",
     term: { en: "PPO (proximal policy optimization)", ja: "PPO（近接方策最適化）" },
-    def: { en: "A policy gradient method that reuses each batch of samples for several steps, clipping the probability ratio so the policy never moves far in one update.", ja: "サンプルの1つのバッチを何ステップか使い回す方策勾配法です。確率の比をクリップして、1回の更新で方策が大きく動かないようにします。" },
+    def: { en: "A policy gradient method that reuses each batch of samples for several steps, clipping the probability ratio so the policy never moves far in one update.", ja: "サンプルの1つのバッチを何ステップか使い回す方策勾配法です。確率比をクリップして、1回の更新で方策が大きく動かないようにします。" },
   },
   probabilityRatio: {
     home: "align/preference",
@@ -204,7 +204,7 @@ export const terms = {
   implicitReward: {
     home: "align/preference",
     term: { en: "implicit reward", ja: "暗黙の報酬" },
-    def: { en: "In DPO, β times log π / π_ref of an answer: the reward that the policy behaves as if it were maximizing.", ja: "DPOで、答えのlog π / π_refにβを掛けた値です。方策が、あたかも最大化しているかのようにふるまう報酬です。" },
+    def: { en: "In DPO, β times log π / π_ref of an answer. It is the reward that the policy behaves as if it were maximizing.", ja: "DPOで、答えのlog π / π_refにβを掛けた値です。方策があたかもそれを最大化しているかのようにふるまう、という意味での報酬です。" },
   },
   grpo: {
     home: "align/preference",
@@ -228,7 +228,7 @@ export const terms = {
   },
   formatReward: {
     home: "align/rlvr",
-    term: { en: "format reward", ja: "形式の報酬" },
+    term: { en: "format reward", ja: "フォーマット報酬" },
     def: { en: "A reward for laying out an answer as required, such as putting the thinking between <think> tags, whether or not the answer is right.", ja: "答えが正しいかどうかに関係なく、考えた過程を<think>タグの間に書くなど、決められた形で答えを書いたことに与える報酬です。" },
   },
   chainOfThought: {
@@ -248,7 +248,7 @@ export const terms = {
   },
   passAtK: {
     home: "align/rlvr",
-    term: { en: "pass@k", ja: "pass@k（k回中の正解率）" },
+    term: { en: "pass@k", ja: "pass@k（k回のうち1回以上正解する確率）" },
     def: { en: "The chance that at least one of k sampled answers to a problem is right, averaged over the problems.", ja: "1つの問題でサンプリングしたk個の答えのうち、少なくとも1つが正しい確率を、問題について平均したものです。" },
   },
   majorityVoting: {

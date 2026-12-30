@@ -19,7 +19,7 @@ export default function SftLesson() {
             <>
               After <Term id="pretraining">pre-training</Term>, a model is very good at one job: <Term id="nextTokenPrediction">next-token prediction</Term>. This
               model is called a <Term id="baseModel">base model</Term>. Ask it "What is the capital of France?" and it may answer. It may also write three more
-              questions, because on many web pages a question is followed by more questions. The base model has read about everything, but nobody has told it
+              questions, because on many web pages a question is followed by more questions. The base model has read text about almost everything, but nobody has told it
               that it is now an assistant in a conversation.
             </>
           }
@@ -30,7 +30,7 @@ export default function SftLesson() {
               <Term id="nextTokenPrediction">次トークン予測</Term>
               という1つの仕事がとても得意です。このようなモデルを
               <Term id="baseModel">ベースモデル</Term>
-              と呼びます。ベースモデルに「フランスの首都はどこですか？」と聞くと、答えることもありますが、質問をさらに3つ書き足すこともあります。ウェブページでは、質問のあとに別の質問が続くことがよくあるからです。ベースモデルはあらゆることを読んでいますが、自分が会話の中のアシスタントだとは、まだだれにも教わっていません。
+              と呼びます。ベースモデルに「フランスの首都はどこですか？」と聞くと、答えることもありますが、質問をさらに3つ書き足すこともあります。ウェブページでは、質問のあとに別の質問が続くことがよくあるからです。ベースモデルはあらゆる話題の文章を読んでいますが、自分が会話の中のアシスタントであることは、まだだれにも教わっていません。
             </>
           }
         />
@@ -39,7 +39,7 @@ export default function SftLesson() {
         <T
           en={
             <>
-              The fix is <Term id="fineTuning">fine-tuning</Term>: keep training the same model, a little, on new examples. The first and simplest kind is{" "}
+              The fix is <Term id="fineTuning">fine-tuning</Term>, which trains the same model a little more on new examples. The first and simplest kind is{" "}
               <Term id="supervisedFineTuning">supervised fine-tuning (SFT)</Term>. People write conversations with good answers, and the model learns to predict
               those answers token by token, with the same <Term id="crossEntropy">cross-entropy</Term> loss as before. In 2022, OpenAI's InstructGPT started from GPT-3
               with SFT, followed by the reinforcement learning you will meet later in this phase. People preferred the answers of the tuned
@@ -51,11 +51,11 @@ export default function SftLesson() {
             <>
               そこで行うのが
               <Term id="fineTuning">ファインチューニング</Term>
-              です。同じモデルを、新しい例で少しだけ学習し続けます。そのうち最初に行う、いちばん単純な方法が
+              です。同じモデルを、新しい例を使ってもう少しだけ学習させます。そのうち最初に行う、いちばん単純な方法が
               <Term id="supervisedFineTuning">教師ありファインチューニング（SFT）</Term>
               です。人がよい答えの入った会話を書き、モデルはその答えをトークンごとに予測できるように学習します。損失は、これまでと同じ
               <Term id="crossEntropy">交差エントロピー</Term>
-              です。2022年のOpenAIのInstructGPTは、GPT-3にまずSFTを行い、続けて、このフェーズの後半で学ぶ強化学習を行いました。すると評価者は、元の1750億パラメータのGPT-3よりも、100倍以上小さい13億パラメータの学習後のモデルの答えを好みました。事前学習のあとに行う学習をまとめて事後学習と呼び、SFTはふつう、その最初のステップです。
+              です。2022年のOpenAIのInstructGPTでは、GPT-3にまずSFTを行い、続けて、このフェーズの後半で学ぶ強化学習を行いました。その結果、評価者は、学習後の13億パラメータのモデルの答えを、100倍以上大きい元の1750億パラメータのGPT-3の答えよりも好みました。事前学習のあとに行う学習をまとめて事後学習と呼び、SFTはふつう、その最初のステップです。
             </>
           }
         />
@@ -72,14 +72,14 @@ export default function SftLesson() {
               <Term id="specialToken">special tokens</Term> around each message to say who is speaking and where the message ends. There are three roles. The
               system message sets the rules, the user asks, and the assistant answers. ChatML, which Qwen models use, starts each message with{" "}
               <code>{"<|im_start|>"}</code> and ends it with <code>{"<|im_end|>"}</code>. Llama 3 uses <code>{"<|start_header_id|>"}</code> and{" "}
-              <code>{"<|eot_id|>"}</code>. A model must be used with the template it was tuned on, or it gets confused.
+              <code>{"<|eot_id|>"}</code>. A model works well only with the template it was tuned on.
             </>
           }
           ja={
             <>
               モデルが読むのは1列に並んだトークンなので、会話も1列に書く必要があります。その書き方を決めるのが
               <Term id="chatTemplate">チャットテンプレート</Term>
-              です。各メッセージの前後に
+              です。チャットテンプレートでは、各メッセージの前後に
               <Term id="specialToken">特殊トークン</Term>
               を置いて、だれが話しているかと、メッセージがどこで終わるかを示します。役割は3つあり、システムのメッセージがルールを決め、ユーザーが質問し、アシスタントが答えます。たとえば、Qwenのモデルが使うChatMLでは、各メッセージを
               <code>{"<|im_start|>"}</code>
@@ -108,7 +108,7 @@ export default function SftLesson() {
               モデルは列全体を読みますが、そのすべてを書けるように学習するべきではありません。ユーザーの質問は与えられるものであって、まねするものではないからです。そこでSFTでは、
               <Term id="lossMask">損失マスク</Term>
               を使い、答えの部分だけを損失に数えます。Hugging
-              FaceのTRLライブラリは、データがプロンプトと続きに分かれているときは、これを初期設定で行います。会話のデータでは、<code>assistant_only_loss</code>
+              FaceのTRLライブラリは、データがプロンプトとその続きに分かれているときは、これを初期設定で行います。会話のデータでは、<code>assistant_only_loss</code>
               というオプションで同じことができます。
             </>
           }
@@ -137,24 +137,24 @@ export default function SftLesson() {
       </Stage>
 
       <h2>
-        <T en="A few careful examples go a long way" ja="丁寧に作った少しの例が、大きく効く" />
+        <T en="A few careful examples can be enough" ja="丁寧に選んだ少しの例で足りることもある" />
       </h2>
       <p>
         <T
           en={
             <>
               Where do the conversations come from? In 2021, Google's FLAN rewrote more than 60 existing language tasks as instructions and tuned a
-              137-billion-parameter model on them. This is <Term id="instructionTuning">instruction tuning</Term>. On 20 of 25 tasks it had never been tuned on, the
-              model then did better than GPT-3 given no examples. In 2023, Meta's LIMA tuned a 65-billion-parameter LLaMA on only 1,000 carefully chosen examples. People
+              137-billion-parameter model on them. Tuning on tasks written as instructions is called <Term id="instructionTuning">instruction tuning</Term>. On 20 of
+              25 tasks it had never been tuned on, the model then beat GPT-3 when neither was given examples. In 2023, Meta's LIMA tuned a 65-billion-parameter LLaMA on only 1,000 carefully chosen examples. People
               rated its answers as good as or better than GPT-4's in 43% of cases. The authors concluded that a model learns almost all of its knowledge in
               pre-training, and that fine-tuning mostly picks the format.
             </>
           }
           ja={
             <>
-              会話のデータは、どこから来るのでしょうか？2021年に、GoogleのFLANは、既存の60種類以上の言語タスクを指示の形に書き直し、1370億パラメータのモデルをそれで学習しました。これを
+              会話のデータは、どこから来るのでしょうか？2021年にGoogleが発表したFLANでは、既存の60種類以上の言語タスクを指示の形に書き直し、それを使って1370億パラメータのモデルを学習しました。このように、指示の形にしたタスクで学習することを
               <Term id="instructionTuning">インストラクションチューニング</Term>
-              と呼びます。その結果、学習していない25種類のタスクのうち20種類で、例を与えないGPT-3を上回りました。2023年には、MetaのLIMAが、650億パラメータのLLaMAを、丁寧に選んだたった1,000件の例で学習しました。評価者は、その答えを43%の場面で、GPT-4と同じくらいかそれ以上によいと判断しました。著者たちは、モデルは知識のほとんどを事前学習で身につけ、ファインチューニングはおもに答え方の形式を選ぶのだ、と結論づけています。
+              と呼びます。こうして学習したモデルは、学習に使っていない25種類のタスクのうち20種類で、どちらにも例を与えない条件で、GPT-3を上回りました。2023年のMetaのLIMAでは、650億パラメータのLLaMAを、丁寧に選んだわずか1,000件の例で学習しました。評価者は、43%の場面で、その答えをGPT-4の答えと同等かそれ以上によいと判断しました。そこから著者たちは、モデルは知識のほとんどを事前学習で身につけ、ファインチューニングがおもに行うのは答えの形式を選ぶことだ、と結論づけています。
             </>
           }
         />
@@ -171,7 +171,7 @@ export default function SftLesson() {
           }
           ja={
             <>
-              これを、あなた自身のモデルで確かめてみましょう。使うのは、Transformerのページで出てきた小さなTransformerです。架空のウェブの文章82行を使い、あなたのブラウザの中で事前学習します。文章には、12個の物の色と6種類の動物の鳴き声が書かれていて、質問だけが並んで答えのないクイズのページもあります。そのあと、1つの物の色をたずねる会話6件でファインチューニングします。テンプレートのトークンは
+              これを、あなた自身のモデルで確かめてみましょう。使うのは、Transformerのページに出てきた小さなTransformerで、架空のウェブの短い文章82行を使って、ブラウザの中で事前学習します。文章には、12個の物の色と6種類の動物の鳴き声が書かれていて、質問だけが並んで答えのないクイズのページもあります。そのあと、1つの物の色をたずねる会話6件でファインチューニングします。テンプレートのトークンは
               <code>{"<|user|>"}</code>
               、
               <code>{"<|assistant|>"}</code>
@@ -194,8 +194,8 @@ export default function SftLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="LIMA's authors call their claim the Superficial Alignment Hypothesis: knowledge comes from pre-training, and SFT teaches which style to use. It is a hypothesis, not a settled fact. The toy above shows both sides: the format spreads to a thing no chat mentioned, but so does a mistake, because the model copies whatever the examples do."
-            ja="LIMAの著者たちは、この主張を「表面的なアラインメント仮説」と呼んでいます。知識は事前学習から来て、SFTはどの話し方を使うかを教えるだけだ、という考えです。ただし、これは仮説であって、確かめられた事実ではありません。上のおもちゃのモデルでは、その両面が見えます。どの会話にも出てこない物にも形式が広がりますが、間違いも同じように広がります。モデルは、例がしたことを何でもまねするからです。"
+            en="LIMA's authors call their claim the Superficial Alignment Hypothesis. It says that knowledge comes from pre-training and SFT teaches which style to use. It is a hypothesis, not a settled fact. The toy above shows both sides. The format spreads to a thing no chat mentioned, but a mistake spreads too, because the model copies whatever the examples do."
+            ja="LIMAの著者たちは、この主張を「表面的なアラインメント仮説」と呼んでいます。知識は事前学習から来て、SFTはどの話し方を使うかを教えるだけだ、という考えです。ただし、これは仮説であって、確かめられた事実ではありません。上の小さなモデルでは、その両面が見えます。どの会話にも出てこない物にも形式は広がりますが、間違いも同じように広がります。モデルは、例のとおりに何でもまねるからです。"
           />
         </p>
       </Callout>
@@ -209,17 +209,17 @@ export default function SftLesson() {
             <>
               Fine-tuning moves the same weights that hold the old knowledge. Train long enough on a narrow set of chats and the model gets worse at everything
               else. This is <Term id="catastrophicForgetting">catastrophic forgetting</Term>, a name McCloskey and Cohen gave it in 1989. With only a few
-              examples there is also <Term id="overfitting">overfitting</Term>: the model learns those exact chats and answers every new question in their
+              examples there is also <Term id="overfitting">overfitting</Term>. The model learns those exact chats and answers every new question in their
               shape, as the toy answered the animal question with a color.
             </>
           }
           ja={
             <>
-              ファインチューニングで動かすのは、古い知識を蓄えているのと同じ重みです。そのため、限られた種類の会話で長く学習すると、それ以外のすべてが下手になっていきます。これを
+              ファインチューニングで動かすのは、古い知識を蓄えているのと同じ重みです。そのため、限られた種類の会話で長く学習すると、それ以外のことがすべて下手になっていきます。これを
               <Term id="catastrophicForgetting">破滅的忘却</Term>
               と呼び、1989年にMcCloskeyとCohenが名づけました。さらに、例が少ないと
               <Term id="overfitting">過学習</Term>
-              も起きます。モデルはその会話をそのまま覚え、新しい質問にもすべて同じ形で答えてしまうのです。上のおもちゃのモデルが、動物についての質問に色で答えたのも、そのためです。
+              も起きます。モデルはその会話をそのまま覚え、新しい質問にもすべて同じ形で答えてしまうのです。上の小さなモデルが動物についての質問に色で答えたのも、このためです。
             </>
           }
         />

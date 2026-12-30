@@ -50,10 +50,10 @@ export default function PeftLesson() {
               <Term id="adam">Adam</Term>
               を
               <Term id="mixedPrecision">混合精度</Term>
-              で使う学習では、パラメータ1個につき約16バイトを使います。16ビットの重みとその
+              で使う学習では、パラメータ1個につき約16バイトを保持します。16ビットの重みとその
               <Term id="gradient">勾配</Term>
-              に加えて、32ビットの重みの写しと、Adamが持つ2つの移動平均が必要だからです。そのため、70億パラメータのモデルでは、これだけで約112
-              GBになり、80 GBのGPU 1台には収まりません。さらに、タスクを1つファインチューニングするたびに、モデル全体の新しい写しを保存することになります。
+              に加えて、32ビットの重みのコピーと、Adamが持つ2つの移動平均が必要だからです。そのため、70億パラメータのモデルでは、これだけで約112
+              GBになり、80 GBのGPU 1台には収まりません。さらに、タスクを1つファインチューニングするたびに、モデル全体の新しいコピーを保存することになります。
             </>
           }
         />
@@ -90,7 +90,7 @@ export default function PeftLesson() {
           en={
             <>
               Fine-tuning adds an update <Tex tex="\Delta W" /> to each weight matrix <Tex tex="W_0" />. In 2021, Edward Hu and colleagues at Microsoft
-              guessed that this update has a low <Term id="rank">rank</Term>: a few directions carry most of the change. If so, you can write it as a tall,
+              guessed that this update has a low <Term id="rank">rank</Term>. In other words, a few directions carry most of the change. If so, you can write it as a tall,
               thin matrix <Tex tex="B" /> times a short, wide matrix <Tex tex="A" />, with only <Tex tex="r" /> columns and rows in between. That is{" "}
               <Term id="lora">LoRA</Term>. A <Tex tex="d \times k" /> update needs <Tex tex="dk" /> numbers, and the pair needs only{" "}
               <Tex tex="r(d + k)" />. You met this idea on the page about linear algebra.
@@ -138,8 +138,8 @@ export default function PeftLesson() {
       />
       <p>
         <T
-          en="Is a real update low-rank? Below is one matrix of the tiny model from the previous page, the widening matrix of the second block's MLP, after full fine-tuning on the six chats. The stage takes its best rank-r copy, the one a perfect LoRA of that rank could learn."
-          ja="本物の更新は、本当にランクが低いのでしょうか？下にあるのは、前のページの小さなモデルを6件の会話でフルファインチューニングしたときの、ある1つの行列の更新です。2つ目のブロックのMLPで、ベクトルを広げる行列です。ステージでは、この更新のランクrでのいちばんよい近似、つまり、そのランクの理想的なLoRAが学べるものを作ります。"
+          en="Is a real update low-rank? Below is the update to one matrix of the tiny model from the previous page, after full fine-tuning on the six chats. That matrix is the widening matrix of the second block's MLP. The stage builds the best rank-r copy of the update, which is what a perfect LoRA of that rank could learn."
+          ja="本物の更新は、本当にランクが低いのでしょうか？下にあるのは、前のページの小さなモデルを6件の会話でフルファインチューニングしたときの、ある1つの行列の更新です。その行列は、2つ目のブロックのMLPでベクトルを広げる行列です。ステージでは、この更新をランクrでいちばんよく近似した行列を作ります。これは、そのランクの理想的なLoRAが学べる行列です。"
         />
       </p>
       <Stage
@@ -162,20 +162,20 @@ export default function PeftLesson() {
               On GPT-3, with 175 billion parameters, LoRA cut the numbers to train by about 10,000 times and the GPU memory for training from 1.2 TB to 350 GB.
               Saved as rank 4 on two matrices per layer, each task took 35 MB instead of 350 GB. Even rank 1 was competitive. And after training, you can add{" "}
               <Tex tex="\tfrac{\alpha}{r} BA" /> into <Tex tex="W_0" /> once. This is <Term id="mergeAdapter">merging</Term>, and the merged model runs exactly as fast as the
-              original. Or you keep many adapters beside one frozen model and swap them per task.
+              original. Or you can keep many adapters beside one frozen model and swap them per task.
             </>
           }
           ja={
             <>
               1750億パラメータのGPT-3では、LoRAによって、学習する数は約1万分の1に、学習に使うGPUのメモリは1.2 TBから350
               GBに減りました。各層の2つの行列をランク4で保存すると、1つのタスクの保存に必要な大きさは、350 GBではなく35
-              MBになりました。ランク1でも、十分に戦える結果でした。さらに、学習が終わったら、
+              MBになりました。ランク1でも、より高いランクに引けを取らない結果でした。さらに、学習が終わったら、
               <Tex tex="\tfrac{\alpha}{r} BA" />
               を
               <Tex tex="W_0" />
               に一度だけ足し込めます。これを
               <Term id="mergeAdapter">統合</Term>
-              と呼び、統合したモデルは元のモデルとまったく同じ速さで動きます。あるいは、たくさんのアダプターを1つの固定されたモデルの横に置いておき、タスクごとに付け替えることもできます。
+              と呼び、統合したモデルは元のモデルとまったく同じ速さで動きます。あるいは、たくさんのアダプターを1つの固定されたモデルと一緒に保持しておき、タスクごとに付け替えることもできます。
             </>
           }
         />
@@ -213,8 +213,8 @@ export default function PeftLesson() {
       </Stage>
       <p>
         <T
-          en="In code, Hugging Face's PEFT library wraps a model in a few lines. The example follows its quick tour, with LoRA on the query and value matrices of Llama 3.2 1B."
-          ja="コードでは、Hugging FaceのPEFTライブラリを使うと、数行でモデルを包めます。次の例は、その入門ガイドにならい、Llama 3.2 1Bのクエリとバリューの行列にLoRAをつけるものです。"
+          en="In code, Hugging Face's PEFT library adds adapters to a model in a few lines. The example follows its quick tour, with LoRA on the query and value matrices of Llama 3.2 1B."
+          ja="コードでは、Hugging FaceのPEFTライブラリを使うと、数行でモデルにアダプターをつけられます。次の例は、その入門ガイドにならい、Llama 3.2 1Bのクエリとバリューの行列にLoRAをつけるものです。"
         />
       </p>
       <CodeWalk
@@ -239,14 +239,14 @@ export default function PeftLesson() {
             lines: [9, 12],
             note: {
               en: "save_pretrained writes only the adapter, a few megabytes. merge_and_unload returns a plain model with W₀ + (α / r)·BA in each matrix. It does not change the model in place, so keep what it returns.",
-              ja: "save_pretrainedが保存するのはアダプターだけで、数メガバイトです。merge_and_unloadは、各行列をW₀ + (α / r)·BAにしたふつうのモデルを返します。元のモデルをその場で書き換えるわけではないので、返り値を受け取りましょう。",
+              ja: "save_pretrainedが保存するのはアダプターだけで、数メガバイトです。merge_and_unloadは、各行列をW₀ + (α / r)·BAにしたふつうのモデルを返します。元のモデルをその場で書き換えるわけではないので、返り値を変数に保持して使いましょう。",
             },
           },
         ]}
       />
 
       <h2>
-        <T en="QLoRA: keep the frozen model in 4 bits" ja="QLoRA：固定したモデルを4ビットで持つ" />
+        <T en="QLoRA: keep the frozen model in 4 bits" ja="QLoRA：固定したモデルを4ビットで保持する" />
       </h2>
       <p>
         <T

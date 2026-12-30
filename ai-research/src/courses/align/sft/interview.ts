@@ -24,11 +24,11 @@ export const interview: Interview = [
     },
     short: {
       en: "It suggests that SFT mostly teaches the format and style of answers, while the knowledge comes from pre-training. The claim is a hypothesis, measured by people rating answers, and a small set cannot cover every skill or fix knowledge the base model lacks.",
-      ja: "SFTはおもに答えの形式と話し方を教え、知識は事前学習から来る、ということを示しています。ただし、これは人が答えを評価して得た仮説で、少ない例ではすべての能力を扱えず、ベースモデルにない知識を補うこともできません。",
+      ja: "SFTはおもに答えの形式と話し方を教え、知識は事前学習から来る、ということを示唆しています。ただし、これは人が答えを評価して得た仮説で、少ない例ではすべての能力を扱えず、ベースモデルにない知識を補うこともできません。",
     },
     answer: {
-      en: "LIMA's authors call it the Superficial Alignment Hypothesis. The evidence is that a strong base model, given 1,000 diverse and carefully written answers, produced responses that people rated as good as GPT-4's in 43% of cases.\n\nThe limits: the result depends on a very strong base model, on the quality and variety of the examples, and on what the raters asked about. SFT on few examples also copies their mistakes and their narrowness, and it can make the model forget. In practice, labs still use SFT on much more data, followed by preference tuning, so treat the hypothesis as a useful guide, not a law.",
-      ja: "LIMAの著者たちは、これを「表面的なアラインメント仮説」と呼んでいます。根拠は、強いベースモデルに、多様で丁寧に書かれた1,000件の答えを与えたところ、43%の場面でGPT-4と同じくらいよいと評価される答えを出したことです。\n\n限界もあります。この結果は、とても強いベースモデルと、例の質と多様さ、そして評価者が何を質問したかに左右されます。また、少ない例でのSFTは、その例の間違いや偏りまでまねし、モデルに知識を忘れさせることもあります。実際の研究所では、今でもずっと多くのデータでSFTを行い、そのあと選好による学習を行っています。この仮説は、法則ではなく、役に立つ目安と考えましょう。",
+      en: "LIMA's authors call it the Superficial Alignment Hypothesis. The evidence is that a strong base model, given 1,000 diverse and carefully written answers, produced responses that people rated as good as or better than GPT-4's in 43% of cases.\n\nThe result has limits. It depends on a very strong base model, on the quality and variety of the examples, and on what the raters asked about. SFT on few examples also copies their mistakes and their narrowness, and it can make the model forget. In practice, labs still use SFT on much more data, followed by preference tuning, so treat the hypothesis as a useful guide, not a law.",
+      ja: "LIMAの著者たちは、これを「表面的なアラインメント仮説」と呼んでいます。根拠は、強いベースモデルに、多様で丁寧に書かれた1,000件の答えを与えたところ、43%の場面でGPT-4と同等かそれ以上によいと評価される答えを出したことです。\n\n限界もあります。この結果は、とても強いベースモデルと、例の質と多様さ、そして評価者が何を質問したかに左右されます。また、少ない例でのSFTは、その例の間違いや偏りまでまねし、モデルに知識を忘れさせることもあります。実際の研究所では、今でもずっと多くのデータでSFTを行い、そのあと選好による学習を行っています。この仮説は、法則ではなく、役に立つ目安と考えましょう。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "First check that it is real. Run the benchmark with the same chat template and decoding settings as before, because a template mismatch alone can lower a score.\n\nIf the drop is real, measure the benchmark during training, not only at the end, to see when it starts. Then try the fixes one at a time: fewer epochs and a lower learning rate, a more varied mix of tasks, replaying a little pre-training data, as InstructGPT did, and parameter-efficient tuning. Biderman and others found in 2024 that LoRA forgets less than full fine-tuning, but also learns less of the new task.",
-      ja: "まず、本当に下がっているのかを確かめます。チャットテンプレートとデコードの設定を以前と同じにして、ベンチマークを測り直します。テンプレートが合っていないだけで、点数が下がることがあるからです。\n\n本当に下がっているなら、最後だけでなく学習の途中でもベンチマークを測り、いつ下がり始めるのかを調べます。そのうえで、対策を1つずつ試します。エポック数を減らして学習率を下げる、タスクの種類を増やす、InstructGPTのように事前学習のデータを少し混ぜる、パラメータ効率のよいファインチューニングを使う、などです。Bidermanらは2024年に、LoRAはすべての重みを学習するよりも忘れにくいものの、新しいタスクの学習量も少なくなることを示しました。",
+      ja: "まず、本当に下がっているのかを確かめます。チャットテンプレートとデコードの設定を以前と同じにして、ベンチマークを測り直します。テンプレートが合っていないだけで、点数が下がることがあるからです。\n\n本当に下がっているなら、最後だけでなく学習の途中でもベンチマークを測り、いつ下がり始めるのかを調べます。そのうえで、対策を1つずつ試します。エポック数を減らして学習率を下げる、タスクの種類を増やす、InstructGPTのように事前学習のデータを少し混ぜる、パラメータ効率のよいファインチューニングを使う、などです。Bidermanらは2024年に、LoRAはフルファインチューニングよりも忘れにくいものの、新しいタスクを学ぶ量も少ないことを示しました。",
     },
   },
 ];

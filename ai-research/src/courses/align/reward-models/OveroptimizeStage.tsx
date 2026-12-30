@@ -59,12 +59,12 @@ export function OveroptimizeStage() {
           />
         ) : step <= best.step ? (
           <T
-            en={`So far both rise: the policy writes more helpful answers, and somewhat longer ones. The true quality is ${now.gold.toFixed(2)}, and its best point, the dot, comes at step ${best.step}.`}
+            en={`So far both rise. The policy writes more helpful answers, and somewhat longer ones. The true quality is ${now.gold.toFixed(2)}, and its best point, the dot, comes at step ${best.step}.`}
             ja={`ここまでは、どちらも上がっています。方策はより役に立つ答えを、少し長めに書くようになりました。本当の質は${now.gold.toFixed(2)}で、その最高点（点の印）はステップ${best.step}です。`}
           />
         ) : beta === 0 ? (
           <T
-            en={`Past step ${best.step}, the reward model's score keeps climbing to ${now.proxy.toFixed(2)}, but the true quality falls to ${now.gold.toFixed(2)}. Answers now average ${words(now.length)} words: the policy found that length pays. That is Goodhart's law at work. Try a KL penalty.`}
+            en={`Past step ${best.step}, the reward model's score keeps climbing to ${now.proxy.toFixed(2)}, but the true quality falls to ${now.gold.toFixed(2)}. Answers now average ${words(now.length)} words, because the policy found that length pays. This is Goodhart's law at work. Try a KL penalty.`}
             ja={`ステップ${best.step}を過ぎると、報酬モデルの点数は${now.proxy.toFixed(2)}まで上がり続けますが、本当の質は${now.gold.toFixed(2)}まで下がります。答えは平均${words(now.length)}語になりました。方策は、長くすれば得をすると見つけたのです。これがグッドハートの法則です。KLペナルティを試してみましょう。`}
           />
         ) : (

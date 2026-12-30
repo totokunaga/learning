@@ -18,9 +18,9 @@ export default function PreferenceLesson() {
         <T
           en={
             <>
-              InstructGPT (2022) put the last three pages together into <Term id="rlhf">RLHF (reinforcement learning from human feedback)</Term>. First,{" "}
-              <a href="#align/sft">SFT</a> on about 13,000 prompts with written answers. Second, a <Term id="rewardModel">reward model</Term> trained on
-              rankings for about 33,000 prompts. Third, RL against that reward model on about 31,000 prompts, with a <Term id="klPenalty">KL penalty</Term>{" "}
+              InstructGPT (2022) put the last three pages together into <Term id="rlhf">RLHF (reinforcement learning from human feedback)</Term>. First came{" "}
+              <a href="#align/sft">SFT</a> on about 13,000 prompts with written answers. Second, a <Term id="rewardModel">reward model</Term> was trained on
+              rankings for about 33,000 prompts. Third, RL against that reward model ran on about 31,000 prompts, with a <Term id="klPenalty">KL penalty</Term>{" "}
               to the SFT model. People preferred the answers of the 1.3-billion-parameter result to those of the 175-billion-parameter GPT-3.
             </>
           }
@@ -28,11 +28,11 @@ export default function PreferenceLesson() {
             <>
               InstructGPT（2022年）は、これまでの3つのページの内容を組み合わせて、
               <Term id="rlhf">RLHF（人のフィードバックによる強化学習）</Term>
-              にまとめました。1つ目は、書かれた答えのある約13,000件のプロンプトでの
+              にまとめました。その手順は3段階です。まず、書かれた答えのある約13,000件のプロンプトで
               <a href="#align/sft">SFT</a>
-              です。2つ目は、約33,000件のプロンプトへの順位づけで学習した
+              を行います。次に、約33,000件のプロンプトへの順位づけで
               <Term id="rewardModel">報酬モデル</Term>
-              です。3つ目は、約31,000件のプロンプトで、その報酬モデルに向けて行う強化学習で、SFTのモデルへの
+              を学習します。最後に、約31,000件のプロンプトで、その報酬モデルに向けて強化学習を行います。このとき、SFTのモデルへの
               <Term id="klPenalty">KLペナルティ</Term>
               をつけます。人は、こうしてできた13億パラメータのモデルの答えを、1750億パラメータのGPT-3の答えより好みました。
             </>
@@ -53,9 +53,9 @@ export default function PreferenceLesson() {
             <>
               強化学習の段階で使ったのは、2017年にJohn Schulmanらが発表した
               <Term id="ppo">PPO（近接方策最適化）</Term>
-              です。答えのサンプリングは高くつくので、PPOは1つのバッチを何回かの更新に使い回します。そのとき心配なのは、方策が、サンプルを選んだときの方策から大きく離れてしまうことです。そこでPPOは、トークンごとの
+              です。答えのサンプリングは高くつくので、PPOは1つのバッチを何回かの更新に使い回します。そのとき心配なのは、方策が、サンプルを生成したときの方策から大きく離れてしまうことです。そこでPPOは、トークンごとの
               <Term id="probabilityRatio">確率比</Term>
-              を見て、決まった範囲を超える変化には報酬を与えません。ベースラインには、各トークンでこの先に得られる報酬を推定する2つ目のモデル、
+              を見て、小さな範囲を超える変化には報酬を与えません。ベースラインには、各トークンでこの先に得られる報酬を推定する2つ目のモデル、
               <Term id="critic">クリティック</Term>
               を学習させて使います。
             </>
@@ -77,11 +77,11 @@ export default function PreferenceLesson() {
       <p>
         <T
           en="PPO's critic is usually as large as the policy, so RLHF with PPO holds four big models at once. The stage below counts the memory each method needs, with 16 bytes for each trained parameter and 2 for each frozen one, as on the page about PEFT."
-          ja="PPOのクリティックは、ふつう方策と同じくらい大きいので、PPOによるRLHFでは4つの大きなモデルを同時に持つことになります。下のステージでは、PEFTのページと同じく、学習するパラメータを1つ16バイト、固定するパラメータを1つ2バイトとして、それぞれの方法に必要なメモリを数えます。"
+          ja="PPOのクリティックは、ふつう方策と同じくらい大きいので、PPOによるRLHFでは4つの大きなモデルを同時にメモリに保持することになります。下のステージでは、PEFTのページと同じく、学習するパラメータを1つ16バイト、固定するパラメータを1つ2バイトとして、それぞれの方法に必要なメモリを数えます。"
         />
       </p>
       <Stage
-        title={{ en: "What each method keeps in memory", ja: "それぞれの方法がメモリに置くもの" }}
+        title={{ en: "What each method keeps in memory", ja: "それぞれの方法がメモリに保持するもの" }}
         hint={{
           en: "Set 7 billion parameters and compare the three methods. Which one never samples while training? Which models does GRPO drop, and what does it cost when the answers are checked by a program?",
           ja: "パラメータを70億にして、3つの方法を比べましょう。学習中に一度もサンプリングしないのはどれでしょうか？GRPOはどのモデルを使わず、答えをプログラムで確かめるときには、どれだけのメモリで済むでしょうか？",
@@ -99,19 +99,19 @@ export default function PreferenceLesson() {
           en={
             <>
               In 2023, Rafael Rafailov and colleagues noticed that the best policy for "reward minus a KL penalty" has a closed form. It is the reference
-              model's distribution, reweighted by the exponential of the reward divided by β. Turned around, any policy defines a reward: β times{" "}
-              <Tex tex="\log \pi_\theta / \pi_{\text{ref}}" />, its <Term id="implicitReward">implicit reward</Term>. Put that into the{" "}
+              model's distribution, reweighted by the exponential of the reward divided by β. Turned around, any policy defines a reward, β times{" "}
+              <Tex tex="\log \pi_\theta / \pi_{\text{ref}}" />, called its <Term id="implicitReward">implicit reward</Term>. Put that into the{" "}
               <Term id="bradleyTerry">Bradley–Terry</Term> loss, and you can train the policy on preference pairs directly. That is{" "}
               <Term id="dpo">DPO (direct preference optimization)</Term>. It needs no reward model, no critic, and no sampling.
             </>
           }
           ja={
             <>
-              2023年に、Rafael Rafailovらは、「報酬 − KLペナルティ」を最大にする最善の方策が、式で書けることに気づきました。それは、参照モデルの分布に、報酬をβで割った値の指数をかけて重みづけし直したものです。逆に見ると、どんな方策も報酬を1つ決めます。
+              2023年に、Rafael Rafailovらは、「報酬 − KLペナルティ」を最大にする最善の方策が、式の形で直接書けることに気づきました。それは、参照モデルの分布に、報酬をβで割った値の指数を掛けて重みづけし直したものです。逆に見ると、どんな方策も報酬を1つ決めます。
               <Tex tex="\log \pi_\theta / \pi_{\text{ref}}" />
               にβを掛けたもので、これを
               <Term id="implicitReward">暗黙の報酬</Term>
-              と呼びます。これを
+              と呼びます。この報酬を
               <Term id="bradleyTerry">Bradley–Terry</Term>
               の損失に入れると、選好の組で方策を直接学習できます。これが
               <Term id="dpo">DPO（直接選好最適化）</Term>
@@ -135,7 +135,7 @@ export default function PreferenceLesson() {
       <p>
         <T
           en="Below, the tiny chat model is the policy and its frozen copy is the reference. The pair is one answer with the right color, chosen, and one with the wrong color the model likes most, rejected. Each button press takes one real DPO step on the model's weights."
-          ja="下では、小さなチャットモデルが方策で、それを固定した写しが参照モデルです。組は、正しい色の答え（選ばれた答え）と、モデルがいちばん好む間違った色の答え（選ばれなかった答え）です。ボタンを押すたびに、モデルの重みに本物のDPOの1ステップを行います。"
+          ja="下では、小さなチャットモデルが方策で、それを固定したコピーが参照モデルです。組は、正しい色の答え（選ばれた答え）と、モデルがいちばん好む間違った色の答え（選ばれなかった答え）です。ボタンを押すたびに、モデルの重みに本物のDPOの1ステップを行います。"
         />
       </p>
       <Stage
@@ -159,16 +159,16 @@ export default function PreferenceLesson() {
               penalty to the loss, but it drops the critic. For each prompt it samples a group of answers, 64 in that paper, and scores them. Each answer's
               advantage is its reward compared with the rest of its group, <Tex tex="\hat{A}_i = (r_i - \operatorname{mean}(r)) / \operatorname{std}(r)" />.
               DeepSeek-R1 (2025) trained its reasoning with GRPO. Below, a program gives the reward: 1 if the answer starts with the right color. To keep
-              the toy short, its update leaves out the clipping and the KL term.
+              the toy simple, its update leaves out the clipping and the KL term.
             </>
           }
           ja={
             <>
               2024年に、DeepSeekMathは
               <Term id="grpo">GRPO（グループ相対方策最適化）</Term>
-              を発表しました。PPOのクリップは保持し、KLペナルティを損失に加えますが、クリティックは使いません。プロンプトごとに答えのグループ（その論文では64個）をサンプリングして採点し、各答えのアドバンテージを、グループのほかの答えと比べた報酬
+              を発表しました。PPOのクリッピングは保持し、KLペナルティを損失に加えますが、クリティックは使いません。プロンプトごとに答えのグループ（その論文では64個）をサンプリングして採点し、各答えのアドバンテージを、グループのほかの答えと比べた報酬
               <Tex tex="\hat{A}_i = (r_i - \operatorname{mean}(r)) / \operatorname{std}(r)" />
-              とします。DeepSeek-R1（2025年）は、GRPOで推論の力を学習しました。下では、プログラムが報酬を与えます。答えが正しい色で始まれば1です。模型を短く保つため、更新ではクリップとKLの項を省いています。
+              とします。DeepSeek-R1（2025年）は、GRPOで推論の力を学習しました。下では、プログラムが報酬を与えます。答えが正しい色で始まれば1です。例を簡単にするため、ここでの更新ではクリッピングとKLの項を省いています。
             </>
           }
         />
@@ -188,15 +188,15 @@ export default function PreferenceLesson() {
       </h2>
       <p>
         <T
-          en="PPO learns from the policy's own new answers, which lets it find better ones, but it is the most expensive and has the most settings to tune. DPO is cheap and stable, but it only sees a fixed set of pairs, and it can make even the chosen answers less likely, as long as the rejected ones fall faster (Pal and others, 2024). GRPO saves the critic but needs many samples per prompt, and it fits rewards that a program can check. In 2024, Xu and others found that a well-tuned PPO beat DPO on every test they tried, from dialogue to code."
-          ja="PPOは方策自身の新しい答えから学ぶので、よりよい答えを見つけられますが、いちばん高くつき、調整する設定もいちばん多い方法です。DPOは安く安定していますが、決まった組しか見ず、選ばれなかった答えがより速く下がりさえすれば、選ばれた答えまで起こりにくくしてしまうことがあります（Palら、2024年）。GRPOはクリティックを省けますが、プロンプトごとに多くのサンプルが必要で、プログラムで確かめられる報酬に向いています。2024年にXuらは、よく調整したPPOが、会話からコードまで、試したすべてのテストでDPOを上回ったと報告しました。"
+          en="PPO learns from the policy's own new answers, which lets it find better ones, but it is the most expensive and has the most settings to tune. DPO is cheap and stable, but it only sees a fixed set of pairs, and it can make even the chosen answers less likely, as long as the rejected ones fall faster (Pal and others, 2024). GRPO saves the critic but needs many samples per prompt, and it fits rewards that a program can check. In 2024, Xu and others found that a well-tuned PPO beat DPO on every test they tried, including dialogue and code."
+          ja="PPOは方策自身の新しい答えから学ぶので、よりよい答えを見つけられますが、いちばん高くつき、調整する設定もいちばん多い方法です。DPOは安く安定していますが、決まった組しか見ず、選ばれなかった答えがより速く下がりさえすれば、選ばれた答えまで起こりにくくしてしまうことがあります（Palら、2024年）。GRPOはクリティックを省けますが、プロンプトごとに多くのサンプルが必要で、プログラムで確かめられる報酬に向いています。2024年にXuらは、よく調整したPPOが、会話やコードを含め、試したすべてのテストでDPOを上回ったと報告しました。"
         />
       </p>
       <Callout kind="fact">
         <p>
           <T
             en="In practice, labs mix them. Zephyr-7B (2023) used SFT and then DPO on AI-written preferences, and beat Llama 2 Chat 70B on the MT-Bench chat benchmark. Llama 3 (2024) chose DPO over PPO because it needed less compute and did better on instruction-following tests. Tülu 3 (2024) used SFT, then DPO, then RL with checkable rewards."
-            ja="実際の研究所は、これらを組み合わせています。Zephyr-7B（2023年）は、SFTのあと、AIが書いた選好でDPOを行い、MT-Benchという会話のベンチマークでLlama 2 Chat 70Bを上回りました。Llama 3（2024年）は、計算が少なくて済み、指示に従うテストの成績もよかったことから、PPOではなくDPOを選びました。Tülu 3（2024年）は、SFT、DPO、そして確かめられる報酬での強化学習の順に行いました。"
+            ja="実際には、各研究所はこれらを組み合わせて使っています。Zephyr-7B（2023年）は、SFTのあと、AIが書いた選好でDPOを行い、MT-Benchという会話のベンチマークでLlama 2 Chat 70Bを上回りました。Llama 3（2024年）は、計算が少なくて済み、指示に従うテストの成績もよかったことから、PPOではなくDPOを選びました。Tülu 3（2024年）は、SFT、DPO、そして確かめられる報酬での強化学習の順に行いました。"
           />
         </p>
       </Callout>

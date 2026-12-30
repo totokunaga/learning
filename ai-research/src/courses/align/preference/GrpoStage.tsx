@@ -118,8 +118,8 @@ export function GrpoStage() {
       <Readout>
         {!group ? (
           <T
-            en={`The policy gives "${color}" a ${pct(right)} chance to start the answer. Sample ${size} answers to the same question, and the group will tell each answer how it did compared with the others.`}
-            ja={`方策が、答えを「${color}」で始める確率は${pct(right)}です。同じ質問への答えを${size}個サンプリングすると、それぞれの答えがほかと比べてどうだったかを、グループが教えてくれます。`}
+            en={`The policy gives "${color}" a ${pct(right)} chance to start the answer. Sample ${size} answers to the same question, and comparing the group shows how each answer did against the others.`}
+            ja={`方策が、答えを「${color}」で始める確率は${pct(right)}です。同じ質問への答えを${size}個サンプリングすると、それぞれの答えがほかと比べてどうだったかが、グループからわかります。`}
           />
         ) : allSame ? (
           <T
@@ -128,7 +128,7 @@ export function GrpoStage() {
           />
         ) : (
           <T
-            en={`${Math.round(mean * group.length)} of ${group.length} answers were right, so the group mean is ${mean.toFixed(2)}. Right answers get a positive advantage and wrong ones a negative one, with no critic: the group itself is the baseline. Update, and the right color becomes more likely.`}
+            en={`${Math.round(mean * group.length)} of ${group.length} answers were right, so the group mean is ${mean.toFixed(2)}. Right answers get a positive advantage and wrong ones a negative one. No critic is needed, because the group itself is the baseline. Update, and the right color becomes more likely.`}
             ja={`${group.length}個のうち${Math.round(mean * group.length)}個が正しかったので、グループの平均は${mean.toFixed(2)}です。正しい答えには正の、間違った答えには負のアドバンテージがつきます。クリティックは使わず、グループそのものがベースラインです。更新すると、正しい色が起こりやすくなります。`}
           />
         )}

@@ -23,12 +23,12 @@ export const interview: Interview = [
       ja: "報酬は、答え全体に対して1回だけ与えられます。REINFORCEは、どのトークンの手柄にするかをどう決めますか？また、何が問題になりますか？",
     },
     short: {
-      en: "It does not decide: every token of the answer gets the same advantage, so all of them are pushed up or down together. Good tokens in a bad answer get punished too, and only many samples average out which tokens really mattered.",
-      ja: "決めておらず、答えのすべてのトークンに同じアドバンテージがつき、まとめて押し上げられるか押し下げられます。悪い答えの中のよいトークンも罰せられ、どのトークンが本当に効いたのかは、たくさんのサンプルを平均して初めてならされます。",
+      en: "It gives every token of the answer the same advantage, so all of them are pushed up or down together. Good tokens in a bad answer get punished too, and only many samples average out which tokens really mattered.",
+      ja: "答えのすべてのトークンに同じアドバンテージをつけるので、どのトークンも、まとめて押し上げられるか押し下げられます。悪い答えの中のよいトークンも罰せられ、どのトークンが本当に効いたのかは、たくさんのサンプルを平均して初めてわかります。",
     },
     answer: {
       en: "This is the credit assignment problem. With a sequence-level reward, the gradient for every token is the same advantage times that token's own gradient of log-probability. Over many samples, tokens that tend to appear in better answers rise, but each single update is noisy, and the noise grows with the length of the answer.\n\nRemedies trade cost for precision. A learned value function, as in PPO, estimates the expected reward after each prefix, so each token gets its own advantage, at the price of training a second large model. Group methods such as GRPO skip the value model and give every token of an answer the same group-relative advantage, relying on many samples per prompt. Rewards on intermediate steps, from a process reward model, are another option.",
-      ja: "これは信用割り当て問題と呼ばれます。答え全体に1つの報酬がつくとき、各トークンの勾配は、同じアドバンテージに、そのトークン自身の対数確率の勾配を掛けたものです。多くのサンプルを重ねれば、よい答えに出やすいトークンが上がっていきますが、1回ごとの更新はばらつきが大きく、そのばらつきは答えが長いほど大きくなります。\n\n対策は、コストと正確さの取引です。PPOのように価値関数を学習すれば、途中までの答えのそれぞれについて報酬の期待値を推定でき、トークンごとに別のアドバンテージをつけられます。ただし、もう1つ大きなモデルを学習する必要があります。GRPOのようなグループを使う方法は、価値のモデルを使わず、答えのすべてのトークンに同じグループ内の相対的なアドバンテージをつけ、1つのプロンプトへの多くのサンプルに頼ります。途中のステップに報酬をつけるプロセス報酬モデルも、別の選択肢です。",
+      ja: "これは信用割り当て問題と呼ばれます。答え全体に1つの報酬がつくとき、各トークンの勾配は、同じアドバンテージに、そのトークン自身の対数確率の勾配を掛けたものです。多くのサンプルを重ねれば、よい答えに出やすいトークンが上がっていきますが、1回ごとの更新はばらつきが大きく、そのばらつきは答えが長いほど大きくなります。\n\n対策は、コストと正確さのどちらを取るかの選択になります。PPOのように価値関数を学習すれば、途中までの答えのそれぞれについて報酬の期待値を推定でき、トークンごとに別のアドバンテージをつけられます。ただし、もう1つ大きなモデルを学習する必要があります。GRPOのようなグループを使う方法は、価値関数のモデルを使わず、答えのすべてのトークンに同じグループ内の相対的なアドバンテージをつけ、1つのプロンプトへの多くのサンプルに頼ります。途中のステップに報酬をつけるプロセス報酬モデルも、別の選択肢です。",
     },
   },
   {
@@ -39,11 +39,11 @@ export const interview: Interview = [
     },
     short: {
       en: "It keeps the policy near the SFT model, where the reward is still a fair judge and the text stays fluent. Too small a β lets the policy exploit the reward with odd, repetitive, or overlong text, and too large a β keeps it from learning much at all.",
-      ja: "方策を、報酬がまだ公平な審判で、文章も自然なままのSFTモデルの近くにとどめます。βが小さすぎると、方策は奇妙な文章や繰り返し、長すぎる文章で報酬の穴を突き、大きすぎると、ほとんど何も学べません。",
+      ja: "方策をSFTモデルの近く、つまり報酬がまだ公平な審判で、文章も自然なままの範囲にとどめます。βが小さすぎると、方策は奇妙な文章や繰り返し、長すぎる文章で報酬の穴を突き、大きすぎると、ほとんど何も学べません。",
     },
     answer: {
-      en: "A learned reward is only accurate on text like the text it was trained on. Without a leash, the policy finds regions where the reward is wrong: repeated phrases, flattery, or length that the reward happens to like. Ziegler and others (2019) named three roles for the term: an entropy bonus, keeping the policy where the reward is valid, and keeping the text coherent.\n\nIn practice you watch the KL during training. If it climbs steadily while the reward rises, check samples by hand for hacking. If it stays near zero and the reward barely moves, β is too high. Ziegler and others also used an adaptive β that targets a chosen KL. Some recent recipes for reasoning with verifiable rewards, such as DAPO (2025), drop the KL term altogether, because there the policy is meant to move far from where it started.",
-      ja: "学習した報酬が正確なのは、学習に使った文章に似た文章の上だけです。綱がなければ、方策は報酬が間違う場所を見つけます。同じ言い回しの繰り返しや、お世辞、たまたま報酬が好む長さなどです。Zieglerら（2019年）は、この項の役割を3つ挙げています。エントロピーのボーナスであること、報酬が当てになる範囲に方策をとどめること、文章のまとまりを保つことです。\n\n実際には、学習中にKLを見守ります。報酬が上がりながらKLが上がり続けるなら、サンプルを自分の目で確かめて、報酬の穴を突いていないか調べます。KLが0近くのままで報酬もほとんど動かないなら、βが大きすぎます。Zieglerらは、目標のKLに合わせてβを自動で変える方法も使いました。検証できる報酬で推論を学習する最近のレシピの中には、DAPO（2025年）のように、KLの項をまったく使わないものもあります。そこでは、方策が出発点から大きく離れることがむしろ期待されているからです。",
+      en: "A learned reward is only accurate on text like the text it was trained on. Without the penalty, the policy finds regions where the reward is wrong: repeated phrases, flattery, or length that the reward happens to like. Ziegler and others (2019) named three roles for the term: an entropy bonus, keeping the policy where the reward is valid, and keeping the text coherent.\n\nIn practice you watch the KL during training. If it climbs steadily while the reward rises, check samples by hand for hacking. If it stays near zero and the reward barely moves, β is too high. Ziegler and others also used an adaptive β that targets a chosen KL. Some recent recipes for reasoning with verifiable rewards, such as DAPO (2025), drop the KL term altogether, because there the policy is meant to move far from where it started.",
+      ja: "学習した報酬が正確なのは、学習に使った文章に似た文章の上だけです。このペナルティがなければ、方策は報酬が間違う場所を見つけます。同じ言い回しの繰り返しや、お世辞、たまたま報酬が好む長さなどです。Zieglerら（2019年）は、この項の役割を3つ挙げています。エントロピーのボーナスであること、報酬が当てになる範囲に方策をとどめること、文章のまとまりを保つことです。\n\n実際には、学習中にKLを見守ります。報酬が上がりながらKLが上がり続けるなら、サンプルを自分の目で確かめて、報酬の穴を突いていないか調べます。KLが0近くのままで報酬もほとんど動かないなら、βが大きすぎます。Zieglerらは、目標のKLに合わせてβを自動で変える方法も使いました。検証できる報酬で推論を学習する最近のレシピの中には、DAPO（2025年）のように、KLの項をまったく使わないものもあります。そこでは、方策が出発点から大きく離れることがむしろ期待されているからです。",
     },
   },
 ];

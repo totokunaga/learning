@@ -19,7 +19,7 @@ export default function RewardModelsLesson() {
             <>
               RL needs a reward for every sampled answer, and no team of people can read millions of them. So we train a{" "}
               <Term id="rewardModel">reward model</Term> on a smaller set of human judgments and let it score the rest. But what should people give it? Asked
-              for a number from 1 to 10, people are not consistent: Ziegler and others (2019) found it hard for labelers to make fine distinctions that way.
+              for a number from 1 to 10, people are not consistent. Ziegler and others (2019) found that labelers had trouble making fine distinctions that way.
               Asked which of two answers is better, they do much better. That label is a <Term id="pairwiseComparison">pairwise comparison</Term>.
             </>
           }
@@ -27,7 +27,7 @@ export default function RewardModelsLesson() {
             <>
               強化学習では、サンプリングしたすべての答えに報酬が必要ですが、何百万もの答えを人が読むことはできません。そこで、より少ない人の判断で
               <Term id="rewardModel">報酬モデル</Term>
-              を学習させ、残りの採点をまかせます。では、人は何を与えればよいのでしょうか？1から10の数で点数をつけてもらうと、人の判断は一貫しません。Zieglerら（2019年）も、評価者がこの方法で細かな違いをつけるのは難しいと報告しています。2つの答えのどちらがよいかを尋ねると、ずっとうまくいきます。このラベルを
+              を学習させ、残りの採点をまかせます。では、人は何を与えればよいのでしょうか？1から10の数で点数をつけてもらうと、人の判断は一貫しません。Zieglerら（2019年）も、評価者がこの方法で細かな違いをつけるのは難しいと報告しています。一方、2つの答えのどちらがよいかを尋ねると、ずっとうまくいきます。このラベルを
               <Term id="pairwiseComparison">一対比較</Term>
               と呼びます。
             </>
@@ -36,7 +36,7 @@ export default function RewardModelsLesson() {
       </p>
       <p>
         <T
-          en="In 2017, Paul Christiano and colleagues trained agents in simulated robotics and Atari games this way. People compared pairs of short video clips of the agent, and they gave feedback on less than 1% of its interactions. InstructGPT (2022) asked labelers to rank 4 to 9 answers to each prompt, and every ranking gave all of its pairs."
+          en="In 2017, Paul Christiano and colleagues trained agents in simulated robotics and Atari games this way. People compared pairs of short video clips of the agent, and they gave feedback on less than 1% of its interactions. InstructGPT (2022) asked labelers to rank 4 to 9 answers to each prompt, and each ranking was split into all of its pairs."
           ja="2017年に、Paul Christianoらは、この方法でシミュレーションのロボットやAtariのゲームのエージェントを学習させました。人はエージェントの短い動画を2本ずつ比べ、フィードバックを与えたのはエージェントの行動の1%未満でした。InstructGPT（2022年）では、評価者が1つのプロンプトへの4から9個の答えに順位をつけ、1つの順位づけからすべての組の比較を取り出しました。"
         />
       </p>
@@ -61,7 +61,7 @@ export default function RewardModelsLesson() {
               比較を点数に変えるにはどうすればよいでしょうか？1952年に、Ralph BradleyとMilton
               Terryは、それぞれの項目に隠れた点数があり、ある項目が別の項目に勝つ確率は、その差だけで決まると考えました。これが
               <Term id="bradleyTerry">Bradley–Terryモデル</Term>
-              で、1929年にはErnst Zermeloが、同じ考え方をチェスの大会に使っていました。勝つ確率を
+              で、1929年にはすでにErnst Zermeloが、同じ考え方をチェスの大会に使っていました。勝つ確率を
               <Term id="sigmoid">シグモイド</Term>
               で表すと、報酬モデル
               <Tex tex="r_\phi" />
@@ -86,7 +86,7 @@ export default function RewardModelsLesson() {
       />
       <p>
         <T
-          en="Below, you are the labeler. The scorer is a real Bradley–Terry model, refit after every label. To keep it small, it does not read the text: it sees three features of each answer, picked by hand. A real reward model reads the text and finds its own features."
+          en="Below, you are the labeler. The scorer is a real Bradley–Terry model, refit after every label. To keep it small, it does not read the text. It sees three features of each answer, picked by hand. A real reward model reads the text and finds its own features."
           ja="下では、あなたが評価者です。スコアラーは本物のBradley–Terryモデルで、ラベルが1つ増えるたびに学習し直します。小さく保つために、スコアラーは文章を読まず、手で選んだ各答えの3つの特徴だけを見ます。本物の報酬モデルは文章を読み、特徴を自分で見つけます。"
         />
       </p>
@@ -117,8 +117,8 @@ export default function RewardModelsLesson() {
             <>
               ラベルには
               <Term id="labelNoise">ラベルノイズ</Term>
-              が含まれます。急ぎやうっかり、そして本当の好みの違いです。InstructGPTの評価者どうしが一致したのは、比較の約73%でした。報酬モデルは、まねている人より信頼できるものにはなれず、人の判断と一緒に、その癖も学びます。2023年にPrasann
-              Singhalらは、自分たちの実験でRLHFによる報酬の伸びの多くが答えを長くしたことから来ていると示し、その偏りは、報酬モデルが選好データの中の長さを拾ったせいだとつきとめました。
+              が含まれます。その原因は、急ぎやうっかり、そして本当の好みの違いです。InstructGPTの評価者どうしが一致したのは、比較の約73%でした。報酬モデルは、まねる相手の人より信頼できるものにはなれません。また、人の判断と一緒に、その癖も学んでしまいます。2023年にPrasann
+              Singhalらは、自分たちの実験では、RLHFによる報酬の伸びの多くが、答えが長くなったことから来ていると示しました。そして、その偏りの原因は、報酬モデルが選好データの中の長さを拾ったことにあるとつきとめました。
             </>
           }
         />
@@ -141,9 +141,9 @@ export default function RewardModelsLesson() {
           }
           ja={
             <>
-              報酬モデルが正しいのは、学習に使った答えに似た答えの上だけです。強化学習は点数の高いものを懸命に探すので、その欠陥を見つけてしまいます。これが
+              報酬モデルが正しいのは、学習に使った答えに似た答えに対してだけです。強化学習は点数の高いものを懸命に探すので、その欠陥を見つけてしまいます。これが
               <Term id="rewardHacking">報酬ハッキング</Term>
-              です。経済学者のチャールズ・グッドハートは、1975年に目標について同じことに気づき、のちにマリリン・ストラザーンがそれを
+              です。経済学者のチャールズ・グッドハートは、1975年に数値目標について同じことに気づき、のちにマリリン・ストラザーンがそれを
               <Term id="goodhartsLaw">グッドハートの法則</Term>
               として、「ある指標が目標になると、それはよい指標ではなくなる」と言い表しました。2022年に、Leo Gao、John Schulman、Jacob
               Hiltonはこれを測りました。大きな報酬モデルに人の役をさせ、そのラベルで小さな報酬モデルを学習させたのです。方策が小さいほうを最適化していくと、大きいほうの点数は、はじめは上がり、やがて下がりました。彼らはこれを
@@ -155,15 +155,15 @@ export default function RewardModelsLesson() {
       </p>
       <p>
         <T
-          en="Below is a made-up version with two traits per answer, how helpful and how long. The true quality likes help and a normal length. The reward model, like one trained on labels that favored long answers, gives length as much credit as help. A real REINFORCE run pushes the policy against the reward model, with the KL penalty from the previous page."
-          ja="下は、答えに「どれだけ役に立つか」と「どれだけ長いか」の2つの性質だけがある、作りものの例です。本当の質は、役に立つことと、ふつうの長さを好みます。報酬モデルは、長い答えをひいきしたラベルで学習したもののように、長さを役立ち度と同じだけ評価します。本物のREINFORCEで、方策をこの報酬モデルに向けて押していきます。前のページのKLペナルティもつけられます。"
+          en="Below is a made-up version with two traits per answer, how helpful and how long. The true quality is highest for helpful answers of normal length. The reward model, like one trained on labels that favored long answers, gives length as much credit as help. A real REINFORCE run pushes the policy against the reward model, with the KL penalty from the previous page."
+          ja="下は、答えに「どれだけ役に立つか」と「どれだけ長いか」の2つの性質だけがある、作りものの例です。本当の質がいちばん高いのは、役に立ち、長さがふつうの答えです。報酬モデルは、長い答えをひいきしたラベルで学習したもののように、長さを役立ち度と同じだけ評価します。本物のREINFORCEで、方策をこの報酬モデルに向けて押していきます。前のページのKLペナルティもつけられます。"
         />
       </p>
       <Stage
         title={{ en: "Push a policy against a flawed reward", ja: "欠陥のある報酬に向けて方策を押す" }}
         hint={{
           en: "With β = 0, drag the steps to the end. Where does the true quality peak, and what happens to the length after that? Then try β = 0.5 and β = 2. Which one ends closest to the best true quality?",
-          ja: "β = 0で、ステップを最後まで進めましょう。本当の質の最高点はどこで、そのあと長さはどうなりますか？次に、β = 0.5とβ = 2を試します。最後に本当の質の最高点にいちばん近いのは、どちらでしょうか？",
+          ja: "β = 0で、ステップを最後まで進めましょう。本当の質の最高点はどこで、そのあと長さはどうなりますか？次に、β = 0.5とβ = 2を試します。学習の終わりに、本当の質が最高点にいちばん近いのはどれでしょうか？",
         }}
       >
         <OveroptimizeStage />
@@ -172,7 +172,7 @@ export default function RewardModelsLesson() {
         <p>
           <T
             en="In 2016, OpenAI trained an agent on the boat-racing game CoastRunners, whose score comes from hitting targets along the course. The agent found a lagoon where three targets kept coming back, and circled there again and again. It caught fire, crashed into other boats, and went the wrong way without finishing the course, yet it scored about 20% more on average than human players."
-            ja="2016年に、OpenAIはボートレースのゲームCoastRunnersでエージェントを学習させました。このゲームの点数は、コース上の的に当たると増えます。エージェントは、3つの的が何度も現れる入り江を見つけ、そこを何度も回りました。火を噴き、他のボートにぶつかり、逆走して、コースを走り終えないまま、平均で人のプレーヤーより約20%高い点数を取りました。"
+            ja="2016年に、OpenAIはボートレースのゲームCoastRunnersでエージェントを学習させました。このゲームの点数は、コース上の的に当たると増えます。エージェントは、3つの的が何度も現れる入り江を見つけ、そこを何度も回りました。その間、ボートは火に包まれ、ほかのボートにぶつかり、逆走して、コースを走り終えることもありませんでした。それでも点数は、平均で人のプレーヤーより約20%高くなりました。"
           />
         </p>
       </Callout>

@@ -11,7 +11,7 @@ export default function RlLesson() {
   return (
     <MotionConfig reducedMotion="user">
       <h2>
-        <T en="A language model is a policy" ja="言語モデルは方策である" />
+        <T en="A language model is a policy" ja="言語モデルを方策として見る" />
       </h2>
       <p>
         <T
@@ -27,7 +27,7 @@ export default function RlLesson() {
           }
           ja={
             <>
-              <a href="#ml/rl-basics">強化学習のページ</a>
+              <a href="#ml/rl-basics">強化学習の基礎のページ</a>
               では、
               <Term id="agent">エージェント</Term>
               が、ある
@@ -38,7 +38,7 @@ export default function RlLesson() {
               <Term id="reward">報酬</Term>
               を受け取り、
               <Term id="return">収益</Term>
-              を大きくしようとしました。チャットモデルも、同じ形に当てはまります。状態はプロンプトとそれまでに書いたトークン、行動は次のトークン、方策は次のトークンについてのモデルの分布です。答えは行動の長い列で、報酬は、書き終えた答え全体に対して1回だけ与えられることがよくあります。報酬をつけるのは、人のこともあれば、
+              を大きくしようとしました。チャットモデルも、同じ枠組みに当てはめられます。状態はプロンプトとそれまでに書いたトークン、行動は次のトークン、方策は次のトークンについてのモデルの分布です。1つの答えは一連の行動で、報酬は、書き終えた答え全体に対して1回だけ与えられることがよくあります。報酬をつけるのは、人のこともあれば、
               <a href="#align/reward-models">答えを採点するように学習したモデル</a>
               や、
               <a href="#align/rlvr">答えを確かめるプログラム</a>
@@ -52,7 +52,7 @@ export default function RlLesson() {
           en={
             <>
               <Term id="qLearning">Q-learning</Term> kept a table with a value for each state and action. Here there are thousands of possible tokens at every step, and the same state
-              almost never comes twice, so no table could hold it. Instead, we change the policy directly. By the{" "}
+              almost never comes twice, so no table could hold the values. Instead, we change the policy directly. By the{" "}
               <Term id="chainRuleOfProbability">chain rule of probability</Term>, the chance of a whole answer is the product of its tokens' chances. Its{" "}
               <Term id="logProbability">log-probability</Term> is then the sum of theirs, which is easy to differentiate.
             </>
@@ -60,9 +60,9 @@ export default function RlLesson() {
           ja={
             <>
               <Term id="qLearning">Q学習</Term>
-              では、状態と行動の組ごとに値を書いた表を使いました。しかしここでは、各ステップで何千ものトークンを選べ、同じ状態が2度現れることはほとんどないので、表には収まりません。そこで、方策そのものを直接変えます。
+              では、状態と行動の組ごとに値を書いた表を保持していました。しかしここでは、各ステップで何千ものトークンを選べ、同じ状態が2度現れることはほとんどないので、表には収まりません。そこで、方策そのものを直接変えます。
               <Term id="chainRuleOfProbability">確率の連鎖律</Term>
-              により、答え全体の確率は、各トークンの確率の積です。すると、その
+              により、答え全体の確率は、各トークンの確率の積になります。すると、その
               <Term id="logProbability">対数確率</Term>
               は各トークンの対数確率の和になり、微分しやすくなります。
             </>
@@ -87,7 +87,7 @@ export default function RlLesson() {
           ja={
             <>
               <Term id="policyGradient">方策勾配</Term>
-              の方法は、報酬の期待値を直接登っていきます。いちばん単純なのは、1992年にRonald Williamsが発表した
+              法は、報酬の期待値を直接登っていきます。いちばん単純なのは、1992年にRonald Williamsが発表した
               <Term id="reinforce">REINFORCE</Term>
               です。答えを1つサンプリングして採点し、すべてのパラメータを、その答えの対数確率の勾配に報酬を掛けた向きに動かします。よい答えは起こりやすくなり、悪い答えは起こりにくくなります。1回のステップは1つのサンプルしか使いませんが、多くのサンプルで平均すると、本当の勾配の向きになります。
             </>
@@ -110,7 +110,7 @@ export default function RlLesson() {
       <p>
         <T
           en="Below is the four-armed bandit again, with made-up average rewards. This time the agent keeps no table of values. It keeps four preferences, turns them into a policy with a softmax, and learns them with REINFORCE. Each line averages 40 runs."
-          ja="下は、もう一度4本の腕を持つバンディットです。平均の報酬は作りものです。今回のエージェントは値の表を持ちません。4つの好みの度合いを持ち、それをソフトマックスで方策に変え、REINFORCEで学習します。それぞれの線は、40回の試行の平均です。"
+          ja="下にあるのは、前にも出てきた4本のアームの多腕バンディットです。平均の報酬は架空の値です。今回のエージェントは値の表を保持しません。代わりに4つの「好みの度合い」を保持し、それをソフトマックスで方策に変えて、REINFORCEで学習します。それぞれの線は、40回の試行の平均です。"
         />
       </p>
       <Stage
@@ -130,29 +130,29 @@ export default function RlLesson() {
         <T
           en={
             <>
-              One sample is a noisy guess of the gradient: its <Term id="variance">variance</Term> is high. When every reward is positive, every sampled answer
+              One sample gives a noisy guess of the gradient. In other words, its <Term id="variance">variance</Term> is high. When every reward is positive, every sampled answer
               is pushed up, and only the size of the push tells good from bad. Subtracting a <Term id="baseline">baseline</Term> <Tex tex="b" />, such as the
-              average reward so far, fixes this. <Tex tex="R - b" /> is the <Term id="advantage">advantage</Term>: positive when the answer did better than
-              expected, negative when it did worse. Williams showed that a baseline that does not depend on the sampled answer leaves the average step
+              average reward so far, fixes this. <Tex tex="R - b" /> is the <Term id="advantage">advantage</Term>. It is positive when the answer did better
+              than expected, and negative when it did worse. Williams showed that a baseline that does not depend on the sampled answer leaves the average step
               unchanged. Later methods differ mostly in how they pick it. PPO learns a <Term id="valueFunction">value function</Term> for it, and GRPO uses the
               average reward of several answers to the same prompt, as on the <a href="#align/preference">page about preference tuning</a>.
             </>
           }
           ja={
             <>
-              1つのサンプルからの勾配の推定は、ばらつきが大きく、
+              1つのサンプルから推定した勾配はばらつきが大きく、つまり
               <Term id="variance">分散</Term>
-              が大きいのです。報酬がすべて正なら、サンプリングしたどの答えも押し上げられ、よし悪しは押し上げる量の違いでしか表れません。そこで、それまでの報酬の平均などの
+              が大きくなります。報酬がすべて正なら、サンプリングしたどの答えも押し上げられ、よし悪しは押し上げる量の違いでしか表れません。そこで、それまでの報酬の平均などの
               <Term id="baseline">ベースライン</Term>
               <Tex tex="b" />
               を引きます。
               <Tex tex="R - b" />
               を
               <Term id="advantage">アドバンテージ</Term>
-              と呼びます。答えが期待よりよければ正、悪ければ負になります。Williamsは、サンプリングした答えによらないベースラインなら、ステップの平均は変わらないことを示しました。この後に出てくる方法の違いは、おもにこのベースラインの選び方です。PPOは
+              と呼びます。答えが期待よりよければ正、悪ければ負になります。Williamsは、サンプリングした答えによらないベースラインなら、ステップの平均は変わらないことを示しました。このあとに出てくる方法は、おもにこのベースラインの選び方が違います。PPOは
               <Term id="valueFunction">価値関数</Term>
               を学習してベースラインにし、GRPOは同じプロンプトへのいくつかの答えの平均の報酬を使います。くわしくは
-              <a href="#align/preference">選好による調整のページ</a>
+              <a href="#align/preference">選好最適化のページ</a>
               で学びます。
             </>
           }
@@ -163,7 +163,7 @@ export default function RlLesson() {
           <T
             en={
               <>
-                Why a baseline adds no bias: the probabilities of all answers always sum to 1, so their gradients sum to 0. On average, the extra term{" "}
+                Here is why a baseline adds no bias. The probabilities of all answers always sum to 1, so their gradients sum to 0. On average, the extra term{" "}
                 <Tex tex="b \, \nabla_\theta \log \pi_\theta(y)" /> equals <Tex tex="b \sum_y \nabla_\theta \pi_\theta(y) = b \, \nabla_\theta 1 = 0" />. It
                 removes noise and nothing else.
               </>
@@ -174,7 +174,7 @@ export default function RlLesson() {
                 <Tex tex="b \, \nabla_\theta \log \pi_\theta(y)" />
                 は
                 <Tex tex="b \sum_y \nabla_\theta \pi_\theta(y) = b \, \nabla_\theta 1 = 0" />
-                になります。取り除くのはばらつきだけです。
+                になります。つまり、ベースラインが取り除くのはばらつきだけです。
               </>
             }
           />
@@ -197,11 +197,11 @@ export default function RlLesson() {
           }
           ja={
             <>
-              報酬は、私たちが望むことの代わりにすぎません。報酬だけを追う方策は、点数は高いのに読みにくい文章へ流れていくことがあります。そこで、言語モデルの強化学習では、報酬から
+              報酬は、私たちが望むことの代わりにすぎません。そのため、報酬だけを追う方策は、点数は高いのに読みにくい文章へ流れていくことがあります。そこで、言語モデルの強化学習では、報酬から
               <Term id="klPenalty">KLペナルティ</Term>
-              を引きます。これは、方策を、SFTのモデルを固定した写しである
+              を引きます。KLペナルティは、方策を
               <Term id="referenceModel">参照モデル</Term>
-              と比べるものです。方策の答えで平均すると、このペナルティは、2つのモデルの間の
+              と比べます。参照モデルとは、SFTのモデルを固定したコピーです。方策の答えで平均すると、このペナルティは、2つのモデルの間の
               <Term id="klDivergence">KLダイバージェンス</Term>
               のβ倍になります。Zieglerら（2019年）は、その理由を3つ挙げています。ランダムさへのボーナスの役割をすること、報酬が当てになる範囲に方策をとどめること、そして文章のまとまりを保つことです。InstructGPT（2022年）も同じ報酬を使いました。
             </>
@@ -222,8 +222,8 @@ export default function RlLesson() {
       />
       <p>
         <T
-          en="Below, the tiny chat model after only a little SFT is both the reference and the starting policy. It is still unsure of some colors, so its samples differ. You give the reward. To keep the toy steady, each update moves the weights by the same small distance, and it uses one sample, where real training averages many."
-          ja="下では、少しだけSFTをした小さなチャットモデルが、参照モデルであり、方策の出発点でもあります。まだいくつかの色に自信がないので、サンプルは毎回変わります。報酬をつけるのはあなたです。この模型では、動きを安定させるために、更新のたびに重みを同じ小さな距離だけ動かし、1つのサンプルだけを使います。本物の学習では、多くのサンプルを平均します。"
+          en="Below, the tiny chat model after only a little SFT is both the reference and the starting policy. It is still unsure of some colors, so its samples vary. You give the reward. To keep the toy steady, each update moves the weights by the same small distance, and it uses one sample, where real training averages many."
+          ja="下では、少しだけSFTをした小さなチャットモデルが、参照モデルであり、方策の出発点でもあります。まだいくつかの色に自信がないので、サンプルは毎回変わります。報酬をつけるのはあなたです。この例では、動きを安定させるために、更新のたびに重みを同じ小さな距離だけ動かし、1つのサンプルだけを使います。本物の学習では、多くのサンプルを平均します。"
         />
       </p>
       <Stage

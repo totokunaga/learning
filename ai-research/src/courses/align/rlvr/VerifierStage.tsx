@@ -37,8 +37,8 @@ const READOUTS: Readonly<Record<VerifierId, Bi>> = {
     ja: "完全一致は、間違った返事に報酬を与えることはありませんが、5つの正しい返事のうち1つにしか報酬を与えません。この検証器で学習する方策は、0.75のように別の書き方をした正しい答えでも0点で、途中の式を書くと報酬をまったくもらえません。",
   },
   contains: {
-    en: "Two wrong replies earn 1 because they list 3/4 among other guesses. A policy trained on this check would learn to hedge: write several answers, and one of them is sure to match. It also misses every right reply that writes 0.75 or \\frac{3}{4}.",
-    ja: "2つの間違った返事が報酬1を得ています。ほかの推測と並べて3/4を書いているからです。この検証器で学習する方策は、ごまかすことを覚えるでしょう。答えをいくつも書けば、どれかは必ず合うからです。また、0.75や\\frac{3}{4}と書いた正しい返事は、すべて見逃します。",
+    en: "Two wrong replies earn 1 because they list 3/4 among other guesses. A policy trained on this check would learn to hedge. It would write several answers, because one of them is sure to match. It also misses every right reply that writes 0.75 or \\frac{3}{4}.",
+    ja: "2つの間違った返事が報酬1を得ています。ほかの推測と並べて3/4を書いているからです。この検証器で学習する方策は、答えを複数並べてごまかすことを覚えるでしょう。いくつも書けば、どれかは必ず合うからです。また、0.75や\\frac{3}{4}と書いた正しい返事は、すべて見逃します。",
   },
   last: {
     en: "The last number accepts a right answer in any form, but it fails the reply that checks its work after answering, and it passes \"Maybe 1/3, maybe 3/4\" because 3/4 happens to come last. A policy can learn that order.",

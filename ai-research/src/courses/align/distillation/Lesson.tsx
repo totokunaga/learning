@@ -26,17 +26,17 @@ export default function DistillationLesson() {
           }
           ja={
             <>
-              いちばん性能のよいモデルは、大きく遅すぎて、どこでも動かせるわけではありません。2006年に、Cristian Buciluă、Rich Caruana、Alexandru
-              Niculescu-Mizilは、その解決策を示しました。たくさんのモデルを組み合わせた大きな仕組みに、追加の大量の例へラベルをつけさせ、そのラベルで小さな
+              いちばん性能のよいモデルは、大きくて遅いことが多く、どこでも動かせるわけではありません。2006年に、Cristian Buciluă、Rich Caruana、Alexandru
+              Niculescu-Mizilは、その解決策を示しました。たくさんのモデルを組み合わせた大きな仕組みに、追加で用意した大量の例へラベルをつけさせ、そのラベルで小さな
               <Term id="neuralNetwork">ニューラルネットワーク</Term>
               を1つ学習させたのです。小さなネットワークは、約1000分の1の大きさと計算時間で、ほぼ同じ性能でした。2015年に、Geoffrey
               Hinton、Oriol Vinyals、Jeff Deanは、この考え方を
               <Term id="knowledgeDistillation">知識蒸留</Term>
-              と名づけました。大きな
+              と名づけました。知識蒸留では、大きな
               <Term id="teacherModel">教師モデル</Term>
               が、入力を集めた
               <Term id="transferSet">転移セット</Term>
-              の上で、小さな
+              を使って、小さな
               <Term id="studentModel">生徒モデル</Term>
               を学習させます。
             </>
@@ -47,19 +47,19 @@ export default function DistillationLesson() {
         <T
           en={
             <>
-              What should the student copy? A <Term id="hardLabel">hard label</Term> names one right class. The teacher knows more: its{" "}
+              What should the student copy? A <Term id="hardLabel">hard label</Term> names one right class. The teacher knows more, because its{" "}
               <Term id="softmax">softmax</Term> gives every class a probability. Hinton's example is a photo of a BMW. A good model may give it only a tiny
-              chance of being a garbage truck, but that is still many times more than its chance of being a carrot. Those ratios show how the teacher sees the
-              world. Used as the targets for the student, the teacher's probabilities are called <Term id="softTargets">soft targets</Term>.
+              chance of being a garbage truck, but that is still many times more than its chance of being a carrot. Those ratios show which classes the teacher
+              finds alike. Used as the targets for the student, the teacher's probabilities are called <Term id="softTargets">soft targets</Term>.
             </>
           }
           ja={
             <>
               生徒は何をまねればよいのでしょうか？
               <Term id="hardLabel">ハードラベル</Term>
-              は、正しいクラスを1つ挙げるだけです。教師はもっと多くを知っています。教師の
+              は、正しいクラスを1つ挙げるだけです。しかし、教師はもっと多くのことを知っています。教師の
               <Term id="softmax">ソフトマックス</Term>
-              は、すべてのクラスに確率をつけます。Hintonの例は、BMWの写真です。よいモデルは、それがごみ収集車である確率をごくわずかしかつけませんが、それでもニンジンである確率よりは何倍も大きいのです。この比には、教師が世界をどう見ているかが表れています。教師のこうした確率を生徒の目標として使うとき、それを
+              は、すべてのクラスに確率をつけます。Hintonの例は、BMWの写真です。よいモデルは、それがごみ収集車である確率をごくわずかしかつけませんが、それでもニンジンである確率よりは何倍も大きいのです。この比には、教師がどのクラスどうしを似ていると見ているかが表れています。教師のこうした確率を生徒の目標として使うとき、それを
               <Term id="softTargets">ソフトターゲット</Term>
               と呼びます。
             </>
@@ -76,8 +76,8 @@ export default function DistillationLesson() {
           en={
             <>
               A well-trained teacher is very sure, so its small probabilities are close to zero and barely move the student's loss. The fix is to divide every{" "}
-              <Term id="logit">logit</Term> by a <Term id="softmaxTemperature">softmax temperature</Term> <Tex tex="T" /> before the softmax. The same knob
-              makes sampled text more or less random, as on the page about <a href="#pretrain/decoding">decoding</a>.
+              <Term id="logit">logit</Term> by a <Term id="softmaxTemperature">softmax temperature</Term> <Tex tex="T" /> before the softmax. The same
+              temperature makes sampled text more or less random, as on the page about <a href="#pretrain/decoding">decoding</a>.
             </>
           }
           ja={
@@ -88,7 +88,7 @@ export default function DistillationLesson() {
               <Term id="softmaxTemperature">ソフトマックスの温度</Term>
               <Tex tex="T" />
               で割ります。これは、<a href="#pretrain/decoding">デコードのページ</a>
-              で、生成する文章のランダムさを変えたのと同じつまみです。
+              で、生成する文章のランダムさを変えるのに使ったものと同じです。
             </>
           }
         />
@@ -141,7 +141,7 @@ export default function DistillationLesson() {
               <Term id="klDivergence">KLダイバージェンス</Term>
               です。
               <Term id="crossEntropy">交差エントロピー</Term>
-              を使っても同じで、両者の違いは、生徒には変えられない一定の数だけです。さらに2つ目の項として、本当のラベルに対するふつうの損失を
+              を使うこともできます。両者の違いは、生徒には変えられない一定の数だけだからです。さらに2つ目の項として、本当のラベルに対するふつうの損失を
               <Tex tex="T = 1" />
               で足すこともよくあります。
             </>
@@ -162,7 +162,7 @@ export default function DistillationLesson() {
       />
       <p>
         <T
-          en="Below is a real teacher and student, both small neural networks trained in your browser on made-up points of five classes, A to E, whose clouds overlap. The teacher learned from 800 labeled points. The student is eight times smaller and learns from only a few points, with T = 2 and λ = 0."
+          en="Below are a real teacher and student, both small neural networks trained in your browser on made-up points of five classes, A to E, whose clouds overlap. The teacher learned from 800 labeled points. The student is eight times smaller and learns from only a few points, with T = 2 and λ = 0."
           ja="下にあるのは、本物の教師と生徒です。どちらも小さなニューラルネットワークで、AからEまで5つのクラスの、作りものの点を使ってブラウザの中で学習します。クラスごとの点の雲は重なっています。教師はラベルのついた800個の点で学習しました。生徒は教師の8分の1の大きさで、ほんの少しの点だけから、T = 2、λ = 0で学びます。"
         />
       </p>
@@ -179,7 +179,7 @@ export default function DistillationLesson() {
         <p>
           <T
             en="Hinton and others ran the same test on handwritten digits. They trained a student on a transfer set with no 3s at all. With soft targets from the teacher, it still recognized 98.6% of the 3s in the test set, after one fix. Having never seen a 3, it had learned far too low a bias for that class, so they raised it by 3.5."
-            ja="Hintonらは、手書きの数字で同じ実験をしました。3を1つも含まない転移セットで、生徒を学習させたのです。教師のソフトターゲットで学んだ生徒は、テストの3の98.6%を正しく認識しました。ただし、修正を1つ加えています。3を一度も見ていない生徒は、そのクラスのバイアスを低く学びすぎていたので、3.5だけ上げたのです。"
+            ja="Hintonらは、手書きの数字で同じ実験をしました。3を1つも含まない転移セットで、生徒を学習させたのです。それでも、教師のソフトターゲットで学んだ生徒は、テストデータの3の98.6%を正しく認識しました。ただし、修正を1つ加えています。3を一度も見ていない生徒は、そのクラスのバイアスを低く学びすぎていたので、3.5だけ上げたのです。"
           />
         </p>
       </Callout>
@@ -191,7 +191,7 @@ export default function DistillationLesson() {
         <T
           en={
             <>
-              A language model's teacher gives a soft target at every position: a probability for each next token. When the teacher's probabilities are at
+              A language model's teacher gives a soft target at every position, which is a probability for each possible next token. When the teacher's probabilities are at
               hand, the student can match them directly. Google's Gemma 2 models of 2B and 9B parameters (2024) were trained this way, from a larger model,
               instead of on the next token of the text alone. Often only the teacher's text is available, for example through an API. Then the teacher writes
               answers, and the student gets <Term id="supervisedFineTuning">supervised fine-tuning (SFT)</Term> on them. This is{" "}
@@ -215,7 +215,7 @@ export default function DistillationLesson() {
           en={
             <>
               Stanford's Alpaca (2023) tuned LLaMA 7B on 52,000 answers written by OpenAI's text-davinci-003, for less than $600 in all. Its authors noted that
-              OpenAI's terms forbid using the outputs to build competing models, so distillation is also a legal question. In 2025, DeepSeek wrote 800,000
+              OpenAI's terms forbid using the outputs to build competing models, so distillation is also a legal question. In 2025, DeepSeek generated 800,000
               samples with its reasoning model DeepSeek-R1 and used only SFT on them to tune smaller Qwen and Llama models. Their 32B student scored 72.6% on the
               AIME 2024 math exam, while the same base model trained with large-scale reinforcement learning scored 47.0%. The <a href="#align/rlvr">last page</a>{" "}
               of this phase returns to that comparison. A student can also be a smaller copy for speed: DistilBERT (2019) was 40% smaller and 60% faster than
@@ -224,12 +224,12 @@ export default function DistillationLesson() {
           }
           ja={
             <>
-              スタンフォード大学のAlpaca（2023年）は、OpenAIのtext-davinci-003が書いた52,000件の答えでLLaMA 7Bを調整し、費用は全部で600ドル未満でした。著者たちは、OpenAIの規約が、その出力を競合するモデルの開発に使うことを禁じていると注意しています。つまり、蒸留は法律の問題でもあります。2025年には、DeepSeekが推論モデルDeepSeek-R1で800,000件のサンプルを書かせ、それを使ったSFTだけで、より小さなQwenとLlamaのモデルを調整しました。32Bの生徒は、AIME
-              2024という数学の試験で72.6%を取りました。同じベースモデルを大規模な強化学習で学習させた場合は47.0%でした。この比較には、この段階の
+              スタンフォード大学のAlpaca（2023年）は、OpenAIのtext-davinci-003が書いた52,000件の答えでLLaMA 7Bをファインチューニングしたモデルで、費用は全部で600ドル未満でした。著者たちは、OpenAIの規約が、その出力を競合するモデルの開発に使うことを禁じている、と注意を促しています。つまり、蒸留は法律の問題でもあります。2025年には、DeepSeekが推論モデルDeepSeek-R1に800,000件のサンプルを生成させ、それを使ったSFTだけで、より小さなQwenとLlamaのモデルをファインチューニングしました。32Bの生徒は、AIME
+              2024という数学の試験で72.6%を取りました。同じベースモデルを大規模な強化学習で学習させた場合は47.0%でした。この比較には、このフェーズの
               <a href="#align/rlvr">最後のページ</a>
-              でもう一度戻ります。生徒は、速さのための小さな写しにもなります。DistilBERT（2019年）は、2018年のTransformerの
+              でもう一度戻ります。生徒モデルは、速く動かすための小さなコピーとして作ることもできます。DistilBERT（2019年）は、2018年のTransformerの
               <Term id="encoder">エンコーダ</Term>
-              であるBERTより40%小さく60%速いまま、言語を理解する力の97%を保持しました。
+              であるBERTより40%小さく、60%速いうえに、言語を理解する力の97%を保持しました。
             </>
           }
         />

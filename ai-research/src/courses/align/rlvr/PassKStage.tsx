@@ -101,7 +101,7 @@ export function PassKStage() {
           { name: { en: "pass@1, start → after RL", ja: "pass@1（出発点 → 強化学習のあと）" }, value: `${pct(at(a, 1))} → ${pct(at(b, 1))}` },
           { name: { en: `pass@k at k = ${k}, start → after RL`, ja: `k = ${k}でのpass@k（出発点 → 強化学習のあと）` }, value: `${pct(at(a, k))} → ${pct(at(b, k))}` },
           { name: { en: `right at least once in ${SAMPLES}`, ja: `${SAMPLES}回で1回以上正解` }, value: `${sa.filter(Boolean).length} → ${sb.filter(Boolean).length} / ${questions.length}` },
-          { name: { en: "RL groups with no signal", ja: "強化学習で信号のなかったグループ" }, value: `${run.flatGroups} / ${groups}` },
+          { name: { en: "RL groups with no signal", ja: "強化学習で学習信号がなかったグループ" }, value: `${run.flatGroups} / ${groups}` },
         ]}
       />
       <div className="controls">
@@ -137,14 +137,14 @@ export function PassKStage() {
       </div>
       <p className="vr-key">
         <T
-          en={`Each row is one question, such as "${base.world.say.question(questions[0]!.subject).join(" ").replace(" ?", "?")}". A filled square is a sample that starts with the right word; an outline is a wrong one. The last column is that question's pass@${k}.`}
+          en={`Each row is one question, such as "${base.world.say.question(questions[0]!.subject).join(" ").replace(" ?", "?")}". A filled square is a sample that starts with the right word. An outline is a wrong one. The last column is that question's pass@${k}.`}
           ja={`1行が1つの質問で、たとえば「${base.world.say.question(questions[0]!.subject).join("")}」です。塗りつぶした四角は正しい語で始まるサンプル、枠だけの四角は間違ったサンプルです。最後の列は、その質問のpass@${k}です。`}
         />
       </p>
       <Readout>
         {k === 1 ? (
           <T
-            en={`pass@1 is the share of single samples that are right: ${pct(at(a, 1))} for the start model and ${pct(at(b, 1))} after RL. Drag k up to see how often at least one of k samples is right.`}
+            en={`pass@1 is the share of single samples that are right. It is ${pct(at(a, 1))} for the start model and ${pct(at(b, 1))} after RL. Drag k up to see how often at least one of k samples is right.`}
             ja={`pass@1は、1回のサンプルが正しい割合です。出発点のモデルは${pct(at(a, 1))}、強化学習のあとは${pct(at(b, 1))}です。kを大きくして、k個のうち少なくとも1つが正しい確率を見てみましょう。`}
           />
         ) : gained.length === 0 ? (

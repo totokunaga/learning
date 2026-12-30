@@ -122,11 +122,11 @@ export function DpoStage() {
         {steps === 0 ? (
           <T
             en={`The policy starts as the reference, so both changes are 0, the margin is 0, and the loss is log 2 ≈ 0.69. The labeled pair says "${pair.color}" beats "${pair.wrong}". Take a step.`}
-            ja={`方策は参照モデルと同じところから始まるので、どちらの変化も0、差も0で、損失はlog 2 ≈ 0.69です。ラベルつきの組は、「${pair.color}」が「${pair.wrong}」に勝つと言っています。1ステップ進めましょう。`}
+            ja={`方策は参照モデルと同じところから始まるので、どちらの変化も0、差も0で、損失はlog 2 ≈ 0.69です。ラベルつきの組では、「${pair.color}」が「${pair.wrong}」に勝ったことになっています。1ステップ進めましょう。`}
           />
         ) : state.dw < 0 ? (
           <T
-            en={`The margin is ${state.margin.toFixed(2)}, but the chosen answer itself became less likely (${state.dw.toFixed(2)}): DPO only asks that it beat the rejected one. Pal and others (2024) showed this can happen with the real loss too.`}
+            en={`The margin is ${state.margin.toFixed(2)}, but the chosen answer itself became less likely (${state.dw.toFixed(2)}). DPO only asks that it beat the rejected one. Pal and others (2024) showed this can happen with the real loss too.`}
             ja={`差は${state.margin.toFixed(2)}ですが、選ばれた答えそのものは起こりにくくなっています（${state.dw.toFixed(2)}）。DPOが求めるのは、選ばれなかった答えに勝つことだけだからです。Palら（2024年）は、本物の損失でもこれが起こりうることを示しました。`}
           />
         ) : (

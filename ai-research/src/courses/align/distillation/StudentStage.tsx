@@ -144,7 +144,7 @@ export function StudentStage() {
       <Readout>
         {kind === "leave" && targets === "hard" ? (
           <T
-            en={`The student never saw a ${c}, and a hard label never mentions ${c}. So it has no reason to answer ${c} anywhere: it gets ${pct(scores.c)} of the ${c} points right, and the ${c} region is gone. Switch to soft targets.`}
+            en={`The student never saw a ${c}, and a hard label never mentions ${c}. So it has no reason to answer ${c} anywhere. It gets ${pct(scores.c)} of the ${c} points right, and the ${c} region is gone. Switch to soft targets.`}
             ja={`生徒は${c}を一度も見ておらず、ハードラベルも${c}にまったく触れません。そのため、どこでも${c}と答える理由がなく、${c}の点の正解は${pct(scores.c)}で、${c}の領域は消えています。ソフトターゲットに切り替えてみましょう。`}
           />
         ) : kind === "leave" ? (
@@ -160,7 +160,7 @@ export function StudentStage() {
         ) : (
           <T
             en={`From the same ${perClass} points per class, soft targets bring the student to ${pct(scores.student)}, close to the teacher's ${pct(scores.teacher)}, with ${ratio} times fewer numbers. Each soft target, here at T = ${TEMP}, also tells how sure the teacher is, which a hard label hides.`}
-            ja={`同じクラスごと${perClass}個の点でも、ソフトターゲットで学ぶと、生徒の正解は${pct(scores.student)}になり、教師の${pct(scores.teacher)}に近づきます。数の個数は教師の${ratio}分の1です。ここではT = ${TEMP}のソフトターゲットが、ハードラベルでは隠れてしまう、教師がどのくらい確かかまで伝えているからです。`}
+            ja={`同じクラスごとに${perClass}個の点でも、ソフトターゲットで学ぶと、生徒の正解は${pct(scores.student)}になり、教師の${pct(scores.teacher)}に近づきます。数の個数は教師の${ratio}分の1です。ここではT = ${TEMP}のソフトターゲットを使っています。ソフトターゲットはそれぞれ、ハードラベルでは隠れてしまう、教師がどのくらい確信しているかも伝えます。`}
           />
         )}
       </Readout>
