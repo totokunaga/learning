@@ -95,8 +95,8 @@ export function HideWords() {
           <T en="The model has read nothing, so every word looks equally likely." ja="モデルはまだ何も読んでいないので、どの単語も同じくらいありそうに見えています。" />
         ) : top.length > 1 && top.some((g) => g.word === answer) ? (
           <T
-            en={`The best guess is a tie at ${hedgedPercent(best.p).en} each, between ${list(top.map((g) => g.word)).en}. The hidden word "${answer}" is one of them, but the sentences read so far give the model no reason to pick it over the others.`}
-            ja={`いちばんの予測は、確率${hedgedPercent(best.p).ja}ずつで並んだ${list(top.map((g) => g.word)).ja}です。隠した単語「${answer}」もその中にありますが、これまでに読んだ文には、ほかの単語よりそれを選ぶ理由がありません。`}
+            en={`The best guess is a tie at ${hedgedPercent(best.p).en} each, between ${list(top.map((g) => g.word)).en}. The hidden word "${answer}" is one of them, but the sentences read so far give the model no reason to pick it over ${top.length === 2 ? "the other" : "the others"}.`}
+            ja={`いちばんの予測は${list(top.map((g) => g.word)).ja}の同点で、確率はどれも${hedgedPercent(best.p).ja}です。隠した単語「${answer}」もその中にありますが、これまでに読んだ文だけでは、ほかの単語ではなくこの単語を選ぶ理由がありません。`}
           />
         ) : best.word === answer ? (
           <T

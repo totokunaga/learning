@@ -129,7 +129,7 @@ export function SentenceBuilder() {
         ) : spread >= 2 ? (
           <T
             en={`The place at the start is outside the window, so the model cannot use it. It spreads its guess over things from ${spread === 3 ? "all three places" : "two places"}.`}
-            ja={`文の最初にある場所がウィンドウから外れたので、モデルはそれを使えません。そのため、${spread === 3 ? "3つの場所すべて" : "2つの場所"}にある物に予測が散らばっています。`}
+            ja={`文の最初にある場所がウィンドウから外れたので、モデルはそれを使えません。そのため、${spread === 3 ? "3つの場所それぞれ" : "2つの場所"}の物に予測が散らばっています。`}
           />
         ) : same && kind === "neural" && placeInWindow(lang, words, window) ? (
           <T

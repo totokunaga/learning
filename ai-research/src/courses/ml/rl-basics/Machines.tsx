@@ -102,7 +102,7 @@ export function Machines() {
           ) : g.last.tied && g.last.tied > 1 ? (
             <T
               en={`Exploiting: ${g.last.tied} machines share the best average so far, so the agent picks machine ${NAMES[g.last.machine]} at random from them.`}
-              ja={`活用：これまでの平均がいちばんよい台が${g.last.tied}台並んでいるので、エージェントはその中からランダムに${NAMES[g.last.machine]}を選んで引いています。`}
+              ja={`活用：これまでの平均がいちばんよい台が${g.last.tied}台あり、どれも同じ値なので、エージェントはその中からランダムに${NAMES[g.last.machine]}を選んで引いています。`}
             />
           ) : (
             <T en={`Exploiting: machine ${NAMES[g.last.machine]} has the best average so far.`} ja={`活用：これまでの平均がいちばんよい${NAMES[g.last.machine]}を引いています。`} />
