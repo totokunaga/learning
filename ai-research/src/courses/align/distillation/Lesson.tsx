@@ -19,7 +19,7 @@ export default function DistillationLesson() {
             <>
               The best models are often too big and slow to run everywhere. In 2006, Cristian Buciluă, Rich Caruana, and Alexandru Niculescu-Mizil showed a way
               out. They let a huge group of models label a large set of extra examples, then trained one small <Term id="neuralNetwork">neural network</Term> on those labels. The small
-              networks were about a thousand times smaller and faster, and nearly as good. In 2015, Geoffrey Hinton, Oriol Vinyals, and Jeff Dean called the idea{" "}
+              network was about a thousand times smaller and faster, and nearly as good. In 2015, Geoffrey Hinton, Oriol Vinyals, and Jeff Dean called the idea{" "}
               <Term id="knowledgeDistillation">knowledge distillation</Term>. A big <Term id="teacherModel">teacher model</Term> trains a small{" "}
               <Term id="studentModel">student model</Term> on a <Term id="transferSet">transfer set</Term> of inputs.
             </>

@@ -280,7 +280,7 @@ export default function RlvrLesson() {
         <T
           en={
             <>
-              Does RL teach a model to reason in new ways, or does it only make the model give, more often, answers it could already give? RL can only
+              Does RL teach a model to reason in new ways, or does it only make answers the model could already give more likely? RL can only
               reinforce what it samples, the problem of <Term id="exploration">exploration</Term> from <a href="#ml/rl-basics">the RL basics page</a>. In
               April 2025, Yang Yue and colleagues compared base models with their RLVR versions on math, code, and visual reasoning. The RL models won at
               small k, but with enough samples the base models solved more problems. They concluded that RLVR's reasoning comes from the base model and is

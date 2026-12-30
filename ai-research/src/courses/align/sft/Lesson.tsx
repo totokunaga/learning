@@ -195,7 +195,7 @@ export default function SftLesson() {
         <p>
           <T
             en="LIMA's authors call their claim the Superficial Alignment Hypothesis. It says that knowledge comes from pre-training and SFT teaches which style to use. It is a hypothesis, not a settled fact. The toy above shows both sides. The format spreads to a thing no chat mentioned, but a mistake spreads too, because the model copies whatever the examples do."
-            ja="LIMAの著者たちは、この主張を「表面的なアラインメント仮説（Superficial Alignment Hypothesis）」と呼んでいます。知識は事前学習から来て、SFTはどの話し方を使うかを教えるだけだ、という考えです。ただし、これは仮説であって、確かめられた事実ではありません。上の小さなモデルでは、その両面が見えます。どの会話にも出てこない物にも形式は広がりますが、間違いも同じように広がります。モデルは、例のとおりに何でもまねるからです。"
+            ja="LIMAの著者たちは、この主張を「表面的なアラインメント仮説（Superficial Alignment Hypothesis）」と呼んでいます。知識は事前学習から来て、SFTが教えるのはどの話し方を使うかだ、という考えです。ただし、これは仮説であって、確かめられた事実ではありません。上の小さなモデルでは、その両面が見えます。どの会話にも出てこない物にも形式は広がりますが、間違いも同じように広がります。モデルは、例のとおりに何でもまねるからです。"
           />
         </p>
       </Callout>

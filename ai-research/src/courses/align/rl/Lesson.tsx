@@ -135,7 +135,7 @@ export default function RlLesson() {
               average reward so far, fixes this. <Tex tex="R - b" /> is the <Term id="advantage">advantage</Term>. It is positive when the answer did better
               than expected, and negative when it did worse. Williams showed that a baseline that does not depend on the sampled answer leaves the average step
               unchanged. Later methods differ mostly in how they pick it. PPO learns a <Term id="valueFunction">value function</Term> for it, and GRPO uses the
-              average reward of several answers to the same prompt, as on the <a href="#align/preference">page about preference tuning</a>.
+              average reward of several answers to the same prompt, as on the <a href="#align/preference">page about preference optimization</a>.
             </>
           }
           ja={
@@ -203,7 +203,7 @@ export default function RlLesson() {
               <Term id="referenceModel">参照モデル</Term>
               と比べます。参照モデルとは、SFTのモデルを凍結したコピーです。方策の答えで平均すると、このペナルティは、2つのモデルの間の
               <Term id="klDivergence">KLダイバージェンス</Term>
-              のβ倍になります。Zieglerら（2019年）は、その理由を3つ挙げています。ランダムさへのボーナスの役割をすること、報酬が当てになる範囲に方策をとどめること、そして文章のまとまりを保つことです。InstructGPT（2022年）も同じ報酬を使いました。
+              のβ倍になります。Zieglerら（2019年）は、その理由を3つ挙げています。ランダムさへのボーナスとして働くこと、報酬が当てになる範囲に方策をとどめること、そして文章のまとまりを保つことです。InstructGPT（2022年）も同じ報酬を使いました。
             </>
           }
         />

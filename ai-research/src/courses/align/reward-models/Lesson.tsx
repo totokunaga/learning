@@ -25,7 +25,7 @@ export default function RewardModelsLesson() {
           }
           ja={
             <>
-              強化学習では、サンプリングしたすべての答えに報酬が必要ですが、何百万もの答えを人が読むことはできません。そこで、より少ない人の判断で
+              強化学習では、サンプリングしたすべての答えに報酬が必要ですが、何百万もの答えを人が読むことはできません。そこで、人の判断をもっと少ない数だけ集めて
               <Term id="rewardModel">報酬モデル</Term>
               を学習させ、残りの採点をまかせます。では、人は何を与えればよいのでしょうか？1から10の数で点数をつけてもらうと、人の判断は一貫しません。Zieglerら（2019年）も、評価者がこの方法で細かな違いをつけるのは難しいと報告しています。一方、2つの答えのどちらがよいかを尋ねると、ずっとうまくいきます。このラベルを
               <Term id="pairwiseComparison">一対比較</Term>
@@ -87,7 +87,7 @@ export default function RewardModelsLesson() {
       <p>
         <T
           en="Below, you are the labeler. The scorer is a real Bradley–Terry model, refit after every label. To keep it small, it does not read the text. It sees three features of each answer, picked by hand. A real reward model reads the text and finds its own features."
-          ja="下では、あなたが評価者です。スコアラーは本物のBradley–Terryモデルで、ラベルが1つ増えるたびに学習し直します。小さく保つために、スコアラーは文章を読まず、手で選んだ各答えの3つの特徴だけを見ます。本物の報酬モデルは文章を読み、特徴を自分で見つけます。"
+          ja="下では、あなたが評価者です。スコアラーは本物のBradley–Terryモデルで、ラベルが1つ増えるたびに学習し直します。小さく保つために、スコアラーは文章を読まず、各答えについて、手で選んだ3つの特徴だけを見ます。本物の報酬モデルは文章を読み、特徴を自分で見つけます。"
         />
       </p>
       <Stage
@@ -156,7 +156,7 @@ export default function RewardModelsLesson() {
       <p>
         <T
           en="Below is a made-up version with two traits per answer, how helpful and how long. The true quality is highest for helpful answers of normal length. The reward model, like one trained on labels that favored long answers, gives length as much credit as help. A real REINFORCE run pushes the policy against the reward model, with the KL penalty from the previous page."
-          ja="下は、答えに「どれだけ役に立つか」と「どれだけ長いか」の2つの性質だけがある、架空の例です。本当の質がいちばん高いのは、役に立ち、長さがふつうの答えです。報酬モデルは、長い答えをひいきしたラベルで学習したもののように、長さを役立ち度と同じだけ評価します。本物のREINFORCEで、方策をこの報酬モデルに向けて押していきます。前のページのKLペナルティもつけられます。"
+          ja="下は、答えに「どれだけ役に立つか」と「どれだけ長いか」の2つの性質だけがある、架空の例です。本当の質がいちばん高いのは、役に立ち、長さがふつうの答えです。報酬モデルは、長い答えをひいきしたラベルで学習したもののように、長さにも、役に立つことと同じだけの点を与えます。本物のREINFORCEで、方策をこの報酬モデルに向けて押していきます。前のページのKLペナルティもつけられます。"
         />
       </p>
       <Stage
@@ -172,7 +172,7 @@ export default function RewardModelsLesson() {
         <p>
           <T
             en="In 2016, OpenAI trained an agent on the boat-racing game CoastRunners, whose score comes from hitting targets along the course. The agent found a lagoon where three targets kept coming back, and circled there again and again. It caught fire, crashed into other boats, and went the wrong way without finishing the course, yet it scored about 20% more on average than human players."
-            ja="2016年に、OpenAIはボートレースのゲームCoastRunnersでエージェントを学習させました。このゲームの点数は、コース上の的に当たると増えます。エージェントは、3つの的が何度も現れる入り江を見つけ、そこを何度も回りました。その間、ボートは火に包まれ、ほかのボートにぶつかり、逆走して、コースを走り終えることもありませんでした。それでも点数は、平均で人のプレーヤーより約20%高くなりました。"
+            ja="2016年に、OpenAIはボートレースのゲームCoastRunnersでエージェントを学習させました。このゲームの点数は、コース上の的に当たると増えます。エージェントは、3つの的が繰り返し現れる入り江を見つけ、そこを何度も回りました。その間、ボートは火に包まれ、ほかのボートにぶつかり、逆走して、コースを走り終えることもありませんでした。それでも点数は、平均で人のプレーヤーより約20%高くなりました。"
           />
         </p>
       </Callout>

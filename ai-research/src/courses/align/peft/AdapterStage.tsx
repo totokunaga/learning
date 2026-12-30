@@ -93,7 +93,7 @@ export function AdapterStage() {
         ) : (
           <T
             en={`The ${plug === "colors" ? "color" : "animal-sound"} adapter with r = ${rank} trains ${trainedCount.toLocaleString("en-US")} numbers, ${percent(trainedCount / total, 1)} of the model, and reaches a loss of ${last.toFixed(2)} on its chats. It sits beside ${TARGETS.length * base.model.blocks.length} frozen matrices. Swap it for the other adapter, and the same base model does the other task.`}
-            ja={`r = ${rank}の「${t(PLUGS[plug])}」のアダプターが学習する数は${trainedCount.toLocaleString("en-US")}個で、モデル全体の${percent(trainedCount / total, 1)}です。それでも、会話での損失は${last.toFixed(2)}まで下がります。アダプターは、凍結した${TARGETS.length * base.model.blocks.length}個の行列の横に置かれています。もう1つのアダプターに付け替えると、同じベースモデルが別のタスクをこなします。`}
+            ja={`r = ${rank}の「${t(PLUGS[plug])}」のアダプターは、モデル全体の${percent(trainedCount / total, 1)}にあたる${trainedCount.toLocaleString("en-US")}個の数を学習し、会話での損失を${last.toFixed(2)}まで下げます。アダプターは、凍結した${TARGETS.length * base.model.blocks.length}個の行列の横に置かれています。もう1つのアダプターに付け替えると、同じベースモデルが別のタスクをこなします。`}
           />
         )}
       </Readout>

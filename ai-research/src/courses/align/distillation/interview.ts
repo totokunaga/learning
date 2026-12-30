@@ -24,7 +24,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Write prompts that cover the tasks you need, collect and filter the teacher's answers, and fine-tune the student on them with SFT, as Alpaca and the DeepSeek-R1 students did. You give up the teacher's probabilities for the tokens it did not pick, so each example teaches less, and you must check that the provider's terms allow it.",
-      ja: "AlpacaやDeepSeek-R1の生徒と同じように、必要なタスクを広く含むプロンプトを書き、教師の答えを集めてふるいにかけ、その答えで生徒をSFTします。その代わり、教師が選ばなかったトークンの確率は手に入らないので1つの例から学べることが減り、提供元の規約がこうした使い方を許しているかも確かめる必要があります。",
+      ja: "AlpacaやDeepSeek-R1の生徒と同じように、必要なタスクを広く含むプロンプトを書き、教師の答えを集めてふるいにかけ、その答えで生徒をSFTします。その代わり、教師が選ばなかったトークンの確率は手に入らないので、1つの例から学べることが減り、提供元の規約がこうした使い方を許しているかも確かめる必要があります。",
     },
     answer: {
       en: "The work is mostly in the data. Prompts should cover the tasks and the difficulty you care about, since the student only learns what the teacher was asked. Sampling several answers per prompt and keeping the good ones, checked by tests, by a verifier, or by another model, removes many of the teacher's mistakes before the student copies them. Deduplicate, and hold out an evaluation set the teacher never wrote.\n\nSome things are lost. A text answer is one sample, a hard target for each token, while logits would show every alternative the teacher considered. You also inherit the teacher's style and errors. Legally, some providers forbid using outputs to train competing models, as Alpaca's authors noted about OpenAI's terms in 2023.",

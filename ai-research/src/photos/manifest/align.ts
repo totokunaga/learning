@@ -51,7 +51,7 @@ export const photos = [
     file: "File:Taste Testing097.jpg",
     alt: { en: "A person in a testing booth takes a food sample through a small hatch, below a computer screen and keyboard", ja: "試験用のブースで、画面とキーボードの下の小さな窓口から食品のサンプルを受け取る人" },
     caption: {
-      en: "A participant in a taste test takes a sample through the hatch of a booth and enters her judgment on the computer. Preference tuning gathers people's judgments of answers in a similar way, and then trains the model toward the answers they preferred.",
+      en: "A participant in a taste test takes a sample through the hatch of a booth and enters her judgment on the computer. Preference optimization gathers people's judgments of answers in a similar way, and then trains the model toward the answers they preferred.",
       ja: "味見の調査で、参加者がブースの窓口からサンプルを受け取り、その判断をコンピュータに入力しています。選好最適化でも、同じように答えについての人の判断を集め、人が好んだ答えに近づくようにモデルを学習させます。",
     },
   },

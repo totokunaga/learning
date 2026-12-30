@@ -24,7 +24,7 @@ export const interview: Interview = [
     },
     short: {
       en: "DPO learns only from a fixed set of pairs, so it never sees or corrects the answers the updated policy would write, and its data may come from a different model. It also only pushes the margin, so it can lower the chosen answers' likelihood too, and studies such as Xu and others (2024) found tuned PPO ahead on harder tasks like code.",
-      ja: "DPOは決まった組からしか学ばないので、更新した方策が書くはずの答えを見て直すことがなく、データが別のモデルの答えであることもあります。また、差を広げることしか求めないので選ばれた答えの確率まで下げることがあり、Xuら（2024年）などの研究では、コードのような難しいタスクでよく調整したPPOのほうが上回りました。",
+      ja: "DPOは決まった組からしか学ばないので、更新した方策が書くはずの答えを見て直すことがなく、データが別のモデルの答えであることもあります。また、差を広げることしか求めないので、選ばれた答えの確率まで下げることがあり、Xuら（2024年）などの研究では、コードのような難しいタスクでよく調整したPPOのほうが上回りました。",
     },
     answer: {
       en: "PPO is on-policy. Every batch is written by the current model, scored, and used to fix exactly the mistakes it now makes. DPO is offline. If the pairs were written by another model, the policy is pushed on text it would rarely produce, and the implicit reward is only trained where the data is. Iterative DPO, which samples new pairs from the current policy and labels them with a reward model, as Llama 3 did over its rounds, closes part of the gap.\n\nDPO's loss also depends only on the difference of the two log-ratios. Pal and others (2024) showed that both can fall as long as the rejected answer falls faster, so the model may move probability to answers that are in neither set. Mixing in an SFT term on the chosen answer, as Llama 3 did with a small NLL loss, is a common guard.",
