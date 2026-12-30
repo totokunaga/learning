@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "73% is the figure InstructGPT (2022) reported among its training labelers. If two people agree only that often, a reward model trained on one group cannot be expected to match another group much more often, and pushing its training accuracy higher mostly fits noise.\n\nIn practice, measure agreement on a shared set of pairs, and read the disagreements. Some are mistakes, fixed by clearer guidelines and training. Some are near-ties, which can be labeled as such or given a smaller margin. Some are real differences in values, such as how much detail to give or what to refuse, which no single reward can satisfy. For those, decide whose preferences the model should follow, write it down, and check that the labeling pool matches that decision.",
-      ja: "73%は、InstructGPT（2022年）が学習用の評価者どうしについて報告した値です。人どうしがこの程度しか一致しないなら、あるグループで学習した報酬モデルが、別のグループとそれ以上に一致することは期待できません。学習データでの正解率をさらに上げようとしても、たいていはノイズに合わせるだけです。\n\n実際には、共通の組で一致率を測り、意見が分かれた組を読みます。間違いによるものは、指示書をはっきりさせ、練習してもらえば直せます。ほぼ引き分けの組は、そのことがわかるようにラベルをつけるか、差を小さく扱います。どこまでくわしく答えるか、何を断るかのような、本当の価値観の違いもあります。これは、どんな報酬でも1つだけでは満たせません。そうした場合は、モデルがだれの好みに従うべきかを決めて書き残し、評価者の集まりがその決定に合っているかを確かめます。",
+      ja: "73%は、InstructGPT（2022年）が学習用の評価者どうしについて報告した値です。人どうしがこの程度しか一致しないなら、あるグループで学習した報酬モデルが、別のグループとそれ以上に一致することは期待できません。学習データでの正解率をさらに上げようとしても、たいていはノイズに合わせるだけです。\n\n実際には、共通の組で一致率を測り、意見が分かれた組を読みます。間違いによるものは、指示書をはっきりさせ、練習してもらえば直せます。ほぼ引き分けの組は、そのことがわかるようにラベルをつけるか、差を小さく扱います。どこまで詳しく答えるか、何を断るかのような、本当の価値観の違いもあります。これは、どんな報酬でも1つだけでは満たせません。そうした場合は、モデルがだれの好みに従うべきかを決めて書き残し、評価者の集まりがその決定に合っているかを確かめます。",
     },
   },
 ];

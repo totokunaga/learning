@@ -13,6 +13,17 @@ const isProse = (text: string) => PROSE.test(text) && !JAPANESE.test(text) && !P
 /** Three.js shader chunks are GLSL source, not prose. */
 const GLSL = /#include </;
 const SENTENCE = /[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}/;
+/** Japanese textbooks give a term's English original in full-width parentheses: 信用割り当て問題（credit assignment problem）. */
+const GLOSS = /（[\x20-\x7e]+）/g;
+/** I18N.md spells these words in kanji in every lesson. */
+const SPELLING: readonly [RegExp, string][] = [
+  [/むだ(?!け)/, "無駄"],
+  [/しくみ/, "仕組み"],
+  [/くり返/, "繰り返"],
+  [/くわし/, "詳し"],
+  [/まちが/, "間違"],
+  [/こわれ/, "壊れ"],
+];
 const TEXT_ATTRS = new Set(["aria-label", "alt", "title", "placeholder"]);
 
 type Problem = { file: string; line: number; rule: string; text: string };
@@ -75,8 +86,11 @@ function lint(file: string): Problem[] {
       if (en !== undefined && en === ja && isProse(en) && !isName(en)) report(node, "untranslated-pair", en);
     }
 
-    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(node.text) && !CSS_VALUE.test(node.text) && !GLSL.test(node.text) && branch(node) !== "en" && !exempt(node))
+    if ((ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && SENTENCE.test(branch(node) === "ja" ? node.text.replace(GLOSS, "") : node.text) && !CSS_VALUE.test(node.text) && !GLSL.test(node.text) && branch(node) !== "en" && !exempt(node))
       report(node, branch(node) === "ja" ? "english-in-ja" : "english-sentence", node.text);
+
+    if ((ts.isJsxText(node) || ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && branch(node) === "ja")
+      for (const [re, word] of SPELLING) if (re.test(node.text)) report(node, `spell-${word}`, node.text);
 
     ts.forEachChild(node, visit);
   };

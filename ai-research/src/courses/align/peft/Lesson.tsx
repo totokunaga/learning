@@ -272,7 +272,7 @@ export default function PeftLesson() {
               <Term id="quantization">量子化</Term>
               と呼び、
               <a href="#infra/quantization">後のページ</a>
-              でくわしく学びます。
+              で詳しく学びます。
             </>
           }
         />
