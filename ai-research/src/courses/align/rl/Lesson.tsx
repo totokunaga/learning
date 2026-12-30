@@ -87,7 +87,7 @@ export default function RlLesson() {
           ja={
             <>
               <Term id="policyGradient">方策勾配</Term>
-              法は、報酬の期待値を直接登っていきます。いちばん単純なのは、1992年にRonald Williamsが発表した
+              法は、報酬の期待値を直接大きくしていきます。いちばん単純なのは、1992年にRonald Williamsが発表した
               <Term id="reinforce">REINFORCE</Term>
               です。答えを1つサンプリングして採点し、すべてのパラメータを、その答えの対数確率の勾配に報酬を掛けた向きに動かします。よい答えは起こりやすくなり、悪い答えは起こりにくくなります。1回のステップは1つのサンプルしか使いませんが、多くのサンプルで平均すると、本当の勾配の向きになります。
             </>
@@ -116,8 +116,8 @@ export default function RlLesson() {
       <Stage
         title={{ en: "REINFORCE with and without a baseline", ja: "ベースラインありとなしのREINFORCE" }}
         hint={{
-          en: "At 0, which line climbs faster? Then add 10 to every reward. Arm 2 is still the best, so why does the line without a baseline fall? How many runs get stuck on a worse arm?",
-          ja: "0のとき、どちらの線が速く上がりますか？次に、すべての報酬に10を足します。アーム2は今もいちばんよいのに、なぜベースラインなしの線は下がるのでしょうか？悪いアームに固まった試行はいくつありますか？",
+          en: "With nothing added to the rewards, which line climbs faster? Then add 10 to every reward. Arm 2 is still the best, so why does the line without a baseline fall? How many runs get stuck on a worse arm?",
+          ja: "報酬に何も足さないとき、どちらの線が速く上がりますか？次に、すべての報酬に10を足します。アーム2は今もいちばんよいのに、なぜベースラインなしの線は下がるのでしょうか？悪いアームに固まった試行はいくつありますか？",
         }}
       >
         <BanditStage />

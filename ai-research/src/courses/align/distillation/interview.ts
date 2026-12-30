@@ -23,7 +23,7 @@ export const interview: Interview = [
       ja: "強いモデルを、文章だけを返すAPIを通してしか使えません。これを小さなモデルに蒸留するにはどうしますか？また、何をあきらめることになりますか？",
     },
     short: {
-      en: "Write prompts that cover the tasks you need, collect and filter the teacher's answers, and fine-tune the student on them with SFT, as Alpaca and the DeepSeek-R1 students did. You give up the teacher's probabilities for every other token, so each example teaches less, and you must check that the provider's terms allow it.",
+      en: "Write prompts that cover the tasks you need, collect and filter the teacher's answers, and fine-tune the student on them with SFT, as Alpaca and the DeepSeek-R1 students did. You give up the teacher's probabilities for the tokens it did not pick, so each example teaches less, and you must check that the provider's terms allow it.",
       ja: "AlpacaやDeepSeek-R1の生徒と同じように、必要なタスクを広く含むプロンプトを書き、教師の答えを集めてふるいにかけ、その答えで生徒をSFTします。その代わり、教師が選ばなかったトークンの確率は手に入らないので1つの例から学べることが減り、提供元の規約がこうした使い方を許しているかも確かめる必要があります。",
     },
     answer: {

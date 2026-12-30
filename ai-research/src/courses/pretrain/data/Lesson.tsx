@@ -148,9 +148,9 @@ export default function DataLesson() {
             <>
               Comparing every pair among billions of pages would take forever. <Term id="minHash">MinHash</Term> avoids that.
               Andrei Broder invented it in 1997 to find duplicate pages for the AltaVista search engine. A hash function turns any
-              text into a number that looks random. Hash every shingle of a text and keep only the smallest number. Two texts get
-              the same smallest number exactly as often as their Jaccard similarity, so many hash functions together give an
-              estimate of it. FineWeb
+              text into a number that looks random. Hash every shingle of a text and keep only the smallest number. The chance
+              that two texts get the same smallest number equals their Jaccard similarity, so many hash functions together give
+              an estimate of it. FineWeb
               used 112 of them in 14 bands of 8, and called two texts duplicates when any one band matched in full.
             </>
           }

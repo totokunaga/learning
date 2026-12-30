@@ -64,7 +64,7 @@ export const terms = {
   weightDecay: {
     home: "pretrain/training",
     term: { en: "weight decay", ja: "重み減衰" },
-    def: { en: "Shrinking every weight by a small fraction at each step, so weights stay small unless the data keeps asking for them.", ja: "ステップごとに、すべての重みをわずかな割合だけ小さくすることです。そのため、データが何度も求めない限り、重みは小さいままになります。" },
+    def: { en: "Shrinking every weight by a small fraction at each step, so a weight stays small unless the gradients keep pushing it away from 0.", ja: "ステップごとに、すべての重みをわずかな割合だけ小さくすることです。そのため、勾配が重みを0から遠ざけ続けない限り、重みは小さいままです。" },
   },
   adamW: {
     home: "pretrain/training",

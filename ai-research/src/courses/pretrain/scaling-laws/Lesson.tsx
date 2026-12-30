@@ -88,7 +88,7 @@ export default function ScalingLawsLesson() {
               <Term id="logScale">対数目盛り</Term>
               では、べき乗則は直線になります。
               <Tex tex="\log L = \alpha_N \log N_c - \alpha_N \log N" />
-              だからです。Kaplanらの傾向は、6桁、つまり100万倍を超える範囲で直線のままでした。
+              だからです。Kaplanらが見つけた傾向は、6桁、つまり100万倍を超える範囲で直線のままでした。
             </>
           }
         />

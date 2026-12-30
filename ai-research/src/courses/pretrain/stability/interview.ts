@@ -27,7 +27,7 @@ export const interview: Interview = [
       ja: "bf16はfp32の8ビットの指数を保持しているので同じ範囲を表せ、大きな値がオーバーフローすることがめったにないからです。fp16は65,504が上限で、小さな勾配が0にならないように損失スケーリングも必要になります。",
     },
     answer: {
-      en: "Both formats use 16 bits. fp16 spends 5 on the exponent and 10 on the digits, so it is more precise but covers a narrow range. bf16 spends 8 on the exponent and 7 on the digits, so it keeps only 2 or 3 decimal digits. Training cares more about range: an activation or logit that grows past 65,504 becomes infinity, and the run turns to NaN.\n\nfp16 runs multiply the loss by a scale factor that changes during training, and skip steps whose gradients overflow. OPT-175B trained this way and saw divergence come with its loss scale falling to 0. bf16 needs none of this. Both keep a 32-bit copy of the weights for the updates, and fp16 is still common for inference.",
+      en: "Both formats use 16 bits. fp16 spends 5 on the exponent and 10 on the digits, so it is more precise but covers a narrow range. bf16 spends 8 on the exponent and 7 on the digits, so it keeps only 2 or 3 decimal digits. Training cares more about range: an activation or logit that grows past 65,504 becomes infinity, and the run turns to NaN.\n\nfp16 runs multiply the loss by a scale factor that changes during training, and skip steps whose gradients overflow. OPT-175B trained this way and saw divergence come at the same time as its loss scale fell to 0. bf16 needs none of this. Both keep a 32-bit copy of the weights for the updates, and fp16 is still common for inference.",
       ja: "どちらの形式も16ビットを使います。fp16は指数に5ビット、桁に10ビットを使うので、精度は高いものの、表せる範囲が狭くなります。bf16は指数に8ビット、桁に7ビットを使うので、10進数で2〜3桁しか保持できません。学習で大事なのは範囲のほうです。活性化やロジットが65,504を超えると無限大になり、学習はNaNになってしまいます。\n\nfp16の学習では、学習中に変わるスケールを損失に掛け、勾配がオーバーフローしたステップは飛ばします。OPT-175Bのチームはこの方法で学習し、損失のスケールが0まで落ちるのと同時に発散が起きるのを観察しました。bf16では、こうした工夫がいりません。どちらの場合も、更新用に32ビットの重みの写しを保持します。また、推論では今もfp16がよく使われます。",
     },
   },
@@ -38,7 +38,7 @@ export const interview: Interview = [
       ja: "勾配をノルムでクリッピングするのと、値でクリッピングするのとでは、何が違いますか？また、LLMの学習ではどちらを使いますか？",
     },
     short: {
-      en: "By norm shrinks the whole gradient when its length is above a limit, so its direction stays the same. By value caps each number separately, which can turn the direction, and LLM recipes such as GPT-3 and LLaMA clip by norm at 1.0.",
+      en: "Clipping by norm shrinks the whole gradient when its length is above a limit, so its direction stays the same. Clipping by value caps each number separately, which can turn the direction, and LLM recipes such as GPT-3 and LLaMA clip by norm at 1.0.",
       ja: "ノルムによるクリッピングは、勾配の長さが上限を超えたときに全体を縮めるので、向きが変わりません。値によるクリッピングは数を1つずつ切り詰めるので向きが変わることがあり、GPT-3やLLaMAなどのLLMの学習では、ノルムで1.0にクリッピングしています。",
     },
     answer: {

@@ -136,7 +136,7 @@ export default function StabilityLesson() {
       <Stage
         title={{ en: "Push the learning rate until it breaks", ja: "壊れるまで学習率を上げる" }}
         hint={{
-          en: "Raise the peak learning rate one notch at a time and train each time. At which rate does the first start break? Keep that rate and try 100, then 300 warmup steps. Then try 0.5. What is the only fix left?",
+          en: "Raise the peak learning rate one notch at a time and train each time. At which rate does a start break for the first time? Keep that rate and try 100, then 300 warmup steps. Then try 0.5. What is the only fix left?",
           ja: "最大の学習率を1段階ずつ上げて、そのたびに学習させましょう。壊れる初期値が初めて出るのは、どの学習率でしょうか？その学習率のまま、ウォームアップを100ステップ、次に300ステップにしてみます。最後に0.5を試しましょう。残された直し方は何でしょうか？",
         }}
       >
@@ -256,8 +256,8 @@ export default function StabilityLesson() {
               <Term id="weightInitialization">weight initialization</Term>. GPT-2 starts the weights of each layer that adds into
               the <Term id="residualStream">residual stream</Term> at <Tex tex="1/\sqrt{N}" /> of the usual size, where{" "}
               <Tex tex="N" /> is the number of those layers, so the sum does not grow with depth. Attention is another place. In
-              2023, a Google team scaling a transformer that reads images to 22 billion parameters saw models of about 8 billion diverge
-              after a few thousand steps. Their attention <Term id="logit">logits</Term> grew so large that each token put almost
+              2023, a Google team scaled a transformer for images to 22 billion parameters. On the way, models of about 8 billion
+              diverged after a few thousand steps. Their attention <Term id="logit">logits</Term> grew so large that each token put almost
               all its attention on one other token. The fix was <Term id="qkNorm">QK-norm</Term>: apply{" "}
               <Term id="layerNorm">layer normalization</Term> to the <Term id="query">queries</Term> and the{" "}
               <Term id="key">keys</Term> before they are compared.
@@ -317,7 +317,7 @@ export default function StabilityLesson() {
               infinity, and infinity minus infinity, or infinity times 0, is NaN. Small numbers fail the other way: a gradient
               below about <Tex tex="6 \times 10^{-8}" /> becomes 0. So training in fp16 multiplies the loss by a large number
               to lift small gradients into range, and divides it out before the update. This is called loss scaling. OPT-175B trained
-              this way, and its team saw divergence come together with the loss scale falling to 0. <Term id="bf16">bf16</Term>{" "}
+              this way, and its team saw divergence come at the same time as the loss scale fell to 0. <Term id="bf16">bf16</Term>{" "}
               keeps the 8 exponent bits of fp32, so it reaches as far, at the cost of digits. Llama 3 405B trained in bf16.
             </>
           }

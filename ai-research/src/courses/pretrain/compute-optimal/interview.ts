@@ -23,7 +23,7 @@ export const interview: Interview = [
       ja: "計算量の使い方について、ChinchillaがKaplanらと違う答えに達したのはなぜですか？",
     },
     short: {
-      en: "Because the two studies set up their runs differently, and Hoffmann's team, Pearce and Song, and Porian and colleagues each point to different differences: one learning-rate schedule for every run, counting parameters without embeddings at small scale, and the cost of the last layer, warmup, and optimizer tuning.",
+      en: "Because the two studies set up their runs differently, and Hoffmann's team, Pearce and Song, and Porian and colleagues each blame a different part of the setup: one learning-rate schedule for every run, counting parameters without embeddings at small scale, and the cost of the last layer, warmup, and optimizer tuning.",
       ja: "2つの研究では学習の設定が違っており、Hoffmannら、PearceとSong、Porianらが、それぞれ別の違いを原因に挙げているからです。挙げられている違いは、順に、すべての学習に同じ学習率スケジュールを使ったこと、小さな規模で埋め込みを除いてパラメータを数えたこと、そして最後の層の計算量、ウォームアップ、オプティマイザの調整です。",
     },
     answer: {
