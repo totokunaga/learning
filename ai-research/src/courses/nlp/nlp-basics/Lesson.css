@@ -1,0 +1,13 @@
+.nb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 10px; }
+.nb-card { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel-2); cursor: pointer; text-align: left; font-size: 1rem; }
+.nb-card:hover { border-color: var(--muted); }
+.nb-card.on { border-color: var(--s1); }
+.nb-card.right { border-color: var(--good); }
+.nb-card.wrong { border-color: var(--bad); }
+.nb-icon { font-size: 1.7rem; line-height: 1; }
+.nb-mark { margin-left: auto; min-width: 1em; font-size: 1.2rem; }
+.nb-row { margin: 10px 0 14px; }
+.nb-bag { border: 2px solid var(--line); border-top: 0; border-radius: 4px 4px 26px 26px; padding: 10px 14px 18px; background: var(--panel-2); }
+.nb-items { display: flex; flex-wrap: wrap; gap: 7px; min-height: 76px; align-content: flex-start; }
+.nb-item { padding: 3px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); font-size: .92rem; }
+.nb-item.odd { border-color: var(--s2); background: color-mix(in srgb, var(--s2) 26%, var(--panel)); }

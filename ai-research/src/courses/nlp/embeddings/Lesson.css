@@ -1,0 +1,18 @@
+.em-map { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px 26px; align-items: center; }
+@media (max-width: 760px) { .em-map { grid-template-columns: minmax(0, 1fr); } }
+.em-dot { cursor: pointer; }
+.em-dot:focus { outline: none; }
+.em-dot:focus-visible text { text-decoration: underline; }
+.em-lines { margin: 0 0 12px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.em-lines li { padding: 3px 11px; border-radius: 8px; background: var(--panel-2); border: 1px solid var(--line); font-size: .95rem; }
+.em-question { margin: 4px 0 10px; font-size: 1.05rem; }
+.em-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 1.15rem; }
+.em-sum label { display: inline-flex; align-items: center; gap: 8px; }
+.em-sum input { width: 7.2rem; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; font-size: 1rem; }
+.em-sum input[aria-invalid="true"] { border-color: var(--bad); }
+.em-check { display: flex; align-items: center; gap: 9px; margin: 12px 0 14px; cursor: pointer; }
+.em-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.em-near { margin: 6px 0 14px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.em-near li { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 9px; background: var(--panel-2); border: 1px solid var(--line); }
+.em-near small { color: var(--muted); }
+.em-space { margin-top: 14px; }

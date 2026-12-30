@@ -1,0 +1,27 @@
+/* Shared by the pages of this phase. Classes start with "nl-". */
+.nl-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px 24px; align-items: start; }
+.nl-two > * { min-width: 0; }
+.nl-cap { margin: 0 0 8px; font-size: .9rem; font-weight: 700; }
+.nl-note { margin: 8px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+.nl-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.nl-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: .88rem; }
+.nl-key > span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* A sentence as word chips, with arcs drawn over it. */
+.nl-sentence { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 46px 7px; padding: 50px 2px 14px; }
+.nl-sentence.tight { gap: 10px 7px; padding-top: 6px; }
+.nl-sentence > svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; overflow: visible; }
+.nl-word { padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); font-size: 1.05rem; line-height: 1.35; transition: background .25s, border-color .25s, opacity .25s; }
+button.nl-word { cursor: pointer; }
+button.nl-word:hover { border-color: var(--accent); }
+.nl-word.ask { border-color: var(--s1); background: color-mix(in srgb, var(--s1) 26%, var(--panel)); font-weight: 700; }
+.nl-word.key { border-color: var(--s2); background: color-mix(in srgb, var(--s2) 26%, var(--panel)); font-weight: 700; }
+.nl-word.hit { border-color: var(--s3); background: color-mix(in srgb, var(--s3) 26%, var(--panel)); }
+.nl-word.pick { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nl-word.off { opacity: .35; }
+@media (max-width: 560px) { .nl-word { padding: 5px 8px; font-size: .98rem; } }
+
+/* Shown while a small model trains. */
+.nl-training { display: grid; gap: 10px; place-content: center; min-height: 260px; text-align: center; color: var(--muted); }
+.nl-training-bar { width: 220px; height: 8px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; }
+.nl-training-bar > span { display: block; height: 100%; background: var(--accent); }

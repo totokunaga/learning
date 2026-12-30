@@ -1,0 +1,25 @@
+.at-sentence { margin: 2px 0 14px; font-size: 1.15rem; }
+.at-sentence mark { padding: 2px 8px; border-radius: 7px; background: color-mix(in srgb, var(--s1) 28%, var(--panel)); color: inherit; border: 1px solid var(--s1); font-weight: 700; }
+.at-ask { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 16px 26px; align-items: center; }
+@media (max-width: 760px) { .at-ask { grid-template-columns: minmax(0, 1fr); } }
+.at-table-scroll { overflow-x: auto; }
+.at-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.at-table th, .at-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: right; font-weight: 500; }
+.at-table thead th { color: var(--muted); font-size: .8rem; vertical-align: bottom; }
+.at-table th[scope="row"] { text-align: left; font-weight: 700; white-space: nowrap; }
+.at-zero { color: var(--muted); }
+.at-weight { display: inline-block; width: 74px; height: 11px; margin-right: 8px; border-radius: 6px; overflow: hidden; vertical-align: middle; background: color-mix(in srgb, var(--muted) 18%, transparent); }
+.at-weight > span { display: block; height: 100%; border-radius: 6px; background: var(--s2); }
+@media (max-width: 560px) { .at-weight { width: 34px; margin-right: 5px; } .at-table th, .at-table td { padding: 7px 5px; } .at-table { font-size: .88rem; } }
+.at-mix > * { border-bottom: 0; border-top: 2px solid var(--text); }
+.at-gap { margin-top: 16px; }
+.at-options { display: grid; gap: 2px; }
+.at-row { display: inline-flex; align-items: center; justify-content: flex-end; gap: 5px; }
+.at-changed { color: var(--s4); }
+/* All seven columns have to fit on a phone, because the last one is the point. */
+@media (max-width: 560px) {
+  .at-fit .viz-matrix { font-size: .72rem; border-spacing: 2px; }
+  .at-fit .viz-matrix th { padding: 1px 2px; font-size: .7rem; }
+  .at-fit .viz-matrix th[scope="row"] { white-space: normal; max-width: 84px; line-height: 1.2; }
+  .at-fit .viz-cell { min-width: 29px; padding: 7px 1px; font-size: .74rem; }
+}

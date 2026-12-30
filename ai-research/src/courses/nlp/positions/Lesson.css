@@ -1,0 +1,6 @@
+.po-panel { padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); }
+.po-hand { width: 22px; height: 4px; border-radius: 2px; }
+.po-hand.dashed { height: 0; border-top: 4px dashed currentColor; border-radius: 0; }
+.po-gap { margin-top: 14px; }
+.po-turn { transition: transform .35s ease-out; }
+@media (prefers-reduced-motion: reduce) { .po-turn { transition: none; } }

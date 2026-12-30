@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "ibm-701",
+    "src": "photos/ibm-701.jpg",
+    "width": 960,
+    "height": 1280,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Dan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:IBM_701console.jpg"
+  },
+  {
+    "id": "type-case",
+    "src": "photos/type-case.jpg",
+    "width": 960,
+    "height": 1440,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Joe Mabel",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Winthrop,_WA_-_Shafer_Museum_037_-_printer%27s_job_case,_etc..jpg"
+  },
+  {
+    "id": "library-shelf",
+    "src": "photos/library-shelf.jpg",
+    "width": 960,
+    "height": 717,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "ParentingPatch",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Shelves_of_Language_Books_in_Library.JPG"
+  },
+  {
+    "id": "andrey-markov",
+    "src": "photos/andrey-markov.jpg",
+    "width": 960,
+    "height": 1374,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Andrei_Markov.jpg"
+  },
+  {
+    "id": "card-catalog",
+    "src": "photos/card-catalog.jpg",
+    "width": 960,
+    "height": 637,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Ted Eytan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2011_Library_of_Congress_USA_5466788868_card_catalog.jpg"
+  },
+  {
+    "id": "tesla-p100",
+    "src": "photos/tesla-p100.jpg",
+    "width": 960,
+    "height": 540,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "FritzchensFritz",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nvidia@16nm@Pascal@GP100@Tesla_P100@T_Taiwan_1912A1_PN9G70.S6W_GP100-897-A1_DSC06336-DSC06336.jpg"
+  },
+  {
+    "id": "mechanical-counter",
+    "src": "photos/mechanical-counter.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Biol",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teller_(0).jpg"
+  },
+  {
+    "id": "tide-machine",
+    "src": "photos/tide-machine.jpg",
+    "width": 960,
+    "height": 464,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Reinraum",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tide-predicting_machine.JPG"
+  },
+  {
+    "id": "telephone-switchboard",
+    "src": "photos/telephone-switchboard.jpg",
+    "width": 960,
+    "height": 727,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Internet Archive Book Images",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bell_telephone_magazine_(1922)_(14569672417).jpg"
+  }
+]

@@ -1,0 +1,33 @@
+.tk-words { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.tk-words li { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tk-times { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.tk-pieces { display: inline-flex; gap: 4px; position: relative; }
+.tk-piece { min-width: 26px; padding: 3px 7px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel-2); text-align: center; font-size: 1.02rem; line-height: 1.4; }
+.tk-piece.joined { border-color: var(--s3); background: color-mix(in srgb, var(--s3) 24%, var(--panel)); }
+.tk-piece.on { border-color: var(--s2); background: color-mix(in srgb, var(--s2) 26%, var(--panel)); }
+.tk-pairs { display: grid; gap: 6px; }
+.tk-pair { display: grid; grid-template-columns: 7rem 1fr 2rem; align-items: center; gap: 10px; padding: 4px 8px; border-radius: 9px; border: 1px solid var(--line); background: transparent; cursor: pointer; text-align: left; }
+.tk-pair:hover { border-color: var(--accent); background: var(--panel-2); }
+.tk-pair-name { display: flex; gap: 3px; }
+.tk-pair-name b { padding: 0 6px; border-radius: 5px; background: var(--panel-2); border: 1px solid var(--line); font-weight: 600; }
+.tk-track { position: relative; height: 13px; border-radius: 4px; background: var(--panel-2); overflow: hidden; }
+.tk-track > span { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; }
+.tk-count { text-align: right; font-variant-numeric: tabular-nums; }
+.tk-unseen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; margin-top: 16px; }
+.tk-unseen .nl-cap { flex: 1 1 100%; margin: 0; }
+.tk-slider { margin: 0 0 14px; }
+.tk-input { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; }
+.tk-input:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.tk-inputs { margin: 0 0 14px; }
+.tk-inputs label { flex: 1 1 140px; display: grid; gap: 4px; font-size: .92rem; }
+input.tk-input + .viz-choice { margin-top: 14px; }
+.tk-tokens { display: flex; flex-wrap: wrap; gap: 5px 3px; min-height: 84px; align-content: flex-start; padding: 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); }
+.tk-token { padding: 3px 6px; border-radius: 6px; white-space: pre; font-size: 1.02rem; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.tk-token.c0 { background: color-mix(in srgb, var(--s1) 38%, var(--panel)); }
+.tk-token.c1 { background: color-mix(in srgb, var(--s2) 38%, var(--panel)); }
+.tk-token.c2 { background: color-mix(in srgb, var(--s3) 38%, var(--panel)); }
+.tk-token.c3 { background: color-mix(in srgb, var(--s4) 38%, var(--panel)); }
+.tk-token.part { font-size: .8rem; font-family: var(--mono); padding-block: 6px; }
+.tk-token.special { background: transparent; outline: 2px dashed var(--text); outline-offset: -2px; font-family: var(--mono); font-size: .85rem; padding-block: 5px; }
+.tk-gap { margin-top: 18px; }
+.viz-canvas svg .tk-digit { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
