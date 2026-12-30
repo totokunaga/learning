@@ -179,7 +179,7 @@ export const terms = {
   rlhf: {
     home: "align/preference",
     term: { en: "RLHF (reinforcement learning from human feedback)", ja: "RLHF（人のフィードバックによる強化学習）" },
-    def: { en: "Tuning a model with RL against a reward model trained on people's preferences, usually after SFT.", ja: "人の選好で学習した報酬モデルに向けて、強化学習でモデルを調整することです。ふつうはSFTのあとに行います。" },
+    def: { en: "Tuning a model with RL, where the reward comes from a reward model trained on people's preferences. It usually follows SFT.", ja: "強化学習でモデルを調整する方法で、報酬は、人の選好で学習した報酬モデルが与えます。ふつうはSFTのあとに行います。" },
   },
   ppo: {
     home: "align/preference",

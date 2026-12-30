@@ -18,21 +18,21 @@ export default function PreferenceLesson() {
         <T
           en={
             <>
-              InstructGPT (2022) put the last three pages together into <Term id="rlhf">RLHF (reinforcement learning from human feedback)</Term>. First came{" "}
+              InstructGPT (2022) put three earlier pages of this phase together into <Term id="rlhf">RLHF (reinforcement learning from human feedback)</Term>. First came{" "}
               <a href="#align/sft">SFT</a> on about 13,000 prompts with written answers. Second, a <Term id="rewardModel">reward model</Term> was trained on
-              rankings for about 33,000 prompts. Third, RL against that reward model ran on about 31,000 prompts, with a <Term id="klPenalty">KL penalty</Term>{" "}
-              to the SFT model. People preferred the answers of the 1.3-billion-parameter result to those of the 175-billion-parameter GPT-3.
+              rankings for about 33,000 prompts. Third, RL ran on about 31,000 prompts, with that reward model giving the reward and a{" "}
+              <Term id="klPenalty">KL penalty</Term> to the SFT model. People preferred the answers of the 1.3-billion-parameter result to those of the 175-billion-parameter GPT-3.
             </>
           }
           ja={
             <>
-              InstructGPT（2022年）は、これまでの3つのページの内容を組み合わせて、
+              InstructGPT（2022年）は、このフェーズでこれまでに見た3つのページの内容を組み合わせて、
               <Term id="rlhf">RLHF（人のフィードバックによる強化学習）</Term>
               にまとめました。その手順は3段階です。まず、書かれた答えのある約13,000件のプロンプトで
               <a href="#align/sft">SFT</a>
               を行います。次に、約33,000件のプロンプトへの順位づけで
               <Term id="rewardModel">報酬モデル</Term>
-              を学習します。最後に、約31,000件のプロンプトで、その報酬モデルに向けて強化学習を行います。このとき、SFTのモデルへの
+              を学習します。最後に、約31,000件のプロンプトで、その報酬モデルの点数を報酬にして強化学習を行います。このとき、SFTのモデルへの
               <Term id="klPenalty">KLペナルティ</Term>
               をつけます。人は、こうしてできた13億パラメータのモデルの答えを、1750億パラメータのGPT-3の答えより好みました。
             </>
@@ -66,7 +66,7 @@ export default function PreferenceLesson() {
         tex="L = \mathbb{E}_t\Big[\min\big(\rho_t A_t,\ \operatorname{clip}(\rho_t,\, 1-\epsilon,\, 1+\epsilon)\, A_t\big)\Big]"
         say={{
           en: "PPO maximizes, over tokens, the smaller of two things: the ratio times the advantage, and the ratio clipped to between one minus epsilon and one plus epsilon, times the advantage.",
-          ja: "PPOは、トークンについて、2つのうち小さいほうを最大化します。確率比にアドバンテージを掛けたものと、確率比を1 − εから1 + εの範囲に切り詰めてからアドバンテージを掛けたものです。",
+          ja: "PPOは、トークンについて、2つのうち小さいほうを最大化します。確率比にアドバンテージを掛けたものと、確率比を1 − εから1 + εの範囲にクリップしてからアドバンテージを掛けたものです。",
         }}
         parts={[
           { tex: "\\rho_t", means: { en: "the probability ratio of token t, π_new / π_old", ja: "トークンtの確率比 π_new / π_old" } },
@@ -98,7 +98,7 @@ export default function PreferenceLesson() {
         <T
           en={
             <>
-              In 2023, Rafael Rafailov and colleagues noticed that the best policy for "reward minus a KL penalty" has a closed form. It is the reference
+              In 2023, Rafael Rafailov and colleagues noticed that the best policy for "reward minus a KL penalty" can be written as an exact formula. It is the reference
               model's distribution, reweighted by the exponential of the reward divided by β. Turned around, any policy defines a reward, β times{" "}
               <Tex tex="\log \pi_\theta / \pi_{\text{ref}}" />, called its <Term id="implicitReward">implicit reward</Term>. Put that into the{" "}
               <Term id="bradleyTerry">Bradley–Terry</Term> loss, and you can train the policy on preference pairs directly. That is{" "}

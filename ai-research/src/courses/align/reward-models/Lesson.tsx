@@ -109,7 +109,7 @@ export default function RewardModelsLesson() {
             <>
               Labels carry <Term id="labelNoise">label noise</Term>: haste, mistakes, and real differences of taste. InstructGPT's labelers agreed with each
               other on about 73% of comparisons. A reward model cannot be more reliable than the people it copies, and it learns their habits along with
-              their judgment. In 2023, Prasann Singhal and colleagues found that the reward gains of RLHF in their tests came largely from longer answers,
+              their judgment. In 2023, Prasann Singhal and colleagues found that the reward gains of <Term id="rlhf">RLHF</Term> in their tests came largely from longer answers,
               and traced the bias back to reward models picking up length in the preference data.
             </>
           }
@@ -118,7 +118,9 @@ export default function RewardModelsLesson() {
               ラベルには
               <Term id="labelNoise">ラベルノイズ</Term>
               が含まれます。その原因は、急ぎやうっかり、そして本当の好みの違いです。InstructGPTの評価者どうしが一致したのは、比較の約73%でした。報酬モデルは、まねる相手の人より信頼できるものにはなれません。また、人の判断と一緒に、その癖も学んでしまいます。2023年にPrasann
-              Singhalらは、自分たちの実験では、RLHFによる報酬の伸びの多くが、答えが長くなったことから来ていると示しました。そして、その偏りの原因は、報酬モデルが選好データの中の長さを拾ったことにあるとつきとめました。
+              Singhalらは、自分たちの実験では、
+              <Term id="rlhf">RLHF</Term>
+              による報酬の伸びの多くが、答えが長くなったことから来ていると示しました。そして、その偏りの原因は、報酬モデルが選好データの中の長さを拾ったことにあるとつきとめました。
             </>
           }
         />
@@ -155,12 +157,12 @@ export default function RewardModelsLesson() {
       </p>
       <p>
         <T
-          en="Below is a made-up version with two traits per answer, how helpful and how long. The true quality is highest for helpful answers of normal length. The reward model, like one trained on labels that favored long answers, gives length as much credit as help. A real REINFORCE run pushes the policy against the reward model, with the KL penalty from the previous page."
-          ja="下は、答えに「どれだけ役に立つか」と「どれだけ長いか」の2つの性質だけがある、架空の例です。本当の質がいちばん高いのは、役に立ち、長さがふつうの答えです。報酬モデルは、長い答えをひいきしたラベルで学習したもののように、長さにも、役に立つことと同じだけの点を与えます。本物のREINFORCEで、方策をこの報酬モデルに向けて押していきます。前のページのKLペナルティもつけられます。"
+          en="Below is a made-up version with two traits per answer, how helpful and how long. The true quality is highest for helpful answers of normal length. The reward model, like one trained on labels that favored long answers, gives length as much credit as help. A real REINFORCE run optimizes the policy for this reward model, with the KL penalty from the previous page."
+          ja="下は、答えに「どれだけ役に立つか」と「どれだけ長いか」の2つの性質だけがある、架空の例です。本当の質がいちばん高いのは、役に立ち、長さがふつうの答えです。報酬モデルは、長い答えをひいきしたラベルで学習したもののように、長さにも、役に立つことと同じだけの点を与えます。本物のREINFORCEで、この報酬モデルの点数が上がるように方策を最適化します。前のページのKLペナルティもつけられます。"
         />
       </p>
       <Stage
-        title={{ en: "Push a policy against a flawed reward", ja: "欠陥のある報酬に向けて方策を押す" }}
+        title={{ en: "Optimize a policy for a flawed reward", ja: "欠陥のある報酬で方策を最適化する" }}
         hint={{
           en: "With β = 0, drag the steps to the end. Where does the true quality peak, and what happens to the length after that? Then try β = 0.5 and β = 2. Which one ends closest to the best true quality?",
           ja: "β = 0で、ステップを最後まで進めましょう。本当の質の最高点はどこで、そのあと長さはどうなりますか？次に、β = 0.5とβ = 2を試します。学習の終わりに、本当の質が最高点にいちばん近いのはどれでしょうか？",

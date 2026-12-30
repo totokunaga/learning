@@ -19,7 +19,7 @@ export const interview: Interview = [
   {
     tracks: ["scientist"],
     question: {
-      en: "Why does contrastive learning need negative examples?",
+      en: "Why does contrastive learning need negative examples, the ones that are not part of the pair?",
       ja: "対照学習に、ペアではない例（負例）が必要なのはなぜですか？",
     },
     short: {

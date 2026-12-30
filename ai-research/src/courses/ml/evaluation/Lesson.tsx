@@ -44,7 +44,7 @@ export default function EvaluationLesson() {
               So you split the data into three parts before you begin. The training set is for fitting the{" "}
               <Term id="parameter">parameters</Term>. The <Term id="validationSet">validation set</Term> is for the choices that
               training does not make, such as the size of the model or when to stop. The <Term id="testSet">test set</Term> stays
-              sealed until the end, and you open it once. Why not use one set for both jobs? If you compare 100 settings and keep
+              sealed until the end, and you open it once. Why not use the validation set for the final score too? If you compare 100 settings and keep
               the best, part of its score is luck, as you saw in <a href="#ml/learning-theory">Statistical learning theory</a>.
               Only data that played no part in the choice gives an honest number.
             </>

@@ -47,7 +47,8 @@ export default function DistillationLesson() {
         <T
           en={
             <>
-              What should the student copy? A <Term id="hardLabel">hard label</Term> names one right class. The teacher knows more, because its{" "}
+              What should the student copy? In classification, the categories are called classes. A <Term id="hardLabel">hard label</Term> names
+              one right class. The teacher knows more, because its{" "}
               <Term id="softmax">softmax</Term> gives every class a probability. Hinton's example is a photo of a BMW. A good model may give it only a tiny
               chance of being a garbage truck, but that is still many times more than its chance of being a carrot. Those ratios show which classes the teacher
               finds alike. Used as the targets for the student, the teacher's probabilities are called <Term id="softTargets">soft targets</Term>.
@@ -55,7 +56,7 @@ export default function DistillationLesson() {
           }
           ja={
             <>
-              生徒は何をまねればよいのでしょうか？
+              生徒は何をまねればよいのでしょうか？分類では、種類のことをクラスと呼びます。
               <Term id="hardLabel">ハードラベル</Term>
               は、正しいクラスを1つ挙げるだけです。しかし、教師はもっと多くのことを知っています。教師の
               <Term id="softmax">ソフトマックス</Term>
@@ -216,7 +217,7 @@ export default function DistillationLesson() {
             <>
               Stanford's Alpaca (2023) tuned LLaMA 7B on 52,000 answers written by OpenAI's text-davinci-003, for less than $600 in all. Its authors noted that
               OpenAI's terms forbid using the outputs to build competing models, so distillation is also a legal question. In 2025, DeepSeek generated 800,000
-              samples with its reasoning model DeepSeek-R1 and used only SFT on them to tune smaller Qwen and Llama models. Their 32B student scored 72.6% on the
+              samples with its <Term id="reasoningModel">reasoning model</Term> DeepSeek-R1 and used only SFT on them to tune smaller Qwen and Llama models. Their 32B student scored 72.6% on the
               AIME 2024 math exam, while the same base model trained with large-scale reinforcement learning scored 47.0%. The <a href="#align/rlvr">last page</a>{" "}
               of this phase returns to that comparison. A student can also be a smaller copy for speed: DistilBERT (2019) was 40% smaller and 60% faster than
               BERT, a Transformer <Term id="encoder">encoder</Term> from 2018, and kept 97% of its language understanding.
@@ -224,7 +225,9 @@ export default function DistillationLesson() {
           }
           ja={
             <>
-              スタンフォード大学のAlpaca（2023年）は、OpenAIのtext-davinci-003が書いた52,000件の答えでLLaMA 7Bをファインチューニングしたモデルで、費用は全部で600ドル未満でした。著者たちは、OpenAIの規約が、その出力を競合するモデルの開発に使うことを禁じている、と注意を促しています。つまり、蒸留は法律の問題でもあります。2025年には、DeepSeekが推論モデルDeepSeek-R1に800,000件のサンプルを生成させ、それを使ったSFTだけで、より小さなQwenとLlamaのモデルをファインチューニングしました。32Bの生徒は、AIME
+              スタンフォード大学のAlpaca（2023年）は、OpenAIのtext-davinci-003が書いた52,000件の答えでLLaMA 7Bをファインチューニングしたモデルで、費用は全部で600ドル未満でした。著者たちは、OpenAIの規約が、その出力を競合するモデルの開発に使うことを禁じている、と注意を促しています。つまり、蒸留は法律の問題でもあります。2025年には、DeepSeekが
+              <Term id="reasoningModel">推論モデル</Term>
+              DeepSeek-R1に800,000件のサンプルを生成させ、それを使ったSFTだけで、より小さなQwenとLlamaのモデルをファインチューニングしました。32Bの生徒は、AIME
               2024という数学の試験で72.6%を取りました。同じベースモデルを大規模な強化学習で学習させた場合は47.0%でした。この比較には、このフェーズの
               <a href="#align/rlvr">最後のページ</a>
               でもう一度戻ります。生徒モデルは、速く動かすための小さなコピーとして作ることもできます。DistilBERT（2019年）は、2018年のTransformerの

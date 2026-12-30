@@ -17,7 +17,7 @@ export default function RlLesson() {
         <T
           en={
             <>
-              On the page about <a href="#ml/rl-basics">reinforcement learning</a>, an <Term id="agent">agent</Term> in a <Term id="state">state</Term> picked
+              On the <a href="#ml/rl-basics">Reinforcement learning fundamentals</a> page, an <Term id="agent">agent</Term> in a <Term id="state">state</Term> picked
               an action from its <Term id="policy">policy</Term>, got a <Term id="reward">reward</Term>, and tried to make its <Term id="return">return</Term>{" "}
               large. A chat model fits the same picture. The state is the prompt plus the tokens written so far, an action is the next token, and the policy is
               the model's next-token distribution. An answer is a whole sequence of actions, and often the reward comes only once, for the finished answer.
@@ -134,7 +134,8 @@ export default function RlLesson() {
               is pushed up, and only the size of the push tells good from bad. Subtracting a <Term id="baseline">baseline</Term> <Tex tex="b" />, such as the
               average reward so far, fixes this. <Tex tex="R - b" /> is the <Term id="advantage">advantage</Term>. It is positive when the answer did better
               than expected, and negative when it did worse. Williams showed that a baseline that does not depend on the sampled answer leaves the average step
-              unchanged. Later methods differ mostly in how they pick it. PPO learns a <Term id="valueFunction">value function</Term> for it, and GRPO uses the
+              unchanged. Later methods differ mostly in how they pick it. <Term id="ppo">PPO</Term> learns a <Term id="valueFunction">value function</Term> for it, and{" "}
+              <Term id="grpo">GRPO</Term> uses the
               average reward of several answers to the same prompt, as on the <a href="#align/preference">page about preference optimization</a>.
             </>
           }
@@ -149,9 +150,13 @@ export default function RlLesson() {
               <Tex tex="R - b" />
               を
               <Term id="advantage">アドバンテージ</Term>
-              と呼びます。答えが期待よりよければ正、悪ければ負になります。Williamsは、サンプリングした答えによらないベースラインなら、ステップの平均は変わらないことを示しました。このあとに出てくる方法は、おもにこのベースラインの選び方が違います。PPOは
+              と呼びます。答えが期待よりよければ正、悪ければ負になります。Williamsは、サンプリングした答えによらないベースラインなら、ステップの平均は変わらないことを示しました。このあとに出てくる方法は、おもにこのベースラインの選び方が違います。
+              <Term id="ppo">PPO</Term>
+              は
               <Term id="valueFunction">価値関数</Term>
-              を学習してベースラインにし、GRPOは同じプロンプトへのいくつかの答えの平均の報酬を使います。詳しくは
+              を学習してベースラインにし、
+              <Term id="grpo">GRPO</Term>
+              は同じプロンプトへのいくつかの答えの平均の報酬を使います。詳しくは
               <a href="#align/preference">選好最適化のページ</a>
               で学びます。
             </>

@@ -169,16 +169,15 @@ export default function LearningTheoryLesson() {
           en={
             <>
               Suppose you could collect many training sets and train on each one. The results would differ in two ways. Bias is
-              how far their average is from the truth. A rule that is too simple misses in the same way every time. (It is a
-              different thing from the number b in wx + b.) Variance is how much the results scatter around their average. A
+              how far their average is from the truth. A rule that is too simple misses in the same way every time. (The number b
+              in wx + b is also called a bias, but it is a different thing.) Variance is how much the results scatter around their average. A
               rule that is too flexible follows the noise in its own examples. Making one smaller usually makes the other
               larger. This is the <Term id="biasVarianceTradeoff">bias-variance tradeoff</Term>.
             </>
           }
           ja={
             <>
-              学習データを何組も集めて、それぞれで学習できるとしましょう。結果の外れ方は、2つに分けられます。1つ目のバイアスは、結果の平均が、本当の規則からどれだけ離れているかを表します。単純すぎる規則は、毎回同じように外れます（wx
-              + b のbも英語ではバイアスと呼びますが、別のものです）。2つ目のバリアンスは、結果がその平均のまわりにどれだけ散らばるかを表します。柔軟すぎる規則は、自分の例に含まれるノイズまで追いかけてしまいます。ふつう、片方を小さくすると、もう片方が大きくなります。これを
+              学習データを何組も集めて、それぞれで学習できるとしましょう。結果の外れ方は、2つに分けられます。1つ目のバイアスは、結果の平均が、本当の規則からどれだけ離れているかを表します。単純すぎる規則は、毎回同じように外れます（wx + b のbもバイアスと呼ばれますが、これとは別のものです）。2つ目のバリアンスは、結果がその平均のまわりにどれだけ散らばるかを表します。柔軟すぎる規則は、自分の例に含まれるノイズまで追いかけてしまいます。ふつう、片方を小さくすると、もう片方が大きくなります。これを
               <Term id="biasVarianceTradeoff">バイアスとバリアンスのトレードオフ</Term>
               と呼びます。
             </>
@@ -189,7 +188,7 @@ export default function LearningTheoryLesson() {
         <T
           en={
             <>
-              For a long time the lesson was to stop in the middle. Then large{" "}
+              For a long time the lesson was to pick a model in the middle, neither too simple nor too flexible. Then large{" "}
               <Term id="neuralNetwork">neural networks</Term> broke the pattern. They have more
               parameters than examples, fit the training data perfectly, and still work on new data. If you keep adding
               parameters, the error first falls, then rises, then falls a second time. This is{" "}
@@ -199,7 +198,7 @@ export default function LearningTheoryLesson() {
           }
           ja={
             <>
-              そのため、長い間「ちょうど中間で止める」のがよいとされてきました。ところが、大きな
+              そのため長い間、単純すぎず柔軟すぎない、中間のモデルを選ぶのがよいとされてきました。ところが、大きな
               <Term id="neuralNetwork">ニューラルネットワーク</Term>
               は、この型に当てはまりませんでした。例の数よりパラメータの数が多く、学習データに完全に合わせているのに、新しいデータでもうまく働くのです。パラメータを増やし続けると、誤差はまず下がり、次に上がり、そのあともう一度下がります。これを
               <Term id="doubleDescent">二重降下</Term>

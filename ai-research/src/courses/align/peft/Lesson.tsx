@@ -93,7 +93,7 @@ export default function PeftLesson() {
               guessed that this update has a low <Term id="rank">rank</Term>. In other words, a few directions carry most of the change. If so, you can write it as a tall,
               thin matrix <Tex tex="B" /> times a short, wide matrix <Tex tex="A" />, with only <Tex tex="r" /> columns and rows in between. That is{" "}
               <Term id="lora">LoRA</Term>. A <Tex tex="d \times k" /> update needs <Tex tex="dk" /> numbers, and the pair needs only{" "}
-              <Tex tex="r(d + k)" />. You met this idea on the page about linear algebra.
+              <Tex tex="r(d + k)" />. You met this idea in <a href="#math/linear-algebra">Linear algebra</a>.
             </>
           }
           ja={
@@ -118,7 +118,7 @@ export default function PeftLesson() {
               <Tex tex="dk" />
               個の数が必要ですが、この2つの行列なら
               <Tex tex="r(d + k)" />
-              個ですみます。この考え方は、線形代数のページで出てきました。
+              個ですみます。この考え方は、<a href="#math/linear-algebra">線形代数</a>のページで出てきました。
             </>
           }
         />

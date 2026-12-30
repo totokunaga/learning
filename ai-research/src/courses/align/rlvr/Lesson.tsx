@@ -36,8 +36,8 @@ export default function RlvrLesson() {
               On the page about <a href="#align/reward-models">reward models</a>, the reward came from a learned{" "}
               <Term id="rewardModel">reward model</Term>, and a policy that pushed hard enough found its mistakes. Some tasks have a better judge. A math
               problem with a known final answer can be checked by comparing answers, and code can be checked by running{" "}
-              <Term id="unitTest">unit tests</Term>. Tülu 3 (2024) named reinforcement learning against such checks{" "}
-              <Term id="rlvr">RLVR (reinforcement learning with verifiable rewards)</Term>. The program that checks is the{" "}
+              <Term id="unitTest">unit tests</Term>. When such a check gives the reward, the method is called{" "}
+              <Term id="rlvr">RLVR (reinforcement learning with verifiable rewards)</Term>, a name from Tülu 3 (2024). The program that checks is the{" "}
               <Term id="verifier">verifier</Term>. It usually gives 1 for a right answer and 0 for a wrong one, and the RL step is often{" "}
               <Term id="grpo">GRPO</Term> or <Term id="ppo">PPO</Term> from <a href="#align/preference">the previous page</a>.
             </>

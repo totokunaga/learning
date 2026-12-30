@@ -163,7 +163,7 @@ export default function SftLesson() {
         <T
           en={
             <>
-              Below you can test that on a model of your own. It is the tiny Transformer from the page about the Transformer, pre-trained in your browser on 82
+              Below you can test that on a model of your own. It is the tiny Transformer you met in <a href="#nlp/transformer">Transformer architecture</a>, pre-trained in your browser on 82
               short lines of made-up web text. The lines tell the color of 12 things and the sound of 6 animals, and some are quiz pages with questions and no
               answers. Then it is fine-tuned on 6 chats, each asking the color of one thing, with the template tokens <code>{"<|user|>"}</code>,{" "}
               <code>{"<|assistant|>"}</code>, and <code>{"<|end|>"}</code>. Only the answers carry loss.
@@ -171,7 +171,7 @@ export default function SftLesson() {
           }
           ja={
             <>
-              これを、あなた自身のモデルで確かめてみましょう。使うのは、Transformerのページに出てきた小さなTransformerで、架空のウェブの短い文章82行を使って、ブラウザの中で事前学習します。文章には、12個の物の色と6種類の動物の鳴き声が書かれていて、質問だけが並んで答えのないクイズのページもあります。そのあと、1つの物の色をたずねる会話6件でファインチューニングします。テンプレートのトークンは
+              これを、あなた自身のモデルで確かめてみましょう。使うのは、<a href="#nlp/transformer">Transformerの構造</a>のページに出てきた小さなTransformerで、架空のウェブの短い文章82行を使って、ブラウザの中で事前学習します。文章には、12個の物の色と6種類の動物の鳴き声が書かれていて、質問だけが並んで答えのないクイズのページもあります。そのあと、1つの物の色をたずねる会話6件でファインチューニングします。テンプレートのトークンは
               <code>{"<|user|>"}</code>
               、
               <code>{"<|assistant|>"}</code>
