@@ -191,7 +191,7 @@ export default function LearningTheoryLesson() {
               For a long time the lesson was to pick a model in the middle, neither too simple nor too flexible. Then large{" "}
               <Term id="neuralNetwork">neural networks</Term> broke the pattern. They have more
               parameters than examples, fit the training data perfectly, and still work on new data. If you keep adding
-              parameters, the error first falls, then rises, then falls a second time. This is{" "}
+              parameters, the error on new data first falls, then rises, then falls a second time. This is{" "}
               <Term id="doubleDescent">double descent</Term>. The demo below shows it with a much simpler model, a sum of waves
               with adjustable <Term id="weight">weights</Term>. When many settings fit the data, it takes the one with the smallest weights.
             </>
@@ -200,7 +200,7 @@ export default function LearningTheoryLesson() {
             <>
               そのため長い間、単純すぎず柔軟すぎない、中間のモデルを選ぶのがよいとされてきました。ところが、大きな
               <Term id="neuralNetwork">ニューラルネットワーク</Term>
-              は、この型に当てはまりませんでした。例の数よりパラメータの数が多く、学習データに完全に合わせているのに、新しいデータでもうまく働くのです。パラメータを増やし続けると、誤差はまず下がり、次に上がり、そのあともう一度下がります。これを
+              は、この型に当てはまりませんでした。例の数よりパラメータの数が多く、学習データに完全に合わせているのに、新しいデータでもうまく働くのです。パラメータを増やし続けると、新しいデータでの誤差はまず下がり、次に上がり、そのあともう一度下がります。これを
               <Term id="doubleDescent">二重降下</Term>
               と呼びます。下のデモでは、もっと単純なモデルでこの現象を見ます。
               <Term id="weight">重み</Term>

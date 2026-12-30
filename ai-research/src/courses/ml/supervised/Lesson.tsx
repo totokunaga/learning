@@ -37,7 +37,8 @@ export default function SupervisedLesson() {
           en={
             <>
               Here is a real case. Old Faithful is a hot spring in the United States that shoots water into the air every
-              60 to 90 minutes or so. Visitors want to know how long they will wait. The National Park Service bases its prediction on
+              60 to 90 minutes or so. The records in this course are decades old, from a time when the waits were
+              shorter. Visitors want to know how long they will wait. The National Park Service bases its prediction on
               how long the last eruption lasted. So each example has an input, the length of one eruption, and an answer,
               the wait that followed. An input number like this is a <Term id="feature">feature</Term>. The answer is the{" "}
               <Term id="label">label</Term>. With several features, one example becomes a <Term id="vector">vector</Term>.
@@ -45,7 +46,7 @@ export default function SupervisedLesson() {
           }
           ja={
             <>
-              実際の例を見てみましょう。アメリカにあるオールドフェイスフルは、60〜90分ほどの間隔で熱湯を空へ噴き上げる温泉です。見物客が知りたいのは、次の噴出まで何分待つかです。国立公園局は、直前の噴出がどれだけ続いたかをもとに、次の時刻を予測しています。つまり、1つの例は、噴出の長さという入力と、そのあとの待ち時間という答えの組です。このような入力の数を
+              実際の例を見てみましょう。アメリカにあるオールドフェイスフルは、60〜90分ほどの間隔で熱湯を空へ噴き上げる温泉です。ただし、このコースで使う記録は数十年前のもので、当時は今より待ち時間が短めでした。見物客が知りたいのは、次の噴出まで何分待つかです。国立公園局は、直前の噴出がどれだけ続いたかをもとに、次の時刻を予測しています。つまり、1つの例は、噴出の長さという入力と、そのあとの待ち時間という答えの組です。このような入力の数を
               <Term id="feature">特徴量</Term>
               、答えを
               <Term id="label">ラベル</Term>

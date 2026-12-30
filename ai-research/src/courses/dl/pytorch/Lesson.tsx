@@ -27,8 +27,8 @@ const STEPS: readonly CodeStep[] = [
   {
     lines: [9, 12],
     note: {
-      en: "Hold back 56 points for testing. The DataLoader shuffles the other 200 and hands them out in 13 batches, the last one with only 8 points.",
-      ja: "56個の点をテスト用に取っておきます。残りの200個はDataLoaderが順番をランダムに並べ替え、13個のバッチに分けて渡します。最後のバッチだけは8個です。",
+      en: "Hold back 56 points for validation. The DataLoader shuffles the other 200 and hands them out in 13 batches, the last one with only 8 points.",
+      ja: "56個の点を検証用に取っておきます。残りの200個はDataLoaderが順番をランダムに並べ替え、13個のバッチに分けて渡します。最後のバッチだけは8個です。",
     },
   },
   {
@@ -83,8 +83,8 @@ const STEPS: readonly CodeStep[] = [
   {
     lines: [38, 41],
     note: {
-      en: "The test. eval() switches dropout off, and no_grad() stops the recording to save memory. The loss on held-out points shows whether the model generalizes.",
-      ja: "テストです。eval() でドロップアウトを切り、no_grad() で計算の記録を止めてメモリを節約します。学習に使っていない点での損失を見れば、汎化しているかどうかがわかります。",
+      en: "The validation check, once per epoch. eval() switches dropout off, and no_grad() stops the recording to save memory. The loss on held-out points shows whether the model generalizes.",
+      ja: "エポックごとの検証です。eval() でドロップアウトを切り、no_grad() で計算の記録を止めてメモリを節約します。学習に使っていない点での損失を見れば、汎化しているかどうかがわかります。",
     },
   },
 ];

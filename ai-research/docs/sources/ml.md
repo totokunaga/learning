@@ -10,6 +10,7 @@ The prediction of Old Faithful depends on the length of the previous eruption. I
 Iris petal length and width in cm for 50 versicolor and 50 virginica. The two are not linearly separable | https://archive.ics.uci.edu/dataset/53/iris
 Iris values | https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/datasets/iris.csv
 The Python program prints 8.86 38.14 9.52 | run with python3, and checked in supervised.test.ts
+The faithful records are decades old (cited from Azzalini and Bowman 1990 and Härdle 1991), and earthquakes have lengthened the waits since; today the intervals range from 60 to 110 minutes | https://www.nps.gov/yell/learn/nature/hydrothermal-features.htm ; https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html
 
 ## unsupervised
 

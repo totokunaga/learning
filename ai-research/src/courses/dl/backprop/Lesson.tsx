@@ -190,15 +190,15 @@ export default function BackpropLesson() {
               There is also a weak point. On the way back, every layer multiplies the gradient by its own slope and
               weights. If those factors are mostly below 1, a deep network multiplies many small numbers, and almost
               nothing reaches the first layers. This is the <Term id="vanishingGradient">vanishing gradient</Term>{" "}
-              problem. The S-shaped curve from the last page is a common cause, because its slope is never more than
-              0.25.
+              problem. The S-shaped curve from 0 to 1 on the last page is a common cause, because its slope is never
+              more than 0.25.
             </>
           }
           ja={
             <>
               また、逆伝播には弱点もあります。後ろへ戻る途中で、勾配には、層ごとにその層の傾きと重みが掛けられます。掛ける数の多くが1より小さいと、深いネットワークでは小さな数を何度も掛けることになり、最初のほうの層には勾配がほとんど届きません。これが
               <Term id="vanishingGradient">勾配消失</Term>
-              と呼ばれる問題です。前のページで使ったS字形の曲線は、傾きがどこでも0.25以下なので、よくある原因の1つです。
+              と呼ばれる問題です。前のページで使った、0から1までの値を取るS字形の曲線は、傾きがどこでも0.25以下なので、よくある原因の1つです。
             </>
           }
         />
