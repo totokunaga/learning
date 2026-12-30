@@ -8,5 +8,55 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "author": "Politelyinsulting",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:LCD_subpixels.jpg"
+  },
+  {
+    "id": "clock-gears",
+    "src": "photos/clock-gears.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Helder Mira",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Clock_gears.jpg"
+  },
+  {
+    "id": "galton-board",
+    "src": "photos/galton-board.jpg",
+    "width": 960,
+    "height": 1440,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Exhibit made by Estes Objethos Atelier, photo by Rodrigo.Argenton",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Galton_box.jpg"
+  },
+  {
+    "id": "claude-shannon",
+    "src": "photos/claude-shannon.jpg",
+    "width": 960,
+    "height": 1200,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown photographer, Bell Telephone Laboratories",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069.jpg"
+  },
+  {
+    "id": "morse-key",
+    "src": "photos/morse-key.jpg",
+    "width": 886,
+    "height": 649,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "Kannan shanmugam,Shanmugam studio, Kollam",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Old_telegraph_instruments_morse_key_and_morse_sounder.JPG"
+  },
+  {
+    "id": "homer-saddle",
+    "src": "photos/homer-saddle.jpg",
+    "width": 960,
+    "height": 1280,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Ingolfson",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:West_Homer_Saddle_Above_Homer_Tunnel.jpg"
   }
 ]

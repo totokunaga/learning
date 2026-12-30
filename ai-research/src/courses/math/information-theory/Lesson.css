@@ -1,0 +1,8 @@
+.info-leaf { fill: color-mix(in srgb, var(--s1) 22%, var(--panel)); stroke: var(--s1); stroke-width: 1.4; }
+.info-fork { fill: var(--panel-2); stroke: var(--muted); stroke-width: 1.4; }
+.viz-canvas svg .info-small { font-size: 11.5px; }
+.info-context { margin: 0 0 12px; text-align: center; font-size: 1.1rem; font-weight: 600; }
+.info-seen { fill: color-mix(in srgb, var(--s1) 34%, transparent); }
+.info-now { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.info-guess { max-width: 520px; margin: 16px auto 0; }
+.info-bars { margin-top: 16px; }

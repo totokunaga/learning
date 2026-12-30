@@ -1,0 +1,11 @@
+.opt-roll { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 22px; }
+@media (min-width: 900px) { .opt-roll { grid-template-columns: 3fr 2fr; } }
+.opt-hop { fill: none; stroke: var(--s2); stroke-width: 2; }
+.opt-final { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 14px; font-size: .92rem; }
+.opt-final .on { color: var(--accent); font-weight: 600; }
+.opt-trail { stroke-width: 2.5; }
+.opt-mark { stroke: var(--text); stroke-width: 1.4; stroke-linejoin: round; }
+.opt-goal { stroke: var(--text); stroke-width: 2.5; fill: none; }
+.opt-key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: .9rem; }
+.opt-key span { display: inline-flex; align-items: center; gap: 6px; }
+.opt-key small { color: var(--muted); font-size: .85rem; }

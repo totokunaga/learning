@@ -1,0 +1,8 @@
+.prob-box { fill: var(--panel-2); stroke: var(--line); }
+.prob-box.on { stroke: var(--text); stroke-width: 1.5; }
+.prob-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; margin-top: 8px; font-size: .88rem; }
+.prob-key i { display: inline-block; width: 11px; height: 11px; margin-right: 5px; vertical-align: -1px; }
+.prob-key .ai { background: var(--s2); border-radius: 2px; }
+.prob-key .human { background: var(--s1); border-radius: 50%; }
+.prob-key .flag { box-shadow: 0 0 0 2px var(--text); }
+.prob-gap { margin-top: 18px; }

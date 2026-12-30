@@ -1,0 +1,11 @@
+/* Drawings that several math pages use. Classes start with "mx-". */
+.mx-duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 12px 22px; align-items: center; }
+.mx-map { width: 100%; margin-inline: auto; }
+.mx-border { fill: none; stroke: var(--line); }
+.mx-floor { fill: var(--panel-2); stroke: none; }
+.mx-band { stroke: none; }
+.mx-line { fill: none; stroke-width: 1.2; stroke-opacity: .75; stroke-linecap: round; }
+.mx-arrow { stroke-linecap: round; pointer-events: none; }
+.mx-mesh path { stroke: var(--panel); stroke-width: .6; stroke-linejoin: round; }
+.mx-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.mx-panel-title { color: var(--muted); font-size: .82rem; margin-bottom: 6px; text-align: center; }
