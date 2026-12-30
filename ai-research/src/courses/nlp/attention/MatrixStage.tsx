@@ -73,7 +73,7 @@ export function MatrixStage() {
         {mask === "on" ? (
           head === "how" && row < words.length - 1 && [1, 4, 0].includes(row) && Math.max(...weights) < 0.6 ? (
             <T
-              en={`"${words[row]}" is looking for a state such as "${words.at(-1)}", but that word comes later and is hidden. So its weights are even, and it learns nothing. Only the last row still depends on the last word.`}
+              en={`"${words[row]}" is looking for a state such as "${words.at(-1)}", but that word comes later and is hidden. So its weights are even, and it gets no information. Only the last row still depends on the last word.`}
               ja={`「${words[row]}」は「${words.at(-1)}」のような様子を探していますが、その単語はあとに出てくるので隠されています。そのため重みは均等になり、何の情報も得られません。最後の単語に左右されるのは、最後の行だけになりました。`}
             />
           ) : (

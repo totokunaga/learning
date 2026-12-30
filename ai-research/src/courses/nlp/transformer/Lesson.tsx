@@ -106,7 +106,7 @@ export default function TransformerLesson() {
             <>
               Which block does which job is not planned. It comes out of training, and another random start can divide the work
               in another way. The place of the norm is planned. The model of 2017 normalized after each addition. A 2020 paper
-              showed that this makes early training unstable, so it needs a slow warm-up. GPT-2 and most models since then
+              showed that this makes early training unstable, so it needs a warm-up that raises the learning rate slowly. GPT-2 and most models since then
               normalize the input of each part instead, as in the formula. This is <Term id="preNorm">pre-norm</Term>, and it
               leaves a clean path for the <Term id="gradient">gradient</Term> from the end to the start.
             </>

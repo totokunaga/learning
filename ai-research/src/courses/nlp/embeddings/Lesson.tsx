@@ -228,7 +228,7 @@ export default function EmbeddingsLesson() {
           en={
             <>
               Word2vec and GloVe give a <Term id="staticEmbedding">static embedding</Term>. The word gets the same vector in
-              every sentence. In the table above, the nearest neighbors of apple are Microsoft and software, and the fruit is
+              every sentence. In the GloVe table above, the nearest neighbors of apple are Microsoft and software, and the fruit is
               nowhere near. A <Term id="contextualEmbedding">contextual embedding</Term> is computed again for each sentence, so the
               apple in "apple pie" and the one in "Apple shares" get different vectors. ELMo did this with{" "}
               <Term id="lstm">LSTMs</Term> in early 2018, and BERT did it with a{" "}
@@ -239,7 +239,7 @@ export default function EmbeddingsLesson() {
             <>
               word2vecやGloVeが作るのは、
               <Term id="staticEmbedding">静的埋め込み</Term>
-              です。どの文に出てきても、同じ単語は同じベクトルになります。上の表では、apple（りんご）にいちばん近いのはmicrosoftやsoftwareで、果物の仲間は近くにいません。一方、
+              です。どの文に出てきても、同じ単語は同じベクトルになります。上のGloVeの表では、apple（りんご）にいちばん近いのはmicrosoftやsoftwareで、果物の仲間は近くにいません。一方、
               <Term id="contextualEmbedding">文脈化埋め込み</Term>
               は、文ごとに計算し直します。そのため、「アップルパイ」のappleと「アップルの株」のappleは、違うベクトルになります。2018年の初めにはELMoが
               <Term id="lstm">LSTM</Term>

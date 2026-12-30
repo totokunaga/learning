@@ -89,8 +89,9 @@ export default function PositionsLesson() {
               But in language, distance matters more than place. An adjective belongs to the noun next to it, on line 1
               and on line 900. In 2021, Jianlin Su and colleagues proposed <Term id="rope">RoPE</Term>, which adds nothing.
               It cuts the query and the key into pairs of numbers, treats each pair as a hand of a clock, and turns it by an angle
-              that grows with the position. The <Term id="dotProduct">dot product</Term> of two hands depends only on the
-              angle between them, so it depends only on the distance.
+              that grows with the position. When two hands turn by the same angle, their{" "}
+              <Term id="dotProduct">dot product</Term> stays the same. So the score depends on how far apart the two tokens
+              are, not on where they stand.
             </>
           }
           ja={
@@ -98,9 +99,9 @@ export default function PositionsLesson() {
               しかし、言葉にとって大切なのは、場所そのものよりも距離です。形容詞が隣の名詞にかかるのは、1行目でも900行目でも同じです。2021年に、Jianlin
               Suらは、何も足さない方法である
               <Term id="rope">RoPE</Term>
-              を提案しました。この方法では、クエリとキーを2つずつの数の組に分け、それぞれの組を時計の針と考えて、位置に比例する角度だけ回します。2本の針の
+              を提案しました。この方法では、クエリとキーを2つずつの数の組に分け、それぞれの組を時計の針と考えて、位置に比例する角度だけ回します。2本の針を同じ角度だけ回しても、
               <Term id="dotProduct">内積</Term>
-              は、間の角度だけで決まります。つまり、距離だけで決まるのです。
+              は変わりません。そのため、スコアに効いてくるのは、2つのトークンがどこにあるかではなく、どれだけ離れているかです。
             </>
           }
         />
@@ -130,15 +131,16 @@ export default function PositionsLesson() {
         <T
           en={
             <>
-              The dials are simplified. Both words have the same content, there are only 4 pairs, and their speeds use a base
-              of 100. A real head has 32 pairs or more and a base of 10,000 or higher. RoPE is used in LLaMA, Mistral, and
+              The dials are simplified. Both words have the same content, and there are only 4 pairs. Each dial turns slower
+              than the one before, and a number called the base sets how slow the slowest dial gets. Here the base is 100. A
+              real head has 32 pairs or more and a base of 10,000 or higher. RoPE is used in LLaMA, Mistral, and
               Qwen, and it is the usual choice in open models. <Term id="alibi">ALiBi</Term>, also from 2021, is even simpler.
               It turns nothing and only lowers each score in proportion to the distance.
             </>
           }
           ja={
             <>
-              この文字盤は、簡単にしたものです。2つの単語の中身は同じで、組は4つしかなく、速さの底（ベース）は100です。実際のヘッドには32組以上あり、底は10,000か、それより大きな値です。RoPEは、LLaMA、Mistral、Qwenなどで使われ、公開されているモデルではいちばん一般的な方法です。同じ2021年に発表された
+              この文字盤は、簡単にしたものです。2つの単語の中身は同じで、組は4つしかありません。また、文字盤は1つ進むごとに遅く回り、いちばん遅い文字盤がどこまで遅くなるかは、底（ベース）と呼ばれる数で決まります。ここでは、底は100です。実際のヘッドには32組以上あり、底は10,000か、それより大きな値です。RoPEは、LLaMA、Mistral、Qwenなどで使われ、公開されているモデルではいちばん一般的な方法です。同じ2021年に発表された
               <Term id="alibi">ALiBi</Term>
               は、さらに単純です。何も回さず、距離に比例してスコアを下げるだけです。
             </>
