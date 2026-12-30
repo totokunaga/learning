@@ -1,0 +1,23 @@
+.ssl-sentence { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 16px; }
+.ssl-word { min-width: 40px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; font-size: 1.05rem; transition: opacity .2s, background .2s; }
+.ssl-word:hover:not(:disabled) { border-color: var(--accent); }
+.ssl-word:disabled { cursor: default; }
+.ssl-word.hidden { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; min-width: 64px; }
+.ssl-word.later { opacity: .35; }
+.ssl-pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px 24px; }
+.ssl-head { color: var(--muted); font-size: .88rem; margin-bottom: 8px; }
+.ssl-examples { margin: 0; padding: 0; list-style: none; display: grid; gap: 3px; font-size: .9rem; }
+.ssl-examples li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 8px; border-left: 3px solid transparent; border-radius: 4px; }
+.ssl-examples li.on { border-color: var(--accent); background: var(--panel-2); }
+.ssl-answer { font-weight: 700; white-space: nowrap; }
+.ssl-note { margin: 8px 0 0; color: var(--muted); font-size: .85rem; }
+.ssl-picture { cursor: pointer; }
+.ssl-picture:focus { outline: none; }
+.ssl-picture:focus-visible rect:first-child { stroke: var(--accent) !important; stroke-width: 4; }
+.ssl-grids { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 560px; margin-inline: auto; }
+.ssl-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ssl-tile { display: grid; justify-items: center; gap: 3px; padding: 5px 0 3px; border: 2px solid var(--line); border-radius: 8px; background: var(--panel-2); cursor: pointer; font-size: .78rem; line-height: 1.3; white-space: nowrap; }
+.ssl-tile:hover { border-color: var(--muted); }
+.ssl-tile.given { border-color: var(--accent); }
+.ssl-tile.wrong { border-color: var(--bad); }
+@media (max-width: 700px) { .ssl-pair:not(.ssl-grids) { grid-template-columns: minmax(0, 1fr); } .ssl-grids { gap: 10px; } .ssl-grid { gap: 4px; } .ssl-tile { font-size: .7rem; } }

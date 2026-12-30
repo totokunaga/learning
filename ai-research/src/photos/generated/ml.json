@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "id": "old-faithful-sign",
+    "src": "photos/old-faithful-sign.jpg",
+    "width": 960,
+    "height": 639,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "CGP Grey",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2006-07-29_-_06_-_Road_Trip_-_Day_06_-_United_States_-_Wyoming_-_Yellowstone_National_Park_-_Sign_-_4888668741.jpg"
+  },
+  {
+    "id": "iris-versicolor",
+    "src": "photos/iris-versicolor.jpg",
+    "width": 960,
+    "height": 960,
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "author": "D. Gordon E. Robertson",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blue_Flag,_Ottawa.jpg"
+  },
+  {
+    "id": "iris-virginica",
+    "src": "photos/iris-virginica.jpg",
+    "width": 960,
+    "height": 960,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Eric Hunt",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iris_virginica_2.jpg"
+  },
+  {
+    "id": "snow-cholera-map",
+    "src": "photos/snow-cholera-map.jpg",
+    "width": 960,
+    "height": 901,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "John Snow",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg"
+  },
+  {
+    "id": "book-scanner",
+    "src": "photos/book-scanner.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Dvortygirl",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Internet_Archive_book_scanner_1.jpg"
+  },
+  {
+    "id": "slot-machines",
+    "src": "photos/slot-machines.jpg",
+    "width": 960,
+    "height": 608,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Eric J. Seaich Co., Salt Lake City, Utah",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:One-Armed_Bandits_at_Stockmen%27s_Hotel,_Elko,_Nevada_(83581).jpg"
+  },
+  {
+    "id": "rich-sutton",
+    "src": "photos/rich-sutton.jpg",
+    "width": 960,
+    "height": 918,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Steve Jurvetson",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Rich_Sutton_on_Reinforcement_Learning-_Alpha_Go_Zero_to_60.jpg"
+  },
+  {
+    "id": "leslie-valiant",
+    "src": "photos/leslie-valiant.jpg",
+    "width": 960,
+    "height": 1199,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Dennis Hamilton",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Leslie_Valiant_(34913684313).jpg"
+  },
+  {
+    "id": "exam-hall",
+    "src": "photos/exam-hall.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Wing045",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Exam_Hall.jpeg"
+  }
+]

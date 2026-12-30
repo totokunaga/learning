@@ -1,0 +1,20 @@
+.rl-machines { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.rl-machine { display: grid; gap: 8px; align-content: start; padding: 12px; border: 2px solid var(--line); border-radius: 12px; background: var(--panel-2); transition: border-color .15s; }
+.rl-machine.you, .rl-machine.exploit { border-color: var(--s1); }
+.rl-machine.explore { border-color: var(--s4); }
+.rl-machine-name { display: flex; justify-content: space-between; height: 1.6em; font-size: 1.1rem; }
+.rl-track { position: relative; height: 14px; border-radius: 4px; background: var(--panel); border: 1px solid var(--line); }
+.rl-track > span { position: absolute; inset: 0 auto 0 0; border-radius: 0 3px 3px 0; }
+.rl-track > i { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1.5px; background: var(--text); }
+.rl-machine-text { min-height: 3.1em; font-size: .85rem; line-height: 1.5; }
+.rl-machine .btn { padding: 7px 8px; background: var(--panel); }
+.rl-long { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+.rl-cell.editable { cursor: pointer; }
+.rl-cell:focus { outline: none; }
+.rl-cell:focus-visible rect { stroke: var(--accent) !important; stroke-width: 3; }
+.rl-value { font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--panel-2); stroke-width: 3px; stroke-linejoin: round; }
+.rl-table-scroll { overflow-x: auto; }
+.rl-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.rl-table th, .rl-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.rl-table thead th { color: var(--muted); font-weight: 600; }
+@media (max-width: 700px) { .rl-machines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

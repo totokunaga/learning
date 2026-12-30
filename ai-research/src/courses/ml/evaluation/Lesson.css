@@ -1,0 +1,15 @@
+.ev-hold { margin-top: 12px; }
+.ev-slider { margin-bottom: 12px; }
+.ev-errors, .ev-scores { margin-top: 14px; }
+/* No series owns the threshold, so its handle takes the color of its line. */
+.ev-threshold .viz-handle-dot { fill: var(--text) !important; }
+.ev-cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+.ev-cell { padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--good); border-radius: 8px; background: var(--panel-2); }
+.ev-cell.bad { border-left-color: var(--bad); }
+.ev-cell dt { font-size: .85rem; color: var(--muted); }
+.ev-cell dd { margin: 0; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ev-leak { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+.ev-leak h4 { margin: 14px 0 6px; font-size: .95rem; }
+.ev-note { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: .88rem; }
+.ev-box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--text); border-radius: 3px; }
+@media (max-width: 700px) { .ev-leak { grid-template-columns: minmax(0, 1fr); } }
