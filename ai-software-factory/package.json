@@ -15,6 +15,7 @@
     "lint:prose": "bun scripts/prose-lint.ts",
     "shots": "bun scripts/shots.ts",
     "check": "bun scripts/check.ts",
+    "shots:scenes": "bun scripts/scene-shots.ts",
     "shots:click": "bun scripts/click-shots.ts"
   },
   "dependencies": {

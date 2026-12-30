@@ -1,9 +1,12 @@
 import { MotionConfig } from "motion/react";
 import { RealPhotos } from "../../components/RealPhotos";
+import { SceneFigure } from "../../components/scene/SceneFigure";
 import { Callout, KeyTerms, Stage } from "../../components/ui";
 import { T } from "../../i18n";
 import { CheckOrder } from "./verify/CheckOrder";
 import { HoldoutLab } from "./verify/HoldoutLab";
+import { SATISFACTION } from "./verify/satisfaction.scene";
+import { TWIN } from "./verify/twin.scene";
 import "./Verify.css";
 
 export default function VerifyLesson() {
@@ -122,6 +125,7 @@ export default function VerifyLesson() {
           }
         />
       </p>
+      <SceneFigure scene={SATISFACTION} />
       <p>
         <T
           en={
@@ -141,6 +145,7 @@ export default function VerifyLesson() {
           }
         />
       </p>
+      <SceneFigure scene={TWIN} />
       <RealPhotos ids={["a350-simulator"]} />
 
       <h2>

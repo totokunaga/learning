@@ -1,10 +1,12 @@
 import { MotionConfig } from "motion/react";
+import { SceneFigure } from "../../components/scene/SceneFigure";
 import { Callout, KeyTerms, Metrics, Stage } from "../../components/ui";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T, useT } from "../../i18n";
 import { Checklist } from "./adopt/Checklist";
 import { EvidenceReader } from "./adopt/EvidenceReader";
 import { RECAP } from "./adopt/recap";
+import { TRIAL } from "./adopt/trial.scene";
 import "./Adopt.css";
 
 export default function AdoptLesson() {
@@ -32,6 +34,7 @@ export default function AdoptLesson() {
           }
         />
       </p>
+      <SceneFigure scene={TRIAL} />
       <p>
         <T
           en={

@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
+import { SceneFigure } from "../../../components/scene/SceneFigure";
+import { FAILURE_SCENES } from "./failures.scene";
 import { FAILURE, FAILURES, REPORTS, type FailureId } from "./failures";
 
 const FACTS: readonly { key: "sign" | "cause" | "fix" | "seen"; name: Bi }[] = [
@@ -83,6 +85,7 @@ export function Diagnosis() {
                 })}
               </p>
             )}
+            {solved && <SceneFigure scene={FAILURE_SCENES[report.answer]} />}
             {solved && (
               <dl className="pit-card">
                 {FACTS.map((x) => (

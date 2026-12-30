@@ -1,0 +1,25 @@
+.scene { margin: 22px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.scene-title { font-weight: 700; margin-bottom: 8px; }
+.scene-picture, .stage .scene-picture { display: block; width: 100%; max-width: 580px; height: auto; margin: 0 auto; font-family: var(--font); }
+.scene figcaption { max-width: 580px; margin: 10px auto 0; line-height: 1.6; }
+.scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: 580px; margin: 10px auto 0; }
+.scene-controls .btn { padding: 5px 12px; font-size: .88rem; }
+.scene-play { min-width: 9.5em; }
+.scene-count { margin-left: auto; color: var(--muted); font-size: .85rem; }
+
+.scene-track { stroke: var(--line); stroke-width: 2; stroke-dasharray: 4 4; }
+.scene-zone rect { fill: var(--panel-2); stroke: var(--line); }
+.scene-zone text { fill: var(--muted); font-weight: 700; }
+.scene-prop { color: var(--text); transition: color .4s; }
+.scene-prop path { fill: currentColor; }
+.scene-prop.person, .scene-prop.warn { color: var(--warn); }
+.scene-prop.agent { color: var(--electron); }
+.scene-prop.check { color: var(--accent); }
+.scene-prop.good { color: var(--good); }
+.scene-prop.bad { color: var(--bad); }
+.scene-prop.muted { color: var(--muted); }
+.scene-label { fill: var(--text); font-weight: 600; }
+.scene-mark circle { fill: var(--muted); stroke: var(--panel); stroke-width: 1.5; }
+.scene-mark.pass circle { fill: var(--good); }
+.scene-mark.fail circle { fill: var(--bad); }
+.scene-mark text { fill: var(--on-accent); font-weight: 800; }

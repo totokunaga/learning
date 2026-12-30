@@ -1,10 +1,13 @@
 import { MotionConfig } from "motion/react";
 import { RealPhotos } from "../../components/RealPhotos";
+import { SceneFigure } from "../../components/scene/SceneFigure";
 import { Callout, KeyTerms, Stage, Term } from "../../components/ui";
 import { GLOSSARY } from "../../glossary";
 import { T } from "../../i18n";
 import { ContextWindow } from "./context/ContextWindow";
 import { SpecSharpener } from "./context/SpecSharpener";
+import { GUIDES } from "./context/guides.scene";
+import { SESSIONS } from "./context/sessions.scene";
 import "./Context.css";
 
 export default function ContextLesson() {
@@ -164,6 +167,7 @@ export default function ContextLesson() {
           }
         />
       </p>
+      <SceneFigure scene={GUIDES} />
       <KeyTerms
         terms={[
           {
@@ -219,6 +223,7 @@ export default function ContextLesson() {
           }
         />
       </p>
+      <SceneFigure scene={SESSIONS} />
       <pre className="ctx-progress">
         <T
           en={

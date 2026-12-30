@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { decide, EXAMPLES, ROUTES, type Change } from "./route";
-import { attack, leaks, type Powers } from "./attack";
+import { attack, leaks, POWERS, type Powers } from "./attack";
+import { leakPoses, listLeft } from "./leak";
 
 const flags = [false, true];
 const allChanges: readonly Change[] = flags.flatMap((sensitive) =>
@@ -46,4 +47,15 @@ describe("lethal trifecta", () => {
     expect(attack({ untrusted: true, private: false, send: true }).map((s) => s.result)).toEqual(["done", "blocked", "not-reached"]);
     expect(attack({ untrusted: false, private: true, send: true }).map((s) => s.result)).toEqual(["blocked", "not-reached", "not-reached"]);
   });
+});
+
+it("draws the guest list with the stranger only when the list leaks", () => {
+  for (const untrusted of flags)
+    for (const priv of flags)
+      for (const send of flags) {
+        const has: Powers = { untrusted, private: priv, send };
+        const end = leakPoses(has, POWERS.length);
+        expect(listLeft(end)).toBe(leaks(has));
+        expect(end.wall!.shown).toBe(!leaks(has));
+      }
 });

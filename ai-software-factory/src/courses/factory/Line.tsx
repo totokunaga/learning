@@ -1,9 +1,11 @@
 import { MotionConfig } from "motion/react";
+import { SceneFigure } from "../../components/scene/SceneFigure";
 import { Callout, KeyTerms, Stage } from "../../components/ui";
 import { RealPhotos } from "../../components/RealPhotos";
 import { T } from "../../i18n";
 import { Tour } from "./line/Tour";
 import { FaultInjector } from "./line/FaultInjector";
+import { LOOP } from "./line/loop.scene";
 import "./Line.css";
 
 export default function LineLesson() {
@@ -214,6 +216,7 @@ export default function LineLesson() {
           }
         />
       </p>
+      <SceneFigure scene={LOOP} />
       <Callout kind="idea">
         <p>
           <T

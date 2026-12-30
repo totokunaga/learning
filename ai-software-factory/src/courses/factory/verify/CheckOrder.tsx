@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
+import { SHAPES } from "../../../components/scene/shapes";
+import { useTicker } from "../../../components/ui";
 import { T, useLang, useT, type Bi, type Lang } from "../../../i18n";
 import { catchAll, catchFlaw, CHEAP_FIRST, CHECKS, FLAWS, move, type CheckId, type FlawId, type Spent } from "./checks";
 
@@ -34,14 +36,40 @@ const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 const BEST = catchAll(CHEAP_FIRST);
 
+/** The flaw itself, moving down the list until a check catches it. */
+function Flaw() {
+  return (
+    <motion.span layoutId="ver-flaw" className="ver-flaw" transition={{ type: "spring", stiffness: 300, damping: 32 }} aria-hidden>
+      <svg viewBox="0 0 24 24">
+        <path d={SHAPES.bug} fill="currentColor" fillRule="evenodd" />
+      </svg>
+    </motion.span>
+  );
+}
+
 export function CheckOrder() {
   const t = useT();
   const lang = useLang();
   const [order, setOrder] = useState(START);
   const [flaw, setFlaw] = useState<FlawId>("unused");
   const { ran, ...spent } = catchFlaw(order, flaw);
+  const last = ran.length - 1;
+  const reduced = useReducedMotion();
+  /** How many checks the flaw has gone past. A new flaw or a new order starts it from the top. */
+  const [passed, setPassed] = useState(0);
+  const at = reduced ? last : Math.min(passed, last);
+  useTicker(at < last, 700, () => setPassed(at + 1));
   const all = catchAll(order);
   const isBest = all.seconds === BEST.seconds && all.cents === BEST.cents;
+
+  const pick = (f: FlawId) => {
+    setFlaw(f);
+    setPassed(0);
+  };
+  const reorder = (next: readonly CheckId[]) => {
+    setOrder(next);
+    setPassed(0);
+  };
 
   const readout = (label: Bi, value: Spent, tone: string) => (
     <div className="ver-readout">
@@ -59,7 +87,7 @@ export function CheckOrder() {
           <T en="Flaw" ja="問題" />
         </span>
         {FLAWS.map((f) => (
-          <button key={f} type="button" role="radio" aria-checked={f === flaw} className={f === flaw ? "ver-pill on" : "ver-pill"} onClick={() => setFlaw(f)}>
+          <button key={f} type="button" role="radio" aria-checked={f === flaw} className={f === flaw ? "ver-pill on" : "ver-pill"} onClick={() => pick(f)}>
             {t(FLAW_LABEL[f])}
           </button>
         ))}
@@ -67,23 +95,23 @@ export function CheckOrder() {
 
       <ol className="ver-order">
         {order.map((id, i) => {
-          const state = i < ran.length - 1 ? "missed" : i === ran.length - 1 ? "caught" : "idle";
+          const state = i < at ? "missed" : i > last ? "idle" : i > at ? "waiting" : at === last ? "caught" : "looking";
           const c = CHECKS[id];
           return (
             <motion.li key={id} layout transition={{ type: "spring", stiffness: 400, damping: 34 }} className={`ver-check ${state}`}>
-              <span className="ver-check-n mono">{i + 1}</span>
+              <span className="ver-check-n mono">{i === at ? <Flaw /> : i + 1}</span>
               <span className="ver-check-name">{t(CHECK_LABEL[id])}</span>
               <span className="ver-check-cost mono">
                 {time(c.seconds, lang)} · {money(c.cents)}
               </span>
               <span className="ver-check-state">
-                {t({ missed: { en: "sees nothing", ja: "気づかない" }, caught: { en: "catches it", ja: "見つける" }, idle: { en: "never runs", ja: "実行されない" } }[state])}
+                {t({ missed: { en: "sees nothing", ja: "気づかない" }, caught: { en: "catches it", ja: "見つける" }, idle: { en: "never runs", ja: "実行されない" }, looking: { en: "looking", ja: "確認中" }, waiting: { en: "", ja: "" } }[state])}
               </span>
               <span className="ver-check-move">
-                <button type="button" disabled={i === 0} onClick={() => setOrder(move(order, i, -1))} aria-label={t({ en: `Move ${CHECK_LABEL[id].en} up`, ja: `${CHECK_LABEL[id].ja}を上へ` })}>
+                <button type="button" disabled={i === 0} onClick={() => reorder(move(order, i, -1))} aria-label={t({ en: `Move ${CHECK_LABEL[id].en} up`, ja: `${CHECK_LABEL[id].ja}を上へ` })}>
                   ▲
                 </button>
-                <button type="button" disabled={i === order.length - 1} onClick={() => setOrder(move(order, i, 1))} aria-label={t({ en: `Move ${CHECK_LABEL[id].en} down`, ja: `${CHECK_LABEL[id].ja}を下へ` })}>
+                <button type="button" disabled={i === order.length - 1} onClick={() => reorder(move(order, i, 1))} aria-label={t({ en: `Move ${CHECK_LABEL[id].en} down`, ja: `${CHECK_LABEL[id].ja}を下へ` })}>
                   ▼
                 </button>
               </span>
@@ -108,7 +136,7 @@ export function CheckOrder() {
         )}
       </p>
       <div className="controls">
-        <button type="button" className="btn" disabled={order === START} onClick={() => setOrder(START)}>
+        <button type="button" className="btn" disabled={order === START} onClick={() => reorder(START)}>
           <T en="Reset the order" ja="順番を元に戻す" />
         </button>
       </div>

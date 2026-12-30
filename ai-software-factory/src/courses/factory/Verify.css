@@ -44,6 +44,9 @@
 .ver-check.idle { background: var(--panel); border-style: dashed; color: var(--muted); }
 .ver-check.caught { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--panel)); }
 .ver-check-n { color: var(--muted); font-size: .85rem; }
+.ver-check.looking { border-color: var(--warn); }
+.ver-flaw { display: block; width: 20px; height: 20px; color: var(--bad); }
+.stage .ver-flaw svg { width: 100%; height: 100%; }
 .ver-check-name { font-weight: 700; }
 .ver-check-cost { font-size: .85rem; color: var(--muted); }
 .ver-check-state { font-size: .85rem; }

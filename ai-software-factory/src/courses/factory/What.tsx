@@ -1,10 +1,12 @@
 import { MotionConfig } from "motion/react";
+import { SceneFigure } from "../../components/scene/SceneFigure";
 import { Callout, KeyTerms, Stage, Term } from "../../components/ui";
 import { RealPhotos } from "../../components/RealPhotos";
 import { GLOSSARY } from "../../glossary";
 import { T } from "../../i18n";
 import { Levels } from "./what/Levels";
 import { Accounts } from "./what/Accounts";
+import { REQUEST } from "./what/request.scene";
 import "./What.css";
 
 export default function WhatLesson() {
@@ -67,6 +69,7 @@ export default function WhatLesson() {
           }
         />
       </p>
+      <SceneFigure scene={REQUEST} />
       <KeyTerms
         terms={[
           {

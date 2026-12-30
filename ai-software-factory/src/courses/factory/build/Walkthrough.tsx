@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { SHAPES } from "../../../components/scene/shapes";
+import { useTicker } from "../../../components/ui";
 import { T, useT, type Bi } from "../../../i18n";
 import { CASE_LABEL } from "../context/CasePicture";
 import type { CaseId } from "../example/booking";
@@ -77,11 +79,23 @@ const toneOf = (e: FactoryEvent) => (e.kind === "gate" ? (e.failures.length ? "b
 
 const caseName = (id: string): Bi => CASE_LABEL[id as CaseId];
 
+/** The code, or the feedback on it, gliding from station to station. */
+function Moving({ id, shape, tone }: { id: string; shape: "box" | "mail" | "lock"; tone: string }) {
+  return (
+    <motion.span layoutId={id} className={`bld-moving ${tone}`} transition={{ duration: 0.7, ease: "easeInOut" }} aria-hidden>
+      <svg viewBox="0 0 24 24">
+        <path d={SHAPES[shape]} fill="currentColor" fillRule="evenodd" />
+      </svg>
+    </motion.span>
+  );
+}
+
 export function Walkthrough() {
   const t = useT();
   const [replays, setReplays] = useState<ReadonlyMap<RunId, readonly Frame[]> | null>(null);
   const [run, setRun] = useState<RunId>("fixes-itself");
   const [at, setAt] = useState(0);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     void Promise.all(RUNS.map(async (id) => [id, await replay(id)] as const)).then((all) => setReplays(new Map(all)));
@@ -89,6 +103,12 @@ export function Walkthrough() {
 
   const frames = replays?.get(run);
   const frame = frames?.[at];
+  const last = (frames?.length ?? 1) - 1;
+  useTicker(playing && at < last, 3500, () => setAt(at + 1));
+  const go = (to: number) => {
+    setPlaying(false);
+    setAt(to);
+  };
   if (!frames || !frame) return null;
 
   const { event, failures } = frame;
@@ -108,7 +128,7 @@ export function Walkthrough() {
             className={id === run ? "bld-pill on" : "bld-pill"}
             onClick={() => {
               setRun(id);
-              setAt(0);
+              go(0);
             }}
           >
             {t(RUN_LABEL[id])}
@@ -118,11 +138,22 @@ export function Walkthrough() {
 
       <ol className="bld-line-map">
         {stations.map(([id, label]) => (
-          <li key={id} className={id === here ? `bld-station here ${toneOf(event)}` : "bld-station"}>
-            {t(label)}
+          <li key={id}>
+            <span className="bld-slot">
+              {id === here && <Moving id="bld-code" shape="box" tone={toneOf(event)} />}
+              {id === here && frame.told.length > 0 && <Moving id="bld-news" shape={frame.told.some((h) => CASE_LABEL[h as CaseId]) ? "mail" : "lock"} tone="warn" />}
+            </span>
+            <span className={id === here ? `bld-station here ${toneOf(event)}` : "bld-station"}>{t(label)}</span>
           </li>
         ))}
       </ol>
+
+      <p className="bld-note bld-legend">
+        <T
+          en="The box is the code. The envelope is feedback that the agent can read in full. The lock is feedback that says only that the holdout failed."
+          ja="箱はコードです。封筒は、エージェントが内容をすべて読めるフィードバックで、錠前は、隠しシナリオで不合格だったことだけを伝えるフィードバックです。"
+        />
+      </p>
 
       <div className="bld-meters mono">
         <span>
@@ -189,11 +220,21 @@ export function Walkthrough() {
       <pre className="bld-draft mono">{`canBook = ${frame.source}`}</pre>
 
       <div className="controls">
-        <button type="button" className="btn" disabled={at === 0} onClick={() => setAt(at - 1)}>
+        <button type="button" className="btn" disabled={at === 0} onClick={() => go(at - 1)}>
           ◀ <T en="Back" ja="もどる" />
         </button>
-        <button type="button" className="btn primary" disabled={at === frames.length - 1} onClick={() => setAt(at + 1)}>
+        <button type="button" className="btn primary" disabled={at === last} onClick={() => go(at + 1)}>
           <T en="Next event" ja="次の出来事" /> ▶
+        </button>
+        <button
+          type="button"
+          className="btn"
+          onClick={() => {
+            if (at === last) setAt(0);
+            setPlaying(at === last || !playing);
+          }}
+        >
+          {playing && at < last ? <T en="Pause" ja="一時停止" /> : at === last ? <T en="Play again" ja="もう一度見る" /> : <T en="Play all" ja="続けて再生" />}
         </button>
         <span className="bld-steps mono">
           {at + 1} / {frames.length}

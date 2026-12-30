@@ -1,4 +1,5 @@
 import { MotionConfig } from "motion/react";
+import { SceneFigure } from "../../components/scene/SceneFigure";
 import { Callout, KeyTerms, Stage, Term } from "../../components/ui";
 import { RealPhotos } from "../../components/RealPhotos";
 import { GLOSSARY } from "../../glossary";
@@ -7,6 +8,7 @@ import { SideBySide } from "./compare/SideBySide";
 import { Table } from "./compare/Table";
 import { Queue } from "./compare/Queue";
 import { Gains } from "./compare/Gains";
+import { PILEUP } from "./compare/pileup.scene";
 import "./Compare.css";
 
 export default function CompareLesson() {
@@ -183,6 +185,7 @@ export default function CompareLesson() {
           }
         />
       </p>
+      <SceneFigure scene={PILEUP} />
       <Stage
         title={{ en: "Where does the work pile up?", ja: "仕事はどこにたまる？" }}
         hint={{
