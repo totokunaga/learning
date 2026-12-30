@@ -144,7 +144,7 @@ export default function ProfilingLesson() {
               Most bottlenecks are one of five kinds. In data loading, the GPU waits for the CPU to prepare a batch. In
               communication, it waits for an <Term id="allReduce">all-reduce</Term>. With kernel launches, each kernel is so
               short that the GPU finishes it before the CPU has launched the next one, so the{" "}
-              <Term id="launchOverhead">launch overhead</Term> sets the pace. With memory traffic, the GPU is busy, but with{" "}
+              <Term id="launchOverhead">launch overhead</Term> sets the pace. With memory traffic, the GPU is busy, but its time goes to{" "}
               <Term id="memoryBound">memory-bound</Term> element-wise kernels, such as{" "}
               <Term id="activationFunction">activation functions</Term> and normalizations. Each one reads and writes whole
               tensors in <Term id="hbm">HBM</Term>. The fifth is the arithmetic of the matrix multiplies, which is where a

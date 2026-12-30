@@ -136,7 +136,7 @@ export function OverlapStage() {
         ) : (
           <T
             en={`Each bucket's all-reduce runs while the backward pass works on earlier layers. ${percent(Math.max(0, hidden))} of the communication is hidden. Only the all-reduces of the first layers, which finish last, still run after the backward pass.`}
-            ja={`各バケットのAll-Reduceは、バックワードパスが前のほうの層を計算している間に進みます。通信の${percent(Math.max(0, hidden))}が隠れています。バックワードパスのあとまで残るのは、最後に終わる最初のほうの層のAll-Reduceだけです。`}
+            ja={`各バケットのAll-Reduceは、バックワードパスが前のほうの層を計算している間に進みます。通信の${percent(Math.max(0, hidden))}が隠れています。バックワードパスのあとまで残るのは、最初のほうの層のAll-Reduceだけです。これらの層は、バックワードパスで最後に計算されるからです。`}
           />
         )}
       </Readout>

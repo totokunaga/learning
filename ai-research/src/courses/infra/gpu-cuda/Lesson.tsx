@@ -232,7 +232,7 @@ export default function GpuCudaLesson() {
               Patterson named it the roofline model in 2009. A layer of a neural network is a matrix multiplication
               whose <Term id="weight">weights</Term> are read once and then used for every{" "}
               <Term id="token">token</Term> in the <Term id="batch">batch</Term>. The more tokens share one read,
-              the further right the layer moves.
+              the higher the layer's arithmetic intensity, so the further right it moves on the roofline.
             </>
           }
           ja={
@@ -245,7 +245,7 @@ export default function GpuCudaLesson() {
               <Term id="batch">バッチ</Term>
               のすべての
               <Term id="token">トークン</Term>
-              に使う行列の積です。1回の読み込みを共有するトークンが多いほど、層の点は右へ動きます。
+              に使う行列の積です。1回の読み込みを共有するトークンが多いほど層の演算強度は高くなり、ルーフライン上の点は右へ動きます。
             </>
           }
         />

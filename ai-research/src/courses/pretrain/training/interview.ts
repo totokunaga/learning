@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "If the step count is lost, the schedule starts over with warmup and then the peak learning rate, which is far higher than the rate late in a run. If AdamW's averages are lost, the first steps move every weight by about the learning rate. If the data position is lost, the model reads batches it has already seen, or skips some.\n\nA good test is to resume a short run and compare its losses with an uninterrupted run step by step. With every piece of state saved, including the random seeds, the two should match.",
-      ja: "ステップ数が失われると、スケジュールはウォームアップからやり直しになり、学習率は終盤よりずっと高い最大値まで戻ってしまいます。AdamWの平均が失われると、最初の数ステップでは、どの重みもほぼ学習率の分だけ動きます。データの読み出し位置が失われると、すでに読んだバッチをもう一度読んだり、読んでいないバッチを飛ばしたりします。\n\nよい確かめ方は、短い学習を途中から再開して、中断しなかった学習と損失を1ステップずつ比べることです。乱数のシードも含めてすべての状態を保存していれば、2つは一致するはずです。",
+      ja: "ステップ数が失われると、スケジュールはウォームアップからやり直しになり、学習率は終盤よりずっと高い最大値まで戻ってしまいます。AdamWの平均が失われると、最初の数ステップでは、どの重みもほぼ学習率の分だけ動きます。データの読み出し位置が失われると、すでに読んだバッチをもう一度読んだり、読んでいないバッチを飛ばしたりします。\n\nよい確かめ方は、短い学習を途中から再開して、中断しなかった学習と損失を1ステップずつ比べることです。乱数シードも含めてすべての状態を保存していれば、2つは一致するはずです。",
     },
   },
 ];

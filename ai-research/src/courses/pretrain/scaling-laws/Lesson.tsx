@@ -105,8 +105,8 @@ export default function ScalingLawsLesson() {
               Here is why researchers care. A large run costs millions of dollars and cannot be tried twice, while small runs
               are cheap. Fit a law to small runs, and <Term id="extrapolation">extrapolation</Term> tells you what the big run
               will reach before it starts, or which of two recipes will win at scale. Try it with the letter model from the{" "}
-              <a href="#pretrain/training">training page</a>. One ladder doubles the hidden layer and keeps the data fixed. The
-              other keeps the model and doubles the number of examples it reads.
+              <a href="#pretrain/training">training page</a>, in two series of runs. One series doubles the hidden layer and keeps
+              the data fixed. The other keeps the model and doubles the number of examples it reads.
             </>
           }
           ja={
@@ -131,7 +131,7 @@ export default function ScalingLawsLesson() {
       <Stage
         title={{ en: "Predict the largest run", ja: "いちばん大きな学習を予測する" }}
         hint={{
-          en: "Train the four small runs and note what the straight line predicts for the largest. Then train the big ones. How far off was it? Switch to a line above a floor and fit 4, then 5 runs. Last, do the same on the data ladder. Why does no fit see the bend?",
+          en: "Train the four small runs and note what the straight line predicts for the largest. Then train the big ones. How far off was it? Switch to a line above a floor and fit 4, then 5 runs. Last, switch Grow to Data D and do the same. Why does no fit see the bend?",
           ja: "まず小さな4つの学習を行い、いちばん大きな学習について直線が予測する値を書き留めましょう。次に大きな学習も行います。予測はどれだけずれたでしょうか？下限つきの直線に切り替えて、4つ、次に5つの学習に当てはめます。最後に、大きくするものを「データ量 D」に切り替えて、同じことをしましょう。どの当てはめにも曲がりが見えないのはなぜでしょうか？",
         }}
       >
@@ -174,12 +174,12 @@ export default function ScalingLawsLesson() {
               A floor adds a third constant, so the fit needs more runs. With few points, a higher floor and a steeper slope can
               make up for each other. And no fit can see a limit that the small runs never reach. Kaplan found that when the model or the
               data stays fixed while the other grows, the returns shrink. Running out of fresh text is one such limit, and the
-              data ladder runs into it.
+              series that grows the data runs into it.
             </>
           }
           ja={
             <>
-              下限を入れると定数が3つになるので、当てはめにはもっと多くの学習が必要です。点が少ないと、下限を高くした分を傾きを急にすることで補えてしまい、2つを区別できないのです。さらに、小さな学習が届かない限界は、どんな当てはめにも見えません。Kaplanらは、モデルとデータの片方を固定してもう片方だけを大きくすると、得られる改善が小さくなることを見つけました。新しい文章を使い果たすこともそうした限界の1つで、データを増やす一連の学習は、ちょうどそこにぶつかっています。
+              下限を入れると定数が3つになるので、当てはめにはもっと多くの学習が必要です。点が少ないと、下限を高くしても、傾きを急にすれば同じくらいよく当てはまってしまうので、2つを区別できません。さらに、小さな学習が届かない限界は、どんな当てはめにも見えません。Kaplanらは、モデルとデータの片方を固定してもう片方だけを大きくすると、得られる改善が小さくなることを見つけました。新しい文章を使い果たすこともそうした限界の1つで、データを増やす一連の学習は、ちょうどそこにぶつかっています。
             </>
           }
         />

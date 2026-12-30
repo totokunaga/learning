@@ -66,8 +66,8 @@ const EXPLAIN: Readonly<Record<Cause, { why: Bi; fix: Bi }>> = {
       ja: "GPUはバックワードパスを終えたあと、ネットワークの行で6回のAll-Reduceが順に進む間、何もしていません。各層の勾配はもっと早くそろっていたのに、どれもバックワードパスの終わりを待っています。",
     },
     fix: {
-      en: "Each layer's all-reduce now starts as soon as its gradients exist, while the backward pass goes on, as PyTorch's DDP does with its buckets. Only the last layer's all-reduce is left after the backward pass.",
-      ja: "PyTorchのDDPがバケットで行うように、各層のAll-Reduceを、勾配ができたらすぐ、バックワードパスの途中で始めます。バックワードパスのあとに残るのは、最後の層のAll-Reduceだけです。",
+      en: "Each layer's all-reduce now starts as soon as its gradients exist, while the backward pass goes on, as PyTorch's DDP does with its buckets. Only the all-reduce of the layer whose gradients come last is left after the backward pass.",
+      ja: "PyTorchのDDPがバケットで行うように、各層のAll-Reduceを、勾配ができたらすぐ、バックワードパスの途中で始めます。バックワードパスのあとに残るのは、勾配がいちばん最後にできた層のAll-Reduceだけです。",
     },
   },
   memory: {

@@ -175,7 +175,7 @@ export default function InferenceLesson() {
           }
           ja={
             <>
-              キャッシュそのものも、メモリを無駄にします。2023年のvLLMの論文によると、ありうるいちばん長い答えのために、リクエストごとに長い1つの領域を確保しておく方式では、KVキャッシュのメモリのうち実際のトークンに使われていたのは20.4%から38.2%だけでした。Woosuk
+              キャッシュそのものも、メモリを無駄にします。システムによっては、ありうるいちばん長い答えに合わせて、リクエストごとに長い領域を1つ確保しておきます。2023年のvLLMの論文によると、こうしたシステムでは、KVキャッシュのメモリのうち実際のトークンに使われていたのは20.4%から38.2%だけでした。Woosuk
               Kwonらは、オペレーティングシステムの考え方を借りました。
               <Term id="pagedKvCache">ページ化KVキャッシュ</Term>
               では、系列が伸びるのに合わせて、決まった大きさの小さなブロックを配ります。無駄はほとんどなくなり、スループットは2倍から4倍になったと報告されています。
@@ -204,12 +204,11 @@ export default function InferenceLesson() {
           }
           ja={
             <>
-              デコードの1回の計算は重みの読み込みで時間が決まるので、大きなモデルは、1トークン分とほぼ同じコストで、いくつものトークンを1回で評価できるはずです。2022年にGoogleのYaniv
-              Leviathan、Matan Kalman、Yossi
-              Matiasが、そして2023年にはそれとは別にDeepMindのCharlie
-              Chenらが発表した
+              デコードの1回の計算は重みの読み込みで時間が決まるので、大きなモデルは、1トークン分とほぼ同じコストで、いくつものトークンを1回で評価できるはずです。
               <Term id="speculativeDecoding">投機的デコーディング</Term>
-              は、これを使います。小さな
+              は、この性質を使います。2022年にGoogleのYaniv Leviathan、Matan Kalman、Yossi
+              Matiasが発表し、2023年にはDeepMindのCharlie
+              Chenらも、それとは別に発表しました。小さな
               <Term id="draftModel">ドラフトモデル</Term>
               がk個のトークンを提案し、大きなターゲットモデルがk個をまとめて確かめます。ターゲットの確率をp、ドラフトの確率をqとすると、トークンxを確率
               min(1, p(x) / q(x))
@@ -220,7 +219,7 @@ export default function InferenceLesson() {
         />
       </p>
       <Stage
-        title={{ en: "Speculative sampling on a toy language", ja: "小さな言語で投機的サンプリング" }}
+        title={{ en: "Speculative decoding on a toy language", ja: "小さな言語で投機的デコーディング" }}
         hint={{
           en: "Press Draft and check a few times, then read the table. Why is a token sometimes rejected when q is bigger than p? Then run 20,000 steps with the far draft. Does the first token still follow the target? What does a poor draft cost you?",
           ja: "「提案して確かめる」を何回か押して、表を読みましょう。qがpより大きいトークンが、ときどき却下されるのはなぜでしょうか？次に、遠いドラフトで2万回実行します。最初のトークンは、それでもターゲットに従っていますか？質の悪いドラフトでは、何を失うのでしょうか？",

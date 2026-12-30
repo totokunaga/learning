@@ -317,7 +317,8 @@ export default function QuantizationLesson() {
               to 3 or 4 bits in about four GPU hours. At 4 bits, plain rounding made the{" "}
               <Term id="perplexity">perplexity</Term> of OPT-175B 2.2 points worse, while GPTQ lost only 0.03. AWQ, from
               2023, found that protecting about 1% of the weights, those multiplied by the largest activations, removes much of
-              the error. It protects them by scaling those channels up before rounding.
+              the error. It protects them by scaling those channels up before rounding. A channel is one dimension of a
+              layer's input, together with the weights that multiply it.
             </>
           }
           ja={
@@ -326,7 +327,7 @@ export default function QuantizationLesson() {
               は、学習を終えたモデルを丸める方法で、使うのは多くても少数の入力例だけです。各重みをいちばん近い点に丸めるだけでも8ビットならうまくいきますが、3ビットや4ビットでは誤差が積み重なります。2022年のGPTQは、層の重みを1列ずつ丸めながら、まだ丸めていない重みを調整して、それまでの誤差を打ち消します。入力例には128個の文章を使い、OPT-175BとBLOOM-176Bを約4
               GPU時間で3ビットや4ビットに丸めました。4ビットでは、単純に丸めただけだとOPT-175Bの
               <Term id="perplexity">パープレキシティ</Term>
-              が2.2悪くなったのに対し、GPTQでは0.03しか悪くなりませんでした。2023年のAWQは、いちばん大きな活性化と掛け合わされる約1%の重みを守るだけで、誤差の多くが消えることを見つけました。AWQは、丸める前にそのチャネルを拡大することで、これらの重みを守ります。
+              が2.2悪くなったのに対し、GPTQでは0.03しか悪くなりませんでした。2023年のAWQは、いちばん大きな活性化と掛け合わされる約1%の重みを守るだけで、誤差の多くが消えることを見つけました。AWQは、丸める前にそのチャネルを拡大することで、これらの重みを守ります。チャネルとは、層への入力の1つの次元と、それに掛かる重みをまとめたものです。
             </>
           }
         />

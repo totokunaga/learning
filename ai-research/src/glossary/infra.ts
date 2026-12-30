@@ -413,8 +413,8 @@ export const terms = {
     home: "infra/quantization",
     term: { en: "bfloat16 (bf16)", ja: "bfloat16（bf16）" },
     def: {
-      en: "A 16-bit floating-point format from Google Brain. It covers the same range as 32-bit numbers, but keeps only about 3 decimal digits.",
-      ja: "Google Brainが考えた、16ビットの浮動小数点数の形式です。32ビットの数と同じ範囲を表せますが、10進数で約3桁の精度しか保持されません。",
+      en: "A 16-bit floating-point format from Google Brain. It covers the same range as 32-bit numbers, but keeps only 2 or 3 decimal digits.",
+      ja: "Google Brainが考えた、16ビットの浮動小数点数の形式です。32ビットの数と同じ範囲を表せますが、10進数で2〜3桁の精度しか保持されません。",
     },
   },
   quantizationScale: {

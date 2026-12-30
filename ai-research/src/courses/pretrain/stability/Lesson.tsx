@@ -115,7 +115,7 @@ export default function StabilityLesson() {
               enough, so the problem can be studied at the price of small runs. Below, push the learning rate of the letter model
               from the training page until it breaks, then try to fix it with <Term id="warmup">warmup</Term>. The model has one
               hidden layer of 64 <Term id="neuron">neurons</Term> that use <Term id="relu">ReLU</Term>, which outputs 0 whenever
-              its sum is negative.
+              its sum is negative. A neuron fires when its output is above 0.
             </>
           }
           ja={
@@ -128,7 +128,7 @@ export default function StabilityLesson() {
               <Term id="neuron">ニューロン</Term>
               が並んだ隠れ層が1つあり、各ニューロンは
               <Term id="relu">ReLU</Term>
-              を使います。ReLUは、合計が負なら0を出力します。
+              を使います。ReLUは、合計が負なら0を出力します。出力が0より大きいとき、そのニューロンは発火しているといいます。
             </>
           }
         />
@@ -299,9 +299,9 @@ export default function StabilityLesson() {
           }
           ja={
             <>
-              数がどこまで大きくなると壊れるかは、その数の保存形式で決まります。学習では
+              数がどこまで大きくなると壊れるかは、その数の保存形式で決まります。大半の学習は
               <Term id="mixedPrecision">混合精度学習</Term>
-              を使うので、計算のほとんどは16ビットの
+              で行うので、計算のほとんどは16ビットの
               <Term id="floatingPoint">浮動小数点数</Term>
               で行います。16ビットの形式は2つあり、範囲を決める指数と、桁とに、ビットを違う割合で振り分けています。
             </>

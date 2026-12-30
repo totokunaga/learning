@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Both formats use 16 bits. fp16 spends 5 on the exponent and 10 on the digits, so it is more precise but covers a narrow range. bf16 spends 8 on the exponent and 7 on the digits, so it keeps only 2 or 3 decimal digits. Training cares more about range: an activation or logit that grows past 65,504 becomes infinity, and the run turns to NaN.\n\nfp16 runs multiply the loss by a scale factor that changes during training, and skip steps whose gradients overflow. OPT-175B trained this way and saw divergence come at the same time as its loss scale fell to 0. bf16 needs none of this. Both keep a 32-bit copy of the weights for the updates, and fp16 is still common for inference.",
-      ja: "どちらの形式も16ビットを使います。fp16は指数に5ビット、桁に10ビットを使うので、精度は高いものの、表せる範囲が狭くなります。bf16は指数に8ビット、桁に7ビットを使うので、10進数で2〜3桁しか保持できません。学習で大事なのは範囲のほうです。活性化やロジットが65,504を超えると無限大になり、学習はNaNになってしまいます。\n\nfp16の学習では、学習中に変わるスケールを損失に掛け、勾配がオーバーフローしたステップは飛ばします。OPT-175Bのチームはこの方法で学習し、損失のスケールが0まで落ちるのと同時に発散が起きるのを観察しました。bf16では、こうした工夫がいりません。どちらの場合も、更新用に32ビットの重みの写しを保持します。また、推論では今もfp16がよく使われます。",
+      ja: "どちらの形式も16ビットを使います。fp16は指数に5ビット、桁に10ビットを使うので、精度は高いものの、表せる範囲が狭くなります。bf16は指数に8ビット、桁に7ビットを使うので、10進数で2〜3桁しか保持できません。学習で大事なのは範囲のほうです。活性化やロジットが65,504を超えると無限大になり、学習はNaNになってしまいます。\n\nfp16の学習では、学習中に変わるスケールを損失に掛け、勾配がオーバーフローしたステップは飛ばします。OPT-175Bのチームはこの方法で学習し、損失のスケールが0まで落ちるのと同時に発散が起きるのを観察しました。bf16では、こうした工夫がいりません。どちらの場合も、更新用に32ビットの重みのコピーを保持します。また、推論では今もfp16がよく使われます。",
     },
   },
   {

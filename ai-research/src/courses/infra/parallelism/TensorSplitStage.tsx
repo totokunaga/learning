@@ -97,7 +97,7 @@ export function TensorSplitStage() {
         ) : how === "columns" ? (
           <T
             en={`Each GPU stores ${size} column${size > 1 ? "s" : ""} of W and needs all of X. It computes the same columns of Y, which are already final. An element-wise function such as GELU can run on each GPU's columns right away, before any communication.`}
-            ja={`各GPUはWの列を${size}本ずつ保存し、Xは全体を使います。各GPUが計算するのはYの同じ列で、その値はもう最終的なものです。GELUのような要素ごとの関数なら、通信の前に、各GPUが自分の列にすぐ適用できます。`}
+            ja={`各GPUはWの列を${size}本ずつ保存し、Xは全体を使います。各GPUが計算するのはYの対応する列で、その値はもう最終的なものです。GELUのような要素ごとの関数なら、通信の前に、各GPUが自分の列にすぐ適用できます。`}
           />
         ) : (
           <T

@@ -180,9 +180,9 @@ export default function ComputeOptimalLesson() {
           en={
             <>
               Those constants are disputed. In 2024, Tamay Besiroglu and colleagues at Epoch AI rebuilt the data points from the
-              paper's figures. The published fit did not describe them well, its rounded constants bias its predictions, it
-              disagreed with the paper's other two methods, and its reported uncertainty was too narrow to come from fewer than
-              500 runs. Their refit gives about 20 tokens per parameter, in line with how Chinchilla was actually trained. Why
+              paper's figures, and found four problems with the published fit: it did not describe the points well, its rounded
+              constants biased its predictions, it disagreed with the paper's other two methods, and its reported uncertainty was
+              too narrow to come from fewer than 500 runs. Their refit gives about 20 tokens per parameter, in line with how Chinchilla was actually trained. Why
               Kaplan's answer differed is also debated. Hoffmann's team blamed Kaplan's use of one learning-rate schedule length
               for every run. Pearce and Song (2024) blamed counting parameters without the embeddings, at small scale. Porian
               and colleagues (2024) found three causes: the cost of the last layer, warmup, and tuning the optimizer for each
@@ -229,7 +229,7 @@ export default function ComputeOptimalLesson() {
               <Term id="inference">推論</Term>
               に使われ、トークンを1つ生成するたびに約
               <Tex tex="2N" />
-              FLOPかかります。そのため、小さなモデルを長く学習させるほうが得なこともあります。LLaMAの著者らは2023年、Hoffmannらは100億パラメータのモデルを2000億トークンで学習させるよう勧めているが、自分たちの70億パラメータのモデルは1兆トークンを超えても伸び続けた、と書きました。Llama
+              FLOPかかります。そのため、小さなモデルを長く学習させるほうが得なこともあります。Hoffmannらは、100億パラメータのモデルなら2000億トークンで学習させるよう勧めています。しかしLLaMAの著者らは2023年、自分たちの70億パラメータのモデルが1兆トークンを超えても伸び続けたと書きました。Llama
               3の8Bと70Bのモデルは15兆トークン以上を読みました。8Bなら1パラメータあたり約1,900トークンです。これが
               <Term id="overtraining">オーバートレーニング</Term>
               です。Llama 3の論文によると、こうして学習させた小さなモデルは、推論の費用が同じくらいの計算量最適なモデルより、よい性能を出しました。
