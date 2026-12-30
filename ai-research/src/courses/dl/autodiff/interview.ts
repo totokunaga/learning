@@ -9,7 +9,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Because training has one output, the loss, and a huge number of inputs, the parameters. Reverse mode needs one backward pass for each output, and forward mode needs one pass for each input.",
-      ja: "学習では、出力は損失1つだけなのに、入力にあたるパラメータは膨大な数になるからです。リバースモードに必要な回数は出力の数で決まり、フォワードモードに必要な回数は入力の数で決まります。",
+      ja: "学習では、出力は損失1つだけなのに、入力にあたるパラメータは膨大な数になるからです。リバースモードは出力1つにつき1回、フォワードモードは入力1つにつき1回の計算が必要です。",
     },
     answer: {
       en: "The Jacobian of a loss with n parameters is a single row with n cells. Reverse mode fills a row in one pass. Forward mode fills a column per pass, so it needs n passes. With 7 billion parameters at 1 ms per pass, that is about 81 days for one training step.\n\nReverse mode pays with memory, because it keeps the values of the forward pass. Forward mode is still useful for functions with few inputs, and for multiplying a gradient's own slopes by a vector when it is combined with reverse mode.",
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Both use the same exact rules of calculus, so neither has the error of a nudge. The difference is what they pass around. A symbolic system can repeat the same part of a formula many times, and the result may grow very fast. Automatic differentiation stores each intermediate value once and reuses it.\n\nIt also handles loops and if statements, because it only sees the path that ran. That path can be different for the next input, and then the record is different too.",
-      ja: "どちらも同じ正確な微分の規則を使うので、入力をずらすことによる誤差はありません。違うのは、途中で受け渡すものです。記号微分では、式の同じ部分が何度も繰り返し現れ、結果の式が急激に長くなることがあります。一方、自動微分は、途中の値をそれぞれ1回だけ保存して使い回します。\n\nまた、自動微分はループやif文も扱えます。実際に通った道だけを見るからです。次の入力で通る道が変われば、記録もそれに合わせて変わります。",
+      ja: "どちらも同じ正確な微分の規則を使うので、入力をずらすことによる誤差はありません。違うのは、途中で受け渡すものです。記号微分では、式の同じ部分が何度も繰り返し現れ、結果の式が急激に長くなることがあります。一方、自動微分は、途中の値をそれぞれ1回だけ保存して使い回します。\n\nまた、自動微分は実際に通った道だけを見るので、ループやif文も扱えます。次の入力で通る道が変われば、記録もそれに合わせて変わります。",
     },
   },
 ];

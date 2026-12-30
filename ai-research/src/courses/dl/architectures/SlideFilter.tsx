@@ -188,7 +188,7 @@ export function SlideFilter() {
       <Readout>
         <T
           en={`Multiply each filter number by the pixel under it, 1 if it is drawn and 0 if it is empty, and add them up: ${num(sum)}. The most this filter can reach is ${top}. ${sum >= top * 0.99 ? "This is a perfect match." : sum > 0 ? "This is a partial match." : "There is no match here, so ReLU makes it 0."}`}
-          ja={`フィルターの数と、その下の画素（描いてあれば1、なければ0）を掛けて足し合わせると、${num(sum)}になります。このフィルターの最大値は${top}です。${sum >= top * 0.99 ? "完全に一致しています。" : sum > 0 ? "一部だけ一致しています。" : "ここでは一致しないので、ReLUによって0になります。"}`}
+          ja={`フィルターの各数に、その下の画素の値（描いてあれば1、なければ0）を掛けて足し合わせると、${num(sum)}になります。このフィルターで得られる最大の値は${top}です。${sum >= top * 0.99 ? "完全に一致しています。" : sum > 0 ? "一部だけ一致しています。" : "ここでは一致しないので、ReLUによって0になります。"}`}
         />
       </Readout>
       <PlayerControls player={player} />

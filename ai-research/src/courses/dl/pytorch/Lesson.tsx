@@ -63,7 +63,7 @@ const STEPS: readonly CodeStep[] = [
     lines: [34, 34],
     note: {
       en: "The forward pass. The loss is a tensor with one number, and it remembers how it was computed.",
-      ja: "順伝播です。損失は数が1つだけのテンソルで、自分がどう計算されたかを覚えています。",
+      ja: "順伝播です。損失は数が1つだけのテンソルで、自分がどう計算されたかを記録しています。",
     },
   },
   {
@@ -237,7 +237,7 @@ export default function PyTorchLesson() {
       </p>
 
       <h2>
-        <T en="The worst bugs do not crash" ja="いちばん怖いバグは、止まらない" />
+        <T en="The worst bugs do not crash" ja="いちばん怖いバグは、エラーを出さない" />
       </h2>
       <p>
         <T
@@ -290,7 +290,7 @@ export default function PyTorchLesson() {
         <p>
           <T
             en="Before a long run, train on one single batch for a few hundred steps, with dropout off. A correct program usually drives that loss close to 0. If yours does not, the bug is in the code and not in the data, and you have found it in a minute instead of a day."
-            ja="長い学習を始める前に、ドロップアウトを切り、たった1つのバッチだけで数百ステップ学習させてみましょう。正しいプログラムなら、その損失はたいてい0の近くまで下がります。下がらなければ、原因はデータではなく、コードにあるはずです。こうすれば、1日かかるところを1分で見つけられます。"
+            ja="長い学習を始める前に、ドロップアウトを切り、たった1つのバッチだけで数百ステップ学習させてみましょう。正しいプログラムなら、その損失はたいてい0の近くまで下がります。下がらなければ、バグはデータではなくコードにあるはずです。こうすれば、1日かかってもおかしくないバグ探しが1分で済みます。"
           />
         </p>
       </Callout>

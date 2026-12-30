@@ -35,7 +35,7 @@ export const subs: readonly SubLesson[] = [
   {
     id: "activations",
     title: { en: "Activation functions and normalization", ja: "活性化関数と正規化" },
-    tagline: { en: "Keeping signals alive through many layers", ja: "多くの層を通っても、信号を保つ" },
+    tagline: { en: "Keeping signals alive through many layers", ja: "多くの層を通っても、信号を消さない" },
     icon: "⚡",
     Body: lazy(() => import("./activations/Lesson")),
     interview: activations,
@@ -43,7 +43,7 @@ export const subs: readonly SubLesson[] = [
   {
     id: "architectures",
     title: { en: "Neural network architectures", ja: "ニューラルネットワークの構造" },
-    tagline: { en: "MLP, CNN, RNN, and ResNet, each shaped for its data", ja: "MLP、CNN、RNN、ResNet。データに合わせた形" },
+    tagline: { en: "MLP, CNN, RNN, and ResNet, each shaped for its data", ja: "データに合わせて形を決めたMLP、CNN、RNN、ResNet" },
     icon: "🏗️",
     Body: lazy(() => import("./architectures/Lesson")),
     interview: architectures,

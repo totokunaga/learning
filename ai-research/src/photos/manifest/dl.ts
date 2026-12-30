@@ -67,7 +67,7 @@ export const photos = [
   {
     id: "first-computer-bug",
     file: "File:First Computer Bug, 1947.jpg",
-    alt: { en: "A page of a handwritten logbook with a dead moth taped to it", ja: "手書きの記録帳のページに、死んだガがテープで貼り付けられている" },
+    alt: { en: "A page of a handwritten logbook with a dead moth taped to it", ja: "手書きの記録帳のページに、ガの死骸がテープで貼り付けられている" },
     caption: {
       en: "The logbook of the Harvard Mark II computer, September 9, 1947. The operators found a moth in a relay, taped it in, and wrote \"First actual case of bug being found\". It was probably a joke, because engineers already called faults bugs.",
       ja: "ハーバード大学にあったコンピュータMark IIの、1947年9月9日の記録帳です。担当者たちはリレー（電気スイッチ）に挟まったガを見つけて貼り付け、「虫が実際に見つかった最初の例」と英語で書きました。当時から技術者は不具合をbug（虫）と呼んでいたので、おそらく冗談だったのでしょう。",

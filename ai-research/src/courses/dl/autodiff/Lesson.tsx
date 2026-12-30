@@ -88,7 +88,7 @@ export default function AutodiffLesson() {
               slope of each tiny step is known exactly.{" "}
               <Term id="automaticDifferentiation">Automatic differentiation</Term> records these steps while the program
               runs. The record is a <Term id="computationGraph">computation graph</Term>. Then it applies the{" "}
-              <Term id="chainRule">chain rule</Term> along the graph. There is no nudge, so there is no step size to
+              <Term id="chainRule">chain rule</Term> along the graph. There is no nudge, so there is no h to
               choose, and the only error is ordinary rounding.
             </>
           }
@@ -175,7 +175,7 @@ export default function AutodiffLesson() {
         title={{ en: "Fill the table by columns or by rows", ja: "表を列で埋めるか、行で埋めるか" }}
         hint={{
           en: "Press Race. Then set the outputs to 1, as in training, where the only output is the loss, and raise the inputs. Which mode slows down? Last, move the parameter slider to a trillion, 10¹². How long would one step take in forward mode?",
-          ja: "まず「競争する」を押しましょう。次に、出力が損失1つだけの学習と同じように、出力の数を1にして、入力の数を増やします。遅くなるのはどちらでしょうか？最後に、パラメータのスライダーを1兆（10¹²）まで動かします。フォワードモードでは、1歩にどれくらいの時間がかかるでしょうか？",
+          ja: "まず「競争する」を押しましょう。次に、出力が損失1つだけの学習と同じように、出力の数を1にして、入力の数を増やします。遅くなるのはどちらでしょうか？最後に、パラメータのスライダーを1兆（10¹²）まで動かします。フォワードモードでは、学習の1ステップにどれくらいの時間がかかるでしょうか？",
         }}
       >
         <FillTable />

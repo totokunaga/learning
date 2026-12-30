@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "A layer without a curve computes Wx + b. Feed that into a second one and you get W2(W1x + b1) + b2, which is one matrix W2W1 times x, plus one constant vector. So depth adds nothing.\n\nA curve such as ReLU between the layers breaks this. Each hidden neuron adds one place where the function can bend, and the next layer combines the bends. XOR shows the difference: one neuron cannot solve it, but two hidden ReLU neurons and an output neuron can.",
-      ja: "曲線のない層が計算するのは Wx + b です。これをもう1つの層に入れると W2(W1x + b1) + b2 になりますが、これは1つの行列 W2W1 を x に掛け、定数のベクトルを1つ足したものと同じです。そのため、層を深くしても何も増えません。\n\nしかし、間にReLUのような曲線をはさむと、1つにまとめられなくなります。隠れニューロンが1個増えるごとに関数が折れ曲がれる場所が1つ増え、次の層がその折れ目を組み合わせます。違いがよくわかる例がXORで、ニューロン1個では解けませんが、ReLUの隠れニューロン2個と出力のニューロン1個があれば解けます。",
+      ja: "曲線のない層が計算するのは Wx + b です。その出力をもう1つの層に入れると W2(W1x + b1) + b2 になります。これは、x に1つの行列 W2W1 を掛け、定数のベクトルを1つ足したものと同じです。そのため、層を深くしても何も増えません。\n\nしかし、間にReLUのような曲線をはさむと、1つにまとめられなくなります。隠れニューロンが1個増えるごとに関数が折れ曲がれる場所が1つ増え、次の層がその折れ目を組み合わせます。違いがよくわかる例がXORで、ニューロン1個では解けませんが、ReLUの隠れニューロン2個と出力のニューロン1個があれば解けます。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "One hidden layer may need a huge number of neurons. Some functions that a deep network writes with few neurons need exponentially many in a shallow one, because each layer can reuse and combine what the layer before it built.\n\nDepth has a price. Gradients pass through many layers and can shrink or grow on the way. Residual connections and normalization, later in this phase, keep deep networks trainable.",
-      ja: "隠れ層が1つだけだと、膨大な数のニューロンが必要になることがあります。深いネットワークなら少ないニューロンで書ける関数でも、浅いネットワークでは指数関数的に多くのニューロンが必要になる例が知られています。深いネットワークでは、前の層が作ったものを次の層が再利用し、組み合わせられるからです。\n\nただし、深さには代償もあります。勾配はたくさんの層を通るうちに、小さくなりすぎたり大きくなりすぎたりします。このフェーズの後半で学ぶ残差接続と正規化は、深いネットワークを学習できる状態に保つための工夫です。",
+      ja: "隠れ層が1つだけだと、膨大な数のニューロンが必要になることがあります。深いネットワークなら少ないニューロンで書ける関数でも、浅いネットワークでは指数関数的に多くのニューロンが必要になる例が知られています。深いネットワークでは、前の層が作ったものを次の層が再利用し、組み合わせられるからです。\n\nただし、深さには代償もあります。勾配はたくさんの層を通るうちに、小さくなりすぎたり大きくなりすぎたりすることがあります。このフェーズの後半で学ぶ残差接続と正規化は、深いネットワークを学習できる状態に保つための工夫です。",
     },
   },
 ];

@@ -181,7 +181,7 @@ export default function NeuralNetworksLesson() {
               いまの層の重みは、手で選んだものでした。実際のネットワークは、ランダムな重みから始めて、学習で重みを見つけます。
               <Term id="loss">損失</Term>を測り、<Term id="gradient">勾配</Term>を求め、
               <Term id="gradientDescent">勾配降下法</Term>
-              で重みを少しだけ動かす、という手順を何度も繰り返すのです。勾配の求め方は次のページで学ぶので、ここでは、その1歩1歩で何が起こるかを見てみましょう。小さなネットワークですが、ブラウザの中で本当に学習しています。
+              で重みを少しだけ動かす、という手順を何度も繰り返すのです。勾配の求め方は次のページで学ぶので、ここでは、各ステップで何が起こるかを見てみましょう。小さなネットワークですが、ブラウザの中で本当に学習しています。
             </>
           }
         />
@@ -190,7 +190,7 @@ export default function NeuralNetworksLesson() {
         title={{ en: "Train a network in your browser", ja: "ブラウザの中でネットワークを学習させる" }}
         hint={{
           en: "The orange points form a ring around the blue ones. Press Train with 2 hidden neurons. Then find the smallest number that solves it. Last, set the activation function to None and try again with 8.",
-          ja: "青い点のまわりを、オレンジの点が輪になって囲んでいます。まず、隠れ層のニューロンを2個にして「学習する」を押しましょう。次に、解くのに必要な最小の個数を探しましょう。最後に、活性化関数を「なし」にして、8個でもう一度試してください。",
+          ja: "青い点のまわりを、オレンジの点が輪になって囲んでいます。まず、隠れ層のニューロンを2個にして「学習する」を押しましょう。次に、解くのに必要な最小の個数を探します。最後に、活性化関数を「なし」にして、8個でもう一度試してください。",
         }}
       >
         <Trainer />

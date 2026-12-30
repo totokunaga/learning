@@ -44,7 +44,7 @@ export function Fade() {
         )}
       </Plot>
       <div className="controls">
-        <Slider label={{ en: "Each layer multiplies by", ja: "1層ごとに掛かる数" }} min={0.25} max={1.75} step={0.05} value={factor} onChange={setFactor} />
+        <Slider label={{ en: "Each layer multiplies by", ja: "1層ごとに掛ける数" }} min={0.25} max={1.75} step={0.05} value={factor} onChange={setFactor} />
         <Slider label={{ en: "Layers", ja: "層の数" }} min={2} max={40} step={1} value={layers} onChange={setLayers} />
       </div>
       <Readout>
@@ -55,7 +55,7 @@ export function Fade() {
         {
           {
             gone: <T en="It gets almost no signal, so it hardly learns." ja="信号がほとんど届かないので、この層はほとんど学習できません。" />,
-            huge: <T en="Its next step would be far too large, and training would break." ja="次の1歩が大きくなりすぎて、学習が壊れてしまいます。" />,
+            huge: <T en="Its next step would be far too large, and training would break." ja="次のステップが大きくなりすぎて、学習が壊れてしまいます。" />,
             fine: <T en="That is still a usable signal." ja="これなら、まだ使える大きさの信号です。" />,
           }[state]
         }

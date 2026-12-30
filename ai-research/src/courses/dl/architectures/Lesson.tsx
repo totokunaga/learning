@@ -237,16 +237,16 @@ export default function ArchitecturesLesson() {
           en={
             <>
               These are small networks trained with plain <Term id="gradientDescent">gradient descent</Term> at one
-              fixed step size, which is why the curves jump. When I also limited the size of each step, most of the
-              plain 40-layer networks learned the ring too. So a shortcut is one good fix for a hard training problem,
+              fixed step size, which is why the curves jump. In a test that also capped the size of each step, most of
+              the plain 40-layer networks learned the ring too. So a shortcut is one good fix for a hard training problem,
               and real networks combine it with others, such as the normalization from the last page.
             </>
           }
           ja={
             <>
-              このデモは、小さなネットワークを、ステップの大きさを固定した単純な
+              このデモは、小さなネットワークを、ステップ幅を固定した単純な
               <Term id="gradientDescent">勾配降下法</Term>
-              で学習させています。曲線がときどき跳ね上がるのはそのためです。各ステップの大きさに上限を設けて試したところ、残差接続のない40層のネットワークも、ほとんどが輪を学習できました。つまり近道は、学習が難しいという問題に対するよい解決策の1つです。実際のネットワークでは、これを前のページで見た正規化など、ほかの方法と組み合わせて使います。
+              で学習させています。曲線がときどき跳ね上がるのはそのためです。各ステップで重みを動かす量に上限を設けて試したところ、残差接続のない40層のネットワークも、ほとんどが輪を学習できました。つまり近道は、学習が難しいという問題に対するよい解決策の1つです。実際のネットワークでは、これを前のページで見た正規化など、ほかの方法と組み合わせて使います。
             </>
           }
         />

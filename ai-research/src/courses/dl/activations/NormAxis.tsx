@@ -72,7 +72,7 @@ export function NormAxis() {
       <Readout>
         <T
           en={`${num(raw[r]![c]!)} is compared with the ${groupOf(raw, kind, r, c).length} outlined numbers. ${kind === "rms" ? `Their typical size is ${num(size)}, so it becomes ${num(raw[r]![c]!)} ÷ ${num(size)} = ${num(out[r]![c]!)}.` : `Their mean is ${num(middle)} and their standard deviation is ${num(size)}, so it becomes ${num(out[r]![c]!)}.`} `}
-          ja={`${num(raw[r]![c]!)}を、枠で囲んだ${groupOf(raw, kind, r, c).length}個の数と比べます。${kind === "rms" ? `その典型的な大きさは${num(size)}なので、${num(raw[r]![c]!)} ÷ ${num(size)} = ${num(out[r]![c]!)} になります。` : `その平均は${num(middle)}、標準偏差は${num(size)}なので、結果は${num(out[r]![c]!)}になります。`}`}
+          ja={`${num(raw[r]![c]!)}を、枠で囲んだ${groupOf(raw, kind, r, c).length}個の数と比べます。${kind === "rms" ? `それらの二乗平均平方根（RMS）は${num(size)}なので、${num(raw[r]![c]!)} ÷ ${num(size)} = ${num(out[r]![c]!)} になります。` : `それらの平均は${num(middle)}、標準偏差は${num(size)}なので、結果は${num(out[r]![c]!)}になります。`}`}
         />
         {odd && (
           <b>

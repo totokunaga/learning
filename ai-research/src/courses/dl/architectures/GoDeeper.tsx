@@ -94,7 +94,7 @@ export function GoDeeper() {
         {run.step === 0 ? (
           <T
             en="Not trained yet. A loss of about 0.69 is what you get by always answering 50%."
-            ja="まだ学習していません。損失が約0.69なのは、いつも50%と答えているのと同じ状態です。"
+            ja="まだ学習していません。約0.69という損失は、いつも50%と答えたときの値です。"
           />
         ) : loss < 0.1 ? (
           <T

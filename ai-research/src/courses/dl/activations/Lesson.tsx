@@ -123,7 +123,7 @@ export default function ActivationsLesson() {
         title={{ en: "Send signals through 30 random layers", ja: "30層のランダムな層に信号を流す" }}
         hint={{
           en: "Start with tanh. Find a scale that keeps both lines alive to the end. Does the same scale work for ReLU? Then turn on layer norm and move the scale to both ends. What changes?",
-          ja: "まずはtanhです。2本の線がどちらも最後まで保たれる大きさを探しましょう。同じ大きさで、ReLUもうまくいくでしょうか？次に、レイヤー正規化をオンにして、大きさを両端まで動かします。何が変わるでしょうか？",
+          ja: "まずはtanhです。2本の線がどちらも最後まで消えない大きさを探しましょう。同じ大きさで、ReLUもうまくいくでしょうか？次に、レイヤー正規化をオンにして、大きさを両端まで動かします。何が変わるでしょうか？",
         }}
       >
         <SignalLab />

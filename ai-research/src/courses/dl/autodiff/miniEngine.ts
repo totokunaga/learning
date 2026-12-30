@@ -41,7 +41,7 @@ out.backward()
 print(a.grad, b.grad, c.grad)  # -0.42, 0.84, 0.42
 `,
   steps: [
-    { lines: [3, 7], note: { en: "Each number becomes an object. It holds the number, its gradient, and which values it was made from, with the local slope for each.", ja: "数を1つずつオブジェクトにします。中に入れるのは、数そのもの、その勾配、そしてどの値から作られたかと、それぞれの局所的な傾きです。" } },
+    { lines: [3, 7], note: { en: "Each number becomes an object. It holds the number, its gradient, and which values it was made from, with the local slope for each.", ja: "数を1つずつオブジェクトにします。オブジェクトには、数そのもの、その勾配、材料になった値、それぞれの値についての局所的な傾きを入れます。" } },
     { lines: [9, 13], note: { en: "Adding passes both inputs through with slope 1. In a product, the slope for one input is the other input.", ja: "足し算では、どちらの入力の傾きも1です。掛け算では、片方の入力についての傾きが、もう片方の値になります。" } },
     { lines: [15, 17], note: { en: "The slope of tanh is 1 minus its own output squared, so the forward pass already has what it needs.", ja: "tanhの傾きは、1から自分の出力の2乗を引いた値です。そのため、順伝播で求めた値だけで計算できます。" } },
     { lines: [32, 33], note: { en: "This line looks like ordinary arithmetic. Behind it, Python calls the methods above, and they record the graph.", ja: "ふつうの計算にしか見えませんが、裏ではPythonが上のメソッドを呼び出し、グラフを記録しています。" } },

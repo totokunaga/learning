@@ -175,7 +175,7 @@ const STORY: Readonly<Record<Space, (done: boolean) => ReactNode>> = {
     ) : (
       <T
         en="ReLU folded every negative part flat onto the axes. Now drag the line so that the blue squares are on one side."
-        ja="ReLUが、マイナスの部分をすべて軸の上に折りたたみました。青い四角が片側に集まるように、直線をドラッグしてみましょう。"
+        ja="ReLUによって、マイナスの部分はすべて軸の上に折りたたまれました。青い四角が片側に集まるように、直線をドラッグしてみましょう。"
       />
     ),
 };

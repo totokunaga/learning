@@ -111,7 +111,7 @@ export function SignalLab() {
         ) : back === "faded" ? (
           <T
             en="The signal looks fine, but the gradient vanishes on the way back. The flat parts of this curve let too little through."
-            ja="信号には問題がないように見えますが、戻る途中で勾配が消えています。この曲線の傾きが小さく、勾配を少ししか通さないからです。"
+            ja="信号には問題がないように見えますが、戻る途中で勾配が消えています。この曲線の平らな部分が、勾配を少ししか通さないからです。"
           />
         ) : (
           <T

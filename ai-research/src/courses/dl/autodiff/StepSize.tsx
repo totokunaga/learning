@@ -19,15 +19,15 @@ const AUTODIFF = SINE.ok ? reverseMode(record(SINE.expr, { a: X })).at(-1)!.slop
 
 const STORY: Readonly<Record<Trouble, Bi>> = {
   curve: {
-    en: "The step is so large that the curve bends inside it. A smaller step would help.",
+    en: "The nudge is so large that the curve bends inside it. A smaller nudge would help.",
     ja: "ずらす量が大きすぎて、その間で曲線が曲がってしまっています。もっと小さくすると、よくなります。",
   },
   rounding: {
-    en: "The step is too small. The two values are almost the same number, and the computer has rounded away the digits that tell them apart.",
+    en: "The nudge is too small. The two values are almost the same number, and the computer has rounded away the digits that tell them apart.",
     ja: "ずらす量が小さすぎます。2つの値がほとんど同じ数になり、違いを表す桁がコンピュータの丸めで失われています。",
   },
   best: {
-    en: "This is about as good as nudging gets. Any other step size is worse.",
+    en: "This is about as good as nudging gets. Any larger or smaller nudge is worse.",
     ja: "少しずらす方法では、このあたりが限界です。ずらす量をこれより大きくしても小さくしても、誤差は増えます。",
   },
 };
@@ -63,7 +63,7 @@ export function StepSize() {
         height={270}
         xLabel={{ en: "Size of the nudge h", ja: "ずらす量 h" }}
         yLabel={{ en: "Error of the measured slope", ja: "測った傾きの誤差" }}
-        label={{ en: "Error against step size. It falls, then rises again", ja: "ずらす量と誤差の関係。いったん下がり、また上がる" }}
+        label={{ en: "Error against the size of the nudge. It falls, then rises again", ja: "ずらす量と誤差の関係。いったん下がり、また上がる" }}
       >
         {(f) => (
           <g clipPath={f.clip}>

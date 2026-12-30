@@ -52,7 +52,7 @@ function story(tape: Tape, m: Moment, mode: string, done: boolean): Bi {
   if (m.phase === "value")
     return m.at === last
       ? { en: `${work}. That is the output. Next, the trip back starts here with gradient 1.`, ja: `${work} で、これが出力です。次は、ここから勾配1で後ろへ戻ります。` }
-      : { en: `Compute ${work}, and remember it for the way back.`, ja: `${work} を計算し、戻るときのために覚えておきます。` };
+      : { en: `Compute ${work}, and remember it for the way back.`, ja: `${work} を計算し、戻るときのために保持しておきます。` };
   if (m.phase === "both") {
     const sum = s.inputs.map((x) => `${num(m.slopes[x.from]!)} × ${factor(x.slope)}`).join(" + ");
     const slope = `${sum} = ${num(m.slopes[m.at]!)}`;

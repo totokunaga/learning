@@ -51,7 +51,7 @@ export function CurveLab() {
         label={{ en: "An activation function and its slope, with a point to drag", ja: "活性化関数とその傾き。点をドラッグできる" }}
         series={[
           { id: "f", tone: 1, name: { en: "Output of the curve", ja: "曲線の出力" }, y: f },
-          { id: "s", tone: 2, dashed: true, name: { en: "Slope, which the gradient is multiplied by", ja: "傾き（勾配に掛かる数）" }, y: slope },
+          { id: "s", tone: 2, dashed: true, name: { en: "Slope, which the gradient is multiplied by", ja: "傾き（勾配に掛ける数）" }, y: slope },
         ]}
       >
         {(fr) => (
@@ -103,7 +103,7 @@ export function CurveLab() {
         ) : (
           <T
             en={`The gradient is multiplied by ${small(s)} here. The highest slope of this curve is ${num(best)}.`}
-            ja={`ここでは、勾配に${small(s)}が掛かります。この曲線の傾きは、最大で${num(best)}です。`}
+            ja={`ここでは、勾配に${small(s)}が掛けられます。この曲線の傾きは、最大で${num(best)}です。`}
           />
         )}
       </Readout>

@@ -11,7 +11,7 @@ const hidden = (h: "h1" | "h2", a: WeightId, b: WeightId): { forward: Say; backw
     const sum = `${n(e.x1)} × ${f(w[a])} + ${n(e.x2)} × ${f(w[b])} = ${n(r.sum[h])}`;
     return r.slope[h]
       ? { en: `The sum is ${sum}. It is positive, so ReLU lets it through and ${NAME[h]} = ${n(r.value[h])}.`, ja: `合計は ${sum} です。プラスなのでReLUはそのまま通し、${NAME[h]} = ${n(r.value[h])} になります。` }
-      : { en: `The sum is ${sum}. It is not positive, so ReLU blocks it and ${NAME[h]} = 0.`, ja: `合計は ${sum} です。プラスではないのでReLUが止め、${NAME[h]} = 0 になります。` };
+      : { en: `The sum is ${sum}. It is not positive, so ReLU blocks it and ${NAME[h]} = 0.`, ja: `合計は ${sum} です。プラスではないのでReLUで止められ、${NAME[h]} = 0 になります。` };
   },
   backward: (r, w, e) => {
     const out: WeightId = h === "h1" ? "h1y" : "h2y";
@@ -19,7 +19,7 @@ const hidden = (h: "h1" | "h2", a: WeightId, b: WeightId): { forward: Say; backw
     return r.slope[h]
       ? {
           en: `${NAME[h]} reaches ŷ through the weight ${n(w[out])}, so its gradient is ${g}. ReLU has slope 1 here. Multiply by each input to get its two weights: ${n(r.grad[h])} × ${f(e.x1)} = ${n(r.grad[a])} and ${n(r.grad[h])} × ${f(e.x2)} = ${n(r.grad[b])}.`,
-          ja: `${NAME[h]}は重み${n(w[out])}を通ってŷに届くので、勾配は ${g} です。ここでのReLUの傾きは1です。それぞれの入力を掛けると、2つの重みの勾配が ${n(r.grad[h])} × ${f(e.x1)} = ${n(r.grad[a])} と ${n(r.grad[h])} × ${f(e.x2)} = ${n(r.grad[b])} になります。`,
+          ja: `${NAME[h]}は重み${n(w[out])}を通ってŷに届くので、勾配は ${g} です。ここではReLUの傾きが1なので、この勾配にそれぞれの入力を掛けると、2つの重みの勾配が ${n(r.grad[h])} × ${f(e.x1)} = ${n(r.grad[a])} と ${n(r.grad[h])} × ${f(e.x2)} = ${n(r.grad[b])} になります。`,
         }
       : {
           en: `The gradient of ${NAME[h]} is ${g}. But ReLU blocked this neuron, and its slope there is 0. So both of its weights get gradient 0 and learn nothing from this example.`,
@@ -34,7 +34,7 @@ const SAY: Readonly<Record<Unit, { forward: Say; backward: Say }>> = {
   y: {
     forward: (r, w) => {
       const sum = `${n(r.value.h1)} × ${f(w.h1y)} + ${n(r.value.h2)} × ${f(w.h2y)} = ${n(r.value.y)}`;
-      return { en: `The prediction is ŷ = ${sum}. This last neuron has no curve.`, ja: `予測は ŷ = ${sum} です。この最後のニューロンには、曲線がありません。` };
+      return { en: `The last neuron has no curve, so the prediction is the sum itself: ŷ = ${sum}.`, ja: `最後のニューロンには曲線がないので、予測は合計そのままの ŷ = ${sum} です。` };
     },
     backward: (r, _, e) => ({
       en: `The slope of the squared error is 2 × (ŷ − target) = 2 × (${n(r.value.y)} − ${f(e.target)}) = ${n(r.grad.y)}. Multiply it by h₁ and h₂ to get the two weights: ${n(r.grad.h1y)} and ${n(r.grad.h2y)}.`,
@@ -54,10 +54,11 @@ export function explain(p: Progress, r: Run, w: Weights, e: Example): Bi {
   if (!p.last) return { en: "Only the inputs are known. Click a neuron that you can work out now.", ja: "いまわかっているのは入力だけです。計算できるニューロンを選んでクリックしましょう。" };
   const { unit, pass, missing } = p.last;
   if (missing.length) {
-    const list = missing.map((m) => NAME[m]).join(", ");
+    const en = missing.map((m) => NAME[m]).join(" and ");
+    const ja = missing.map((m) => NAME[m]).join("と");
     return pass === "forward"
-      ? { en: `Not yet. ${NAME[unit]} needs the value of ${list} first.`, ja: `まだ計算できません。${NAME[unit]}には、先に${list}の値が必要です。` }
-      : { en: `Not yet. ${NAME[unit]} needs the gradient of ${list} first.`, ja: `まだ計算できません。${NAME[unit]}には、先に${list}の勾配が必要です。` };
+      ? { en: `Not yet. ${NAME[unit]} needs the value of ${en} first.`, ja: `まだ計算できません。${NAME[unit]}には、先に${ja}の値が必要です。` }
+      : { en: `Not yet. ${NAME[unit]} needs the gradient of ${en} first.`, ja: `まだ計算できません。${NAME[unit]}には、先に${ja}の勾配が必要です。` };
   }
   return SAY[unit][pass](r, w, e);
 }

@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Look at the very first loss too. A classifier with 10 classes that knows nothing should start near ln 10 ≈ 2.3. A very different number points to a wrong label, a wrong scale, or softmax applied twice, because nn.CrossEntropyLoss expects raw scores and applies softmax itself.\n\nThen print the shape of the model's output next to the shape of the target. Check that every parameter has a .grad that is not None and not 0. Try learning rates 10 times higher and lower. If the loss becomes nan, find the first step where it happens. Change one thing at a time, or you will not know what fixed it.",
-      ja: "いちばん最初の損失も見ます。10クラスの分類器が何も知らない状態なら、ln 10 ≈ 2.3あたりから始まるはずです。大きく違えば、ラベルの間違い、値の大きさのずれ、あるいはソフトマックスの二重がけが疑われます。nn.CrossEntropyLossは、生のスコアを受け取り、ソフトマックスを自分でかけるからです。\n\n次に、モデルの出力の形と、正解の形を並べて表示します。どのパラメータの.gradも、Noneや0になっていないことを確かめます。学習率は、10倍と10分の1を試します。損失がnanになるなら、最初にそうなったステップを探します。変えるのは一度に1つだけです。そうしないと、何が効いたのかがわからなくなります。",
+      ja: "いちばん最初の損失も見ます。10クラスの分類器が何も知らない状態なら、ln 10 ≈ 2.3あたりから始まるはずです。大きく違えば、ラベルの間違い、値の大きさのずれ、あるいはソフトマックスの二重がけが疑われます。nn.CrossEntropyLossは、生のスコアを受け取り、ソフトマックスを自分でかけるからです。\n\n次に、モデルの出力の形と正解の形を並べて表示し、どのパラメータの.gradもNoneや0になっていないことを確かめます。学習率は、10倍と10分の1を試してみます。損失がnanになるなら、最初にそうなったステップを探します。ただし、変えるのは一度に1つだけにしましょう。そうしないと、何が効いたのかがわからなくなります。",
     },
   },
 ];

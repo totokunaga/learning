@@ -74,7 +74,7 @@ function Verdict({ bug, frame }: { bug: Bug; frame: Frame }) {
       return (
         <T
           en="Each step jumped over the valley and landed higher up. Soon the numbers were too large for float32, so the loss became nan, which means not a number. It never recovers."
-          ja="1歩ごとに谷を飛び越え、もっと高い所に着地しました。すぐに数がfloat32に収まらなくなり、損失は「数ではない」という意味のnanになりました。こうなると、もう元には戻りません。"
+          ja="1ステップごとに谷を飛び越え、前より高い所に着地しました。すぐに数がfloat32に収まらなくなり、損失は「数ではない」という意味のnanになりました。こうなると、もう元には戻りません。"
         />
       );
     case "evalMode":

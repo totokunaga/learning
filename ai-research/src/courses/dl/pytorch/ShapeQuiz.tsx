@@ -11,7 +11,7 @@ const NUMBERS = Object.fromEntries(QUESTIONS.map((q, i) => [q.id, { en: `${i + 1
 const WHY: Readonly<Record<Id, Bi>> = {
   stretch: {
     en: "y has no first size, so PyTorch treats it as (1, 4). Then the 1 in x stretches to 4, and the 1 in y stretches to 3.",
-    ja: "yには先頭の大きさがないので、PyTorchは (1, 4) とみなします。そのうえで、xの1が4に、yの1が3に引き伸ばされます。",
+    ja: "yには先頭の次元がないので、PyTorchは (1, 4) とみなします。そのうえで、xの1が4に、yの1が3に引き伸ばされます。",
   },
   clash: {
     en: "Shapes line up from the right, so 3 meets 5. They differ and neither is 1. The two 5s never meet.",
