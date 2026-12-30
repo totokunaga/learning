@@ -5,7 +5,7 @@ export const interview: Interview = [
     tracks: ["scientist", "engineer"],
     question: {
       en: "Explain how byte-pair encoding builds a vocabulary, and how the finished tokenizer splits a new word.",
-      ja: "バイト対符号化は、どのように語彙を作りますか？また、できあがったトークナイザは、新しい単語をどのように分けますか？",
+      ja: "バイト対符号化は、どのように語彙を作りますか？また、できあがったトークナイザーは、新しい単語をどのように分けますか？",
     },
     short: {
       en: "Training starts from single bytes and keeps joining the most common pair of neighbors until the vocabulary is full. A new word starts as bytes too, and the learned merges are applied in the order they were learned.",
@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The order matters. An early merge such as \"e\" with \"r\" was more common, so it is applied before a later one. When no merge fits any more, the pieces left are the tokens.\n\nTwo details come up in interviews. First, most tokenizers cut the text at spaces and marks before merging, so no token spans two words. Second, the space usually belongs to the word after it, so \"cat\" and \" cat\" are different tokens. That is why a space at the end of a prompt can hurt the answer.",
-      ja: "大切なのは順番です。早い段階で覚えた結合ほど、よく出てくる組なので、先に当てはめます。どの結合も当てはまらなくなったとき、残ったかけらがトークンになります。\n\n面接では、次の2点もよく聞かれます。1つ目は、多くのトークナイザが、結合の前に空白や記号で文章を区切ることです。そのため、2つの単語にまたがるトークンはできません。2つ目は、空白がふつう後ろの単語にくっつくことです。つまり、\"cat\"と\" cat\"は違うトークンです。プロンプトの末尾に空白があると答えが悪くなることがあるのは、このためです。",
+      ja: "大切なのは順番です。早い段階で覚えた結合ほど、よく出てくる組なので、先に当てはめます。どの結合も当てはまらなくなったとき、残ったかけらがトークンになります。\n\n面接では、次の2点もよく聞かれます。1つ目は、多くのトークナイザーが、結合の前に空白や記号で文章を区切ることです。そのため、2つの単語にまたがるトークンはできません。2つ目は、空白がふつう後ろの単語にくっつくことです。つまり、\"cat\"と\" cat\"は違うトークンです。プロンプトの末尾に空白があると答えが悪くなることがあるのは、このためです。",
     },
   },
   {
@@ -35,7 +35,7 @@ export const interview: Interview = [
     tracks: ["engineer"],
     question: {
       en: "A model answers questions in English well but is slow and expensive in Japanese. How would you find out whether the tokenizer is the cause?",
-      ja: "あるモデルは、英語の質問にはうまく答えますが、日本語では遅く、料金も高くなります。トークナイザが原因かどうかを、どのように調べますか？",
+      ja: "あるモデルは、英語の質問にはうまく答えますが、日本語では遅く、料金も高くなります。トークナイザーが原因かどうかを、どのように調べますか？",
     },
     short: {
       en: "Count the tokens for the same texts in both languages. If Japanese needs several times as many, both the time and the price grow with that factor.",
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Take translated pairs, run only the tokenizer, and compare tokens per sentence. Also check how many tokens are parts of a character. A high share means the tokenizer saw little Japanese when it was trained.\n\nYou cannot swap the tokenizer of a finished model, because each ID is tied to a learned vector. You can choose a model with a better vocabulary, or add tokens and continue training on Japanese text so that the new vectors learn something.",
-      ja: "翻訳の対になった文章を使い、トークナイザだけを動かして、1文あたりのトークン数を比べます。文字の一部だけのトークンがどれだけあるかも調べます。その割合が高ければ、トークナイザの学習データに日本語が少なかったと考えられます。\n\nただし、完成したモデルのトークナイザだけを取り替えることはできません。IDの1つずつに、学習したベクトルが結びついているからです。できるのは、より適した語彙を持つモデルを選ぶか、トークンを追加して日本語の文章で学習を続け、新しいベクトルに意味を学ばせることです。",
+      ja: "翻訳の対になった文章を使い、トークナイザーだけを動かして、1文あたりのトークン数を比べます。文字の一部だけのトークンがどれだけあるかも調べます。その割合が高ければ、トークナイザーの学習データに日本語が少なかったと考えられます。\n\nただし、完成したモデルのトークナイザーだけを取り替えることはできません。IDの1つずつに、学習したベクトルが結びついているからです。できるのは、より適した語彙を持つモデルを選ぶか、トークンを追加して日本語の文章で学習を続け、新しいベクトルに意味を学ばせることです。",
     },
   },
 ];

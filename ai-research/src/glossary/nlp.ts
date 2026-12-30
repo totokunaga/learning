@@ -43,7 +43,7 @@ export const terms = {
   },
   tokenizer: {
     home: "nlp/tokenization",
-    term: { en: "tokenizer", ja: "トークナイザ" },
+    term: { en: "tokenizer", ja: "トークナイザー" },
     def: { en: "The program that cuts text into tokens, and joins tokens back into text.", ja: "文章をトークンに分け、トークンを文章に戻すプログラムです。" },
   },
   vocabulary: {

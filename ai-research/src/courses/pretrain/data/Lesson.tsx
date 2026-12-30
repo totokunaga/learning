@@ -250,7 +250,7 @@ export default function DataLesson() {
           ja={
             <>
               最後に、
-              <Term id="tokenizer">トークナイザ</Term>
+              <Term id="tokenizer">トークナイザー</Term>
               で文章をトークンに変え、同じ長さの行に切り分けます。1回の学習ステップでは、行を何本かまとめたブロックを処理するからです。ところが文書の長さはばらばらなので、文書の終わりを表す
               <Term id="specialToken">特殊トークン</Term>
               をはさみながら、文書をつなげていきます。これを

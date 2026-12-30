@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The rungs should span a few orders of magnitude and use the same data, tokenizer, and schedule as the real run, with the learning rate tuned for each size, or the ladder measures bad tuning instead of scale. A fit to a handful of points can trade a higher floor against a steeper slope, so use enough rungs and look at the residuals.\n\nThe same ladders compare recipes: a change that wins only at small scale shows up as a curve with a flatter slope. Watch for limits the small runs do not hit, such as repeating data. GPT-4's final loss was predicted this way from runs with at most 10,000 times less compute, and Llama 3's team predicted benchmark accuracy in two steps, from compute to the loss on correct answers, then from that loss to accuracy.",
-      ja: "各段階の規模は、数桁にわたるようにします。データ、トークナイザ、スケジュールは本番と同じものを使い、学習率は大きさごとに調整します。そうしないと、測っているのが規模の効果ではなく、調整の悪さになってしまいます。また、点が数個しかないと、下限を高くした分を傾きを急にすることで補えてしまうので、十分な数の段階を用意し、残差も確かめます。\n\n同じ一連の学習は、やり方どうしの比較にも使えます。小さな規模でしか勝てない変更は、傾きのゆるい曲線として表れます。データの繰り返しのように、小さな学習ではぶつからない限界にも注意します。GPT-4の最終的な損失は、計算量を最大で1万分の1まで減らした学習から、この方法で予測されました。Llama 3のチームは、ベンチマークの正答率を2段階で予測しました。まず計算量から正しい答えに対する損失を予測し、次にその損失から正答率を求めたのです。",
+      ja: "各段階の規模は、数桁にわたるようにします。データ、トークナイザー、スケジュールは本番と同じものを使い、学習率は大きさごとに調整します。そうしないと、測っているのが規模の効果ではなく、調整の悪さになってしまいます。また、点が数個しかないと、下限を高くした分を傾きを急にすることで補えてしまうので、十分な数の段階を用意し、残差も確かめます。\n\n同じ一連の学習は、やり方どうしの比較にも使えます。小さな規模でしか勝てない変更は、傾きのゆるい曲線として表れます。データの繰り返しのように、小さな学習ではぶつからない限界にも注意します。GPT-4の最終的な損失は、計算量を最大で1万分の1まで減らした学習から、この方法で予測されました。Llama 3のチームは、ベンチマークの正答率を2段階で予測しました。まず計算量から正しい答えに対する損失を予測し、次にその損失から正答率を求めたのです。",
     },
   },
   {

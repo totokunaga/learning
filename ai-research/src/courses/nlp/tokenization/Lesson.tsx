@@ -28,7 +28,7 @@ export default function TokenizationLesson() {
               モデルが扱えるのは数の並びです。そこで、文章をかけらに分け、それぞれに番号をつけます。このかけらを
               <Term id="token">トークン</Term>
               、分けるプログラムを
-              <Term id="tokenizer">トークナイザ</Term>
+              <Term id="tokenizer">トークナイザー</Term>
               、すべてのかけらを並べた決まった一覧を
               <Term id="vocabulary">語彙</Term>
               と呼びます。では、1つのかけらは、どのくらいの大きさにすればよいのでしょうか？
@@ -74,7 +74,7 @@ export default function TokenizationLesson() {
         />
       </p>
       <Stage
-        title={{ en: "Train a tokenizer by hand", ja: "手作業でトークナイザを学習させる" }}
+        title={{ en: "Train a tokenizer by hand", ja: "手作業でトークナイザーを学習させる" }}
         hint={{
           en: "Join the most common pair six times and watch the two words at the bottom, which are not in the text. When do they fall into useful pieces? Then start over, join rare pairs instead, and compare how many pieces you save.",
           ja: "いちばん多い組を6回くっつけながら、下にある、文章に出てこない2つの単語を見ましょう。役に立つかけらに分かれるのは、いつでしょうか？次に、最初からやり直して、わざと少ない組をくっつけます。減らせるかけらの数を比べてみましょう。",
@@ -99,7 +99,7 @@ export default function TokenizationLesson() {
           }
           ja={
             <>
-              実際のトークナイザは、文字よりもさらに小さい単位から始めます。コンピュータは文章をバイトの並びとして、多くは
+              実際のトークナイザーは、文字よりもさらに小さい単位から始めます。コンピュータは文章をバイトの並びとして、多くは
               <Term id="utf8">UTF-8</Term>
               という方式で保存していて、バイトの種類は256しかありません。そこで、この256種類を最初に語彙へ入れておけば、どの言語のどんな文章でも書けます。学習したときには存在しなかった絵文字でも大丈夫です。GPT-2は、ここに5万個の結合と、さらに1つの項目を加えたので、語彙サイズは50,257です。2024年のLlama
               3は、約12万8000です。
@@ -128,7 +128,7 @@ export default function TokenizationLesson() {
         title={{ en: "Tokenize your own text", ja: "自分の文章をトークンに分ける" }}
         hint={{
           en: "This tokenizer trains on a book in your browser. Move the slider from 0 to 1,000 merges. How do the tokens change? Then choose the Japanese sentence. Why does it cost so many tokens, and what happens when you train on both books?",
-          ja: "このトークナイザは、あなたのブラウザの中で、1冊の本から学習しています。スライダーを0から1,000まで動かすと、トークンはどう変わるでしょうか？次に、日本語の文を選びます。なぜトークンがこれほど多いのでしょうか？また、両方の本で学習すると、どうなるでしょうか？",
+          ja: "このトークナイザーは、あなたのブラウザの中で、1冊の本から学習しています。スライダーを0から1,000まで動かすと、トークンはどう変わるでしょうか？次に、日本語の文を選びます。なぜトークンがこれほど多いのでしょうか？また、両方の本で学習すると、どうなるでしょうか？",
         }}
       >
         <TokenView />
@@ -145,7 +145,7 @@ export default function TokenizationLesson() {
           }
           ja={
             <>
-              語彙を大きくすると、この差は縮まりますが、なくなりはしません。先ほどの猫の文は、GPT-4のトークナイザでは英語が7トークン、日本語が14トークンです。新しいGPT-4oのものでは、それぞれ7と10になります。言語モデルの料金はふつうトークン数で決まり、一度に読めるトークン数にも限りがあります。そのため、言語によっては料金が高くなり、一度に収まる内容も少なくなります。2023年の研究では、同じ文章の翻訳でも、長さに最大で15倍の差がありました。
+              語彙を大きくすると、この差は縮まりますが、なくなりはしません。先ほどの猫の文は、GPT-4のトークナイザーでは英語が7トークン、日本語が14トークンです。新しいGPT-4oのものでは、それぞれ7と10になります。言語モデルの料金はふつうトークン数で決まり、一度に読めるトークン数にも限りがあります。そのため、言語によっては料金が高くなり、一度に収まる内容も少なくなります。2023年の研究では、同じ文章の翻訳でも、長さに最大で15倍の差がありました。
             </>
           }
         />
@@ -166,7 +166,7 @@ export default function TokenizationLesson() {
           }
           ja={
             <>
-              トークンは番号としてモデルに届くので、中の文字は見えません。たとえばGPT-4のトークナイザは、"strawberry"を"str"、"aw"、"berry"の3つに分けます。前に空白があれば、単語全体が1つのトークンになります。この単語にrがいくつあるかを数えるには、それぞれのトークンのつづりを、学習データから覚えていなければなりません。つづりや韻、逆さ言葉などでの間違いの多くは、ここに原因があります。数にも、よく似た問題があります。
+              トークンは番号としてモデルに届くので、中の文字は見えません。たとえばGPT-4のトークナイザーは、"strawberry"を"str"、"aw"、"berry"の3つに分けます。前に空白があれば、単語全体が1つのトークンになります。この単語にrがいくつあるかを数えるには、それぞれのトークンのつづりを、学習データから覚えていなければなりません。つづりや韻、逆さ言葉などでの間違いの多くは、ここに原因があります。数にも、よく似た問題があります。
             </>
           }
         />
@@ -184,7 +184,7 @@ export default function TokenizationLesson() {
         <p>
           <T
             en="These are real choices. The tokenizers of GPT-3.5 and GPT-4 take up to three digits from the left, and the first LLaMA took single digits. In a 2024 study, GPT-3.5 and GPT-4 did much better at addition when commas forced the cut from the right. The model was the same. Only the tokens changed. So when a model fails at something odd, look at its tokens first."
-            ja="3つの分け方は、どれも実際に使われています。GPT-3.5とGPT-4のトークナイザは左から3桁ずつ、最初のLLaMAは1桁ずつに分けます。2024年の研究では、数にカンマを入れて右から3桁ずつに分かれるようにすると、GPT-3.5とGPT-4の足し算の成績が大きく上がりました。モデルは同じで、変わったのはトークンだけです。ですから、モデルがおかしな間違いをしたら、まずトークンを見てみましょう。"
+            ja="3つの分け方は、どれも実際に使われています。GPT-3.5とGPT-4のトークナイザーは左から3桁ずつ、最初のLLaMAは1桁ずつに分けます。2024年の研究では、数にカンマを入れて右から3桁ずつに分かれるようにすると、GPT-3.5とGPT-4の足し算の成績が大きく上がりました。モデルは同じで、変わったのはトークンだけです。ですから、モデルがおかしな間違いをしたら、まずトークンを見てみましょう。"
           />
         </p>
       </Callout>

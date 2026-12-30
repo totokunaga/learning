@@ -16,7 +16,7 @@ export const photos = [
     alt: { en: "Wooden drawers divided into many small boxes that hold metal type, below a rack of wooden blocks", ja: "細かく仕切られた木の引き出しに金属の活字が入り、その上に木のブロックの棚が置かれている" },
     caption: {
       en: "Drawers of printing type in a museum in Winthrop, Washington. A printer built every page from a fixed stock of small pieces. A tokenizer does the same with text.",
-      ja: "アメリカのワシントン州ウィンスロップの博物館にある、活字の引き出しです。印刷工は、決まった種類の小さな活字を組み合わせて、どんなページも作りました。トークナイザも、決まった種類のかけらを組み合わせて、どんな文章も表します。",
+      ja: "アメリカのワシントン州ウィンスロップの博物館にある、活字の引き出しです。印刷工は、決まった種類の小さな活字を組み合わせて、どんなページも作りました。トークナイザーも、決まった種類のかけらを組み合わせて、どんな文章も表します。",
     },
   },
   {

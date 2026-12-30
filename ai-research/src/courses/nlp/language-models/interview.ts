@@ -24,11 +24,11 @@ export const interview: Interview = [
     },
     short: {
       en: "When they use different tokenizers, because perplexity is counted per token. It also fails if one model saw the test text during training.",
-      ja: "パープレキシティは1トークンあたりの値なので、トークナイザが違えば比べられません。片方のモデルが、学習中にテスト用の文章を見ていた場合も同じです。",
+      ja: "パープレキシティは1トークンあたりの値なので、トークナイザーが違えば比べられません。片方のモデルが、学習中にテスト用の文章を見ていた場合も同じです。",
     },
     answer: {
       en: "A tokenizer that cuts text into many small pieces makes each piece easy to guess, so the perplexity per token drops while the text is predicted no better. To compare, turn both into the same unit, such as bits per byte. Take the total loss in bits and divide it by the number of bytes in the text.\n\nOther things to check are the context length given to each model, the treatment of the first tokens, and whether the text is close to what each was trained on. And a lower perplexity does not promise better answers to instructions, so measure the task you care about too.",
-      ja: "文章を細かく分けるトークナイザでは、1つずつのかけらを当てやすくなります。そのため、文章の予測がよくなっていなくても、1トークンあたりのパープレキシティは下がります。比べるには、1バイトあたりのビット数のように、同じ単位に直します。損失の合計をビットで求め、文章のバイト数で割ればよいのです。\n\nほかにも、それぞれのモデルに与えた文脈の長さ、最初のほうのトークンの扱い、テスト用の文章が学習データに近いかどうかを確かめます。また、パープレキシティが低くても、指示にうまく答えられるとは限らないので、実際に使いたいタスクでも測る必要があります。",
+      ja: "文章を細かく分けるトークナイザーでは、1つずつのかけらを当てやすくなります。そのため、文章の予測がよくなっていなくても、1トークンあたりのパープレキシティは下がります。比べるには、1バイトあたりのビット数のように、同じ単位に直します。損失の合計をビットで求め、文章のバイト数で割ればよいのです。\n\nほかにも、それぞれのモデルに与えた文脈の長さ、最初のほうのトークンの扱い、テスト用の文章が学習データに近いかどうかを確かめます。また、パープレキシティが低くても、指示にうまく答えられるとは限らないので、実際に使いたいタスクでも測る必要があります。",
     },
   },
   {
