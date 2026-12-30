@@ -1,0 +1,16 @@
+.pf-cap { margin: 10px 0 6px; color: var(--muted); font-size: .86rem; }
+.pf-op { font-size: 22px; font-weight: 700; fill: var(--text); }
+.pf-sigmas { display: flex; align-items: flex-end; gap: 3px; height: 70px; padding: 4px 6px 0; border-bottom: 1px solid var(--line); }
+.pf-sigmas > span { flex: 1 1 0; min-width: 4px; border-radius: 3px 3px 0 0; background: color-mix(in srgb, var(--muted) 35%, var(--panel-2)); transition: background .2s, height .3s; }
+.pf-sigmas > span.on { background: var(--s1); }
+.pf-probes { display: grid; gap: 8px; margin: 4px 0 12px; }
+.pf-probe { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.pf-q { font-size: .92rem; overflow-wrap: anywhere; }
+.pf-q code { font-size: .74rem; color: var(--accent-2); }
+.pf-a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.pf-chip { padding: 2px 7px; border-radius: 6px; border: 1px solid var(--s1); background: color-mix(in srgb, var(--s1) 22%, var(--panel)); font-size: .9rem; }
+.pf-chip.special { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .74rem; border-color: var(--accent-2); background: var(--panel); }
+.pf-mark { margin-left: 4px; font-size: 1rem; }
+.pf-mark.good { color: var(--good); }
+.pf-mark.bad { color: var(--bad); }
+@media (max-width: 560px) { .pf-probe { grid-template-columns: minmax(0, 1fr); } }

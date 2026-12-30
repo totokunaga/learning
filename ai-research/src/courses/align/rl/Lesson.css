@@ -1,0 +1,14 @@
+.rl-arms { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.rl-arm { padding: 3px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); font-size: .88rem; }
+.rl-arm.best { border-color: var(--s1); font-weight: 600; }
+.rl-sample { display: grid; gap: 8px; padding: 10px 12px; margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.rl-q { font-size: .92rem; overflow-wrap: anywhere; }
+.rl-q code { font-size: .74rem; color: var(--accent-2); }
+.rl-words { display: flex; flex-wrap: wrap; gap: 6px; }
+.rl-word { display: inline-flex; flex-direction: column; align-items: center; min-width: 52px; padding: 3px 8px; border: 1px solid var(--s1); border-radius: 8px; background: var(--panel); }
+.rl-word b { font-weight: 600; }
+.rl-word small { font-size: .74rem; color: var(--muted); white-space: nowrap; }
+.rl-word.special { border-color: var(--accent-2); }
+.rl-word.special b { font-family: var(--mono); font-size: .74rem; }
+.rl-none { color: var(--muted); font-size: .9rem; }
+.rl-cap { margin: 10px 0 4px; color: var(--muted); font-size: .86rem; }

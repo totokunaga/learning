@@ -1,0 +1,41 @@
+/* Dataset construction. Classes start with "dc-". */
+.dc-steps { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.dc-pages { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; }
+.dc-page { border: 1px solid var(--line); border-radius: 9px; background: var(--panel-2); transition: opacity .25s, border-color .25s; }
+.dc-page.dropped { opacity: .62; }
+.dc-page.lost { opacity: 1; border: 1px dashed var(--bad); }
+.dc-page.slipped { border: 1px dashed var(--warn); }
+.dc-row { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr) minmax(0, 1.4fr); align-items: center; gap: 4px 10px; width: 100%; padding: 7px 10px; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.dc-row:hover .dc-site { text-decoration: underline; }
+.dc-truth { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.dc-truth.useful { color: var(--good); }
+.dc-truth.junk { color: var(--muted); }
+.dc-site { font-family: var(--mono); font-size: .82rem; overflow-wrap: anywhere; }
+.dc-verdict { font-size: .84rem; }
+.dc-page.kept .dc-verdict { color: var(--accent); font-weight: 700; }
+.dc-page.lost .dc-verdict b { color: var(--bad); }
+.dc-page.slipped .dc-verdict b { color: var(--warn); }
+.dc-text { padding: 2px 12px 10px; font-size: .9rem; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.dc-email { padding: 0 5px; border-radius: 5px; background: color-mix(in srgb, var(--s4) 26%, transparent); border: 1px solid var(--s4); white-space: nowrap; }
+.dc-why { margin: 8px 0 0; color: var(--muted); white-space: normal; }
+@media (max-width: 560px) {
+  .dc-row { grid-template-columns: 4.6rem minmax(0, 1fr); }
+  .dc-verdict { grid-column: 2; }
+}
+
+.dc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px 18px; margin: 12px 0; }
+.dc-pair > * { min-width: 0; }
+.dc-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: .84rem; }
+.dc-fixed { margin: 0; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--panel-2); font-size: .88rem; line-height: 1.55; }
+.dc-edit { box-sizing: border-box; width: 100%; min-height: 9.5em; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--accent); background: var(--panel); color: var(--text); font: inherit; font-size: .88rem; line-height: 1.55; resize: vertical; }
+.dc-hash { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 24px; align-items: start; margin-top: 14px; }
+.dc-hash > * { min-width: 0; }
+.dc-bands { display: grid; gap: 3px; }
+.dc-band { display: flex; align-items: center; gap: 3px; padding: 2px 4px; border-radius: 6px; border: 1px solid transparent; }
+.dc-band.full { border-color: var(--s2); background: color-mix(in srgb, var(--s2) 16%, transparent); }
+.dc-band small { margin-left: 6px; color: var(--s2); font-weight: 800; font-size: .78rem; }
+.dc-cell { display: inline-block; width: 16px; height: 13px; border-radius: 3px; border: 1px solid var(--muted); background: transparent; }
+.dc-cell.on { border-color: var(--s1); background: var(--s1); }
+.dc-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0; font-size: .84rem; }
+.dc-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.dc-site small { display: block; margin-top: 1px; font-family: var(--font); color: var(--muted); font-size: .74rem; }

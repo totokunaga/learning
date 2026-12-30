@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "id": "eliza-conversation",
+    "src": "photos/eliza-conversation.png",
+    "width": 751,
+    "height": 487,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:ELIZA_conversation.png"
+  },
+  {
+    "id": "ga100-die",
+    "src": "photos/ga100-die.jpg",
+    "width": 960,
+    "height": 1212,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:GA100_Die_Shot.jpg"
+  },
+  {
+    "id": "gesner-distilling",
+    "src": "photos/gesner-distilling.jpg",
+    "width": 960,
+    "height": 1410,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "https://wellcomeimages.org/indexplus/obf_images/0e/d2/7eb9e0a8afdeca5d22a3faf9df1b.jpg Gallery: https://wellcomeimages.org/indexplus/image/M0012934.html Wellcome Collection gallery (2018-03-27): https://wellcomecollection.org/works/gbnhn4df CC-BY-4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:C._Gesner,_The_newe_jewell_of_health_Wellcome_M0012934.jpg"
+  },
+  {
+    "id": "skinner-pigeon",
+    "src": "photos/skinner-pigeon.jpg",
+    "width": 960,
+    "height": 647,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Dtarazona",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:UNMSM_PsiExperimental_1998_2.jpg"
+  },
+  {
+    "id": "phoropter",
+    "src": "photos/phoropter.jpg",
+    "width": 960,
+    "height": 725,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Ben Ostrowsky",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Man_at_Phoropter.jpg"
+  },
+  {
+    "id": "taste-test",
+    "src": "photos/taste-test.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Ark. Agricultural Experiment Station",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Taste_Testing097.jpg"
+  },
+  {
+    "id": "scantron",
+    "src": "photos/scantron.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Packer1028",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Scantron_888P%2B_machine.jpg"
+  }
+]

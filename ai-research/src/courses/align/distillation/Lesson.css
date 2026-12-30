@@ -1,0 +1,6 @@
+.kd-title { font-size: 13px; font-weight: 600; fill: var(--text); }
+.kd-frame { fill: none; stroke: var(--line); }
+.kd-region text { font-size: 22px; font-weight: 800; fill: var(--text); opacity: .55; }
+.kd-dot path { stroke: var(--bg); stroke-width: 1.2; }
+.kd-key { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 6px 0 10px; font-size: .88rem; font-weight: 600; }
+.kd-key span { display: inline-flex; align-items: center; gap: 5px; }

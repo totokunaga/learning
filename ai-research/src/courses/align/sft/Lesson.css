@@ -1,0 +1,30 @@
+.sft-chat { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); line-height: 1.2; }
+.sft-slot { display: contents; }
+.sft-break { flex-basis: 100%; height: 0; }
+.sft-tok { position: relative; display: inline-flex; align-items: center; gap: 3px; min-height: 30px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); cursor: pointer; font-size: .92rem; color: var(--text); white-space: pre; transition: opacity .2s, border-color .2s, background .2s; }
+.sft-tok:hover { border-color: var(--accent); }
+.sft-tok.special { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; color: var(--accent-2); }
+.sft-tok.role { font-style: italic; color: var(--muted); }
+.sft-tok.newline { color: var(--muted); padding: 4px 6px; }
+.sft-tok.marked { outline: 2px dashed var(--warn); outline-offset: 1px; }
+.sft-tok.loss { border-color: var(--s1); background: color-mix(in srgb, var(--s1) 30%, var(--panel)); }
+.sft-tok.free { opacity: .45; }
+.sft-tok small { font-size: .75rem; font-weight: 800; color: var(--text); }
+.sft-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: .86rem; color: var(--muted); }
+.sft-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.sft-swatch { display: inline-block; width: 16px; height: 12px; border-radius: 3px; border: 1px solid var(--line); }
+.sft-swatch.marked { outline: 2px dashed var(--warn); outline-offset: 1px; }
+.sft-swatch.loss { border-color: var(--s1); background: color-mix(in srgb, var(--s1) 30%, var(--panel)); }
+.sft-probes { display: grid; gap: 8px; margin: 4px 0 10px; }
+.sft-probe { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.sft-tag { grid-column: 1 / -1; color: var(--muted); font-size: .78rem; }
+.sft-q { font-size: .92rem; overflow-wrap: anywhere; }
+.sft-q code, .sft-plain code { font-size: .74rem; color: var(--accent-2); }
+.sft-a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.sft-chip { padding: 2px 7px; border-radius: 6px; border: 1px solid var(--s1); background: color-mix(in srgb, var(--s1) 22%, var(--panel)); font-size: .9rem; }
+.sft-chip.special { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .74rem; border-color: var(--accent-2); background: var(--panel); }
+.sft-mark { margin-left: 4px; font-size: 1rem; }
+.sft-mark.good { color: var(--good); }
+.sft-mark.bad { color: var(--bad); }
+.sft-plain { margin: 0 0 12px; font-size: .92rem; }
+@media (max-width: 560px) { .sft-probe { grid-template-columns: minmax(0, 1fr); } .sft-tok { min-height: 28px; padding: 3px 6px; font-size: .86rem; } }

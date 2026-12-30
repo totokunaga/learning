@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "ga102-die",
+    "src": "photos/ga102-die.jpg",
+    "width": 960,
+    "height": 628,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Fritzchens Fritz from Berlin",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nvidia@8nm@Ampere@GA102@GeForce_RTX_3090@S_TW_2032A1_SNNB9W.000_GA102-300-A1_DSC06025-DSC06107_(50740715646).jpg"
+  },
+  {
+    "id": "fiji-hbm",
+    "src": "photos/fiji-hbm.jpg",
+    "width": 960,
+    "height": 643,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "C. Spille/pcgameshardware.de",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:AMD_Fiji_GPU_package_with_GPU,_HBM_memory_and_interposer.jpg"
+  },
+  {
+    "id": "frontier-ornl",
+    "src": "photos/frontier-ornl.jpg",
+    "width": 960,
+    "height": 637,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "OLCF at ORNL",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(1).jpg"
+  },
+  {
+    "id": "tpu-v4",
+    "src": "photos/tpu-v4.png",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "author": "Norman P. Jouppi, George Kurian, Sheng Li, Peter Ma, Rahul Nagarajan, Lifeng Nai, Nishant Patil, Suvinay Subramanian, Andy Swing, Brian Towles, Cliff Young, Xiang Zhou, Zongwei Zhou, and David Patterson",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:TPU_v4.png"
+  },
+  {
+    "id": "infiniband-switch",
+    "src": "photos/infiniband-switch.jpg",
+    "width": 960,
+    "height": 461,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "ChrisDag",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Infiniband_switch_%26_cables_(2717795166).jpg"
+  },
+  {
+    "id": "apple-m1",
+    "src": "photos/apple-m1.jpg",
+    "width": 960,
+    "height": 1145,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Henriok",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Apple_M1.jpg"
+  },
+  {
+    "id": "william-kahan",
+    "src": "photos/william-kahan.jpg",
+    "width": 960,
+    "height": 681,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "George Bergman",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:William_Kahan_2008.jpg"
+  },
+  {
+    "id": "donald-knuth",
+    "src": "photos/donald-knuth.jpg",
+    "width": 960,
+    "height": 1200,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "orcmid",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:2012-06-14_1974_Turing_Laureate_Donald_Knuth.jpg"
+  }
+]

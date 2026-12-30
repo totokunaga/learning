@@ -1,0 +1,4 @@
+.infer-text { display: flex; flex-wrap: wrap; gap: 4px; min-height: 2.2em; margin: 10px 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); font-family: var(--mono, ui-monospace, monospace); }
+.infer-tok { padding: 1px 6px; border-radius: 5px; border: 1px solid transparent; }
+.infer-tok.drafted { background: color-mix(in srgb, var(--s1) 30%, transparent); border-color: var(--s1); }
+.infer-tok.own { background: color-mix(in srgb, var(--s2) 30%, transparent); border-color: var(--s2); font-weight: 700; }

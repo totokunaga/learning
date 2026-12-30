@@ -1,0 +1,14 @@
+.viz-canvas svg .comm-chunk { font-size: 11.5px; fill: var(--muted); }
+.viz-canvas svg .comm-gpu { font-size: 12px; fill: var(--muted); font-weight: 700; }
+.viz-canvas svg .comm-val { font-size: 14px; fill: var(--text); font-variant-numeric: tabular-nums; pointer-events: none; }
+.viz-canvas svg .comm-val.done { font-weight: 800; }
+.viz-canvas svg .comm-tick { font-size: 11px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.comm-dot { fill: none; stroke: var(--muted); stroke-width: 1; }
+.comm-dot.on { fill: var(--text); stroke: var(--text); }
+.comm-send { fill: none; stroke: var(--accent-2); stroke-width: 2.2; }
+.comm-head-mark { fill: var(--accent-2); stroke: none; }
+.comm-lane { fill: var(--panel-2); stroke: var(--line); }
+.comm-step { stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 4 3; }
+.comm-key { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem; }
+.comm-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.comm-key i.comm-key-line { width: 0; height: 14px; border-left: 2px dashed var(--text); border-radius: 0; margin: 0 10px 0 5px; }

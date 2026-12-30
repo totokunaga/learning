@@ -1,0 +1,10 @@
+.rm-prompt { margin: 0 0 10px; font-weight: 600; }
+.rm-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+.rm-answer { display: flex; gap: 10px; align-items: flex-start; text-align: left; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); color: var(--text); font: inherit; cursor: pointer; }
+.rm-answer:hover { border-color: var(--accent); }
+.rm-letter { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); font-weight: 700; }
+.rm-cols { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 18px; }
+.rm-cap { margin: 10px 0 4px; color: var(--muted); font-size: .86rem; }
+.rm-now line { stroke: var(--muted); stroke-dasharray: 3 3; }
+.rm-peak circle { fill: var(--s2); stroke: var(--bg); stroke-width: 1.5; }
+@media (max-width: 560px) { .rm-pair, .rm-cols { grid-template-columns: minmax(0, 1fr); } }

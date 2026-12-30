@@ -1,0 +1,9 @@
+.gk-title { font-weight: 700; font-size: 12.5px; }
+.viz-canvas svg .gk-num { font-size: 11.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+.viz-canvas svg .gk-tnum { font-size: 10px; fill: var(--muted); font-variant-numeric: tabular-nums; pointer-events: none; }
+.viz-canvas svg .gk-label { font-size: 11px; fill: var(--muted); }
+.viz-canvas svg .gk-small { font-size: 12px; }
+.gk-hit { cursor: pointer; outline: none; }
+.gk-hit:focus-visible rect { stroke: var(--accent-2); stroke-width: 2.5; }
+.gk-idle { opacity: .45; stroke-dasharray: 3 2; }
+.gk-ridge { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }

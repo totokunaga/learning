@@ -1,0 +1,12 @@
+/* Training methodology. Classes start with "tr-". */
+.tr-gpu { margin: 12px 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel-2); }
+.tr-gpu-label { margin-bottom: 8px; font-size: .88rem; }
+.tr-passes { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.tr-pass { display: inline-grid; place-items: center; width: 30px; height: 26px; border-radius: 6px; border: 1px solid var(--s1); background: color-mix(in srgb, var(--s1) 28%, var(--panel)); font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tr-sum { margin-left: 6px; font-weight: 700; color: var(--accent); }
+.tr-crash:not(:disabled) { border-color: var(--bad); color: var(--bad); }
+.tr-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 4px; font-size: .86rem; }
+.tr-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.tr-key i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; }
+.tr-key i.tick { width: 3px; height: 12px; }
+.tr-key i.dashed { height: 0; border-top: 3px dashed currentColor; background: none; }

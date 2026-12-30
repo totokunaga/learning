@@ -1,0 +1,54 @@
+.vr-cap { margin: 0 0 8px; font-size: .92rem; }
+.vr-rule { margin: 6px 0 10px; color: var(--muted); font-size: .88rem; }
+.vr-replies { display: grid; gap: 4px; margin: 6px 0 12px; }
+.vr-reply { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 5.5em minmax(0, 11em); gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); }
+.vr-reply.falsePass, .vr-reply.falseFail { border-width: 2px; border-style: dashed; border-color: var(--bad); }
+.vr-name { font-size: .78rem; color: var(--muted); }
+.vr-text { font-size: .86rem; overflow-wrap: anywhere; background: none; }
+.vr-truth { font-size: .82rem; font-weight: 600; }
+.vr-reward { display: flex; gap: 6px; align-items: baseline; font-size: .82rem; }
+.vr-reward b { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.vr-tag { font-size: .76rem; color: var(--muted); }
+.vr-reply.falsePass .vr-tag, .vr-reply.falseFail .vr-tag { color: var(--bad); font-weight: 700; }
+.vr-own { display: grid; gap: 4px; margin: 4px 0 6px; font-size: .88rem; }
+.vr-input { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: inherit; font: inherit; font-family: var(--mono, ui-monospace, monospace); font-size: .88rem; }
+.vr-input:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.vr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.vr-chip { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; background: var(--panel-2); }
+.vr-chip.on { border-color: var(--accent); border-width: 2px; }
+.vr-tests { margin: 6px 0 10px; padding-left: 0; list-style: none; display: grid; gap: 2px; font-size: .84rem; }
+.vr-tests li.off { opacity: .45; }
+.vr-tests code { font-size: .82rem; background: none; }
+.vr-table { display: grid; gap: 3px; margin: 6px 0 4px; }
+.vr-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(6, 2.1em) 3.6em; gap: 4px; align-items: center; }
+.vr-row.head { font-size: .76rem; color: var(--muted); font-weight: 700; }
+.vr-prog { text-align: left; padding: 5px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: inherit; font: inherit; font-size: .84rem; cursor: pointer; }
+.vr-row.on .vr-prog { border-color: var(--accent); border-width: 2px; }
+.vr-cell { text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vr-cell.pass { color: var(--good); }
+.vr-cell.fail, .vr-cell.error { color: var(--bad); }
+.vr-cell.skip, .vr-cell.off { color: var(--muted); }
+.vr-score { font-size: 1rem; }
+.vr-key { margin: 4px 0 8px; color: var(--muted); font-size: .8rem; white-space: pre-wrap; }
+.vr-code { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); font-size: .82rem; line-height: 1.45; overflow-x: auto; }
+.vr-now line { stroke: var(--muted); stroke-dasharray: 3 3; }
+.vr-exam { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; margin: 6px 0 4px; }
+.vr-kind { display: grid; gap: 3px; align-content: start; }
+.vr-kind-name { margin: 0 0 2px; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.vr-q { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 3em 2.8em; gap: 6px; align-items: center; font-size: .8rem; }
+.vr-subject { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vr-dots { display: grid; grid-template-columns: repeat(32, minmax(0, 1fr)); gap: 1px; max-width: 260px; }
+.vr-dot { aspect-ratio: 1; border: 1px solid var(--muted); border-radius: 1px; }
+.vr-dot.hit { background: var(--s2); border-color: var(--s2); }
+.vr-exam.start .vr-dot.hit { background: var(--s1); border-color: var(--s1); }
+.vr-count, .vr-pk { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+.vr-pk { color: inherit; font-weight: 700; }
+@media (max-width: 900px) {
+  .vr-exam { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .vr-reply { grid-template-columns: minmax(0, 1fr) auto; }
+  .vr-name, .vr-text { grid-column: 1 / -1; }
+  .vr-row { grid-template-columns: minmax(0, 1fr) repeat(6, 1.6em) 2.6em; gap: 2px; }
+  .vr-row.head span:first-child { visibility: hidden; }
+}

@@ -1,0 +1,7 @@
+.gmem-controls { margin-top: 10px; }
+.viz-canvas svg .gmem-num { font-size: 11.5px; font-variant-numeric: tabular-nums; fill: var(--muted); pointer-events: none; }
+.viz-canvas svg .gmem-num.on { fill: var(--panel); font-weight: 700; }
+.gmem-flag { fill: var(--accent-2); stroke: var(--accent-2); stroke-width: 1.5; stroke-linejoin: round; }
+.gmem-arrow { fill: var(--text); }
+.gmem-cursor { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.gmem-row { margin: 6px 0 12px; }
