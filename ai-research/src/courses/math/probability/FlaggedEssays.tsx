@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
 import { Canvas, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
-import { ESSAYS, count, essays, posterior, slots } from "./bayes";
+import { ESSAYS, count, essays, lean, posterior, slots } from "./bayes";
 import "./Lesson.css";
 
 type ViewId = "mixed" | "sorted";
@@ -106,8 +106,20 @@ export function FlaggedEssays() {
           <T en="Nothing is flagged, so there is no flagged essay to ask about." ja="フラグの付いた作文が1本もないので、この確率は求められません。" />
         ) : (
           <T
-            en={`${c.aiFlagged} of the ${flagged} flagged essays are by AI and ${c.humanFlagged} are by people. ${p < 0.5 ? "So a flagged essay is more likely to be human. There are so many human essays that even a small error rate flags a lot of them." : "So a flagged essay is probably by AI."}`}
-            ja={`フラグの付いた${flagged}本のうち、AIの作文は${c.aiFlagged}本、人の作文は${c.humanFlagged}本です。${p < 0.5 ? "つまり、フラグが付いていても、人が書いた可能性のほうが高いのです。人の作文はもともと数が多いので、誤りの割合が小さくても、たくさんの作文にフラグが付いてしまいます。" : "つまり、フラグが付いた作文は、おそらくAIが書いたものです。"}`}
+            en={`${c.aiFlagged} of the ${flagged} flagged essays are by AI and ${c.humanFlagged} are by people. ${
+              {
+                human: "So a flagged essay is more likely to be human. Human essays outnumber AI ones, so even though a smaller share of them is flagged, they add up to more flags.",
+                even: "So in this pile, a flagged essay is as likely to be human as AI.",
+                ai: "So a flagged essay is probably by AI.",
+              }[lean(c)]
+            }`}
+            ja={`フラグの付いた${flagged}本のうち、AIの作文は${c.aiFlagged}本、人の作文は${c.humanFlagged}本です。${
+              {
+                human: "つまり、フラグが付いていても、人が書いた可能性のほうが高いのです。人の作文はAIの作文より数が多いので、フラグが付く割合は小さくても、合わせるとフラグの数が多くなってしまいます。",
+                even: "つまり、この400本の中では、フラグが付いた作文が人のものである可能性とAIのものである可能性は同じです。",
+                ai: "つまり、フラグが付いた作文は、おそらくAIが書いたものです。",
+              }[lean(c)]
+            }`}
           />
         )}
       </Readout>

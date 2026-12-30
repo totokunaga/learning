@@ -27,6 +27,8 @@ export function PredictionGap() {
   /** The word that adds the most to the gap. */
   const costs = p.map((v, i) => v * (surprise(q[i]!) - surprise(v)));
   const worst = costs.indexOf(Math.max(...costs));
+  /** The two rounded parts, added, so the sum on screen always adds up. It is within 0.01 of the cross-entropy. */
+  const total = two(Number(two(h)) + Number(two(gap)));
 
   return (
     <div>
@@ -63,7 +65,7 @@ export function PredictionGap() {
                 <motion.rect initial={false} animate={{ width: a }} transition={{ duration: 0.15 }} x={2} y={22} height={24} rx={4} />
               </g>
               <text x={2} y={74} fontWeight={600}>
-                {t({ en: `Cross-entropy: ${two(h)} + ${two(gap)} = ${two(ce)} bits`, ja: `交差エントロピー：${two(h)} + ${two(gap)} = ${two(ce)}ビット` })}
+                {t({ en: `Cross-entropy: ${two(h)} + ${two(gap)} = ${total} bits`, ja: `交差エントロピー：${two(h)} + ${two(gap)} = ${total}ビット` })}
               </text>
               <g style={{ fill: toneColor(1) }}>
                 <motion.rect initial={false} animate={{ width: a }} transition={{ duration: 0.15 }} x={2} y={82} height={24} rx={4} />

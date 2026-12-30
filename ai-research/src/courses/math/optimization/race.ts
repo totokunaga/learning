@@ -36,6 +36,9 @@ export const GROUNDS: Readonly<Record<GroundId, Ground>> = {
   },
 };
 
+/** On the saddle ground, the gradient has no up-or-down part along y = 0, so a start near that line heads straight for the saddle point. */
+export const towardSaddle = ([, y]: V2) => Math.abs(y) <= 0.1;
+
 export type RacerId = "sgd" | "momentum" | "adam";
 /** Chosen by hand. Each one works on both grounds, and none is tuned to win. */
 export const RATES: Readonly<Record<RacerId, number>> = { sgd: 0.15, momentum: 0.04, adam: 0.125 };

@@ -36,6 +36,27 @@ export function begin(depth: number, shortcuts: boolean, seed: number): Run {
   return { net, step: 0, history: [[0, lossOf(net)]], gradient: sizes(gradients(net)) };
 }
 
+/** Under this loss, the network has learned the ring. */
+export const LEARNED = 0.1;
+/** At the end, a loss that moved less than this over the last 100 steps has settled. */
+const SETTLED = 0.02;
+
+/**
+ * What the run shows. "relapsed" learned the ring and then jumped to twice the learned loss or more, which a fixed step
+ * size can do. "stuck" never learned it and has stopped moving. "unsettled" never learned it and is still moving at the end.
+ */
+export type Verdict = "untrained" | "training" | "learned" | "relapsed" | "stuck" | "unsettled";
+export function verdict(run: Run): Verdict {
+  const loss = run.history.at(-1)![1];
+  if (run.step === 0) return "untrained";
+  if (loss < LEARNED) return "learned";
+  if (run.step < STEPS) return "training";
+  const first = run.history.findIndex(([, l]) => l < LEARNED);
+  if (first >= 0) return Math.max(...run.history.slice(first).map(([, l]) => l)) >= 2 * LEARNED ? "relapsed" : "learned";
+  const tail = run.history.filter(([s]) => s >= STEPS - 100).map(([, l]) => l);
+  return Math.max(...tail) - Math.min(...tail) < SETTLED ? "stuck" : "unsettled";
+}
+
 export function advance(run: Run, steps: number): Run {
   const net = copyNet(run.net);
   let gradient = run.gradient;

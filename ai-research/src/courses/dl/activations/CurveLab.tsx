@@ -3,7 +3,7 @@ import { clamp, linspace, range } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
 import { Choice, Handle, Plot, Readout, Stats, powerOfTen, toneColor } from "../../../components/viz";
 import { num } from "../shared/GradientTag";
-import { CURVES, isFlat, type CurveId } from "./curves";
+import { CURVES, isFlat, saturates, type CurveId } from "./curves";
 
 const NAMES: Readonly<Record<CurveId, Bi>> = {
   sigmoid: { en: "Sigmoid", ja: "シグモイド" },
@@ -29,7 +29,9 @@ function flatZones(id: CurveId): [number, number][] {
   return zones;
 }
 
-const small = (v: number) => (v === 0 ? "0" : v >= 0.001 ? v.toLocaleString("en-US", { maximumSignificantDigits: 2 }) : powerOfTen(v));
+/** GELU and Swish have negative slopes below 0, so the sign is kept apart from the size. */
+const small = (v: number) =>
+  v === 0 ? "0" : Math.abs(v) >= 0.001 ? v.toLocaleString("en-US", { maximumSignificantDigits: 2 }).replace("-", "−") : `${v < 0 ? "−" : ""}${powerOfTen(Math.abs(v))}`;
 
 export function CurveLab() {
   const [id, setId] = useState<CurveId>("sigmoid");
@@ -89,6 +91,11 @@ export function CurveLab() {
           <T
             en="The sum is not positive, so ReLU outputs 0 and its slope is 0. This neuron passes no gradient back for this example."
             ja="合計がプラスではないので、ReLUの出力は0、傾きも0です。この例では、このニューロンは勾配をまったく後ろへ通しません。"
+          />
+        ) : flat && !saturates(id, z, HI) ? (
+          <T
+            en="You are in the gray zone, at the bottom of the curve's small dip. The slope is almost 0 here, so almost no gradient gets through."
+            ja="灰色の範囲に入りました。ここは曲線の小さなくぼみの底で、傾きがほぼ0なので、勾配はほとんど通りません。"
           />
         ) : flat ? (
           <T

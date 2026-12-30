@@ -27,6 +27,7 @@ export function FitBell() {
   const hill = useMemo(() => linspace(0, 10, 161).map((m): Point => [m, logLikelihood(data, { mean: m, sd: bell.sd })]), [data, bell.sd]);
   const gap = topScore - score;
   const advice = advise(data, bell);
+  const miss = twoDecimals(Math.abs(top.mean - SOURCE.mean));
   const setClamped = (b: Bell) => setBell({ mean: clamp(b.mean, 0.5, 9.5), sd: clamp(b.sd, ...SD_RANGE) });
 
   return (
@@ -104,8 +105,8 @@ export function FitBell() {
       <Readout>
         {advice === "best" ? (
           <T
-            en={`This is the maximum. The mean is ${twoDecimals(top.mean)}, exactly the average of the 8 delays. The data was made with mean ${SOURCE.mean}, so 8 points gave an estimate that is close but not exact.`}
-            ja={`ここが最大です。平均は${twoDecimals(top.mean)}で、8個の遅れの平均とぴったり同じです。このデータは平均${SOURCE.mean}の分布から作ったものなので、8個からの推定値はそれに近いものの、ぴったりとは一致していません。`}
+            en={`${gap < 1e-9 ? "This is the maximum." : "The log-likelihood is within 0.02 of its maximum."} The best mean is ${twoDecimals(top.mean)}, exactly the average of the 8 delays. The data was made with mean ${SOURCE.mean}, ${miss === "0" ? "and this estimate from 8 points happens to land on it." : `and this estimate from 8 points misses it by ${miss}.`}`}
+            ja={`${gap < 1e-9 ? "ここが最大です。" : "対数尤度は、最大値まであと0.02未満です。"}いちばんよい平均は${twoDecimals(top.mean)}で、8個の遅れの平均とぴったり同じです。このデータは平均${SOURCE.mean}の分布から作ったもので、${miss === "0" ? "8個からの推定値は、たまたまそれと一致しました。" : `8個からの推定値は、それと${miss}ずれています。`}`}
           />
         ) : advice === "close" ? (
           <T en="Very close. A small change can still raise the log-likelihood a little." ja="あと少しです。わずかに動かすと、対数尤度はまだ少しだけ上がります。" />

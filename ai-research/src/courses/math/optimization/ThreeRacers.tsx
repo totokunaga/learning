@@ -6,7 +6,7 @@ import type { V2 } from "../linear-algebra/plane";
 import { sampleGrid } from "../shared/contour";
 import { Relief } from "../shared/Relief";
 import { ContourLayer, SquareMap } from "../shared/SquareMap";
-import { GROUNDS, race, RACE_STEPS, RATES, type GroundId, type RacerId } from "./race";
+import { GROUNDS, race, RACE_STEPS, RATES, towardSaddle, type GroundId, type RacerId } from "./race";
 import "./Lesson.css";
 
 const LABELS: Readonly<Record<GroundId, Bi>> = {
@@ -174,8 +174,13 @@ export function ThreeRacers() {
         {player.i === 0 ? (
           ground === "ravine" ? (
             <T en="The walls are steep and the floor is almost flat. Who gets to the cross first? Guess, then press Play." ja="谷の壁は急で、底はほとんど平らです。最初に十字の場所に着くのはどれでしょうか？予想してから「再生」を押しましょう。" />
-          ) : (
+          ) : towardSaddle(start) ? (
             <T en="The start is almost exactly on the line that leads to the saddle point in the middle. Both lowest points are off to the sides." ja="出発点は、中央の鞍点へまっすぐ続く線の、ほぼ真上にあります。いちばん低い場所は2つとも、その線から外れたところにあります。" />
+          ) : (
+            <T
+              en="The lowest points are the two crosses, above and below the saddle point in the middle. Who gets to one first? Guess, then press Play."
+              ja="いちばん低い場所は、中央の鞍点の上と下にある2つの十字です。最初にどちらかに着くのはどれでしょうか？予想してから「再生」を押しましょう。"
+            />
           )
         ) : !last ? (
           <T en={`Step ${player.i}. Loss: ${runs.map((r) => `${r.name.en} ${three(Math.min(r.losses[player.i]!, 999))}`).join(", ")}.`} ja={`${player.i}ステップ目の損失は、${runs.map((r) => `${r.name.ja}が${three(Math.min(r.losses[player.i]!, 999))}`).join("、")}です。`} />

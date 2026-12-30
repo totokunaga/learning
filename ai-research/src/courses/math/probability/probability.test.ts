@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ESSAYS, count, essays, posterior, slots } from "./bayes";
+import { ESSAYS, count, essays, lean, posterior, slots } from "./bayes";
 import { advise, best, delays, density, logLikelihood, peak, sdForPeak } from "./likelihood";
 import { GAMES, MOST, estimate, expected, history, play, spread, type GameId } from "./sampling";
 
@@ -28,6 +28,15 @@ describe("sampling", () => {
     expect(hits / seeds.length).toBeGreaterThan(0.91);
     expect(hits / seeds.length).toBeLessThan(0.985);
   });
+  it("waits for many more draws before it gives the lopsided ticket an interval, so 95 of 100 still catch the truth", () => {
+    expect(estimate(play(GAMES.ticket, 1), 100).margin).toBeNull();
+    const seeds = Array.from({ length: 300 }, (_, i) => i + 1);
+    const hits = seeds.filter((s) => {
+      const e = estimate(play(GAMES.ticket, s), GAMES.ticket.enough);
+      return e.margin !== null && Math.abs(e.average - 10) <= e.margin;
+    }).length;
+    expect(hits / seeds.length).toBeGreaterThan(0.91);
+  });
   it("halves the margin with 4 times the draws, and gives none for a few draws", () => {
     const run = play(GAMES.fair, 3);
     expect(estimate(run, 400).margin! / estimate(run, 1600).margin!).toBeCloseTo(2, 0);
@@ -50,6 +59,14 @@ describe("Bayes", () => {
     expect(posterior({ ...d, share: 0.5 })).toBeCloseTo(0.9);
     expect(posterior({ ...d, falseAlarms: 0 })).toBe(1);
     expect(posterior({ share: 0.05, catches: 0, falseAlarms: 0 })).toBeNull();
+  });
+  it("calls the flagged pile even when its whole-essay counts are equal, though the exact rates lean one way", () => {
+    expect(lean(count(d))).toBe("human");
+    expect(lean(count({ ...d, share: 0.5 }))).toBe("ai");
+    const tie = { share: 0.01, catches: 0.9, falseAlarms: 0.01 };
+    expect(posterior(tie)!).toBeLessThan(0.5);
+    expect(lean(count(tie))).toBe("even");
+    expect(lean(count({ share: 0.1, catches: 0.9, falseAlarms: 0.1 }))).toBe("even");
   });
   it("draws every essay once, with the counted flags", () => {
     const list = essays(d);

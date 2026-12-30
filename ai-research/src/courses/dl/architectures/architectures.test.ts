@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FILTERS, OUT, PICTURES, best, convolve, maxPool, patchSum, shift } from "./conv";
-import { STEPS, advance, begin } from "./deep";
+import { STEPS, advance, begin, verdict, type Run } from "./deep";
 import { WORDS, gap } from "./memory";
 
 const peak = (m: readonly (readonly number[])[]) => Math.max(...m.flat());
@@ -40,4 +40,16 @@ describe("going deeper", () => {
     expect(last(40, true)).toBeLessThan(0.05);
   }, 20000);
   it("needs no shortcuts when the network is shallow", () => expect(last(4, false)).toBeLessThan(0.1));
+  /** In steps of 10, as the page trains, so the history has a point every 10 steps. */
+  const play = (depth: number, shortcuts: boolean, seed: number) => {
+    let run: Run = begin(depth, shortcuts, seed);
+    while (run.step < STEPS) run = advance(run, 10);
+    return run;
+  };
+  it("tells a run that learned and jumped back from one that is stuck or still moving", () => {
+    expect(verdict(begin(20, false, 1))).toBe("untrained");
+    expect(verdict(play(20, false, 1))).toBe("relapsed");
+    expect(verdict(play(40, false, 1))).toBe("stuck");
+    expect(verdict(play(30, false, 1))).toBe("unsettled");
+  }, 30000);
 });

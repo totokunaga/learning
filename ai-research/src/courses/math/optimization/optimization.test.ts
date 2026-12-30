@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CURVES, descend } from "./descent";
 import { BATCHES, BEST, EXAMPLES, gradientOf, lossOf, PASSES, train } from "./noisy";
-import { GROUNDS, race, RATES, RULES } from "./race";
+import { GROUNDS, race, RATES, RULES, towardSaddle } from "./race";
 
 describe("one parameter", () => {
   it("has slopes that match a tiny step, and zero slope at each minimum", () => {
@@ -75,6 +75,11 @@ describe("race", () => {
       return out.step[0];
     });
     expect(steps.at(-1)! / steps[0]!).toBeGreaterThan(9);
+  });
+  it("says the default saddle start heads for the saddle point, and a dragged start may not", () => {
+    expect(towardSaddle(GROUNDS.saddle.start)).toBe(true);
+    expect(towardSaddle([-3, 1])).toBe(false);
+    expect(race("saddle", "sgd", [-3, 1], 1).path.at(-1)![1]).toBeGreaterThan(1.5);
   });
   it("keeps every racer at a saddle point when it starts exactly on the ridge", () => {
     for (const id of ["sgd", "momentum", "adam"] as const) expect(race("saddle", id, [-3, 0], 1).path.at(-1)![1]).toBe(0);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mean, variance } from "../../../lib/math";
-import { CURVES, isFlat, type CurveId } from "./curves";
+import { CURVES, isFlat, saturates, type CurveId } from "./curves";
 import { ODD, RAW, normalize, withOdd } from "./norm";
 import { DEPTH, health, push } from "./signal";
 
@@ -19,6 +19,18 @@ describe("the curves", () => {
     expect(isFlat("tanh", 4)).toBe(true);
     expect(isFlat("sigmoid", -5)).toBe(true);
     expect(isFlat("relu", 100)).toBe(false);
+  });
+});
+
+describe("saturation", () => {
+  it("is a flat end, not the flat bottom of the dip that GELU and Swish have below 0", () => {
+    expect(saturates("sigmoid", 4)).toBe(true);
+    expect(saturates("tanh", -3)).toBe(true);
+    expect(saturates("gelu", -4)).toBe(true);
+    expect(isFlat("gelu", -0.75)).toBe(true);
+    expect(saturates("gelu", -0.75)).toBe(false);
+    expect(isFlat("silu", -1.28)).toBe(true);
+    expect(saturates("silu", -1.28)).toBe(false);
   });
 });
 

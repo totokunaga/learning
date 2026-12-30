@@ -188,8 +188,8 @@ export function Trainer() {
           />
         ) : (
           <T
-            en="Each step moves every weight a little. Watch the dashed lines turn and shift until they surround the points."
-            ja="1ステップごとに、すべての重みが少しずつ動きます。点線が向きと位置を変えながら、点を囲んでいく様子を見てください。"
+            en="Each step moves every weight a little. Watch the dashed lines turn and shift, and the shading change with them."
+            ja="1ステップごとに、すべての重みが少しずつ動きます。点線が向きと位置を変え、それにつれて色分けも変わっていく様子を見てください。"
           />
         )}
       </Readout>

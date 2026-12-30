@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { clamp } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
 import { Canvas, Choice, Plot, Readout, Slider, toneColor, useTicker, type Tone } from "../../../components/viz";
-import { STEPS, advance, begin, type Run } from "./deep";
+import { STEPS, advance, begin, verdict, type Run } from "./deep";
 
 type Kind = "plain" | "residual";
 const KINDS: Readonly<Record<Kind, Bi>> = {
@@ -91,24 +91,41 @@ export function GoDeeper() {
         <Slider label={{ en: "Hidden layers", ja: "隠れ層の数" }} min={2} max={40} step={2} value={depth} onChange={reset} />
       </div>
       <Readout>
-        {run.step === 0 ? (
-          <T
-            en="Not trained yet. A loss of about 0.69 is what you get by always answering 50%."
-            ja="まだ学習していません。約0.69という損失は、いつも50%と答えたときの値です。"
-          />
-        ) : loss < 0.1 ? (
-          <T
-            en={`It learned the ring. The loss is ${loss.toFixed(3)} after ${run.step} steps.`}
-            ja={`輪を学習できました。${run.step}ステップで、損失は${loss.toFixed(3)}です。`}
-          />
-        ) : done ? (
-          <T
-            en={`It is stuck at a loss of ${loss.toFixed(2)}, even on the points it trained on. This is not overfitting. The network has more layers than it needs, but training cannot make use of them.`}
-            ja={`学習に使った点でさえ、損失が${loss.toFixed(2)}のまま下がりません。これは過学習ではありません。層は十分すぎるほどあるのに、学習でそれを生かせていないのです。`}
-          />
-        ) : (
-          <T en={`Training. The loss is ${loss.toFixed(2)} after ${run.step} steps.`} ja={`学習中です。${run.step}ステップで、損失は${loss.toFixed(2)}です。`} />
-        )}
+        {
+          {
+            untrained: (
+              <T
+                en="Not trained yet. A loss of about 0.69 is what you get by always answering 50%."
+                ja="まだ学習していません。約0.69という損失は、いつも50%と答えたときの値です。"
+              />
+            ),
+            learned: (
+              <T
+                en={`It learned the ring. The loss is ${loss.toFixed(3)} after ${run.step} steps.`}
+                ja={`輪を学習できました。${run.step}ステップで、損失は${loss.toFixed(3)}です。`}
+              />
+            ),
+            relapsed: (
+              <T
+                en={`The loss fell under 0.1, then jumped back up, and it is now ${loss.toFixed(2)}. The step size is fixed, so the curves can jump like this.`}
+                ja={`損失はいったん0.1を下回りましたが、そのあと跳ね上がり、いまは${loss.toFixed(2)}です。ステップ幅が固定されているので、曲線はこのように跳ね上がることがあります。`}
+              />
+            ),
+            stuck: (
+              <T
+                en={`It is stuck at a loss of ${loss.toFixed(2)}, even on the points it trained on. This is not overfitting. The network has more layers than it needs, but training cannot make use of them.`}
+                ja={`学習に使った点でさえ、損失が${loss.toFixed(2)}のまま下がりません。これは過学習ではありません。層は十分すぎるほどあるのに、学習でそれを生かせていないのです。`}
+              />
+            ),
+            unsettled: (
+              <T
+                en={`After ${STEPS} steps the loss is ${loss.toFixed(2)}, and it is still moving. It has not learned the ring.`}
+                ja={`${STEPS}ステップたっても損失は${loss.toFixed(2)}で、まだ落ち着いていません。輪はまだ学習できていません。`}
+              />
+            ),
+            training: <T en={`Training. The loss is ${loss.toFixed(2)} after ${run.step} steps.`} ja={`学習中です。${run.step}ステップで、損失は${loss.toFixed(2)}です。`} />,
+          }[verdict(run)]
+        }
       </Readout>
     </div>
   );

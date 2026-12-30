@@ -61,8 +61,8 @@ export function Arrows() {
           {
             same: (
               <T
-                en="The dot product is positive. The arrows point in roughly the same direction."
-                ja="内積はプラスです。2本の矢印は、だいたい同じ向きを向いています。"
+                en="The dot product is positive, so the angle between the arrows is less than 90°. They lean the same way."
+                ja="内積はプラスなので、2本の矢印のなす角は90°より小さく、同じ側を向いています。"
               />
             ),
             "right-angle": (
@@ -72,7 +72,7 @@ export function Arrows() {
               />
             ),
             opposite: (
-              <T en="The dot product is negative. The arrows point in roughly opposite directions." ja="内積はマイナスです。2本の矢印は、だいたい反対の向きを向いています。" />
+              <T en="The dot product is negative, so the angle between the arrows is more than 90°. They lean opposite ways." ja="内積はマイナスなので、2本の矢印のなす角は90°より大きく、反対側を向いています。" />
             ),
           }[agreement(a, b)]
         }

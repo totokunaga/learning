@@ -22,3 +22,9 @@ export const CURVES: Readonly<Record<CurveId, Curve>> = {
 /** Below this slope, almost no gradient gets through. */
 const FLAT = 0.05;
 export const isFlat = (id: CurveId, z: number) => Math.abs(CURVES[id].slope(z)) < FLAT;
+/**
+ * Flat here and all the way out to `edge` on the same side, so the curve has leveled off: the neuron is saturated.
+ * GELU and Swish are also flat for a moment at the bottom of their dip below 0, where they have not leveled off.
+ */
+export const saturates = (id: CurveId, z: number, edge = 6) =>
+  isFlat(id, z) && Array.from({ length: 49 }, (_, i) => z + ((Math.sign(z) * edge - z) * i) / 48).every((v) => isFlat(id, v));

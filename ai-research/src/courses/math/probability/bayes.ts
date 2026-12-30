@@ -35,6 +35,9 @@ export function essays(d: Detector): Essay[] {
   return ORDER.map((id, k) => ({ id, ai: k < ai, flagged: k < ai ? k < c.aiFlagged : k - ai < c.humanFlagged })).sort((a, b) => a.id - b.id);
 }
 
+/** Which kind of essay the flagged pile holds more of, counted in whole essays as the picture shows them. */
+export const lean = (c: Counts): "human" | "even" | "ai" => (c.aiFlagged < c.humanFlagged ? "human" : c.aiFlagged > c.humanFlagged ? "ai" : "even");
+
 /** Bayes' rule with the exact rates: the chance that AI wrote an essay, given that it was flagged. */
 export function posterior({ share, catches, falseAlarms }: Detector): number | null {
   const flagged = catches * share + falseAlarms * (1 - share);

@@ -118,14 +118,14 @@ export function FillTable() {
           {
             forward: (
               <T
-                en={`Forward mode needs ${n} and reverse mode needs ${m}. With few inputs, forward mode wins.`}
-                ja={`フォワードモードは${n}回、リバースモードは${m}回です。入力が少ないときは、フォワードモードの勝ちです。`}
+                en={`Forward mode needs ${n} and reverse mode needs ${m}. With fewer inputs than outputs, forward mode wins.`}
+                ja={`フォワードモードは${n}回、リバースモードは${m}回です。入力が出力より少ないときは、フォワードモードの勝ちです。`}
               />
             ),
             reverse: (
               <T
-                en={`Forward mode needs ${n} and reverse mode needs ${m}. With few outputs, reverse mode wins.`}
-                ja={`フォワードモードは${n}回、リバースモードは${m}回です。出力が少ないときは、リバースモードの勝ちです。`}
+                en={`Forward mode needs ${n} and reverse mode needs ${m}. With fewer outputs than inputs, reverse mode wins.`}
+                ja={`フォワードモードは${n}回、リバースモードは${m}回です。出力が入力より少ないときは、リバースモードの勝ちです。`}
               />
             ),
             tie: <T en={`Both need ${n}. The tables are square, so it is a tie.`} ja={`どちらも${n}回です。表が正方形なので、引き分けです。`} />,
