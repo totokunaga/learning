@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Readout, Training, heatColor, percent, toneColor, useTraining } from "../../../components/viz";
+import { Readout, Training, heatColor, percent, plural, toneColor, useTraining } from "../../../components/viz";
 import { softmax } from "../../../lib/math";
 import { NEW_PAIR } from "../language-models/places";
 import { type Node, Tape } from "../shared/grad";
@@ -155,7 +155,7 @@ export function BlocksStage() {
           <T en={`The answer hardly changes, still ${list(view.end)}. For this token the model does not need what you cut out.`} ja={`答えはほとんど変わらず、${list(view.end)}のままです。このトークンの予測に、切り取った部品は必要ないようです。`} />
         ) : (
           <T
-            en={`Without ${cut.size > 1 ? "them" : "it"} the model ends with ${list(view.end)}, instead of ${list(view.normal)}. The ${cut.size > 1 ? "parts you cut out were" : "part you cut out was"} adding something this answer needed.`}
+            en={`Without ${plural(cut.size, "it", "them")} the model ends with ${list(view.end)}, instead of ${list(view.normal)}. The ${plural(cut.size, "part you cut out was", "parts you cut out were")} adding something this answer needed.`}
             ja={`切り取ると、最後の予測は${list(view.normal)}から${list(view.end)}に変わりました。切り取った部品は、この答えに必要な情報を足していたのです。`}
           />
         )}

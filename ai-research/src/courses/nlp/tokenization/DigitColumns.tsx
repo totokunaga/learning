@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
 import { range } from "../../../lib/math";
-import { Canvas, Choice, Readout, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, plural, toneColor } from "../../../components/viz";
 import { blocks, linesUp, unpaired, type Block, type Cut } from "./digits";
 
 const CUTS: Readonly<Record<Cut, Bi>> = {
@@ -85,7 +85,7 @@ export function DigitColumns() {
           )
         ) : (
           <T
-            en={`${partial.length} tokens have no partner at the same place, such as "${partial[0]!.digits}". The model has to learn how the cuts shift for every pair of lengths.`}
+            en={`${partial.length} ${plural(partial.length, "token has", "tokens have")} no partner at the same place, such as "${partial[0]!.digits}". The model has to learn how the cuts shift for every pair of lengths.`}
             ja={`「${partial[0]!.digits}」など、${partial.length}個のトークンには、同じ桁にそろう相手がいません。モデルは、桁数の組み合わせごとに、区切りのずれ方を学ばなければなりません。`}
           />
         )}

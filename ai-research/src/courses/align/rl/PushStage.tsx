@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bars, Choice, Readout, Stats, Training, finePercent } from "../../../components/viz";
+import { Bars, Choice, Readout, Stats, Training, finePercent, plural } from "../../../components/viz";
 import { T, joinWords, useLang, type Bi } from "../../../i18n";
 import { rng } from "../../../lib/math";
 import { sampleAnswer } from "../shared/tinyChat";
@@ -128,7 +128,7 @@ export function PushStage() {
           />
         ) : b > 0 && Math.abs(last) < 0.2 ? (
           <T
-            en={`After ${pushes} updates the answer has moved ${view.ratio.toFixed(2)} in log-probability from the reference, so the KL penalty nearly cancels your reward. The multiplier is only ${last.toFixed(2)}, and the answer stays at ${finePercent(view.whole)}.`}
+            en={`After ${pushes} ${plural(pushes, "update")} the answer has moved ${view.ratio.toFixed(2)} in log-probability from the reference, so the KL penalty nearly cancels your reward. The multiplier is only ${last.toFixed(2)}, and the answer stays at ${finePercent(view.whole)}.`}
             ja={`${pushes}回の更新で、この答えの対数確率は参照モデルから${view.ratio.toFixed(2)}だけ動きました。そのため、KLペナルティがあなたの報酬をほぼ打ち消し、掛ける数は${last.toFixed(2)}しかありません。答えの確率は${finePercent(view.whole)}にとどまります。`}
           />
         ) : last > 0 ? (

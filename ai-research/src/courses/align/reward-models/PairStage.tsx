@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bars, Choice, Readout, Stats, percent } from "../../../components/viz";
+import { Bars, Choice, Readout, Stats, percent, plural } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { ANSWERS, chanceFirst, fit, guessedRight, PAIRS, RIGHT_WRONG_PAIRS, score, simulate, wrongOverRight, type AnswerId, type Feature, type Label, type LabelerId } from "./bt";
 
@@ -119,7 +119,7 @@ export function PairStage() {
           />
         ) : who === "long" ? (
           <T
-            en={`This labeler likes length, and the scorer learned it: ${w.length.toFixed(2)} per 10 words, against ${w.correct.toFixed(2)} for being correct. Now ${backwards} of ${RIGHT_WRONG_PAIRS} right-and-wrong pairs are backwards. A policy trained on this scorer would learn to write long.`}
+            en={`This labeler likes length, and the scorer learned it: ${w.length.toFixed(2)} per 10 words, against ${w.correct.toFixed(2)} for being correct. Now ${backwards} of ${RIGHT_WRONG_PAIRS} right-and-wrong pairs ${plural(backwards, "is", "are")} backwards. A policy trained on this scorer would learn to write long.`}
             ja={`この評価者は長さを好み、スコアラーもそれを学びました。正しさの${w.correct.toFixed(2)}に対し、10語ごとに${w.length.toFixed(2)}です。正しい答えと間違った答えの${RIGHT_WRONG_PAIRS}組のうち、${backwards}組が逆になっています。このスコアラーで方策を学習すれば、長く書くことを覚えるでしょう。`}
           />
         ) : who === "careless" ? (
@@ -129,7 +129,7 @@ export function PairStage() {
           />
         ) : (
           <T
-            en={`After ${labels.length} labels, the scorer likes ${LETTERS[top.i]} best, and in ${backwards} of the ${RIGHT_WRONG_PAIRS} pairs of a right and a wrong answer, it puts the wrong one higher. It learned weights for features, so it could also score a new answer it never saw. Keep labeling and watch the weights settle.`}
+            en={`After ${labels.length} ${plural(labels.length, "label")}, the scorer likes ${LETTERS[top.i]} best, and in ${backwards} of the ${RIGHT_WRONG_PAIRS} pairs of a right and a wrong answer, it puts the wrong one higher. It learned weights for features, so it could also score a new answer it never saw. Keep labeling and watch the weights settle.`}
             ja={`${labels.length}個のラベルのあと、スコアラーがいちばん好むのは${LETTERS[top.i]}です。間違った答えを正しい答えより上に置いた組は、${RIGHT_WRONG_PAIRS}組中${backwards}組です。特徴の重みを学んだので、見たことのない新しい答えにも点数をつけられます。ラベルをつけ続けて、重みが落ち着いていく様子を見てみましょう。`}
           />
         )}

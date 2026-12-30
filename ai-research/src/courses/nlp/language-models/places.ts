@@ -53,7 +53,7 @@ const PLACE_AT: Bi<number> = { en: 2, ja: 0 };
 /** Whether the place word is still inside a window of the last `window` words. */
 export const placeInWindow = (lang: Lang, words: readonly string[], window: number) => words.length - window <= PLACE_AT[lang];
 /** The place a thing can be found in, or -1 for any other word. */
-export const placeOf = (lang: Lang, word: string) => PLACES[lang].findIndex((p) => p.things.includes(word));
+const placeOf = (lang: Lang, word: string) => PLACES[lang].findIndex((p) => p.things.includes(word));
 /**
  * Once the place word has left the window, the number of places whose things share the guess for the next word, each
  * thing counted from a chance of 5%. It is 0 while the place is in view, or when the next word is not a thing.

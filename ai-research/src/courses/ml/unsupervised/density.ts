@@ -29,7 +29,7 @@ export function dip(width: number): number {
 }
 
 /** What the curve looks like: chasing single points, the geyser's two peaks, two peaks with the gap filling in, or one peak. */
-export type Shape = "spiky" | "two" | "filling" | "one";
+type Shape = "spiky" | "two" | "filling" | "one";
 export function shape(width: number): Shape {
   const n = peaks(width);
   return n > 2 ? "spiky" : n === 1 ? "one" : dip(width) < 0.4 ? "two" : "filling";

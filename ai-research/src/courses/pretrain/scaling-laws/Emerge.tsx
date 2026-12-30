@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Stats, toneColor } from "../../../components/viz";
+import { Choice, Plot, Readout, Stats, plural, toneColor } from "../../../components/viz";
 import { sci } from "../shared/format";
 import "../shared/pretrain.css";
 import { crossing, expected, measured, SIZES, type Metric } from "./emergence";
@@ -90,7 +90,7 @@ export function Emerge() {
         ) : log ? (
           zeros > 0 ? (
             <T
-              en={`On a log axis the exact-match score climbs smoothly. But ${zeros} small models got not one question right, so they read as 0, which looks like no ability at all. A larger test would see their tiny scores.`}
+              en={`On a log axis the exact-match score climbs smoothly. But ${zeros} small ${plural(zeros, "model")} got not one question right, so ${plural(zeros, "it reads", "they read")} as 0, which looks like no ability at all. A larger test would see ${plural(zeros, "its tiny score", "their tiny scores")}.`}
               ja={`対数目盛りにすると、完全一致の得点はなめらかに上がっていきます。ところが、小さなモデルのうち${zeros}個は1問も正解できなかったので得点が0になり、能力がまったくないように見えます。テストを大きくすれば、そのわずかな得点も見えます。`}
             />
           ) : (

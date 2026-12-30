@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { T, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, plural, toneColor } from "../../../components/viz";
 import { LLAMA3, globalBatch } from "./batch";
 
 type PerCopy = "1" | "8" | "128";
@@ -22,7 +22,7 @@ function Copies({ copies }: { copies: number }) {
         const perRow = Math.max(1, Math.floor(w / 18));
         return Math.max(1, Math.ceil(squares / perRow)) * 18 + 4;
       }}
-      label={{ en: `${num(copies)} copies of the model`, ja: `モデルのコピー${num(copies)}個` }}
+      label={{ en: `${num(copies)} ${plural(copies, "copy", "copies")} of the model`, ja: `モデルのコピー${num(copies)}個` }}
     >
       {({ w }) => {
         const perRow = Math.max(1, Math.floor(w / 18));
@@ -109,7 +109,7 @@ export function GlobalBatchStage() {
       </div>
       <p className="ix-cap">
         {group === 1 ? (
-          <T en={`${num(g.copies)} copies of the model, one square each`} ja={`モデルのコピー${num(g.copies)}個（1マスが1コピー）`} />
+          <T en={`${num(g.copies)} ${plural(g.copies, "copy", "copies")} of the model, one square each`} ja={`モデルのコピー${num(g.copies)}個（1マスが1コピー）`} />
         ) : (
           <T en={`${num(g.copies)} copies of the model, ${num(group)} per square`} ja={`モデルのコピー${num(g.copies)}個（1マスが${num(group)}コピー）`} />
         )}
@@ -127,7 +127,7 @@ export function GlobalBatchStage() {
           <T en="There are fewer GPUs than one copy of the model needs, so training cannot start." ja="GPUの数が、モデル1コピーに必要な数より少ないので、学習を始められません。" />
         ) : (
           <T
-            en={`${num(g.copies)} copies × ${layout.sequencesPerCopy} sequences × ${layout.accumulation} pass${layout.accumulation > 1 ? "es" : ""} × ${num(layout.tokensPerSequence)} tokens = ${num(g.tokens)} tokens in each update.${llama ? " This is the layout Meta reports for Llama 3 405B on 16,384 GPUs. On 8,192 GPUs they ran 64 copies with 32 sequences each, which is the same number of tokens." : ""}`}
+            en={`${num(g.copies)} ${plural(g.copies, "copy", "copies")} × ${layout.sequencesPerCopy} ${plural(layout.sequencesPerCopy, "sequence")} × ${layout.accumulation} ${plural(layout.accumulation, "pass", "passes")} × ${num(layout.tokensPerSequence)} tokens = ${num(g.tokens)} tokens in each update.${llama ? " This is the layout Meta reports for Llama 3 405B on 16,384 GPUs. On 8,192 GPUs they ran 64 copies with 32 sequences each, which is the same number of tokens." : ""}`}
             ja={`${num(g.copies)}コピー × ${layout.sequencesPerCopy}系列 × ${layout.accumulation}パス × ${num(layout.tokensPerSequence)}トークン = 1回の更新で${num(g.tokens)}トークンです。${llama ? "これは、MetaがLlama 3 405Bについて報告している、16,384台のGPUでの構成です。8,192台のときは、64コピーがそれぞれ32系列を扱っていて、トークン数は同じでした。" : ""}`}
           />
         )}

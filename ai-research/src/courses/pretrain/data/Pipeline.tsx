@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Readout, Slider, Stats } from "../../../components/viz";
+import { Readout, Slider, Stats, plural } from "../../../components/viz";
 import { clean, SPECS, STEPS, type Detected, type Rule, type Settings, type Step, type Verdict } from "./crawl";
 import { qualityFor } from "./model";
 import { PAGES, TEST_SET, type Page } from "./pages";
@@ -140,10 +140,10 @@ export function Pipeline() {
           <T en="With every step off, all 15 pages go into training, junk and copies included." ja="すべての手順をオフにすると、不要なページも写しも含めて、15ページすべてが学習に使われます。" />
         ) : (
           <>
-            <T en={`${kept.length} of ${rows.length} pages are left. `} ja={`${rows.length}ページのうち${kept.length}ページが残りました。`} />
+            <T en={`${kept.length} of ${rows.length} pages ${plural(kept.length, "is", "are")} left. `} ja={`${rows.length}ページのうち${kept.length}ページが残りました。`} />
             {lost.length > 0 ? (
               <T
-                en={`${lost.length} useful ${lost.length === 1 ? "page was" : "pages were"} thrown away by mistake: ${lost.map((r) => r.page.site).join(", ")}. `}
+                en={`${lost.length} useful ${plural(lost.length, "page was", "pages were")} thrown away by mistake: ${lost.map((r) => r.page.site).join(", ")}. `}
                 ja={`有用なページのうち${lost.length}つを、誤って捨てています（${lost.map((r) => r.page.site).join("、")}）。`}
               />
             ) : (
@@ -151,7 +151,7 @@ export function Pipeline() {
             )}
             {slipped.length > 0 ? (
               <T
-                en={`${slipped.length} junk ${slipped.length === 1 ? "page" : "pages"} slipped through.`}
+                en={`${slipped.length} junk ${plural(slipped.length, "page")} slipped through.`}
                 ja={`一方で、不要なページが${slipped.length}つすり抜けました。`}
               />
             ) : (

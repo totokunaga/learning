@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { T, type Bi } from "../../../i18n";
-import { Canvas, Plot, PlayerControls, Readout, Slider, Stats, percent, toneColor, usePlayer } from "../../../components/viz";
+import { Canvas, PlayerControls, Plot, Readout, Slider, Stats, percent, plural, toneColor, usePlayer } from "../../../components/viz";
 import { memoryCurve, schedule, summarize, type Phase } from "./checkpoint";
 
 const LAYERS = 16;
@@ -125,17 +125,17 @@ export function CheckpointStage() {
       <Readout>
         {step.phase === "forward" ? (
           <T
-            en={`Forward through layer ${step.layer}. ${step.checkpoints.includes(step.layer) ? "Its input is a checkpoint, so it stays." : "Its input is not a checkpoint, so it is dropped once the layer is done."} ${step.held.length} input${step.held.length > 1 ? "s" : ""} in memory.`}
+            en={`Forward through layer ${step.layer}. ${step.checkpoints.includes(step.layer) ? "Its input is a checkpoint, so it stays." : "Its input is not a checkpoint, so it is dropped once the layer is done."} ${step.held.length} ${plural(step.held.length, "input")} in memory.`}
             ja={`${step.layer}層目の順伝播です。${step.checkpoints.includes(step.layer) ? "この入力はチェックポイントなので保持します。" : "この入力はチェックポイントではないので、層の計算が終わったら捨てます。"}メモリにある入力は${step.held.length}個です。`}
           />
         ) : step.phase === "recompute" ? (
           <T
-            en={`The backward pass needs the inputs of this segment, which were dropped. Layer ${step.layer} runs forward again from the checkpoint to rebuild the input of layer ${step.layer + 1}. ${step.held.length} inputs in memory.`}
+            en={`The backward pass needs the inputs of this segment, which were dropped. Layer ${step.layer} runs forward again from the checkpoint to rebuild the input of layer ${step.layer + 1}. ${step.held.length} ${plural(step.held.length, "input")} in memory.`}
             ja={`バックワードパスにはこの区間の入力が必要ですが、すでに捨てています。そこで、チェックポイントから${step.layer}層目をもう一度順伝播し、${step.layer + 1}層目の入力を作り直します。メモリにある入力は${step.held.length}個です。`}
           />
         ) : (
           <T
-            en={`Backward through layer ${step.layer}, which uses its input. After this, that input is no longer needed and is freed. ${step.held.length} input${step.held.length > 1 ? "s" : ""} in memory.`}
+            en={`Backward through layer ${step.layer}, which uses its input. After this, that input is no longer needed and is freed. ${step.held.length} ${plural(step.held.length, "input")} in memory.`}
             ja={`${step.layer}層目のバックワードパスで、この層の入力を使います。終わるとその入力は不要になるので、解放します。メモリにある入力は${step.held.length}個です。`}
           />
         )}

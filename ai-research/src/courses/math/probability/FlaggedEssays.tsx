@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, percent, plural, toneColor } from "../../../components/viz";
 import { ESSAYS, count, essays, lean, posterior, slots } from "./bayes";
 import "./Lesson.css";
 
@@ -106,7 +106,7 @@ export function FlaggedEssays() {
           <T en="Nothing is flagged, so there is no flagged essay to ask about." ja="フラグの付いた作文が1本もないので、この確率は求められません。" />
         ) : (
           <T
-            en={`${c.aiFlagged} of the ${flagged} flagged essays are by AI and ${c.humanFlagged} are by people. ${
+            en={`${c.aiFlagged} of the ${flagged} flagged ${plural(flagged, "essay")} ${plural(c.aiFlagged, "is", "are")} by AI and ${c.humanFlagged} ${plural(c.humanFlagged, "is", "are")} by people. ${
               {
                 human: "So a flagged essay is more likely to be human. Human essays outnumber AI ones, so even though a smaller share of them is flagged, they add up to more flags.",
                 even: "So in this pile, a flagged essay is as likely to be human as AI.",

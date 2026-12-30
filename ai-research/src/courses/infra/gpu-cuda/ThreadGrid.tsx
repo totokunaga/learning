@@ -2,7 +2,7 @@ import { useState, type KeyboardEvent } from "react";
 import { motion } from "motion/react";
 import { clamp } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, toneAt, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, plural, toneAt, toneColor } from "../../../components/viz";
 import { DEMO_WARP, idleInWarp, launch, owner, type Slot } from "./grid";
 
 type Size = "4" | "8" | "16";
@@ -98,7 +98,7 @@ export function ThreadGrid() {
                 );
               })}
               <text x={0} y={L.blockTitle} className="gk-title">
-                {t({ en: `The grid: ${run.blocks} blocks of ${perBlock} threads`, ja: `グリッド：${perBlock}スレッドのブロックが${run.blocks}個` })}
+                {t({ en: `The grid: ${run.blocks} ${plural(run.blocks, "block")} of ${perBlock} threads`, ja: `グリッド：${perBlock}スレッドのブロックが${run.blocks}個` })}
               </text>
               {Array.from({ length: run.blocks }, (_, b) => {
                 const r = L.block(b);

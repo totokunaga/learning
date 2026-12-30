@@ -115,8 +115,8 @@ export function Leaked() {
           <>
             {shown === "memorizer" ? (
               <T
-                en={`Each leaked question sits in its own patch of the right color, so the memorizer cannot miss it. It gets only ${misses} of 100 wrong. `}
-                ja={`漏れた問題は、どれも正しい色の領域に入っているため、丸暗記モデルが間違えることはありません。不正解は100問中${misses}問だけです。`}
+                en={`Each leaked question sits in its own patch of the right color, so the memorizer cannot miss it. ${misses ? `It gets only ${misses} of 100 wrong.` : "It gets all 100 right."} `}
+                ja={`漏れた問題は、どれも正しい色の領域に入っているため、丸暗記モデルが間違えることはありません。${misses ? `不正解は100問中${misses}問だけです。` : "100問すべてに正解します。"}`}
               />
             ) : (
               <T

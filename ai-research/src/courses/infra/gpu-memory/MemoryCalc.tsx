@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, type Bi } from "../../../i18n";
-import { Choice, Readout, Slider } from "../../../components/viz";
+import { Choice, Readout, Slider, plural } from "../../../components/viz";
 import { CARDS, bytes, type CardId } from "../shared/gpus";
 import { MemoryBar, type Segment } from "../shared/MemoryBar";
 import { MODELS, largest, largestBatch, total, usage, type ModelId, type Optimizer, type Precision } from "./memory";
@@ -99,7 +99,7 @@ export function MemoryCalc() {
       <Readout>
         {need <= capacity ? (
           <T
-            en={`It fits: ${bytes(need)} of ${bytes(capacity)}. ${names.length > 1 ? `The biggest parts are ${joined.en}, ${bytes(biggest.bytes)} each.` : `The biggest part is ${joined.en}, ${bytes(biggest.bytes)}.`} With these settings, up to ${most} sequences per step would fit.`}
+            en={`It fits: ${bytes(need)} of ${bytes(capacity)}. ${names.length > 1 ? `The biggest parts are ${joined.en}, ${bytes(biggest.bytes)} each.` : `The biggest part is ${joined.en}, ${bytes(biggest.bytes)}.`} With these settings, up to ${most} ${plural(most, "sequence")} per step would fit.`}
             ja={`収まります。${bytes(capacity)}のうち${bytes(need)}を使います。いちばん大きいのは${joined.ja}で、${names.length > 1 ? "それぞれ" : ""}${bytes(biggest.bytes)}です。この設定なら、1ステップに${most}系列まで収まります。`}
           />
         ) : fixed > capacity ? (
@@ -109,7 +109,7 @@ export function MemoryCalc() {
           />
         ) : (
           <T
-            en={`Out of memory: ${bytes(need)} needed, ${bytes(capacity)} available. The activations take ${bytes(u.activations)}. ${most > 0 ? `${most} sequence${most > 1 ? "s" : ""} per step would fit.` : "Even one sequence of this length does not fit."}`}
+            en={`Out of memory: ${bytes(need)} needed, ${bytes(capacity)} available. The activations take ${bytes(u.activations)}. ${most > 0 ? `${most} ${plural(most, "sequence")} per step would fit.` : "Even one sequence of this length does not fit."}`}
             ja={`メモリ不足です。必要なのは${bytes(need)}で、使えるのは${bytes(capacity)}です。活性化が${bytes(u.activations)}を占めています。${most > 0 ? `1ステップ${most}系列までなら収まります。` : "この長さでは、1系列でも収まりません。"}`}
           />
         )}

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT } from "../../../i18n";
-import { Plot, Readout, Stats, percent, toneColor } from "../../../components/viz";
+import { Plot, Readout, Stats, percent, plural, toneColor } from "../../../components/viz";
 import { SPECS } from "./crawl";
 import { BANDS, bandsCaught, catchChance, HASHES, hashSeeds, jaccard, matches, ROWS, shingles, signature } from "./minhash";
 import { PAGES } from "./pages";
@@ -77,7 +77,7 @@ export function NearDuplicates() {
           <div className="dc-label">
             <T en={`${BANDS} bands of ${ROWS} hashes. A full band means "duplicate".`} ja={`${ROWS}個ずつ${BANDS}組のハッシュ。1組でもすべて一致すれば「重複」です。`} />
           </div>
-          <div className="dc-bands" role="img" aria-label={t({ en: `${agree} of ${HASHES} hashes agree, ${caught.filter(Boolean).length} full bands`, ja: `${HASHES}個中${agree}個が一致、すべて一致した組は${caught.filter(Boolean).length}組` })}>
+          <div className="dc-bands" role="img" aria-label={t({ en: `${agree} of ${HASHES} hashes agree, ${caught.filter(Boolean).length} full ${plural(caught.filter(Boolean).length, "band")}`, ja: `${HASHES}個中${agree}個が一致、すべて一致した組は${caught.filter(Boolean).length}組` })}>
             {caught.map((full, band) => (
               <div key={band} className={full ? "dc-band full" : "dc-band"}>
                 {same.slice(band * ROWS, (band + 1) * ROWS).map((m, i) => (

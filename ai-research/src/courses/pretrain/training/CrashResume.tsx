@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Slider, Stats, toneColor, useTicker } from "../../../components/viz";
+import { Choice, Plot, Readout, Slider, Stats, plural, toneColor, useTicker } from "../../../components/viz";
 import { BASE } from "../shared/run";
 import { SAVE_COST, story, type Keep } from "./crash";
 import "../shared/pretrain.css";
@@ -125,7 +125,7 @@ export function CrashResume() {
           />
         ) : keep === "all" ? (
           <T
-            en={`The run crashed after step ${s.crash.step} and went back to the checkpoint of step ${s.crash.back}, so ${s.redone} steps were done twice. After that, the loss follows the run without a crash exactly, because the checkpoint holds everything the next step needs.`}
+            en={`The run crashed after step ${s.crash.step} and went back to the checkpoint of step ${s.crash.back}, so ${s.redone} ${plural(s.redone, "step was", "steps were")} done twice. After that, the loss follows the run without a crash exactly, because the checkpoint holds everything the next step needs.`}
             ja={`${s.crash.step}ステップ目のあとでクラッシュし、${s.crash.back}ステップ目のチェックポイントに戻ったので、${s.redone}ステップをやり直しました。そのあとの損失は、クラッシュしなかった場合とぴったり同じです。次のステップに必要なものが、すべてチェックポイントに入っているからです。`}
           />
         ) : (

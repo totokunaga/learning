@@ -43,3 +43,7 @@ export const finePercent = (p: number) => (p >= 0.995 ? "100%" : p >= 0.1 ? perc
 export const plain = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 3 }).replace("-", "−");
 /** Like `plain`, rounded to at most two decimals, such as 0.25 or −1.5. */
 export const twoDecimals = (v: number) => plain(Number(v.toFixed(2)));
+/** A positive amount for prose: one decimal below 100, such as 1.7 or 45.3, and a whole number from there, such as 124,097. */
+export const amount = (v: number) => (v >= 100 ? plain(Math.round(v)) : v.toFixed(1));
+/** The English words for a count: `one` for 1, else `many`, such as "word" and "words" or "is" and "are". `many` defaults to `one` plus s. Japanese needs none. */
+export const plural = (n: number, one: string, many = `${one}s`) => (n === 1 ? one : many);

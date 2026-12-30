@@ -66,7 +66,7 @@ export const averageQuestions = (plan: Plan, p: readonly number[]) => sum(p.map(
  * questions. "nearly-sure" is when one outcome is so likely that the one-question minimum keeps the average well above
  * the entropy.
  */
-export type Verdict = "equal" | "even" | "nearly-sure" | "uneven";
+type Verdict = "equal" | "even" | "nearly-sure" | "uneven";
 export function verdict(p: readonly number[], plan: Plan): Verdict {
   const counts = p.map((_, i) => questionsFor(plan, i));
   if (counts.every((n) => n === counts[0])) return p.every((v) => Math.abs(v - 1 / p.length) < 0.005) ? "equal" : "even";

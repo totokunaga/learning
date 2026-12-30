@@ -49,7 +49,7 @@ export const CLOSE = 0.03;
  * the data ladder means the largest runs read their text again and outgrow the model ("dataLimit"). Too low for a
  * straight line on the size ladder is the bend toward a floor ("bend").
  */
-export type Why = "close" | "fewPoints" | "dataLimit" | "bend";
+type Why = "close" | "fewPoints" | "dataLimit" | "bend";
 export function whyMissed(axis: Axis, kind: Fit["kind"], miss: number): Why {
   if (Math.abs(miss) < CLOSE) return "close";
   if (kind === "floor" && miss > 0) return "fewPoints";

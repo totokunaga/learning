@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, percent, plural, toneColor } from "../../../components/viz";
 import { DIALS, reach, unseen } from "./rope";
 
 const TRAINED = 32;
@@ -87,7 +87,7 @@ export function StretchStage() {
           <T en="The text is as long as in training, so every angle is familiar. Make it longer." ja="学習のときと同じ長さなので、どの角度も見たことがあります。文章を長くしてみましょう。" />
         ) : way === "plain" ? (
           <T
-            en={`The fast dials went all the way around during training, so they show nothing new. But ${outside} slow ${outside === 1 ? "dial turns" : "dials turn"} to angles the model has never seen, and its scores there can be anything.`}
+            en={`The fast dials went all the way around during training, so they show nothing new. But ${outside} slow ${plural(outside, "dial turns", "dials turn")} to angles the model has never seen, and its scores there can be anything.`}
             ja={`速い文字盤は、学習中に1周しているので、新しい角度は出てきません。しかし、遅い文字盤のうち${outside}つは、モデルが一度も見たことのない角度まで回ります。そこでは、どんなスコアになるかわかりません。`}
           />
         ) : (

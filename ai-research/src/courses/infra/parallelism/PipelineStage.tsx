@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, percent, plural, toneColor } from "../../../components/viz";
 import { IdleHatch } from "../shared/IdleHatch";
 import { bubbleShare, simulate, summarize, type Schedule } from "./pipeline";
 
@@ -89,7 +89,7 @@ export function PipelineStage() {
       <Readout>
         {micro === 1 ? (
           <T
-            en={`With one micro-batch, only one GPU works at a time. The other ${stages - 1} wait, so ${percent(sum.bubble)} of all GPU time is idle.`}
+            en={`With one micro-batch, only one GPU works at a time. The other ${plural(stages - 1, "one waits", `${stages - 1} wait`)}, so ${percent(sum.bubble)} of all GPU time is idle.`}
             ja={`マイクロバッチが1つだと、一度に働けるGPUは1台だけです。ほかの${stages - 1}台は待っているので、GPUの時間全体の${percent(sum.bubble)}が待ち時間になります。`}
           />
         ) : schedule === "gpipe" ? (

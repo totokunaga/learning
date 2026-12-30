@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { clamp } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Choice, Plot, Readout, Slider, Stats, plural, toneColor } from "../../../components/viz";
 import { GPUS, bytes, ridge } from "../shared/gpus";
 import { attainable, fastest, intensity, layer, limitOf, vectorAdd, WIDTH } from "./roof";
 
@@ -70,7 +70,7 @@ export function Roofline() {
                 <circle cx={lx} cy={ly} r={7} />
               </g>
               <text x={clamp(right ? lx - 10 : lx + 10, f.left + 4, f.right - 4)} y={clamp(ly + (ly < f.top + 40 ? 22 : -10), f.top + 12, f.bottom - 24)} textAnchor={right ? "end" : "start"} className="gk-small ix-halo">
-                {t({ en: `layer, ${tokens.toLocaleString("en")} token${tokens > 1 ? "s" : ""}`, ja: `層、${tokens.toLocaleString("en")}トークン` })}
+                {t({ en: `layer, ${tokens.toLocaleString("en")} ${plural(tokens, "token")}`, ja: `層、${tokens.toLocaleString("en")}トークン` })}
               </text>
             </>
           );
@@ -87,7 +87,7 @@ export function Roofline() {
       <Readout>
         {memory ? (
           <T
-            en={`The layer is ${WIDTH.toLocaleString("en")} × ${WIDTH.toLocaleString("en")} weights, 34 MB in bf16. With ${tokens} token${tokens > 1 ? "s" : ""}, it does only ${fixed(ai)} FLOPs per byte, left of the ridge at ${ridge(g).toFixed(0)}. Memory limits it to ${fixed(speed)} TFLOP/s, ${fixed((speed / g.bf16TFLOPS) * 100)}% of the ${g.bf16TFLOPS} that the Tensor Cores could do.`}
+            en={`The layer is ${WIDTH.toLocaleString("en")} × ${WIDTH.toLocaleString("en")} weights, 34 MB in bf16. With ${tokens} ${plural(tokens, "token")}, it does only ${fixed(ai)} FLOPs per byte, left of the ridge at ${ridge(g).toFixed(0)}. Memory limits it to ${fixed(speed)} TFLOP/s, ${fixed((speed / g.bf16TFLOPS) * 100)}% of the ${g.bf16TFLOPS} that the Tensor Cores could do.`}
             ja={`この層の重みは ${WIDTH.toLocaleString("en")} × ${WIDTH.toLocaleString("en")} 個で、bf16なら34MBです。${tokens}トークンでは1バイトあたり${fixed(ai)}FLOPしかなく、境目の${ridge(g).toFixed(0)}より左にあります。そのため速さはメモリで決まり、${fixed(speed)}TFLOP/sにとどまります。これは、Tensorコアが出せる${g.bf16TFLOPS}TFLOP/sの${fixed((speed / g.bf16TFLOPS) * 100)}%にすぎません。`}
           />
         ) : (

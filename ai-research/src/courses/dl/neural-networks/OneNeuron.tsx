@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { linspace, sigmoid } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Plot, Readout, Slider, plain, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Plot, Readout, Slider, plain, plural, toneColor } from "../../../components/viz";
 import { ClassKey, Example, Heat, ZeroLine } from "../shared/Heat";
 import { CORNERS, RULES, correct, fire, total, type Neuron, type RuleId, type V2 } from "./neuron";
 
@@ -182,7 +182,7 @@ export function OneNeuron() {
           ja={`入力 (${x.join(", ")}) の合計は${plain(s)}で、曲線を通すと${y.toFixed(2)}になります。${Math.abs(s) < 1e-9 ? "ちょうど境界線の上なので、ニューロンは決められません。" : y > 0.5 ? "ニューロンの答えは「はい」です。" : "ニューロンの答えは「いいえ」です。"}`}
         />
         <b>
-          <T en={`${right} of 4 inputs are right.`} ja={`4つの入力のうち、正解は${right}つです。`} />
+          <T en={`${right} of 4 inputs ${plural(right, "is", "are")} right.`} ja={`4つの入力のうち、正解は${right}つです。`} />
         </b>{" "}
         {right === 4 && <T en="One line was enough for this rule." ja="この規則なら、1本の線で分けられました。" />}
         {right === 3 && rule === "xor" && <T en="For XOR, 3 is the most that one line can do." ja="XORでは、1本の線で正解できるのは3つまでです。" />}

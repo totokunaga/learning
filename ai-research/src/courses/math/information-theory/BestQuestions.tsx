@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { range, rng, sampleIndex } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Stats, toneColor, twoDecimals, useTicker } from "../../../components/viz";
+import { Canvas, Choice, Readout, Stats, plural, toneColor, twoDecimals, useTicker } from "../../../components/viz";
 import { Columns } from "./Columns";
 import { averageQuestions, bestPlan, entropy, layout, pathTo, PRESETS, questionsFor, surprise, verdict, withShare, type Plan, type PresetId } from "./questions";
 import "./Lesson.css";
@@ -105,7 +105,7 @@ export function BestQuestions() {
                       const leaf = !s.plan.fork;
                       const text = t(leaf ? WEATHER[s.plan.leaves[0]!]! : ask(s.plan));
                       const count = s.depth;
-                      const note = t({ en: count === 1 ? "1 question" : `${count} questions`, ja: `質問${count}回` });
+                      const note = t({ en: `${count} ${plural(count, "question")}`, ja: `質問${count}回` });
                       const wide = Math.min(w / 4 - 4, Math.max(widthOf(text) + 16, leaf ? 80 : 0));
                       const box = leaf ? wide : widthOf(text) + 20;
                       const cx = Math.min(w - box / 2 - 1, Math.max(box / 2 + 1, x(s.x)));
@@ -155,7 +155,7 @@ export function BestQuestions() {
         items={[
           { name: { en: "Entropy", ja: "エントロピー" }, value: t({ en: `${twoDecimals(h)} bits`, ja: `${twoDecimals(h)}ビット` }) },
           { name: { en: "Average questions, calculated", ja: "質問回数の平均（計算値）" }, value: twoDecimals(average) },
-          { name: { en: "Average in your rounds", ja: "質問回数の平均（試した結果）" }, value: tally.rounds ? t({ en: `${twoDecimals(tally.asked / tally.rounds)} over ${tally.rounds} ${tally.rounds === 1 ? "day" : "days"}`, ja: `${twoDecimals(tally.asked / tally.rounds)}（${tally.rounds}日分）` }) : "–" },
+          { name: { en: "Average in your rounds", ja: "質問回数の平均（試した結果）" }, value: tally.rounds ? t({ en: `${twoDecimals(tally.asked / tally.rounds)} over ${tally.rounds} ${plural(tally.rounds, "day")}`, ja: `${twoDecimals(tally.asked / tally.rounds)}（${tally.rounds}日分）` }) : "–" },
         ]}
       />
       <Readout>

@@ -81,7 +81,7 @@ export function parse(source: string): Parsed {
   }
 }
 
-export type Step = {
+type Step = {
   readonly op: Op;
   /** A variable's name, or an empty string. */
   readonly name: string;

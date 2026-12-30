@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Bars, Choice, Readout, Slider, Stats, finePercent } from "../../../components/viz";
+import { Bars, Choice, Readout, Slider, Stats, amount, finePercent } from "../../../components/viz";
 import { T, useT, type Bi } from "../../../i18n";
 import { bits, GUESSES, soften, type Guess } from "./distill";
 
@@ -23,7 +23,7 @@ export function TemperatureStage() {
   const p = show === "hard" ? GUESSES.map((g) => (g.id === "car" ? 1 : 0)) : soft;
   const at = (id: Guess) => p[GUESSES.findIndex((g) => g.id === id)]!;
   const ratio = soft[1]! / soft[4]!;
-  const ratioText = ratio >= 100 ? Math.round(ratio).toLocaleString("en-US") : ratio.toFixed(1);
+  const ratioText = amount(ratio);
   const [truck, carrot] = [t(NAMES.truck), t(NAMES.carrot)];
 
   return (

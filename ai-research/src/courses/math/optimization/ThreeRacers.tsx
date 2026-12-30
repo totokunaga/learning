@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { clamp } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Handle, PlayerControls, Plot, Readout, Slider, plain, toneColor, usePlayer, type Point, type Tone } from "../../../components/viz";
+import { Choice, Handle, PlayerControls, Plot, Readout, Slider, plain, plural, toneColor, usePlayer, type Point, type Tone } from "../../../components/viz";
 import type { V2 } from "../linear-algebra/plane";
 import { sampleGrid } from "../shared/contour";
 import { Relief } from "../shared/Relief";
@@ -188,7 +188,7 @@ export function ThreeRacers() {
           <>
             {arrived.length > 0 && (
               <T
-                en={`Reached the bottom: ${arrived.map((r) => `${r.name.en} after ${r.arrived} steps`).join(", ")}. `}
+                en={`Reached the bottom: ${arrived.map((r) => `${r.name.en} after ${r.arrived} ${plural(r.arrived!, "step")}`).join(", ")}. `}
                 ja={`底に着いたのは、${arrived.map((r) => `${r.name.ja}（${r.arrived}ステップ）`).join("、")}です。`}
               />
             )}

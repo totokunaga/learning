@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT } from "../../../i18n";
-import { Bars, Readout, Slider, percent, toneAt } from "../../../components/viz";
+import { Bars, Readout, Slider, percent, plural, toneAt } from "../../../components/viz";
 import { range } from "../../../lib/math";
 import { has } from "../embeddings/vectors";
 import { Sentence } from "../shared/Sentence";
@@ -95,7 +95,7 @@ export function RouteStage() {
           <T en="Every expert works on every word. That is an ordinary dense model with a lot of extra work." ja="すべてのエキスパートが、すべての単語を計算しています。これでは、余分な計算が多い、ふつうの密なモデルと同じです。" />
         ) : (
           <T
-            en={`"${words[picked]}" goes to ${LIST.format(now.picked.map((p) => letter(p.expert)))}, so ${k} of ${EXPERTS} experts ${k === 1 ? "works" : "work"} on it and the others skip it. Over the whole table, the busiest expert gets ${(most / least).toFixed(1)} times as much as the quietest.`}
+            en={`"${words[picked]}" goes to ${LIST.format(now.picked.map((p) => letter(p.expert)))}, so ${k} of ${EXPERTS} experts ${plural(k, "works", "work")} on it and the others skip it. Over the whole table, the busiest expert gets ${(most / least).toFixed(1)} times as much as the quietest.`}
             ja={`「${words[picked]}」は${now.picked.map((p) => letter(p.expert)).join("と")}に送られます。${EXPERTS}つのうち${k}つだけがこの単語を計算し、残りは何もしません。表全体では、いちばん忙しいエキスパートに、いちばん暇なエキスパートの${(most / least).toFixed(1)}倍の単語が届きます。`}
           />
         )}

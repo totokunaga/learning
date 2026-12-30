@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { clamp, range } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Handle, Plot, Readout, Stats, percent, toneColor, type Point, type Series } from "../../../components/viz";
+import { Canvas, Choice, Handle, Plot, Readout, Stats, percent, plural, toneColor, type Point, type Series } from "../../../components/viz";
 import { Mark, MarkLegend } from "../shared/marks";
 import { BIN, BINS, MAILBOX, count, scores, type Counts, type MailboxId, type Message } from "./threshold";
 
@@ -165,7 +165,7 @@ export function Mailbox() {
         ) : (
           <>
             <T
-              en={`Of the ${flagged} flagged messages, ${counts.caught} really are spam. Of the ${spam} spam messages, ${counts.caught} were caught. `}
+              en={`Of the ${flagged} flagged ${plural(flagged, "message")}, ${counts.caught} really ${plural(counts.caught, "is", "are")} spam. Of the ${spam} spam messages, ${counts.caught} ${plural(counts.caught, "was", "were")} caught. `}
               ja={`迷惑メールと判定した${flagged}通のうち、本物は${counts.caught}通です。また、${spam}通の迷惑メールのうち、捕まえたのは${counts.caught}通です。`}
             />
             {recall >= 0.9 && precision! < 0.6 ? (

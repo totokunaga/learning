@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { matmul, type Mat } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
-import { Choice, Readout, Stats, toneAt, toneColor } from "../../../components/viz";
+import { Choice, Readout, Stats, plural, toneAt, toneColor } from "../../../components/viz";
 import { W, X, split, type Split } from "./tensorSplit";
 
 const SPLITS: Readonly<Record<Split, Bi>> = {
@@ -40,6 +40,7 @@ export function TensorSplitStage() {
   const same = JSON.stringify(combined) === JSON.stringify(whole);
   const size = 4 / gpus;
   const ofCol = (c: number) => Math.floor(c / size);
+  const sum = pieces.map((p) => `P${p.gpu + 1}`).join(" + ");
 
   return (
     <div>
@@ -96,13 +97,13 @@ export function TensorSplitStage() {
           <T en="One GPU stores all 16 weights and computes all of Y. Pick 2 or 4 GPUs to split the work." ja="GPUが1台なら、16個の重みをすべて保存し、Yをすべて計算します。GPUを2台か4台にして、仕事を分けてみましょう。" />
         ) : how === "columns" ? (
           <T
-            en={`Each GPU stores ${size} column${size > 1 ? "s" : ""} of W and needs all of X. It computes the same columns of Y, which are already final. An element-wise function such as GELU can run on each GPU's columns right away, before any communication.`}
+            en={`Each GPU stores ${size} ${plural(size, "column")} of W and needs all of X. It computes the same columns of Y, which are already final. An element-wise function such as GELU can run on each GPU's columns right away, before any communication.`}
             ja={`各GPUはWの列を${size}本ずつ保存し、Xは全体を使います。各GPUが計算するのはYの対応する列で、その値はもう最終的なものです。GELUのような要素ごとの関数なら、通信の前に、各GPUが自分の列にすぐ適用できます。`}
           />
         ) : (
           <T
-            en={`Each GPU stores ${size} row${size > 1 ? "s" : ""} of W and needs only the matching column${size > 1 ? "s" : ""} of X. Its product P has the full size of Y, but it is only part of the sum. Y is P1 + … + P${gpus}, so the GPUs must add their results before anything nonlinear runs.`}
-            ja={`各GPUはWの行を${size}本ずつ保存し、Xは対応する列だけを使います。その積PはYと同じ大きさですが、和の一部にすぎません。Yは P1 + … + P${gpus} なので、非線形な計算をする前に、GPUどうしで結果を足し合わせる必要があります。`}
+            en={`Each GPU stores ${size} ${plural(size, "row")} of W and needs only the matching ${plural(size, "column")} of X. Its product P has the full size of Y, but it is only part of the sum. Y is ${sum}, so the GPUs must add their results before anything nonlinear runs.`}
+            ja={`各GPUはWの行を${size}本ずつ保存し、Xは対応する列だけを使います。その積PはYと同じ大きさですが、和の一部にすぎません。Yは ${sum} なので、非線形な計算をする前に、GPUどうしで結果を足し合わせる必要があります。`}
           />
         )}
       </Readout>

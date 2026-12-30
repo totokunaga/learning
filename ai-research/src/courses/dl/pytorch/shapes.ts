@@ -1,5 +1,5 @@
 export type Shape = readonly number[];
-export type Op = "add" | "matmul" | "sum";
+type Op = "add" | "matmul" | "sum";
 
 /** Line the shapes up from the right. Each pair must be equal, or one of the two must be 1 or missing. */
 export function broadcast(a: Shape, b: Shape): Shape | null {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, type Bi } from "../../../i18n";
-import { Choice, Readout, Slider, Stats } from "../../../components/viz";
+import { Choice, Readout, Slider, Stats, plural } from "../../../components/viz";
 import { GPUS, bytes } from "../shared/gpus";
 import { MemoryBar } from "../shared/MemoryBar";
 import { MODELS, kvPerToken, serve, withoutGqa, type ModelId } from "./kvcache";
@@ -64,13 +64,13 @@ export function KvCacheStage() {
       <Readout>
         {load.weights > gpus * g.memoryGB * 1e9 ? (
           <T
-            en={`The 16-bit weights alone take ${bytes(load.weights)}, more than ${gpus} GPU${gpus > 1 ? "s" : ""} hold. Add GPUs, or see Quantization for fewer bytes per weight.`}
+            en={`The 16-bit weights alone take ${bytes(load.weights)}, more than ${gpus} ${plural(gpus, "GPU holds", "GPUs hold")}. Add GPUs, or see Quantization for fewer bytes per weight.`}
             ja={`16ビットの重みだけで${bytes(load.weights)}あり、GPU ${gpus}台に入りません。GPUを増やすか、量子化のページで見るように、重み1つあたりのバイト数を減らす必要があります。`}
           />
         ) : !load.fits ? (
           <T
-            en={`Out of memory: ${batch} sequences of ${num(context)} tokens need ${bytes(load.cache)} of KV cache. At most ${num(load.maxBatch)} fit next to the weights.`}
-            ja={`メモリ不足です。${num(context)}トークンの系列${batch}個には、${bytes(load.cache)}のKVキャッシュが必要です。重みと一緒に入るのは、最大${num(load.maxBatch)}系列です。`}
+            en={`Out of memory: ${batch} ${plural(batch, "sequence")} of ${num(context)} tokens ${plural(batch, "needs", "need")} ${bytes(load.cache)} of KV cache. ${load.maxBatch ? `At most ${num(load.maxBatch)} ${plural(load.maxBatch, "fits", "fit")} next to the weights.` : "Even one sequence of this length does not fit next to the weights."}`}
+            ja={`メモリ不足です。${num(context)}トークンの系列${batch}個には、${bytes(load.cache)}のKVキャッシュが必要です。${load.maxBatch ? `重みと一緒に入るのは、最大${num(load.maxBatch)}系列です。` : "この長さでは、1系列でも重みと一緒には入りません。"}`}
           />
         ) : (
           <T

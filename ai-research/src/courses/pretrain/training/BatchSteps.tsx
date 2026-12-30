@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Stats, toneColor, type Tone } from "../../../components/viz";
+import { Choice, Plot, Readout, Stats, plural, toneColor, type Tone } from "../../../components/viz";
 import { train, type Point } from "../shared/run";
 import { accumulationGap, BATCHES, configFor, EXAMPLES, FITS, lowest, type BatchSize } from "./batch";
 import "../shared/pretrain.css";
@@ -32,9 +32,9 @@ export function BatchSteps() {
   return (
     <div>
       <Choice label={{ en: "Batch size", ja: "バッチサイズ" }} options={NAMES} value={pick} onChange={setPick} />
-      <div className="tr-gpu" aria-label={t({ en: `${parts} micro-batches of ${FITS} make one batch`, ja: `例${FITS}個ずつのマイクロバッチ${parts}個で、1つのバッチになります` })} role="img">
+      <div className="tr-gpu" aria-label={t({ en: `${parts} ${plural(parts, "micro-batch", "micro-batches")} of ${FITS} ${plural(parts, "makes", "make")} one batch`, ja: `例${FITS}個ずつのマイクロバッチ${parts}個で、1つのバッチになります` })} role="img">
         <div className="tr-gpu-label">
-          <T en={`The pretend GPU holds ${FITS} examples. One step adds up ${parts} ${parts === 1 ? "pass" : "passes"}:`} ja={`この仮想GPUには、例が${FITS}個しか入りません。1ステップでは、${parts}回分の計算結果を足し合わせます。`} />
+          <T en={`The pretend GPU holds ${FITS} examples. One step adds up ${parts} ${plural(parts, "pass", "passes")}:`} ja={`この仮想GPUには、例が${FITS}個しか入りません。1ステップでは、${parts}回分の計算結果を足し合わせます。`} />
         </div>
         <div className="tr-passes">
           {Array.from({ length: parts }, (_, i) => (

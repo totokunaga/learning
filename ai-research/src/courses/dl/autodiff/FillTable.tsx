@@ -2,21 +2,21 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { range } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
-import { Canvas, Readout, Slider, Stats, plain, powerOfTen, toneColor, useTicker } from "../../../components/viz";
+import { Canvas, Readout, Slider, Stats, plain, plural, powerOfTen, toneColor, useTicker } from "../../../components/viz";
 import { duration, forwardPass, makeLayer, reversePass, type Layer, type Unit } from "./passes";
 
 const UNIT: Readonly<Record<Unit, Bi>> = {
   ms: { en: "ms", ja: "ミリ秒" },
-  s: { en: "seconds", ja: "秒" },
-  min: { en: "minutes", ja: "分" },
-  h: { en: "hours", ja: "時間" },
-  days: { en: "days", ja: "日" },
-  years: { en: "years", ja: "年" },
+  s: { en: "second", ja: "秒" },
+  min: { en: "minute", ja: "分" },
+  h: { en: "hour", ja: "時間" },
+  days: { en: "day", ja: "日" },
+  years: { en: "year", ja: "年" },
 };
 const time = (count: number): Bi => {
   const { amount, unit } = duration(count);
-  const n = amount < 10 ? plain(Number(amount.toPrecision(2))) : Math.round(amount).toLocaleString("en-US");
-  return { en: `${n} ${UNIT[unit].en}`, ja: `${n}${UNIT[unit].ja}` };
+  const n = amount < 10 ? Number(amount.toPrecision(2)) : Math.round(amount);
+  return { en: `${plain(n)} ${unit === "ms" ? "ms" : plural(n, UNIT[unit].en)}`, ja: `${plain(n)}${UNIT[unit].ja}` };
 };
 
 /** The table of slopes. `done` passes have run, and each filled one column or one row. */
@@ -90,13 +90,13 @@ export function FillTable() {
       <div className="dl-two">
         <div>
           <p className="dl-cap">
-            <T en={`Forward mode: ${fd} of ${n} passes`} ja={`フォワードモード：${n}回中${fd}回`} />
+            <T en={`Forward mode: ${fd} of ${n} ${plural(n, "pass", "passes")}`} ja={`フォワードモード：${n}回中${fd}回`} />
           </p>
           <Table layer={layer} by="column" done={fd} n={n} m={m} />
         </div>
         <div>
           <p className="dl-cap">
-            <T en={`Reverse mode: ${rd} of ${m} ${m === 1 ? "pass" : "passes"}`} ja={`リバースモード：${m}回中${rd}回`} />
+            <T en={`Reverse mode: ${rd} of ${m} ${plural(m, "pass", "passes")}`} ja={`リバースモード：${m}回中${rd}回`} />
           </p>
           <Table layer={layer} by="row" done={rd} n={n} m={m} />
         </div>

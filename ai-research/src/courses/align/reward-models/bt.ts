@@ -1,7 +1,7 @@
 import { rng, sigmoid } from "../../../lib/math";
 
 /** What the toy scorer can see about an answer. A real reward model reads the text itself and finds its own features. */
-export const FEATURES = ["correct", "length", "refuse"] as const;
+const FEATURES = ["correct", "length", "refuse"] as const;
 export type Feature = (typeof FEATURES)[number];
 type Vec = Readonly<Record<Feature, number>>;
 

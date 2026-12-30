@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Choice, Readout, Stats, Training, percent } from "../../../components/viz";
+import { Choice, Readout, Stats, Training, percent, plural } from "../../../components/viz";
 import { T, joinWords, useLang, type Bi } from "../../../i18n";
 import { usePolicy } from "../shared/useBase";
 import { chanceRight, GROUP_SIZES, grpoStep, sampleGroup, type GroupSize, type Member } from "./grpo";
@@ -35,7 +35,8 @@ export function GrpoStage() {
     setGroup(null);
     changed();
   };
-  const mean = group ? group.reduce((s, a) => s + a.reward, 0) / group.length : 0;
+  const rewarded = group ? group.filter((a) => a.reward).length : 0;
+  const mean = group ? rewarded / group.length : 0;
   const allSame = group !== null && group.every((a) => a.reward === group[0]!.reward);
   const color = world.colors.find(([t]) => t === thing)![1];
 
@@ -98,7 +99,7 @@ export function GrpoStage() {
           { name: { en: "group's mean reward", ja: "グループの平均報酬" }, value: group ? mean.toFixed(2) : "−" },
           { name: { en: `chance of "${color}" first`, ja: `最初が「${color}」になる確率` }, value: `${percent(right)} (${percent(right0)})` },
           { name: { en: "updates", ja: "更新の回数" }, value: String(updates) },
-          { name: { en: "right answers in this group", ja: "このグループの正しい答え" }, value: group ? `${group.filter((x) => x.reward).length} / ${group.length}` : "−" },
+          { name: { en: "right answers in this group", ja: "このグループの正しい答え" }, value: group ? `${rewarded} / ${group.length}` : "−" },
         ]}
       />
       <Readout>
@@ -114,8 +115,8 @@ export function GrpoStage() {
           />
         ) : (
           <T
-            en={`${Math.round(mean * group.length)} of ${group.length} answers were right, so the group mean is ${mean.toFixed(2)}. Right answers get a positive advantage and wrong ones a negative one. No critic is needed, because the group itself is the baseline. Update, and the right color usually becomes more likely.`}
-            ja={`${group.length}個のうち${Math.round(mean * group.length)}個が正しかったので、グループの平均は${mean.toFixed(2)}です。正しい答えには正の、間違った答えには負のアドバンテージがつきます。グループそのものがベースラインになるので、クリティックはいりません。更新すると、たいていは正しい色が起こりやすくなります。`}
+            en={`${rewarded} of ${group.length} answers ${plural(rewarded, "was", "were")} right, so the group mean is ${mean.toFixed(2)}. Right answers get a positive advantage and wrong ones a negative one. No critic is needed, because the group itself is the baseline. Update, and the right color usually becomes more likely.`}
+            ja={`${group.length}個のうち${rewarded}個が正しかったので、グループの平均は${mean.toFixed(2)}です。正しい答えには正の、間違った答えには負のアドバンテージがつきます。グループそのものがベースラインになるので、クリティックはいりません。更新すると、たいていは正しい色が起こりやすくなります。`}
           />
         )}
       </Readout>

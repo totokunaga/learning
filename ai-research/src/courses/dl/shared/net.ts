@@ -11,7 +11,7 @@ const ACTS: Readonly<Record<Act, { f: (z: number) => number; d: (z: number, a: n
   sigmoid: { f: sigmoid, d: (_, a) => a * (1 - a) },
 };
 
-export type Layer = {
+type Layer = {
   readonly nIn: number;
   readonly nOut: number;
   readonly act: Act;

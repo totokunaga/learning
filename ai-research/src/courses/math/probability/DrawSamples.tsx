@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Legend, Plot, Readout, percent, toneColor, twoDecimals, useTicker } from "../../../components/viz";
+import { Canvas, Choice, Legend, Plot, Readout, percent, plural, toneColor, twoDecimals, useTicker } from "../../../components/viz";
 import { GAMES, MOST, estimate, expected, history, line, play, type GameId } from "./sampling";
 import "../shared/shared.css";
 import "./Lesson.css";
@@ -154,7 +154,7 @@ export function DrawSamples() {
           <T en="What will the average be after many draws? Guess, then draw." ja="たくさん引いたとき、平均はいくつになるでしょうか？予想してから引いてみましょう。" />
         ) : now.margin === null ? (
           <T
-            en={`After ${n} ${n === 1 ? "draw" : "draws"} the average is ${fixed(now.average)}. ${n < game.enough ? `Under ${game.enough} draws, it is too early to say how far off it could be.` : "You have not seen a prize yet, so there is nothing to measure the spread with."}`}
+            en={`After ${n} ${plural(n, "draw")} the average is ${fixed(now.average)}. ${n < game.enough ? `Under ${game.enough} draws, it is too early to say how far off it could be.` : "You have not seen a prize yet, so there is nothing to measure the spread with."}`}
             ja={`${n}回引いて、平均は${fixed(now.average)}です。${n < game.enough ? `${game.enough}回より少ないうちは、どれくらいずれているかを見積もるにはまだ早すぎます。` : "まだ一度も当たりが出ていないので、ばらつきを測れません。"}`}
           />
         ) : (

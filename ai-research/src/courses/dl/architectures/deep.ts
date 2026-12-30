@@ -37,7 +37,7 @@ export function begin(depth: number, shortcuts: boolean, seed: number): Run {
 }
 
 /** Under this loss, the network has learned the ring. */
-export const LEARNED = 0.1;
+const LEARNED = 0.1;
 /** At the end, a loss that moved less than this over the last 100 steps has settled. */
 const SETTLED = 0.02;
 
@@ -45,7 +45,7 @@ const SETTLED = 0.02;
  * What the run shows. "relapsed" learned the ring and then jumped to twice the learned loss or more, which a fixed step
  * size can do. "stuck" never learned it and has stopped moving. "unsettled" never learned it and is still moving at the end.
  */
-export type Verdict = "untrained" | "training" | "learned" | "relapsed" | "stuck" | "unsettled";
+type Verdict = "untrained" | "training" | "learned" | "relapsed" | "stuck" | "unsettled";
 export function verdict(run: Run): Verdict {
   const loss = run.history.at(-1)![1];
   if (run.step === 0) return "untrained";

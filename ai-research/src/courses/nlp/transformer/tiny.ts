@@ -30,7 +30,7 @@ export const tables = (m: Tiny): Node[] => [m.tokens, m.positions, ...m.blocks.f
 const gelu = (x: number) => 0.5 * x * (1 + Math.tanh(Math.sqrt(2 / Math.PI) * (x + 0.044715 * x ** 3)));
 const geluSlope = (x: number) => (gelu(x + 1e-5) - gelu(x - 1e-5)) / 2e-5;
 
-export type Part = "attention" | "mlp";
+type Part = "attention" | "mlp";
 /** One stop on the way up. `x` is the residual stream after the stop, and `added` is what the stop added to it. */
 export type Stop = { id: string; block: number; part: Part | "embed"; x: Node; added: Node; look?: Node[] };
 type Trace = { stops: Stop[]; logits: Node };

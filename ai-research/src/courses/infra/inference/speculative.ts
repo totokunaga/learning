@@ -63,7 +63,7 @@ const sample = (probs: readonly number[], u: number) => {
   return probs.length - 1;
 };
 
-export type Proposal = { token: number; p: number; q: number; u: number; accepted: boolean };
+type Proposal = { token: number; p: number; q: number; u: number; accepted: boolean };
 /**
  * `drafted` holds all k tokens the draft proposed, which the target scores in one pass. `proposals` stops at the first
  * rejection, because the tokens after it are thrown away unchecked.

@@ -116,6 +116,11 @@ export function SentenceBuilder() {
               ja={`文が完成しました。単語の下にある確率をすべて掛けると、文全体の確率は${plainNumber(total)}になります。`}
             />
           )
+        ) : stuck && words.length === 1 ? (
+          <T
+            en={`No training sentence starts with "${words[0]}", so the table is empty. Switch to the neural network, or make the window smaller.`}
+            ja={`学習用の文に「${words[0]}」で始まるものがないので、表に何もありません。ニューラルネットワークに切り替えるか、ウィンドウを小さくしてみましょう。`}
+          />
         ) : stuck ? (
           <T
             en={`These ${Math.min(window, words.length)} words never appeared in this order in the training sentences, so the table is empty. Switch to the neural network, or make the window smaller.`}

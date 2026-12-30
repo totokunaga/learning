@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Choice, Readout, Slider, Stats } from "../../../components/viz";
+import { Choice, Readout, Slider, Stats, plural } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { join } from "../../nlp/shared/corpus";
 import "../shared/pretrain.css";
@@ -51,7 +51,7 @@ export function BeamTree() {
       <Choice label={{ en: "Text so far", ja: "ここまでの文章" }} options={options} value={pick} onChange={setPick} />
       <div className="controls">
         <Choice label={{ en: "Beam width", ja: "ビーム幅" }} options={WIDTHS} value={width} onChange={setWidth} />
-        <Slider label={{ en: "Steps", ja: "ステップ" }} value={shown} min={1} max={DEPTH} step={1} format={(v) => t({ en: `${v} words`, ja: `${v}語` })} onChange={(v) => setShown(Math.round(v))} />
+        <Slider label={{ en: "Steps", ja: "ステップ" }} value={shown} min={1} max={DEPTH} step={1} format={(v) => t({ en: `${v} ${plural(v, "word")}`, ja: `${v}語` })} onChange={(v) => setShown(Math.round(v))} />
       </div>
       <svg className="dec-tree" viewBox={`0 0 ${W} ${height}`} role="img" aria-label={t({ en: `Beam search tree after "${context}", width ${width}`, ja: `「${context}」に続くビームサーチの木、ビーム幅${width}` })}>
         {steps.map((row, d) =>
@@ -112,7 +112,7 @@ export function BeamTree() {
           />
         ) : (
           <T
-            en={`After ${shown} words, width ${width} ends with the same text as greedy decoding. Add steps or widen the beam.`}
+            en={`After ${shown} ${plural(shown, "word")}, width ${width} ends with the same text as greedy decoding. Add steps or widen the beam.`}
             ja={`${shown}語の時点では、ビーム幅${width}でも貪欲デコードと同じ文章になります。ステップを増やすか、ビームを広げましょう。`}
           />
         )}

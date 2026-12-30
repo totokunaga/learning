@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Bars, Choice, Readout, Slider, Stats, plain } from "../../../components/viz";
+import { Bars, Choice, Readout, Slider, Stats, plain, plural } from "../../../components/viz";
 import { BOOK, plainBook } from "../shared/corpus";
 import { byteLength, encode, END, learn, type Token } from "./text";
 
@@ -99,7 +99,7 @@ export function TokenView() {
         ) : split ? (
           <T en="A chip with codes such as E7 holds bytes that do not add up to whole characters. This tokenizer has not learned to join all the bytes of those characters, so one character can cost up to four tokens." ja="「E7」のような符号が書かれたかけらはバイトの並びで、文字の切れ目とそろっていません。このトークナイザーは、その文字のバイトをすべてくっつける結合を学んでいないので、1文字に最大で4トークンもかかることがあります。" />
         ) : (
-          <T en={`${chars} characters became ${tokens.length} tokens. ␣ marks a space, which belongs to the word after it.`} ja={`${chars}文字が、${tokens.length}トークンになりました。「␣」は空白で、後ろの単語にくっついています。`} />
+          <T en={`${chars} ${plural(chars, "character")} became ${tokens.length} ${plural(tokens.length, "token")}. ␣ marks a space, which belongs to the word after it.`} ja={`${chars}文字が、${tokens.length}トークンになりました。「␣」は空白で、後ろの単語にくっついています。`} />
         )}
       </Readout>
     </div>

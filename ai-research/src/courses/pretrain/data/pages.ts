@@ -4,7 +4,7 @@ import type { Bi } from "../../../i18n";
  * A made-up crawl of 15 short web pages. In English the dataset is for an English model, in Japanese for a Japanese
  * one, so the page in another language is Spanish in the first and Chinese in the second. Lines are split with "\n".
  */
-export type Truth = "useful" | "junk";
+type Truth = "useful" | "junk";
 export type Page = { id: string; site: string; truth: Truth; text: Bi; why: Bi };
 
 export const PAGES: readonly Page[] = [

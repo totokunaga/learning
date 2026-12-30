@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { range, rng, sum } from "../../../lib/math";
 import { T, useT } from "../../../i18n";
-import { Plot, Readout, Slider, Stats, percent, toneColor, useRun, type Series } from "../../../components/viz";
+import { Plot, Readout, Slider, Stats, percent, plural, toneColor, useRun, type Series } from "../../../components/viz";
 import { BEST, PULLS, agentMove, averageOf, coins, estimate, learningCurve, newGame, pull, type Game } from "./bandit";
 
 const TURNS = 30;
@@ -109,14 +109,14 @@ export function Machines() {
           )
         ) : over ? (
           <T
-            en={`${coins(g)} coins from 30 pulls. Machine ${NAMES[best]} was the best one, and it got ${g.pulls[best]} of the pulls. Always pulling it would pay about ${(30 * BEST).toFixed(0)} coins.`}
+            en={`${coins(g)} ${plural(coins(g), "coin")} from 30 pulls. Machine ${NAMES[best]} was the best one, and it got ${g.pulls[best]} of the pulls. Always pulling it would pay about ${(30 * BEST).toFixed(0)} coins.`}
             ja={`30回で${coins(g)}枚のコインを得ました。いちばんよい台は${NAMES[best]}で、30回のうち${g.pulls[best]}回をこの台に使いました。もし${NAMES[best]}だけを引き続けていれば、約${(30 * BEST).toFixed(0)}枚になるはずです。`}
           />
         ) : used === 0 ? (
           <T en="Four machines, and you know nothing about them. Each pull pays one coin or nothing." ja="4台の機械について、まだ何もわかっていません。1回引くと、コインが1枚出るか、何も出ないかのどちらかです。" />
         ) : (
           <T
-            en={`You have ${TURNS - used} pulls left. Will you use the machine that looks best, or check one you know little about?`}
+            en={`You have ${TURNS - used} ${plural(TURNS - used, "pull")} left. Will you use the machine that looks best, or check one you know little about?`}
             ja={`残りは${TURNS - used}回です。いちばんよさそうな台を引きますか？それとも、まだよくわからない台を確かめますか？`}
           />
         )}

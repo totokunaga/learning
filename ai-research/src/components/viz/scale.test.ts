@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { finePercent, percent, plain, powerOfTen, scale, ticks, twoDecimals } from "./scale";
+import { amount, finePercent, percent, plain, plural, powerOfTen, scale, ticks, twoDecimals } from "./scale";
 
 describe("scale", () => {
   it("maps values to pixels and back, on both kinds of scale", () => {
@@ -24,5 +24,12 @@ describe("scale", () => {
     expect(percent(0.42)).toBe("42%");
     expect(percent(0.0423, 1)).toBe("4.2%");
     expect([0.999, 0.42, 0.0423, 0.0004, 0].map(finePercent)).toEqual(["100%", "42%", "4.2%", "<0.1%", "0%"]);
+  });
+  it("writes amounts with one decimal, and large ones whole with commas", () => {
+    expect([1.66, 45.31, 124097.2].map(amount)).toEqual(["1.7", "45.3", "124,097"]);
+  });
+  it("picks the English noun for a count", () => {
+    expect([0, 1, 2].map((n) => `${n} ${plural(n, "word")}`)).toEqual(["0 words", "1 word", "2 words"]);
+    expect([1, 3].map((n) => plural(n, "pass", "passes"))).toEqual(["pass", "passes"]);
   });
 });

@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Canvas, Choice, Readout, Slider, Stats, Training, heatColor, percent } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, Training, heatColor, percent, plural } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { useTuned } from "../shared/useBase";
 import { fullRun, randomLike, STEPS, updateOf } from "./adapters";
@@ -126,7 +126,7 @@ export function LowRankStage() {
         }}
       </Canvas>
       <p className="pf-cap">
-        <T en={`B has ${d} rows and ${rank} ${rank === 1 ? "column" : "columns"}, and A has ${rank} ${rank === 1 ? "row" : "rows"} and ${k} columns. Blue is positive, orange negative.`} ja={`Bは${d}行${rank}列、Aは${rank}行${k}列です。青はプラス、オレンジはマイナスを表します。`} />
+        <T en={`B has ${d} rows and ${rank} ${plural(rank, "column")}, and A has ${rank} ${plural(rank, "row")} and ${k} columns. Blue is positive, orange negative.`} ja={`Bは${d}行${rank}列、Aは${rank}行${k}列です。青はプラス、オレンジはマイナスを表します。`} />
       </p>
       <p className="pf-cap">
         <T en="The size of each part of ΔW, largest first. The first r are kept." ja="ΔWの各成分の大きさ（大きい順）。最初のr個が保持されます。" />

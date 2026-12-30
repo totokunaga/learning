@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Choice, Plot, Readout, Slider, Stats, amount, toneColor } from "../../../components/viz";
 import "../shared/pretrain.css";
 import { flopsOfModel, LAWS, lossAt, MODELS, optimum, tokensFor, type LawId } from "./chinchilla";
 import { perParameter, sci, short } from "../shared/format";
@@ -94,13 +94,13 @@ export function SplitBudget() {
       <Readout>
         {ratio > 1.6 ? (
           <T
-            en={`Your model is ${ratio.toFixed(1)} times larger than this fit's optimum, so it reads only ${perParameter(d / n)} tokens per parameter. The same compute spent on a smaller model trained longer would reach a loss ${(mine - low).toFixed(3)} lower.`}
-            ja={`あなたのモデルは、この法則での最適より${ratio.toFixed(1)}倍大きいので、1パラメータあたり${perParameter(d / n)}トークンしか読めません。同じ計算量を、もっと小さなモデルを長く学習させることに使えば、損失は${(mine - low).toFixed(3)}低くなります。`}
+            en={`Your model is ${amount(ratio)} times larger than this fit's optimum, so it reads only ${perParameter(d / n)} tokens per parameter. The same compute spent on a smaller model trained longer would reach a loss ${(mine - low).toFixed(3)} lower.`}
+            ja={`あなたのモデルは、この法則での最適より${amount(ratio)}倍大きいので、1パラメータあたり${perParameter(d / n)}トークンしか読めません。同じ計算量を、もっと小さなモデルを長く学習させることに使えば、損失は${(mine - low).toFixed(3)}低くなります。`}
           />
         ) : ratio < 1 / 1.6 ? (
           <T
-            en={`Your model is ${(1 / ratio).toFixed(1)} times smaller than the optimum and reads ${(d / n).toFixed(0)} tokens per parameter. For this budget its loss is ${(mine - low).toFixed(3)} higher, but every answer it gives later costs ${(1 / ratio).toFixed(1)} times less to compute.`}
-            ja={`あなたのモデルの大きさは最適の${(1 / ratio).toFixed(1)}分の1で、1パラメータあたり${(d / n).toFixed(0)}トークンを読みます。この予算での損失は${(mine - low).toFixed(3)}高くなりますが、あとで答えを1つ出すたびの計算量は${(1 / ratio).toFixed(1)}分の1で済みます。`}
+            en={`Your model is ${amount(1 / ratio)} times smaller than the optimum and reads ${perParameter(d / n)} tokens per parameter. For this budget its loss is ${(mine - low).toFixed(3)} higher, but every answer it gives later costs ${amount(1 / ratio)} times less to compute.`}
+            ja={`あなたのモデルの大きさは最適の${amount(1 / ratio)}分の1で、1パラメータあたり${perParameter(d / n)}トークンを読みます。この予算での損失は${(mine - low).toFixed(3)}高くなりますが、あとで答えを1つ出すたびの計算量は${amount(1 / ratio)}分の1で済みます。`}
           />
         ) : (
           <T en="Your model is close to this fit's optimum. Near the bottom, the curve is so flat that a size 1.6 times off costs little." ja="あなたのモデルは、この法則での最適に近い大きさです。底の近くでは曲線がとても平らなので、大きさが1.6倍ずれても、損はわずかです。" />

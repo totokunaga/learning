@@ -107,6 +107,11 @@ export function ShapeSample() {
             en={`${Math.round(1 / tail) >= 2 ? `About 1 draw in ${Math.round(1 / tail)} picks` : `${finePercent(tail)} of draws pick`} a word that never followed "${context}" in the book. Over ${LENGTH} words these add up, and the text drifts. Lower the temperature, or cut the tail with top-p or min-p.`}
             ja={`${Math.round(1 / tail) >= 2 ? `およそ${Math.round(1 / tail)}回に1回` : `抽選の${finePercent(tail)}で`}、本の中で「${context}」のあとに一度も出なかった語を引きます。${LENGTH}語も書けば、それが積み重なって文章がずれていきます。温度を下げるか、top-pやmin-pで裾を切りましょう。`}
           />
+        ) : kept === 1 ? (
+          <T
+            en={`Only "${m.words[order[0]!]}" is left, so every draw picks it, as greedy decoding would.`}
+            ja={`候補は「${m.words[order[0]!]}」の1語だけなので、毎回この語を引きます。貪欲デコードと同じです。`}
+          />
         ) : kept < m.words.length ? (
           <T
             en={`${kept} words are left, and the top one gets ${finePercent(best)}. The words never seen after "${context}" get ${finePercent(tail)} together.`}

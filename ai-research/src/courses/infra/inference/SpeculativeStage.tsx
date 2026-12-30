@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { rng } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
-import { Bars, Choice, Readout, Slider, Stats, percent } from "../../../components/viz";
+import { Bars, Choice, Readout, Slider, Stats, percent, plural } from "../../../components/viz";
 import { DRAFTS, TARGET, VOCAB, acceptance, expectedTokens, runMany, step, type DraftId, type Run, type Step } from "./speculative";
 
 const DRAFT_NAMES: Readonly<Record<DraftId, Bi>> = {
@@ -180,12 +180,12 @@ export function SpeculativeStage() {
           />
         ) : last ? (
           <T
-            en={`The target checked ${last.drafted.length === 1 ? "the draft's token" : last.drafted.length === 2 ? "both draft tokens" : `all ${last.drafted.length} draft tokens`} in one pass. ${last.proposals.length === 1 ? (last.drafted.length === 1 ? "It rejected it" : "It rejected the first one") : `It accepted the first ${last.proposals.length === 2 ? "one" : last.proposals.length - 1} and rejected the ${ORDINAL[last.proposals.length - 1]}`}${last.drafted.length > last.proposals.length ? `, so the ${last.drafted.length - last.proposals.length} after it ${last.drafted.length - last.proposals.length === 1 ? "was" : "were"} thrown away` : ""}. In place of the rejected token it drew one of its own: ${last.output.length} new token${last.output.length > 1 ? "s" : ""} for one pass of the large model.`}
+            en={`The target checked ${last.drafted.length === 1 ? "the draft's token" : last.drafted.length === 2 ? "both draft tokens" : `all ${last.drafted.length} draft tokens`} in one pass. ${last.proposals.length === 1 ? (last.drafted.length === 1 ? "It rejected it" : "It rejected the first one") : `It accepted the first ${last.proposals.length === 2 ? "one" : last.proposals.length - 1} and rejected the ${ORDINAL[last.proposals.length - 1]}`}${last.drafted.length > last.proposals.length ? `, so the ${last.drafted.length - last.proposals.length} after it ${plural(last.drafted.length - last.proposals.length, "was", "were")} thrown away` : ""}. In place of the rejected token it drew one of its own: ${last.output.length} new ${plural(last.output.length, "token")} for one pass of the large model.`}
             ja={`ターゲットは1回の計算で、ドラフトのトークン${last.drafted.length === 1 ? "1個を確かめ" : `${last.drafted.length}個をまとめて確かめ`}ました。${last.proposals.length === 1 ? (last.drafted.length === 1 ? "そして、それを却下しました。" : "そして1個目を却下しました。") : `そして最初の${last.proposals.length - 1}個を受け入れ、${last.proposals.length}個目を却下しました。`}${last.drafted.length > last.proposals.length ? `そのあとの${last.drafted.length - last.proposals.length}個は捨てました。` : ""}却下したトークンの代わりに自分のトークンを1つ選んだので、大きなモデルの1回の計算で${last.output.length}個の新しいトークンが得られました。`}
           />
         ) : (
           <T
-            en={`The text starts with "${VOCAB[START]}". Press Draft and check. The draft proposes ${k} tokens, and the target decides which to accept.`}
+            en={`The text starts with "${VOCAB[START]}". Press Draft and check. The draft proposes ${k} ${plural(k, "token")}, and the target decides which to accept.`}
             ja={`文は「${VOCAB[START]}」から始まります。「提案して確かめる」を押すと、ドラフトが${k}個のトークンを提案し、ターゲットがどれを受け入れるかを決めます。`}
           />
         )}

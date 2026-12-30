@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { T, useLang, useT } from "../../../i18n";
-import { Readout, Stats, toneColor } from "../../../components/viz";
+import { Readout, Stats, plural, toneColor } from "../../../components/viz";
 import { mergeAll, pairCounts, pieceCount, ranksOf, split, type Pair } from "./bpe";
 import { TOY, UNSEEN } from "./toy";
 
@@ -68,7 +68,7 @@ export function MergeSteps() {
           </p>
           <div className="tk-pairs">
             {pairs.slice(0, SHOWN).map((p) => (
-              <button key={`${p.a}|${p.b}`} type="button" className="tk-pair" onClick={() => setMerges([...merges, p])} aria-label={t({ en: `Join ${p.a} and ${p.b}, seen ${p.count} times`, ja: `${p.a}と${p.b}をくっつける（${p.count}回）` })}>
+              <button key={`${p.a}|${p.b}`} type="button" className="tk-pair" onClick={() => setMerges([...merges, p])} aria-label={t({ en: `Join ${p.a} and ${p.b}, seen ${p.count} ${plural(p.count, "time")}`, ja: `${p.a}と${p.b}をくっつける（${p.count}回）` })}>
                 <span className="tk-pair-name">
                   <b>{p.a}</b>
                   <b>{p.b}</b>
@@ -113,12 +113,12 @@ export function MergeSteps() {
           <T en="Every word is still cut into single letters. Orange marks the most common pair of neighbors." ja="どの単語も、まだ1文字ずつに分かれています。オレンジは、隣り合う組のうちいちばん多いものです。" />
         ) : last.count === bestBefore.count ? (
           <T
-            en={`"${last.a}" and "${last.b}" stood next to each other ${last.count} times, so joining them saves ${last.count} pieces. No other pair would have saved more.`}
+            en={`"${last.a}" and "${last.b}" stood next to each other ${last.count} ${plural(last.count, "time")}, so joining them saves ${last.count} ${plural(last.count, "piece")}. No other pair would have saved more.`}
             ja={`「${last.a}」と「${last.b}」は${last.count}回隣り合っていたので、くっつけるとかけらが${last.count}個減ります。これより多く減らせる組は、ほかにありません。`}
           />
         ) : (
           <T
-            en={`Joining "${last.a}" and "${last.b}" saves only ${last.count} pieces. "${bestBefore.a}" and "${bestBefore.b}" would have saved ${bestBefore.count} with the same one new entry in the vocabulary.`}
+            en={`Joining "${last.a}" and "${last.b}" saves only ${last.count} ${plural(last.count, "piece")}. "${bestBefore.a}" and "${bestBefore.b}" would have saved ${bestBefore.count} with the same one new entry in the vocabulary.`}
             ja={`「${last.a}」と「${last.b}」をくっつけても、減るかけらは${last.count}個だけです。「${bestBefore.a}」と「${bestBefore.b}」なら、語彙に加えるのは同じ1つでも、${bestBefore.count}個減らせました。`}
           />
         )}

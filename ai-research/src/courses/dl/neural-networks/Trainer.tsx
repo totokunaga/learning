@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { range } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
-import { Canvas, Choice, Plot, Readout, Slider, Stats, percent, toneColor, useTicker, type Frame, type Point as XY } from "../../../components/viz";
+import { Canvas, Choice, Plot, Readout, Slider, Stats, percent, plural, toneColor, useTicker, type Frame, type Point as XY } from "../../../components/viz";
 import { copyNet, type Act, type Net } from "../shared/net";
 import { Example, Heat, ZeroLine } from "../shared/Heat";
 import { answer, newNet, points, score, train, type DataId } from "./train";
@@ -169,7 +169,7 @@ export function Trainer() {
         ) : now.accuracy > 0.985 ? (
           <>
             <T
-              en={`Solved with ${width} hidden ${width === 1 ? "neuron" : "neurons"}. Each dashed line is one neuron's line. `}
+              en={`Solved with ${width} hidden ${plural(width, "neuron")}. Each dashed line is one neuron's line. `}
               ja={`隠れ層のニューロン${width}個で解けました。点線は、1つ1つのニューロンが引いた線です。`}
             />
             {act === "relu" ? (
@@ -183,7 +183,7 @@ export function Trainer() {
           </>
         ) : done ? (
           <T
-            en={`It stopped getting better with ${width} hidden ${width === 1 ? "neuron" : "neurons"}. Add neurons, or try a new random start.`}
+            en={`It stopped getting better with ${width} hidden ${plural(width, "neuron")}. Add neurons, or try a new random start.`}
             ja={`隠れ層のニューロン${width}個では、これ以上よくなりませんでした。ニューロンを増やすか、別の乱数でやり直してみましょう。`}
           />
         ) : (

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Choice, Readout, Stats } from "../../../components/viz";
+import { Choice, Readout, Stats, plural } from "../../../components/viz";
 import { T, useLang, useT } from "../../../i18n";
 import { CHAT, grade, lossMask, render, type LossMode, type TemplateId } from "./template";
 
@@ -94,7 +94,7 @@ export function TemplateStage() {
       <Readout>
         {!shown ? (
           <T
-            en={`You marked ${guess.size} tokens. Mark every token the model should learn to write, then check.`}
+            en={`You marked ${guess.size} ${plural(guess.size, "token")}. Mark every token the model should learn to write, then check.`}
             ja={`今、${guess.size}個のトークンに印がついています。モデルが書けるようになるべきトークンにすべて印をつけてから、確かめましょう。`}
           />
         ) : mode === "all" ? (
@@ -109,7 +109,7 @@ export function TemplateStage() {
           />
         ) : (
           <T
-            en={`Only ${score.total} of ${pieces.length} tokens carry loss: the assistant's words, and the ${ender} that ends each answer. You got ${score.hit} of them, with ${score.wrong} extra marks. Everything else is read but never graded.`}
+            en={`Only ${score.total} of ${pieces.length} tokens carry loss: the assistant's words, and the ${ender} that ends each answer. You got ${score.hit} of them, with ${score.wrong} extra ${plural(score.wrong, "mark")}. Everything else is read but never graded.`}
             ja={`損失の対象は、${pieces.length}個のうち${score.total}個だけです。アシスタントの言葉と、それぞれの答えを終える${ender}です。あなたはそのうち${score.hit}個に印をつけ、余分な印は${score.wrong}個でした。それ以外のトークンは、読まれるだけで採点はされません。`}
           />
         )}

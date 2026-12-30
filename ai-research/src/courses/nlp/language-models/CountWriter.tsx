@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, type Bi } from "../../../i18n";
-import { Bars, Readout, Slider, Stats, percent, useTicker } from "../../../components/viz";
+import { Bars, Readout, Slider, Stats, percent, plural, useTicker } from "../../../components/viz";
 import { rng } from "../../../lib/math";
 import { BOOK, isWord, pieces } from "../shared/corpus";
 import { copiedRuns, countNGrams, follow, onlyOneChoice, write } from "./ngram";
@@ -92,14 +92,14 @@ export function CountWriter() {
           <Bars bars={next.slice(0, 5).map((x) => ({ id: x.word, name: x.word, value: x.p, tone: isWord(x.word) ? 1 : 4 }))} max={1} format={(v) => percent(v, v < 0.1 ? 1 : 0)} />
           {next.length > 5 && (
             <p className="nl-note">
-              <T en={`and ${(next.length - 5).toLocaleString("en")} other words`} ja={`ほかに${(next.length - 5).toLocaleString("en")}語`} />
+              <T en={`and ${(next.length - 5).toLocaleString("en")} other ${plural(next.length - 5, "word")}`} ja={`ほかに${(next.length - 5).toLocaleString("en")}語`} />
             </p>
           )}
         </div>
         <Stats
           items={[
             { name: { en: "contexts with only one known next word", ja: "次の単語が1つしか知られていない文脈" }, value: percent(single) },
-            { name: { en: "longest stretch copied", ja: "そのまま写した最長の部分" }, value: <T en={`${longest} words`} ja={`${longest}語`} /> },
+            { name: { en: "longest stretch copied", ja: "そのまま写した最長の部分" }, value: <T en={`${longest} ${plural(longest, "word")}`} ja={`${longest}語`} /> },
           ]}
         />
       </div>
