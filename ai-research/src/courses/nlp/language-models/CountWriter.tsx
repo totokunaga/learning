@@ -89,7 +89,7 @@ export function CountWriter() {
               <T en={`What followed "${context.join(" ")}" in the book`} ja={`本の中で「${context.join("")}」の次に来た単語`} />
             )}
           </p>
-          <Bars bars={next.slice(0, 5).map((x) => ({ id: x.word, name: x.word, value: x.p, tone: isWord(x.word) ? 1 : 4 }))} max={1} format={(v) => `${(v * 100).toFixed(v < 0.1 ? 1 : 0)}%`} />
+          <Bars bars={next.slice(0, 5).map((x) => ({ id: x.word, name: x.word, value: x.p, tone: isWord(x.word) ? 1 : 4 }))} max={1} format={(v) => percent(v, v < 0.1 ? 1 : 0)} />
           {next.length > 5 && (
             <p className="nl-note">
               <T en={`and ${(next.length - 5).toLocaleString("en")} other words`} ja={`ほかに${(next.length - 5).toLocaleString("en")}語`} />

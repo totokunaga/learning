@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Choice, Plot, Readout, Slider, Stats, Training, percent } from "../../../components/viz";
-import { T, useLang, useT, type Bi } from "../../../i18n";
+import { T, joinWords, useLang, useT, type Bi } from "../../../i18n";
 import { useTuned } from "../shared/useBase";
 import { END } from "../shared/world";
 import { EVERY, PROBE, sftRun, STEPS, type Data, type ProbeId } from "./tune";
@@ -23,7 +23,6 @@ export function TuneStage() {
   const { world } = base;
   const frames = run.frames;
   const f = frames[Math.min(frames.length - 1, Math.round(at / EVERY))]!;
-  const join = (ws: readonly string[]) => ws.join(lang === "ja" ? "" : " ");
   const [animal, sound] = world.sounds[PROBE.animal]!;
   const want: Readonly<Record<ProbeId, string>> = { tuned: world.colors[PROBE.tuned]![1], held: world.colors[PROBE.held]![1], sound };
   const questions: Readonly<Record<ProbeId, readonly string[]>> = {
@@ -34,7 +33,7 @@ export function TuneStage() {
   const right = (k: ProbeId) => f.answers[k][0] === want[k];
   const stops = (k: ProbeId) => f.answers[k].includes(END);
   const plain = world.say.sound(animal, sound);
-  const before = join(plain.slice(0, plain.indexOf(sound)));
+  const before = joinWords(lang, plain.slice(0, plain.indexOf(sound)));
   const start = frames[0]!;
   const learned = f.train < 0.2 && stops("tuned");
   const [thing, other] = [world.colors[PROBE.tuned]![0], world.colors[PROBE.held]![0]];
@@ -53,7 +52,7 @@ export function TuneStage() {
           <div key={k} className="sft-probe">
             <span className="sft-tag">{t(TAGS[k])}</span>
             <span className="sft-q">
-              <code>{"<|user|>"}</code> {join(questions[k])} <code>{"<|assistant|>"}</code>
+              <code>{"<|user|>"}</code> {joinWords(lang, questions[k])} <code>{"<|assistant|>"}</code>
             </span>
             <span className="sft-a">
               {f.answers[k].map((w, i) => (

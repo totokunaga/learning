@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
-import { Choice, Plot, Readout, Stats, Training, type Tone } from "../../../components/viz";
-import { T, useLang, useT, type Bi } from "../../../i18n";
+import { Choice, Plot, Readout, Stats, Training, percent, type Tone } from "../../../components/viz";
+import { T, joinWords, useLang, useT, type Bi } from "../../../i18n";
 import { merge, modelSize } from "../shared/tinyChat";
 import { useTuned } from "../shared/useBase";
 import { END } from "../shared/world";
@@ -26,7 +26,6 @@ export function AdapterStage() {
   const { world } = base;
   const questions = probeQuestions(world);
   const want = probeAnswers(world);
-  const join = (ws: readonly string[]) => ws.join(lang === "ja" ? "" : " ");
   const total = modelSize(base.model);
   const trainedCount = plug === "none" ? 0 : trainedNumbers(adapter);
   const width = base.model.tokens.c;
@@ -44,7 +43,7 @@ export function AdapterStage() {
         {answers.map(({ k, words }) => (
           <div key={k} className="pf-probe">
             <span className="pf-q">
-              <code>{"<|user|>"}</code> {join(questions[k])} <code>{"<|assistant|>"}</code>
+              <code>{"<|user|>"}</code> {joinWords(lang, questions[k])} <code>{"<|assistant|>"}</code>
             </span>
             <span className="pf-a">
               {words.map((w, i) => (
@@ -75,7 +74,7 @@ export function AdapterStage() {
       <Stats
         items={[
           { name: { en: "numbers this adapter trains", ja: "このアダプターが学習する数" }, value: trainedCount.toLocaleString("en-US") },
-          { name: { en: "share of the model's numbers", ja: "モデル全体に対する割合" }, value: `${((trainedCount / total) * 100).toFixed(1)}%` },
+          { name: { en: "share of the model's numbers", ja: "モデル全体に対する割合" }, value: percent(trainedCount / total, 1) },
           { name: { en: "base matrices changed", ja: "変わったベースの行列" }, value: untouched ? "0" : "?" },
           { name: { en: "extra multiply-adds per token", ja: "トークンごとに増える掛け算と足し算" }, value: extra.toLocaleString("en-US") },
         ]}
@@ -93,8 +92,8 @@ export function AdapterStage() {
           />
         ) : (
           <T
-            en={`The ${plug === "colors" ? "color" : "animal-sound"} adapter with r = ${rank} trains ${trainedCount.toLocaleString("en-US")} numbers, ${((trainedCount / total) * 100).toFixed(1)}% of the model, and reaches a loss of ${last.toFixed(2)} on its chats. It sits beside ${TARGETS.length * base.model.blocks.length} frozen matrices. Swap it for the other adapter, and the same base model does the other task.`}
-            ja={`r = ${rank}の「${t(PLUGS[plug])}」のアダプターが学習する数は${trainedCount.toLocaleString("en-US")}個で、モデル全体の${((trainedCount / total) * 100).toFixed(1)}%です。それでも、会話での損失は${last.toFixed(2)}まで下がります。アダプターは、凍結した${TARGETS.length * base.model.blocks.length}個の行列の横に置かれています。もう1つのアダプターに付け替えると、同じベースモデルが別のタスクをこなします。`}
+            en={`The ${plug === "colors" ? "color" : "animal-sound"} adapter with r = ${rank} trains ${trainedCount.toLocaleString("en-US")} numbers, ${percent(trainedCount / total, 1)} of the model, and reaches a loss of ${last.toFixed(2)} on its chats. It sits beside ${TARGETS.length * base.model.blocks.length} frozen matrices. Swap it for the other adapter, and the same base model does the other task.`}
+            ja={`r = ${rank}の「${t(PLUGS[plug])}」のアダプターが学習する数は${trainedCount.toLocaleString("en-US")}個で、モデル全体の${percent(trainedCount / total, 1)}です。それでも、会話での損失は${last.toFixed(2)}まで下がります。アダプターは、凍結した${TARGETS.length * base.model.blocks.length}個の行列の横に置かれています。もう1つのアダプターに付け替えると、同じベースモデルが別のタスクをこなします。`}
           />
         )}
       </Readout>

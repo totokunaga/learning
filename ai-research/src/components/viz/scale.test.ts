@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plain, powerOfTen, scale, ticks, twoDecimals } from "./scale";
+import { finePercent, percent, plain, powerOfTen, scale, ticks, twoDecimals } from "./scale";
 
 describe("scale", () => {
   it("maps values to pixels and back, on both kinds of scale", () => {
@@ -19,5 +19,10 @@ describe("scale", () => {
     expect(powerOfTen(1e-4)).toBe("10⁻⁴");
     expect(plain(-1.5)).toBe("−1.5");
     expect(twoDecimals(-1234.567)).toBe("−1,234.57");
+  });
+  it("writes shares as percents, with more detail near 0 when asked", () => {
+    expect(percent(0.42)).toBe("42%");
+    expect(percent(0.0423, 1)).toBe("4.2%");
+    expect([0.999, 0.42, 0.0423, 0.0004, 0].map(finePercent)).toEqual(["100%", "42%", "4.2%", "<0.1%", "0%"]);
   });
 });

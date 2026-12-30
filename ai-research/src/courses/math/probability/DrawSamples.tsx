@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Legend, Plot, Readout, percent, plain, toneColor, useTicker } from "../../../components/viz";
+import { Canvas, Choice, Legend, Plot, Readout, percent, toneColor, twoDecimals, useTicker } from "../../../components/viz";
 import { ENOUGH, GAMES, MOST, estimate, expected, history, line, play, type GameId } from "./sampling";
 import "../shared/shared.css";
 import "./Lesson.css";
@@ -159,8 +159,8 @@ export function DrawSamples() {
           />
         ) : (
           <T
-            en={`After ${n.toLocaleString("en-US")} draws the average is ${fixed(now.average)}, plus or minus ${fixed(now.margin)}. The true value ${plain(Number(truth.toFixed(2)))} is ${inside ? "inside this range" : "outside this range. That happens about 5 times in 100"}.`}
-            ja={`${n.toLocaleString("en-US")}回引いて、平均は${fixed(now.average)} ± ${fixed(now.margin)}です。本当の値の${plain(Number(truth.toFixed(2)))}は、この範囲${inside ? "に入っています" : "から外れています。このようなことは、100回に5回ほど起こります"}。`}
+            en={`After ${n.toLocaleString("en-US")} draws the average is ${fixed(now.average)}, plus or minus ${fixed(now.margin)}. The true value ${twoDecimals(truth)} is ${inside ? "inside this range" : "outside this range. That happens about 5 times in 100"}.`}
+            ja={`${n.toLocaleString("en-US")}回引いて、平均は${fixed(now.average)} ± ${fixed(now.margin)}です。本当の値の${twoDecimals(truth)}は、この範囲${inside ? "に入っています" : "から外れています。このようなことは、100回に5回ほど起こります"}。`}
           />
         )}
       </Readout>

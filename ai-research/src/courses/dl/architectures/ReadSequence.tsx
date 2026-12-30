@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, PlayerControls, Plot, Readout, Slider, toneColor, usePlayer } from "../../../components/viz";
+import { Canvas, Choice, PlayerControls, Plot, Readout, Slider, percent, toneColor, usePlayer } from "../../../components/viz";
 import { WORDS, gap, read, type CellId } from "./memory";
 
 const CELLS: Readonly<Record<CellId, Bi>> = {
@@ -93,8 +93,8 @@ export function ReadSequence() {
       />
       <Readout>
         <T
-          en={`After ${now + 1} ${now ? "words" : "word"}, ${(share * 100).toFixed(share < 0.01 ? 1 : 0)}% of the difference is left. `}
-          ja={`${now + 1}語を読んだところで、違いは${(share * 100).toFixed(share < 0.01 ? 1 : 0)}%残っています。`}
+          en={`After ${now + 1} ${now ? "words" : "word"}, ${percent(share, share < 0.01 ? 1 : 0)} of the difference is left. `}
+          ja={`${now + 1}語を読んだところで、違いは${percent(share, share < 0.01 ? 1 : 0)}残っています。`}
         />
         {share > 0.3 ? (
           <T en="The network can still tell which name came first." ja="どちらの名前で始まったかを、まだ区別できます。" />

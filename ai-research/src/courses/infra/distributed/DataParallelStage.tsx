@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, type Bi } from "../../../i18n";
-import { Choice, Plot, PlayerControls, Readout, Stats, toneColor, usePlayer, type Series, type Tone } from "../../../components/viz";
+import { Choice, Plot, PlayerControls, Readout, Stats, toneAt, toneColor, usePlayer, type Series } from "../../../components/viz";
 import { DATA, globalBatch, shards, spread, train } from "./dataParallel";
 
 type Count = "1" | "2" | "3" | "4";
@@ -10,7 +10,6 @@ const SYNCS: Readonly<Record<Sync, Bi>> = {
   reduce: { en: "All-reduce the gradients", ja: "勾配をAll-Reduceする" },
   alone: { en: "Each copy uses its own", ja: "各コピーが自分の勾配を使う" },
 };
-const tone = (k: number) => (k + 1) as Tone;
 
 export function DataParallelStage() {
   const [count, setCount] = useState<Count>("4");
@@ -25,7 +24,7 @@ export function DataParallelStage() {
   const series: Series[] = frame.weights.map((p, k) => ({
     id: `copy${k}`,
     name: { en: `Copy ${k + 1}`, ja: `コピー${k + 1}` },
-    tone: tone(k),
+    tone: toneAt(k),
     y: (x: number) => p.w * x + p.b,
   }));
   const first = frame.weights[0]!;
@@ -50,7 +49,7 @@ export function DataParallelStage() {
             const k = owner.get(i) ?? 0;
             const now = reading.has(i);
             return (
-              <g key={i} style={{ fill: toneColor(tone(k)), stroke: "var(--text)" }}>
+              <g key={i} style={{ fill: toneColor(toneAt(k)), stroke: "var(--text)" }}>
                 <circle cx={f.x(p.x)} cy={f.y(p.y)} r={now ? 6 : 3.5} strokeWidth={now ? 1.5 : 0} opacity={now ? 1 : 0.6} />
               </g>
             );

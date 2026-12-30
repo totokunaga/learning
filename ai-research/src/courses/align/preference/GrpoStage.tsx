@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Choice, Readout, Stats, Training, percent } from "../../../components/viz";
-import { T, useLang, type Bi } from "../../../i18n";
+import { T, joinWords, useLang, type Bi } from "../../../i18n";
 import { usePolicy } from "../shared/useBase";
 import { chanceRight, GROUP_SIZES, grpoStep, sampleGroup, type GroupSize, type Member } from "./grpo";
 
@@ -22,7 +22,6 @@ export function GrpoStage() {
   if (!base || !ref || !thing || !policy.current) return <Training progress={progress} />;
 
   const { world } = base;
-  const join = (ids: readonly number[]) => ids.map((i) => world.words[i]!).join(lang === "ja" ? "" : " ");
   const options = Object.fromEntries(things.map((t, i) => [String(i), { en: t, ja: t }]));
   const right0 = chanceRight(ref, world, thing);
   const sample = () => {
@@ -79,7 +78,7 @@ export function GrpoStage() {
           {group.map((a, i) => (
             <div key={i} className={a.reward ? "pr-member good" : "pr-member bad"}>
               <span className="pr-mark">{a.reward ? "✓ 1" : "✗ 0"}</span>
-              <span className="pr-text">{join(a.ids)}</span>
+              <span className="pr-text">{joinWords(lang, a.ids.map((i) => world.words[i]!))}</span>
               <span className="pr-adv">
                 <span className="pr-adv-track">
                   <span className={a.advantage >= 0 ? "pr-adv-bar up" : "pr-adv-bar down"} style={{ width: `${Math.min(50, Math.abs(a.advantage) * 20)}%`, left: a.advantage >= 0 ? "50%" : `${50 - Math.min(50, Math.abs(a.advantage) * 20)}%` }} />

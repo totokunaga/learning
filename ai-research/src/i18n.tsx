@@ -40,6 +40,9 @@ export function useT() {
   return <V,>(b: Bi<V>): V => b[lang];
 }
 
+/** Writes words as text: with spaces between them in English, and run together in Japanese. */
+export const joinWords = (lang: Lang, words: readonly string[]) => words.join(lang === "ja" ? "" : " ");
+
 /** Inline bilingual JSX: `<T en={<>An <b>AND</b> gate</>} ja={<><b>AND</b> ゲート</>} />`. */
 export function T(props: Bi<ReactNode>) {
   return <>{props[useLang()]}</>;

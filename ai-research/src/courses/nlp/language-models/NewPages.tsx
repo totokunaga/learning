@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang } from "../../../i18n";
-import { Plot, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Plot, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
 import { BOOK, pieces } from "../shared/corpus";
 import { chance, countNGrams, perplexityOf } from "./ngram";
 
@@ -68,7 +68,7 @@ export function NewPages() {
             <span className="lm-meter" aria-hidden>
               <span style={{ width: `${Math.max(w.p > 0 ? 4 : 0, Math.sqrt(w.p) * 100)}%` }} />
             </span>
-            <small>{w.p === 0 ? "0" : w.p < 0.001 ? "<0.1%" : `${(w.p * 100).toFixed(w.p < 0.1 ? 1 : 0)}%`}</small>
+            <small>{w.p === 0 ? "0" : w.p < 0.001 ? "<0.1%" : percent(w.p, w.p < 0.1 ? 1 : 0)}</small>
           </span>
         ))}
       </div>

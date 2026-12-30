@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Canvas, Choice, Readout, Stats, Training, percent, toneColor, useTraining, type Tone } from "../../../components/viz";
+import { Canvas, Choice, Readout, Stats, Training, percent, toneAt, toneColor, useTraining } from "../../../components/viz";
 import { T, useT, type Bi } from "../../../i18n";
 import { range } from "../../../lib/math";
 import type { Net } from "../../dl/shared/net";
@@ -29,7 +29,7 @@ function Key() {
       {CLASSES.map((name, k) => (
         <span key={name}>
           <svg width={14} height={14} viewBox="0 0 14 14" aria-hidden>
-            <g style={{ fill: toneColor((k + 1) as Tone) }}>
+            <g style={{ fill: toneColor(toneAt(k)) }}>
               <path d={shape(k, 7, 7)} />
             </g>
           </svg>
@@ -65,7 +65,7 @@ function Panel({ net, set, left, top, side, title }: { net: Net; set: readonly P
       </text>
       <g shapeRendering="crispEdges">
         {range(K).map((k) => (
-          <g key={k} style={{ fill: toneColor((k + 1) as Tone) }}>
+          <g key={k} style={{ fill: toneColor(toneAt(k)) }}>
             {runs
               .filter((u) => u.k === k)
               .map((u) => (
@@ -82,7 +82,7 @@ function Panel({ net, set, left, top, side, title }: { net: Net; set: readonly P
         ))}
       </g>
       {range(K).map((k) => (
-        <g key={k} style={{ fill: toneColor((k + 1) as Tone) }} className="kd-dot">
+        <g key={k} style={{ fill: toneColor(toneAt(k)) }} className="kd-dot">
           {set
             .filter((p) => p.y === k)
             .map((p, i) => (

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { matmul, type Mat } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
-import { Choice, Readout, Stats, toneColor, type Tone } from "../../../components/viz";
+import { Choice, Readout, Stats, toneAt, toneColor } from "../../../components/viz";
 import { W, X, split, type Split } from "./tensorSplit";
 
 const SPLITS: Readonly<Record<Split, Bi>> = {
@@ -11,8 +11,7 @@ const SPLITS: Readonly<Record<Split, Bi>> = {
 };
 type Count = "1" | "2" | "4";
 const COUNTS: Readonly<Record<Count, Bi>> = { "1": { en: "1", ja: "1" }, "2": { en: "2", ja: "2" }, "4": { en: "4", ja: "4" } };
-const tone = (gpu: number) => (gpu + 1) as Tone;
-const tint = (gpu: number | null) => (gpu === null ? "var(--panel-2)" : `color-mix(in srgb, ${toneColor(tone(gpu))} 34%, var(--panel-2))`);
+const tint = (gpu: number | null) => (gpu === null ? "var(--panel-2)" : `color-mix(in srgb, ${toneColor(toneAt(gpu))} 34%, var(--panel-2))`);
 
 /** A matrix as a grid of cells. `owner(r, c)` gives the GPU whose color a cell takes, or null for no color. */
 function Grid({ m, owner, name }: { m: Mat; owner: (r: number, c: number) => number | null; name: string }) {
@@ -61,7 +60,7 @@ export function TensorSplitStage() {
       <motion.div key={`${how}-${gpus}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }} className="para-gpus">
         {pieces.map((p) => (
           <div key={p.gpu} className="para-gpu">
-            <span className="para-gpuname" style={{ borderColor: toneColor(tone(p.gpu)) }}>
+            <span className="para-gpuname" style={{ borderColor: toneColor(toneAt(p.gpu)) }}>
               GPU {p.gpu + 1}
             </span>
             <div className="para-eq">

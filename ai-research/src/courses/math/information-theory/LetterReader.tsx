@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, useLang, type Bi } from "../../../i18n";
-import { Bars, Canvas, Choice, Legend, PlayerControls, Readout, Stats, plain, toneColor, twoDecimals, usePlayer } from "../../../components/viz";
+import { Bars, Canvas, Choice, Legend, PlayerControls, Readout, Stats, percent, plain, toneColor, twoDecimals, usePlayer } from "../../../components/viz";
 import { guesses, perplexity, read, train, type Reach } from "./letters";
 import { SAMPLES, STORY, type SampleId } from "./story";
 import "./Lesson.css";
@@ -80,7 +80,7 @@ export function LetterReader() {
             ? t({ en: "What the model expected here, with no letters to look at", ja: "手がかりになる文字がないときの、モデルの予測" })
             : t({ en: `What the model expected after "${[...now.seen].map(show).join("")}"`, ja: `「${[...now.seen].map(show).join("")}」の次に来るとモデルが予測した文字` })}
         </div>
-        <Bars bars={bars} max={1} format={(v) => (v < 0.001 ? "< 0.1%" : `${(v * 100).toFixed(1)}%`)} />
+        <Bars bars={bars} max={1} format={(v) => (v < 0.001 ? "< 0.1%" : percent(v, 1))} />
         <Legend
           items={[
             { tone: 2, name: { en: "The letter that really came", ja: "実際に来た文字" } },
@@ -98,8 +98,8 @@ export function LetterReader() {
       <Readout>
         {!last ? (
           <T
-            en={`The model gave "${show(now.letter)}" a probability of ${(now.p * 100).toFixed(1)}%, so its surprise is ${one(now.bits)} bits. ${now.bits < 1 ? "It expected this letter." : now.bits > 4 ? "It did not expect this at all." : "It was not sure."}`}
-            ja={`モデルは「${show(now.letter)}」に${(now.p * 100).toFixed(1)}%の確率を割り当てていたので、驚きは${one(now.bits)}ビットです。${now.bits < 1 ? "予想どおりの文字でした。" : now.bits > 4 ? "まったく予想していなかった文字です。" : "確信はありませんでした。"}`}
+            en={`The model gave "${show(now.letter)}" a probability of ${percent(now.p, 1)}, so its surprise is ${one(now.bits)} bits. ${now.bits < 1 ? "It expected this letter." : now.bits > 4 ? "It did not expect this at all." : "It was not sure."}`}
+            ja={`モデルは「${show(now.letter)}」に${percent(now.p, 1)}の確率を割り当てていたので、驚きは${one(now.bits)}ビットです。${now.bits < 1 ? "予想どおりの文字でした。" : now.bits > 4 ? "まったく予想していなかった文字です。" : "確信はありませんでした。"}`}
           />
         ) : perplexity(now.average) > model.alphabet.length ? (
           <T

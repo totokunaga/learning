@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { range } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
 import { TYPICAL } from "./gpt2";
 import { errors, quantize, type Scheme } from "./quantize";
 
@@ -109,7 +109,7 @@ export function BitsStage() {
         items={[
           { name: { en: "Scale s", ja: "スケール s" }, value: s.toFixed(4) },
           { name: { en: "Zero point z", ja: "ゼロ点 z" }, value: z },
-          { name: { en: "Average error, as a share of the average size", ja: "平均の誤差（重みの平均の大きさに対する割合）" }, value: `${((err.meanAbs / meanSize) * 100).toFixed(1)}%` },
+          { name: { en: "Average error, as a share of the average size", ja: "平均の誤差（重みの平均の大きさに対する割合）" }, value: percent(err.meanAbs / meanSize, 1) },
           { name: { en: "Weights that became 0", ja: "0になった重み" }, value: err.zeroed },
         ]}
       />

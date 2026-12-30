@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT } from "../../../i18n";
-import { Bars, Readout, Slider, percent, type Tone } from "../../../components/viz";
+import { Bars, Readout, Slider, percent, toneAt } from "../../../components/viz";
 import { range } from "../../../lib/math";
 import { has } from "../embeddings/vectors";
 import { Sentence } from "../shared/Sentence";
@@ -13,7 +13,6 @@ const SAMPLES: readonly { id: string; ja: string }[] = [
   { id: "he came back because his father was here", ja: "父親がここにいたので、彼は戻ってきた" },
 ];
 const LIST = new Intl.ListFormat("en");
-const toneOf = (e: number) => ((e % 5) + 1) as Tone;
 /** The tones repeat after five, so every expert also has a letter. */
 const letter = (e: number) => String.fromCharCode(65 + e);
 
@@ -62,9 +61,9 @@ export function RouteStage() {
         {range(EXPERTS).map((e) => {
           const share = now?.picked.find((p) => p.expert === e)?.share;
           return (
-            <div key={e} className={share === undefined ? "mo-expert" : "mo-expert on"} style={{ borderColor: share === undefined ? undefined : `var(--s${toneOf(e)})` }}>
+            <div key={e} className={share === undefined ? "mo-expert" : "mo-expert on"} style={{ borderColor: share === undefined ? undefined : `var(--s${toneAt(e)})` }}>
               <p>
-                <b style={{ background: `var(--s${toneOf(e)})` }}>{letter(e)}</b>
+                <b style={{ background: `var(--s${toneAt(e)})` }}>{letter(e)}</b>
                 <span>{share === undefined ? "" : `× ${share.toFixed(2)}`}</span>
               </p>
               <small>{names[e]!.join(", ")}…</small>
@@ -80,13 +79,13 @@ export function RouteStage() {
           <p className="nl-cap">
             <T en={`What the router says about "${words[picked] ?? ""}"`} ja={`「${words[picked] ?? ""}」についてのルーターの確率`} />
           </p>
-          <Bars bars={range(EXPERTS).map((e) => ({ id: String(e), name: letter(e), value: now?.chances[e] ?? 0, tone: toneOf(e), off: !now?.picked.some((p) => p.expert === e) }))} max={1} format={percent} />
+          <Bars bars={range(EXPERTS).map((e) => ({ id: String(e), name: letter(e), value: now?.chances[e] ?? 0, tone: toneAt(e), off: !now?.picked.some((p) => p.expert === e) }))} max={1} format={percent} />
         </div>
         <div>
           <p className="nl-cap">
             <T en="Load, if all 2,078 words of the table came in" ja="表にある2,078語をすべて送った場合の負荷" />
           </p>
-          <Bars bars={load.map((v, e) => ({ id: String(e), name: letter(e), value: v, tone: toneOf(e) }))} max={Math.max(0.3, most)} format={(v) => `${(v * 100).toFixed(1)}%`} />
+          <Bars bars={load.map((v, e) => ({ id: String(e), name: letter(e), value: v, tone: toneAt(e) }))} max={Math.max(0.3, most)} format={(v) => percent(v, 1)} />
         </div>
       </div>
       <Readout>

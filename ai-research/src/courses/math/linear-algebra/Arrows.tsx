@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { clamp, dot, norm } from "../../../lib/math";
 import { T } from "../../../i18n";
-import { Handle, Plot, Readout, Stats, plain, toneColor, type Frame } from "../../../components/viz";
+import { Handle, Plot, Readout, Stats, plain, toneColor, twoDecimals, type Frame } from "../../../components/viz";
 import { agreement, angle, type V2 } from "./plane";
 
 const LIMIT = 4;
@@ -53,7 +53,7 @@ export function Arrows() {
         items={[
           { name: { en: "Dot product", ja: "内積" }, value: `${plain(a[0])} × ${plain(b[0])} + ${plain(a[1])} × ${plain(b[1])} = ${plain(d)}` },
           { name: { en: "Angle", ja: "角度" }, value: deg === null ? "–" : `${deg.toFixed(0)}°` },
-          { name: { en: "Cosine similarity", ja: "コサイン類似度" }, value: cosine === null ? "–" : plain(Number(cosine.toFixed(2))) },
+          { name: { en: "Cosine similarity", ja: "コサイン類似度" }, value: cosine === null ? "–" : twoDecimals(cosine) },
         ]}
       />
       <Readout>

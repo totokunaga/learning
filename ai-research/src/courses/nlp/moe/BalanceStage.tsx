@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, type Bi } from "../../../i18n";
-import { Bars, Canvas, Choice, PlayerControls, Readout, Stats, percent, toneColor, usePlayer, type Tone } from "../../../components/viz";
+import { Bars, Canvas, Choice, PlayerControls, Readout, Stats, percent, toneAt, toneColor, usePlayer } from "../../../components/viz";
 import { mean, range } from "../../../lib/math";
 import { spread } from "../shared/spread";
 import { chosen, EXPERTS, makeItems, trainMixture } from "./balance";
@@ -12,7 +12,6 @@ const SEED = 3;
 const REACH = 2.9;
 const CELLS = 24;
 const letter = (e: number) => String.fromCharCode(65 + e);
-const toneOf = (e: number) => ((e % 5) + 1) as Tone;
 /** An expert that gets less than this share is as good as unused. */
 const IDLE = 0.02;
 
@@ -66,7 +65,7 @@ export function BalanceStage() {
                 <g shapeRendering="crispEdges">
                   {range(CELLS * CELLS).map((i) => {
                     const [c, r] = [i % CELLS, Math.floor(i / CELLS)];
-                    return <rect key={i} x={c * cell} y={r * cell} width={cell} height={cell} style={{ fill: toneColor(toneOf(owner(c, r))), opacity: 0.2 }} />;
+                    return <rect key={i} x={c * cell} y={r * cell} width={cell} height={cell} style={{ fill: toneColor(toneAt(owner(c, r))), opacity: 0.2 }} />;
                   })}
                 </g>
                 {/* The tones repeat after five, so a line shows where one region ends. */}
@@ -74,7 +73,7 @@ export function BalanceStage() {
                   <path d={border} fill="none" />
                 </g>
                 {items.map((it, i) => (
-                  <g key={i} className="mo-token" style={{ fill: toneColor(toneOf(owned[i]!)) }}>
+                  <g key={i} className="mo-token" style={{ fill: toneColor(toneAt(owned[i]!)) }}>
                     <circle cx={px(it.x[0])} cy={py(it.x[1])} r={4} />
                   </g>
                 ))}
@@ -91,7 +90,7 @@ export function BalanceStage() {
           <p className="nl-cap">
             <T en="Share of the tokens each expert gets" ja="それぞれのエキスパートに届くトークンの割合" />
           </p>
-          <Bars bars={now.load.map((v, e) => ({ id: String(e), name: letter(e), value: v, tone: toneOf(e), off: v < IDLE }))} max={0.5} format={percent} />
+          <Bars bars={now.load.map((v, e) => ({ id: String(e), name: letter(e), value: v, tone: toneAt(e), off: v < IDLE }))} max={0.5} format={percent} />
           <div className="mo-gap">
             <Stats
               items={[

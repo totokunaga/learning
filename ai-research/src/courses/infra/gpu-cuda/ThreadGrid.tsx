@@ -2,13 +2,12 @@ import { useState, type KeyboardEvent } from "react";
 import { motion } from "motion/react";
 import { clamp } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, toneColor, type Tone } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, toneAt, toneColor } from "../../../components/viz";
 import { DEMO_WARP, launch, owner, type Slot } from "./grid";
 
 type Size = "4" | "8" | "16";
 const SIZES: Readonly<Record<Size, Bi>> = { "4": { en: "4", ja: "4" }, "8": { en: "8", ja: "8" }, "16": { en: "16", ja: "16" } };
-const tone = (block: number) => ((block % 5) + 1) as Tone;
-const tint = (block: number) => `color-mix(in srgb, ${toneColor(tone(block))} 32%, var(--panel-2))`;
+const tint = (block: number) => `color-mix(in srgb, ${toneColor(toneAt(block))} 32%, var(--panel-2))`;
 const move = { type: "spring", stiffness: 160, damping: 22 } as const;
 
 type Layout = {
@@ -89,7 +88,7 @@ export function ThreadGrid() {
                 const slot = run.slots[i]!;
                 return (
                   <g key={i} role="button" tabIndex={0} aria-label={t({ en: `Element ${i}`, ja: `要素${i}` })} className="gk-hit" onClick={() => choose(slot)} onKeyDown={key(slot)}>
-                    <rect x={p.x} y={p.y} width={L.cell} height={L.cell} rx={5} style={{ fill: tint(b), stroke: on ? "var(--text)" : toneColor(tone(b)) }} strokeWidth={on ? 2.5 : 1} />
+                    <rect x={p.x} y={p.y} width={L.cell} height={L.cell} rx={5} style={{ fill: tint(b), stroke: on ? "var(--text)" : toneColor(toneAt(b)) }} strokeWidth={on ? 2.5 : 1} />
                     <text x={p.x + L.cell / 2} y={p.y + L.cell / 2 + 4} textAnchor="middle" className="gk-num">
                       {i}
                     </text>
@@ -103,7 +102,7 @@ export function ThreadGrid() {
                 const r = L.block(b);
                 return (
                   <g key={b}>
-                    <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={8} style={{ fill: "var(--panel)", stroke: toneColor(tone(b)) }} strokeWidth={1.5} />
+                    <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={8} style={{ fill: "var(--panel)", stroke: toneColor(toneAt(b)) }} strokeWidth={1.5} />
                     <text x={r.x + 7} y={r.y + 15} className="gk-label">
                       {t({ en: `block ${b}`, ja: `ブロック${b}` })}
                     </text>
@@ -122,7 +121,7 @@ export function ThreadGrid() {
                       height={tw}
                       rx={4}
                       className={s.active ? undefined : "gk-idle"}
-                      style={{ fill: s.active ? tint(s.block) : "var(--panel-2)", stroke: on ? "var(--text)" : s.active ? toneColor(tone(s.block)) : "var(--muted)" }}
+                      style={{ fill: s.active ? tint(s.block) : "var(--panel-2)", stroke: on ? "var(--text)" : s.active ? toneColor(toneAt(s.block)) : "var(--muted)" }}
                       strokeWidth={on ? 2.5 : 1}
                     />
                     <text x={p.x + tw / 2} y={p.y + tw / 2 + 4} textAnchor="middle" className="gk-tnum">

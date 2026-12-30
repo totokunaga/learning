@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { T, useLang, useT } from "../../../i18n";
-import { Bars, Readout, Training, useTraining } from "../../../components/viz";
+import { Bars, Readout, Training, percent, useTraining } from "../../../components/viz";
 import { Sentence } from "../shared/Sentence";
 import { ANIMALS, answer, ASK, sentence, startReader, STEPS } from "./who";
 
 const start = (lang: "en" | "ja") => sentence(lang, ANIMALS[lang][0]!, ANIMALS[lang][1]!);
-const percent = (v: number) => `${(v * 100).toFixed(1)}%`;
 
 export function ShuffleStage() {
   const lang = useLang();
@@ -67,13 +66,13 @@ export function ShuffleStage() {
           <p className="nl-cap">
             <T en="attention without positions" ja="位置を知らないアテンション" />
           </p>
-          <Bars bars={bars(none, 2)} max={1} format={percent} />
+          <Bars bars={bars(none, 2)} max={1} format={(v) => percent(v, 1)} />
         </div>
         <div className="po-panel">
           <p className="nl-cap">
             <T en="the same model with positions" ja="位置を加えた、同じ形のモデル" />
           </p>
-          <Bars bars={bars(with_, 1)} max={1} format={percent} />
+          <Bars bars={bars(with_, 1)} max={1} format={(v) => percent(v, 1)} />
         </div>
       </div>
       <Readout>

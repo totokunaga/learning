@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Choice, Readout, Slider, Stats, finePercent } from "../../../components/viz";
-import { T, useLang, useT, type Bi } from "../../../i18n";
+import { T, joinWords, useLang, useT, type Bi } from "../../../i18n";
 import { rng } from "../../../lib/math";
 import "../shared/pretrain.css";
 import { followed, logits, modelFor } from "./lm";
@@ -38,12 +38,12 @@ export function ShapeSample() {
   const best = shaped.final[argmax(shaped.final)]!;
   const max = Math.max(shaped.scaled[top[0]!]!, restScaled);
   const text = seed ? writeSampled(m, start, s, rng(seed), { length: LENGTH, penalty: 1, stop: true }) : [];
-  const context = start.join(lang === "en" ? " " : "");
+  const context = joinWords(lang, start);
   const set = (k: keyof Settings) => (v: number) => setS((old) => ({ ...old, [k]: Math.round(v * 100) / 100 }));
   const off = t({ en: "off", ja: "オフ" });
   const options = Object.fromEntries(
     (Object.keys(SHAPE_STARTS[lang]) as Pick[]).map((k) => {
-      const label = `${SHAPE_STARTS[lang][k].join(lang === "en" ? " " : "")} …`;
+      const label = `${joinWords(lang, SHAPE_STARTS[lang][k])} …`;
       return [k, { en: label, ja: label }];
     }),
   ) as Record<Pick, Bi>;

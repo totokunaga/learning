@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Bars, Choice, Readout, Stats, Training, finePercent } from "../../../components/viz";
-import { T, useLang, type Bi } from "../../../i18n";
+import { T, joinWords, useLang, type Bi } from "../../../i18n";
 import { rng } from "../../../lib/math";
 import { sampleAnswer } from "../shared/tinyChat";
 import { usePolicy } from "../shared/useBase";
@@ -30,7 +30,6 @@ export function PushStage() {
   if (!base || !ref || !policy.current || !things.length) return <Training progress={progress} />;
 
   const { world } = base;
-  const join = (ws: readonly string[]) => ws.join(lang === "ja" ? "" : " ");
   const draw = () => {
     const s = sampleAnswer(policy.current!, world, prompt, rng(500 + draws));
     setDraws(draws + 1);
@@ -63,7 +62,7 @@ export function PushStage() {
       </div>
       <div className="rl-sample">
         <span className="rl-q">
-          <code>{"<|user|>"}</code> {join(world.say.question(things[Number(thingIndex)]!))} <code>{"<|assistant|>"}</code>
+          <code>{"<|user|>"}</code> {joinWords(lang, world.say.question(things[Number(thingIndex)]!))} <code>{"<|assistant|>"}</code>
         </span>
         {view ? (
           <span className="rl-words">
@@ -119,8 +118,8 @@ export function PushStage() {
           />
         ) : pushes === 0 || last === null ? (
           <T
-            en={`The policy drew "${join(view.words)}", with a chance of ${finePercent(view.whole)} for the whole answer, the product of the words' chances. Choose a reward and push one update.`}
-            ja={`方策は「${join(view.words)}」を選びました。答え全体の確率は${finePercent(view.whole)}で、これは各単語の確率の積です。報酬を選んで、1回更新しましょう。`}
+            en={`The policy drew "${joinWords(lang, view.words)}", with a chance of ${finePercent(view.whole)} for the whole answer, the product of the words' chances. Choose a reward and push one update.`}
+            ja={`方策は「${joinWords(lang, view.words)}」を選びました。答え全体の確率は${finePercent(view.whole)}で、これは各単語の確率の積です。報酬を選んで、1回更新しましょう。`}
           />
         ) : b > 0 && Math.abs(last) < 0.2 ? (
           <T
@@ -129,13 +128,13 @@ export function PushStage() {
           />
         ) : last > 0 ? (
           <T
-            en={`Each update raised the log-probability of every word in the answer, so "${join(view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}. The other colors lost what it gained, and the policy is now ${view.drift.toFixed(2)} nats of KL away from the reference.`}
-            ja={`更新のたびに、答えのすべての単語の対数確率が上がり、「${join(view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になりました。ほかの色は、その分だけ確率を失っています。方策は今、参照モデルからKLで${view.drift.toFixed(2)}ナット離れています。`}
+            en={`Each update raised the log-probability of every word in the answer, so "${joinWords(lang, view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}. The other colors lost what it gained, and the policy is now ${view.drift.toFixed(2)} nats of KL away from the reference.`}
+            ja={`更新のたびに、答えのすべての単語の対数確率が上がり、「${joinWords(lang, view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になりました。ほかの色は、その分だけ確率を失っています。方策は今、参照モデルからKLで${view.drift.toFixed(2)}ナット離れています。`}
           />
         ) : (
           <T
-            en={`A negative multiplier pushes the other way. "${join(view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}, and the other colors took its share. Sample again to see what the policy says now.`}
-            ja={`掛ける数がマイナスだと、逆向きに押されます。「${join(view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になり、ほかの色がその分を受け取りました。もう一度サンプリングして、方策が今どう答えるかを見てみましょう。`}
+            en={`A negative multiplier pushes the other way. "${joinWords(lang, view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}, and the other colors took its share. Sample again to see what the policy says now.`}
+            ja={`掛ける数がマイナスだと、逆向きに押されます。「${joinWords(lang, view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になり、ほかの色がその分を受け取りました。もう一度サンプリングして、方策が今どう答えるかを見てみましょう。`}
           />
         )}
       </Readout>

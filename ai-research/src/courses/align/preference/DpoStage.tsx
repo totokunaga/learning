@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Choice, Plot, Readout, Stats, Tex, Training, percent } from "../../../components/viz";
-import { T, useLang, type Bi } from "../../../i18n";
+import { T, joinWords, useLang, type Bi } from "../../../i18n";
 import { nextProbs } from "../shared/tinyChat";
 import { usePolicy } from "../shared/useBase";
 import { END } from "../shared/world";
@@ -33,7 +33,6 @@ export function DpoStage() {
   if (!base || !ref || !pair || !state || !policy.current) return <Training progress={progress} />;
 
   const { world } = base;
-  const join = (ids: readonly number[]) => ids.map((i) => world.words[i]!).join(lang === "ja" ? "" : " ");
   const options = Object.fromEntries(things.map((t, i) => [String(i), { en: t, ja: t }]));
   const [right0, right] = [chanceRight(ref, world, pair.thing), chanceRight(policy.current, world, pair.thing)];
   const step = () => {
@@ -63,7 +62,7 @@ export function DpoStage() {
         ).map(([kind, ids, d, r]) => (
           <div key={kind} className={`pr-side ${kind}`}>
             <span className="pr-tag">{kind === "chosen" ? <T en="chosen ✓" ja="選ばれた ✓" /> : <T en="rejected ✗" ja="選ばれなかった ✗" />}</span>
-            <span className="pr-text">{join(ids)}</span>
+            <span className="pr-text">{joinWords(lang, ids.map((i) => world.words[i]!))}</span>
             <span className="pr-num">
               <Tex tex="\log \pi - \log \pi_{\text{ref}} =" /> <b>{d.toFixed(2)}</b>
             </span>

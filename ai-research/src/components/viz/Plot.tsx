@@ -6,6 +6,8 @@ import { plain, powerOfTen, scale, ticks, type Domain, type ScaleKind } from "./
 /** Series colors in fixed order. Give an entity one tone and keep it, whatever else is shown. */
 export type Tone = 1 | 2 | 3 | 4 | 5;
 export const toneColor = (tone: Tone) => `var(--s${tone})`;
+/** The tone of item `i`, counting from 0. After five items the tones repeat. */
+export const toneAt = (i: number) => ((i % 5) + 1) as Tone;
 
 export type Point = readonly [number, number];
 
