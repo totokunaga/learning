@@ -108,7 +108,7 @@ export default function App() {
             <span className="brand-chip" aria-hidden>
               ⚙
             </span>
-            <T en="AI Software Factories" ja="AIソフトウェアファクトリー" />
+            <T en="AI Software Factories" ja={"AIソフトウェア\u200bファクトリー"} />
           </div>
           {courses.map((c) => {
             const isOpen = courses.length === 1 || open.has(c.id);

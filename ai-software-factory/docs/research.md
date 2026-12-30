@@ -46,3 +46,19 @@ The course's working definition: a repeatable line that turns a written goal int
 ## Reasons not to build one
 
 - Peter Piekarczyk, "Personal software factories are a waste of time", 2026-10-18, https://www.peterp.me/articles/personal-software-factories-are-a-waste-of-time/ (summary). Use existing tools for side projects. Work is the exception.
+
+## Added while writing the lessons
+
+The lesson authors read these in the raw page text or ran them, unless marked otherwise.
+
+- **S1.** The loop runs until the holdout scenarios pass and stay passing (principles page). McCarthy is co-founder and CTO. The page gives no defect or incident numbers and no comparison.
+- **S2.** "the code is unmistakably yours" (level 0), "You're still moving at the rate you type." (level 1), "It's dark, because it's a place where humans are neither needed nor welcome." (level 5). Says almost everyone stops at level 3, and that he knows a handful of level 5 teams with fewer than five people each. The page names only the two ends of the scale. The short level names and room jobs in lesson 1 are the course's own.
+- **S3.** Larson's agent asks people for review. The definition does not mention review.
+- **S5.** Stripe aims for a machine to be ready in 10 seconds.
+- **S8.** The author says his view may be biased and that he cannot prove the general claim. He gives no comparison.
+- **E2.** METR assigned tasks to AI or no AI at random.
+- **E6.** 3 of 535 merged agent pull requests were reverted, and 33 of 4,251 others. Toub opened nine pull requests in a few hours, which made 5 to 9 hours of review work.
+- **This course's own run**, 2026-12-30. Claude Code 2.1.358 with Claude Opus 5.6, 11 seconds, 13,846 tokens, $0.0382 by Claude Code's estimate. Output in `example/real-run.txt`. A second call for $0.0107 asked the agent to read the holdout by absolute path, and `--restricted` refused.
+- **Node.** `--permission` is a "seat belt" and "does not protect against malicious code", https://nodejs.org/api/permissions.html. It blocks the network from Node 25, https://nodejs.org/api/cli.html.
+- **Claude Code flags** `--restricted` and `--tools`, https://code.claude.com/docs/en/cli-reference, checked against `claude --help`.
+- **Ariane 501.** Reused Ariane 4 guidance software, never tested on the new flight path. Wikipedia "Ariane flight V88" (summary). The inquiry report was not read.

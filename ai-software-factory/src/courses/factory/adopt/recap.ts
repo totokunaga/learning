@@ -4,7 +4,7 @@ import type { Bi } from "../../../i18n";
 export const RECAP: readonly { id: string; title: Bi; point: Bi }[] = [
   {
     id: "what",
-    title: { en: "What is an AI software factory?", ja: "AIソフトウェアファクトリーとは" },
+    title: { en: "What is an AI software factory?", ja: "AIソフトウェア\u200bファクトリーとは" },
     point: { en: "It is a repeatable line that turns a written goal into running software.", ja: "書かれたゴールを動くソフトウェアに変える、くり返し使えるラインです。" },
   },
   {

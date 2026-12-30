@@ -14,7 +14,8 @@
     "lint:i18n": "bun scripts/i18n-lint.ts",
     "lint:prose": "bun scripts/prose-lint.ts",
     "shots": "bun scripts/shots.ts",
-    "check": "bun scripts/check.ts"
+    "check": "bun scripts/check.ts",
+    "shots:click": "bun scripts/click-shots.ts"
   },
   "dependencies": {
     "budoux": "^0.11.0",

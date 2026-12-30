@@ -22,7 +22,7 @@ import { interview as adoptInterview } from "./adopt/interview";
 export const lessons: readonly Lesson[] = [
   {
     id: "what",
-    title: { en: "What is an AI software factory?", ja: "AIソフトウェアファクトリーとは" },
+    title: { en: "What is an AI software factory?", ja: "AIソフトウェア\u200bファクトリーとは" },
     tagline: { en: "Agents build, checks judge, and people decide what to make", ja: "エージェントが作り、チェックが判定し、人は何を作るかを決める" },
     icon: "⚙️",
     Body: WhatLesson,

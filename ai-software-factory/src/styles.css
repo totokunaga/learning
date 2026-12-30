@@ -176,7 +176,7 @@ article h2 { margin-top: 2em; }
 .seg-label { position: relative; }
 :lang(ja) article p { line-height: 1.85; }
 :lang(ja) .lesson-kicker { letter-spacing: .04em; }
-:lang(ja) :is(h1, h2, h3, .rail-title, .stage-title, .lesson-tagline, .photos-title, figcaption, .callout) { word-break: auto-phrase; }
+:lang(ja) :is(h1, h2, h3, .brand, .rail-title, .stage-title, .lesson-tagline, .photos-title, figcaption, .callout, .key-term dt) { word-break: auto-phrase; }
 
 
 .key-terms, .metrics { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 16px 18px; margin: 22px 0; }
