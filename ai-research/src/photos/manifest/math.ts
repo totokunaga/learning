@@ -43,7 +43,7 @@ export const photos = [
     alt: { en: "A small telegraph key with a round knob next to a larger metal sounder on a wooden base", ja: "丸いつまみのついた小さな電鍵と、木の台にのった金属製の大きな音響器" },
     caption: {
       en: "A telegraph key, left, and the sounder that clicks out the message. Morse code gives E, a very common letter in English, the shortest code, a single dot. Q gets four marks.",
-      ja: "左が電信を打つための電鍵、右がメッセージを音で知らせる音響器です。モールス符号では、英語でとてもよく使う文字Eに、いちばん短い符号「点1つ」を割り当てています。一方、Qには4つの符号を使います。",
+      ja: "左が電信を打つための電鍵、右がメッセージを音で知らせる音響器です。モールス符号では、英語でとてもよく使う文字Eに、いちばん短い符号「点1つ」を割り当てています。一方、Qには、点と線を合わせて4つ使います。",
     },
   },
   {

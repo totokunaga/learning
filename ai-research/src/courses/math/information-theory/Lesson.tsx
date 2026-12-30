@@ -51,7 +51,7 @@ export default function InformationTheoryLesson() {
             <>
               ビットは、質問の回数とも関係しています。友だちが明日の天気を知っていて、「はい」か「いいえ」でしか答えてくれないとしましょう。よい質問とは、可能性をちょうど半分に分ける質問で、その答えからは1ビットの情報が得られます。すべての結果について驚きを平均した値を、
               <Term id="entropy">エントロピー</Term>
-              と呼びます。これは質問回数の下限を表します。どれほど上手に聞いても、平均するとエントロピー以上の回数の質問が必要なのです。
+              と呼びます。エントロピーは、質問回数の下限を表します。どれほど上手に聞いても、平均するとエントロピー以上の回数の質問が必要なのです。
             </>
           }
         />
@@ -100,7 +100,7 @@ export default function InformationTheoryLesson() {
               <Term id="probabilityDistribution">確率分布</Term>
               を使います。実際に起こる確率のpと、予測した確率のqです。このとき感じる驚きの平均を、
               <Term id="crossEntropy">交差エントロピー</Term>
-              と呼びます。これが、pのエントロピーより小さくなることはありません。そして、エントロピーを上回った分が、本当はpなのにqと予測したことの代償で、
+              と呼びます。交差エントロピーが、pのエントロピーより小さくなることはありません。そして、エントロピーを上回った分が、本当はpなのにqと予測したことの代償で、
               <Term id="klDivergence">KLダイバージェンス</Term>
               と呼ばれます。
             </>
@@ -111,7 +111,7 @@ export default function InformationTheoryLesson() {
         tex="H(p, q) = \sum_x p(x) \log_2 \frac{1}{q(x)} = H(p) + D_{\mathrm{KL}}(p \,\|\, q)"
         say={{
           en: "The cross-entropy is the average surprise when p decides what happens and q decides how surprised you are. It equals the entropy plus the KL divergence.",
-          ja: "交差エントロピーは、起こる結果はpで決まり、驚きの大きさはqで決まるときの、驚きの平均です。これは、エントロピーとKLダイバージェンスの和に等しくなります。",
+          ja: "交差エントロピーは、起こる結果はpで決まり、驚きの大きさはqで決まるときの、驚きの平均です。この値は、エントロピーとKLダイバージェンスの和に等しくなります。",
         }}
         parts={[
           { tex: "p", means: { en: "the true distribution", ja: "本当の確率分布" } },
@@ -171,11 +171,11 @@ export default function InformationTheoryLesson() {
           }
           ja={
             <>
-              学習によって、言語そのもののエントロピーを変えることはできません。そのため、交差エントロピーが下がったなら、KLダイバージェンスが下がり、モデルが実際の言語に近づいたことになります。また、これは
+              学習によって、言語そのもののエントロピーを変えることはできません。そのため、交差エントロピーが下がったなら、それはKLダイバージェンスが下がり、モデルが実際の言語に近づいたということです。また、この損失は
               <Term id="maximumLikelihood">最尤推定</Term>
               の符号を反転したものでもあります。もっとも起こりやすい文章とは、もっとも驚きの少ない文章だからです。損失は、
               <Term id="perplexity">パープレキシティ</Term>
-              という形で報告されることもよくあります。これは、2を平均のビット数で累乗した値です。
+              という形で報告されることもよくあります。パープレキシティは、2を平均のビット数で累乗した値です。
             </>
           }
         />

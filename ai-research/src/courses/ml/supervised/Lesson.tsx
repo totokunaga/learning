@@ -153,7 +153,7 @@ export default function SupervisedLesson() {
               <Term id="gradientDescent">勾配降下法</Term>
               で下げられます。手順は短く、予測する、損失を測る、勾配を求める、
               <Term id="learningRate">学習率</Term>
-              で決まる小さな1歩を動かす、の4つです。これを繰り返すことを学習と呼び、そのためのコードを学習ループと呼びます。このコースに出てくるモデルは、最大級のものも含めて、すべてこのループを発展させた方法で学習します。
+              で決まる小さなステップだけ進む、の4つです。これを繰り返すことを学習と呼び、そのためのコードを学習ループと呼びます。このコースに出てくるモデルは、最大級のものも含めて、すべてこのループを発展させた方法で学習します。
             </>
           }
         />
@@ -236,7 +236,7 @@ export default function SupervisedLesson() {
         title={{ en: "Tell two irises apart", ja: "2種類のアヤメを見分ける" }}
         hint={{
           en: "Press Train and watch the boundary settle. Then drag the yellow new flower across it. Where is the model unsure? Next, switch to the made-up island, where one kind surrounds the other. Can a straight boundary work? Change the features and train again.",
-          ja: "「学習する」を押して、境界が落ち着くまで見ましょう。次に、黄色い「新しい花」を、境界をまたぐように動かします。モデルの自信がなくなるのはどこでしょうか？続いて、片方がもう片方を囲んでいる「作りもの（島）」に切り替えます。まっすぐな境界で分けられるでしょうか？特徴量を変えて、もう一度学習させてみましょう。",
+          ja: "「学習する」を押して、境界が落ち着くまで見ましょう。次に、黄色い「新しい花」を、境界をまたぐように動かします。モデルの自信がなくなるのはどこでしょうか？続いて、片方がもう片方を囲んでいる「架空の島」に切り替えます。まっすぐな境界で分けられるでしょうか？特徴量を変えて、もう一度学習させてみましょう。",
         }}
       >
         <Flowers />

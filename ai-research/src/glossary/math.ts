@@ -149,7 +149,7 @@ export const terms = {
   learningRate: {
     home: "math/optimization",
     term: { en: "learning rate", ja: "学習率" },
-    def: { en: "The number that sets how big each step of gradient descent is.", ja: "勾配降下法の1歩の大きさを決める数です。" },
+    def: { en: "The number that sets how big each step of gradient descent is.", ja: "勾配降下法のステップ幅を決める数です。" },
   },
   convex: {
     home: "math/optimization",
@@ -164,7 +164,7 @@ export const terms = {
   stochasticGradientDescent: {
     home: "math/optimization",
     term: { en: "stochastic gradient descent (SGD)", ja: "確率的勾配降下法（SGD）" },
-    def: { en: "Gradient descent that estimates each step from a few random examples instead of all of them.", ja: "すべての例ではなく、ランダムに選んだ少数の例から、1歩ごとの勾配を推定する勾配降下法です。" },
+    def: { en: "Gradient descent that estimates each step from a few random examples instead of all of them.", ja: "すべての例ではなく、ランダムに選んだ少数の例から、1ステップごとの勾配を推定する勾配降下法です。" },
   },
   saddlePoint: {
     home: "math/optimization",
@@ -174,11 +174,11 @@ export const terms = {
   momentum: {
     home: "math/optimization",
     term: { en: "momentum", ja: "モメンタム" },
-    def: { en: "Adding a fading sum of past gradients to each step, so steps grow when the direction stays the same.", ja: "過去の勾配を少しずつ薄めながら足し合わせ、1歩に加える方法です。同じ向きが続くと、歩幅が大きくなります。" },
+    def: { en: "Adding a fading sum of past gradients to each step, so steps grow when the direction stays the same.", ja: "過去の勾配を少しずつ薄めながら足し合わせ、各ステップに加える方法です。同じ向きが続くと、ステップ幅が大きくなります。" },
   },
   adam: {
     home: "math/optimization",
     term: { en: "Adam", ja: "Adam" },
-    def: { en: "A training method that uses momentum and also gives every parameter its own step size, based on how large its recent gradients were.", ja: "モメンタムに加えて、最近の勾配の大きさをもとに、パラメータごとに歩幅を決める学習方法です。" },
+    def: { en: "A training method that uses momentum and also gives every parameter its own step size, based on how large its recent gradients were.", ja: "モメンタムに加えて、最近の勾配の大きさをもとに、パラメータごとにステップ幅を決める学習方法です。" },
   },
 } as const satisfies Terms;

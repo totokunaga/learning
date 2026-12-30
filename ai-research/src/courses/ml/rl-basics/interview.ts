@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "With a reward of at most 1 per step, the return can never exceed 1 / (1 - γ). For γ = 0.99 that is 100, so roughly the next 100 steps matter. This is why people read γ as how far ahead the agent looks.\n\nThe discount also changes what is best. With a small γ, an agent takes a small reward nearby over a large one far away. When an episode has a fixed, short length, as with one answer from a chat model, γ = 1 is common, because the sum is finite anyway.",
-      ja: "1ステップの報酬が最大でも1なら、収益は 1 / (1 − γ) を超えません。γ = 0.99 なら100なので、おおよそ100ステップ先までが重要になります。そのため、γは、エージェントがどれだけ先を見るかを表す数だといわれます。\n\n割引率は、何が最良かも変えます。γが小さいと、エージェントは、遠くの大きな報酬より近くの小さな報酬を選びます。一方、対話するモデルの1回の答えのように、エピソードの長さが限られていて短い場合は、合計がもともと有限なので、γ = 1 をよく使います。",
+      ja: "1ステップの報酬が最大でも1なら、収益は 1 / (1 − γ) を超えません。γ = 0.99 なら100なので、おおよそ100ステップ先までが重要になります。そのため、γは、エージェントがどれだけ先を見るかを表す数だといわれます。\n\n割引率は、何が最良かも変えます。γが小さいと、エージェントは、遠くの大きな報酬より近くの小さな報酬を選びます。一方、チャットモデルの1回の答えのように、エピソードの長さが限られていて短い場合は、合計がもともと有限なので、γ = 1 をよく使います。",
     },
   },
   {

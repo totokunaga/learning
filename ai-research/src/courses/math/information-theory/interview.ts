@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Cross-entropy equals the entropy of the text plus the KL divergence from the text's distribution to the model's. The first part is fixed, so training can only shrink the second.\n\nIt also needs no list of true probabilities. The token that came next is enough, so any text works as training data. And it punishes confident mistakes hard. When the model gives the real token a probability near 0, the loss grows without limit.",
-      ja: "交差エントロピーは、文章のエントロピーに、文章の分布とモデルの分布との間のKLダイバージェンスを足したものです。前者は固定されているので、学習で減らせるのは後者だけです。\n\nまた、本当の確率の一覧を用意する必要もありません。次に来たトークンさえわかればよいので、どんな文章でも学習データになります。さらに、自信を持った間違いには厳しい罰が与えられます。実際のトークンに0に近い確率しか割り当てていないと、損失は限りなく大きくなるからです。",
+      ja: "交差エントロピーは、文章のエントロピーに、文章の分布とモデルの分布との間のKLダイバージェンスを足したものです。前者は固定されているので、学習で減らせるのは後者だけです。\n\nまた、本当の確率の一覧を用意する必要もありません。次に来たトークンさえわかればよいので、どんな文章でも学習データになります。さらに、交差エントロピーは自信を持った間違いを厳しく罰します。実際のトークンに0に近い確率しか割り当てていないと、損失は限りなく大きくなるからです。",
     },
   },
   {

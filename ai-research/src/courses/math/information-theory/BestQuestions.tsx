@@ -162,7 +162,7 @@ export function BestQuestions() {
         {h > 1.98 ? (
           <T
             en="All four are equally likely, so nothing helps you guess. You need 2 questions every day, and the entropy is at its highest for four outcomes, 2 bits."
-            ja="4つの天気が同じ確率なので、予想の手がかりがありません。毎日2回の質問が必要です。エントロピーは2ビットで、結果が4つのときの最大値です。"
+            ja="4つの天気が同じ確率なので、予想の手がかりがありません。そのため、毎日2回の質問が必要です。エントロピーは、結果が4つのときの最大値である2ビットです。"
           />
         ) : average - h > 0.3 ? (
           <T

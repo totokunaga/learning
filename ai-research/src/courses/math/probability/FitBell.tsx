@@ -105,7 +105,7 @@ export function FitBell() {
         {gap < 0.02 ? (
           <T
             en={`This is the maximum. The mean is ${one(top.mean)}, exactly the average of the 8 delays. The data was made with mean ${SOURCE.mean}, so 8 points gave an estimate that is close but not exact.`}
-            ja={`ここが最大です。平均は${one(top.mean)}で、8個の遅れの平均とぴったり同じです。このデータは平均${SOURCE.mean}の分布から作ったので、8個からの推定は、近いけれども完全には一致していません。`}
+            ja={`ここが最大です。平均は${one(top.mean)}で、8個の遅れの平均とぴったり同じです。このデータは平均${SOURCE.mean}の分布から作ったものなので、8個からの推定値はそれに近いものの、ぴったりとは一致していません。`}
           />
         ) : gap < 0.3 ? (
           <T en="Very close. A small change can still raise the score a little." ja="あと少しです。わずかに動かすと、まだ少しだけ上がります。" />

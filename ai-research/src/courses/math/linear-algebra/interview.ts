@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "You multiply matching numbers and add the results. The value is positive when the arrows agree, 0 at a right angle, and negative when they point in opposite directions.\n\nBecause length matters too, a long vector can win over a better aligned short one. Divide by both lengths to compare direction only. That gives cosine similarity, which search systems use to compare embeddings.",
-      ja: "同じ位置にある数どうしを掛けて、結果を足し合わせます。矢印の向きがそろっていればプラス、直角なら0、反対向きならマイナスになります。\n\nただし長さも影響するので、向きがよく合った短いベクトルより、長いだけのベクトルのほうが大きな値になることもあります。向きだけを比べたいときは、両方の長さで割ります。これがコサイン類似度で、検索システムが埋め込みを比べるときに使われています。",
+      ja: "同じ位置にある数どうしを掛けて、結果を足し合わせます。矢印の向きがそろっていればプラス、直角なら0、反対向きならマイナスになります。\n\nただし長さも影響するので、向きがよく合った短いベクトルより、長いだけのベクトルのほうが大きな値になることもあります。向きだけを比べたいときは、両方の長さで割ります。これがコサイン類似度で、検索システムで埋め込みを比べるときに使われています。",
     },
   },
   {
@@ -40,7 +40,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The rank counts the independent directions that survive. A 2 × 2 matrix with rank 1 sends the whole plane onto a line, and no other matrix can undo that.\n\nThe same fact is useful when you want to save space. A large matrix with rank r can be stored as the product of a tall thin matrix and a short wide one. LoRA, in phase 6, trains exactly such a pair.",
-      ja: "ランクは、つぶれずに残る独立な方向の数です。たとえばランク1の2 × 2行列は、平面全体を1本の直線に移すので、どんな行列を掛けても元には戻せません。\n\n一方、この性質は記憶容量を減らすのに役立ちます。ランクがrの大きな行列は、縦長の細い行列と横長の細い行列の積として保存できます。フェーズ6で学ぶLoRAは、まさにこのような2つの行列を学習します。",
+      ja: "ランクは、つぶれずに残る独立な方向の数です。たとえばランク1の2 × 2行列は、平面全体を1本の直線に移すので、どんな行列を掛けても元には戻せません。\n\n一方、この性質は、保存に必要な容量を減らしたいときに役立ちます。ランクがrの大きな行列は、縦長の細い行列と横長の細い行列の積として保存できます。フェーズ6で学ぶLoRAは、まさにこのような2つの行列を学習します。",
     },
   },
 ];

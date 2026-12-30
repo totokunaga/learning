@@ -133,7 +133,7 @@ export function NoisySteps() {
             64: (
               <T
                 en="Every step uses all the data, so the direction is exact. But each step costs 64 examples. After reading the data twice, it has moved only 2 times."
-                ja="毎回すべてのデータを使うので、向きは正確です。しかし、1ステップごとに64個の例を読む必要があります。そのため、データを2回読み終えても、2歩しか進めません。"
+                ja="毎回すべてのデータを使うので、向きは正確です。しかし、1ステップごとに64個の例を読む必要があります。そのため、データを2回読み終えても、2ステップしか進めません。"
               />
             ),
           }[size]

@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Take a spam email to which the model gives a 0.01% chance of being spam. The sigmoid is nearly flat there, so the squared error barely changes when a weight moves. With cross-entropy the flat part cancels out, and the gradient with respect to the weighted sum is just p - y, close to its largest possible size.\n\nThere is a second reason. Minimizing cross-entropy is the same as choosing the parameters that make the observed labels most probable. For logistic regression it also gives a bowl-shaped loss with no false valleys.",
-      ja: "たとえば、迷惑メールなのに、モデルが「迷惑メールである確率は0.01%」と予測したとします。この付近ではシグモイドがほぼ平らなので、重みを動かしても2乗誤差はほとんど変わりません。交差エントロピーでは、この平らな部分がちょうど打ち消され、重みつきの和に対する勾配は p − y だけになります。この場合は、取りうる最大の大きさに近い値です。\n\n理由はもう1つあります。交差エントロピーを最小にすることは、観測されたラベルがもっとも起こりやすくなるパラメータを選ぶことと同じです。さらに、ロジスティック回帰では損失がおわんの形になり、途中の谷にはまることがありません。",
+      ja: "たとえば、迷惑メールなのに、モデルが「迷惑メールである確率は0.01%」と予測したとします。この付近ではシグモイドがほぼ平らなので、重みを動かしても2乗誤差はほとんど変わりません。交差エントロピーでは、この平らな部分がちょうど打ち消され、重みつきの和に対する勾配は p − y だけになります。この例では、p − y は取りうる最大の大きさに近い値になります。\n\n理由はもう1つあります。交差エントロピーを最小にすることは、観測されたラベルがもっとも起こりやすくなるパラメータを選ぶことと同じです。さらに、ロジスティック回帰では損失がお椀の形になり、途中の谷にはまることがありません。",
     },
   },
   {
@@ -39,7 +39,7 @@ export const interview: Interview = [
     },
     short: {
       en: "I would plot the data to see whether any straight boundary could separate it. If none can, I add features or use a model that can bend, and if one can, I look for a bug in the training loop.",
-      ja: "まずデータを図に描き、まっすぐな境界で分けられるかを確かめます。分けられないなら特徴量を足すか曲がった境界を持てるモデルに替え、分けられるなら学習ループのバグを探します。",
+      ja: "まずデータを図に描き、まっすぐな境界で分けられるかを確かめます。分けられないなら、特徴量を足すか、曲がった境界を持てるモデルに替え、分けられるなら、学習ループのバグを探します。",
     },
     answer: {
       en: "When one category surrounds the other, logistic regression on the raw features cannot do better than guessing, however long you train. Adding the square of each feature fixes it, and so does a neural network, which learns its own features.\n\nIf a straight line should work, check the usual suspects: labels that do not match their rows, a learning rate that is far too small or too large, features with very different sizes, and a gradient with the wrong sign. The loss curve tells you a lot. It should start near 0.69 for two balanced categories, because that is what guessing one half costs, and then go down.",

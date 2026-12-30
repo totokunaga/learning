@@ -86,7 +86,7 @@ export function FitLine() {
           wrong ? (
             <T
               en="This is practically the lowest loss any line can reach, but the wrong record has pulled the line up on the left. Its square was so big that it outweighed the good data."
-              ja="直線で出せるほぼ最小の損失ですが、間違った記録のせいで、左側が上へ引っ張られています。その正方形がとても大きく、正しいデータよりも強く影響したためです。"
+              ja="直線で出せるほぼ最小の損失ですが、間違った記録のせいで、直線の左側が上へ引っ張られています。その正方形がとても大きく、正しいデータよりも強く影響したためです。"
             />
           ) : (
             <T

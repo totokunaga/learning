@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "This failure is called collapse. Pushing other examples away makes it expensive, because the partner must be closer than all the rivals, not just close.\n\nMore negatives make the question harder and usually help, which is one reason SimCLR gained from large batches. Negatives are not the only cure, though. Methods such as BYOL and SimSiam use none, and avoid collapse by blocking the gradient through one of the two branches.",
-      ja: "この失敗は「崩壊」と呼ばれます。ほかの例を遠ざけるようにすると、相手がただ近いだけでは足りず、どの競争相手よりも近くなければならないので、同じ表現を与えるだけでは損失が大きくなります。\n\n負例が多いほど問題は難しくなり、ふつうは結果もよくなります。SimCLRが大きなバッチで性能を上げた理由の1つは、これです。ただし、防ぐ方法は負例だけではありません。BYOLやSimSiamのように、負例を使わず、2つの枝の片方で勾配を止めて崩壊を避ける方法もあります。",
+      ja: "この失敗は「崩壊」と呼ばれます。ほかの例を遠ざけるようにすると、崩壊した状態の損失は大きくなります。相手は、ただ近いだけでは足りず、どの競争相手よりも近くなければならないからです。\n\n負例が多いほど問題は難しくなり、ふつうは結果もよくなります。SimCLRが大きなバッチで性能を上げた理由の1つは、これです。ただし、防ぐ方法は負例だけではありません。BYOLやSimSiamのように、負例を使わず、2つの枝の片方で勾配を止めて崩壊を避ける方法もあります。",
     },
   },
   {
@@ -39,7 +39,7 @@ export const interview: Interview = [
     },
     short: {
       en: "I would pre-train a model on the million images with a self-supervised task, then train a small classifier on its representations with the 200 labels. I would choose the augmentations so that they never change the diagnosis.",
-      ja: "まず100万枚の画像を使い、自己教師ありの課題でモデルを事前学習します。次に、その表現の上に置いた小さな分類器を、200枚のラベルつき画像で学習させますが、データ拡張には診断を変えない加工だけを選びます。",
+      ja: "まず100万枚の画像を使って自己教師ありの課題でモデルを事前学習し、その表現の上に置いた小さな分類器を、200枚のラベルつき画像で学習させます。データ拡張には、診断を変えない加工だけを選びます。",
     },
     answer: {
       en: "The augmentation is the risky part, because it tells the model what to ignore. Color shifts are fine for photos of cats. If color is a sign of the disease, the same shift teaches the model to throw the sign away. So ask a doctor which changes are harmless.\n\nWith only 200 labels, keep the pre-trained part fixed at first and train one linear layer. Hold out some labeled images for testing, and split by patient, so two images of one person never land on both sides. Then compare with a model trained on the 200 images alone, to check that the pre-training helped.",

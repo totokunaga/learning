@@ -6,9 +6,9 @@ import { Mark, type Shape } from "../shared/marks";
 import { BAD_START, DATASETS, begin, bestCost, cost, glide, glideToEnd, randomStart, territory, type DatasetId, type KMeans } from "./kmeans";
 
 const NAMES: Readonly<Record<DatasetId, Bi>> = {
-  groups: { en: "Four made-up groups", ja: "4つのグループ（作りもの）" },
+  groups: { en: "Four made-up groups", ja: "架空の4グループ" },
   geyser: { en: "272 real eruptions", ja: "本物の噴出272回" },
-  island: { en: "Made-up island", ja: "島（作りもの）" },
+  island: { en: "Made-up island", ja: "架空の島" },
 };
 const AXES: Readonly<Record<DatasetId, { x: Bi; y: Bi }>> = {
   groups: { x: { en: "First number", ja: "1つ目の数" }, y: { en: "Second number", ja: "2つ目の数" } },

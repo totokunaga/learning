@@ -67,7 +67,7 @@ export const STEPS: readonly CodeStep[] = [
     lines: [12, 13],
     note: {
       en: `Step against the gradient. Now w is ${n(one.line.w)} and b is ${n(one.line.b)}. The next time around, the loss is ${n(two.loss)} instead of ${n(first.loss)}.`,
-      ja: `勾配と反対の向きへ1歩動かします。wは ${n(one.line.w)}、bは ${n(one.line.b)} になりました。次の周では、損失が ${n(first.loss)} から ${n(two.loss)} に下がります。`,
+      ja: `勾配と反対の向きへ1ステップ進めます。wは ${n(one.line.w)}、bは ${n(one.line.b)} になりました。次の周では、損失が ${n(first.loss)} から ${n(two.loss)} に下がります。`,
     },
   },
   {

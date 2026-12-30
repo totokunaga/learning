@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The slope in any direction is the dot product of the gradient with a unit arrow in that direction. It is most negative when the arrow points exactly against the gradient, so no other small step of the same length lowers the loss more.\n\nThis is only true close to where you stand. After a large step the slopes have changed, so the gradient must be computed again.",
-      ja: "ある向きの傾きは、その向きを指す長さ1の矢印と、勾配との内積です。この値がもっとも小さく（マイナスに）なるのは、矢印が勾配のちょうど反対を向いたときです。そのため、同じ長さの小さな1歩の中では、この向きがいちばん損失を減らします。\n\nただし、これが成り立つのは、いまの場所のすぐ近くだけです。大きく動くと傾きも変わってしまうので、勾配を計算し直す必要があります。",
+      ja: "ある向きの傾きは、その向きを指す長さ1の矢印と、勾配との内積です。この値がもっとも小さく（マイナスに）なるのは、矢印が勾配のちょうど反対を向いたときです。そのため、同じ長さの小さなステップのうちで、損失をいちばん減らすのはこの向きです。\n\nただし、これが成り立つのは、いまの場所のすぐ近くだけです。大きく動くと傾きも変わってしまうので、勾配を計算し直す必要があります。",
     },
   },
   {
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Backpropagation starts at the loss and multiplies backward. The product for a later layer is reused for the layers before it, so one backward pass gives the gradient for all parameters.\n\nThe product also explains a common problem. If most factors are smaller than 1, the result shrinks toward 0 in the early layers, and they stop learning. If most are larger than 1, it blows up.",
-      ja: "逆伝播では、損失から出発して後ろ向きに掛け算を進めます。後ろの層で求めた積は、その手前の層の計算にもそのまま使えるので、1回さかのぼるだけで、すべてのパラメータの勾配がそろいます。\n\nまた、積の形からは、よくある問題の原因もわかります。多くの割合が1より小さいと、入力に近い層では積がほとんど0になり、学習が進まなくなります。逆に、多くの割合が1より大きいと、積は爆発的に大きくなります。",
+      ja: "逆伝播では、損失から出発して後ろ向きに掛け算を進めます。後ろの層で求めた積は、その手前の層の計算にもそのまま使えます。そのため、1回のバックワードパスで、すべてのパラメータの勾配がそろいます。\n\nまた、積の形からは、よくある問題の原因もわかります。掛け合わせる割合の多くが1より小さいと、入力に近い層では積がほとんど0になり、学習が進まなくなります。逆に、多くが1より大きいと、積は爆発的に大きくなります。",
     },
   },
   {

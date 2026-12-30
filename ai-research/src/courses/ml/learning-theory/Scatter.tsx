@@ -21,8 +21,8 @@ const errors = (p: number): Errors => {
 
 const LINES: readonly { id: keyof Errors; tone: Tone; name: { en: string; ja: string }; dashed?: boolean }[] = [
   { id: "test", tone: 1, name: { en: "Error on new data", ja: "新しいデータでの誤差" } },
-  { id: "bias", tone: 3, name: { en: "Bias part", ja: "バイアスの分" }, dashed: true },
-  { id: "variance", tone: 2, name: { en: "Variance part", ja: "バリアンスの分" }, dashed: true },
+  { id: "bias", tone: 3, name: { en: "Bias part", ja: "バイアスの部分" }, dashed: true },
+  { id: "variance", tone: 2, name: { en: "Variance part", ja: "バリアンスの部分" }, dashed: true },
   { id: "train", tone: 4, name: { en: "Error on the training set", ja: "学習データでの誤差" } },
 ];
 

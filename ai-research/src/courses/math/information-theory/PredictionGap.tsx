@@ -108,7 +108,7 @@ export function PredictionGap() {
         ) : (
           <T
             en={`Most of the gap comes from "${WORDS[worst]!.en}". The truth gives it ${Math.round(p[worst]! * 100)}% and the prediction ${Math.round(q[worst]! * 100)}%. Raise it to shrink the pink part.`}
-            ja={`差の多くは「${WORDS[worst]!.ja}」から来ています。本当の確率は${Math.round(p[worst]! * 100)}%ですが、予測は${Math.round(q[worst]! * 100)}%です。これを上げると、ピンクの部分が縮みます。`}
+            ja={`差の多くは「${WORDS[worst]!.ja}」から来ています。本当の確率は${Math.round(p[worst]! * 100)}%ですが、予測は${Math.round(q[worst]! * 100)}%です。この単語の予測を上げると、ピンクの部分が縮みます。`}
           />
         )}
       </Readout>

@@ -132,7 +132,7 @@ export function Degree() {
           test!.times === 1 ? (
             <T
               en={`On 200 points that played no part in any choice (gray dots), the typical miss is ${testMiss.toFixed(2)}, against ${now.validation.toFixed(2)} in validation. This is the number to report, and the work ends here.`}
-              ja={`どの選択にも使わなかった200個の点（灰色）では、ずれの大きさは${testMiss.toFixed(2)}でした（検証では${now.validation.toFixed(2)}）。報告するのはこの数で、作業はここで終わりです。`}
+              ja={`どの選択にも使わなかった200個の点（灰色）では、ずれの目安は${testMiss.toFixed(2)}でした（検証では${now.validation.toFixed(2)}）。報告するのはこの数で、作業はここで終わりです。`}
             />
           ) : (
             <T

@@ -43,7 +43,7 @@ export const photos = [
     alt: { en: "An open book lying in a V-shaped cradle under glass, inside a metal scanning frame", ja: "金属製のスキャン装置の中で、V字形の台に開いて置かれ、ガラスで押さえられた本" },
     caption: {
       en: "A book scanner at the Internet Archive in San Francisco. Every page it turns into text brings its own answers, because each word is the label for the words before it.",
-      ja: "サンフランシスコのインターネット・アーカイブにある、本のスキャン装置です。この装置で文字に起こしたページは、どれも自分の中に答えを持っています。どの単語も、その前にある単語の並びに対するラベルになるからです。",
+      ja: "サンフランシスコのインターネット・アーカイブにある、本のスキャン装置です。この装置で文字に起こしたページには、どれも答えが含まれています。どの単語も、その前にある単語の並びに対するラベルになるからです。",
     },
   },
   {
@@ -70,7 +70,7 @@ export const photos = [
     alt: { en: "A man in glasses and a dark suit speaking at a wooden lectern", ja: "木の演台で話す、眼鏡をかけたダークスーツの男性" },
     caption: {
       en: "Leslie Valiant, who received the 2010 Turing Award. In 1984 he defined learning as being probably approximately correct (PAC). In the formula above, δ is the 'probably' and ε is the 'approximately'.",
-      ja: "2010年のチューリング賞を受賞したレスリー・ヴァリアントです。1984年に、学習とは「おそらく、だいたい正しい」（PAC）状態になることだと定義しました。上の式では、δが「おそらく」、εが「だいたい」にあたります。",
+      ja: "2010年のチューリング賞を受賞したレスリー・ヴァリアントです。1984年に、学習とは「確率的で近似的に正しい」（PAC）状態になることだと定義しました。上の式では、δが「確率的で」、εが「近似的に」にあたります。",
     },
   },
   {
@@ -79,7 +79,7 @@ export const photos = [
     alt: { en: "Rows of separate desks and chairs in a school gym, all empty, with a clock on the wall", ja: "学校の体育館に、間隔をあけて並べられた無人の机と椅子。壁には時計がある" },
     caption: {
       en: "A high school gym set up for an exam, photographed in 2014. An exam works only while nobody has seen the questions, and the same is true for a test set.",
-      ja: "2014年に撮影された、試験会場になった高校の体育館です。試験が意味を持つのは、まだだれも問題を見ていないときだけです。これは、テストデータでも同じです。",
+      ja: "2014年に撮影された、試験会場になった高校の体育館です。試験が意味を持つのは、まだだれも問題を見ていないときだけです。テストデータも同じです。",
     },
   },
 ] as const satisfies readonly PhotoSpec[];

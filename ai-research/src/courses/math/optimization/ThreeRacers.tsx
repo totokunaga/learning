@@ -190,7 +190,7 @@ export function ThreeRacers() {
               />
             )}
             {waiting.length > 0 && <T en={`Still on the way after ${RACE_STEPS} steps: ${list(waiting, "en")}. `} ja={`${list(waiting, "ja")}は、${RACE_STEPS}ステップでは着きませんでした。`} />}
-            {lost.length > 0 && <T en={`Flew away: ${list(lost, "en")}. The step was too long for the steep walls. `} ja={`${list(lost, "ja")}は、急な壁に対して1歩が長すぎたため、発散しました。`} />}
+            {lost.length > 0 && <T en={`Flew away: ${list(lost, "en")}. The step was too long for the steep walls. `} ja={`${list(lost, "ja")}は、急な壁に対してステップが大きすぎたため、発散しました。`} />}
             <T en="Change the learning rates and race again. Does the order stay the same?" ja="学習率を変えて、もう一度競争させてみましょう。順位は同じままでしょうか？" />
           </>
         )}

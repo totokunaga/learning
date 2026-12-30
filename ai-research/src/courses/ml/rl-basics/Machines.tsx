@@ -58,7 +58,7 @@ export function Machines() {
             </div>
             <div className="rl-machine-text">
               {g.pulls[i] ? (
-                <T en={`${g.wins[i]} of ${g.pulls[i]} paid`} ja={`${g.pulls[i]}回中${g.wins[i]}回`} />
+                <T en={`${g.wins[i]} of ${g.pulls[i]} paid`} ja={`${g.pulls[i]}回中${g.wins[i]}回当たり`} />
               ) : (
                 <T en="Not tried" ja="まだ試していない" />
               )}
@@ -105,7 +105,7 @@ export function Machines() {
         ) : over ? (
           <T
             en={`${coins(g)} coins from 30 pulls. Machine ${NAMES[best]} was the best one, and it got ${g.pulls[best]} of the pulls. Always pulling it would pay about ${(30 * BEST).toFixed(0)} coins.`}
-            ja={`30回で${coins(g)}枚でした。いちばんよい台は${NAMES[best]}で、30回のうち${g.pulls[best]}回をこの台に使いました。もし${NAMES[best]}だけを引き続けていれば、約${(30 * BEST).toFixed(0)}枚になるはずです。`}
+            ja={`30回で${coins(g)}枚のコインを得ました。いちばんよい台は${NAMES[best]}で、30回のうち${g.pulls[best]}回をこの台に使いました。もし${NAMES[best]}だけを引き続けていれば、約${(30 * BEST).toFixed(0)}枚になるはずです。`}
           />
         ) : used === 0 ? (
           <T en="Four machines, and you know nothing about them. Each pull pays one coin or nothing." ja="4台の機械について、まだ何もわかっていません。1回引くと、コインが1枚出るか、何も出ないかのどちらかです。" />
@@ -123,7 +123,7 @@ export function Machines() {
           y={[0.4, 0.75]}
           height={250}
           xLabel={{ en: "Pull number", ja: "何回目か" }}
-          yLabel={{ en: "Coins per pull, average of 400 simulated agents", ja: "1回あたりのコイン（400体のシミュレーションの平均）" }}
+          yLabel={{ en: "Coins per pull, average of 400 simulated agents", ja: "1回あたりのコイン（エージェント400体の平均）" }}
           label={{ en: "Average reward over 300 pulls for three settings of epsilon", ja: "εの3つの設定での、300回にわたる平均の報酬" }}
           series={series}
         >

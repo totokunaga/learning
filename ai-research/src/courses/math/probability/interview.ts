@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The probability of a whole text is a product. Multiply the probability of the first token by that of the second given the first, and so on. Taking logarithms turns the product into a sum. Flipping the sign turns the largest value into the smallest, so it can be used as a loss.\n\nThat loss, averaged per token, is the cross-entropy. A limit of the method is that it copies the data. If the text contains mistakes, a perfect fit gives them the same probability.",
-      ja: "文章全体の確率は、1つ目のトークンの確率、1つ目がわかっているときの2つ目の確率、というように順に掛けた積で表せます。対数を取ると、この積は和に変わります。さらに符号を反転すると、最大にしたい値が最小にしたい値に変わるので、損失として使えます。\n\nこの損失をトークンあたりで平均したものが、交差エントロピーです。ただし、この方法はデータをそのまままねるという限界もあります。文章に間違いが含まれていれば、完全に当てはまったモデルは、その間違いにも同じ確率を割り当てます。",
+      ja: "文章全体の確率は、1つ目のトークンの確率、1つ目がわかっているときの2つ目の確率、というように順に掛けた積で表せます。対数を取ると、この積は和に変わります。さらに符号を反転すると、最大にしたい値が最小にしたい値に変わるので、損失として使えます。\n\nこの損失をトークンあたりで平均したものが、交差エントロピーです。ただし、この方法には、データをそのまままねるという限界があります。文章に間違いが含まれていれば、完全に当てはまったモデルは、その間違いにも同じ確率を割り当てます。",
     },
   },
 ];

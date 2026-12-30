@@ -14,7 +14,7 @@ const KIND = {
 
 const DATA: Readonly<Record<DatasetId, Bi>> = {
   iris: { en: "100 real flowers", ja: "本物の花100本" },
-  island: { en: "Made-up island", ja: "作りもの（島）" },
+  island: { en: "Made-up island", ja: "架空の島" },
   empty: { en: "Start empty", ja: "空から始める" },
 };
 const FEATURES: Readonly<Record<FeatureSet, Bi>> = {
@@ -147,7 +147,7 @@ export function Flowers() {
         {!bothKinds ? (
           <T
             en="The model needs at least one flower of each kind. Drag the new flower somewhere and add it."
-            ja="モデルの学習には、少なくとも1本ずつ両方の種類の花が必要です。新しい花を好きな場所へ動かして、加えましょう。"
+            ja="モデルの学習には、両方の種類の花が少なくとも1本ずつ必要です。新しい花を好きな場所へ動かして、加えましょう。"
           />
         ) : p === null ? (
           <T en="Not trained yet, so the model knows nothing about these flowers." ja="まだ学習していないので、モデルはこれらの花について何も知りません。" />

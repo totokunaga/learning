@@ -30,7 +30,7 @@ const move = { type: "spring", stiffness: 90, damping: 18 } as const;
 const STORY: Readonly<Record<0 | 1 | 2, Bi>> = {
   2: {
     en: "Lines stay straight, the origin stays put, and the grid still covers the plane. The rank is 2.",
-    ja: "直線は直線のままで、原点は動かず、格子は平面全体をおおっています。ランクは2です。",
+    ja: "直線は直線のまま、原点も動きません。格子も平面全体をおおったままです。ランクは2です。",
   },
   1: {
     en: "The whole plane is squashed onto one line. Many points land on the same spot, so you cannot undo this. The rank is 1.",

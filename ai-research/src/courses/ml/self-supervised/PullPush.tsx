@@ -124,7 +124,7 @@ export function PullPush() {
         ) : (
           <T
             en="Now the model sorts by background and ignores the shape. The pictures are the same as before. Only the choice of pairs changed, and that choice decided what the model keeps."
-            ja="今度は、背景で整理され、形は無視されています。画像は前と同じです。変えたのはペアの作り方だけですが、それによって、モデルが何を保持するかが決まりました。"
+            ja="今度は、画像が背景ごとにまとまり、形は無視されています。画像は前と同じです。変えたのはペアの作り方だけですが、それによって、モデルが何を保持するかが決まりました。"
           />
         )}
       </Readout>

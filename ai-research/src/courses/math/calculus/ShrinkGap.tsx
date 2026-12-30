@@ -102,7 +102,7 @@ export function ShrinkGap() {
         </Plot>
         <div>
           <div className="mx-panel-title">
-            <T en={`Close-up: this circle is about ${short(gap * 1.8)} wide in x`} ja={`拡大図。円の幅は、xでおよそ${short(gap * 1.8)}`} />
+            <T en={`Close-up: this circle is about ${short(gap * 1.8)} wide in x`} ja={`拡大図。円の幅は、x方向でおよそ${short(gap * 1.8)}`} />
           </div>
           <Lens a={a} gap={gap} />
         </div>

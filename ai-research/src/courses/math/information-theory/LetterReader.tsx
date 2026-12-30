@@ -99,7 +99,7 @@ export function LetterReader() {
       <Readout>
         {!last ? (
           <T
-            en={`The model gave "${show(now.letter)}" a probability of ${(now.p * 100).toFixed(1)}%, so its surprise is ${one(now.bits)} bits. ${now.bits < 1 ? "It saw this coming." : now.bits > 4 ? "It did not expect this at all." : "It was not sure."}`}
+            en={`The model gave "${show(now.letter)}" a probability of ${(now.p * 100).toFixed(1)}%, so its surprise is ${one(now.bits)} bits. ${now.bits < 1 ? "It expected this letter." : now.bits > 4 ? "It did not expect this at all." : "It was not sure."}`}
             ja={`モデルは「${show(now.letter)}」に${(now.p * 100).toFixed(1)}%の確率を割り当てていたので、驚きは${one(now.bits)}ビットです。${now.bits < 1 ? "予想どおりの文字でした。" : now.bits > 4 ? "まったく予想していなかった文字です。" : "確信はありませんでした。"}`}
           />
         ) : perplexity(now.average) > model.alphabet.length ? (
@@ -110,7 +110,7 @@ export function LetterReader() {
         ) : (
           <T
             en={`Over the whole text, the average surprise is ${two(now.average)} bits. The model was as unsure as if it had picked among ${one(perplexity(now.average))} equally likely letters each time.`}
-            ja={`文章全体での驚きの平均は${two(now.average)}ビットです。これは、毎回${one(perplexity(now.average))}個の同じ確率の文字から選ぶのと、同じくらい迷っていたことを表します。`}
+            ja={`文章全体での驚きの平均は${two(now.average)}ビットです。つまり、モデルは毎回、同じ確率の${one(perplexity(now.average))}個の文字から1つを選ぶのと同じくらい迷っていました。`}
           />
         )}
       </Readout>

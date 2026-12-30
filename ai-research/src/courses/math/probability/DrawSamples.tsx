@@ -160,7 +160,7 @@ export function DrawSamples() {
         ) : (
           <T
             en={`After ${n.toLocaleString("en-US")} draws the average is ${fixed(now.average)}, plus or minus ${fixed(now.margin)}. The true value ${plain(Number(truth.toFixed(2)))} is ${inside ? "inside this range" : "outside this range. That happens about 5 times in 100"}.`}
-            ja={`${n.toLocaleString("en-US")}回引いて、平均は${fixed(now.average)} ± ${fixed(now.margin)}です。本当の値の${plain(Number(truth.toFixed(2)))}は、この範囲${inside ? "に入っています" : "から外れています。これは100回に5回ほど起こります"}。`}
+            ja={`${n.toLocaleString("en-US")}回引いて、平均は${fixed(now.average)} ± ${fixed(now.margin)}です。本当の値の${plain(Number(truth.toFixed(2)))}は、この範囲${inside ? "に入っています" : "から外れています。このようなことは、100回に5回ほど起こります"}。`}
           />
         )}
       </Readout>

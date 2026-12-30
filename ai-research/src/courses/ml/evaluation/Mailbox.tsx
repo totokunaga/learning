@@ -160,7 +160,7 @@ export function Mailbox() {
         {flagged === 0 ? (
           <T
             en={`The filter flags nothing, so it catches no spam at all. Its accuracy is still ${percent(accuracy)}.`}
-            ja={`何も判定に引っかからないので、迷惑メールを1通も捕まえられません。それでも、正解率は${percent(accuracy)}です。`}
+            ja={`フィルタは何も迷惑メールと判定しないので、1通も捕まえられません。それでも、正解率は${percent(accuracy)}です。`}
           />
         ) : (
           <>
@@ -171,7 +171,7 @@ export function Mailbox() {
             {recall >= 0.9 && precision! < 0.6 ? (
               <T en="Almost nothing slips through, but much of what you flag is innocent." ja="見逃しはほとんどありませんが、捕まえたものの多くはふつうのメールです。" />
             ) : recall < 0.6 && precision! >= 0.9 ? (
-              <T en="When the filter speaks up, you can trust it, but it stays silent about a lot of spam." ja="判定が出たときは信用できますが、多くの迷惑メールを見逃しています。" />
+              <T en="When the filter flags a message, you can trust it, but it misses a lot of spam." ja="判定が出たときは信用できますが、多くの迷惑メールを見逃しています。" />
             ) : (
               <T en="Move the threshold left to catch more, or right to be surer." ja="もっと捕まえたいなら左へ、もっと確実にしたいなら右へ、しきい値を動かします。" />
             )}

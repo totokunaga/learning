@@ -131,7 +131,7 @@ export default function UnsupervisedLesson() {
         tex="\text{variance}(u) = \frac{1}{n} \sum_{i=1}^{n} \bigl( u \cdot (x_i - \bar{x}) \bigr)^2"
         say={{
           en: "Measure every point from the average point, take the dot product with the direction of the axis to get its shadow, and average the squares.",
-          ja: "それぞれの点を平均の点から測り、軸の向きとの内積を取ると、影の位置が出ます。それを2乗して平均します。",
+          ja: "それぞれの点を平均の点から測り、軸の向きとの内積を取ると、影の位置が出ます。その位置を2乗して平均します。",
         }}
         parts={[
           { tex: "u", means: { en: "the direction of the axis, an arrow of length 1", ja: "軸の向きを表す、長さ1の矢印" } },

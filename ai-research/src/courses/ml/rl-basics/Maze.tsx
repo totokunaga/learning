@@ -174,7 +174,7 @@ export function Maze() {
         ) : !u ? (
           <T
             en="Every value is 0, so the agent knows nothing. It will wander until it happens to reach the +1 or the −1."
-            ja="価値はすべて0で、エージェントは何も知りません。+1か−1のマスにたまたまたどり着くまで、さまようことになります。"
+            ja="価値がすべて0なので、エージェントはまだ何も知りません。+1か−1のマスにたまたまたどり着くまで、さまようことになります。"
           />
         ) : (
           <>

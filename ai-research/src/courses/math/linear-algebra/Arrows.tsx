@@ -68,7 +68,7 @@ export function Arrows() {
             "right-angle": (
               <T
                 en="The dot product is 0. The arrows are at a right angle, or one has no length. Neither says anything about the other."
-                ja="内積は0です。2本の矢印は直角に交わっているか、片方の長さが0です。互いに無関係な状態です。"
+                ja="内積は0です。2本の矢印は直角に交わっているか、片方の長さが0です。どちらも、もう一方の向きについては何も教えてくれません。"
               />
             ),
             opposite: (
