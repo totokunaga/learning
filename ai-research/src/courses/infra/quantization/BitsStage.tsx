@@ -72,7 +72,7 @@ export function BitsStage() {
       <p className="ix-note">
         <T
           en={`Each dot is one of 256 of the 768 weights that feed one neuron of GPT-2 small. ${levels.length <= 64 ? `The ${levels.length} gray lines are the only values ${bits} bits can stand for.` : `${bits} bits give ${levels.length} values, too close together to draw.`} The darker line is 0.`}
-          ja={`各点は、GPT-2 smallの1つのニューロンに入る768個の重みのうち、256個の1つです。${levels.length <= 64 ? `灰色の${levels.length}本の線が、${bits}ビットで表せる値のすべてです。` : `${bits}ビットで表せる値は${levels.length}個あり、近すぎて描けません。`}濃い線は0です。`}
+          ja={`各点は、GPT-2 smallの1つのニューロンに入る768個の重みから取った、256個のうちの1つです。${levels.length <= 64 ? `灰色の${levels.length}本の線が、${bits}ビットで表せる値のすべてです。` : `${bits}ビットで表せる値は${levels.length}個あり、近すぎて描けません。`}濃い線は0です。`}
         />
       </p>
       <div className="ix-scroll">

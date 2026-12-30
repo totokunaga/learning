@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Choice, Plot, Readout, Stats, finePercent } from "../../../components/viz";
+import { Choice, Plot, Readout, Stats, finePercent, plural } from "../../../components/viz";
 import { useLang, useT, type Bi } from "../../../i18n";
 import { mean, rng } from "../../../lib/math";
 import { join } from "../../nlp/shared/corpus";
@@ -103,7 +103,7 @@ export function LongRun() {
                 ja: `4つの文章のうち、確率がいちばん高いのはビームサーチの文章です。1語あたりの確率は${finePercent(avg)}で、本物の段落では${finePercent(realAvg)}です。中身は、本の中でいちばんよく出る言い回しをつなぎ合わせたものです${reps ? `。また、${reps}語が4語の並びの繰り返しです` : ""}。`,
               }
             : {
-                en: `Sampling averages ${finePercent(avg)} per word, ${nearer ? `nearer the real paragraph's ${finePercent(realAvg)} than beam search's ${finePercent(beamAvg)} is` : `against ${finePercent(beamAvg)} for beam search and ${finePercent(realAvg)} for the real paragraph`}, and ${reps ? `${reps} words repeat a run of four` : "no word repeats a run of four"}. ${tails ? `${tails} of its ${words.length} words never followed the two words before them in the book, so they come from the tail. The whole text wanders, because this small model sees only two words back.` : "Every word followed the two words before it somewhere in the book, but the whole wanders, because this small model sees only two words back."}`,
+                en: `Sampling averages ${finePercent(avg)} per word, ${nearer ? `nearer the real paragraph's ${finePercent(realAvg)} than beam search's ${finePercent(beamAvg)} is` : `against ${finePercent(beamAvg)} for beam search and ${finePercent(realAvg)} for the real paragraph`}, and ${reps ? `${reps} words repeat a run of four` : "no word repeats a run of four"}. ${tails ? `${tails} of its ${words.length} words never followed the two words before ${plural(tails, "it", "them")} in the book, so ${plural(tails, "it comes", "they come")} from the tail. The whole text wanders, because this small model sees only two words back.` : "Every word followed the two words before it somewhere in the book, but the whole wanders, because this small model sees only two words back."}`,
                 ja: `サンプリングでは、1語あたりの確率が平均${finePercent(avg)}です。${nearer ? `ビームサーチの${finePercent(beamAvg)}より、本物の段落の${finePercent(realAvg)}に近い値です。` : `ビームサーチは${finePercent(beamAvg)}、本物の段落は${finePercent(realAvg)}です。`}${reps ? `4語の並びの繰り返しは${reps}語です。` : "4語の並びの繰り返しはありません。"}${tails ? `${words.length}語のうち${tails}語は、本の中で直前の2語のあとに一度も出なかった語、つまり裾から引いた語です。この小さなモデルは2語前までしか見ないので、文章全体もさまよいます。` : "どの語も、本の中で直前の2語のあとに出たことのある語ですが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。"}`,
               };
   const ending: Bi | null =

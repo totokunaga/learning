@@ -70,7 +70,7 @@ export function OveroptimizeStage() {
         ) : (
           <T
             en={`With β = ${beta}, the penalty slows the policy down. It is ${now.kl.toFixed(2)} nats of KL from where it started, and the score rises only slowly, to ${now.proxy.toFixed(2)}. The true quality is ${now.gold.toFixed(2)}, still close to its best of ${best.gold.toFixed(2)}. Too small a β lets it run away, and too large a β stops it early.`}
-            ja={`β = ${beta}では、ペナルティが方策の動きを遅くします。方策は出発点からKLで${now.kl.toFixed(2)}ナット離れ、点数はゆっくりとしか上がらず、${now.proxy.toFixed(2)}です。本当の質は${now.gold.toFixed(2)}で、最高点の${best.gold.toFixed(2)}にまだ近いままです。βが小さすぎると暴走し、大きすぎると早く止まりすぎます。`}
+            ja={`β = ${beta}では、ペナルティが方策の動きを遅くします。方策は出発点からKLで${now.kl.toFixed(2)}ナット離れ、点数はゆっくりとしか上がらず、今は${now.proxy.toFixed(2)}です。本当の質は${now.gold.toFixed(2)}で、最高点の${best.gold.toFixed(2)}にまだ近いままです。βが小さすぎると暴走し、大きすぎると早く止まりすぎます。`}
           />
         )}
       </Readout>

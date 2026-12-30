@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Slider, Stats, useRun } from "../../../components/viz";
+import { Choice, Plot, Readout, Slider, Stats, plural, useRun } from "../../../components/viz";
 import { LossPlot } from "../shared/LossPlot";
 import { BASE, type Point } from "../shared/run";
 import "../shared/pretrain.css";
@@ -151,7 +151,7 @@ function Verdict({ result, broke, run, letter }: { result: Result; broke: number
           />
         ) : (
           <T
-            en={`Start ${letter} broke: only ${alive} of its ${BASE.shape.hidden} hidden neurons still fire, and its loss is about that of guessing each letter by how often it appears, ${LETTER_LOSS.toFixed(2)}. `}
+            en={`Start ${letter} broke: only ${alive} of its ${BASE.shape.hidden} hidden neurons still ${plural(alive, "fires", "fire")}, and its loss is about that of guessing each letter by how often it appears, ${LETTER_LOSS.toFixed(2)}. `}
             ja={`初期値${letter}は壊れました。隠れ層の${BASE.shape.hidden}個のニューロンのうち、まだ発火するのは${alive}個だけで、損失は、各文字の出やすさだけで当てたときの${LETTER_LOSS.toFixed(2)}とほぼ同じです。`}
           />
         ))}

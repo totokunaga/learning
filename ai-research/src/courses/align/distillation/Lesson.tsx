@@ -30,7 +30,7 @@ export default function DistillationLesson() {
               Niculescu-Mizilは、その解決策を示しました。たくさんのモデルを組み合わせた大きな仕組みに、追加で用意した大量の例へラベルをつけさせ、そのラベルで小さな
               <Term id="neuralNetwork">ニューラルネットワーク</Term>
               を1つ学習させたのです。小さなネットワークは、約1000分の1の大きさと計算時間で、ほぼ同じ性能でした。2015年に、Geoffrey
-              Hinton、Oriol Vinyals、Jeff Deanは、この考え方を「蒸留（distillation）」と名づけ、今では
+              Hinton、Oriol Vinyals、Jeff Deanは、この考え方を「蒸留（distillation）」と名づけました。今では
               <Term id="knowledgeDistillation">知識蒸留</Term>
               と呼ばれています。知識蒸留では、大きな
               <Term id="teacherModel">教師モデル</Term>
