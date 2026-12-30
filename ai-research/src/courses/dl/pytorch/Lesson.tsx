@@ -14,7 +14,7 @@ const STEPS: readonly CodeStep[] = [
     lines: [5, 5],
     note: {
       en: 'Pick the device. "cuda" is an NVIDIA GPU. Without one, the same program runs on the CPU, only slower.',
-      ja: 'デバイスを選びます。"cuda"はNVIDIAのGPUのことです。GPUがなくても、同じプログラムがCPUで動きます。遅くなるだけです。',
+      ja: 'デバイスを選びます。"cuda"はNVIDIAのGPUのことです。GPUがなくても、同じプログラムがCPUで動きます。ただし、遅くなります。',
     },
   },
   {
@@ -28,14 +28,14 @@ const STEPS: readonly CodeStep[] = [
     lines: [9, 12],
     note: {
       en: "Hold back 56 points for testing. The DataLoader shuffles the other 200 and hands them out in 13 batches, the last one with only 8 points.",
-      ja: "56個の点をテスト用に取っておきます。残りの200個はDataLoaderがかき混ぜ、13個のバッチに分けて渡します。最後のバッチだけは8個です。",
+      ja: "56個の点をテスト用に取っておきます。残りの200個はDataLoaderが順番をランダムに並べ替え、13個のバッチに分けて渡します。最後のバッチだけは8個です。",
     },
   },
   {
     lines: [14, 23],
     note: {
       en: "The model. __init__ creates the layers with random weights, and forward says how they connect. You never write the backward pass.",
-      ja: "モデルです。__init__ではランダムな重みを持つ層を作り、forwardでは層のつなぎ方を書きます。逆伝播を自分で書く必要はありません。",
+      ja: "モデルです。__init__ではランダムな重みを持つ層を作り、forwardでは層のつなぎ方を書きます。バックワードパスを自分で書く必要はありません。",
     },
   },
   {
@@ -70,7 +70,7 @@ const STEPS: readonly CodeStep[] = [
     lines: [35, 35],
     note: {
       en: "The backward pass. Now every parameter has a .grad with the same shape as itself.",
-      ja: "逆伝播です。これで、どのパラメータにも、自分と同じ形の.gradができました。",
+      ja: "バックワードパスです。これで、どのパラメータにも、自分と同じ形の.gradができました。",
     },
   },
   {
@@ -108,8 +108,8 @@ export default function PyTorchLesson() {
           }
           ja={
             <>
-              PyTorchは、大きな数のかたまりをまとめて計算し、勾配まで求めてくれるPythonのライブラリです。AIの研究用コードの多くで使われています。PyTorchでは、すべてが
-              <Term id="tensor">テンソル</Term>です。1次元のテンソルが<Term id="vector">ベクトル</Term>
+              PyTorchは、大きな数のかたまりをまとめて計算し、勾配まで求めてくれるPythonのライブラリです。AIの研究用コードの多くで使われています。PyTorchでは、あらゆるデータを
+              <Term id="tensor">テンソル</Term>として扱います。1次元のテンソルが<Term id="vector">ベクトル</Term>
               、2次元のテンソルが<Term id="matrix">行列</Term>です。カラー写真の
               <Term id="batch">バッチ</Term>なら、何枚目か、色、高さ、幅の4次元になります。
             </>
@@ -122,7 +122,7 @@ export default function PyTorchLesson() {
             <>
               Besides its shape, a tensor has a <Term id="dtype">dtype</Term> and a device. The dtype is the kind of
               number. Fractions are float32 by default and take 4 bytes each, so a model with 7 billion parameters needs
-              28 GB. In a 16-bit format it needs half of that. The device is where the numbers live, on the CPU or on a{" "}
+              28 GB. In a 16-bit format it needs half of that. The device is where the numbers are stored, on the CPU or on a{" "}
               <Term id="gpu">GPU</Term>. Two tensors must be on the same device before you can combine them.
             </>
           }
@@ -130,7 +130,7 @@ export default function PyTorchLesson() {
             <>
               テンソルには、形のほかに、<Term id="dtype">データ型</Term>
               とデバイスがあります。データ型は数の種類です。小数は、何も指定しなければfloat32で、1つに4バイトを使います。そのため、パラメータが70億個のモデルなら28GBが必要ですが、16ビットの形式にすれば半分で済みます。デバイスは数を置く場所で、CPUか
-              <Term id="gpu">GPU</Term>です。2つのテンソルを計算するには、同じデバイスに置いておかなければなりません。
+              <Term id="gpu">GPU</Term>です。2つのテンソルどうしを計算するには、両方を同じデバイスに置く必要があります。
             </>
           }
         />
@@ -181,13 +181,13 @@ export default function PyTorchLesson() {
           }
           ja={
             <>
-              仕事をするのは4つの部品です。まず、<Term id="nnModule">nn.Module</Term>
+              ループの中で働くのは、4つの部品です。まず、<Term id="nnModule">nn.Module</Term>
               が重みを持ち、答えを計算します。その間に<Term id="autograd">autograd</Term>が
               <Term id="computationGraph">計算グラフ</Term>を作り、backward() を呼ぶと勾配を求めます。次に、
               <Term id="optimizer">オプティマイザ</Term>
               が、その勾配で重みを更新します。そして、<Term id="dataLoader">DataLoader</Term>
-              がバッチを次々に渡します。データ全体を1回使い終えると、1
-              <Term id="epoch">エポック</Term>です。
+              がバッチを次々に渡します。データ全体をひととおり使うまでを、1
+              <Term id="epoch">エポック</Term>と数えます。
             </>
           }
         />
@@ -203,7 +203,7 @@ export default function PyTorchLesson() {
           }
           ja={
             <>
-              次のプログラムはこれで全部なので、ファイルに貼り付ければそのまま動きます。大規模言語モデルを学習させるのも、真ん中にある同じ5行です。残りのコードは、その5行にデータを渡し、計算をたくさんのGPUに分けるためのものです。
+              次のプログラムは省略のない完全なものなので、ファイルに貼り付ければそのまま動きます。大規模言語モデルを学習させるのも、真ん中にある同じ5行です。残りのコードは、その5行にデータを渡し、計算をたくさんのGPUに分けるためのものです。
             </>
           }
         />
@@ -229,7 +229,7 @@ export default function PyTorchLesson() {
           ja={
             <>
               なぜ、勾配を自分で消さなければならないのでしょうか？それは、backward()
-              が、.gradにすでにある値に新しい勾配を足すからです。1回の逆伝播の中では、これが正しい動作です。2か所で使われる重みには、両方の影響の合計が必要だからです。小さなバッチをいくつか足し合わせてから、1回だけ更新することもできます。その代わり、zero_grad()
+              が、.gradにすでにある値に新しい勾配を足すからです。1回の逆伝播の中では、これが正しい動作です。2か所で使われる重みには、両方の影響の合計が必要だからです。また、この性質を使えば、小さなバッチいくつか分の勾配を足し合わせてから、1回だけ更新することもできます。ただし、zero_grad()
               を忘れると、古い勾配がすべて混ざってしまいます。
             </>
           }
@@ -243,7 +243,7 @@ export default function PyTorchLesson() {
         <T
           en={
             <>
-              If a shape is wrong, you usually get an error. Many training bugs are quiet instead. The program runs,
+              If a shape is wrong, you usually get an error. But many training bugs are quiet. The program runs,
               prints a loss, and learns badly. One of them comes from <Term id="dropout">dropout</Term>, which removes
               random neurons while training. Batch normalization also behaves differently in training. So a model has
               two modes, and you must call model.eval() before you test it.
@@ -251,9 +251,9 @@ export default function PyTorchLesson() {
           }
           ja={
             <>
-              形が間違っていれば、たいていはエラーになります。しかし、学習のバグの多くは静かです。プログラムは動き、損失も表示されるのに、うまく学習しないのです。その1つに、
+              形が間違っていれば、たいていはエラーになります。しかし、学習のバグの多くは、エラーを出さずに静かに起こります。プログラムは動き、損失も表示されるのに、うまく学習しないのです。その1つが、学習中にニューロンをランダムに消す
               <Term id="dropout">ドロップアウト</Term>
-              が関係するものがあります。学習中に、ニューロンをランダムに消す方法です。バッチ正規化も、学習中だけ動作が違います。そのためモデルには2つのモードがあり、テストの前には必ずmodel.eval()
+              に関係するバグです。バッチ正規化も、学習中だけ動作が違います。そのためモデルには2つのモードがあり、テストの前には必ずmodel.eval()
               を呼ばなければなりません。
             </>
           }
@@ -289,8 +289,8 @@ export default function PyTorchLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="Before a long run, train on one single batch for a few hundred steps, with dropout off. A correct program usually drives that loss close to 0. If yours does not, the bug is in the code and not in the data, and you found it in a minute instead of a day."
-            ja="長い学習を始める前に、ドロップアウトを切り、たった1つのバッチだけで数百ステップ学習させてみましょう。正しいプログラムなら、その損失はたいてい0の近くまで下がります。下がらなければ、原因はデータの量ではなく、コードにあるはずです。1日かけずに、1分で気づけます。"
+            en="Before a long run, train on one single batch for a few hundred steps, with dropout off. A correct program usually drives that loss close to 0. If yours does not, the bug is in the code and not in the data, and you have found it in a minute instead of a day."
+            ja="長い学習を始める前に、ドロップアウトを切り、たった1つのバッチだけで数百ステップ学習させてみましょう。正しいプログラムなら、その損失はたいてい0の近くまで下がります。下がらなければ、原因はデータではなく、コードにあるはずです。こうすれば、1日かかるところを1分で見つけられます。"
           />
         </p>
       </Callout>

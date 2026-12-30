@@ -79,7 +79,7 @@ export function NormAxis() {
             {changed ? (
               <T
                 en={`One odd example changed ${changed} of the 15 results that belong to the other examples.`}
-                ja={`1つの変わった例のせいで、ほかの例の結果15個のうち${changed}個が変わりました。`}
+                ja={`極端な例が1つあるだけで、ほかの例の結果15個のうち${changed}個が変わりました。`}
               />
             ) : (
               <T en="The other examples did not change at all." ja="ほかの例の結果は、まったく変わっていません。" />

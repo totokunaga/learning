@@ -34,7 +34,7 @@ export default function NeuralNetworksLesson() {
               <Term id="weight">重み</Term>
               を掛けます。重みが大きい入力ほど強く影響し、重みがマイナスの入力は逆の向きに影響します。次に、それらをすべて足し合わせ、さらに
               <Term id="neuronBias">バイアス</Term>
-              という数を1つ足します。バイアスは、入力が何であっても、合計を上や下にずらす役割を持ちます。
+              という数を1つ足します。バイアスは、入力が何であっても、合計を上下にずらします。
             </>
           }
         />
@@ -47,7 +47,7 @@ export default function NeuralNetworksLesson() {
               The neuron below uses an S-shaped curve that squeezes any number into the range from 0 to 1. You can read
               its output as "how strongly yes". The output is exactly one half where the sum is 0, and on a plane those
               points form a straight line. That line is the neuron's{" "}
-              <Term id="decisionBoundary">decision boundary</Term>. One neuron cuts the plane in two, with yes on one
+              <Term id="decisionBoundary">decision boundary</Term>. So one neuron cuts the plane in two, with yes on one
               side and no on the other.
             </>
           }
@@ -87,7 +87,7 @@ export default function NeuralNetworksLesson() {
         <T
           en={
             <>
-              XOR means "exclusive or": one or the other, but not both. No setting solves it, because its two yes points
+              XOR means "exclusive or". It says yes for one or the other, but not both. No setting solves it, because its two yes points
               sit at opposite corners and one straight line cannot put them on the same side. In 1969 Marvin Minsky and
               Seymour Papert proved limits like this one in their book <em>Perceptrons</em>. The way out is to use more
               than one neuron.
@@ -137,7 +137,7 @@ export default function NeuralNetworksLesson() {
               Stacking is not enough by itself. Without the curve, a layer is a <Term id="matrix">matrix</Term> times a{" "}
               <Term id="vector">vector</Term>, plus a shift. Two of those in a row can always be written as one, so a
               hundred layers would still draw one straight line. The curve is what makes depth useful. The most common
-              simple one is ReLU, short for rectified linear unit. It keeps positive numbers and turns negative ones
+              one is ReLU, short for rectified linear unit. It keeps positive numbers and turns negative ones
               into 0. On a plane, that works like folding paper.
             </>
           }
@@ -145,7 +145,7 @@ export default function NeuralNetworksLesson() {
             <>
               ただし、重ねるだけでは足りません。曲線がなければ、1つの層は<Term id="vector">ベクトル</Term>に
               <Term id="matrix">行列</Term>
-              を掛けてずらすだけの計算です。この計算は2回続けても必ず1回分にまとめられるので、100層重ねても、引ける線は1本の直線のままです。深さに意味を持たせているのは、曲線のほうなのです。簡単でもっともよく使われるのがReLU（rectified
+              を掛けてずらすだけの計算です。この計算は2回続けても必ず1回分にまとめられるので、100層重ねても、引ける線は1本の直線のままです。つまり、深さに意味を持たせているのは曲線のほうです。そうした曲線の中でもっともよく使われるのがReLU（rectified
               linear
               unit）で、プラスの数はそのまま通し、マイナスの数は0にします。平面の上では、紙を折るような働きをします。
             </>
@@ -178,10 +178,10 @@ export default function NeuralNetworksLesson() {
           }
           ja={
             <>
-              いまの層の重みは、手で選んだものでした。実際のネットワークはランダムな重みから始まり、重みを学習で見つけます。
+              いまの層の重みは、手で選んだものでした。実際のネットワークは、ランダムな重みから始めて、学習で重みを見つけます。
               <Term id="loss">損失</Term>を測り、<Term id="gradient">勾配</Term>を求め、
               <Term id="gradientDescent">勾配降下法</Term>
-              で少しだけ動かす、という手順を何度も繰り返すのです。勾配の求め方は次のページで学ぶので、ここでは、その1歩1歩で何が起こるかを見てみましょう。小さなネットワークですが、ブラウザの中で本当に学習しています。
+              で重みを少しだけ動かす、という手順を何度も繰り返すのです。勾配の求め方は次のページで学ぶので、ここでは、その1歩1歩で何が起こるかを見てみましょう。小さなネットワークですが、ブラウザの中で本当に学習しています。
             </>
           }
         />
@@ -190,7 +190,7 @@ export default function NeuralNetworksLesson() {
         title={{ en: "Train a network in your browser", ja: "ブラウザの中でネットワークを学習させる" }}
         hint={{
           en: "The orange points form a ring around the blue ones. Press Train with 2 hidden neurons. Then find the smallest number that solves it. Last, set the activation function to None and try again with 8.",
-          ja: "青い点のまわりを、オレンジの点が輪になって囲んでいます。まず、隠れ層のニューロンを2個にして「学習する」を押しましょう。次に、解ける最小の数を探します。最後に、活性化関数を「なし」にして、8個でもう一度試してください。",
+          ja: "青い点のまわりを、オレンジの点が輪になって囲んでいます。まず、隠れ層のニューロンを2個にして「学習する」を押しましょう。次に、解くのに必要な最小の個数を探しましょう。最後に、活性化関数を「なし」にして、8個でもう一度試してください。",
         }}
       >
         <Trainer />
@@ -202,8 +202,8 @@ export default function NeuralNetworksLesson() {
               Three lines can close a shape around the blue points, so three neurons are enough for the ring. More
               neurons can trace more complicated shapes. The{" "}
               <Term id="universalApproximation">universal approximation theorem</Term> says how far this goes. One
-              hidden layer, if it is wide enough, can come as close as you like to any continuous function, one without
-              jumps, on a limited range. The theorem only says that good weights exist. It does not say how wide the
+              hidden layer, if it is wide enough, can come as close as you like to any continuous function on a limited
+              range. A continuous function is one without jumps. But the theorem only says that good weights exist. It does not say how wide the
               layer must be for a given task, or that training will find those weights.
             </>
           }

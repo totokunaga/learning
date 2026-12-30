@@ -7,7 +7,7 @@ export const photos = [
     alt: { en: "A camera on a tripod in front of tall cabinets with switches, wires, and meters, with labels", ja: "三脚に載ったカメラと、スイッチや配線、メーターが並ぶ背の高い装置。各部に名前が書かれている" },
     caption: {
       en: "The Mark I Perceptron, from its operator's manual (1960). Frank Rosenblatt's team built this machine to run one layer of learning neurons. The camera saw 20 × 20 points, and electric motors turned knobs to change the weights.",
-      ja: "Mark I Perceptronの操作マニュアル（1960年）に載っている写真です。Frank Rosenblattのチームが、学習するニューロンの層を1つ動かすために作りました。カメラは20 × 20の点で像をとらえ、重みは電気モーターでつまみを回して変えていました。",
+      ja: "Mark I Perceptronの操作マニュアル（1960年）に載っている写真です。Frank Rosenblattのチームが、学習するニューロンの層を1つ動かすために作りました。カメラは20 × 20の点で像をとらえ、重みは、電気モーターでつまみを回して変えていました。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const photos = [
     alt: { en: "A portrait of a man with gray hair in a dark sweater and a striped blue shirt, against a black background", ja: "黒い背景の前で、暗い色のセーターと青いストライプのシャツを着た、白髪まじりの男性の肖像" },
     caption: {
       en: "Sepp Hochreiter. His 1991 thesis explained why gradients vanish in recurrent networks. In 1997 he and Jürgen Schmidhuber published the LSTM as an answer.",
-      ja: "Sepp Hochreiterです。1991年の論文で、再帰型ネットワークの勾配がなぜ消えるのかを説明しました。そして1997年に、その答えとしてJürgen SchmidhuberとともにLSTMを発表しました。",
+      ja: "Sepp Hochreiterです。1991年の学位論文で、再帰型ネットワークの勾配がなぜ消えるのかを説明しました。そして1997年に、その答えとしてJürgen SchmidhuberとともにLSTMを発表しました。",
     },
   },
   {

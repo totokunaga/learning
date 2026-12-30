@@ -48,8 +48,8 @@ export const terms = {
   },
   backpropagation: {
     home: "dl/backprop",
-    term: { en: "backpropagation", ja: "逆伝播（バックプロパゲーション）" },
-    def: { en: "Going backward through a network with the chain rule to find the gradient of the loss for every parameter.", ja: "連鎖律を使ってネットワークを後ろ向きにたどり、すべてのパラメータについて損失の勾配を求める方法です。" },
+    term: { en: "backpropagation", ja: "誤差逆伝播法（バックプロパゲーション）" },
+    def: { en: "Going backward through a network with the chain rule to find the gradient of the loss for every parameter.", ja: "連鎖律を使ってネットワークを後ろ向きにたどり、すべてのパラメータについて損失の勾配を求める方法です。略して逆伝播とも呼びます。" },
   },
   forwardPass: {
     home: "dl/backprop",
@@ -63,7 +63,7 @@ export const terms = {
   },
   backwardPass: {
     home: "dl/backprop",
-    term: { en: "backward pass", ja: "後ろ向きの計算（バックワードパス）" },
+    term: { en: "backward pass", ja: "バックワードパス（逆方向の計算）" },
     def: { en: "The trip from the loss back to the first layer that works out the gradient of every weight.", ja: "損失から最初の層まで戻りながら、すべての重みの勾配を求める計算です。" },
   },
   vanishingGradient: {
@@ -89,7 +89,7 @@ export const terms = {
   computationGraph: {
     home: "dl/autodiff",
     term: { en: "computation graph", ja: "計算グラフ" },
-    def: { en: "A drawing or record of a calculation. Each step is a node, and arrows show which results it uses.", ja: "計算の手順を表した図や記録です。1つ1つのステップが点になり、どの結果を使ったかを矢印で示します。" },
+    def: { en: "A drawing or record of a calculation. Each step is a node, and arrows show which results it uses.", ja: "計算の手順を表した図や記録です。各ステップが1つのノード（点）になり、どの結果を使ったかを矢印で示します。" },
   },
   reverseMode: {
     home: "dl/autodiff",
@@ -114,7 +114,7 @@ export const terms = {
   mlp: {
     home: "dl/architectures",
     term: { en: "multilayer perceptron (MLP)", ja: "多層パーセプトロン（MLP）" },
-    def: { en: "A network of layers where every neuron is connected to every number of the layer before it.", ja: "どのニューロンも、1つ前の層のすべての数とつながっているネットワークです。" },
+    def: { en: "A network of layers where every neuron is connected to every number of the layer before it.", ja: "層を重ねたネットワークで、どのニューロンも、1つ前の層のすべての数とつながっています。" },
   },
   inductiveBias: {
     home: "dl/architectures",
@@ -134,7 +134,7 @@ export const terms = {
   pooling: {
     home: "dl/architectures",
     term: { en: "pooling", ja: "プーリング" },
-    def: { en: "Shrinking a table of numbers by keeping one number per small block, such as the largest.", ja: "小さなブロックごとに、最大値などの1つの数だけを残して、数の表を縮める処理です。" },
+    def: { en: "Shrinking a table of numbers by keeping one number per small block, such as the largest.", ja: "小さなブロックごとに、最大値などの1つの数だけを保持して、数の表を縮める処理です。" },
   },
   cnn: {
     home: "dl/architectures",
@@ -189,7 +189,7 @@ export const terms = {
   dataLoader: {
     home: "dl/pytorch",
     term: { en: "DataLoader", ja: "DataLoader（データローダー）" },
-    def: { en: "The object that shuffles a dataset and hands it out one batch at a time.", ja: "データセットをかき混ぜ、バッチを1つずつ取り出して渡すオブジェクトです。" },
+    def: { en: "The object that shuffles a dataset and hands it out one batch at a time.", ja: "データセットの順番をランダムに並べ替え、バッチを1つずつ取り出して渡すオブジェクトです。" },
   },
   epoch: {
     home: "dl/pytorch",
@@ -234,7 +234,7 @@ export const terms = {
   weightInitialization: {
     home: "dl/activations",
     term: { en: "weight initialization", ja: "重みの初期化" },
-    def: { en: "Choosing how large the random starting weights are, so that signals keep their size from layer to layer.", ja: "層を通っても信号の大きさが保たれるように、ランダムな重みの初期値の大きさを決めることです。" },
+    def: { en: "Choosing how large the random starting weights are, so that signals keep their size from layer to layer.", ja: "層を通っても信号の大きさが保持されるように、ランダムな重みの初期値の大きさを決めることです。" },
   },
   batchNorm: {
     home: "dl/activations",

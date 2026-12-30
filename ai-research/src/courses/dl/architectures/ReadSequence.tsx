@@ -10,7 +10,7 @@ const CELLS: Readonly<Record<CellId, Bi>> = {
 };
 const KNOB: Readonly<Record<CellId, Bi>> = {
   rnn: { en: "Weight on the old state", ja: "前の状態に掛ける重み" },
-  lstm: { en: "Forget gate (1 keeps everything)", ja: "忘却ゲート（1ならすべて残す）" },
+  lstm: { en: "Forget gate (1 keeps everything)", ja: "忘却ゲート（1ならすべて保持）" },
 };
 
 export function ReadSequence() {
@@ -99,7 +99,7 @@ export function ReadSequence() {
         {share > 0.3 ? (
           <T en="The network can still tell which name came first." ja="どちらの名前で始まったかを、まだ区別できます。" />
         ) : share > 0.03 ? (
-          <T en="The trace of the first word is getting weak." ja="最初の単語の跡は、だいぶ薄くなっています。" />
+          <T en="The trace of the first word is getting weak." ja="最初の単語の痕跡は、だいぶ薄くなっています。" />
         ) : (
           <T
             en="The two lines have merged. The network can no longer choose between her and his."

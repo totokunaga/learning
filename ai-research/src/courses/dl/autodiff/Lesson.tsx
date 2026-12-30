@@ -37,7 +37,7 @@ export default function AutodiffLesson() {
         <T
           en={
             <>
-              The first is <Term id="numericalDifferentiation">numerical differentiation</Term>: nudge an input, run the
+              The first is <Term id="numericalDifferentiation">numerical differentiation</Term>. Nudge an input, run the
               program again, and see how far the output moved. It works on any program, but it needs one extra run per
               input, and the answer is never exact. The second is{" "}
               <Term id="symbolicDifferentiation">symbolic differentiation</Term>, which is what you do on paper. It is
@@ -136,8 +136,8 @@ export default function AutodiffLesson() {
         <T
           en={
             <>
-              An engine like this is short enough to read in one sitting. Here is one in Python. It handles three kinds
-              of step, and a real library handles many more, but the idea is complete.
+              An engine like this is short enough to read in one sitting. Here is one in Python. It handles only three
+              kinds of step, where a real library handles many more. But the idea is complete.
             </>
           }
           ja={
@@ -166,7 +166,7 @@ export default function AutodiffLesson() {
             <>
               入力も出力もたくさんある関数を考えます。その傾きは、出力ごとに1行、入力ごとに1列の表にすべて収まります。この表を
               <Term id="jacobian">ヤコビ行列</Term>
-              と呼びます。フォワードモードは、1つの入力からすべての出力へ進むので、1回で1列が埋まります。リバースモードは、1つの出力からすべての入力へ戻るので、1回で1行が埋まります。
+              と呼びます。フォワードモードは、1つの入力からすべての出力へ進むので、1回で1列が埋まります。一方、リバースモードは、1つの出力からすべての入力へ戻るので、1回で1行が埋まります。
             </>
           }
         />
@@ -188,8 +188,8 @@ export default function AutodiffLesson() {
               cells for each example. Instead, every kind of step comes with a small function that takes the gradient
               for its outputs, <Tex tex="v" />, and returns the gradient for its inputs, <Tex tex="v J" />. This is the{" "}
               <Term id="vectorJacobianProduct">vector-Jacobian product</Term>. If you invent a new kind of layer, this
-              is the only thing autodiff has to know about it. When you build it from existing steps, you get it for
-              free.
+              is the only thing autodiff has to know about it. When you build the layer from existing steps, you do not
+              have to write this function at all.
             </>
           }
           ja={
@@ -197,7 +197,7 @@ export default function AutodiffLesson() {
               ただし、ライブラリが表全体を作ることはありません。入力と出力が1,000個ずつある層だけでも、例1つにつき100万マスが必要になってしまうからです。その代わりに、ステップの種類ごとに小さな関数が用意されています。この関数は、出力についての勾配{" "}
               <Tex tex="v" /> を受け取り、入力についての勾配 <Tex tex="v J" /> を返します。これが
               <Term id="vectorJacobianProduct">ベクトル・ヤコビ行列積</Term>
-              です。新しい種類の層を考え出したときも、自動微分に教える必要があるのはこの関数だけです。しかも、すでにあるステップを組み合わせて作った層なら、それも自動で手に入ります。
+              です。新しい種類の層を考え出したときも、自動微分に教える必要があるのはこの関数だけです。しかも、すでにあるステップを組み合わせて作った層なら、この関数を書く必要すらありません。
             </>
           }
         />
@@ -205,8 +205,8 @@ export default function AutodiffLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="Reverse mode has a price: it must keep the values from the forward trip, so memory grows with the number of steps. Forward mode keeps nothing. That makes it a good fit for functions with few inputs and many outputs. Training a model is the opposite case, with one loss and billions of parameters, so deep learning libraries are built around reverse mode."
-            ja="リバースモードにも代償があります。行きで求めた値を取っておく必要があるので、ステップが増えるほどメモリも必要になるのです。一方、フォワードモードは何も取っておく必要がなく、入力が少なくて出力が多い関数に向いています。モデルの学習はちょうどその逆で、損失は1つ、パラメータは何十億個もあります。そのため、ディープラーニングのライブラリは、リバースモードを中心に作られています。"
+            en="Reverse mode has a price. It must keep the values from the forward trip, so memory grows with the number of steps. Forward mode keeps nothing, so it is a good fit for functions with few inputs and many outputs. Training a model is the opposite case, with one loss and billions of parameters, so deep learning libraries are built around reverse mode."
+            ja="リバースモードにも代償があります。行きで求めた値を保持しておく必要があるので、ステップが増えるほど多くのメモリが必要になるのです。一方、フォワードモードは何も保持する必要がないので、入力が少なくて出力が多い関数に向いています。モデルの学習はちょうどその逆で、損失は1つ、パラメータは何十億個もあります。そのため、ディープラーニングのライブラリは、リバースモードを中心に作られています。"
           />
         </p>
       </Callout>

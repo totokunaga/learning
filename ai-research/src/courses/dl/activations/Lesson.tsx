@@ -54,7 +54,7 @@ export default function ActivationsLesson() {
           ja={
             <>
               <Term id="relu">ReLU</Term>
-              は、合計がプラスならこの問題を解決してくれます。そこでの傾きが、いつも1だからです。計算もとても簡単です。ただし、どの例でも合計がマイナスになるニューロンには勾配がまったく届かず、二度と働かなくなるおそれがあります。
+              は、合計がプラスのときの傾きがいつも1なので、この問題を解決しました。しかも、計算がとても軽くて済みます。ただし、どの例でも合計がマイナスになるニューロンには勾配がまったく届かず、二度と働かなくなるおそれがあります。
               <Term id="gelu">GELU</Term>
               は、ReLUをなめらかにした曲線で、0に近いマイナスの合計も少し通します。2018年のBERTは、これを使っています。また、2023年のLLaMAなど、新しい言語モデルの多くは
               <Term id="swiglu">SwiGLU</Term>
@@ -103,8 +103,7 @@ export default function ActivationsLesson() {
               <Term id="weightInitialization">weight initialization</Term>. A neuron adds up <Tex tex="n" /> inputs, and
               the sum of <Tex tex="n" /> random numbers grows like <Tex tex="\sqrt{n}" />. Weights with a spread of{" "}
               <Tex tex="1/\sqrt{n}" /> cancel that growth. ReLU sets about half of the sums to 0, so it needs a bit
-              more, <Tex tex="\sqrt{2}/\sqrt{n}" />. In the stage below, the scale is the number on top of that
-              fraction.
+              more, <Tex tex="\sqrt{2}/\sqrt{n}" />. In the stage below, the scale is the numerator of that fraction.
             </>
           }
           ja={
@@ -114,8 +113,8 @@ export default function ActivationsLesson() {
               です。ニューロンは <Tex tex="n" /> 個の入力を足し合わせますが、
               <Tex tex="n" /> 個のランダムな数の合計は <Tex tex="\sqrt{n}" />{" "}
               に比例して大きくなります。そこで、重みのばらつきを <Tex tex="1/\sqrt{n}" />{" "}
-              にすると、ちょうど打ち消し合います。ReLUは合計の約半分を0にしてしまうので、もう少し大きい{" "}
-              <Tex tex="\sqrt{2}/\sqrt{n}" /> が必要です。次のステージの「大きさ」は、この分数の上の数を表しています。
+              にすると、この増え方をちょうど打ち消せます。ReLUは合計の約半分を0にしてしまうので、もう少し大きい{" "}
+              <Tex tex="\sqrt{2}/\sqrt{n}" /> が必要です。次のステージの「大きさ」は、この分数の分子にあたります。
             </>
           }
         />
@@ -139,8 +138,8 @@ export default function ActivationsLesson() {
           en={
             <>
               Good starting weights only help at the start. Training changes them, and the sizes drift again.
-              Normalization fixes them inside the network. Before the curve, each value has a mean subtracted from it
-              and is divided by the standard deviation, which is the square root of the{" "}
+              Normalization fixes them inside the network. Before the curve, it subtracts a mean from each value and
+              divides the result by the standard deviation, which is the square root of the{" "}
               <Term id="variance">variance</Term>. Then two learned numbers may stretch and shift the result, so the
               network keeps its freedom.
             </>
@@ -149,7 +148,7 @@ export default function ActivationsLesson() {
             <>
               ただし、よい初期値が役に立つのは最初だけです。学習が進むと重みが変わり、大きさはまたずれていきます。そこで、ネットワークの中で大きさを整えるのが正規化です。曲線に通す前に、それぞれの値から平均を引き、
               <Term id="variance">分散</Term>
-              の平方根である標準偏差で割ります。そのあと、学習で決まる2つの数を使って結果を伸ばしたりずらしたりできるので、ネットワークの自由度は失われません。
+              の平方根である標準偏差で割ります。そのあと、学習で決まる2つの数を使って結果を伸ばしたりずらしたりできるので、ネットワークの自由度は保持されます。
             </>
           }
         />
@@ -211,8 +210,8 @@ export default function ActivationsLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="Language models use layer normalization or RMSNorm. When a model writes text for one person, the batch may hold a single example, and there is nothing to average over. Sentences also have different lengths. Averaging inside one example avoids both problems. Batch normalization has another catch: after training it must switch to averages saved during training, so the model behaves differently in the two modes."
-            ja="言語モデルでは、レイヤー正規化かRMSNormが使われます。モデルが1人のために文章を書くときは、バッチに例が1つしかないことがあり、その場合は平均を取る相手がいないからです。また、文の長さもまちまちです。1つの例の中だけで平均を取れば、どちらの問題も起こりません。さらに、バッチ正規化にはもう1つ注意点があります。学習が終わったら、学習中に記録しておいた平均に切り替える必要があり、学習中とそのあとでモデルの動作が変わるのです。"
+            en="Language models use layer normalization or RMSNorm. When a model writes text for one person, the batch may hold a single example, and there is nothing to average over. Sentences also have different lengths. Averaging inside one example avoids both problems. Batch normalization has one more catch. After training it must switch to averages saved during training, so the model behaves differently in the two modes."
+            ja="言語モデルでは、レイヤー正規化かRMSNormが使われます。モデルが1人のために文章を書くときは、バッチに例が1つしかないことがあり、それでは平均を取る対象がありません。また、文の長さもまちまちです。1つの例の中だけで平均を取れば、どちらの問題も起こりません。さらに、バッチ正規化にはもう1つ注意点があります。学習が終わったら、学習中に記録しておいた平均に切り替える必要があるので、学習中とそのあとでモデルのふるまいが変わってしまうのです。"
           />
         </p>
       </Callout>
@@ -235,10 +234,10 @@ export default function ActivationsLesson() {
           ja={
             <>
               ここまでの曲線は、どれも1つの数だけを見ていました。しかし、分類器や言語モデルの最後の層では、すべてのスコアをまとめて見る必要があります。答えが
-              <Term id="probabilityDistribution">確率分布</Term>でなければならないからです。その役割を持つのが
+              <Term id="probabilityDistribution">確率分布</Term>でなければならないからです。その役割を果たすのが
               <Term id="softmax">ソフトマックス</Term>
               です。まず、約2.718の数 <Tex tex="e" />{" "}
-              をスコアの回数だけ掛けた値（eのスコア乗）を求めます。こうすると、結果は必ずプラスになります。次に、それぞれを全体の合計で割ります。たとえば、スコアが2、1、0なら、確率は約0.67、0.24、0.09になります。
+              を、それぞれのスコアで累乗します（eのスコア乗）。こうすると、結果は必ずプラスになります。次に、それぞれを全体の合計で割ります。たとえば、スコアが2、1、0なら、確率は約0.67、0.24、0.09になります。
             </>
           }
         />

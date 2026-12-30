@@ -41,8 +41,8 @@ export default function BackpropLesson() {
               The trip there is the <Term id="forwardPass">forward pass</Term>. Each <Term id="neuron">neuron</Term>{" "}
               computes its value from the values before it, until the last one gives the prediction, written ŷ and read
               "y hat". Then you compare the prediction with the target, which is the right answer, and get the{" "}
-              <Term id="loss">loss</Term>. The network below uses the squared error: subtract the target and multiply
-              the result by itself.
+              <Term id="loss">loss</Term>. The network below uses the squared error. Subtract the target from the
+              prediction and multiply the result by itself.
             </>
           }
           ja={
@@ -50,7 +50,7 @@ export default function BackpropLesson() {
               行きの計算を<Term id="forwardPass">順伝播</Term>と呼びます。それぞれの<Term id="neuron">ニューロン</Term>
               が、1つ前の値から自分の値を計算していき、最後のニューロンが予測を出します。予測はŷと書き、「ワイハット」と読みます。次に、予測を目標（正解の値）と比べて、
               <Term id="loss">損失</Term>
-              を求めます。下のネットワークの損失は二乗誤差で、予測から目標を引き、その差を2回掛けた値です。
+              を求めます。下のネットワークの損失は二乗誤差で、予測から目標を引き、その差を2乗した値です。
             </>
           }
         />
@@ -74,7 +74,7 @@ export default function BackpropLesson() {
             <>
               では、すべての重みに同じ質問をしてみましょう。「あなたが少し増えたら、損失はどれだけ変わりますか？」最初の層の重みは、損失に直接はつながっていません。重みが変わると隠れ層のニューロンが変わり、それによって予測が変わり、最後に損失が変わります。このつながりの1つ1つに
               <Term id="localSlope">局所的な傾き</Term>があり、<Term id="chainRule">連鎖律</Term>
-              によれば、それらを掛け合わせれば答えが出ます。
+              によると、それらを掛け合わせたものが答えになります。
             </>
           }
         />
@@ -118,9 +118,10 @@ export default function BackpropLesson() {
           }
           ja={
             <>
-              予測から損失への傾きは、どの重みの掛け算にも出てきます。そこで、いちばん後ろから始めて、この傾きを1回だけ計算し、手前のニューロンに渡します。受け取ったニューロンは、自分の局所的な傾きを掛けて、さらに手前へ渡していきます。この方法が
-              <Term id="backpropagation">逆伝播</Term>で、帰りの計算を<Term id="backwardPass">バックワードパス</Term>
-              と呼びます。
+              予測から損失への傾きは、どの重みの掛け算にも出てきます。そこで、いちばん後ろから始めて、この傾きを1回だけ計算し、手前のニューロンに渡します。受け取ったニューロンは、自分の局所的な傾きを掛けて、さらに手前へ渡していきます。この方法を
+              <Term id="backpropagation">誤差逆伝播法</Term>
+              と呼び、ふつうは略して逆伝播と言います。また、この帰りの計算は
+              <Term id="backwardPass">バックワードパス</Term>と呼ばれます。
             </>
           }
         />
@@ -145,7 +146,7 @@ export default function BackpropLesson() {
           }
           ja={
             <>
-              では、こうして求めた数は何の役に立つのでしょうか？勾配は、一種の予測です。ある重みの勾配が-3なら、その重みを0.1増やすと、損失はおよそ-0.3だけ変わるはずです。「およそ」と言ったのは、動くにつれて傾き自体も変わるからです。学習で、大きな1歩ではなく小さな歩みを何度も重ねるのは、このためです。
+              では、こうして求めた数は何の役に立つのでしょうか？勾配は、一種の予測です。ある重みの勾配が-3なら、その重みを0.1増やすと、損失はおよそ-0.3だけ変わるはずです。「およそ」と言ったのは、動くにつれて傾き自体も変わるからです。学習で、大きく1歩動くのではなく小さなステップを何度も重ねるのは、このためです。
             </>
           }
         />
@@ -177,7 +178,7 @@ export default function BackpropLesson() {
           }
           ja={
             <>
-              同じ傾きは、重みを1つずつ少しだけずらし、そのたびにネットワークを動かし直しても求められます。しかし、重みが10億個あれば、たった1歩のために順伝播を10億回も行うことになります。逆伝播なら、必要なのは順伝播1回とバックワードパス1回だけです。両方を合わせた計算量は、重みがいくつあっても、ふつうは順伝播だけの場合の2〜3倍で済みます。その代わりに必要になるのがメモリです。バックワードパスは順伝播で出てきた値を使うので、ネットワークはそれらを取っておかなければなりません。
+              同じ傾きは、重みを1つずつ少しだけずらし、そのたびにネットワークを動かし直しても求められます。しかし、重みが10億個あれば、たった1歩のために順伝播を10億回も行うことになります。逆伝播なら、必要なのは順伝播1回とバックワードパス1回だけです。両方を合わせた計算量は、重みがいくつあっても、ふつうは順伝播だけの場合の2〜3倍で済みます。その代わりに必要になるのがメモリです。バックワードパスは順伝播で出てきた値を使うので、ネットワークはそれらを保持しておかなければなりません。
             </>
           }
         />
@@ -195,7 +196,7 @@ export default function BackpropLesson() {
           }
           ja={
             <>
-              また、逆伝播には弱点もあります。後ろへ戻る途中で、勾配には、層ごとにその層の傾きと重みが掛けられます。掛ける数がほとんど1より小さいと、深いネットワークでは小さな数を何度も掛けることになり、最初のほうの層には勾配がほとんど届きません。これが
+              また、逆伝播には弱点もあります。後ろへ戻る途中で、勾配には、層ごとにその層の傾きと重みが掛けられます。掛かる数の多くが1より小さいと、深いネットワークでは小さな数を何度も掛けることになり、最初のほうの層には勾配がほとんど届きません。これが
               <Term id="vanishingGradient">勾配消失</Term>
               と呼ばれる問題です。前のページで使ったS字形の曲線は、傾きがどこでも0.25以下なので、よくある原因の1つです。
             </>
@@ -214,7 +215,7 @@ export default function BackpropLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en="This demo uses one fixed factor for every layer. In a real network each layer has its own, but the lesson holds: a deep network trains well only when the typical factor stays close to 1. Three later ideas in this phase exist to keep it there. They are careful starting weights, normalization, and residual connections."
+            en="This demo uses one fixed factor for every layer. In a real network each layer has its own factor, but the lesson still holds. A deep network trains well only when the typical factor stays close to 1. Three later ideas in this phase keep it there: careful starting weights, normalization, and residual connections."
             ja="このデモでは、どの層でも同じ数を掛けています。実際のネットワークでは層ごとに違いますが、大事な点は変わりません。深いネットワークがうまく学習できるのは、掛かる数がだいたい1に近いときだけです。このフェーズでこのあと学ぶ、重みの初期値の決め方、正規化、残差接続の3つは、どれもこの数を1の近くに保つための工夫です。"
           />
         </p>

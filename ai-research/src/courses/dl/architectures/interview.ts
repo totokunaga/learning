@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "It helps in a project with a few thousand medical images. A CNN already knows that a shape means the same thing anywhere, so it does not spend examples on learning that.\n\nIt hurts when the important link is far away, such as a word that depends on another one 500 words earlier. A convolution with small filters needs many layers before the two can meet. The Vision Transformer paper showed the trade-off. It did worse than comparable CNNs when trained on about a million images, and matched or beat them after pre-training on 14 million to 300 million.",
-      ja: "役に立つのは、たとえば医療画像が数千枚しかないような場合です。CNNは、同じ形ならどこにあっても同じ意味を持つと最初から仮定しているので、それを学ぶために例を使わずに済みます。\n\n逆効果になるのは、大事な関係が遠くにある場合です。たとえば、500語前の単語に意味が左右される単語があるとします。小さなフィルターの畳み込みでは、何層も重ねないと2つの単語が出会えません。この得失は、Vision Transformerの論文にも表れています。約100万枚の画像で学習したときは同じ規模のCNNに劣りましたが、1400万枚から3億枚で事前学習すると、並ぶか上回る結果になりました。",
+      ja: "役に立つのは、たとえば医療画像が数千枚しかないような場合です。CNNは、同じ形ならどこにあっても同じ意味を持つと最初から仮定しているので、それを学ぶために例を使わずに済みます。\n\n逆効果になるのは、大事な関係が遠くにある場合です。たとえば、500語前の単語に意味が左右される単語があるとします。小さなフィルターの畳み込みでは、何層も重ねないと2つの単語が出会えません。このトレードオフは、Vision Transformerの論文にも表れています。約100万枚の画像で学習したときは同じ規模のCNNに劣りましたが、1400万枚から3億枚で事前学習すると、並ぶか上回る結果になりました。",
     },
   },
 ];

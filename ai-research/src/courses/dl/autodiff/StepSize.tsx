@@ -20,15 +20,15 @@ const AUTODIFF = SINE.ok ? reverseMode(record(SINE.expr, { a: X })).at(-1)!.slop
 const STORY: Readonly<Record<Trouble, Bi>> = {
   curve: {
     en: "The step is so large that the curve bends inside it. A smaller step would help.",
-    ja: "1歩が大きすぎて、その間に曲線が曲がってしまっています。もっと小さくすると、よくなります。",
+    ja: "ずらす量が大きすぎて、その間で曲線が曲がってしまっています。もっと小さくすると、よくなります。",
   },
   rounding: {
     en: "The step is too small. The two values are almost the same number, and the computer has rounded away the digits that tell them apart.",
-    ja: "1歩が小さすぎます。2つの値がほとんど同じ数になり、違いを表す桁がコンピュータの丸めで失われています。",
+    ja: "ずらす量が小さすぎます。2つの値がほとんど同じ数になり、違いを表す桁がコンピュータの丸めで失われています。",
   },
   best: {
     en: "This is about as good as nudging gets. Any other step size is worse.",
-    ja: "少しずらす方法では、このあたりが限界です。1歩をこれより大きくしても小さくしても、誤差は増えます。",
+    ja: "少しずらす方法では、このあたりが限界です。ずらす量をこれより大きくしても小さくしても、誤差は増えます。",
   },
 };
 

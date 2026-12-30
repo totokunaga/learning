@@ -8,7 +8,7 @@ export const interview: Interview = [
       ja: "ニューラルネットワークには、なぜ非線形の活性化関数が必要なのですか？",
     },
     short: {
-      en: "Because without one, any number of layers does the same work as a single layer. The network could only draw straight boundaries.",
+      en: "Because without one, any number of layers does the same work as a single layer. So the network could only draw straight boundaries.",
       ja: "活性化関数がないと、何層重ねても1つの層と同じ計算しかできないからです。その場合、まっすぐな境界しか引けません。",
     },
     answer: {

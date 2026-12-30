@@ -13,14 +13,14 @@ export const interview: Interview = [
     },
     answer: {
       en: "The Jacobian of a loss with n parameters is a single row with n cells. Reverse mode fills a row in one pass. Forward mode fills a column per pass, so it needs n passes. With 7 billion parameters at 1 ms per pass, that is about 81 days for one training step.\n\nReverse mode pays with memory, because it keeps the values of the forward pass. Forward mode is still useful for functions with few inputs, and for multiplying a gradient's own slopes by a vector when it is combined with reverse mode.",
-      ja: "パラメータがn個ある損失のヤコビ行列は、マスがn個並んだ1行の表です。リバースモードは1回で1行を埋めますが、フォワードモードは1回で1列しか埋めないので、n回必要です。パラメータが70億個で、1回に1ミリ秒かかるとすると、学習の1ステップだけで約81日かかる計算になります。\n\nその代わり、リバースモードは順伝播の値を保存するので、メモリを多く使います。フォワードモードも、入力が少ない関数では役に立ちます。また、リバースモードと組み合わせて、勾配のさらに傾き（2階微分）とベクトルの積を求めるときにも使われます。",
+      ja: "パラメータがn個ある損失のヤコビ行列は、マスがn個並んだ1行の表です。リバースモードは1回で1行を埋めますが、フォワードモードは1回で1列しか埋めないので、n回必要です。パラメータが70億個で、1回に1ミリ秒かかるとすると、学習の1ステップだけで約81日かかる計算になります。\n\nその代わり、リバースモードは順伝播の値を保持するので、メモリを多く使います。フォワードモードも、入力が少ない関数では役に立ちます。また、リバースモードと組み合わせて、2階微分（勾配の傾き）にベクトルを掛けた積を求めるときにも使われます。",
     },
   },
   {
     tracks: ["engineer"],
     question: {
       en: "You wrote the backward function of a new operation by hand. How do you check that it is right?",
-      ja: "新しい演算の逆向きの計算を、手で書きました。正しいかどうかを、どのように確かめますか？",
+      ja: "新しい演算について、逆方向の計算をする関数を手で書きました。それが正しいかどうかを、どのように確かめますか？",
     },
     short: {
       en: "Compare it with numerical differentiation on small random inputs, using 64-bit numbers. PyTorch has torch.autograd.gradcheck for this.",
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Nudge each input up and down by a small amount such as 1e-6, measure the slope, and compare it with what your function returns. They should agree within a small tolerance.\n\nUse 64-bit numbers, because with 32-bit ones rounding hides the answer. The PyTorch documentation warns that the check will likely fail with less precision. Also avoid inputs that sit exactly on a corner, such as 0 for ReLU. There is no single slope there, so the two methods can disagree even when your code is right.",
-      ja: "それぞれの入力を 1e-6 のようにわずかに増減させて傾きを測り、自分の関数が返す値と比べます。小さな許容範囲の中で一致するはずです。\n\nこのとき、必ず64ビットの数を使います。32ビットでは、丸め誤差に答えが埋もれてしまうからです。PyTorchのドキュメントにも、精度の低い数ではこの確認が失敗しやすいと書かれています。また、ReLUの0のように、ちょうど角にあたる入力は避けましょう。そこでは傾きが1つに決まらないので、コードが正しくても2つの方法の結果がずれることがあります。",
+      ja: "それぞれの入力を 1e-6 のようにわずかに増減させて傾きを測り、自分の関数が返す値と比べます。両者は、小さな許容誤差の範囲で一致するはずです。\n\nこのとき、必ず64ビットの数を使います。32ビットでは、丸め誤差に答えが埋もれてしまうからです。PyTorchのドキュメントにも、精度の低い数ではこの確認が失敗しやすいと書かれています。また、ReLUの0のように、ちょうど角にあたる入力は避けましょう。そこでは傾きが1つに決まらないので、コードが正しくても2つの方法の結果がずれることがあります。",
     },
   },
   {

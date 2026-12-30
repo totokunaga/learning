@@ -8,7 +8,7 @@ export const interview: Interview = [
       ja: "Transformerでは、なぜバッチ正規化ではなくレイヤー正規化が使われるのですか？",
     },
     short: {
-      en: "Because layer normalization uses only the numbers of one example, so it works the same for any batch size and in training and use. Batch normalization depends on which other examples are in the batch.",
+      en: "Because layer normalization uses only the numbers of one example, so it works the same for any batch size, both in training and in use. Batch normalization depends on which other examples are in the batch.",
       ja: "レイヤー正規化は1つの例の中の数だけを使うので、バッチの大きさに関係なく、学習中もそのあとも同じように働くからです。バッチ正規化の結果は、同じバッチにどんな例があるかによって変わります。",
     },
     answer: {
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "ReLU sets about half of the sums to zero, so it halves the average squared value of the signal. The weights must make up for that factor of 2, which gives a standard deviation of √2/√n. This is called He or Kaiming initialization. √2 to the power of 30 is 2 to the power of 15, or 32,768.\n\nIn practice, log the spread of each layer's output for one batch before a long run. It takes a minute, and it also shows neurons that never switch on.",
-      ja: "ReLUは合計の約半分を0にするので、信号の2乗の平均が半分になります。重みのほうでこの2倍の差を埋めるには、標準偏差を √2/√n にします。これはHeの初期化、またはKaimingの初期化と呼ばれます。なお、√2の30乗は2の15乗、つまり32,768です。\n\n実際には、長い学習を始める前に、バッチ1つを流して各層の出力のばらつきを記録しましょう。1分ほどで終わり、一度も働かないニューロンが見つかることもあります。",
+      ja: "ReLUは合計の約半分を0にするので、信号の2乗の平均が半分になります。この半分になる分を重みで補うには、標準偏差を √2/√n にします。これは「Heの初期値」、または「Kaimingの初期値」と呼ばれます。なお、√2の30乗は2の15乗、つまり32,768です。\n\n実際には、長い学習を始める前に、バッチ1つを流して各層の出力のばらつきを記録しましょう。1分ほどで終わり、一度も働かないニューロンが見つかることもあります。",
     },
   },
   {
