@@ -100,7 +100,7 @@ export function ShatterPoints() {
         ) : count === "4" ? (
           <T
             en={`Out of ${cases.length} colorings, ${cases.length - done} are impossible for a line. Wherever you put four points, at least 2 stay impossible. So lines can shatter 3 points but never 4, and their VC dimension is 3.`}
-            ja={`${cases.length}通りの色分けのうち、${cases.length - done}通りは直線では作れません。4つの点をどこに置いても、少なくとも2通りは残ります。直線が粉砕できるのは3点までなので、直線のVC次元は3です。`}
+            ja={`${cases.length}通りの色分けのうち、${cases.length - done}通りは直線では作れません。4つの点をどこに置いても、少なくとも2通りは作れないままです。直線が粉砕できるのは3点までなので、直線のVC次元は3です。`}
           />
         ) : (
           <T

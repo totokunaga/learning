@@ -106,7 +106,7 @@ export function Machines() {
         ) : over ? (
           <T
             en={`${coins(g)} coins from 30 pulls. Machine ${NAMES[best]} was the best one, and it got ${g.pulls[best]} of the pulls. Always pulling it would pay about ${(30 * BEST).toFixed(0)} coins.`}
-            ja={`30回で${coins(g)}枚でした。いちばんよい台は${NAMES[best]}で、そのうち${g.pulls[best]}回を使っています。もし${NAMES[best]}だけを引き続けていれば、約${(30 * BEST).toFixed(0)}枚になるはずです。`}
+            ja={`30回で${coins(g)}枚でした。いちばんよい台は${NAMES[best]}で、30回のうち${g.pulls[best]}回をこの台に使いました。もし${NAMES[best]}だけを引き続けていれば、約${(30 * BEST).toFixed(0)}枚になるはずです。`}
           />
         ) : used === 0 ? (
           <T en="Four machines, and you know nothing about them. Each pull pays one coin or nothing." ja="4台の機械について、まだ何もわかっていません。1回引くと、コインが1枚出るか、何も出ないかのどちらかです。" />

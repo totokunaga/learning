@@ -106,7 +106,7 @@ export function BestAxis() {
       <div className="controls">
         <Slider label={{ en: "Angle", ja: "角度" }} min={0} max={179} step={1} value={Math.round(deg) % 180} format={(v) => `${v}°`} onChange={face} />
         <button type="button" className="btn primary" aria-pressed={flat} onClick={() => setFlat(!flat)}>
-          {flat ? <T en="Bring the flowers back" ja="花を元に戻す" /> : <T en="Keep only the shadows" ja="影だけを残す" />}
+          {flat ? <T en="Bring the flowers back" ja="花を元に戻す" /> : <T en="Keep only the shadows" ja="影だけを保持する" />}
         </button>
         <button
           type="button"

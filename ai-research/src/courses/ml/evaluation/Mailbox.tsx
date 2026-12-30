@@ -170,7 +170,7 @@ export function Mailbox() {
               ja={`迷惑メールと判定した${flagged}通のうち、本物は${counts.caught}通です。また、${spam}通の迷惑メールのうち、捕まえたのは${counts.caught}通です。`}
             />
             {recall >= 0.9 && precision! < 0.6 ? (
-              <T en="Almost nothing slips through, but much of what you flag is innocent." ja="見逃しはほとんどありませんが、捕まえたものの多くは無実のメールです。" />
+              <T en="Almost nothing slips through, but much of what you flag is innocent." ja="見逃しはほとんどありませんが、捕まえたものの多くはふつうのメールです。" />
             ) : recall < 0.6 && precision! >= 0.9 ? (
               <T en="When the filter speaks up, you can trust it, but it stays silent about a lot of spam." ja="判定が出たときは信用できますが、多くの迷惑メールを見逃しています。" />
             ) : (

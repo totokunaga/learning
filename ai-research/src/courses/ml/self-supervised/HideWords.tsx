@@ -90,7 +90,7 @@ export function HideWords() {
         ) : best.word === answer ? (
           <T
             en={`The best guess is "${best.word}", with a probability of ${percent(best.p).en}, and it is right. The sentence itself held the answer.`}
-            ja={`いちばんの予測は「${best.word}」（確率${percent(best.p).ja}）で、正解です。答え合わせに必要な答えは、文そのものの中にありました。`}
+            ja={`いちばんの予測は「${best.word}」（確率${percent(best.p).ja}）で、正解です。正解は、文そのものの中にありました。`}
           />
         ) : (
           <T

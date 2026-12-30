@@ -24,11 +24,11 @@ export const interview: Interview = [
     },
     short: {
       en: "Because you chose the winner by its validation score, so that score is partly luck. Only data that played no part in any choice gives an unbiased estimate.",
-      ja: "検証データの点数で最もよいモデルを選ぶと、その点数には運がまじってしまうからです。偏りのない値を出せるのは、どの選択にも使わなかったデータだけです。",
+      ja: "検証データの点数でもっともよいモデルを選ぶと、その点数には運がまじってしまうからです。偏りのない値を出せるのは、どの選択にも使わなかったデータだけです。",
     },
     answer: {
       en: "The effect grows with the number of settings you compare and shrinks with the size of the validation set. With three settings and 100,000 examples you would hardly notice it. With hundreds of settings and 500 examples it can be larger than the improvement you claim.\n\nThe same thing happens slowly to public benchmarks. If a team looks at a benchmark after every experiment and keeps what helps, it works as a validation set, whatever its name says. Keep a second test that nobody looks at during development. With little data, use cross-validation for the choices and still hold out a final test.",
-      ja: "この影響は、比べる設定の数が多いほど大きくなり、検証データが大きいほど小さくなります。設定が3通りで例が100,000件あれば、ほとんど気づかない程度です。しかし、設定が数百通りで例が500件しかなければ、主張したい改善の幅より大きくなることもあります。\n\n同じことは、公開されたベンチマークでも少しずつ起こります。実験のたびにベンチマークを見て、点数が上がった変更だけを残していくと、名前が何であれ、それは検証データとして働いています。そこで、開発中はだれも見ないテストを別に用意しておきます。データが少ない場合は、選ぶ作業に交差検証を使い、それとは別に最後のテスト用のデータも取っておきます。",
+      ja: "この影響は、比べる設定の数が多いほど大きくなり、検証データが大きいほど小さくなります。設定が3通りで例が100,000件あれば、ほとんど気づかない程度です。しかし、設定が数百通りで例が500件しかなければ、主張したい改善の幅より大きくなることもあります。\n\n同じことは、公開されたベンチマークでも少しずつ起こります。実験のたびにベンチマークを見て、点数が上がった変更だけを保持していくと、名前が何であれ、それは検証データとして働いています。そこで、開発中はだれも見ないテストを別に用意しておきます。データが少ない場合は、選ぶ作業に交差検証を使い、それとは別に最後のテスト用のデータも取っておきます。",
     },
   },
   {

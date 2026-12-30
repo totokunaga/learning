@@ -109,7 +109,7 @@ export default function SelfSupervisedLesson() {
           }
           ja={
             <>
-              画素は、単語のように隠して当てるのが難しいため、画像のモデルでは、別の無料の問題をよく使います。「この2枚は、同じものを写しているか？」という問題です。1枚の写真を、切り抜いたり色をずらしたりして、2通りに変えます。このような加工を
+              画素は、単語のように隠して当てるのが難しいため、画像のモデルでは、ラベルづけの手間がかからない別の問題をよく使います。「この2枚は、同じものを写しているか？」という問題です。1枚の写真を、切り抜いたり色をずらしたりして、2通りに変えます。このような加工を
               <Term id="dataAugmentation">データ拡張</Term>
               と呼び、できた2枚を1つのペアにします。
               <Term id="contrastiveLearning">対照学習</Term>
@@ -195,11 +195,11 @@ export default function SelfSupervisedLesson() {
           }
           ja={
             <>
-              画像のペアを当てるだけのモデルには、使い道がありません。価値があるのは表現のほうです。大事なことを残し、そうでないことを捨てた表現がすでにあれば、新しい課題に必要なラベルはごくわずかですみます。ある課題で学んだことを別の課題に使うことを
+              画像のペアを当てるだけのモデルには、使い道がありません。価値があるのは表現のほうです。大事なことを保持し、そうでないことを捨てた表現がすでにあれば、新しい課題に必要なラベルはごくわずかですみます。ある課題で学んだことを別の課題に使うことを
               <Term id="transferLearning">転移学習</Term>
               と呼びます。言語モデルでは、ラベルのない文章で学ぶ最初の段階を
               <Term id="pretraining">事前学習</Term>
-              と呼び、そのあと、選んだ小さなデータでさらに学習することを
+              と呼び、そのあと、目的に合わせて選んだ小さなデータセットでさらに学習することを
               <Term id="fineTuning">ファインチューニング</Term>
               と呼びます。
             </>
@@ -219,7 +219,7 @@ export default function SelfSupervisedLesson() {
         <p>
           <T
             en="In the SimCLR paper, a model pre-trained without labels was then fine-tuned on only 1% of the labels in ImageNet, a large collection of labeled photos. The right answer was among its top five guesses 85.8% of the time. That beat AlexNet, a famous network from 2012 that had learned from all the labels."
-            ja="SimCLRの論文では、ラベルなしで事前学習したモデルを、ImageNetというラベルつきの大きな写真集のうち、わずか1%のラベルだけでファインチューニングしました。すると、上位5つの予測の中に正解が入る割合が85.8%になりました。これは、すべてのラベルで学習した2012年の有名なネットワーク、AlexNetを上回る成績です。"
+            ja="SimCLRの論文では、ラベルなしで事前学習したモデルを、ラベルつき写真の大規模なデータセットImageNetのうち、わずか1%のラベルだけでファインチューニングしました。すると、上位5つの予測の中に正解が入る割合が85.8%になりました。これは、すべてのラベルで学習した2012年の有名なネットワーク、AlexNetを上回る成績です。"
           />
         </p>
       </Callout>

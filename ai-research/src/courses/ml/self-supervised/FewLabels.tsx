@@ -89,7 +89,7 @@ export function FewLabels() {
       />
       <Readout>
         {labeled.length === 0 ? (
-          <T en="With no labels, the model cannot name anything. Click a picture to label it." ja="ラベルが1つもないので、何の形かを答えられません。画像をクリックして、ラベルをつけましょう。" />
+          <T en="With no labels, the model cannot name anything. Click a picture to label it." ja="ラベルが1つもないので、モデルはどの画像にも名前をつけられません。画像をクリックして、ラベルをつけましょう。" />
         ) : (
           <T
             en={`Each picture without a label takes the name of the closest labeled picture. Over 300 random picks of one label per shape, raw pixels get ${typical.pixels.toFixed(1)} of 12 right on average, and these representations get ${typical.representation.toFixed(1)}.`}

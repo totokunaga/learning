@@ -163,7 +163,7 @@ export function Flowers() {
             ) : (
               <T
                 en={`${data.length - fit!.right} training flowers, ringed in red, sit on the wrong side of the boundary.`}
-                ja={`赤い丸で囲んだ${data.length - fit!.right}本の学習用の花は、境界線の反対側にあります。`}
+                ja={`赤い丸で囲んだ${data.length - fit!.right}本の学習用の花は、境界線の間違った側にあります。`}
               />
             )}
           </>

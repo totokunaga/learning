@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Take a spam email to which the model gives a 0.01% chance of being spam. The sigmoid is nearly flat there, so the squared error barely changes when a weight moves. With cross-entropy the flat part cancels out, and the gradient with respect to the weighted sum is just p - y, close to its largest possible size.\n\nThere is a second reason. Minimizing cross-entropy is the same as choosing the parameters that make the observed labels most probable. For logistic regression it also gives a bowl-shaped loss with no false valleys.",
-      ja: "たとえば、迷惑メールなのに、モデルが「迷惑メールである確率は0.01%」と予測したとします。この付近ではシグモイドがほぼ平らなので、重みを動かしても2乗誤差はほとんど変わりません。交差エントロピーでは、この平らな部分がちょうど打ち消され、重みつきの和に対する勾配は p − y だけになります。この場合は、取りうる最大の大きさに近い値です。\n\n理由はもう1つあります。交差エントロピーを最小にすることは、観測されたラベルが最も起こりやすくなるパラメータを選ぶことと同じです。さらに、ロジスティック回帰では損失がおわんの形になり、途中の谷にはまることがありません。",
+      ja: "たとえば、迷惑メールなのに、モデルが「迷惑メールである確率は0.01%」と予測したとします。この付近ではシグモイドがほぼ平らなので、重みを動かしても2乗誤差はほとんど変わりません。交差エントロピーでは、この平らな部分がちょうど打ち消され、重みつきの和に対する勾配は p − y だけになります。この場合は、取りうる最大の大きさに近い値です。\n\n理由はもう1つあります。交差エントロピーを最小にすることは、観測されたラベルがもっとも起こりやすくなるパラメータを選ぶことと同じです。さらに、ロジスティック回帰では損失がおわんの形になり、途中の谷にはまることがありません。",
     },
   },
   {

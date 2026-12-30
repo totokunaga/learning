@@ -135,12 +135,12 @@ export function Centers() {
         ) : s.next === "move" ? (
           <T
             en="Each point now belongs to its nearest center. Next, each center moves to the average position of its own points."
-            ja="それぞれの点が、いちばん近い中心のものになりました。次は、それぞれの中心が、自分の点の平均の位置へ動きます。"
+            ja="それぞれの点が、いちばん近い中心に割り当てられました。次は、それぞれの中心が、自分の点の平均の位置へ動きます。"
           />
         ) : s.owner ? (
           <T en="The centers have moved, so some points may now be closer to a different one. Color them again." ja="中心が動いたので、別の中心のほうが近くなった点があるかもしれません。もう一度、色をつけましょう。" />
         ) : (
-          <T en={`${d.points.length} points and no labels. The centers do not own any points yet.`} ja={`点が${d.points.length}個あり、ラベルはありません。中心は、まだどの点も持っていません。`} />
+          <T en={`${d.points.length} points and no labels. The centers do not own any points yet.`} ja={`点が${d.points.length}個あり、ラベルはありません。まだ、どの点もどの中心にも割り当てられていません。`} />
         )}
         {" "}
         {id === "island" && s.next === "done" && k === 2 && t({ en: "The border runs straight across the island. K-means always divides the picture with straight lines, so it cannot find a ring.", ja: "ただし、境界は島の上をまっすぐ横切っています。k平均法は必ずまっすぐな線で区切るので、輪の形をしたグループは見つけられません。" })}

@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "In supervised learning, every example says what the output should have been, and the dataset does not change while you train. In RL, a reward of 0.3 does not say whether another action would have earned 0.9.\n\nThe data also shifts. When the policy improves, it visits different states, so old experience describes a situation that no longer comes up. This is one reason RL training is often unstable, and why results vary between random seeds. Report several seeds, not one.",
-      ja: "教師あり学習では、どの例にも、出力がどうあるべきだったかが書かれています。また、学習の途中でデータセットが変わることもありません。一方、強化学習で0.3という報酬をもらっても、別の行動なら0.9だったのかどうかはわかりません。\n\nデータも動いていきます。方策がよくなると、訪れる状態が変わるため、古い経験は、もう起こらない状況の記録になってしまいます。強化学習の学習が不安定になりやすく、乱数の種によって結果が変わる理由の1つは、これです。そのため、結果を報告するときは、1つではなく複数の種で試します。",
+      ja: "教師あり学習では、どの例にも、出力がどうあるべきだったかが書かれています。また、学習の途中でデータセットが変わることもありません。一方、強化学習で0.3という報酬をもらっても、別の行動なら0.9だったのかどうかはわかりません。\n\nデータも動いていきます。方策がよくなると、訪れる状態が変わるため、古い経験は、もう起こらない状況の記録になってしまいます。強化学習の学習が不安定になりやすく、乱数シードによって結果が変わる理由の1つは、これです。そのため、結果を報告するときは、1つではなく複数のシードで試します。",
     },
   },
   {
@@ -39,7 +39,7 @@ export const interview: Interview = [
     },
     short: {
       en: "I would first check that it explores, by raising epsilon or making the policy more random. Then I would check the reward itself, since the agent may be doing exactly what the reward asks for.",
-      ja: "まず、εを上げるか方策のランダムさを増やして、きちんと探索しているかを確かめます。次に報酬を確かめますが、これは、報酬どおりに動いた結果がその行動なのかもしれないからです。",
+      ja: "まず、εを上げるか方策のランダムさを増やして、きちんと探索しているかを確かめます。次に、エージェントは報酬が求めるとおりに動いているだけかもしれないので、報酬そのものを確かめます。",
     },
     answer: {
       en: "Log how often each action is chosen. If one action takes almost every choice early in training, the agent locked on to the first thing that worked. A common fix is to start with much exploration and reduce it over time.\n\nIf it does explore and still comes back, compute the return of the repeated action and of the one you wanted, by hand. Often the reward really is higher for the dull action, such as a robot that stands still because moving costs points. That is a bug in the reward, and no amount of training will fix it.",

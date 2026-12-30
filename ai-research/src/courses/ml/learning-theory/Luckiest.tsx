@@ -66,7 +66,7 @@ export function Luckiest() {
       </Plot>
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => setChecked(true)} disabled={checked}>
-          <T en="Test the luckiest on 20,000 new examples" ja="最も幸運な人を、新しい20,000問で試す" />
+          <T en="Test the luckiest on 20,000 new examples" ja="いちばん運のよい人を、新しい20,000問で試す" />
         </button>
         <button type="button" className="btn" onClick={() => change(() => setRound(round + 1))}>
           <T en="Draw a new sample" ja="サンプルを取り直す" />
@@ -74,7 +74,7 @@ export function Luckiest() {
       </div>
       <Stats
         items={[
-          { name: { en: "Luckiest guesser, error on the sample", ja: "最も幸運な人の、サンプルでの誤り率" }, value: pct(best) },
+          { name: { en: "Luckiest guesser, error on the sample", ja: "いちばん運のよい人の、サンプルでの誤り率" }, value: pct(best) },
           { name: { en: "Same guesser, error on new examples", ja: "同じ人の、新しい例での誤り率" }, value: checked ? pct(fresh) : "?" },
           { name: { en: "Largest gap the bound allows", ja: "上限の式が許す最大のずれ" }, value: gap >= 0.5 ? t({ en: "any", ja: "制限なし" }) : `±${pct(gap)}` },
         ]}
@@ -89,7 +89,7 @@ export function Luckiest() {
           ja={
             guessers === 1
               ? `1人がコインを${big(examples)}回投げて答えます。サンプルでの誤り率は${pct(best)}で、真の誤り率は50%です。`
-              : `コインを投げて答える${big(guessers)}人のうち、最も幸運な人は、${big(examples)}問のうち${pct(best)}しか間違えていません。実力のように見えますが、真の誤り率は、ほかの人と同じ50%です。`
+              : `コインを投げて答える${big(guessers)}人のうち、いちばん運のよい人は、${big(examples)}問のうち${pct(best)}しか間違えていません。実力のように見えますが、真の誤り率は、ほかの人と同じ50%です。`
           }
         />
         <T

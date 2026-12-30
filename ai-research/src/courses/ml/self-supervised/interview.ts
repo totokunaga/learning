@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "This failure is called collapse. Pushing other examples away makes it expensive, because the partner must be closer than all the rivals, not just close.\n\nMore negatives make the question harder and usually help, which is one reason SimCLR gained from large batches. Negatives are not the only cure, though. Methods such as BYOL and SimSiam use none, and avoid collapse by blocking the gradient through one of the two branches.",
-      ja: "この失敗は「崩壊」と呼ばれます。ほかの例を遠ざけることにすると、相手がただ近いだけでは足りず、どの競争相手よりも近くなければならないので、同じ表現を与えるだけでは損失が大きくなります。\n\n負例が多いほど問題は難しくなり、ふつうは結果もよくなります。SimCLRが大きなバッチで性能を上げた理由の1つは、これです。ただし、防ぐ方法は負例だけではありません。BYOLやSimSiamのように、負例を使わず、2つの枝の片方で勾配を止めて崩壊を避ける方法もあります。",
+      ja: "この失敗は「崩壊」と呼ばれます。ほかの例を遠ざけるようにすると、相手がただ近いだけでは足りず、どの競争相手よりも近くなければならないので、同じ表現を与えるだけでは損失が大きくなります。\n\n負例が多いほど問題は難しくなり、ふつうは結果もよくなります。SimCLRが大きなバッチで性能を上げた理由の1つは、これです。ただし、防ぐ方法は負例だけではありません。BYOLやSimSiamのように、負例を使わず、2つの枝の片方で勾配を止めて崩壊を避ける方法もあります。",
     },
   },
   {

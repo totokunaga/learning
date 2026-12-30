@@ -14,7 +14,7 @@ export const terms = {
   dotProduct: {
     home: "math/linear-algebra",
     term: { en: "dot product", ja: "内積" },
-    def: { en: "Multiply two vectors number by number and add the results. It is large when both point the same way.", ja: "2つのベクトルの数どうしを掛けて、足し合わせた値です。同じ向きを向いているほど大きくなります。" },
+    def: { en: "Multiply two vectors number by number and add the results. It is large when both point the same way.", ja: "2つのベクトルの同じ位置にある数どうしを掛けて、足し合わせた値です。同じ向きを向いているほど大きくなります。" },
   },
   cosineSimilarity: {
     home: "math/linear-algebra",
@@ -89,7 +89,7 @@ export const terms = {
   confidenceInterval: {
     home: "math/probability",
     term: { en: "confidence interval", ja: "信頼区間" },
-    def: { en: "A range around an estimate. A 95% interval is built so that about 95 of 100 repeats of the experiment would catch the true value.", ja: "推定値のまわりの範囲です。95%信頼区間は、同じ実験を100回繰り返すと、およそ95回は本当の値が入るように作ります。" },
+    def: { en: "A range around an estimate. A 95% interval is built so that about 95 of 100 repeats of the experiment would catch the true value.", ja: "推定値のまわりの範囲です。95%信頼区間は、同じ実験を100回繰り返すと、およそ95回はその範囲に本当の値が入るように作ります。" },
   },
   conditionalProbability: {
     home: "math/probability",

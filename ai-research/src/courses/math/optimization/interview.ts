@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "NaN means \"not a number\". It appears when values grow past what the number format can hold. A rate that was safe early can be too large later, because the ground can bend more sharply in some direction as training goes on.\n\nLook at the size of the gradient just before the jump. If it grew over many steps, a lower rate, a slow start for the rate, or a cap on the gradient size will help. If it jumped in a single step, look at that batch for broken data.",
-      ja: "NaNは「数ではない」という意味で、値が数の形式で表せる範囲を超えたときなどに現れます。序盤では安全だった学習率も、学習が進んで、ある向きの傾きの変化が急になると、大きすぎることがあります。\n\n次に、跳ね上がる直前の勾配の大きさを調べます。何ステップもかけて大きくなっていたなら、学習率を下げる、最初は小さな学習率から始める、勾配の大きさに上限を設ける、といった対策が有効です。1ステップで急に大きくなったなら、そのバッチに壊れたデータがないかを調べます。",
+      ja: "NaNは「数ではない」という意味で、値が数の形式で表せる範囲を超えたときなどに現れます。序盤では安全だった学習率も、学習が進んで、ある向きの傾きの変化が急になると、大きすぎる値になることがあります。\n\n次に、跳ね上がる直前の勾配の大きさを調べます。何ステップもかけて大きくなっていたなら、学習率を下げる、最初は小さな学習率から始める、勾配の大きさに上限を設ける、といった対策が有効です。1ステップで急に大きくなったなら、そのバッチに壊れたデータがないかを調べます。",
     },
   },
   {

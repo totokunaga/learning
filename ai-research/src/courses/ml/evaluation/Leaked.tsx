@@ -122,7 +122,7 @@ export function Leaked() {
             ) : (
               <T
                 en={`A straight line cannot bend around single questions, so knowing their answers hardly helps it. It gets ${misses} of 100 wrong. `}
-                ja={`直線は、1問ずつに合わせて曲がることができないので、答えを知っていてもほとんど役に立ちません。不正解は100問中${misses}問です。`}
+                ja={`直線は、1問ずつに合わせて曲がれないので、答えを知っていてもほとんど役に立ちません。不正解は100問中${misses}問です。`}
               />
             )}
             {ahead ? (

@@ -48,7 +48,7 @@ export default function OptimizationLesson() {
           }
           ja={
             <>
-              それでも、単純な方法で進めます。勾配を計算し、その反対の向きへ小さく1歩進み、これを繰り返すのです。この方法を
+              それだけでも、単純な方法で坂を下りられます。勾配を計算し、その反対の向きへ小さく1歩進み、これを繰り返すのです。この方法を
               <Term id="gradientDescent">勾配降下法</Term>
               と呼びます。そして、1歩の長さを決めるのが
               <Term id="learningRate">学習率</Term>

@@ -74,7 +74,7 @@ export default function ProbabilityLesson() {
           }
           ja={
             <>
-              実際の仕事では、分布があらかじめわかっていることはほとんどありません。手に入るのは、その分布から取り出された結果、つまりサンプルだけです。サンプルの平均は、期待値の推定値になります。数が少ないうちは大きく揺れますが、増えるにつれて落ち着いていきます。サンプルの数をnとすると、ずれの大きさの目安は、標準偏差を
+              実際には、分布があらかじめわかっていることはほとんどありません。手に入るのは、その分布から取り出された結果、つまりサンプルだけです。サンプルの平均は、期待値の推定値になります。数が少ないうちは大きく揺れますが、増えるにつれて落ち着いていきます。サンプルの数をnとすると、ずれの大きさの目安は、標準偏差を
               <Tex tex="\sqrt{n}" />
               で割った値です。そのため、ずれを半分にするには、4倍のサンプルが必要です。
             </>
@@ -94,7 +94,7 @@ export default function ProbabilityLesson() {
             <>
               推定値には、範囲も添えるべきです。95%
               <Term id="confidenceInterval">信頼区間</Term>
-              は、同じ実験を100回繰り返したとき、およそ95回の範囲に本当の値が入るように作られています。たくさんのサンプルの平均なら、おおまかには「平均
+              は、同じ実験を100回繰り返すと、そのうちおよそ95回で、求めた範囲に本当の値が入るように作られています。たくさんのサンプルの平均なら、おおまかには「平均
               ± ずれの目安の2倍」です。
             </>
           }
@@ -148,8 +148,8 @@ export default function ProbabilityLesson() {
             <>
               新しい情報が手に入ると、確率は変わります。Bが起きたとわかっているときにAが起こる確率を、
               <Term id="conditionalProbability">条件付き確率</Term>
-              と呼び、P(A | B) と書きます。言語モデルが計算しているのも、まさに条件付き確率です。P(次の単語 |
-              ここまでの単語) を出力しているからです。
+              と呼び、P(A | B) と書きます。言語モデルが計算しているのも、まさにこの条件付き確率で、P(次の単語 |
+              ここまでの単語) を出力します。
             </>
           }
         />
@@ -225,15 +225,15 @@ export default function ProbabilityLesson() {
               Say you have some data and believe it comes from a bell curve. Which one? Try a curve and read its height at
               each data point. The heights multiplied together are the likelihood. It is large when the curve is tall where
               the data is. <Term id="maximumLikelihood">Maximum likelihood</Term> means picking the curve with the largest
-              value. A product of many small numbers is awkward for a computer, so people add the logarithms instead. The
-              log-likelihood has its maximum at the same curve.
+              value. A product of many small numbers soon gets too small for a computer to store, so people add the
+              logarithms instead. The log-likelihood has its maximum at the same curve.
             </>
           }
           ja={
             <>
               いま手元にデータがあり、それが正規分布から来ていると考えているとします。では、どの曲線から来たのでしょうか？まず曲線を1つ選び、それぞれのデータ点での高さを読み取ります。その高さをすべて掛け合わせた値を、尤度と呼びます。データのあるところで曲線が高いほど、尤度は大きくなります。この尤度がもっとも大きくなる曲線を選ぶ方法が、
               <Term id="maximumLikelihood">最尤推定</Term>
-              です。ただし、小さな数をたくさん掛けた値はコンピュータでは扱いにくいので、代わりに対数を取って足し合わせます。この対数尤度も、同じ曲線で最大になります。
+              です。ただし、小さな数をたくさん掛けると、値はすぐにコンピュータで表せないほど小さくなります。そのため、代わりに対数を取って足し合わせます。この対数尤度も、同じ曲線で最大になります。
             </>
           }
         />

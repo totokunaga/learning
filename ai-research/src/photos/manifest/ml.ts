@@ -43,7 +43,7 @@ export const photos = [
     alt: { en: "An open book lying in a V-shaped cradle under glass, inside a metal scanning frame", ja: "金属製のスキャン装置の中で、V字形の台に開いて置かれ、ガラスで押さえられた本" },
     caption: {
       en: "A book scanner at the Internet Archive in San Francisco. Every page it turns into text brings its own answers, because each word is the label for the words before it.",
-      ja: "サンフランシスコのインターネット・アーカイブにある、本のスキャン装置です。文字にしたページには、答えも含まれています。どの単語も、その前にある単語の並びに対するラベルになるからです。",
+      ja: "サンフランシスコのインターネット・アーカイブにある、本のスキャン装置です。この装置で文字に起こしたページは、どれも自分の中に答えを持っています。どの単語も、その前にある単語の並びに対するラベルになるからです。",
     },
   },
   {
@@ -61,7 +61,7 @@ export const photos = [
     alt: { en: "A bearded man with a microphone sits on a stage next to an interviewer, in front of a row of Canadian flags", ja: "カナダの国旗が並ぶ舞台で、司会者の隣に座り、マイクを持って話すひげの男性" },
     caption: {
       en: "Richard Sutton, on the left with the microphone, speaking about reinforcement learning. He and Andrew Barto received the 2024 Turing Award for laying the foundations of the field.",
-      ja: "強化学習について話すリチャード・サットン（左でマイクを持つ人物）です。アンドリュー・バートとともに、この分野の基礎を築いた功績で、2024年のチューリング賞を受賞しました。",
+      ja: "強化学習について話すリチャード・サットン（左でマイクを持つ人物）です。Andrew Bartoとともに、この分野の基礎を築いた功績で、2024年のチューリング賞を受賞しました。",
     },
   },
   {

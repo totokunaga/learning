@@ -59,7 +59,7 @@ export default function EvaluationLesson() {
               <Term id="testSet">テストデータ</Term>
               は、最後まで見ずに取っておき、一度だけ開きます。なぜ、検証とテストを1つにまとめないのでしょうか？
               <a href="#ml/learning-theory">統計的学習理論</a>
-              のページで見たように、100通りの設定を比べて最もよいものを選ぶと、その点数には運がまじるからです。正直な数を出せるのは、選ぶときに使わなかったデータだけです。
+              のページで見たように、100通りの設定を比べてもっともよいものを選ぶと、その点数には運がまじるからです。正直な数を出せるのは、選ぶときに使わなかったデータだけです。
             </>
           }
         />
@@ -111,7 +111,7 @@ export default function EvaluationLesson() {
         title={{ en: "Raise the degree", ja: "次数を上げる" }}
         hint={{
           en: "Raise the degree from 1 to 12 and watch the lower chart. One error keeps falling. Where does the other one turn? At degree 12, hold out the 3rd fifth. Would you trust that result? Choose All in turn and find the best degree. Then go back to degree 12 and switch on regularization. The points are made up. The typical miss is the square root of the average squared error.",
-          ja: "次数を1から12まで上げながら、下のグラフを見てください。片方の誤差は下がり続けます。もう片方は、どこで上がり始めるでしょうか？次数12で、検証に回す組を3組目に替えてみましょう。その結果を信用できますか？「順番に全部」を選んで、最もよい次数を探してください。そのあと次数を12に戻し、正則化をかけてみましょう。点は作りもので、縦軸の値は2乗誤差の平均の平方根です。",
+          ja: "次数を1から12まで上げながら、下のグラフを見てください。片方の誤差は下がり続けます。もう片方は、どこで上がり始めるでしょうか？次数12で、検証に回す組を3組目に替えてみましょう。その結果を信用できますか？「順番に全部」を選んで、もっともよい次数を探してください。そのあと次数を12に戻し、正則化をかけてみましょう。点は作りもので、縦軸の値は2乗誤差の平均の平方根です。",
         }}
       >
         <Degree />
@@ -141,7 +141,7 @@ export default function EvaluationLesson() {
           ja={
             <>
               <Term id="classification">分類</Term>
-              で最も単純な点数は、正しく答えた割合を表す正解率です。では、200通のメールのうち10通だけが迷惑メールだとしましょう。何も捕まえないフィルタでも190通は正しく扱えるので、正解率は95%になりますが、まったく役に立ちません。片方の種類が少ないときは、別の2つの問いを立てます。1つ目は「迷惑メールと判定したもののうち、本物はどれだけあったか」で、これを
+              でもっとも単純な点数は、正しく答えた割合を表す正解率です。では、200通のメールのうち10通だけが迷惑メールだとしましょう。何も捕まえないフィルタでも190通は正しく扱えるので、正解率は95%になりますが、まったく役に立ちません。片方の種類が少ないときは、別の2つの問いを立てます。1つ目は「迷惑メールと判定したもののうち、本物はどれだけあったか」で、これを
               <Term id="precision">適合率</Term>
               と呼びます。2つ目は「すべての迷惑メールのうち、どれだけ捕まえられたか」で、これを
               <Term id="recall">再現率</Term>
@@ -228,7 +228,7 @@ export default function EvaluationLesson() {
         title={{ en: "Leak the benchmark", ja: "ベンチマークを漏らす" }}
         hint={{
           en: "Two models take the same benchmark. The memorizer gives the answer of the nearest question it remembers. The other model can only draw one straight line. Which one is better on new questions? Now leak more and more benchmark questions into training. When does the ranking flip, and does the winner really get better? All questions are made-up points with two features.",
-          ja: "2つのモデルが、同じベンチマークに答えます。丸暗記モデルは、覚えている中で最も近い問題の答えをそのまま返します。もう一方のモデルは、直線を1本引くことしかできません。新しい問題に強いのはどちらでしょうか？では、ベンチマークの問題を少しずつ学習データに漏らしてみましょう。順位が入れ替わるのはいつでしょうか？そのとき、1位のモデルは本当に賢くなったのでしょうか？問題はどれも、2つの特徴量を持つ作りものの点です。",
+          ja: "2つのモデルが、同じベンチマークに答えます。丸暗記モデルは、覚えている中でもっとも近い問題の答えをそのまま返します。もう一方のモデルは、直線を1本引くことしかできません。新しい問題に強いのはどちらでしょうか？では、ベンチマークの問題を少しずつ学習データに漏らしてみましょう。順位が入れ替わるのはいつでしょうか？そのとき、1位のモデルは本当に賢くなったのでしょうか？問題はどれも、2つの特徴量を持つ作りものの点です。",
         }}
       >
         <Leaked />
@@ -243,7 +243,7 @@ export default function EvaluationLesson() {
         <p>
           <T
             en="In 2024, people wrote 1,205 new school math problems in the style of GSM8k, a well-known benchmark. Some models lost up to 8% of accuracy on the new problems, a sign that they may have partly memorized the old ones. Many of the best models lost little."
-            ja="2024年、GSM8kという有名なベンチマークにならって、人の手で新しい算数の問題が1,205問作られました。新しい問題では、正解率が最大で8%下がるモデルもあり、元の問題の一部を覚えていた可能性を示しています。一方、最も優れたモデルの多くでは、ほとんど下がりませんでした。"
+            ja="2024年、GSM8kという有名なベンチマークにならって、人の手で新しい算数の問題が1,205問作られました。新しい問題では、正解率が最大で8%下がるモデルもあり、元の問題の一部を覚えていた可能性を示しています。一方、もっとも優れたモデルの多くでは、ほとんど下がりませんでした。"
           />
         </p>
       </Callout>

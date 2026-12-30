@@ -175,7 +175,7 @@ export default function InformationTheoryLesson() {
               <Term id="maximumLikelihood">最尤推定</Term>
               の符号を反転したものでもあります。もっとも起こりやすい文章とは、もっとも驚きの少ない文章だからです。損失は、
               <Term id="perplexity">パープレキシティ</Term>
-              という形で報告されることもよくあります。これは、平均のビット数を指数にした2の累乗です。
+              という形で報告されることもよくあります。これは、2を平均のビット数で累乗した値です。
             </>
           }
         />

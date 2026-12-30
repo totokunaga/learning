@@ -54,7 +54,7 @@ export default function LearningTheoryLesson() {
             <>
               まず、公平なサンプルが必要です。例は新しい場面と同じところから、1つずつ独立に取らなければなりません。そうすれば、あらかじめ1つに決めておいた規則について、大きなずれが生じることはめったにありません。ところが、学習では規則を先に決めておくわけではありません。
               <Term id="hypothesisClass">仮説クラス</Term>
-              と呼ばれるたくさんの規則を調べて、サンプルで最もよかったものを選びます。選ばれた規則は、本当に優れているのかもしれませんし、運がよかっただけかもしれません。
+              と呼ばれるたくさんの規則を調べて、サンプルでもっともよかったものを選びます。選ばれた規則は、本当に優れているのかもしれませんし、運がよかっただけかもしれません。
             </>
           }
         />
@@ -91,10 +91,10 @@ export default function LearningTheoryLesson() {
         ]}
       />
       <Stage
-        title={{ en: "The luckiest guesser", ja: "最も幸運な人" }}
+        title={{ en: "The luckiest guesser", ja: "いちばん運のよい人" }}
         hint={{
           en: "Every guesser answers yes-or-no questions by tossing a coin, so nobody has any skill. Raise the number of guessers and watch the best score on the sample. How good can pure luck look? Test the luckiest one on new examples. Then raise the sample size. What happens to the luck? The gray band is what the formula allows.",
-          ja: "ここでは、全員がコインを投げて「はい」か「いいえ」を答えるので、実力のある人は1人もいません。人数を増やして、サンプルでの最もよい成績を見てみましょう。運だけで、どこまでよく見えるでしょうか？その人を、新しい例で試してください。次に、例の数を増やします。幸運はどうなるでしょうか？灰色の帯は、上の式が許す範囲です。",
+          ja: "ここでは、全員がコインを投げて「はい」か「いいえ」を答えるので、実力のある人は1人もいません。人数を増やして、サンプルでのいちばんよい成績を見てみましょう。運だけで、どこまでよく見えるでしょうか？その人を、新しい例で試してください。次に、例の数を増やします。幸運はどうなるでしょうか？灰色の帯は、上の式が許す範囲です。",
         }}
       >
         <Luckiest />
@@ -102,7 +102,7 @@ export default function LearningTheoryLesson() {
       <p>
         <T
           en="Researchers fall for this too. Try 100 settings of a model, report the one with the best score on a small test, and part of that score is luck."
-          ja="研究者も、この罠にはまることがあります。モデルの設定を100通り試し、小さなテストで最もよかった点数だけを報告すると、その点数には運がまじっています。"
+          ja="研究者も、この罠にはまることがあります。モデルの設定を100通り試し、小さなテストでいちばんよかった点数だけを報告すると、その点数には運がまじっています。"
         />
       </p>
 
@@ -126,7 +126,7 @@ export default function LearningTheoryLesson() {
               <Tex tex="|H|" />
               は無限大になり、先ほどの式は何も教えてくれません。しかし、手元のデータの上では、ほとんどの直線が同じ答えを出します。大切なのは、規則が作れる色分け（ラベルのつけ方）が何通りあるかです。ある点の集まりについて、ありうる色分けをすべて作れるとき、仮説クラスはその点を「粉砕する」といいます。粉砕できる点の数の最大値が
               <Term id="vcDimension">VC次元</Term>
-              で、名前はヴァプニクとチェルヴォネンキスに由来します。これは、仮説クラスの容量、つまり柔軟さを測る数です。
+              で、名前はVapnikとChervonenkisに由来します。これは、仮説クラスの容量、つまり柔軟さを測る数です。
             </>
           }
         />

@@ -13,14 +13,14 @@ export const interview: Interview = [
     },
     answer: {
       en: "For squared error the split is exact: bias squared, plus variance, plus noise that no model can remove. That identity always holds. What fails is the rule of thumb that more parameters always mean more variance.\n\nThe worst point is where the model can only just fit the training data. Beyond it, many settings fit, and gradient descent tends to find smooth ones. The same thing can happen with training time or, more surprisingly, when you add data. Good regularization can remove the peak entirely.",
-      ja: "2乗誤差の場合、この分け方は厳密で、バイアスの2乗、バリアンス、どんなモデルでも消せないノイズの3つの和になります。この等式はいつでも成り立ちます。成り立たなくなるのは、「パラメータが増えれば必ずバリアンスも増える」という経験則のほうです。\n\n最も悪いのは、モデルが学習データにぎりぎり合わせられる大きさのときです。それを超えると、合わせられる設定がたくさんあり、勾配降下法はなめらかなものを見つける傾向があります。同じことは、学習時間を延ばしたときや、意外なことに、データを増やしたときにも起こりえます。適切な正則化を使えば、この山を完全になくせることもあります。",
+      ja: "2乗誤差の場合、この分け方は厳密で、バイアスの2乗、バリアンス、どんなモデルでも消せないノイズの3つの和になります。この等式はいつでも成り立ちます。成り立たなくなるのは、「パラメータが増えれば必ずバリアンスも増える」という経験則のほうです。\n\nもっとも悪いのは、モデルが学習データにぎりぎり合わせられる大きさのときです。それを超えると、合わせられる設定がたくさんあり、勾配降下法はなめらかなものを見つける傾向があります。同じことは、学習時間を延ばしたときや、意外なことに、データを増やしたときにも起こりえます。適切な正則化を使えば、この山を完全になくせることもあります。",
     },
   },
   {
     tracks: ["scientist", "engineer"],
     question: {
       en: "You compared 200 variants of a model on a test of 500 questions, and the best one beats the baseline by 2 points. Do you believe it?",
-      ja: "あるモデルの変種を200通り、500問のテストで比べたところ、最もよいものが基準のモデルを2ポイント上回りました。この結果を信じますか？",
+      ja: "あるモデルの変種を200通り、500問のテストで比べたところ、もっともよいものが基準のモデルを2ポイント上回りました。この結果を信じますか？",
     },
     short: {
       en: "Not yet. With 500 questions, one score is uncertain by about 4 points either way, and the best of 200 will look good by luck alone.",
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The standard error of an accuracy near 50% on 500 questions is about 2.2 points, so a 95% interval is about 4 points wide on each side. A gain of 2 points is inside that range even before you count the 200 tries.\n\nTest the winner once on fresh questions that played no part in the choice. If there are none, compare the two models question by question, which removes much of the noise, and correct for the number of variants. And report that you tried 200.",
-      ja: "500問で正解率が50%に近いとき、標準誤差は約2.2ポイントなので、95%の信頼区間は上下に約4ポイントずつあります。つまり、200回試したことを考えに入れなくても、2ポイントの差はその範囲に収まってしまいます。\n\nそこで、選ぶときに使わなかった新しい問題で、最もよかったモデルを一度だけ試します。新しい問題がない場合は、2つのモデルを問題ごとに比べると、ノイズの多くを取り除けます。さらに、試した数に応じた補正も行います。そして、200通り試したことも必ず報告します。",
+      ja: "500問で正解率が50%に近いとき、標準誤差は約2.2ポイントなので、95%の信頼区間は上下に約4ポイントずつあります。つまり、200回試したことを考えに入れなくても、2ポイントの差はその範囲に収まってしまいます。\n\nそこで、選ぶときに使わなかった新しい問題で、もっともよかったモデルを一度だけ試します。新しい問題がない場合は、2つのモデルを問題ごとに比べると、ノイズの多くを取り除けます。さらに、試した数に応じた補正も行います。そして、200通り試したことも必ず報告します。",
     },
   },
   {

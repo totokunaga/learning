@@ -59,7 +59,7 @@ export const terms = {
   kMeans: {
     home: "ml/unsupervised",
     term: { en: "k-means", ja: "k平均法" },
-    def: { en: "A clustering method. Give each point to the nearest of k centers, move each center to the average of its points, and repeat.", ja: "クラスタリングの方法の1つです。各点をk個の中心のうち最も近いものに割り当て、中心を自分の点の平均へ動かすことを繰り返します。" },
+    def: { en: "A clustering method. Give each point to the nearest of k centers, move each center to the average of its points, and repeat.", ja: "クラスタリングの方法の1つです。各点をk個の中心のうちもっとも近いものに割り当て、中心を自分の点の平均へ動かすことを繰り返します。" },
   },
   centroid: {
     home: "ml/unsupervised",
@@ -69,12 +69,12 @@ export const terms = {
   dimensionalityReduction: {
     home: "ml/unsupervised",
     term: { en: "dimensionality reduction", ja: "次元削減" },
-    def: { en: "Describing each example with fewer numbers while keeping most of what matters.", ja: "大事な情報をできるだけ残しながら、1つの例を表す数の個数を減らすことです。" },
+    def: { en: "Describing each example with fewer numbers while keeping most of what matters.", ja: "大事な情報をできるだけ保持しながら、1つの例を表す数の個数を減らすことです。" },
   },
   pca: {
     home: "ml/unsupervised",
     term: { en: "principal component analysis (PCA)", ja: "主成分分析（PCA）" },
-    def: { en: "A way to reduce dimensions. It finds the directions in which the data is most spread out and keeps only those.", ja: "次元削減の方法の1つです。データがいちばん大きく散らばる方向を見つけ、その方向だけを残します。" },
+    def: { en: "A way to reduce dimensions. It finds the directions in which the data is most spread out and keeps only those.", ja: "次元削減の方法の1つです。データがいちばん大きく散らばる方向を見つけ、その方向だけを保持します。" },
   },
   densityEstimation: {
     home: "ml/unsupervised",
@@ -114,7 +114,7 @@ export const terms = {
   representation: {
     home: "ml/self-supervised",
     term: { en: "representation", ja: "表現" },
-    def: { en: "The list of numbers a model computes to describe an input. A good one keeps what matters for later tasks.", ja: "モデルが入力の特徴を表すために計算する、数の並びです。よい表現は、あとの課題に必要な情報を残しています。" },
+    def: { en: "The list of numbers a model computes to describe an input. A good one keeps what matters for later tasks.", ja: "モデルが入力の特徴を表すために計算する、数の並びです。よい表現は、あとの課題に必要な情報を保持しています。" },
   },
   transferLearning: {
     home: "ml/self-supervised",

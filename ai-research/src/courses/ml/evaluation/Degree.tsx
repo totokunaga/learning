@@ -95,7 +95,7 @@ export function Degree() {
           y={[0, TOP_MISS]}
           height={230}
           xLabel={{ en: "Degree", ja: "次数" }}
-          yLabel={{ en: "Typical miss", ja: "ふつうのずれの大きさ" }}
+          yLabel={{ en: "Typical miss", ja: "ずれの目安" }}
           label={{ en: "Training and validation error for each degree you have tried", ja: "試した次数ごとの、学習データでの誤差と検証誤差" }}
           series={series}
         >
@@ -137,7 +137,7 @@ export function Degree() {
           ) : (
             <T
               en={`The test error is ${testMiss.toFixed(2)}. But you have opened the test set ${test!.times} times. If you now keep the setting with the lowest test error, the test set has turned into another validation set, and its score is partly luck.`}
-              ja={`テスト誤差は${testMiss.toFixed(2)}です。しかし、テストデータを開いたのは、これで${test!.times}回目です。ここでテスト誤差が最も小さい設定を選ぶと、テストデータは2つ目の検証データになってしまい、その点数には運がまじります。`}
+              ja={`テスト誤差は${testMiss.toFixed(2)}です。しかし、テストデータを開いたのは、これで${test!.times}回目です。ここでテスト誤差がもっとも小さい設定を選ぶと、テストデータは2つ目の検証データになってしまい、その点数には運がまじります。`}
             />
           )
         ) : kind === "simple" ? (
