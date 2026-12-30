@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { PhotoMeta, PhotoSpec } from "../src/photos/types";
 
@@ -91,11 +91,21 @@ async function fetchGroup(group: string) {
     if (ids.has(p.id)) throw new Error(`duplicate id ${p.id}`);
     ids.add(p.id);
   }
-  const found = await infos(photos.map((p) => p.file));
+  /** Commons limits downloads, so keep every photo whose file is already here. */
+  const saved = join(ROOT, `src/photos/generated/${group}.json`);
+  const old = (existsSync(saved) ? JSON.parse(readFileSync(saved, "utf8")) : []) as PhotoMeta[];
+  const sameFile = (m: PhotoMeta, p: PhotoSpec) => m.id === p.id && decodeURIComponent(m.sourceUrl).endsWith(p.file.replaceAll(" ", "_")) && existsSync(join(ROOT, "public", m.src));
+  const kept = new Map(photos.flatMap((p) => old.filter((m) => sameFile(m, p)).map((m) => [p.id, m] as const)));
+  const found = await infos(photos.filter((p) => !kept.has(p.id)).map((p) => p.file));
   const problems: string[] = [];
   const metas: PhotoMeta[] = [];
   mkdirSync(join(ROOT, "public/photos"), { recursive: true });
   for (const p of photos) {
+    const have = kept.get(p.id);
+    if (have) {
+      metas.push(have);
+      continue;
+    }
     const info = found.get(p.file);
     if (!info || info.missing !== undefined || !info.imageinfo) {
       problems.push(`${p.id}: no such file ${p.file}`);

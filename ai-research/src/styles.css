@@ -248,3 +248,4 @@ button.viz-cell { cursor: pointer; }
   .rail-menu { display: block; }
   .rail:not(.menu-open) .rail-body { display: none; }
 }
+.stage-title { text-transform: none; font-size: .95rem; letter-spacing: 0; }

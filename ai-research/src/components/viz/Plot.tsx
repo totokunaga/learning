@@ -121,7 +121,7 @@ export function Plot({ x, y, xLabel, yLabel, label, height = 300, maxWidth, xSca
               ))}
               {ticks(x, narrow ? 4 : 7, xScale).map((v) => {
                 const px = sx.to(v);
-                const half = fx(v).length * 3.5;
+                const half = [...fx(v)].reduce((n, c) => n + (c === "%" ? 5.5 : 3.5), 0) + 1;
                 return (
                   <text key={v} className="viz-tick" x={Math.min(px, w - half)} y={bottom + 16} textAnchor="middle">
                     {fx(v)}
