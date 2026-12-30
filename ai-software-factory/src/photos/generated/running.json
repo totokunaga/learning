@@ -1,0 +1,32 @@
+[
+  {
+    "id": "control-room",
+    "src": "photos/control-room.jpg",
+    "width": 960,
+    "height": 661,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Paul Rivenberg and Mary Pat McNally, MIT Plasma Science and Fusion Center",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alcator_C-Mod_graduate_students_in_control_room.jpg"
+  },
+  {
+    "id": "ariane-fragment",
+    "src": "photos/ariane-fragment.jpg",
+    "width": 960,
+    "height": 666,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Deadpan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ariane_501_Fragment.jpg"
+  },
+  {
+    "id": "model-t-finished",
+    "src": "photos/model-t-finished.jpg",
+    "width": 960,
+    "height": 764,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Model_T%27s_coming_off_the_assembly_line_at_the_Highland_Park_plant_LCCN2011661047.jpg"
+  }
+]

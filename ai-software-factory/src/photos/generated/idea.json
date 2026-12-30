@@ -1,0 +1,42 @@
+[
+  {
+    "id": "ford-1913",
+    "src": "photos/ford-1913.jpg",
+    "width": 960,
+    "height": 693,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Unknown author",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_assembly_line_-_1913.jpg"
+  },
+  {
+    "id": "fanuc-welding",
+    "src": "photos/fanuc-welding.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "author": "Phasmatisnox",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:FANUC_6-axis_welding_robots.jpg"
+  },
+  {
+    "id": "army-software-factory",
+    "src": "photos/army-software-factory.jpg",
+    "width": 960,
+    "height": 639,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "U.S. Army 133MPAD by Spc. Harrison Moore",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:The_Army_Software_Factory_(7942582).jpg"
+  },
+  {
+    "id": "highland-park-line",
+    "src": "photos/highland-park-line.jpg",
+    "width": 960,
+    "height": 773,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Assembly_line_at_the_Ford_Motor_Company%27s_Highland_Park_plant_LCCN2011661021.jpg"
+  }
+]

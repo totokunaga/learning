@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hamilton-listing",
+    "src": "photos/hamilton-listing.jpg",
+    "width": 960,
+    "height": 1194,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Adam Cuerden",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Margaret_Hamilton_-_restoration.jpg"
+  },
+  {
+    "id": "a350-simulator",
+    "src": "photos/a350-simulator.jpg",
+    "width": 960,
+    "height": 722,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Ilari Kousa",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A350-900_full_flight_simulator_cockpit_VHHH.jpg"
+  },
+  {
+    "id": "nersc-technician",
+    "src": "photos/nersc-technician.jpg",
+    "width": 960,
+    "height": 638,
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "author": "Derrick Coetzee from Berkeley, CA, USA",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg"
+  }
+]
