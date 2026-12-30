@@ -39,11 +39,11 @@ export const interview: Interview = [
     },
     short: {
       en: "No: compute-optimal only minimizes training cost for a given loss, while a model is run for inference many times, and each token it generates costs about 2N FLOPs. Training a small model far longer buys a model that is cheap to serve and better than a compute-optimal model of the same size.",
-      ja: "いいえ、計算量最適は、ある損失を得るための学習の費用を最小にするだけですが、モデルは何度も推論に使われ、トークンを1つ生成するたびに約2N FLOPかかります。小さなモデルをずっと長く学習させれば、動かすのが安く、同じ大きさの計算量最適なモデルより性能のよいモデルが手に入ります。",
+      ja: "いいえ、計算量最適が最小にするのは、ある損失を得るための学習の費用だけで、モデルはその後何度も推論に使われ、トークンを1つ生成するたびに約2N FLOPかかります。そのため、小さなモデルをずっと長く学習させれば、動かすのが安く、同じ大きさの計算量最適なモデルより性能のよいモデルが手に入ります。",
     },
     answer: {
       en: "The total cost of a model is the training compute plus the inference compute over its lifetime. When a model will answer billions of requests, the second term dominates, and the best size for the whole lifetime is smaller than the compute-optimal size, trained on more tokens. LLaMA's authors noted that their 7B model kept improving after 1 trillion tokens, far past the 200 billion Chinchilla would suggest for a 10B model.\n\nOvertraining has limits. Each extra token buys less loss, and data runs short: repeating data works for about 4 epochs before its value falls, and estimates put the stock of public human text at about 4 × 10¹⁴ tokens. Llama 3 still trained its flagship near the compute-optimal size.",
-      ja: "モデルの費用の合計は、学習の計算量と、使われる期間全体での推論の計算量の和です。モデルが何十億回もの要求に答えるなら、あとの項のほうが大きくなり、期間全体で最もよい大きさは、計算量最適な大きさより小さく、より多くのトークンで学習させたものになります。LLaMAの著者らは、自分たちの70億パラメータのモデルが1兆トークンを超えても伸び続けたと書いています。Chinchillaの考え方なら、100億パラメータのモデルに2000億トークンで済むところです。\n\nオーバートレーニングにも限界があります。トークンを増やすほど、1トークンあたりの損失の改善は小さくなり、データも足りなくなります。データのくり返しが役に立つのは約4エポックまでで、公開された人間の文章の量は約4 × 10¹⁴トークンと見積もられています。Llama 3も、いちばん大きなモデルは計算量最適に近い大きさで学習させました。",
+      ja: "モデルの費用の合計は、学習の計算量と、使われる期間全体での推論の計算量の和です。モデルが何十億回もの要求に答えるなら、あとの項のほうが大きくなります。そのため、期間全体で見ていちばんよいのは、計算量最適より小さなモデルを、より多くのトークンで学習させたものです。LLaMAの著者らは、自分たちの70億パラメータのモデルが1兆トークンを超えても伸び続けたと書いています。Chinchillaの考え方で100億パラメータのモデルに勧められる2000億トークンを、はるかに超えています。\n\nオーバートレーニングにも限界があります。トークンを増やすほど、1トークンあたりの損失の改善は小さくなり、データも足りなくなります。データの繰り返しが役に立つのは約4エポックまでで、公開された人間の文章の量は約4 × 10¹⁴トークンと見積もられています。Llama 3も、いちばん大きなモデルは計算量最適に近い大きさで学習させました。",
     },
   },
 ];

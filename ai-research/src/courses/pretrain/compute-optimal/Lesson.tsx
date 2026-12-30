@@ -32,7 +32,7 @@ export default function ComputeOptimalLesson() {
               <Term id="flop">FLOP</Term>
               の数で数えます。
               <Term id="forwardPass">順伝播（フォワードパス）</Term>
-              では、各パラメータが、トークン1つにつき掛け算1回と足し算1回に加わります。そのため、パラメータが
+              では、各パラメータは、トークン1つにつき掛け算1回と足し算1回に使われます。そのため、パラメータが
               <Tex tex="N" />
               個のモデルは、トークン1つに約
               <Tex tex="2N" />
@@ -72,7 +72,7 @@ export default function ComputeOptimalLesson() {
             <>
               Llama 3 405Bは、パラメータが4050億個で、15.6兆トークンを読んだので、
               <Tex tex="C \approx 3.8 \times 10^{25}" />
-              となり、論文が報告している値と一致します。この式にはアテンションの計算が入っていません。それは文脈の長さとともに増えますが、大きなモデルでは小さな部分です。ここで、このページの問いです。予算
+              となり、論文が報告している値と一致します。この式には、文脈の長さとともに増えるアテンションの計算が入っていません。ただし、大きなモデルではその部分は小さくて済みます。では、このページの問いに入りましょう。予算
               <Tex tex="C" />
               が決まっているとき、それを
               <Tex tex="N" />
@@ -101,7 +101,7 @@ export default function ComputeOptimalLesson() {
               <Term id="isoFlop">IsoFLOP曲線</Term>
               で、そのいちばん低い点が、その予算での
               <Term id="computeOptimal">計算量最適</Term>
-              な大きさです。下では、文字モデルがブラウザの中でこの曲線を描きます。
+              な大きさです。下のステージでは、文字モデルを使って、ブラウザの中でこの曲線を描きます。
               <Tex tex="6.3 \times 10^{8}" />
               FLOPの予算は、<a href="#pretrain/training">学習のページ</a>
               の学習と同じで、5,472個のパラメータが19,200個の例を読む量です。
@@ -128,7 +128,7 @@ export default function ComputeOptimalLesson() {
           }
           ja={
             <>
-              このおもちゃのモデルはとても小さく、大きさも2倍ずつしか選べないので、答えは大まかです。しかも、同じ6万2000文字を何度もくり返し読んでいます。本物の学習では、これは避けようとするものです。大きなチームは、本物のモデルで同じ実験をしています。
+              このおもちゃのモデルはとても小さく、大きさも2倍ずつしか選べないので、答えは大まかです。しかも、同じ6万2000文字を何度も繰り返し読んでいますが、これは本物の学習ではなるべく避けることです。大きな研究チームは、本物のモデルで同じ実験をしています。
             </>
           }
         />
@@ -144,20 +144,21 @@ export default function ComputeOptimalLesson() {
               Kaplan's 2020 laws said to put most extra compute into the model: <Tex tex="N \propto C^{0.73}" /> and only{" "}
               <Tex tex="D \propto C^{0.27}" />. GPT-3, with 175 billion parameters, read 300 billion tokens, fewer than 2 per
               parameter. In 2022, Jordan Hoffmann and colleagues at DeepMind trained over 400 models, from 70 million to over 16
-              billion parameters on 5 to 500 billion tokens, and found that size and data should grow equally: double the model,
-              double the tokens. They tested it with Chinchilla, 70 billion parameters on 1.4 trillion tokens, which used the
-              same compute as their earlier 280-billion-parameter Gopher and beat it, GPT-3, and others on a wide range of tasks.
+              billion parameters, on 5 to 500 billion tokens. They found that size and data should grow equally: double the
+              model, double the tokens. They tested this with Chinchilla, 70 billion parameters on 1.4 trillion tokens. Chinchilla
+              used the same compute as their earlier 280-billion-parameter Gopher, and it beat Gopher, GPT-3, and others on a
+              wide range of tasks.
               The paper's tables work out to about 20 tokens per parameter. One of their three methods fitted this law:
             </>
           }
           ja={
             <>
-              2020年のKaplanらの法則は、増えた計算量の大部分をモデルに回すように勧めていました。
+              2020年のKaplanらの法則は、増えた計算量の大部分をモデルに回すように勧めていました。モデルは
               <Tex tex="N \propto C^{0.73}" />
-              で、データは
+              で大きくし、データは
               <Tex tex="D \propto C^{0.27}" />
-              しか増やしません。パラメータが1750億個のGPT-3が読んだのは3000億トークンで、1パラメータあたり2トークンに届きません。2022年、DeepMindのJordan
-              Hoffmannらは、7000万から160億以上のパラメータを持つ400以上のモデルを、50億から5000億トークンで学習させ、大きさとデータは同じ割合で増やすべきだと結論しました。モデルを2倍にするなら、トークンも2倍にするのです。彼らはこれを、700億パラメータを1.4兆トークンで学習させたChinchillaで確かめました。Chinchillaは、以前の2800億パラメータのGopherと同じ計算量を使い、幅広い課題でGopherやGPT-3などを上回りました。論文の表から計算すると、1パラメータあたり約20トークンになります。3つの方法の1つでは、次の法則を当てはめています。
+              でしか増やしません。パラメータが1750億個のGPT-3が読んだのは3000億トークンで、1パラメータあたり2トークンに届きません。2022年、DeepMindのJordan
+              Hoffmannらは、7000万から160億以上のパラメータを持つ400以上のモデルを、50億から5000億トークンで学習させました。そして、大きさとデータは同じ割合で増やすべきだと結論しました。モデルを2倍にするなら、トークンも2倍にするのです。彼らはこれを、700億パラメータを1.4兆トークンで学習させたChinchillaで確かめました。Chinchillaは、以前の2800億パラメータのGopherと同じ計算量を使い、幅広い課題でGopherやGPT-3などを上回りました。論文の表から計算すると、1パラメータあたり約20トークンになります。3つの方法の1つでは、次の法則を当てはめています。
             </>
           }
         />
@@ -182,7 +183,7 @@ export default function ComputeOptimalLesson() {
               paper's figures. The published fit did not describe them well, its rounded constants bias its predictions, it
               disagreed with the paper's other two methods, and its reported uncertainty was too narrow to come from fewer than
               500 runs. Their refit gives about 20 tokens per parameter, in line with how Chinchilla was actually trained. Why
-              Kaplan's answer differed is argued too. Hoffmann's team blamed Kaplan's use of one learning-rate schedule length
+              Kaplan's answer differed is also debated. Hoffmann's team blamed Kaplan's use of one learning-rate schedule length
               for every run. Pearce and Song (2024) blamed counting parameters without the embeddings, at small scale. Porian
               and colleagues (2024) found three causes: the cost of the last layer, warmup, and tuning the optimizer for each
               size.
@@ -191,7 +192,7 @@ export default function ComputeOptimalLesson() {
           ja={
             <>
               ただし、これらの定数には異論があります。2024年、Epoch AIのTamay
-              Besirogluらは、論文の図からデータ点を復元しました。すると、公表された当てはめはその点をうまく表しておらず、丸めた定数のせいで予測が偏り、論文のほかの2つの方法とも食い違い、報告された不確かさは、500回に満たない学習から得られるにしては狭すぎました。彼らの再推定では、1パラメータあたり約20トークンとなり、Chinchillaを実際に学習させたときの割合と合います。Kaplanらの答えがなぜ違ったのかにも、いくつかの説があります。Hoffmannらは、Kaplanらがすべての学習に同じ長さの学習率スケジュールを使ったせいだとしました。PearceとSong（2024年）は、埋め込みを除いてパラメータを数えたことと、規模が小さかったことを原因に挙げています。Porianら（2024年）は、最後の層の計算量、ウォームアップ、そしてモデルの大きさごとのオプティマイザの調整、という3つの原因を見つけました。
+              Besirogluらは、論文の図からデータ点を復元しました。すると、公表された当てはめには4つの問題が見つかりました。データ点をうまく表していないこと、丸めた定数のせいで予測が偏ること、論文のほかの2つの方法と食い違うこと、そして報告された不確かさが、500回に満たない学習から得られるにしては狭すぎることです。彼らの再推定では、1パラメータあたり約20トークンとなり、Chinchillaを実際に学習させたときの割合と合います。Kaplanらの答えがなぜ違ったのかにも、いくつかの説があります。Hoffmannらは、Kaplanらがすべての学習に同じ長さの学習率スケジュールを使ったせいだとしました。PearceとSong（2024年）は、埋め込みを除いてパラメータを数えたことと、規模が小さかったことを原因に挙げています。Porianら（2024年）は、最後の層の計算量、ウォームアップ、そしてモデルの大きさごとのオプティマイザの調整、という3つの原因を見つけました。
             </>
           }
         />
@@ -200,7 +201,7 @@ export default function ComputeOptimalLesson() {
         title={{ en: "Split a real budget", ja: "本物の予算を振り分ける" }}
         hint={{
           en: "Load Gopher, then Chinchilla. Which is closer to the optimum for its budget? Now switch to the 2024 refit and load Gopher again. How far does the optimum move? Last, load Llama 3 8B. What does it give up, and what does it gain?",
-          ja: "Gopherを読み込み、次にChinchillaを読み込みましょう。自分の予算の最適に近いのはどちらでしょうか？次に2024年の再推定に切り替えて、もう一度Gopherを読み込みます。最適はどれだけ動くでしょうか？最後にLlama 3 8Bを読み込みましょう。このモデルは何をあきらめ、何を得ているのでしょうか？",
+          ja: "Gopherを読み込み、次にChinchillaを読み込みましょう。それぞれの予算での最適に近いのはどちらでしょうか？次に2024年の再推定に切り替えて、もう一度Gopherを読み込みます。最適はどれだけ動くでしょうか？最後にLlama 3 8Bを読み込みましょう。このモデルは何をあきらめ、何を得ているのでしょうか？",
         }}
       >
         <SplitBudget />
@@ -215,7 +216,7 @@ export default function ComputeOptimalLesson() {
             <>
               Compute-optimal means the lowest loss for the training budget. But a model is trained once and then used for{" "}
               <Term id="inference">inference</Term> millions of times, and each generated token costs about <Tex tex="2N" />{" "}
-              FLOPs. A smaller model trained longer can be the better deal. LLaMA's authors wrote in 2023 that although Hoffmann
+              FLOPs. So a smaller model trained longer can be the better deal. LLaMA's authors wrote in 2023 that although Hoffmann
               recommends a 10-billion-parameter model on 200 billion tokens, their 7-billion model kept improving after 1
               trillion. Llama 3's 8B and 70B models read over 15 trillion tokens, which for the 8B is about 1,900 per parameter.
               This is <Term id="overtraining">overtraining</Term>. Llama 3's paper reports that its smaller models, trained this
@@ -231,7 +232,7 @@ export default function ComputeOptimalLesson() {
               FLOPかかります。そのため、小さなモデルを長く学習させるほうが得なこともあります。LLaMAの著者らは2023年、Hoffmannらは100億パラメータのモデルを2000億トークンで学習させるよう勧めているが、自分たちの70億パラメータのモデルは1兆トークンを超えても伸び続けた、と書きました。Llama
               3の8Bと70Bのモデルは15兆トークン以上を読みました。8Bなら1パラメータあたり約1,900トークンです。これが
               <Term id="overtraining">オーバートレーニング</Term>
-              です。Llama 3の論文によると、こうして学習させた小さなモデルは、動かす費用が同じ計算量最適なモデルより、よい性能を出しました。
+              です。Llama 3の論文によると、こうして学習させた小さなモデルは、推論の費用が同じくらいの計算量最適なモデルより、よい性能を出しました。
             </>
           }
         />
@@ -252,12 +253,12 @@ export default function ComputeOptimalLesson() {
           ja={
             <>
               トークンを増やすには文章が必要ですが、その文章は足りなくなりつつあります。2024年、Epoch AIのPablo
-              Villalobosらは、使える公開された人間の文章の量を約
+              Villalobosらは、人間が書いた公開の文章のうち、使えるものの量を約
               <Tex tex="4 \times 10^{14}" />
-              トークンと見積もり、2028年ごろ（2026年から2032年のあいだ）には、モデルがそのすべてを使って学習するようになると予測しました。データをくり返し使えば、しばらくはしのげます。Niklas
+              トークンと見積もり、2028年ごろ（2026年から2032年のあいだ）には、モデルがそのすべてを使って学習するようになると予測しました。データを繰り返し使えば、しばらくはしのげます。Niklas
               Muennighoffらは2023年、同じデータを4周、つまり4
               <Term id="epoch">エポック</Term>
-              まで使うのは、新しいデータを使うのとほとんど変わらないものの、それ以上くり返すと、計算量を増やす価値がほぼ0まで下がることを見つけました。学習を計画するには、FLOPを時間にも直します。本物の学習が出せるのは、
+              まで使うのは、新しいデータを使うのとほとんど変わらないことを見つけました。ただし、それ以上繰り返すと、計算量を増やす価値はほぼ0まで下がります。また、学習を計画するときは、FLOPを時間にも換算します。本物の学習が出せるのは、
               <Term id="gpu">GPU</Term>
               のピーク性能の一部だけで、その割合が
               <Term id="mfu">MFU</Term>

@@ -51,7 +51,7 @@ export default function ScalingLawsLesson() {
             <>
               どの法則も
               <Term id="powerLaw">べき乗則</Term>
-              です。パラメータの数 <Tex tex="N" /> については、論文は次の式を見つけました。
+              です。パラメータの数 <Tex tex="N" /> について、論文が見つけた式は次のとおりです。
             </>
           }
         />
@@ -102,7 +102,7 @@ export default function ScalingLawsLesson() {
         <T
           en={
             <>
-              This is why researchers care. A large run costs millions of dollars and cannot be tried twice, while small runs
+              Here is why researchers care. A large run costs millions of dollars and cannot be tried twice, while small runs
               are cheap. Fit a law to small runs, and <Term id="extrapolation">extrapolation</Term> tells you what the big run
               will reach before it starts, or which of two recipes will win at scale. Try it with the letter model from the{" "}
               <a href="#pretrain/training">training page</a>. One ladder doubles the hidden layer and keeps the data fixed. The
@@ -111,11 +111,11 @@ export default function ScalingLawsLesson() {
           }
           ja={
             <>
-              研究者がこれを気にかける理由はここにあります。大きな学習は何百万ドルもかかり、やり直しがききませんが、小さな学習なら安く済みます。小さな学習に法則を当てはめれば、
+              研究者がスケーリング則を重視するのは、次の理由からです。大きな学習は何百万ドルもかかり、やり直しがききませんが、小さな学習なら安く済みます。小さな学習に法則を当てはめれば、
               <Term id="extrapolation">外挿</Term>
-              によって、大きな学習が始まる前に、どこまで損失が下がるか、2つのやり方のどちらが大きな規模で勝つかがわかります。
+              によって、大きな学習を始める前に、その損失がどこまで下がるかがわかります。2つのやり方のどちらが大きな規模で勝つかも予測できます。
               <a href="#pretrain/training">学習のページ</a>
-              の文字モデルで試してみましょう。1つ目の段は、データを固定したまま隠れ層を2倍ずつにします。2つ目の段は、モデルを固定したまま、読む例の数を2倍ずつにします。
+              の文字モデルで、2通りの一連の学習を試してみましょう。1つ目は、データを固定したまま隠れ層を2倍ずつにしていきます。2つ目は、モデルを固定したまま、読む例の数を2倍ずつにしていきます。
             </>
           }
         />
@@ -124,7 +124,7 @@ export default function ScalingLawsLesson() {
         <p>
           <T
             en="The GPT-4 report of 2023 describes how OpenAI predicted the model's final loss by fitting L(C) = aC^b + c to models trained with at most 10,000 times less compute. The prediction was made shortly after the run started, without using any of its partial results, and it was close."
-            ja="2023年のGPT-4の報告書には、OpenAIがこのモデルの最終的な損失をどう予測したかが書かれています。計算量が最大でも1万分の1のモデルたちに L(C) = aC^b + c を当てはめたのです。予測は学習が始まってすぐ、途中の結果を一切使わずに行われ、実際の値に近いものでした。"
+            ja="2023年のGPT-4の報告書には、OpenAIがこのモデルの最終的な損失をどう予測したかが書かれています。計算量を最大で1万分の1まで減らしたモデル群に、L(C) = aC^b + c を当てはめたのです。予測は学習が始まってすぐ、途中の結果を一切使わずに行われ、実際の値に近いものでした。"
           />
         </p>
       </Callout>
@@ -132,7 +132,7 @@ export default function ScalingLawsLesson() {
         title={{ en: "Predict the largest run", ja: "いちばん大きな学習を予測する" }}
         hint={{
           en: "Train the four small runs and note what the straight line predicts for the largest. Then train the big ones. How far off was it? Switch to a line above a floor and fit 4, then 5 runs. Last, do the same on the data ladder. Why does no fit see the bend?",
-          ja: "小さな4つを学習させ、いちばん大きな学習について直線が予測する値を書き留めましょう。次に大きなものを学習させます。予測はどれだけずれたでしょうか？下限つきの直線に切り替えて、4つ、次に5つの学習に当てはめます。最後に、データの段で同じことをしましょう。どの当てはめにも曲がりが見えないのはなぜでしょうか？",
+          ja: "まず小さな4つの学習を行い、いちばん大きな学習について直線が予測する値を書き留めましょう。次に大きなものを学習させます。予測はどれだけずれたでしょうか？下限つきの直線に切り替えて、4つ、次に5つの学習に当てはめます。最後に、大きくするものを「データ量 D」に切り替えて、同じことをしましょう。どの当てはめにも曲がりが見えないのはなぜでしょうか？",
         }}
       >
         <ScaleRuns />
@@ -171,15 +171,15 @@ export default function ScalingLawsLesson() {
         <T
           en={
             <>
-              A floor costs a third constant, so the fit needs more runs: with few points, a higher floor and a steeper slope
-              trade off. And no fit can see a limit that the small runs never reach. Kaplan found that when the model or the
+              A floor adds a third constant, so the fit needs more runs. With few points, a higher floor and a steeper slope can
+              make up for each other. And no fit can see a limit that the small runs never reach. Kaplan found that when the model or the
               data stays fixed while the other grows, the returns shrink. Running out of fresh text is one such limit, and the
               data ladder runs into it.
             </>
           }
           ja={
             <>
-              下限を入れると定数が3つになるので、当てはめにはもっと多くの学習が必要です。点が少ないと、下限を高くすることと傾きを急にすることが、互いに入れ替わってしまうのです。それに、小さな学習がまだ届かない限界は、どんな当てはめにも見えません。Kaplanらは、モデルとデータの片方を固定してもう片方だけを大きくすると、得られる改善が小さくなることを見つけました。新しい文章を使い果たすのもその1つで、データの段はちょうどそこにぶつかっています。
+              下限を入れると定数が3つになるので、当てはめにはもっと多くの学習が必要です。点が少ないと、下限を高くした分を傾きを急にすることで補えてしまい、2つを区別できないのです。さらに、小さな学習が届かない限界は、どんな当てはめにも見えません。Kaplanらは、モデルとデータの片方を固定してもう片方だけを大きくすると、得られる改善が小さくなることを見つけました。新しい文章を使い果たすこともそうした限界の1つで、データを増やす一連の学習は、ちょうどそこにぶつかっています。
             </>
           }
         />
@@ -202,7 +202,7 @@ export default function ScalingLawsLesson() {
           ja={
             <>
               損失はなめらかに下がりますが、人が気にするのは課題ができるかどうかです。2022年、Jason
-              Weiらは、計算量が何桁も増えるあいだ得点がほぼ0のままで、あるところで跳ね上がる課題を集めました。3桁の足し算と引き算では、GPT-3の得点は、約130億パラメータで偶然の水準を大きく超えました。彼らは、こうしたものを
+              Weiらは、計算量が何桁も増えるあいだ得点がほぼ0のままで、あるところで跳ね上がる課題を集めました。3桁の足し算と引き算では、GPT-3の得点は、約130億パラメータで偶然の水準を大きく超えました。彼らは、こうした能力を
               <Term id="emergentAbility">創発的能力</Term>
               と呼びました。小さなモデルにはなく、大きなモデルにはある能力です。もし能力が突然現れるなら、損失の法則では、それが現れる前に気づけません。
             </>
@@ -225,14 +225,14 @@ export default function ScalingLawsLesson() {
               2023年、スタンフォード大学のRylan Schaeffer、Brando Miranda、Sanmi
               Koyejoは、こうした跳ね上がりの多くは採点のしかたから生まれると主張しました。算数の答えは
               <Term id="exactMatch">完全一致</Term>
-              で採点されます。すべてのトークンが正しいときだけ正解です。トークン1つが正しい確率を
+              で採点されます。これは、すべてのトークンが正しいときだけ正解とする方法です。トークン1つが正しい確率を
               <Tex tex="p" />
               とすると、
               <Tex tex="k" />
               トークンの答えが正しい確率は
               <Tex tex="p^k" />
               で、<Tex tex="p" />
-              が1に近づくまでは、ほぼ0のままです。下では、11個の作り物のモデルが、トークンごとには着実に上達していきます。変えるのは、採点のしかただけです。
+              が1に近づくまでは、ほぼ0のままです。下のステージでは、作り物の11個のモデルが、トークン単位では着実に上達していきます。ここで変えるのは、採点のしかただけです。
             </>
           }
         />
@@ -260,7 +260,7 @@ export default function ScalingLawsLesson() {
           }
           ja={
             <>
-              この議論は決着していません。Schaefferらは、大きなモデルが創発的能力を持てないことを示したのではなく、報告された能力の多くが測り方から生まれたのかもしれない、と言っているだけだと書いています。実際の開発では、課題の得点を2段階で予測するようになっています。Llama
+              この議論は決着していません。Schaefferらも、自分たちの論文は大きなモデルが創発的能力を持ちえないと示したものではない、と書いています。示したのは、報告された能力の多くが測り方から生まれたのかもしれない、ということだけです。実際の開発では、課題の得点を2段階で予測するようになっています。Llama
               3のチームは、まず計算量から、小中学校レベルの理科の問題を集めたテストであるARC
               Challengeで、正しい答えに対する損失を予測しました。次に、その損失をS字形の曲線で正答率に変えました。この予測は4桁にわたる外挿でしたが、実際の値をわずかに下回っただけでした。
               <a href="#pretrain/compute-optimal">次のページ</a>

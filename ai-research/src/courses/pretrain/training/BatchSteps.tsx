@@ -48,7 +48,7 @@ export function BatchSteps() {
       </div>
       <Stats
         items={[
-          { name: { en: "Optimizer steps for the run", ja: "実行全体のステップ数" }, value: config.steps.toLocaleString("en-US") },
+          { name: { en: "Optimizer steps for the run", ja: "学習全体のステップ数" }, value: config.steps.toLocaleString("en-US") },
           { name: { en: "Gap to one big batch", ja: "一括で計算した勾配との差" }, value: tiny(gap) },
           { name: { en: "Final validation loss", ja: "最後の検証データの損失" }, value: runs[batch] ? runs[batch]!.val.toFixed(3) : "–" },
         ]}
@@ -92,7 +92,7 @@ export function BatchSteps() {
         ) : (
           <T
             en={`So far batch ${best} reached the lowest loss. Every run read the same examples, so a larger batch makes fewer, steadier steps, and a smaller one makes many noisy ones.`}
-            ja={`これまでのところ、もっとも損失が低いのはバッチ${best}です。どの実行も同じ数の例を読んでいるので、バッチが大きいほどステップは少なく安定し、小さいほどステップは多くノイズが大きくなります。`}
+            ja={`これまでのところ、もっとも損失が低いのはバッチ${best}です。どの学習も同じ数の例を読んでいるので、バッチが大きいほどステップは少なく安定し、小さいほどステップは多くノイズが大きくなります。`}
           />
         )}
       </Readout>

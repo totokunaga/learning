@@ -4,7 +4,7 @@ export const terms = {
   pretraining: {
     home: "pretrain/data",
     term: { en: "pre-training", ja: "事前学習" },
-    def: { en: "The first and longest training stage, where a model learns to predict the next token on a huge amount of text.", ja: "最初に行う、もっとも長い学習の段階です。大量の文章で、次のトークンを予測することを学びます。" },
+    def: { en: "The first and longest training stage, where a model learns to predict the next token on a huge amount of text.", ja: "最初に行う、もっとも長い学習の段階です。モデルは大量の文章を使って、次のトークンを予測することを学びます。" },
   },
   languageIdentification: {
     home: "pretrain/data",
@@ -23,13 +23,13 @@ export const terms = {
   },
   jaccardSimilarity: {
     home: "pretrain/data",
-    term: { en: "Jaccard similarity", ja: "ジャカード係数" },
+    term: { en: "Jaccard similarity", ja: "Jaccard係数" },
     def: { en: "The number of items two sets share, divided by the number of items in either set. 1 means the same set, 0 means nothing shared.", ja: "2つの集合に共通する要素の数を、どちらかに含まれる要素の数で割った値です。1なら同じ集合、0なら共通する要素がありません。" },
   },
   minHash: {
     home: "pretrain/data",
     term: { en: "MinHash", ja: "MinHash" },
-    def: { en: "A fast estimate of the Jaccard similarity of two texts. It compares only the smallest hash of their pieces, under many different hash functions.", ja: "2つの文章のジャカード係数を、すばやく推定する方法です。たくさんのハッシュ関数それぞれで、断片のハッシュ値の最小値だけを比べます。" },
+    def: { en: "A fast estimate of the Jaccard similarity of two texts. It compares only the smallest hash of their pieces, under many different hash functions.", ja: "2つの文章のJaccard係数を、すばやく推定する方法です。たくさんのハッシュ関数それぞれで、断片のハッシュ値の最小値だけを比べます。" },
   },
   decontamination: {
     home: "pretrain/data",
@@ -59,17 +59,17 @@ export const terms = {
   gradientAccumulation: {
     home: "pretrain/training",
     term: { en: "gradient accumulation", ja: "勾配累積" },
-    def: { en: "Adding up the gradients of several small batches before one update, so a batch too big for memory can still be used.", ja: "小さなバッチいくつか分の勾配を足し合わせてから、1回だけ更新することです。メモリに入りきらない大きなバッチも、これで使えます。" },
+    def: { en: "Adding up the gradients of several small batches before one update, so a batch too big for memory can still be used.", ja: "いくつかの小さなバッチの勾配を足し合わせてから、1回だけ更新することです。これで、メモリに入りきらない大きなバッチも使えます。" },
   },
   weightDecay: {
     home: "pretrain/training",
     term: { en: "weight decay", ja: "重み減衰" },
-    def: { en: "Shrinking every weight by a small fraction at each step, so weights stay small unless the data keeps asking for them.", ja: "ステップごとに、すべての重みをわずかな割合だけ小さくすることです。データが必要としない重みは、小さいままになります。" },
+    def: { en: "Shrinking every weight by a small fraction at each step, so weights stay small unless the data keeps asking for them.", ja: "ステップごとに、すべての重みをわずかな割合だけ小さくすることです。そのため、データが何度も求めない限り、重みは小さいままになります。" },
   },
   adamW: {
     home: "pretrain/training",
     term: { en: "AdamW", ja: "AdamW" },
-    def: { en: "Adam with weight decay applied directly to the weights, apart from the gradient step. Most LLMs are trained with it.", ja: "重み減衰を、勾配による更新とは別に、重みに直接かけるAdamです。ほとんどのLLMは、これで学習します。" },
+    def: { en: "Adam with weight decay applied directly to the weights, apart from the gradient step. Most LLMs are trained with it.", ja: "勾配による更新とは別に、重み減衰を重みに直接かけるようにしたAdamです。ほとんどのLLMはAdamWで学習します。" },
   },
   warmup: {
     home: "pretrain/training",
@@ -84,7 +84,7 @@ export const terms = {
   checkpoint: {
     home: "pretrain/training",
     term: { en: "checkpoint", ja: "チェックポイント" },
-    def: { en: "A saved copy of everything a run needs to continue: the weights, the optimizer's state, and the step number.", ja: "学習を続けるのに必要なものすべてを保存したものです。重み、オプティマイザの状態、ステップ数などが入ります。" },
+    def: { en: "A saved copy of everything a run needs to continue: the weights, the optimizer's state, and the step number.", ja: "学習の続きに必要なものを、すべて保存したものです。中身は、重み、オプティマイザの状態、ステップ数です。" },
   },
   lossSpike: {
     home: "pretrain/stability",
@@ -99,7 +99,7 @@ export const terms = {
   gradientNorm: {
     home: "pretrain/stability",
     term: { en: "gradient norm", ja: "勾配ノルム" },
-    def: { en: "The length of the whole gradient as one vector: the square root of the sum of the squares of all its numbers.", ja: "勾配全体を1本のベクトルとみなしたときの長さです。すべての数の2乗の和の平方根です。" },
+    def: { en: "The length of the whole gradient as one vector: the square root of the sum of the squares of all its numbers.", ja: "勾配全体を1本のベクトルとみなしたときの長さで、すべての成分の2乗の和の平方根です。" },
   },
   gradientClipping: {
     home: "pretrain/stability",
@@ -149,7 +149,7 @@ export const terms = {
   irreducibleLoss: {
     home: "pretrain/scaling-laws",
     term: { en: "irreducible loss", ja: "削減できない損失" },
-    def: { en: "The part of the loss that no model, however large, can remove, because what comes next in real text is partly random.", ja: "どれほど大きなモデルでも取り除けない損失の部分です。実際の文章で次に何が来るかには、予測できないランダムさがあるからです。" },
+    def: { en: "The part of the loss that no model, however large, can remove, because what comes next in real text is partly random.", ja: "どれほど大きなモデルでも取り除けない損失の部分です。実際の文章で次に何が来るかは、一部がランダムに決まるからです。" },
   },
   emergentAbility: {
     home: "pretrain/scaling-laws",
@@ -184,7 +184,7 @@ export const terms = {
   overtraining: {
     home: "pretrain/compute-optimal",
     term: { en: "overtraining", ja: "オーバートレーニング" },
-    def: { en: "Training a model on more tokens than is compute-optimal. It costs loss for the training budget, but gives a smaller model that is cheaper to run.", ja: "計算量最適より多くのトークンでモデルを学習させることです。学習の予算に対する損失では損をしますが、動かすのが安い小さなモデルが手に入ります。" },
+    def: { en: "Training a model on more tokens than is compute-optimal. For the same training budget it ends with a higher loss, but it gives a smaller model that is cheaper to run.", ja: "計算量最適より多くのトークンでモデルを学習させることです。同じ学習の予算で比べると損失は高くなりますが、その代わりに、動かす費用の安い小さなモデルが手に入ります。" },
   },
   decoding: {
     home: "pretrain/decoding",
@@ -219,7 +219,7 @@ export const terms = {
   beamSearch: {
     home: "pretrain/decoding",
     term: { en: "beam search", ja: "ビームサーチ" },
-    def: { en: "Keeping the B most likely partial texts at every step, extending each by every token, and keeping the best B again. B is the beam width.", ja: "各ステップで、確率の高い途中の文章をB個残し、それぞれをあらゆるトークンで1つ延ばして、また上位B個を残す方法です。Bをビーム幅と呼びます。" },
+    def: { en: "Keeping the B most likely partial texts at every step, extending each by every token, and keeping the best B again. B is the beam width.", ja: "各ステップで、確率の高い途中の文章をB個保持し、それぞれをあらゆるトークンで1つ延ばして、また上位B個を保持する方法です。Bをビーム幅と呼びます。" },
   },
   repetitionPenalty: {
     home: "pretrain/decoding",

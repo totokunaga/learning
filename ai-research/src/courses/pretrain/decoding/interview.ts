@@ -9,7 +9,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Greedy decoding always takes the most likely token, and once a phrase has appeared, repeating it tends to become the most likely continuation, so the output locks into a loop. Switch to sampling with top-p around 0.9 or a moderate temperature, add a mild repetition penalty if needed, and make sure the end-of-text token is set as a stop token.",
-      ja: "貪欲デコードはいつもいちばんありそうなトークンを選びますが、ある言い回しが一度出ると、それを繰り返すのがいちばんありそうな続きになりやすいので、出力がループから抜けられなくなります。top-pを0.9くらいにするか、中くらいの温度でサンプリングに切り替え、必要なら弱い繰り返しペナルティを足し、文章の終わりを表すトークンが停止トークンに設定されているかを確かめます。",
+      ja: "貪欲デコードはいつもいちばんありそうなトークンを選びますが、ある言い回しが一度出ると、それを繰り返すのがいちばんありそうな続きになりやすいので、出力がループから抜けられなくなります。対策としては、top-pを0.9くらいにするか中くらいの温度でサンプリングに切り替え、必要なら弱い繰り返しペナルティを足し、文章の終わりを表すトークンが停止トークンに設定されているかも確かめます。",
     },
     answer: {
       en: "Holtzman and colleagues measured this feedback: each time a phrase repeats, the model gives the next repetition a higher probability, so a decoder that always follows the highest probability has no way out. A wider beam makes it worse, because it searches harder for high probability. Sampling breaks the loop because a less likely token comes up now and then.\n\nA repetition penalty, as in CTRL, divides the positive logits and multiplies the negative logits of tokens already in the text, often by about 1.2. Set it too high and the model starts avoiding words it needs again, such as names and short function words. Hugging Face also offers no_repeat_ngram_size, which forbids any run of n tokens from appearing twice. Last, check the stop settings and the prompt format: a model that never sees the end token it was trained to write will run on to the limit.",
@@ -24,7 +24,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Top-k keeps a fixed number of tokens, while top-p keeps as many as it takes to cover probability p. A fixed k cuts good tokens when the distribution is flat and lets poor ones in when it is peaked, and top-p adapts to both.",
-      ja: "top-kは決まった数のトークンを保持し、top-pは確率の合計がpに届くまで、必要な数だけトークンを保持します。kを固定すると、分布が平らなときにはよいトークンを切り捨て、とがっているときには合わないトークンまで入れてしまいますが、top-pはどちらにも合わせられます。",
+      ja: "top-kは決まった数のトークンを保持し、top-pは確率の合計がpに届くまで、必要な数だけトークンを保持します。kを固定すると、分布が平らなときにはよいトークンを切り捨て、とがっているときには合わないトークンまで入れてしまいますが、top-pはどちらの場合にも合わせられます。",
     },
     answer: {
       en: "Holtzman and colleagues showed both cases on human text. After some contexts, nearly all the probability sits on a few tokens, so a large k lets in tokens that do not fit. After others, many tokens are reasonable, so a small k makes the text generic. Top-p sets the size of the candidate set from the shape of the distribution at each step. The first stage on this page shows the same thing: with p = 0.9, a context where the model is sure keeps far fewer words than one where it is unsure.\n\nMin-p reaches a similar effect with a threshold relative to the top token's probability. The rules are often combined, and in Hugging Face temperature is applied first, so raising it changes which tokens survive the cut.",
@@ -39,11 +39,11 @@ export const interview: Interview = [
     },
     short: {
       en: "Because in translation the input pins down what the output should say, so the most likely output is usually a good one, while a story has many good continuations and the single most likely one is the generic, repetitive one.",
-      ja: "翻訳では入力が出力の中身をほぼ決めるので、いちばんありそうな出力はたいていよい訳ですが、物語には続け方がたくさんあり、その中でいちばんありそうなものは、ありきたりで繰り返しの多い文章になるからです。",
+      ja: "翻訳では入力が出力の中身をほぼ決めるので、いちばんありそうな出力はたいていよい訳になるからです。一方、物語には続け方がたくさんあり、その中でいちばんありそうなものは、ありきたりで繰り返しの多い文章になります。",
     },
     answer: {
       en: "Holtzman and colleagues call tasks like translation and summarization directed generation: the output is tightly scoped by the input, so repetition and blandness matter less. In open-ended generation, probability spreads over many continuations. Human text is not the most probable one. Its probability per token rises and falls, while beam search keeps picking the safest token, and repeated phrases make themselves more likely.\n\nSearching harder does not fix this. Stahlberg and Byrne ran exact search on a Transformer translation model and found that the most likely output was the empty translation for more than half of the WMT15 English-German test sentences. Even in translation, beam search works partly because it is not exact, and scores are divided by length. The model's probability tells you what fits, which is not the same as what is good to read.",
-      ja: "Holtzmanらは、翻訳や要約のような仕事を「方向の決まった生成」と呼びました。出力が入力によってしっかり範囲を決められているので、繰り返しや味気なさがあまり問題になりません。自由に書かせる生成では、確率がたくさんの続け方に分かれます。人が書いた文章は、いちばんありそうな文章ではありません。その確率はトークンごとに上下しますが、ビームサーチはいちばん無難なトークンを選び続け、繰り返した言い回しはさらにありそうになっていきます。\n\nもっと熱心に探しても解決しません。StahlbergとByrneは、Transformerの翻訳モデルで厳密な探索を行い、WMT15の英語からドイツ語へのテスト文の半分以上で、いちばんありそうな出力が空の訳になることを見つけました。翻訳でさえ、ビームサーチがうまくいくのは、厳密ではないことと、点数を長さで割ることにも助けられています。モデルの確率がわかるのは何が合うかであって、何が読んでよい文章かとは別なのです。",
+      ja: "Holtzmanらは、翻訳や要約のような仕事を「方向の決まった生成」と呼びました。出力が入力によってしっかり範囲を決められているので、繰り返しや味気なさがあまり問題になりません。自由に書かせる生成では、確率がたくさんの続け方に分かれます。人が書いた文章は、いちばんありそうな文章ではありません。その確率はトークンごとに上下しますが、ビームサーチはいちばん無難なトークンを選び続け、繰り返した言い回しはさらにありそうになっていきます。\n\nもっと熱心に探しても解決しません。StahlbergとByrneは、Transformerの翻訳モデルで厳密な探索を行い、WMT15の英語からドイツ語へのテスト文の半分以上で、いちばんありそうな出力が空の訳になることを見つけました。翻訳でさえ、ビームサーチがうまくいくのは、探索が厳密ではないことと、点数を長さで割っていることのおかげでもあります。モデルの確率が教えてくれるのは何が文脈に合うかであって、読んでよい文章かどうかではありません。",
     },
   },
 ];

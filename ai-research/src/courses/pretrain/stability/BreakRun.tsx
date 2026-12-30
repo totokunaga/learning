@@ -182,11 +182,11 @@ function Verdict({ result, broke, run, letter }: { result: Result; broke: number
           ja={`4つのうち${broke}つが壊れました。限界の近くでは運しだいで、同じ設定でも、壊れる初期値と生き残る初期値があります。ウォームアップを入れるか、学習率を下げましょう。`}
         />
       ) : result.peak <= 0.003 ? (
-        <T en="Nothing broke, but the steps are so small that the loss is still falling at step 600. Too low is slow, not unstable." ja="何も壊れませんでしたが、1歩が小さすぎて、600ステップ目でも損失がまだ下がっています。低すぎる学習率は遅いだけで、不安定にはなりません。" />
+        <T en="Nothing broke, but the steps are so small that the loss is still falling at step 600. Too low is slow, not unstable." ja="何も壊れませんでしたが、歩幅が小さすぎて、600ステップ目でも損失がまだ下がっています。低すぎる学習率は遅いだけで、不安定にはなりません。" />
       ) : (
         <T
           en="Nothing broke, but the loss ended higher than at 0.01 or 0.03. A rate that does not break the run can still cost loss."
-          ja="何も壊れませんでしたが、損失は0.01や0.03のときより高く終わりました。学習が壊れない学習率でも、損失の面で損をすることがあります。"
+          ja="何も壊れませんでしたが、損失は0.01や0.03のときより高く終わりました。学習が壊れない学習率でも、最後の損失が高くなることがあります。"
         />
       )}
     </>

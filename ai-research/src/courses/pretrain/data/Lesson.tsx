@@ -26,11 +26,11 @@ export default function DataLesson() {
           ja={
             <>
               <a href="#nlp/language-models">言語モデル</a>
-              のページでは、モデルが本の次の
+              のページでは、本の次の
               <Term id="token">トークン</Term>
-              を予測することを繰り返して、学習していました。大きなモデルもやることは同じですが、読む文章の量がけた違いです。この最初の、もっとも長い学習の段階を
+              を予測することを何度も繰り返して、モデルが学習しました。大きなモデルもやることは同じですが、読む文章の量がけた違いです。学習の最初に行う、もっとも長いこの段階を
               <Term id="pretraining">事前学習</Term>
-              と呼びます。2023年に公開されたLLaMAの最大のモデルは、1.4兆トークンを読みました。これほどの文章を持つ図書館はないので、その大部分は公開されたウェブから集めます。
+              と呼びます。たとえば、2023年に公開されたLLaMAの最大のモデルは、1.4兆トークンを読みました。これほどの文章を持つ図書館はないので、その大部分は公開されたウェブから集めます。
             </>
           }
         />
@@ -43,25 +43,25 @@ export default function DataLesson() {
               nonprofit, has crawled the web this way since 2008 and gives the data away for free. Its December 2026 crawl alone
               holds about 2.36 billion pages. A raw page is HTML, full of menus, buttons, and ads, so the first job is text
               extraction: keep the main text and throw away the rest. The next job is{" "}
-              <Term id="languageIdentification">language identification</Term>. FineWeb, an open dataset from 2024, kept a page
+              <Term id="languageIdentification">language identification</Term>. For example, FineWeb, an open dataset from 2024, kept a page
               only if a <Term id="classification">classifier</Term> called fastText scored it as English with at least 0.65.
             </>
           }
           ja={
             <>
               ウェブクローラは、ページをダウンロードしてその中のリンクを見つけ、リンク先のページもダウンロードしていくプログラムです。非営利団体のCommon
-              Crawlは、2008年からこの方法でウェブを集め、そのデータを無料で公開しています。2026年12月のクロールだけでも、約23.6億ページあります。生のページはHTMLで、メニューやボタンや広告がたくさん入っています。そこで、まず本文だけを保持し、ほかは捨てます。これをテキスト抽出と呼びます。次の作業は
+              Crawlは、2008年からこの方法でウェブを集め、そのデータを無料で公開しています。2026年12月のクロールだけでも、約23.6億ページあります。生のページはHTMLで、メニューやボタンや広告がたくさん入っています。そこで最初の作業として、本文だけを保持し、ほかは捨てます。これをテキスト抽出と呼びます。次の作業が
               <Term id="languageIdentification">言語判定</Term>
-              です。2024年に公開されたデータセットFineWebでは、fastTextという
+              です。たとえば、2024年に公開されたデータセットFineWebでは、fastTextという
               <Term id="classification">分類</Term>
-              器が英語である度合いを0.65以上と判定したページだけを保持しました。
+              器が「英語である」というスコアを0.65以上つけたページだけを保持しました。
             </>
           }
         />
       </p>
 
       <h2>
-        <T en="Filters keep the good, and lose some of it" ja="フィルタは、よいものを保持しつつ、その一部も失う" />
+        <T en="Filters keep the good, and lose some of it" ja="フィルタはよいものを保持するが、一部は取りこぼす" />
       </h2>
       <p>
         <T
@@ -72,16 +72,16 @@ export default function DataLesson() {
               2021, dropped any document with fewer than 50 words, and any document that did not use at least two of the words
               "the, be, to, of, and, that, have, with". C4, a dataset from 2019, dropped every page that contained a curly bracket,
               because code has them and prose does not. Other filters are models. For GPT-3, OpenAI trained a classifier to tell curated text, such as Wikipedia and books, from raw crawled pages.
-              FineWeb-Edu asked a large model to rate 460,000 pages for how educational they are, from 0 to 5, trained a small
-              classifier on those ratings, and kept the pages it scored 3 or more.
+              FineWeb-Edu asked a large model to rate 460,000 pages from 0 to 5 for how educational they are. Then it trained a
+              small classifier on those ratings and kept the pages that the classifier scored 3 or more.
             </>
           }
           ja={
             <>
               ここまで残った文章にも、モデルにとって不要なものがまだたくさんあります。検索語を並べただけのスパム、メニュー、プログラムが書いた商品ページなどです。何を残すかは、
               <Term id="qualityFilter">品質フィルタ</Term>
-              が決めます。フィルタの中には、単純なルールもあります。2021年のモデルGopherでは、50語未満の文書や、「the, be, to, of, and, that, have,
-              with」のうち2つ以上を使っていない文書を捨てました。2019年のデータセットC4では、波かっこを含むページをすべて捨てました。コードには波かっこがありますが、ふつうの文章にはないからです。一方、モデルを使うフィルタもあります。GPT-3のためにOpenAIは、Wikipediaや本のような選び抜かれた文章と、集めたままのウェブページとを見分ける分類器を学習させました。FineWeb-Eduでは、大きなモデルに46万ページの教育的な価値を0から5で採点させ、その点数で小さな分類器を学習させて、3以上と判定されたページを保持しました。
+              が決めます。単純なルールでできたフィルタもあります。たとえば、2021年のモデルGopherでは、50語未満の文書や、「the, be, to, of, and, that, have,
+              with」のうち2つ以上を使っていない文書を捨てました。2019年のデータセットC4では、波かっこを含むページをすべて捨てました。コードには波かっこがありますが、ふつうの文章にはないからです。一方、モデルを使うフィルタもあります。OpenAIはGPT-3のために、Wikipediaや本のような選び抜かれた文章と、集めたままのウェブページとを見分ける分類器を学習させました。FineWeb-Eduでは、大きなモデルに46万ページの教育的な価値を0から5で採点させました。そして、その点数で小さな分類器を学習させ、分類器が3以上をつけたページを保持しました。
             </>
           }
         />
@@ -99,7 +99,7 @@ export default function DataLesson() {
         <T
           en={
             <>
-              These mistakes happen at full scale too, and they are not random. FineWeb did not use C4's rule that every line must
+              These mistakes happen at full scale too, and they are not random. For example, FineWeb did not use C4's rule that every line must
               end in a punctuation mark, because it removed about 30% of the tokens. A 2021 study of C4 found that its list of
               banned words removed text from and about minority groups more often than other text. A 2022 study found that a filter of the kind
               used for GPT-3 preferred school newspapers from larger schools in wealthier, more educated, urban areas. Pages also hold
@@ -109,7 +109,7 @@ export default function DataLesson() {
           }
           ja={
             <>
-              実際の規模でも同じような間違いは起こり、しかもそれは偶然に起こるわけではありません。FineWebでは、すべての行が句読点で終わることを求めるC4のルールを使いませんでした。このルールだけで、トークンの約30%が消えてしまったからです。また、2021年のC4の調査では、禁止語のリストによって、少数派の人々が書いた文章や、少数派の人々についての文章が、ほかより多く削除されていたことがわかりました。2022年の研究では、GPT-3で使われたのと同じ種類のフィルタが、裕福で教育水準が高い都市部の、大きな学校の学校新聞を好むことが示されました。さらに、ページには名前やメールアドレスなどの個人情報も含まれます。そのためFineWebでは、公開前に、メールアドレスとIPアドレスを文字のパターンで見つけて置き換えました。
+              同じような間違いは実際の規模でも起こり、しかも偶然に起こるわけではありません。たとえばFineWebでは、すべての行が句読点で終わることを求めるC4のルールを使いませんでした。このルールだけで、トークンの約30%が消えてしまったからです。また、2021年のC4の調査では、禁止語のリストによって、少数派の人々が書いた文章や、少数派の人々についての文章が、ほかより多く削除されていたことがわかりました。2022年の研究でも、GPT-3で使われたのと同じ種類のフィルタが、より裕福で教育水準の高い都市部にある、規模の大きな学校の学校新聞を好むことが示されています。さらに、ページには名前やメールアドレスなどの個人情報も含まれます。そのためFineWebでは、公開前に、メールアドレスとIPアドレスを文字のパターンで見つけて置き換えました。
             </>
           }
         />
@@ -126,17 +126,18 @@ export default function DataLesson() {
               The web is full of copies: mirrored sites, quoted articles, the same template on a thousand shops. In C4, a single
               sentence of 61 words appeared more than 60,000 times. In a 2021 study, models trained after{" "}
               <Term id="deduplication">deduplication</Term> repeated memorized text ten times less often. Exact copies are easy to
-              find. Near copies are harder, so each text is cut into shingles, overlapping groups of a few words, and two texts are
-              compared by their <Term id="jaccardSimilarity">Jaccard similarity</Term>: shared shingles divided by all shingles.
+              find. But near copies are harder. So each text is cut into shingles, overlapping groups of a few words. Then two
+              texts are compared by their <Term id="jaccardSimilarity">Jaccard similarity</Term>, the number of shingles they
+              share divided by the number of shingles in either text.
             </>
           }
           ja={
             <>
-              ウェブは写しだらけです。ミラーサイト、引用された記事、何千ものショップで使われる同じテンプレートなどがあります。C4では、61語の1つの文が、6万回以上出てきました。2021年の研究によると、
+              ウェブは写しだらけです。たとえば、ミラーサイト、引用された記事、何千ものショップで使い回される同じテンプレートなどです。C4では、61語からなる1つの文が、6万回以上も出てきました。2021年の研究によると、
               <Term id="deduplication">重複除去</Term>
-              をしてから学習したモデルは、暗記した文章をそのまま出力する回数が10分の1になりました。完全な写しは簡単に見つかりますが、ほぼ同じ写しを見つけるのは難しくなります。そこで、文章を数語ずつ重なり合うように切り分けた「シングル」にして、2つの文章を
-              <Term id="jaccardSimilarity">ジャカード係数</Term>
-              で比べます。共通するシングルの数を、すべてのシングルの数で割った値です。
+              をしてから学習したモデルは、暗記した文章をそのまま出力する回数が10分の1になりました。完全な写しは簡単に見つかりますが、ほぼ同じ写しはそうはいきません。そこで、文章を数語ずつ重なり合うように切り分けて「シングル」にし、2つの文章を
+              <Term id="jaccardSimilarity">Jaccard係数</Term>
+              で比べます。Jaccard係数とは、共通するシングルの数を、どちらかの文章に含まれるシングルの数で割った値です。
             </>
           }
         />
@@ -145,19 +146,20 @@ export default function DataLesson() {
         <T
           en={
             <>
-              Comparing every pair among billions of pages would take forever. <Term id="minHash">MinHash</Term>, invented by
-              Andrei Broder in 1997 to find duplicate pages for the AltaVista search engine, avoids that. A hash function turns any
+              Comparing every pair among billions of pages would take forever. <Term id="minHash">MinHash</Term> avoids that.
+              Andrei Broder invented it in 1997 to find duplicate pages for the AltaVista search engine. A hash function turns any
               text into a number that looks random. Hash every shingle of a text and keep only the smallest number. Two texts get
-              the same smallest number exactly as often as their Jaccard similarity, so many hash functions give an estimate. FineWeb
+              the same smallest number exactly as often as their Jaccard similarity, so many hash functions together give an
+              estimate of it. FineWeb
               used 112 of them in 14 bands of 8, and called two texts duplicates when any one band matched in full.
             </>
           }
           ja={
             <>
-              何十億ものページのすべての組み合わせを比べていたら、終わりません。そこで使われるのが
+              何十億ものページのすべての組み合わせを比べていたら、いつまでも終わりません。そこで使われるのが
               <Term id="minHash">MinHash</Term>
-              です。1997年に、Andrei
-              Broderが検索エンジンAltaVistaの重複ページを見つけるために考案しました。ハッシュ関数は、どんな文章も、でたらめに見える1つの数に変える関数です。文章のすべてのシングルをハッシュし、いちばん小さい数だけを保持します。2つの文章の最小値が一致する確率は、ちょうどジャカード係数に等しくなるので、たくさんのハッシュ関数を使えば、係数を推定できるのです。FineWebでは、112個のハッシュ関数を8個ずつ14組に分け、どれか1組がすべて一致したら重複とみなしました。
+              です。1997年にAndrei
+              Broderが、検索エンジンAltaVistaで重複したページを見つけるために考案しました。ハッシュ関数とは、どんな文章も、でたらめに見える1つの数に変える関数です。まず、文章のすべてのシングルをハッシュ関数にかけ、いちばん小さい数だけを保持します。2つの文章の最小値が一致する確率は、ちょうどJaccard係数に等しくなります。そのため、たくさんのハッシュ関数を使えば、係数を推定できます。FineWebでは、112個のハッシュ関数を8個ずつ14組に分け、どれか1組がすべて一致したら重複とみなしました。
             </>
           }
         />
@@ -191,26 +193,26 @@ export default function DataLesson() {
               One kind of copy matters more than the rest. If questions from a <Term id="testSet">test set</Term> are in the
               training data, the model can memorize the answers, and its score no longer measures what it learned. That is{" "}
               <Term id="dataLeakage">data leakage</Term>, and removing it is <Term id="decontamination">decontamination</Term>. For
-              GPT-3, OpenAI looked for any 13 words in a row shared with a test question. A bug in that filter let some overlaps
-              through, and the model was too expensive to train again, so the paper measured how much they changed the scores.
+              GPT-3, OpenAI looked for any 13 words in a row shared with a test question. But a bug in that filter let some overlaps
+              through. The model was too expensive to train again, so the paper measured how much the overlaps changed the scores.
             </>
           }
           ja={
             <>
-              写しの中でも、とくに重要な種類があります。
+              写しの中でも、特に気をつけるべき種類があります。
               <Term id="testSet">テストデータ</Term>
-              の問題が学習データに入っていると、モデルは答えを暗記できてしまい、点数が、学んだ力を表さなくなります。これは
+              の問題が学習データに入っていると、モデルは答えを暗記できてしまうので、点数が学んだ力を表さなくなります。これは
               <Term id="dataLeakage">データリーケージ</Term>
-              の一種で、それを取り除くことを
+              の一種で、これを取り除くことを
               <Term id="decontamination">汚染除去</Term>
-              と呼びます。GPT-3のときOpenAIは、テスト問題と13語続けて一致する部分を探しました。しかし、このフィルタのバグで一部の重なりが残り、モデルを学習し直すには費用がかかりすぎました。そこで論文では、残った重なりが点数をどれだけ変えたかを測っています。
+              と呼びます。OpenAIはGPT-3を作るとき、テスト問題と13語続けて一致する部分を探しました。しかし、このフィルタにはバグがあり、一部の重なりがすり抜けてしまいました。モデルを学習し直すには費用がかかりすぎるため、論文では、その重なりが点数をどれだけ変えたかを測っています。
             </>
           }
         />
       </p>
 
       <h2>
-        <T en="Mixing, packing, and permission" ja="混ぜ合わせ、詰め込み、そして許可" />
+        <T en="Mixing, packing, and permission" ja="混合、パッキング、そして利用の許可" />
       </h2>
       <p>
         <T
@@ -227,7 +229,7 @@ export default function DataLesson() {
               データセットはいくつものソースを混ぜたもので、その割合を
               <Term id="dataMixture">データの混合比</Term>
               と呼びます。LLaMAの場合、トークンの67%がCommon
-              Crawl、15%がC4から来ていて、GitHubのコード、Wikipedia、本がそれぞれ4.5%、arXivの科学論文が2.5%、質問サイトStackExchangeが2%でした。質の高いソースほど、何度も読ませています。Wikipediaは2.45
+              Crawl、15%がC4から取られ、GitHubのコード、Wikipedia、本がそれぞれ4.5%、arXivの科学論文が2.5%、質問サイトStackExchangeが2%でした。質の高いソースほど、何度も読ませています。たとえばWikipediaは2.45
               <Term id="epoch">エポック</Term>
               、本は2.23エポック使われましたが、ウェブの文章の多くは約1回しか読まれていません。
             </>
@@ -239,7 +241,7 @@ export default function DataLesson() {
           en={
             <>
               Last, a <Term id="tokenizer">tokenizer</Term> turns the text into tokens, and the tokens are cut into rows of the same
-              length, because a training step works on a block of rows. Documents have every length, so they are joined end to end
+              length, because a training step works on a block of rows. But documents come in every length, so they are joined end to end
               with a <Term id="specialToken">special token</Term> that marks where one ends. This is{" "}
               <Term id="sequencePacking">sequence packing</Term>. GPT-3 trained on rows of 2,048 tokens this way, so no space was
               wasted on filler tokens.
@@ -268,14 +270,14 @@ export default function DataLesson() {
                 harms the owner's interests. The EU allows text and data mining unless the owner opts out in a machine-readable way,
                 and since August 2025 its AI Act requires model makers to respect those opt-outs and publish a summary of their
                 training data. In the United States, courts decide case by case. In June 2025, two federal judges in California
-                found that training on books was fair use, a US rule that allows some uses without permission, in the cases before them, while one sent the use of pirated copies to a
-                separate trial. Other suits, such as The New York Times against OpenAI and Microsoft, filed in December 2023, were
+                found that training on books was fair use in the cases before them. Fair use is a US rule that allows some uses
+                without permission. One of the two judges sent the use of pirated copies to a separate trial. Other suits, such as The New York Times against OpenAI and Microsoft, filed in December 2023, were
                 still open at the end of 2026. Common Crawl skips any site whose robots.txt file asks it to.
               </>
             }
             ja={
               <>
-                ウェブの文章をだれが学習に使ってよいのかは、まだ議論が続いている問題で、答えも国によって違います。日本の著作権法第30条の4では、権利者の利益を不当に害する場合を除き、データ分析のための利用は、原則として許可なしに認められています。EUでは、権利者が機械で読める形で拒否していなければテキストとデータのマイニングが認められ、2025年8月からは、AI法によって、モデルの開発者はその拒否を尊重し、学習データの概要を公開しなければならなくなりました。アメリカでは、裁判所が事件ごとに判断しています。2025年6月には、カリフォルニア州の2人の連邦判事が、それぞれの事件で、本を使った学習はフェアユース（許可なしでも一部の利用を認めるアメリカの考え方）にあたると判断しました。ただし、そのうち1人は、海賊版の利用については別の裁判で扱うとしています。一方、2023年12月に起こされたニューヨーク・タイムズ対OpenAIとMicrosoftの訴訟などは、2026年末の時点でまだ続いていました。なお、Common
+                ウェブの文章をだれが学習に使ってよいのかは、まだ議論が続いている問題で、答えも国によって違います。日本の著作権法第30条の4では、権利者の利益を不当に害する場合を除き、データ分析のための利用は、原則として許可なしに認められています。EUでは、権利者が機械で読める形で拒否していなければ、テキスト・データマイニングが認められています。さらに2025年8月からは、AI法により、モデルの開発者はその拒否を尊重し、学習データの概要を公開しなければならなくなりました。アメリカでは、裁判所が事件ごとに判断しています。2025年6月には、カリフォルニア州の2人の連邦判事が、それぞれの事件で、本を使った学習はフェアユース（許可なしでも一部の利用を認めるアメリカの考え方）にあたると判断しました。ただし、そのうち1人は、海賊版の利用については別の裁判で扱うとしています。一方、2023年12月に起こされたニューヨーク・タイムズ対OpenAIとMicrosoftの訴訟などは、2026年末の時点でまだ続いていました。なお、Common
                 Crawlは、robots.txtというファイルで拒否しているサイトを集めません。
               </>
             }

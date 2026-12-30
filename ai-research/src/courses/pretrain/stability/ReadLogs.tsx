@@ -16,7 +16,7 @@ const DIAGNOSIS: Readonly<Record<Kind, { name: Bi; sign: Bi; fix: Bi }>> = {
     },
     fix: {
       en: "Keep training and keep watching. If spikes come back, restart from a checkpoint before the spike and skip the batches around it, as PaLM did, or lower the learning rate.",
-      ja: "学習を続けて、様子を見守ります。スパイクがくり返すなら、PaLMのように、スパイクより前のチェックポイントから再開してその前後のバッチを飛ばすか、学習率を下げます。",
+      ja: "学習を続けて、様子を見守ります。スパイクが何度も起きるなら、PaLMのように、スパイクより前のチェックポイントから再開してその前後のバッチを飛ばすか、学習率を下げます。",
     },
   },
   diverge: {
@@ -31,14 +31,14 @@ const DIAGNOSIS: Readonly<Record<Kind, { name: Bi; sign: Bi; fix: Bi }>> = {
     },
   },
   overfit: {
-    name: { en: "Overfitting to repeated data", ja: "くり返したデータへの過学習" },
+    name: { en: "Overfitting to repeated data", ja: "繰り返したデータへの過学習" },
     sign: {
       en: "The training loss keeps falling while the validation loss turns and rises. The gradient norm and the activations look normal.",
       ja: "学習データの損失は下がり続けているのに、検証データの損失は向きを変えて上がっています。勾配ノルムと活性化はふつうです。",
     },
     fix: {
       en: "This is not instability. The model has seen the same data too often. Keep the checkpoint with the lowest validation loss, and find more data so that less of it repeats.",
-      ja: "これは不安定さではありません。モデルが同じデータを何度も見すぎています。検証データの損失がいちばん低いチェックポイントを保持し、くり返しが減るようにデータを増やします。",
+      ja: "これは不安定さではありません。モデルが同じデータを何度も見すぎています。検証データの損失がいちばん低いチェックポイントを保持し、繰り返しが減るようにデータを増やします。",
     },
   },
   slow: {

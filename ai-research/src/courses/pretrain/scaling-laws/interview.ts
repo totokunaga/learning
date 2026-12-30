@@ -9,11 +9,11 @@ export const interview: Interview = [
     },
     short: {
       en: "Train a ladder of small runs that change one thing at a time, fit a power law with a floor to their final losses, and extrapolate to the large run. Before trusting it, check the fit on a held-out run larger than the ones it was fitted to.",
-      ja: "1つずつ条件を変えた小さな学習を段のように並べて行い、最後の損失に下限つきのべき乗則を当てはめて、大きな学習まで外挿します。信じる前に、当てはめに使ったものより大きな、使わなかった学習で確かめます。",
+      ja: "条件を1つずつ変えた小さな学習を何段階か行い、最後の損失に下限つきのべき乗則を当てはめて、大きな学習まで外挿します。信じる前に、当てはめに使ったものより大きな、使わなかった学習で確かめます。",
     },
     answer: {
       en: "The rungs should span a few orders of magnitude and use the same data, tokenizer, and schedule as the real run, with the learning rate tuned for each size, or the ladder measures bad tuning instead of scale. A fit to a handful of points can trade a higher floor against a steeper slope, so use enough rungs and look at the residuals.\n\nThe same ladders compare recipes: a change that wins only at small scale shows up as a curve with a flatter slope. Watch for limits the small runs do not hit, such as repeating data. GPT-4's final loss was predicted this way from runs with at most 10,000 times less compute, and Llama 3's team predicted benchmark accuracy in two steps, from compute to the loss on correct answers, then from that loss to accuracy.",
-      ja: "段は数桁にわたるようにし、本番と同じデータ、トークナイザ、スケジュールを使い、学習率は大きさごとに調整します。そうしないと、段が測るのは規模ではなく調整の悪さになってしまいます。点が数個しかないと、下限を高くすることと傾きを急にすることが入れ替わってしまうので、十分な数の段を用意し、残差も確かめます。\n\n同じ段は、やり方どうしの比較にも使えます。小さな規模でしか勝てない変更は、傾きのゆるい曲線として表れます。データのくり返しのように、小さな学習ではぶつからない限界にも注意します。GPT-4の最終的な損失は、計算量が最大でも1万分の1の学習から、この方法で予測されました。Llama 3のチームは、計算量から正しい答えに対する損失を、その損失から正答率を、という2段階でベンチマークの得点を予測しました。",
+      ja: "各段階の規模は数桁にわたるようにし、本番と同じデータ、トークナイザ、スケジュールを使い、学習率は大きさごとに調整します。そうしないと、測っているのが規模の効果ではなく、調整の悪さになってしまいます。また、点が数個しかないと、下限を高くした分を傾きを急にすることで補えてしまうので、十分な数の段階を用意し、残差も確かめます。\n\n同じ一連の学習は、やり方どうしの比較にも使えます。小さな規模でしか勝てない変更は、傾きのゆるい曲線として表れます。データの繰り返しのように、小さな学習ではぶつからない限界にも注意します。GPT-4の最終的な損失は、計算量を最大で1万分の1まで減らした学習から、この方法で予測されました。Llama 3のチームは、計算量から正しい答えに対する損失を、その損失から正答率を、という2段階でベンチマークの得点を予測しました。",
     },
   },
   {
@@ -39,7 +39,7 @@ export const interview: Interview = [
     },
     short: {
       en: "It is debated: Schaeffer and colleagues showed in 2023 that many reported jumps come from all-or-nothing scores such as exact match and fade under scores that give partial credit. They did not show that nothing can emerge, so the way to check is a continuous score and a test large enough to see small abilities.",
-      ja: "議論が続いています。2023年にSchaefferらは、報告された跳ね上がりの多くが完全一致のような0か1かの採点から生まれ、部分点を与える採点では消えることを示しましたが、何も創発しえないと示したわけではないので、連続的な採点と、小さな能力も見えるほど大きなテストで確かめるのが筋です。",
+      ja: "議論が続いています。2023年にSchaefferらは、報告された跳ね上がりの多くが完全一致のような0か1かの採点から生まれ、部分点を与える採点では消えることを示しましたが、何も創発しえないとまでは示していないので、連続的な採点と、小さな能力も見えるほど大きなテストで確かめるのが筋です。",
     },
     answer: {
       en: "Wei and colleagues defined an emergent ability as one absent in smaller models and present in larger ones, and listed tasks such as multi-digit arithmetic where GPT-3 and LaMDA scored near zero for several orders of magnitude of compute. If each answer token is right with a probability that rises smoothly, an answer of k tokens is right with that probability to the power k, which looks like a sudden jump on a linear axis.\n\nA small test adds to the effect: with 100 questions, any score below 1% reads as 0. On a log axis, with enough questions, many of these curves rise steadily. In practice, teams predict the loss on correct answers, which is smooth, and map it to accuracy afterward.",

@@ -69,7 +69,7 @@ export function NearDuplicates() {
       <Stats
         items={[
           { name: { en: "Shingles in A, B, both", ja: "A、B、共通のシングル数" }, value: `${sizes.a}, ${sizes.b}, ${sizes.shared}` },
-          { name: { en: "True Jaccard similarity", ja: "本当のジャカード係数" }, value: j.toFixed(2) },
+          { name: { en: "True Jaccard similarity", ja: "本当のJaccard係数" }, value: j.toFixed(2) },
           { name: { en: `Hashes that agree, of ${HASHES}`, ja: `${HASHES}個中、一致したハッシュ` }, value: `${agree} (${(agree / HASHES).toFixed(2)})` },
         ]}
       />
@@ -106,7 +106,7 @@ export function NearDuplicates() {
           x={[0, 1]}
           y={[0, 1]}
           height={240}
-          xLabel={{ en: "True Jaccard similarity", ja: "本当のジャカード係数" }}
+          xLabel={{ en: "True Jaccard similarity", ja: "本当のJaccard係数" }}
           yLabel={{ en: "Chance of being caught", ja: "検出される確率" }}
           label={{ en: "The chance that a pair is caught, against its similarity", ja: "ペアが検出される確率と、類似度の関係" }}
           yFormat={percent}

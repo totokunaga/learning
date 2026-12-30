@@ -79,7 +79,7 @@ export default function TrainingLesson() {
         title={{ en: "Fit a big batch in a small GPU", ja: "小さなGPUで大きなバッチを使う" }}
         hint={{
           en: "Train once with each batch size. Every run reads the same 19,200 examples, each six letters and the letter after them. Which batch size ends with the lowest loss, and how many steps did it take?",
-          ja: "バッチサイズをそれぞれ選んで、1回ずつ学習させましょう。どの実行も、6文字とその次の1文字からなる例を、同じ19,200個読みます。最後の損失がいちばん低いのはどのバッチサイズで、何ステップかかったでしょうか？",
+          ja: "バッチサイズをそれぞれ選んで、1回ずつ学習させましょう。どの学習も、6文字とその次の1文字からなる例を、同じ19,200個読みます。最後の損失がいちばん低いのはどのバッチサイズで、何ステップかかったでしょうか？",
         }}
       >
         <BatchSteps />
@@ -95,9 +95,9 @@ export default function TrainingLesson() {
               Most LLMs are trained with a version of <Term id="adam">Adam</Term>. It adds{" "}
               <Term id="weightDecay">weight decay</Term>, which shrinks every weight by a small fraction at each step, a kind of{" "}
               <Term id="regularization">regularization</Term>. In 2017, Ilya Loshchilov and Frank Hutter showed that the usual way
-              of adding a penalty to the loss does not act like weight decay inside Adam, and proposed{" "}
+              of adding a penalty to the loss does not act like weight decay inside Adam. So they proposed{" "}
               <Term id="adamW">AdamW</Term>, which applies the decay to the weights directly. GPT-3 and LLaMA both used AdamW with a
-              weight decay of 0.1, and both kept the length of the gradient at most 1.0 with{" "}
+              weight decay of 0.1. Both also kept the length of the gradient at most 1.0 with{" "}
               <Term id="gradientClipping">gradient clipping</Term>, which the <a href="#pretrain/stability">next page</a> explains.
             </>
           }
@@ -110,7 +110,7 @@ export default function TrainingLesson() {
               で、ステップごとにすべての重みをわずかな割合だけ小さくします。これは
               <Term id="regularization">正則化</Term>
               の一種です。2017年、Ilya LoshchilovとFrank
-              Hutterは、損失に罰を加えるという従来のやり方は、Adamの中では重み減衰として働かないことを示しました。そして、減衰を重みに直接かける
+              Hutterは、損失に罰則項を足すという従来のやり方が、Adamの中では重み減衰として働かないことを示しました。そこで、減衰を重みに直接かける
               <Term id="adamW">AdamW</Term>
               を提案しました。GPT-3もLLaMAも、重み減衰を0.1としたAdamWを使い、さらに
               <Term id="gradientClipping">勾配クリッピング</Term>
@@ -126,8 +126,8 @@ export default function TrainingLesson() {
           en={
             <>
               The <Term id="learningRate">learning rate</Term> also changes during the run. It starts with{" "}
-              <Term id="warmup">warmup</Term>, a climb from near 0, because at first the weights are random and Adam's averages
-              rest on only a few gradients, so full-size steps can throw the run off course. Then comes{" "}
+              <Term id="warmup">warmup</Term>, a climb from near 0. At first the weights are random and Adam's averages rest on
+              only a few gradients, so full-size steps can throw the run off course. Then comes{" "}
               <Term id="cosineDecay">cosine decay</Term>. GPT-3 and LLaMA lowered the rate to 10% of its peak this way. Llama 3
               405B warmed up for 8,000 steps to a peak of <Tex tex="8 \times 10^{-5}" />, then decayed to{" "}
               <Tex tex="8 \times 10^{-7}" /> over 1.2 million steps.
@@ -185,7 +185,7 @@ export default function TrainingLesson() {
             <>
               オレンジの点は、モデルが学習に使わない文章、つまり
               <Term id="validationSet">検証データ</Term>
-              での損失です。学習のあいだ、チームはこの値を見守ります。どのバッチも新しい文章なら、検証データの損失は学習データの損失とほぼ同じになるので、差が開いてきたら警告のサインです。同じデータを繰り返し読んでいるか、どこかにバグがあるのかもしれません。また、大きな学習の前には、小さなモデルで同じ手順を試します。小さな実行なら費用はわずかで、コードが正しく動くかどうかや、学習率がだいたいどのくらいならよいかがわかるからです。それをどこまで進められるかは、
+              での損失です。開発チームは、学習のあいだずっとこの値を見守ります。どのバッチも新しい文章なら、検証データの損失は学習データの損失とほぼ同じになるので、差が開いてきたら警告のサインです。同じデータを繰り返し読んでいるか、どこかにバグがあるのかもしれません。また、大きな学習の前には、小さなモデルで同じ手順を試します。小さな学習なら費用はわずかで、コードが正しく動くかどうかや、学習率がだいたいどのくらいならよいかがわかるからです。この方法がどこまで使えるかは、
               <a href="#pretrain/scaling-laws">スケーリング則</a>
               のページで見ていきます。
             </>
@@ -202,10 +202,11 @@ export default function TrainingLesson() {
             <>
               Large runs break. During 54 days of training Llama 3 405B on up to 16,000 GPUs, the job stopped 466 times, 419 of them
               unexpectedly, and about 78% of those were confirmed or suspected hardware problems. That is one stop every 2.8 hours. So a run saves a{" "}
-              <Term id="checkpoint">checkpoint</Term> again and again. It must hold the weights, the optimizer's state (two
-              averages for every weight in AdamW), and the step number, because the step sets the learning rate and the next batch
-              of data. Most runs use <Term id="mixedPrecision">mixed precision</Term>: the arithmetic runs on 16-bit numbers, while
-              a 32-bit copy of the weights takes the updates, as Paulius Micikevicius and others proposed in 2017. A checkpoint
+              <Term id="checkpoint">checkpoint</Term> again and again. It must hold the weights, the optimizer's state, and the
+              step number. In AdamW, the optimizer's state is two averages for every weight. The step number matters because it
+              sets the learning rate and the next batch of data. Most runs use <Term id="mixedPrecision">mixed precision</Term>:
+              the arithmetic runs on 16-bit numbers, while a 32-bit copy of the weights takes the updates. Paulius Micikevicius and
+              others proposed this in 2017. A checkpoint
               stores that 32-bit copy and the averages, so it is several times larger than the finished model.
             </>
           }
@@ -215,7 +216,7 @@ export default function TrainingLesson() {
               <Term id="checkpoint">チェックポイント</Term>
               を何度も保存します。中に入れる必要があるのは、重み、オプティマイザの状態（AdamWなら重み1つにつき2つの平均）、そしてステップ数です。ステップ数によって、学習率と次に読むデータが決まるからです。また、ほとんどの学習では
               <Term id="mixedPrecision">混合精度</Term>
-              を使います。計算は16ビットの数で行い、更新は32ビットの重みの写しで受け止める方法で、2017年にPaulius
+              を使います。計算は16ビットの数で行い、更新は32ビットで保持した重みの写しに反映する方法です。2017年にPaulius
               Micikeviciusらが提案しました。チェックポイントには、この32ビットの写しと平均も入るので、完成したモデルの何倍もの大きさになります。
             </>
           }
@@ -231,7 +232,7 @@ export default function TrainingLesson() {
           }
           ja={
             <>
-              では、どのくらいの間隔で保存すればよいのでしょうか？保存するたびに時間がかかり、クラッシュすると、最後の保存のあとの作業がすべて失われます。失う量は、平均すると間隔の半分です。この2つの損失を足して、いちばん小さくなる点を探すと、簡単な規則が得られます。
+              では、どのくらいの間隔で保存すればよいのでしょうか？保存するたびに時間がかかり、クラッシュすると、最後の保存のあとの作業がすべて失われます。失う量は、平均すると間隔の半分です。この2つの無駄な時間を足し合わせ、いちばん小さくなる点を探すと、簡単な規則が得られます。
             </>
           }
         />
@@ -286,9 +287,9 @@ export default function TrainingLesson() {
             }
             ja={
               <>
-                「チェックポイント」には、もう1つの意味があります。アクティベーション・チェックポイント（勾配チェックポイントとも呼びます）は、
+                「チェックポイント」には、もう1つの意味があります。アクティベーション・チェックポインティング（勾配チェックポインティングとも呼びます）は、
                 <Term id="forwardPass">順伝播（フォワードパス）</Term>
-                で逆伝播のために保持しておくはずの数の一部を捨てておき、必要になったときにもう一度計算する方法です。メモリを節約できる代わりに時間がかかり、ディスクには何も保存しません。Llama
+                で逆伝播のために保持しておくはずの数の一部を捨てておいて、必要になったときにもう一度計算する方法です。メモリを節約できる代わりに時間がかかり、ディスクには何も保存しません。Llama
                 3の論文には、両方の意味のチェックポイントが出てきます。
               </>
             }

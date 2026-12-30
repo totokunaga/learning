@@ -57,24 +57,24 @@ export default function StabilityLesson() {
           en={
             <>
               On the <a href="#pretrain/training">training page</a>, the small model learned in a second. A large run takes
-              weeks. OPT-175B, a model with 175 billion parameters that Meta trained in 2022, ran for about two months. Partway
+              weeks. For example, OPT-175B, a model with 175 billion parameters that Meta trained in 2022, ran for about two months. Partway
               through, the loss can jump up: a <Term id="lossSpike">loss spike</Term>. Many come back down by themselves. Others
               do not, and the run reaches <Term id="divergence">divergence</Term>: the loss climbs and stays high, or becomes{" "}
               <Term id="nan">NaN</Term>, a value that is not a number and turns every later result into NaN as well. Then the
-              only way on is to go back to a <Term id="checkpoint">checkpoint</Term> saved before the trouble, change something,
+              only way forward is to go back to a <Term id="checkpoint">checkpoint</Term> saved before the trouble, change something,
               and continue.
             </>
           }
           ja={
             <>
               <a href="#pretrain/training">学習のページ</a>
-              では、小さなモデルが1秒で学習しました。大きな学習には何週間もかかります。Metaが2022年に学習させた、パラメータが1750億個あるOPT-175Bは、約2か月かかりました。その途中で、損失が急に跳ね上がることがあります。これが
+              では、小さなモデルが1秒で学習しました。しかし、大きな学習には何週間もかかります。たとえば、Metaが2022年に学習させた、パラメータが1750億個あるOPT-175Bは、約2か月かかりました。その途中で、損失が急に跳ね上がることがあります。これが
               <Term id="lossSpike">損失スパイク</Term>
               です。多くは自然に下がって元に戻りますが、戻らないものもあり、そうなると学習は
               <Term id="divergence">発散</Term>
               します。損失が上がったまま下がらなくなるか、
               <Term id="nan">NaN（非数）</Term>
-              になるのです。NaNは数ではない値で、それ以降の計算結果もすべてNaNにしてしまいます。こうなったら、問題が起きる前に保存した
+              になるのです。NaNは数ではない値で、一度NaNが混じると、それ以降の計算結果もすべてNaNになります。こうなったら、問題が起きる前に保存した
               <Term id="checkpoint">チェックポイント</Term>
               に戻り、何かを変えてから続けるしかありません。
             </>
@@ -87,9 +87,9 @@ export default function StabilityLesson() {
             <>
               Engineers watch one number to see trouble coming: the <Term id="gradientNorm">gradient norm</Term>, the length of
               the whole <Term id="gradient">gradient</Term> taken as one long arrow. It is the square root of the sum of the
-              squares of all its numbers. Most recipes cap that length with <Term id="gradientClipping">gradient clipping</Term>:
-              when the gradient is longer than a limit, often 1, it is shrunk to that length before the update. Clipping does not
-              stop everything. PaLM, a model with 540 billion parameters that Google trained in 2022, saw its loss spike about 20
+              squares of all its numbers. Most recipes cap that length with <Term id="gradientClipping">gradient clipping</Term>.
+              When the gradient is longer than a limit, often 1, it is shrunk to that length before the update. But clipping does
+              not stop everything. For example, PaLM, a model with 540 billion parameters that Google trained in 2022, saw its loss spike about 20
               times with clipping on.
             </>
           }
@@ -110,7 +110,7 @@ export default function StabilityLesson() {
         <T
           en={
             <>
-              The biggest lever is the <Term id="learningRate">learning rate</Term>. In 2023, Mitchell Wortsman and colleagues at
+              The setting that matters most is the <Term id="learningRate">learning rate</Term>. In 2023, Mitchell Wortsman and colleagues at
               Google DeepMind showed that small models break in the same ways as large ones once the learning rate is high
               enough, so the problem can be studied at the price of small runs. Below, push the learning rate of the letter model
               from the training page until it breaks, then try to fix it with <Term id="warmup">warmup</Term>. The model has one
@@ -120,9 +120,9 @@ export default function StabilityLesson() {
           }
           ja={
             <>
-              いちばん効くのは
+              いちばん影響が大きい設定は
               <Term id="learningRate">学習率</Term>
-              です。2023年、Google DeepMindのMitchell Wortsmanらは、学習率を十分に高くすると、小さなモデルも大きなモデルと同じように壊れることを示しました。つまり、この問題は小さな学習の費用で調べられます。下のステージでは、学習のページの文字モデルの学習率を、壊れるまで上げてみましょう。それから、
+              です。2023年、Google DeepMindのMitchell Wortsmanらは、学習率を十分に高くすると、小さなモデルも大きなモデルと同じように壊れることを示しました。そのため、この問題は小さな学習の費用で調べられます。下のステージでは、学習のページの文字モデルの学習率を、壊れるまで上げてみましょう。それから、
               <Term id="warmup">ウォームアップ</Term>
               で直せるか試します。このモデルには、64個の
               <Term id="neuron">ニューロン</Term>
@@ -137,7 +137,7 @@ export default function StabilityLesson() {
         title={{ en: "Push the learning rate until it breaks", ja: "壊れるまで学習率を上げる" }}
         hint={{
           en: "Raise the peak learning rate one notch at a time and train each time. At which rate does the first start break? Keep that rate and try 100, then 300 warmup steps. Then try 0.5. What is the only fix left?",
-          ja: "最大の学習率を1段階ずつ上げて、そのたびに学習させましょう。最初に壊れる初期値が出るのは、どの学習率でしょうか？その学習率のまま、ウォームアップを100ステップ、次に300ステップにしてみます。最後に0.5を試しましょう。残された直し方は何でしょうか？",
+          ja: "最大の学習率を1段階ずつ上げて、そのたびに学習させましょう。壊れる初期値が初めて出るのは、どの学習率でしょうか？その学習率のまま、ウォームアップを100ステップ、次に300ステップにしてみます。最後に0.5を試しましょう。残された直し方は何でしょうか？",
         }}
       >
         <BreakRun />
@@ -146,36 +146,36 @@ export default function StabilityLesson() {
         <T
           en={
             <>
-              A run that broke here lost all its neurons. The first large steps pushed every neuron's sum below 0 for every
-              input. A ReLU that never fires gets no gradient for its own weights. Once all 64 are silent, no gradient reaches the
-              first layer at all, nothing can wake them, and the model can only learn how often each letter appears. Large transformers break in other ways, which the next sections show, but
-              the cures are the ones you just tried: a lower peak, a longer warmup, and a restart from a checkpoint. Near the
+              In a run that broke here, every neuron stopped firing. The first large steps pushed every neuron's sum below 0 for
+              every input. A ReLU that never fires gets no gradient for its own weights. Once all 64 are silent, no gradient
+              reaches the first layer at all, so nothing can bring them back, and the model can only learn how often each letter
+              appears. Large transformers break in other ways, which the next sections show. But the cures are the ones you just tried: a lower peak, a longer warmup, and a restart from a checkpoint. Near the
               edge, the same settings break one start and spare another, so one lucky run proves little.
             </>
           }
           ja={
             <>
-              ここで壊れた学習では、ニューロンがすべて死んでいます。最初の大きな歩幅のせいで、どの入力に対しても、すべてのニューロンの合計が0より小さくなったのです。一度も発火しないReLUには、自分の重みへの勾配が届きません。64個すべてが黙ってしまうと、最初の層には勾配がまったく届かなくなり、ニューロンを起こすものは何もなくなります。こうしてモデルは、各文字がどれくらいよく出るかしか学べなくなります。大きなTransformerは別の形で壊れます。それは次の節で見ますが、直し方はいま試したものと同じで、最大値を下げる、ウォームアップを長くする、チェックポイントから再開する、の3つです。限界の近くでは、同じ設定でも壊れる初期値と壊れない初期値があるので、1回うまくいっただけでは、ほとんど何もわかりません。
+              ここで壊れた学習では、すべてのニューロンが発火しなくなっています。最初の大きな歩幅のせいで、どの入力に対しても、すべてのニューロンの合計が0より小さくなったのです。一度も発火しないReLUには、自分の重みへの勾配が届きません。64個すべてが発火しなくなると、最初の層には勾配がまったく届かなくなり、ニューロンが再び発火することはもうありません。その結果、モデルは各文字がどれくらいよく出るかしか学べなくなります。大きなTransformerは別の形で壊れます。その様子は次の節で見ますが、直し方はいま試したものと同じで、最大値を下げる、ウォームアップを長くする、チェックポイントから再開する、の3つです。限界の近くでは、同じ設定でも壊れる初期値と壊れない初期値があるので、1回うまくいっただけでは、ほとんど何もわかりません。
             </>
           }
         />
       </p>
 
       <h2>
-        <T en="Cap the length, keep the direction" ja="長さを抑え、向きは保つ" />
+        <T en="Cap the length, keep the direction" ja="長さを抑え、向きは保持する" />
       </h2>
       <p>
         <T
           en={
             <>
-              Clipping was on in every run above, at length 1, and it did not save them. AdamW divides the step of each weight by
+              Clipping was on in every run above, at length 1, but it did not save them. AdamW divides the step of each weight by
               the recent size of that weight's gradients, so a long gradient alone does not make a long step. Clipping guards
-              against a rare, huge gradient. It does not fix a learning rate that is too high.
+              against a rare, huge gradient, but it does not fix a learning rate that is too high.
             </>
           }
           ja={
             <>
-              上の学習では、どれも長さ1でクリッピングしていましたが、壊れるのは防げませんでした。AdamWは、各重みの歩幅を、その重みの最近の勾配の大きさで割ります。そのため、勾配が長いというだけでは、歩幅は大きくなりません。クリッピングが防ぐのは、たまに来る巨大な勾配です。高すぎる学習率は直せません。
+              上の学習では、どれも長さ1でクリッピングしていましたが、壊れるのは防げませんでした。AdamWは、各重みの歩幅を、その重みの最近の勾配の大きさで割ります。そのため、勾配が長いというだけでは、歩幅は大きくなりません。クリッピングが防ぐのはたまに来る巨大な勾配であって、高すぎる学習率を直すものではありません。
             </>
           }
         />
@@ -187,7 +187,7 @@ export default function StabilityLesson() {
               Clipping began with <Term id="rnn">recurrent neural networks</Term>, which often suffered an{" "}
               <Term id="explodingGradient">exploding gradient</Term>. Tomas Mikolov capped each number of the gradient on its
               own, which is called clipping by value. In 2013, Razvan Pascanu, Tomas Mikolov, and Yoshua Bengio rescaled the whole
-              gradient instead, which keeps it pointing the same way, and noted that the two behave alike in practice. GPT-3 and
+              gradient instead, which keeps it pointing the same way. They also noted that the two behave alike in practice. GPT-3 and
               LLaMA clip the whole gradient at length 1.0. OPT-175B lowered its limit from 1.0 to 0.3 to steady its run.
             </>
           }
@@ -200,7 +200,7 @@ export default function StabilityLesson() {
               がよく起きたからです。Tomas
               Mikolovは、勾配の数を1つずつ別々に切り詰めました。これを値によるクリッピングと呼びます。2013年、Razvan Pascanu、Tomas
               Mikolov、Yoshua
-              Bengioは、代わりに勾配全体を縮める方法を使いました。こうすると勾配の向きが保たれます。ただし彼らは、実際には2つの方法がほぼ同じように働くとも書いています。GPT-3とLLaMAは、勾配全体を長さ1.0でクリッピングしています。OPT-175Bは、学習を安定させるために、上限を1.0から0.3に下げました。
+              Bengioは、代わりに勾配全体を縮める方法を使いました。こうすると勾配の向きが保持されます。ただし彼らは、実際には2つの方法がほぼ同じように働くとも書いています。GPT-3とLLaMAは、勾配全体を長さ1.0でクリッピングしています。OPT-175Bは、学習を安定させるために、上限を1.0から0.3に下げました。
             </>
           }
         />
@@ -239,7 +239,7 @@ export default function StabilityLesson() {
             <>
               モデルには何十億もの重みがあるので、勾配にも何十億もの数があります。1つ1つの数は小さくても、全体の長さは大きくなりえます。PyTorchでは、
               <code>torch.nn.utils.clip_grad_norm_</code>
-              がノルムによるクリッピングを行い、クリッピング前の長さを返します。たいていの学習の記録に残っているのは、この数です。
+              がノルムによるクリッピングを行い、クリッピング前の長さを返します。学習の記録にふつう書き出されるのは、この数です。
             </>
           }
         />
@@ -272,9 +272,9 @@ export default function StabilityLesson() {
               に足し込む層の重みを、ふつうの大きさの
               <Tex tex="1/\sqrt{N}" />
               から始めます。<Tex tex="N" />
-              はそうした層の数で、こうすると、層を深くしても合計が大きくなりません。もう1つの場所がアテンションです。2023年、画像を扱うTransformerを220億パラメータまで大きくしていたGoogleのチームは、約80億パラメータのモデルが、数千ステップで発散するのを見ました。アテンションの
+              はそうした層の数で、こうすると、層を深くしても合計が大きくなりません。数が大きくなりやすいもう1つの場所が、アテンションです。2023年、画像を扱うTransformerを220億パラメータまで大きくしていたGoogleのチームは、約80億パラメータのモデルが数千ステップで発散することに気づきました。アテンションの
               <Term id="logit">ロジット</Term>
-              が大きくなりすぎて、各トークンが、ほぼ1つのトークンだけに注意を向けるようになったのです。直し方は
+              が大きくなりすぎて、各トークンが、ほかのたった1つのトークンにほぼすべての注意を向けるようになったのです。直し方は
               <Term id="qkNorm">QK正規化</Term>
               でした。
               <Term id="query">クエリ</Term>
@@ -291,15 +291,15 @@ export default function StabilityLesson() {
         <T
           en={
             <>
-              Where a large number breaks depends on how it is stored. Training uses{" "}
+              Where a large number breaks depends on how it is stored. Most runs use{" "}
               <Term id="mixedPrecision">mixed-precision training</Term>, so most arithmetic happens in 16-bit{" "}
-              <Term id="floatingPoint">floating-point numbers</Term>, and there are two 16-bit formats. They split their bits
-              between the exponent, which sets the range, and the digits differently.
+              <Term id="floatingPoint">floating-point numbers</Term>. There are two 16-bit formats, and they split their bits
+              differently between the exponent, which sets the range, and the digits.
             </>
           }
           ja={
             <>
-              大きな数がどこで壊れるかは、その数をどう保存するかで決まります。学習では
+              数がどこまで大きくなると壊れるかは、その数の保存形式で決まります。学習では
               <Term id="mixedPrecision">混合精度学習</Term>
               を使うので、計算のほとんどは16ビットの
               <Term id="floatingPoint">浮動小数点数</Term>
@@ -315,8 +315,8 @@ export default function StabilityLesson() {
             <>
               In <Term id="fp16">fp16</Term>, a value above 65,504 is an <Term id="overflow">overflow</Term>. It becomes
               infinity, and infinity minus infinity, or infinity times 0, is NaN. Small numbers fail the other way: a gradient
-              below about <Tex tex="6 \times 10^{-8}" /> becomes 0. So training in fp16 multiplies the loss by a large number,
-              called loss scaling, to lift small gradients into range, and divides it out before the update. OPT-175B trained
+              below about <Tex tex="6 \times 10^{-8}" /> becomes 0. So training in fp16 multiplies the loss by a large number
+              to lift small gradients into range, and divides it out before the update. This is called loss scaling. OPT-175B trained
               this way, and its team saw divergence come together with the loss scale falling to 0. <Term id="bf16">bf16</Term>{" "}
               keeps the 8 exponent bits of fp32, so it reaches as far, at the cost of digits. Llama 3 405B trained in bf16.
             </>
@@ -328,7 +328,7 @@ export default function StabilityLesson() {
               <Term id="overflow">オーバーフロー</Term>
               します。値は無限大になり、無限大から無限大を引いたり、無限大に0を掛けたりすると、NaNになります。小さな数は逆向きに壊れます。約
               <Tex tex="6 \times 10^{-8}" />
-              より小さな勾配は、0になってしまうのです。そこでfp16の学習では、損失に大きな数を掛けて小さな勾配を表せる範囲まで持ち上げ、更新の前にその数で割り戻します。これを損失スケーリングと呼びます。OPT-175Bはこの方法で学習しました。そのチームは、発散が、損失のスケールが0まで落ちるのと同時に起きることに気づきました。
+              より小さな勾配は、0になってしまうのです。そこでfp16の学習では、損失に大きな数を掛けて小さな勾配を表せる範囲まで持ち上げ、更新の前にその数で割り戻します。これを損失スケーリングと呼びます。OPT-175Bはこの方法で学習しました。そのチームは、損失のスケールが0まで落ちるのと同時に発散が起きることに気づきました。一方、
               <Term id="bf16">bf16</Term>
               はfp32の8ビットの指数をそのまま保持しているので、桁は少ないものの、同じ範囲まで表せます。Llama 3 405Bはbf16で学習しました。
             </>
@@ -365,7 +365,7 @@ export default function StabilityLesson() {
         <p>
           <T
             en="PaLM's team handled each spike by restarting from about 100 steps before it and skipping 200 to 500 batches. When they trained on the same batches from a different, earlier checkpoint, no spike came. So a spike needs particular data meeting a particular state of the weights. Bad data alone does not explain it."
-            ja="PaLMのチームは、スパイクのたびに、その約100ステップ前から再開し、200〜500個のバッチを飛ばしました。同じバッチを、別の、もっと前のチェックポイントから学習させると、スパイクは起きませんでした。つまりスパイクは、特定のデータと、重みの特定の状態が出会ったときに起きるもので、悪いデータだけでは説明できません。"
+            ja="PaLMのチームは、スパイクのたびに、その約100ステップ前から再開し、200〜500個のバッチを飛ばしました。ところが、同じバッチを別の、もっと前のチェックポイントから学習させると、スパイクは起きませんでした。つまりスパイクは、特定のデータと、重みの特定の状態が出会ったときに起きるもので、悪いデータだけでは説明できません。"
           />
         </p>
       </Callout>

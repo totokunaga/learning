@@ -114,7 +114,7 @@ export function ScaleRuns() {
         </span>
         <span>
           <b style={{ color: toneColor(1) }}>✕</b>
-          {t({ en: "prediction for a run not trained yet", ja: "まだ学習していない学習の予測" })}
+          {t({ en: "prediction for a run not trained yet", ja: "まだ行っていない学習の予測" })}
         </span>
       </div>
       <Stats
@@ -141,7 +141,7 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
     return (
       <T
         en={`The law fitted to ${k} runs says the largest run will reach ${guess.toFixed(3)}. Write that down, then train the big ones to check.`}
-        ja={`${k}つの学習に当てはめた法則によると、いちばん大きな学習の損失は${guess.toFixed(3)}になります。この数を覚えておいてから、大きなものを学習して確かめましょう。`}
+        ja={`${k}つの学習に当てはめた法則によると、いちばん大きな学習の損失は${guess.toFixed(3)}になります。この数を書き留めてから、大きなものを学習して確かめましょう。`}
       />
     );
   const miss = guess - actual;
@@ -149,9 +149,9 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
   const head = off ? (
     <T en={`Off by only ${Math.abs(miss).toFixed(3)}. `} ja={`ずれはわずか${Math.abs(miss).toFixed(3)}です。`} />
   ) : miss < 0 ? (
-    <T en={`The law promised ${(-miss).toFixed(3)} lower than the run reached. `} ja={`法則は、実際より${(-miss).toFixed(3)}低い損失を約束していました。`} />
+    <T en={`The law promised ${(-miss).toFixed(3)} lower than the run reached. `} ja={`法則の予測は、実際の損失より${(-miss).toFixed(3)}低すぎました。`} />
   ) : (
-    <T en={`The law was ${miss.toFixed(3)} too gloomy. `} ja={`法則は、実際より${miss.toFixed(3)}悲観的でした。`} />
+    <T en={`The law was ${miss.toFixed(3)} too gloomy. `} ja={`法則の予測は、実際の損失より${miss.toFixed(3)}高すぎました。`} />
   );
   const why =
     axis === "data" ? (
@@ -165,7 +165,7 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
         ja="実測の点は、直線から上にそれていきます。損失が下限に近づいているのです。下限つきの当てはめを試しましょう。"
       />
     ) : k < 5 ? (
-      <T en="With so few points, many floors fit about equally well, and this one is wrong. Add one more run to the fit." ja="点がこれだけ少ないと、多くの下限がほぼ同じくらいよく当てはまってしまい、この下限は外れています。当てはめに使う学習を1つ増やしましょう。" />
+      <T en="With so few points, many floors fit about equally well, and this one is wrong. Add one more run to the fit." ja="点がこれだけ少ないと、いろいろな下限がほぼ同じくらいよく当てはまってしまいます。実際、この下限は外れています。当てはめに使う学習を1つ増やしましょう。" />
     ) : (
       <T
         en="With a floor and enough runs, the small runs predict the largest one. Here the floor is partly the data: every model reads the same 48,000 examples."
