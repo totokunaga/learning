@@ -256,13 +256,13 @@ export default function RlBasicsLesson() {
               <>
                 For a chat model, the action is one word out of tens of thousands or more, so it is easier to skip the values and improve
                 the policy itself. The model already gives a probability to every next word, so it is the policy. Raise the
-                probability of the words in answers that scored well, and lower it for the others. That idea is the policy
+                probability of the words in answers that scored well, and lower it for the words in answers that scored badly. That idea is the policy
                 gradient, and <a href="#align/rl">phase 6</a> builds on it.
               </>
             }
             ja={
               <>
-                チャットモデルの行動は、数万個以上の候補から単語を1つ選ぶことです。そのため、価値を求めるよりも、方策そのものを直接よくするほうが簡単です。モデルはすでに、次に来るすべての単語に確率を与えているので、モデル自体が方策だといえます。そこで、点数の高い答えに出てきた単語の確率を上げ、そうでない単語の確率を下げます。この考え方を方策勾配と呼び、
+                チャットモデルの行動は、数万個以上の候補から単語を1つ選ぶことです。そのため、価値を求めるよりも、方策そのものを直接よくするほうが簡単です。モデルはすでに、次に来るすべての単語に確率を与えているので、モデル自体が方策だといえます。そこで、点数の高い答えに出てきた単語の確率を上げ、点数の低い答えに出てきた単語の確率を下げます。この考え方を方策勾配と呼び、
                 <a href="#align/rl">フェーズ6</a>
                 で詳しく学びます。
               </>

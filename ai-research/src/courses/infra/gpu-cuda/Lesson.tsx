@@ -20,8 +20,8 @@ const STEPS: readonly CodeStep[] = [
   {
     lines: [2, 2],
     note: {
-      en: "Every thread runs this same line, but the three built-in numbers differ: which block it is in, how big a block is, and which thread it is inside the block. So each thread gets its own i.",
-      ja: "すべてのスレッドがこの同じ行を実行しますが、組み込みの3つの数はスレッドごとに違います。自分のブロックの番号、ブロックの大きさ、ブロックの中での自分の番号です。そのため、iはスレッドごとに違う値になります。",
+      en: "Every thread runs this same line with three built-in numbers: which block it is in, how big a block is, and which thread it is inside the block. The block size is the same for all, but no two threads share both the block number and the thread number. So each thread gets its own i.",
+      ja: "すべてのスレッドがこの同じ行を、組み込みの3つの数を使って実行します。自分のブロックの番号、ブロックの大きさ、ブロックの中での自分の番号です。ブロックの大きさはどのスレッドでも同じですが、ブロックの番号とブロックの中での番号の組み合わせは、スレッドごとに違います。そのため、iはスレッドごとに違う値になります。",
     },
   },
   {

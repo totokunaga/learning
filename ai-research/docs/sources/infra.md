@@ -144,7 +144,7 @@ torch.profiler with ProfilerActivity.CPU and CUDA, key_averages().table(sort_by=
 2 × 8192³ ≈ 1.1 × 10¹² FLOPs, at least 1.1 ms at 989 TFLOP/s | arithmetic
 nvidia-smi / NVML GPU utilization: percent of time in which one or more kernels was executing | https://docs.nvidia.com/deploy/nvml-api/structnvmlUtilization__t.html
 Memory-bound operations (element-wise, reductions such as softmax and layer norm) and kernel fusion; compilers can fuse many element-wise operations | https://arxiv.org/abs/2205.14135, section 2.1
-FlashAttention fuses attention into one kernel; GPT-2 (1K) trained 3× faster than Hugging Face and Megatron-LM | https://arxiv.org/abs/2205.14135
+FlashAttention fuses attention into one kernel; GPT-2 (1K) trained up to 3× faster than Hugging Face and 1.7× faster than Megatron-LM (Table 2) | https://arxiv.org/abs/2205.14135
 torch.compile mode "reduce-overhead" uses CUDA graphs | https://docs.pytorch.org/docs/2.16/generated/torch.compile.html
 DataLoader num_workers (0 means the main process), prefetch_factor, pin_memory; copies from pinned memory are much faster | https://docs.pytorch.org/docs/2.16/utils/data.html
 MFU proposed in the PaLM paper (2022): observed tokens per second against the peak, without rematerialization | https://arxiv.org/abs/2204.02311, Table 3 and Appendix B

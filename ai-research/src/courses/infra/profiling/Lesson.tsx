@@ -274,8 +274,8 @@ export default function ProfilingLesson() {
               Each kind of bottleneck has its usual fixes. For memory traffic, the main one is{" "}
               <Term id="kernelFusion">kernel fusion</Term>. Several element-wise steps on the same tensor become one kernel
               that reads it from HBM once. The FlashAttention authors note that compilers can fuse many element-wise
-              operations on their own. Their own kernel, from 2022, fuses all of attention into one and trained GPT-2 three
-              times faster than the standard versions in Hugging Face and Megatron-LM. After each fix, measure again. The
+              operations on their own. Their own kernel, from 2022, fuses all of attention into one. It trained GPT-2 up to
+              three times faster than the Hugging Face version, and 1.7 times faster than Megatron-LM. After each fix, measure again. The
               bottleneck moves, as run E showed when its launches were fixed.
             </>
           }
@@ -283,7 +283,7 @@ export default function ProfilingLesson() {
             <>
               ボトルネックの種類ごとに、よく使う対策があります。メモリの読み書きに対するいちばんの対策は
               <Term id="kernelFusion">カーネル融合</Term>
-              です。同じテンソルに対する要素ごとの処理をいくつかまとめて1つのカーネルにし、テンソルをHBMから読むのを1回で済ませます。FlashAttentionの著者たちは、多くの要素ごとの演算はコンパイラが自動で融合できると述べています。2022年の彼らのカーネルは、アテンション全体を1つのカーネルに融合し、Hugging FaceやMegatron-LMの標準的な実装より3倍速くGPT-2を学習できました。対策を1つ入れるたびに、もう一度測りましょう。学習Eで起動の問題を直したときのように、ボトルネックは別の場所へ移ります。
+              です。同じテンソルに対する要素ごとの処理をいくつかまとめて1つのカーネルにし、テンソルをHBMから読むのを1回で済ませます。FlashAttentionの著者たちは、多くの要素ごとの演算はコンパイラが自動で融合できると述べています。2022年の彼らのカーネルは、アテンション全体を1つのカーネルに融合したもので、GPT-2の学習はHugging Faceの実装より最大3倍、Megatron-LMより1.7倍速くなりました。対策を1つ入れるたびに、もう一度測りましょう。学習Eで起動の問題を直したときのように、ボトルネックは別の場所へ移ります。
             </>
           }
         />

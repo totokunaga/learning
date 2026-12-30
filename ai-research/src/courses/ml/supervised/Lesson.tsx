@@ -142,7 +142,7 @@ export default function SupervisedLesson() {
               <Term id="gradient">gradient</Term>, and <Term id="gradientDescent">gradient descent</Term> can lower it. The
               recipe is short: predict, measure the loss, find the gradient, and take a small step set by the{" "}
               <Term id="learningRate">learning rate</Term>. Repeating this is called training, and the code that does it is
-              the training loop. Every model in this course is trained by some version of it, including the largest ones.
+              the training loop. Most models in this course are trained by some version of it, including the largest ones.
             </>
           }
           ja={
@@ -153,7 +153,7 @@ export default function SupervisedLesson() {
               <Term id="gradientDescent">勾配降下法</Term>
               で下げられます。手順は短く、予測する、損失を測る、勾配を求める、
               <Term id="learningRate">学習率</Term>
-              で決まる小さなステップだけ進む、の4つです。これを繰り返すことを学習と呼び、そのためのコードを学習ループと呼びます。このコースに出てくるモデルは、最大級のものも含めて、すべてこのループを発展させた方法で学習します。
+              で決まる小さなステップだけ進む、の4つです。これを繰り返すことを学習と呼び、そのためのコードを学習ループと呼びます。このコースに出てくるモデルの多くは、最大級のものも含めて、このループを発展させた方法で学習します。
             </>
           }
         />
