@@ -40,7 +40,7 @@ export default function TrainingLesson() {
               を読んで
               <Term id="loss">損失</Term>
               を測り、
-              <Term id="backpropagation">逆伝播（バックプロパゲーション）</Term>
+              <Term id="backpropagation">誤差逆伝播法（バックプロパゲーション）</Term>
               で
               <Term id="gradient">勾配</Term>
               を求め、

@@ -37,7 +37,7 @@ export default function ComputeOptimalLesson() {
               個のモデルは、トークン1つに約
               <Tex tex="2N" />
               FLOPを使います。
-              <Term id="backpropagation">逆伝播（バックプロパゲーション）</Term>
+              <Term id="backpropagation">誤差逆伝播法（バックプロパゲーション）</Term>
               には、さらにその約2倍がかかります。これを
               <Tex tex="D" />
               個の学習トークンについて足し合わせると、次の式になります。
