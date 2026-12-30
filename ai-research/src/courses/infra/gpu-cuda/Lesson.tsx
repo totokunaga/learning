@@ -267,8 +267,8 @@ export default function GpuCudaLesson() {
                 The roofline shows two ways to go faster: do fewer FLOPs, or move fewer bytes. Attention, as in{" "}
                 <a href="#nlp/attention">Attention mechanisms</a>, writes an n × n table of scores to main memory and
                 reads it back. FlashAttention, from Tri Dao and colleagues in 2022, computes the same result in small tiles
-                inside each SM and never writes the table. It does the same arithmetic with far less memory traffic, so it
-                runs faster. The same reasoning explains why generating text one token at a time is slow, which you will
+                inside each SM and never writes the table. In training it does a little more arithmetic, because the
+                backward pass computes the tiles again, but it moves far fewer bytes, so it runs faster. The same reasoning explains why generating text one token at a time is slow, which you will
                 meet in <a href="#infra/inference">Inference optimization</a>.
               </>
             }
@@ -277,7 +277,7 @@ export default function GpuCudaLesson() {
                 ルーフラインからは、速くする方法が2つ見えてきます。FLOPを減らすか、動かすバイトを減らすかです。
                 <a href="#nlp/attention">アテンション機構</a>
                 のページで学んだアテンションは、n × nのスコアの表をメインメモリに書き出し、それをまた読み戻します。2022年にTri
-                Daoらが発表したFlashAttentionは、同じ結果をSMの中で小さなタイルごとに計算するので、表を一度も書き出しません。計算量は同じでもメモリとのやりとりがずっと少ないので、速く動きます。文章を1トークンずつ生成するのが遅い理由も同じ考え方で説明でき、
+                Daoらが発表したFlashAttentionは、同じ結果をSMの中で小さなタイルごとに計算するので、表を一度も書き出しません。学習では、バックワードパスでタイルを計算し直す分だけ計算量は少し増えますが、メモリとのやりとりがずっと少ないので、速く動きます。文章を1トークンずつ生成するのが遅い理由も同じ考え方で説明でき、
                 <a href="#infra/inference">推論の最適化</a>
                 のページでもう一度出てきます。
               </>

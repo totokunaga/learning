@@ -202,7 +202,8 @@ export default function QuantizationLesson() {
               Some numbers are lopsided, such as the outputs of a <Term id="relu">ReLU</Term>, which are never negative. A
               symmetric grid wastes its negative half on them. A <Term id="zeroPoint">zero point</Term> z fixes this. It is
               the integer that stands for 0, so q = round(w / s) + z, and the integers from 0 to 2<sup>b</sup> − 1 can
-              cover exactly the range from the smallest value to the largest. Benoit Jacob and his colleagues at Google
+              cover the range from the smallest value to the largest. Because z must be a whole number, each end can be
+              off by up to half a step. Benoit Jacob and his colleagues at Google
               described this scheme in 2018, to run networks on phones with integer arithmetic only. Reading a number
               back takes one line:
             </>
@@ -213,7 +214,7 @@ export default function QuantizationLesson() {
               の出力のように、決して負にならない、偏った数もあります。対称な目盛りでは、負の側の半分が無駄になります。そこで使うのが
               <Term id="zeroPoint">ゼロ点</Term>
               zです。0を表す整数のことで、q = round(w / s) + z とします。こうすると、0から 2<sup>b</sup> − 1
-              までの整数で、いちばん小さな値からいちばん大きな値までの範囲をちょうど覆えます。この方式は、2018年にGoogleのBenoit
+              までの整数で、いちばん小さな値からいちばん大きな値までの範囲を覆えます。ただし、zは整数でなければならないので、範囲の両端は最大で半段ずれることがあります。この方式は、2018年にGoogleのBenoit
               Jacobらが、整数の演算だけでスマートフォンの上でネットワークを動かすために示しました。数を読み戻すのは、次の1行です。
             </>
           }
@@ -296,8 +297,8 @@ export default function QuantizationLesson() {
       <Stage
         title={{ en: "Two large weights among small ones", ja: "小さな重みの中の、2つの大きな重み" }}
         hint={{
-          en: "Start with one scale for all 256, at 4 bits. How many weights become 0, and why? Switch to a scale per 64, then per 16. Which groups still lose their small weights? Then keep the outliers in 16 bits. Compare it with a scale per 64. Which gives the smaller error for the same bits per weight?",
-          ja: "4ビット、256個全体で1つのスケールという設定から始めましょう。0になる重みはいくつで、それはなぜでしょうか？64個ごと、16個ごとのスケールに切り替えると、小さな重みを失うのはどのグループでしょうか？次に、外れ値を16ビットで保持します。64個ごとのスケールと比べると、重み1つあたりのビット数が同じとき、誤差が小さいのはどちらでしょうか？",
+          en: "Start with one scale for all 256, at 4 bits. How many weights become 0, and why? Switch to a scale per 64, then per 16. Which groups lose the most small weights? Then keep the outliers in 16 bits. Compare it with a scale per 64. Which gives the smaller error for the same bits per weight?",
+          ja: "4ビット、256個全体で1つのスケールという設定から始めましょう。0になる重みはいくつで、それはなぜでしょうか？64個ごと、16個ごとのスケールに切り替えると、小さな重みをいちばん多く失うのはどのグループでしょうか？次に、外れ値を16ビットで保持します。64個ごとのスケールと比べると、重み1つあたりのビット数が同じとき、誤差が小さいのはどちらでしょうか？",
         }}
       >
         <OutlierStage />

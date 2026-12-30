@@ -92,8 +92,8 @@ export function Roofline() {
           />
         ) : (
           <T
-            en={`With ${tokens.toLocaleString("en")} tokens, each byte of weights read from memory is used for ${fixed(ai)} FLOPs, right of the ridge at ${ridge(g).toFixed(0)}. Now arithmetic is the limit, and the Tensor Cores can run at their full ${g.bf16TFLOPS} TFLOP/s.`}
-            ja={`${tokens.toLocaleString("en")}トークンでは、メモリから読んだ重み1バイトを${fixed(ai)}FLOPに使います。境目の${ridge(g).toFixed(0)}より右なので、今度は演算の速さが上限を決めます。そのためTensorコアは、最大の${g.bf16TFLOPS}TFLOP/sで動けます。`}
+            en={`With ${tokens.toLocaleString("en")} tokens, the layer does ${fixed(ai)} FLOPs for each byte it moves to or from memory, right of the ridge at ${ridge(g).toFixed(0)}. Now arithmetic is the limit, and the Tensor Cores can run at their full ${g.bf16TFLOPS} TFLOP/s.`}
+            ja={`${tokens.toLocaleString("en")}トークンでは、メモリとやりとりする1バイトあたり、層が${fixed(ai)}FLOPを行います。境目の${ridge(g).toFixed(0)}より右なので、今度は演算の速さが上限を決めます。そのためTensorコアは、最大の${g.bf16TFLOPS}TFLOP/sで動けます。`}
           />
         )}
       </Readout>

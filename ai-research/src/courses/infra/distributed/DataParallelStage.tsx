@@ -81,6 +81,11 @@ export function DataParallelStage() {
             en={`${workers} workers each read 4 different points, so one update uses ${globalBatch(workers)}. After the all-reduce, every copy holds the same average gradient and makes the same step. All ${workers} copies agree: y = ${first.w.toFixed(2)}x + ${first.b.toFixed(2)}.`}
             ja={`${workers}つのワーカーがそれぞれ違う4点を読むので、1回の更新には${globalBatch(workers)}点を使います。All-Reduceのあと、すべてのコピーが平均した同じ勾配を持ち、同じ更新をします。そのため${workers}つのコピーはすべて y = ${first.w.toFixed(2)}x + ${first.b.toFixed(2)} で一致しています。`}
           />
+        ) : player.i === 0 ? (
+          <T
+            en={`Without the all-reduce, each copy will learn only from its own shard. All ${workers} copies start from the same line, y = ${first.w.toFixed(2)}x + ${first.b.toFixed(2)}. Press Play and watch them split.`}
+            ja={`All-Reduceをしないと、各コピーは自分の受け持ちのデータだけから学習することになります。最初は、${workers}つのコピーがすべて同じ直線 y = ${first.w.toFixed(2)}x + ${first.b.toFixed(2)} から始まります。「再生」を押して、直線が分かれていく様子を見てください。`}
+          />
         ) : (
           <T
             en={`Without the all-reduce, each copy learns only from its own shard. The slopes now differ by up to ${gap.w.toFixed(2)}, so there are ${workers} different models, and none of them has seen all the data.`}

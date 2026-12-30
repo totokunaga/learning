@@ -27,8 +27,8 @@ const STORY: Readonly<Record<Trouble, Bi>> = {
     ja: "ずらす量が小さすぎます。2つの値がほとんど同じ数になり、違いを表す桁がコンピュータの丸めで失われています。",
   },
   best: {
-    en: "This is about as good as nudging gets. Any larger or smaller nudge is worse.",
-    ja: "少しずらす方法では、このあたりが限界です。ずらす量をこれより大きくしても小さくしても、誤差は増えます。",
+    en: "This is about as good as nudging gets. A nudge outside this range, larger or smaller, gives a bigger error.",
+    ja: "少しずらす方法では、このあたりが限界です。ずらす量をこの範囲より大きくしても小さくしても、誤差は増えます。",
   },
 };
 

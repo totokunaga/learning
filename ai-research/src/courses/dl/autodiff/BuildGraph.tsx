@@ -223,7 +223,7 @@ export function BuildGraph() {
         ) : broken ? (
           <T
             en="This has no value here, such as a division by 0 or the log of a negative number. Move a slider."
-            ja="0で割っているか、マイナスの数のlogを取っているため、値がありません。スライダーを動かしてください。"
+            ja="0で割る、マイナスの数のlogを取るなど、ここでは値が出ない計算が含まれています。スライダーを動かしてください。"
           />
         ) : (
           t(story(tape, m, mode, player.i === moments.length - 1))

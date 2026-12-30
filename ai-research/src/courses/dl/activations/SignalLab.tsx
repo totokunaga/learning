@@ -109,14 +109,21 @@ export function SignalLab() {
             ja="信号が爆発しています。層を通るたびに数が大きくなり、やがてコンピュータが扱える範囲を超えてしまいます。"
           />
         ) : back === "faded" ? (
-          <T
-            en="The signal looks fine, but the gradient vanishes on the way back. The flat parts of this curve let too little through."
-            ja="信号には問題がないように見えますが、戻る途中で勾配が消えています。この曲線の平らな部分が、勾配を少ししか通さないからです。"
-          />
+          curve === "sigmoid" ? (
+            <T
+              en="The signal looks fine, but the gradient vanishes on the way back. The slope of the sigmoid is never more than 0.25, so every layer shrinks the gradient."
+              ja="信号には問題がないように見えますが、戻る途中で勾配が消えています。シグモイドの傾きは最大でも0.25なので、層を通るたびに勾配が小さくなるからです。"
+            />
+          ) : (
+            <T
+              en="The signal looks fine, but the gradient vanishes on the way back. The flat parts of this curve let too little through."
+              ja="信号には問題がないように見えますが、戻る途中で勾配が消えています。この曲線の平らな部分が、勾配を少ししか通さないからです。"
+            />
+          )
         ) : (
           <T
-            en="The signal stays between -1 and 1, but most neurons sit at the flat ends, and the gradient grows on the way back."
-            ja="信号は-1から1の間に収まっていますが、ほとんどのニューロンが平らな両端に張りついています。また、勾配は戻る途中で大きくなっています。"
+            en="The signal stays between -1 and 1, but many neurons sit at the flat ends, and the gradient grows on the way back."
+            ja="信号は-1から1の間に収まっていますが、多くのニューロンが平らな両端に張りついています。また、勾配は戻る途中で大きくなっています。"
           />
         )}
       </Readout>

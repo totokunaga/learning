@@ -99,8 +99,8 @@ export function PipelineStage() {
           />
         ) : (
           <T
-            en={`1F1B takes exactly as long, with the same ${percent(sum.bubble)} idle. It starts each backward pass as soon as it can, so GPU 1 never keeps more than ${sum.inFlight} micro-batches, however large m is.`}
-            ja={`1F1Bでもかかる時間はまったく同じで、待ち時間も同じ${percent(sum.bubble)}です。ただし1F1Bはバックワードパスをできるだけ早く始めるので、mをどれだけ大きくしても、GPU 1が保持するマイクロバッチは${sum.inFlight}個までです。`}
+            en={`1F1B takes exactly as long, with the same ${percent(sum.bubble)} idle. It starts each backward pass as soon as it can, so GPU 1 keeps at most ${sum.inFlight} micro-batches at once. However large m is, that never goes above p = ${stages}.`}
+            ja={`1F1Bでもかかる時間はまったく同じで、待ち時間も同じ${percent(sum.bubble)}です。ただし1F1Bはバックワードパスをできるだけ早く始めるので、GPU 1が同時に保持するマイクロバッチは最大${sum.inFlight}個です。mをどれだけ大きくしても、p = ${stages}個を超えることはありません。`}
           />
         )}
       </Readout>

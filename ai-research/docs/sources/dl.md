@@ -43,6 +43,7 @@ Sharing batch-norm averages across GPUs | https://docs.pytorch.org/docs/2.16/gen
 A plain network with 56 layers had a higher training error than one with 20 on CIFAR-10. The authors trained up to 152 layers with shortcuts, and argued that vanishing gradients were unlikely to be the cause | https://arxiv.org/abs/1512.03385
 Transformers use residual connections | https://en.wikipedia.org/wiki/Residual_neural_network
 Hochreiter's 1991 thesis, the LSTM paper of 1997, and the roles of its gates | https://en.wikipedia.org/wiki/Long_short-term_memory
+The 1997 LSTM had input and output gates; the forget gate was added in 1999 by Gers, Schmidhuber and Cummins | https://en.wikipedia.org/wiki/Long_short-term_memory
 LeNet read zip codes first and bank checks later | https://en.wikipedia.org/wiki/LeNet
 The Vision Transformer was a few points below ResNets of similar size on ImageNet (1.3 million images), and approached or beat the best models after pre-training on 14 million to 303 million images | https://arxiv.org/abs/2010.11929
 Photo of Yann LeCun at École Polytechnique, 25 June 2018 | https://commons.wikimedia.org/wiki/File:Yann_LeCun_(41208595340).jpg

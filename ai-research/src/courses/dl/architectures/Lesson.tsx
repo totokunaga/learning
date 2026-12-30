@@ -147,14 +147,16 @@ export default function ArchitecturesLesson() {
               The weak point is distance. In "Mary went to the market, and after a long walk home she opened her bag",
               the word "her" depends on the first word. The old state is multiplied and bent at every step, so the trace
               of "Mary" fades. The gradient fades too, for the same reason. The <Term id="lstm">LSTM</Term> from 1997
-              adds a separate memory that is carried along by adding, and gates that decide what to keep.
+              adds a separate memory that is carried along by adding, and gates that decide what to write into it and
+              what to read out. A forget gate, added in 1999, decides what to keep.
             </>
           }
           ja={
             <>
               弱点は、離れた情報を覚えておくのが苦手なことです。たとえば「Mary went to the market, and after a long walk
               home she opened her bag」という英文では、herを使うかどうかが最初の単語で決まります。しかし、前の状態にはステップごとに重みが掛けられ、曲線で曲げられるので、Maryの痕跡は薄れていきます。同じ理由で、勾配も消えていきます。そこで、1997年に発表された
-              <Term id="lstm">LSTM</Term>は、足し算で引き継がれる専用の記憶と、何を保持するかを決めるゲートを加えました。
+              <Term id="lstm">LSTM</Term>
+              は、足し算で引き継がれる専用の記憶と、そこに何を書き込み、何を読み出すかを決めるゲートを加えました。何を保持するかを決める忘却ゲートは、1999年に加わりました。
             </>
           }
         />

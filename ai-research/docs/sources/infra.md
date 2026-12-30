@@ -26,6 +26,7 @@ Tensor Cores first appeared in the V100 (Volta) in 2017 | https://developer.nvid
 Roofline model named by Samuel Williams, Andrew Waterman, and David Patterson in 2009 | https://en.wikipedia.org/wiki/Roofline_model
 Vector add: 1 FLOP for 12 bytes in FP32; a 4,096 × 4,096 bf16 layer is 34 MB and 1 FLOP per byte for one token | arithmetic, `gpu-cuda.test.ts`
 FlashAttention, Tri Dao and colleagues, 2022: tiles in on-chip memory and never writes the n × n score table to HBM | https://arxiv.org/abs/2205.14135
+FlashAttention does more FLOPs than standard attention over forward and backward, because it recomputes in the backward pass (GPT-2 medium: 75.2 vs 66.6 GFLOPs), but moves far less through HBM (4.4 vs 40.3 GB), 7.3 vs 41.7 ms | https://arxiv.org/abs/2205.14135 (Figure 2, Section 3.2)
 Compilers can fuse many element-wise operations automatically (interview answer) | https://arxiv.org/abs/2205.14135, section 2.1
 
 ## gpu-memory

@@ -241,8 +241,8 @@ export function TimelineStage() {
           />
         ) : fixed ? (
           <T
-            en={`${EXPLAIN[answer].fix.en} The step went from ${ms(before, before)} to ${ms(step, step)}. ${after === "arithmetic" ? "Now the matrix multiplies take most of it." : `Now the largest remaining part is ${CAUSES[after].en.toLowerCase()}. Fixing one bottleneck shows the next.`}`}
-            ja={`${EXPLAIN[answer].fix.ja}ステップは${ms(before, before)}から${ms(step, step)}になりました。${after === "arithmetic" ? "いまは、行列の積が時間の大半を占めています。" : `いま残っているいちばん大きな部分は、${CAUSES[after].ja}です。1つのボトルネックを直すと、次のボトルネックが見えてきます。`}`}
+            en={`${EXPLAIN[answer].fix.en} The step went from ${ms(before, before)} to ${ms(step, step)}. ${after === "arithmetic" ? "Now the matrix multiplies take most of it." : `Besides the matrix multiplies, the largest part is now ${CAUSES[after].en.toLowerCase()}. Fixing one bottleneck shows the next.`}`}
+            ja={`${EXPLAIN[answer].fix.ja}ステップは${ms(before, before)}から${ms(step, step)}になりました。${after === "arithmetic" ? "いまは、行列の積が時間の大半を占めています。" : `行列の積を除くと、いまいちばん大きな部分は${CAUSES[after].ja}です。1つのボトルネックを直すと、次のボトルネックが見えてきます。`}`}
           />
         ) : (
           <T

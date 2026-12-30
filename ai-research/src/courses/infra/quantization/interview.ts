@@ -12,8 +12,8 @@ export const interview: Interview = [
       ja: "共有するスケールがいちばん大きな値まで届かなければならず、刻みが広くなりすぎて、小さな重みのほとんどが0に丸められてしまうからです。",
     },
     answer: {
-      en: "With 4 bits and a symmetric grid there are 7 positive steps. If the largest weight is 1.79 and the rest are below 0.24, the step is 0.256, and every weight below 0.128 becomes 0. In the GPT-2 column of this page, that is almost all of them.\n\nGroup-wise scales limit the damage to one group, at 16 / g extra bits per weight. Keeping the few outliers in 16 bits, with their positions, works even better when there are only a handful. Methods like AWQ and SmoothQuant instead rescale channels so that the large values shrink before rounding.",
-      ja: "4ビットの対称な目盛りでは、正の側の刻みは7段です。いちばん大きな重みが1.79で、残りが0.24未満なら、刻みは0.256になり、0.128未満の重みはすべて0になります。このページのGPT-2の列では、ほぼすべての重みがそうなります。\n\nグループごとのスケールを使えば、被害を1つのグループの中にとどめられます。その代わり、重み1つあたり 16 / g ビット増えます。外れ値がほんの数個なら、それを位置と一緒に16ビットで保持するほうが、さらにうまくいきます。別のやり方として、AWQやSmoothQuantのような方法は、丸める前にチャネルのスケールを変えて、大きな値を小さくします。",
+      en: "With 4 bits and a symmetric grid there are 7 positive steps. If the largest weight is 1.79, the step is 0.256, and every weight smaller than 0.128 in size becomes 0. In the GPT-2 column of this page, that is almost all of them.\n\nGroup-wise scales limit the damage to one group, at 16 / g extra bits per weight. Keeping the few outliers in 16 bits, with their positions, works even better when there are only a handful. Methods like AWQ and SmoothQuant instead rescale channels so that the large values shrink before rounding.",
+      ja: "4ビットの対称な目盛りでは、正の側の刻みは7段です。いちばん大きな重みが1.79なら、刻みは0.256になり、大きさが0.128未満の重みはすべて0になります。このページのGPT-2の列では、ほぼすべての重みがそうなります。\n\nグループごとのスケールを使えば、被害を1つのグループの中にとどめられます。その代わり、重み1つあたり 16 / g ビット増えます。外れ値がほんの数個なら、それを位置と一緒に16ビットで保持するほうが、さらにうまくいきます。別のやり方として、AWQやSmoothQuantのような方法は、丸める前にチャネルのスケールを変えて、大きな値を小さくします。",
     },
   },
   {

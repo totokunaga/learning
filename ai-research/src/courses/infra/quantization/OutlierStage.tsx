@@ -84,8 +84,8 @@ export function OutlierStage() {
       <Readout>
         {method === "one" ? (
           <T
-            en={`The scale must reach 1.79, so the ${2 ** (bits - 1) - 1} positive steps are ${q.scales[0]!.toFixed(3)} apart. Almost every other weight is smaller than half a step, and ${err.zeroed} of 256 become 0.`}
-            ja={`スケールは1.79まで届かなければならないので、正の側の${2 ** (bits - 1) - 1}段の間隔は${q.scales[0]!.toFixed(3)}になります。ほかの重みのほとんどは半段より小さく、256個のうち${err.zeroed}個が0になります。`}
+            en={`The scale must reach 1.79, so the ${2 ** (bits - 1) - 1} positive steps are ${q.scales[0]!.toFixed(3)} apart. Every weight smaller in size than half a step, ${(q.scales[0]! / 2).toFixed(3)}, becomes 0. That is ${err.zeroed} of the 256.`}
+            ja={`スケールは1.79まで届かなければならないので、正の側の${2 ** (bits - 1) - 1}段の間隔は${q.scales[0]!.toFixed(3)}になります。大きさが半段の${(q.scales[0]! / 2).toFixed(3)}より小さい重みはすべて0になり、256個のうち${err.zeroed}個がそうなります。`}
           />
         ) : method === "keep" ? (
           <T
@@ -94,8 +94,8 @@ export function OutlierStage() {
           />
         ) : (
           <T
-            en={`Each group of ${group} has its own scale. Only the groups that hold the two large weights, rows 266 and 480, still lose their small weights. The price is a 16-bit scale per ${group} weights, ${(16 / group).toFixed(2)} extra bits each.`}
-            ja={`${group}個ずつのグループが、それぞれ自分のスケールを持ちます。小さな重みが失われるのは、2つの大きな重み（266行目と480行目）を含むグループだけです。その代わり、${group}個の重みごとに16ビットのスケールが1つ要るので、重み1つあたり${(16 / group).toFixed(2)}ビット増えます。`}
+            en={`Each group of ${group} has its own scale, so a large weight widens the steps of its own group only. The groups that hold the two large weights, rows 266 and 480, have the widest steps, so their small weights are rounded most coarsely. The price is a 16-bit scale per ${group} weights, ${(16 / group).toFixed(2)} extra bits each.`}
+            ja={`${group}個ずつのグループが、それぞれ自分のスケールを持つので、大きな重みが刻みを広げるのは自分のグループだけです。2つの大きな重み（266行目と480行目）を含むグループは刻みがいちばん広く、その中の小さな重みはいちばん粗く丸められます。その代わり、${group}個の重みごとに16ビットのスケールが1つ要るので、重み1つあたり${(16 / group).toFixed(2)}ビット増えます。`}
           />
         )}
       </Readout>

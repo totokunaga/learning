@@ -49,8 +49,8 @@ export function Fade() {
       </div>
       <Readout>
         <T
-          en={`The first layer gets ${factor} multiplied by itself ${layers - 1} times, which is about ${about(first)}. `}
-          ja={`最初の層に届くのは、${factor}を${layers - 1}回掛けた値で、およそ${about(first)}です。`}
+          en={`The first layer gets ${factor} to the power ${layers - 1}, which is about ${about(first)}. `}
+          ja={`最初の層に届くのは、${factor}の${layers - 1}乗で、およそ${about(first)}です。`}
         />
         {
           {
