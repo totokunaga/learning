@@ -25,7 +25,7 @@ Sennrich, Haddow, and Birch (University of Edinburgh) used BPE to cut words for 
 GPT-2 vocabulary: 256 bytes, 50,000 merges, and the end-of-text token make 50,257. Its rule for cutting text before the merges | https://github.com/openai/gpt-2/blob/master/src/encoder.py and https://github.com/openai/tiktoken/blob/main/tiktoken_ext/openai_public.py
 Llama 3 has a vocabulary of 128K tokens | https://arxiv.org/abs/2407.21783
 GPT-4 and GPT-3.5 use cl100k_base, GPT-4o uses o200k_base | https://github.com/openai/tiktoken/blob/main/tiktoken/model.py
-"The cat sleeps on the chair." is 7 tokens in both, its Japanese version is 14 and 10, and "strawberry" is "str", "aw", "berry" in cl100k_base | measured with a small encoder and the published vocabularies, https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken and https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken
+"The cat sleeps on the chair." is 7 tokens in both, its Japanese version is 14 and 10, and "strawberry" is "str", "aw", "berry" in cl100k_base, while " strawberry" with a leading space is one token | measured with a small encoder and the published vocabularies, https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken and https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken
 cl100k_base cuts numbers into groups of up to three digits from the left | the pattern `\p{N}{1,3}` in https://github.com/openai/tiktoken/blob/main/tiktoken_ext/openai_public.py
 LLaMA splits all numbers into individual digits | https://arxiv.org/abs/2302.13971
 Cutting from the right, forced with commas, improved addition by GPT-3.5 and GPT-4 | https://arxiv.org/abs/2402.14903

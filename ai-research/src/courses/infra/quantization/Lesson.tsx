@@ -106,7 +106,7 @@ export default function QuantizationLesson() {
           en={
             <>
               Integer formats such as INT8 and INT4 have no exponent. Their values are evenly spaced whole numbers, from
-              −127 to 127 or from −7 to 7, so a stored integer means something only together with a scale, the subject
+              −128 to 127 or from −8 to 7, so a stored integer means something only together with a scale, the subject
               of the next section. Hardware for integer arithmetic is cheap to build. Google's first TPU, in use from 2015, ran
               networks on 65,536 units that multiply and add 8-bit integers. The <Term id="tensorCore">Tensor Cores</Term>{" "}
               of an H100 do 1,979 trillion 8-bit operations per second, twice their rate in bf16.
@@ -114,7 +114,7 @@ export default function QuantizationLesson() {
           }
           ja={
             <>
-              INT8やINT4のような整数の形式には、指数がありません。値は等間隔に並んだ整数で、−127から127まで、あるいは−7から7までです。そのため、保存した整数は、次の節で説明するスケールと組み合わせて、はじめて意味を持ちます。整数の演算器は安く作れます。2015年から使われたGoogleの最初のTPUは、8ビットの整数を掛けて足す65,536個のユニットでネットワークを動かしました。H100の
+              INT8やINT4のような整数の形式には、指数がありません。値は等間隔に並んだ整数で、−128から127まで、あるいは−8から7までです。そのため、保存した整数は、次の節で説明するスケールと組み合わせて、はじめて意味を持ちます。整数の演算器は安く作れます。2015年から使われたGoogleの最初のTPUは、8ビットの整数を掛けて足す65,536個のユニットでネットワークを動かしました。H100の
               <Term id="tensorCore">Tensorコア</Term>
               は、8ビットの演算を1秒に1,979兆回行います。bf16の2倍の速さです。
             </>
@@ -276,8 +276,8 @@ export default function QuantizationLesson() {
           en={
             <>
               Outlier features are activations. Weights have fewer extreme values, but the arithmetic is the same, so the
-              stage below uses weights. It shows a real column of GPT-2 small with two large weights, 1.79 and −0.67. The
-              other 254 all lie between −0.24 and 0.24. The usual fix is <Term id="groupQuantization">group-wise quantization</Term>.
+              stage below uses weights. It shows 256 weights from a real column of GPT-2 small, with two large ones, 1.79 and
+              −0.67. The other 254 all lie between −0.24 and 0.24. The usual fix is <Term id="groupQuantization">group-wise quantization</Term>.
               Each run of g weights, often 64 or 128, gets its own scale, so a large weight spoils only its own group.
               Each 16-bit scale adds 16 / g bits per weight: 0.25 bits for groups of 64, and 0.125 for groups of 128.
             </>
@@ -285,7 +285,7 @@ export default function QuantizationLesson() {
           ja={
             <>
               外れ値特徴は、活性化に現れます。重みには極端な値は少ないものの、計算の仕組みは同じです。そこで、下のステージでは重みで試します。使うのはGPT-2
-              smallの本物の1列で、1.79と−0.67という2つの大きな重みがあり、残りの254個はすべて−0.24から0.24の間にあります。よく使う対策は
+              smallの本物の1列から取った256個の重みで、1.79と−0.67という2つの大きな重みがあり、残りの254個はすべて−0.24から0.24の間にあります。よく使う対策は
               <Term id="groupQuantization">グループ単位の量子化</Term>
               です。g個（多くは64個か128個）の重みのまとまりごとに別のスケールを持たせるので、大きな重みが狂わせるのは自分のグループだけです。16ビットのスケール1つで、重み1つあたり
               16 / g ビット増えます。64個のグループなら0.25ビット、128個なら0.125ビットです。

@@ -40,7 +40,7 @@ export function OutlierStage() {
         x={[0, 256]}
         y={[-LIMIT, LIMIT]}
         height={260}
-        xLabel={{ en: "Row of the weight in the column", ja: "列の中での重みの行番号" }}
+        xLabel={{ en: "Position among the 256 (0 is row 256 of the column)", ja: "256個の中での位置（0が列の256行目）" }}
         yLabel={{ en: "Weight value", ja: "重みの値" }}
         label={{ en: "Each weight of a GPT-2 column and the value it reads back as", ja: "GPT-2の1列の各重みと、読み戻した値" }}
       >
@@ -70,8 +70,8 @@ export function OutlierStage() {
       </Plot>
       <p className="ix-note">
         <T
-          en="Round dots are the original weights of one column of GPT-2 small. Squares are what they read back as. Dashed lines mark the groups that share a scale."
-          ja="丸い点は、GPT-2 smallの1つの列の元の重みです。四角は、それを読み戻した値です。破線は、スケールを共有するグループの境目です。"
+          en="Round dots are 256 original weights from one column of GPT-2 small. Squares are what they read back as. Dashed lines mark the groups that share a scale."
+          ja="丸い点は、GPT-2 smallの1つの列から取った、256個の元の重みです。四角は、それを読み戻した値です。破線は、スケールを共有するグループの境目です。"
         />
       </p>
       <Stats

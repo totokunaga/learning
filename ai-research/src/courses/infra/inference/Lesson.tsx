@@ -101,8 +101,8 @@ export default function InferenceLesson() {
         <T
           en={
             <>
-              For OPT-13B, the vLLM paper counts 800 KB per token, with 1,024 bytes to a KB, so one request of 2,048 tokens needs 1.6 GB. Usually
-              each <Term id="attentionHead">attention head</Term> has its own keys and values. Noam Shazeer proposed in 2019
+              For OPT-13B, the vLLM paper counts 800 KB per token, with 1,024 bytes to a KB, so one request of 2,048 tokens needs 1.6 GB. In the
+              original Transformer, each <Term id="attentionHead">attention head</Term> has its own keys and values. Noam Shazeer proposed in 2019
               to let all heads share one set. <Term id="groupedQueryAttention">Grouped-query attention</Term>, from Joshua Ainslie and
               colleagues in 2023, sits in between. Each group of heads shares one set. Llama 3 70B has 64 query heads but only 8 heads
               of keys and values, so its cache is 8 times smaller than it would be without sharing.
@@ -110,7 +110,7 @@ export default function InferenceLesson() {
           }
           ja={
             <>
-              vLLMの論文によると、OPT-13Bでは1トークンあたり800KB（1KB = 1,024バイトとして）なので、2,048トークンのリクエスト1つに1.6GBが必要です。ふつうは、
+              vLLMの論文によると、OPT-13Bでは1トークンあたり800KB（1KB = 1,024バイトとして）なので、2,048トークンのリクエスト1つに1.6GBが必要です。最初のTransformerでは、
               <Term id="attentionHead">アテンションヘッド</Term>
               がそれぞれ自分のキーとバリューを持ちます。2019年にNoam
               Shazeerは、すべてのヘッドが1組のキーとバリューを共有する方法を提案しました。2023年にJoshua Ainslieらが発表した

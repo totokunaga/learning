@@ -140,12 +140,12 @@ export default function TokenizationLesson() {
               Large vocabularies shrink this gap but do not close it. For the two cat sentences, the tokenizer of GPT-4 needs 7
               tokens in English and 14 in Japanese. The newer one of GPT-4o needs 7 and 10. People pay for language models by
               the token, and a model can read only so many tokens at once. So some languages cost more and leave less room. A
-              2023 study found translations of the same text that differed in length by up to 15 times.
+              2023 study found translations of the same text whose token counts differed by up to 15 times.
             </>
           }
           ja={
             <>
-              語彙を大きくすると、この差は縮まりますが、なくなりはしません。先ほどの猫の文は、GPT-4のトークナイザーでは英語が7トークン、日本語が14トークンです。新しいGPT-4oのものでは、それぞれ7と10になります。言語モデルの料金はふつうトークン数で決まり、一度に読めるトークン数にも限りがあります。そのため、言語によっては料金が高くなり、一度に収まる内容も少なくなります。2023年の研究では、同じ文章の翻訳でも、長さに最大で15倍の差がありました。
+              語彙を大きくすると、この差は縮まりますが、なくなりはしません。先ほどの猫の文は、GPT-4のトークナイザーでは英語が7トークン、日本語が14トークンです。新しいGPT-4oのものでは、それぞれ7と10になります。言語モデルの料金はふつうトークン数で決まり、一度に読めるトークン数にも限りがあります。そのため、言語によっては料金が高くなり、一度に収まる内容も少なくなります。2023年の研究では、同じ文章の翻訳でも、トークン数に最大で15倍の差がありました。
             </>
           }
         />

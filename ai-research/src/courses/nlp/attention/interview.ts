@@ -42,8 +42,8 @@ export const interview: Interview = [
       ja: "d次元のトークンがn個あると、スコアを求めるのに約n² × d回の演算が必要で、重みを保存するにはヘッドごとにn²個の数が必要です。短い文章ではMLPのほうが重く、長い文章ではn²の部分が大半を占めます。",
     },
     answer: {
-      en: "The MLP in the same block costs about 8 × n × d² multiplications, and making queries, keys, values, and the output costs another 4 × n × d². The two products of attention cost 2 × n² × d. So they catch up when n is about 6 times d. For a model with d = 4,096 that is about 25,000 tokens.\n\nMemory can hurt earlier. FlashAttention computes the same result without storing the n × n table. Other methods change the result, such as looking only at a local window. During generation, keys and values of earlier tokens are kept in a cache, and that cache grows with n, not n².",
-      ja: "同じブロックのMLPには、約8 × n × d²回の掛け算が必要です。クエリ、キー、バリュー、出力を作るのにも4 × n × d²回かかります。一方、アテンションの2つの行列の積は、2 × n² × d回です。したがって、nがdの約6倍になると、両者が並びます。d = 4,096のモデルなら、約2万5000トークンです。\n\nメモリは、もっと早く問題になることがあります。FlashAttentionは、n × nの表を保存せずに、同じ結果を計算します。近くのトークンだけを見る方法のように、結果そのものを変えるものもあります。なお、文章を生成するときは、前のトークンのキーとバリューをキャッシュに保持します。このキャッシュは、n²ではなくnに比例して大きくなります。",
+      en: "The MLP in the same block costs about 8 × n × d² multiplications, and making queries, keys, values, and the output costs another 4 × n × d². The two products of attention cost 2 × n² × d. So they cost as much as the other two parts together when n is about 6 times d. For a model with d = 4,096 that is about 25,000 tokens.\n\nMemory can hurt earlier. FlashAttention computes the same result without storing the n × n table. Other methods change the result, such as looking only at a local window. During generation, keys and values of earlier tokens are kept in a cache, and that cache grows with n, not n².",
+      ja: "同じブロックのMLPには、約8 × n × d²回の掛け算が必要です。クエリ、キー、バリュー、出力を作るのにも4 × n × d²回かかります。一方、アテンションの2つの行列の積は、2 × n² × d回です。したがって、nがdの約6倍になると、この2つの積の計算量が、ほかの2つの部分を合わせた計算量に並びます。d = 4,096のモデルなら、約2万5000トークンです。\n\nメモリは、もっと早く問題になることがあります。FlashAttentionは、n × nの表を保存せずに、同じ結果を計算します。近くのトークンだけを見る方法のように、結果そのものを変えるものもあります。なお、文章を生成するときは、前のトークンのキーとバリューをキャッシュに保持します。このキャッシュは、n²ではなくnに比例して大きくなります。",
     },
   },
 ];

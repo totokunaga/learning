@@ -137,7 +137,7 @@ export default function EmbeddingsLesson() {
         <T
           en={
             <>
-              Real embeddings have hundreds of directions and learn from billions of words. Something surprising appears in
+              Real embeddings have dozens to hundreds of directions and learn from billions of words. Something surprising appears in
               them. The step from man to king is roughly the step from woman to queen. So you can solve a{" "}
               <Term id="wordAnalogy">word analogy</Term> with arithmetic. Compute king − man + woman, and look for the closest
               word. The next stage uses real vectors, called GloVe, that a Stanford group trained on 6 billion tokens from
@@ -147,7 +147,7 @@ export default function EmbeddingsLesson() {
           }
           ja={
             <>
-              実際の埋め込みには何百もの方向があり、何十億もの単語から学習します。すると、意外なことが起こります。「man（男性）」から「king（王）」への矢印が、「woman（女性）」から「queen（女王）」への矢印とほぼ同じになるのです。そのため、
+              実際の埋め込みには数十から数百の方向があり、何十億もの単語から学習します。すると、意外なことが起こります。「man（男性）」から「king（王）」への矢印が、「woman（女性）」から「queen（女王）」への矢印とほぼ同じになるのです。そのため、
               <Term id="wordAnalogy">単語の類推</Term>
               の問題を、足し算と引き算で解けます。king − man + woman を計算し、結果にいちばん近い単語を探せばよいのです。次の実験で使うのは、スタンフォード大学のグループが、Wikipediaとニュースの60億トークンから学習した、GloVeという本物のベクトルです。そのうち約2,000語を入れてあり、1語は50個の数で表されます。英語のベクトルなので、単語は英語のままです。
             </>
