@@ -92,7 +92,7 @@ export function Luckiest() {
           }
         />
         <T
-          en={`To keep every gap under 5 points with ${big(guessers)} of them, the bound asks for ${big(examplesFor(guessers, 0.05))} examples.`}
+          en={`To keep ${guessers === 1 ? "this guesser's gap" : `the gap of all ${big(guessers)} guessers`} under 5 points, the bound asks for ${big(examplesFor(guessers, 0.05))} examples.`}
           ja={`${guessers === 1 ? "この1人" : `${big(guessers)}人全員`}のずれを5ポイント未満に抑えるには、上限の式によると${big(examplesFor(guessers, 0.05))}個の例が必要です。`}
         />
       </Readout>

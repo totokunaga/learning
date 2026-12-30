@@ -111,7 +111,7 @@ export default function EvaluationLesson() {
         title={{ en: "Raise the degree", ja: "次数を上げる" }}
         hint={{
           en: "Raise the degree from 1 to 12 and watch the lower chart. One error keeps falling. Where does the other one turn? At degree 12, hold out the 3rd fifth. Would you trust that result? Choose All in turn and find the best degree. Then go back to degree 12 and switch on regularization. The points are made up. The typical miss is the square root of the average squared error.",
-          ja: "次数を1から12まで上げながら、下のグラフを見てください。片方の誤差は下がり続けます。もう片方は、どこで上がり始めるでしょうか？次数12で、検証に回す組を3組目に替えてみましょう。その結果を信用できますか？「順番に全部」を選んで、もっともよい次数を探してください。そのあと次数を12に戻し、正則化をかけてみましょう。点は架空のデータで、縦軸の値は2乗誤差の平均の平方根です。",
+          ja: "次数を1から12まで上げながら、下のグラフを見てください。片方の誤差は下がり続けます。もう片方は、どこで上がり始めるでしょうか？次数12で、検証に回す組を3組目に替えてみましょう。その結果を信用できますか？「順番に全部」を選んで、もっともよい次数を探してください。そのあと次数を12に戻し、正則化をかけてみましょう。点は架空のデータです。下のグラフの「ずれの目安」は、2乗誤差の平均の平方根です。",
         }}
       >
         <Degree />

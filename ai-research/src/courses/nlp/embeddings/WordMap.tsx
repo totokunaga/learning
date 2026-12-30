@@ -148,7 +148,7 @@ export function WordMap() {
           kindOf(best.word) === "food" ? (
             <T
               en={`"${focus}" was used like an animal and like a vehicle, but it has only one point. It was pulled halfway between the two, and that is next to "${best.word}", which it has nothing to do with. A real word with two meanings has this problem too.`}
-              ja={`「${focus}」は、動物としても乗り物としても使われましたが、点は1つしかありません。両方に引っぱられて真ん中に来た結果、何の関係もない「${best.word}」の隣になりました。2つの意味を持つ実際の単語でも、同じことが起こります。`}
+              ja={`「${focus}」は、動物としても乗り物としても使われましたが、点は1つしかありません。両方に引っ張られて真ん中に来た結果、何の関係もない「${best.word}」の隣になりました。2つの意味を持つ実際の単語でも、同じことが起こります。`}
             />
           ) : (
             <T

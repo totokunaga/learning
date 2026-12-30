@@ -38,7 +38,7 @@ export const interview: Interview = [
       ja: "同僚が、弁護士向けの小さなモデルを作ろうとしています。大きなMoEモデルの中から「法律のエキスパート」を見つけて、残りを削除する計画です。どう答えますか？",
     },
     short: {
-      en: "I would test the idea before trusting it, because experts seldom match topics. Count which experts law texts use and compare that with other texts, and I expect the two counts to look much alike.",
+      en: "I would test the idea before trusting it, because experts seldom match topics. I would count which experts law texts use and compare that with other texts, and I expect the two counts to look much alike.",
       ja: "エキスパートが話題ごとに分かれていることはあまりないので、まず確かめます。法律の文章とほかの文章で、使われるエキスパートの割合を比べると、あまり違わないと予想します。",
     },
     answer: {

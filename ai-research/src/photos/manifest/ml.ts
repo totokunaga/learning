@@ -7,7 +7,7 @@ export const photos = [
     alt: { en: "A dark wooden sign titled Old Faithful Geyser, with a clock face above the words Expected Eruption", ja: "オールドフェイスフルの黒っぽい木の看板。時計の文字盤の下に、噴出の予想時刻を意味する「Expected Eruption」の文字がある" },
     caption: {
       en: "A sign at Old Faithful, photographed in 2006. The clock hands show the expected time of the next eruption. That time is a prediction from data, the same job as in the first demo below.",
-      ja: "2006年に撮影された、オールドフェイスフルの看板です。時計の針は、次の噴出が予想される時刻を指しています。この時刻はデータをもとにした予測で、下の1つ目のデモと同じ仕事です。",
+      ja: "2006年に撮影された、オールドフェイスフルの看板です。時計の針は、次の噴出が予想される時刻を指しています。この時刻はデータをもとにした予測で、下の1つ目のデモでも、同じ種類の予測をします。",
     },
   },
   {

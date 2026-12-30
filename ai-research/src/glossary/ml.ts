@@ -204,7 +204,7 @@ export const terms = {
   vcDimension: {
     home: "ml/learning-theory",
     term: { en: "VC dimension", ja: "VC次元" },
-    def: { en: "The largest number of points that a set of rules can label in every possible way. It measures flexibility.", ja: "規則の集まりが、ありうるすべてのラベルの付け方を実現できる点の数の、最大値です。柔軟さを表します。" },
+    def: { en: "The largest number of points that a set of rules can label in every possible way. It measures flexibility.", ja: "規則の集まりが、ありうるすべてのラベルのつけ方を実現できる点の数の、最大値です。柔軟さを表します。" },
   },
   biasVarianceTradeoff: {
     home: "ml/learning-theory",
