@@ -61,6 +61,6 @@ THEME=light bun scripts/visit.ts http://localhost:5190 <p>
 
 After each page: run both, open the stage screenshots in `shots/<p>-<page>/` for English at 1280px and Japanese at 420px, before and after the clicks, and look at them. The script finds clipped and overlapping labels. Only you can see whether the drawing explains the idea. Finish one page before you start the next.
 
-A visit can fail because another author's half-written file broke the server for a moment. Run it again before you investigate.
+A visit can fail because another author's half-written file broke the server for a moment. `PORT=<a free port from 5192 to 5199> sh scripts/visit-build.sh <p>` visits a fixed copy that nobody else's edits can disturb. Use it for your final check, and whenever a failure looks odd.
 
 Report when done: the pages, what each stage lets the student do, facts you could not check, photos you are unsure about, and shared-file problems.
