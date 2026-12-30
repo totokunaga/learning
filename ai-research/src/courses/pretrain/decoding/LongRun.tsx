@@ -75,8 +75,8 @@ export function LongRun() {
             }
           : method === "beam"
             ? {
-                en: `Beam search found the most likely text here: ${finePercent(avg)} per word, against ${finePercent(realAvg)} for the real paragraph. It is stitched from the book's most common phrases${reps ? `, and ${reps} of its words repeat a run of four` : ""}.`,
-                ja: `ビームサーチは、ここで確率がいちばん高い文章を見つけました。1語あたりの確率は${finePercent(avg)}で、本物の段落では${finePercent(realAvg)}です。中身は、本の中でいちばんよく出る言い回しをつなぎ合わせたものです${reps ? `。また、${reps}語が4語の並びの繰り返しです` : ""}。`,
+                en: `Of the four texts, beam search's is the most likely: ${finePercent(avg)} per word, against ${finePercent(realAvg)} for the real paragraph. It is stitched from the book's most common phrases${reps ? `, and ${reps} of its words repeat a run of four` : ""}.`,
+                ja: `4つの文章のうち、確率がいちばん高いのはビームサーチの文章です。1語あたりの確率は${finePercent(avg)}で、本物の段落では${finePercent(realAvg)}です。中身は、本の中でいちばんよく出る言い回しをつなぎ合わせたものです${reps ? `。また、${reps}語が4語の並びの繰り返しです` : ""}。`,
               }
             : {
                 en: `Sampling averages ${finePercent(avg)} per word, closer to the real paragraph's ${finePercent(realAvg)}, and ${reps} words repeat a run of four. Each word fits the two before it, but the whole wanders, because this small model sees only two words back.`,

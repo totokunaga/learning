@@ -78,8 +78,8 @@ export default function TrainingLesson() {
       <Stage
         title={{ en: "Fit a big batch in a small GPU", ja: "小さなGPUで大きなバッチを使う" }}
         hint={{
-          en: "Train once with each batch size. Every run reads the same 19,200 examples, each six letters and the letter after them. Which batch size ends with the lowest loss, and how many steps did it take?",
-          ja: "バッチサイズをそれぞれ選んで、1回ずつ学習させましょう。どの学習も、6文字とその次の1文字からなる例を、同じ19,200個読みます。最後の損失がいちばん低いのはどのバッチサイズで、何ステップかかったでしょうか？",
+          en: "Train once with each batch size. Every run reads 19,200 examples, each six letters and the letter after them. Which batch size ends with the lowest loss, and how many steps did it take?",
+          ja: "バッチサイズをそれぞれ選んで、1回ずつ学習させましょう。どの学習も、6文字とその次の1文字からなる例を19,200個ずつ読みます。最後の損失がいちばん低いのはどのバッチサイズで、何ステップかかったでしょうか？",
         }}
       >
         <BatchSteps />
@@ -201,7 +201,7 @@ export default function TrainingLesson() {
         <T
           en={
             <>
-              Large runs break. During 54 days of training Llama 3 405B on up to 16,000 GPUs, the job stopped 466 times, 419 of them
+              Large runs break. During 54 days of training Llama 3 405B on up to 16,384 GPUs, the job stopped 466 times, 419 of them
               unexpectedly, and about 78% of those were confirmed or suspected hardware problems. That is one stop every 2.8 hours. So a run saves a{" "}
               <Term id="checkpoint">checkpoint</Term> again and again. It must hold the weights, the optimizer's state, and the
               step number. In AdamW, the optimizer's state is two averages for every weight. The step number matters because it
@@ -213,7 +213,7 @@ export default function TrainingLesson() {
           }
           ja={
             <>
-              大きな学習は、途中で止まります。Llama 3 405Bを最大16,000個のGPUで学習した54日間に、ジョブは466回止まりました。そのうち419回は予定外の停止で、その約78%は、ハードウェアの問題か、その疑いがあるものでした。2.8時間に1回は止まった計算です。そのため、学習中は
+              大きな学習は、途中で止まります。Llama 3 405Bを最大16,384個のGPUで学習した54日間に、ジョブは466回止まりました。そのうち419回は予定外の停止で、その約78%は、ハードウェアの問題か、その疑いがあるものでした。2.8時間に1回は止まった計算です。そのため、学習中は
               <Term id="checkpoint">チェックポイント</Term>
               を何度も保存します。中に入れる必要があるのは、重み、オプティマイザの状態（AdamWなら重み1つにつき2つの平均）、そしてステップ数です。ステップ数によって、学習率と次に読むデータが決まるからです。また、ほとんどの学習は
               <Term id="mixedPrecision">混合精度学習</Term>

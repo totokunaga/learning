@@ -22,8 +22,8 @@ const DIAGNOSIS: Readonly<Record<Kind, { name: Bi; sign: Bi; fix: Bi }>> = {
   diverge: {
     name: { en: "Divergence", ja: "発散" },
     sign: {
-      en: "The gradient norm climbs for over a thousand steps before the loss moves. Then the loss rises faster and faster, and becomes NaN.",
-      ja: "損失が動き出す1000ステップ以上前から、勾配ノルムが上がり続けています。そのあと損失がどんどん速く上がり、NaNになります。",
+      en: "The gradient norm climbs for about 800 steps before the loss moves. Then the loss rises faster and faster, and becomes NaN.",
+      ja: "損失が動き出す約800ステップ前から、勾配ノルムが上がり続けています。そのあと損失がどんどん速く上がり、NaNになります。",
     },
     fix: {
       en: "Restart from a checkpoint taken before the gradient norm began to climb, with a lower learning rate. That is what the OPT-175B team did.",

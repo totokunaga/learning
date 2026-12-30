@@ -91,7 +91,7 @@ export function BatchSteps() {
           <T en="Train at least two batch sizes to compare them." ja="比べるために、2つ以上のバッチサイズで学習させてみましょう。" />
         ) : (
           <T
-            en={`So far batch ${best} reached the lowest loss. Every run read the same examples, so a larger batch makes fewer, steadier steps, and a smaller one makes many noisy ones.`}
+            en={`So far batch ${best} reached the lowest loss. Every run read the same number of examples, so a larger batch makes fewer, steadier steps, and a smaller one makes many noisy ones.`}
             ja={`これまでのところ、もっとも損失が低いのはバッチ${best}です。どの学習も同じ数の例を読んでいるので、バッチが大きいほどステップは少なく安定し、小さいほどステップは多くノイズが大きくなります。`}
           />
         )}

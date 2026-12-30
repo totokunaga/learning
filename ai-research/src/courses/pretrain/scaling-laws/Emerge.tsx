@@ -90,11 +90,11 @@ export function Emerge() {
         ) : log ? (
           zeros > 0 ? (
             <T
-              en={`On a log axis the exact-match score climbs at a steady rate. But ${zeros} small models got not one question right, so they read as 0, which looks like no ability at all. A larger test would see their tiny scores.`}
-              ja={`対数目盛りにすると、完全一致の得点は一定のペースで上がっていきます。ところが、小さなモデルのうち${zeros}個は1問も正解できなかったので得点が0になり、能力がまったくないように見えます。テストを大きくすれば、そのわずかな得点も見えます。`}
+              en={`On a log axis the exact-match score climbs smoothly. But ${zeros} small models got not one question right, so they read as 0, which looks like no ability at all. A larger test would see their tiny scores.`}
+              ja={`対数目盛りにすると、完全一致の得点はなめらかに上がっていきます。ところが、小さなモデルのうち${zeros}個は1問も正解できなかったので得点が0になり、能力がまったくないように見えます。テストを大きくすれば、そのわずかな得点も見えます。`}
             />
           ) : (
-            <T en="On a log axis, and with a test large enough to see small scores, the exact-match score climbs at a steady rate. The jump was in the axis." ja="対数目盛りにして、小さな得点も見えるほどテストを大きくすると、完全一致の得点は一定のペースで上がっていきます。急な変化に見えたのは、目盛りのせいでした。" />
+            <T en="On a log axis, and with a test large enough to see small scores, the exact-match score climbs smoothly. The jump was in the axis." ja="対数目盛りにして、小さな得点も見えるほどテストを大きくすると、完全一致の得点はなめらかに上がっていきます。急な変化に見えたのは、目盛りのせいでした。" />
           )
         ) : (
           <T

@@ -10,7 +10,7 @@ describe("batch size and gradient accumulation", () => {
   it("gets the same gradient from micro-batches as from one big batch", () => {
     for (const b of BATCHES) expect(accumulationGap(b)).toBeLessThan(1e-12);
   });
-  it("does better with batch 32 than with 128 when both read the same examples", () => {
+  it("does better with batch 32 than with 128 when both read the same number of examples", () => {
     const final = (b: 32 | 128) => train(configFor(b)).log.at(-1)!.val!;
     expect(final(32)).toBeLessThan(final(128) - 0.03);
   });

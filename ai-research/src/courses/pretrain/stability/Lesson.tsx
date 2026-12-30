@@ -57,7 +57,7 @@ export default function StabilityLesson() {
           en={
             <>
               On the <a href="#pretrain/training">training page</a>, the small model learned in a second. A large run takes
-              weeks. For example, OPT-175B, a model with 175 billion parameters that Meta trained in 2022, ran for about two months. Partway
+              weeks. For example, OPT-175B, a model with 175 billion parameters that Meta released in 2022, ran for about two months. Partway
               through, the loss can jump up: a <Term id="lossSpike">loss spike</Term>. Many come back down by themselves. Others
               do not, and the run reaches <Term id="divergence">divergence</Term>: the loss climbs and stays high, or becomes{" "}
               <Term id="nan">NaN</Term>, a value that is not a number and turns every later result into NaN as well. Then the
@@ -68,7 +68,7 @@ export default function StabilityLesson() {
           ja={
             <>
               <a href="#pretrain/training">学習のページ</a>
-              では、小さなモデルが1秒で学習しました。しかし、大きな学習には何週間もかかります。たとえば、Metaが2022年に学習させた、パラメータが1750億個あるOPT-175Bは、約2か月かかりました。その途中で、損失が急に跳ね上がることがあります。これが
+              では、小さなモデルが1秒で学習しました。しかし、大きな学習には何週間もかかります。たとえば、Metaが2022年に公開した、パラメータが1750億個あるOPT-175Bは、約2か月かかりました。その途中で、損失が急に跳ね上がることがあります。これが
               <Term id="lossSpike">損失スパイク</Term>
               です。多くは自然に下がって元に戻りますが、戻らないものもあり、そうなると学習は
               <Term id="divergence">発散</Term>
@@ -89,7 +89,7 @@ export default function StabilityLesson() {
               the whole <Term id="gradient">gradient</Term> taken as one long arrow. It is the square root of the sum of the
               squares of all its numbers. Most recipes cap that length with <Term id="gradientClipping">gradient clipping</Term>.
               When the gradient is longer than a limit, often 1, it is shrunk to that length before the update. But clipping does
-              not stop everything. For example, PaLM, a model with 540 billion parameters that Google trained in 2022, saw its loss spike about 20
+              not stop everything. For example, PaLM, a model with 540 billion parameters that Google announced in 2022, saw its loss spike about 20
               times with clipping on.
             </>
           }
@@ -101,7 +101,7 @@ export default function StabilityLesson() {
               <Term id="gradientNorm">勾配ノルム</Term>
               です。勾配のすべての数を2乗して足し、その平方根を取ったものです。多くの学習手順では、
               <Term id="gradientClipping">勾配クリッピング</Term>
-              でこの長さに上限を設けます。勾配が上限（1にすることが多い）より長ければ、更新の前にその長さまで縮めるのです。ただし、クリッピングですべてを防げるわけではありません。Googleが2022年に学習させた、パラメータが5400億個あるPaLMでは、クリッピングを使っていても、損失スパイクが約20回起きました。
+              でこの長さに上限を設けます。勾配が上限（1にすることが多い）より長ければ、更新の前にその長さまで縮めるのです。ただし、クリッピングですべてを防げるわけではありません。Googleが2022年に発表した、パラメータが5400億個あるPaLMでは、クリッピングを使っていても、損失スパイクが約20回起きました。
             </>
           }
         />
@@ -258,7 +258,7 @@ export default function StabilityLesson() {
               <Tex tex="N" /> is the number of those layers, so the sum does not grow with depth. Attention is another place. In
               2023, a Google team scaled a transformer for images to 22 billion parameters. On the way, models of about 8 billion
               diverged after a few thousand steps. Their attention <Term id="logit">logits</Term> grew so large that each token put almost
-              all its attention on one other token. The fix was <Term id="qkNorm">QK-norm</Term>: apply{" "}
+              all its attention on a single token. The fix was <Term id="qkNorm">QK-norm</Term>: apply{" "}
               <Term id="layerNorm">layer normalization</Term> to the <Term id="query">queries</Term> and the{" "}
               <Term id="key">keys</Term> before they are compared.
             </>
@@ -274,7 +274,7 @@ export default function StabilityLesson() {
               から始めます。<Tex tex="N" />
               はそうした層の数で、こうすると、層を深くしても合計が大きくなりません。数が大きくなりやすいもう1つの場所が、アテンションです。2023年、画像を扱うTransformerを220億パラメータまで大きくしていたGoogleのチームは、約80億パラメータのモデルが数千ステップで発散することに気づきました。アテンションの
               <Term id="logit">ロジット</Term>
-              が大きくなりすぎて、各トークンが、ほかのたった1つのトークンにほぼすべての注意を向けるようになったのです。直し方は
+              が大きくなりすぎて、各トークンが、たった1つのトークンにほぼすべての注意を向けるようになったのです。直し方は
               <Term id="qkNorm">QK正規化</Term>
               でした。
               <Term id="query">クエリ</Term>
