@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The 16 bytes per parameter come from the ZeRO paper (2019): 2 bytes of 16-bit weights, 2 bytes of 16-bit gradients, and 12 bytes of 32-bit state for Adam, which is a copy of the weights, the momentum, and the variance. For 7 billion parameters, that is 112 GB before any activations.\n\nWith LoRA, the frozen weights still have to be in memory, and the activations saved for the backward pass still cost the same, because the gradient flows back through every layer to reach the adapters. What goes away is the gradient and the Adam state of every frozen weight, which is 14 of the 16 bytes. The adapter itself and its optimizer state are a fraction of a percent of the model. QLoRA then stores the frozen weights in about 4 bits each, so the 14 GB of weights shrink to about 4 GB.",
-      ja: "パラメータ1つあたり16バイトという数字は、ZeROの論文（2019年）から来ています。内訳は、16ビットの重みが2バイト、16ビットの勾配が2バイト、そしてAdamが持つ32ビットの状態が12バイトです。この状態は、重みのコピー、モーメンタム、分散の3つです。70億パラメータなら、アクティベーションを数える前に112 GBになります。\n\nLoRAでも、凍結した重みはメモリに置く必要があります。また、勾配はアダプターに届くまで全層を逆向きに流れるので、逆伝播のために保存するアクティベーションの量も変わりません。なくなるのは、凍結したすべての重みの勾配とAdamの状態で、16バイトのうち14バイトにあたります。アダプター自体とそのオプティマイザの状態は、モデルの1%にも満たない大きさです。QLoRAでは、さらに凍結した重みを1つあたり約4ビットで保存するので、14 GBの重みが約4 GBになります。",
+      ja: "パラメータ1つあたり16バイトという数字は、ZeROの論文（2019年）から来ています。内訳は、16ビットの重みが2バイト、16ビットの勾配が2バイト、そしてAdamが持つ32ビットの状態が12バイトです。この状態は、重みのコピー、モメンタム、分散の3つです。70億パラメータなら、アクティベーションを数える前に112 GBになります。\n\nLoRAでも、凍結した重みはメモリに置く必要があります。また、勾配はアダプターに届くまで全層を逆向きに流れるので、逆伝播のために保存するアクティベーションの量も変わりません。なくなるのは、凍結したすべての重みの勾配とAdamの状態で、16バイトのうち14バイトにあたります。アダプター自体とそのオプティマイザの状態は、モデルの1%にも満たない大きさです。QLoRAでは、さらに凍結した重みを1つあたり約4ビットで保存するので、14 GBの重みが約4 GBになります。",
     },
   },
   {

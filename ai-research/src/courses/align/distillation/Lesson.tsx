@@ -163,7 +163,7 @@ export default function DistillationLesson() {
       <p>
         <T
           en="Below are a real teacher and student, both small neural networks trained in your browser on made-up points of five classes, A to E, whose clouds overlap. The teacher learned from 800 labeled points. The student is eight times smaller and learns from only a few points, with T = 2 and λ = 0."
-          ja="下にあるのは、本物の教師と生徒です。どちらも小さなニューラルネットワークで、AからEまで5つのクラスの、作りものの点を使ってブラウザの中で学習します。クラスごとの点の雲は重なっています。教師はラベルのついた800個の点で学習しました。生徒は教師の8分の1の大きさで、ほんの少しの点だけから、T = 2、λ = 0で学びます。"
+          ja="下にあるのは、本物の教師と生徒です。どちらも小さなニューラルネットワークで、AからEまで5つのクラスの、架空の点を使ってブラウザの中で学習します。クラスごとの点の雲は重なっています。教師はラベルのついた800個の点で学習しました。生徒は教師の8分の1の大きさで、ほんの少しの点だけから、T = 2、λ = 0で学びます。"
         />
       </p>
       <Stage

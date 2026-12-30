@@ -15,14 +15,28 @@ const GLSL = /#include </;
 const SENTENCE = /[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}[,.]? +[A-Za-z]{2,}/;
 /** Japanese textbooks give a term's English original in full-width parentheses: 信用割り当て問題（credit assignment problem）. */
 const GLOSS = /（[\x20-\x7e]+）/g;
-/** I18N.md spells these words in kanji in every lesson. */
-const SPELLING: readonly [RegExp, string][] = [
+/** I18N.md fixes these spellings and terms; each pattern is a form it replaced. */
+const PREFERRED: readonly [RegExp, string][] = [
   [/むだ(?!け)/, "無駄"],
   [/しくみ/, "仕組み"],
   [/くり返/, "繰り返"],
   [/くわし/, "詳し"],
   [/まちが/, "間違"],
   [/こわれ/, "壊れ"],
+  [/トークナイザ(?!ー)/, "トークナイザー"],
+  [/モーメンタム/, "モメンタム"],
+  [/コンピューター/, "コンピュータ"],
+  [/層正規化/, "レイヤー正規化"],
+  [/バッチの大きさ/, "バッチサイズ"],
+  [/語彙の大きさ/, "語彙サイズ"],
+  [/自己アテンション/, "セルフアテンション"],
+  [/負例サンプリング/, "ネガティブサンプリング"],
+  [/文脈つき埋め込み/, "文脈化埋め込み"],
+  [/準備運転/, "ウォームアップ"],
+  [/歩幅|ステップの大きさ/, "ステップ幅"],
+  [/作りもの|作り物/, "架空"],
+  [/固定された重み|重みを固定/, "凍結"],
+  [/オールリデュース|オールギャザー|リデューススキャッタ/, "All-Reduce"],
 ];
 const TEXT_ATTRS = new Set(["aria-label", "alt", "title", "placeholder"]);
 
@@ -90,7 +104,7 @@ function lint(file: string): Problem[] {
       report(node, branch(node) === "ja" ? "english-in-ja" : "english-sentence", node.text);
 
     if ((ts.isJsxText(node) || ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node)) && branch(node) === "ja")
-      for (const [re, word] of SPELLING) if (re.test(node.text)) report(node, `spell-${word}`, node.text);
+      for (const [re, word] of PREFERRED) if (re.test(node.text)) report(node, `use-${word}`, node.text);
 
     ts.forEachChild(node, visit);
   };
@@ -105,5 +119,5 @@ const files = [...new Glob("src/**/*.{ts,tsx}").scanSync({ cwd: ROOT, absolute: 
 const problems = files.sort().flatMap(lint);
 for (const p of problems) console.log(`${p.file}:${p.line}  ${p.rule.padEnd(18)} ${p.text}`);
 const byFile = Object.entries(Object.groupBy(problems, (p) => p.file)).map(([f, ps]) => `${ps!.length.toString().padStart(4)}  ${f}`);
-console.log(problems.length ? `\n${problems.length} untranslated strings\n${byFile.join("\n")}` : "i18n: all text is bilingual");
+console.log(problems.length ? `\n${problems.length} i18n problems\n${byFile.join("\n")}` : "i18n: all text is bilingual");
 process.exit(problems.length ? 1 : 0);

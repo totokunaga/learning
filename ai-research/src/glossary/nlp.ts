@@ -174,7 +174,7 @@ export const terms = {
   key: {
     home: "nlp/attention",
     term: { en: "key", ja: "キー" },
-    def: { en: "In attention, the vector that says what a token can be found by. Queries are compared with keys.", ja: "アテンションで、トークンが何として見つけてもらうかを表すベクトルです。クエリと比べられます。" },
+    def: { en: "In attention, the vector a query is compared with. The comparison scores how well this token matches what the query looks for.", ja: "アテンションで、クエリと比べるベクトルです。この比較で、そのトークンがクエリの探しているものにどれだけ合うかが決まります。" },
   },
   value: {
     home: "nlp/attention",

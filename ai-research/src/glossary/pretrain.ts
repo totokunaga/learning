@@ -134,7 +134,7 @@ export const terms = {
   powerLaw: {
     home: "pretrain/scaling-laws",
     term: { en: "power law", ja: "べき乗則" },
-    def: { en: "A relation y = a · x^(−α), in which multiplying x by a fixed factor always multiplies y by the same factor.", ja: "y = a · x^(−α) という関係です。xを一定の倍率で増やすと、yもいつも同じ倍率で変わります。" },
+    def: { en: "A relation y = a · x^(−α), in which multiplying x by a fixed factor always multiplies y by one fixed factor too.", ja: "y = a · x^(−α) という関係です。xを一定の倍率で増やすと、yもいつも決まった倍率で変わります。" },
   },
   logScale: {
     home: "pretrain/scaling-laws",

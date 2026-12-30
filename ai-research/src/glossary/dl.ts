@@ -234,7 +234,7 @@ export const terms = {
   weightInitialization: {
     home: "dl/activations",
     term: { en: "weight initialization", ja: "重みの初期化" },
-    def: { en: "Choosing how large the random starting weights are, so that signals keep their size from layer to layer.", ja: "層を通っても信号の大きさが保持されるように、ランダムな重みの初期値の大きさを決めることです。" },
+    def: { en: "Choosing how large the random starting weights are, so that signals keep their size from layer to layer.", ja: "層を通っても信号の大きさが保たれるように、ランダムな重みの初期値の大きさを決めることです。" },
   },
   batchNorm: {
     home: "dl/activations",

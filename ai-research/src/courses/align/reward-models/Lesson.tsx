@@ -156,7 +156,7 @@ export default function RewardModelsLesson() {
       <p>
         <T
           en="Below is a made-up version with two traits per answer, how helpful and how long. The true quality is highest for helpful answers of normal length. The reward model, like one trained on labels that favored long answers, gives length as much credit as help. A real REINFORCE run pushes the policy against the reward model, with the KL penalty from the previous page."
-          ja="下は、答えに「どれだけ役に立つか」と「どれだけ長いか」の2つの性質だけがある、作りものの例です。本当の質がいちばん高いのは、役に立ち、長さがふつうの答えです。報酬モデルは、長い答えをひいきしたラベルで学習したもののように、長さを役立ち度と同じだけ評価します。本物のREINFORCEで、方策をこの報酬モデルに向けて押していきます。前のページのKLペナルティもつけられます。"
+          ja="下は、答えに「どれだけ役に立つか」と「どれだけ長いか」の2つの性質だけがある、架空の例です。本当の質がいちばん高いのは、役に立ち、長さがふつうの答えです。報酬モデルは、長い答えをひいきしたラベルで学習したもののように、長さを役立ち度と同じだけ評価します。本物のREINFORCEで、方策をこの報酬モデルに向けて押していきます。前のページのKLペナルティもつけられます。"
         />
       </p>
       <Stage
