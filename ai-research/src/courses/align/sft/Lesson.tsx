@@ -208,7 +208,8 @@ export default function SftLesson() {
           en={
             <>
               Fine-tuning moves the same weights that hold the old knowledge. Train long enough on a narrow set of chats and the model gets worse at everything
-              else. This is <Term id="catastrophicForgetting">catastrophic forgetting</Term>, a name McCloskey and Cohen gave it in 1989. With only a few
+              else. This is <Term id="catastrophicForgetting">catastrophic forgetting</Term>. McCloskey and Cohen reported it in 1989 and named it catastrophic
+              interference. With only a few
               examples there is also <Term id="overfitting">overfitting</Term>. The model learns those exact chats and answers every new question in their
               shape, as the toy answered the animal question with a color.
             </>
@@ -217,7 +218,7 @@ export default function SftLesson() {
             <>
               ファインチューニングで動かすのは、古い知識を蓄えているのと同じ重みです。そのため、限られた種類の会話で長く学習すると、それ以外のことがすべて下手になっていきます。これを
               <Term id="catastrophicForgetting">破滅的忘却</Term>
-              と呼び、1989年にMcCloskeyとCohenが名づけました。さらに、例が少ないと
+              と呼びます。1989年にMcCloskeyとCohenがこの現象を報告し、破滅的干渉（catastrophic interference）と名づけました。さらに、例が少ないと
               <Term id="overfitting">過学習</Term>
               も起きます。モデルはその会話をそのまま覚え、新しい質問にもすべて同じ形で答えてしまうのです。上の小さなモデルが動物についての質問に色で答えたのも、このためです。
             </>

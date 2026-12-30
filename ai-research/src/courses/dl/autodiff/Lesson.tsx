@@ -20,8 +20,8 @@ export default function AutodiffLesson() {
         <T
           en={
             <>
-              On the last page you worked out every <Term id="gradient">gradient</Term> by hand. A real model runs
-              billions of steps, and researchers change its design every day. Nobody could write those gradients by hand
+              On the last page you worked out every <Term id="gradient">gradient</Term> by hand. The calculation of a
+              real model has billions of small steps, and researchers change its design every day. Nobody could write those gradients by hand
               each time. So a computer has to find the slopes of any program by itself. There are three ways to try.
             </>
           }

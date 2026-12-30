@@ -38,8 +38,8 @@ export const interview: Interview = [
       ja: "SFTのあと、モデルは会話がうまくなりましたが、以前は得意だったベンチマークの点数が下がりました。どのような対策を試しますか？",
     },
     short: {
-      en: "Treat it as forgetting: train fewer steps with a lower learning rate, mix more varied tasks and some pre-training text into the data, or train a LoRA adapter instead of all the weights.",
-      ja: "忘却が起きていると考えます。ステップ数を減らして学習率を下げる、多様なタスクや事前学習の文章をデータに混ぜる、すべての重みではなくLoRAのアダプターだけを学習する、などを試します。",
+      en: "Treat it as forgetting: train fewer steps with a lower learning rate, mix more varied tasks and some pre-training text into the data, or train a LoRA adapter, the small add-on of the next page, instead of all the weights.",
+      ja: "忘却が起きていると考えます。ステップ数を減らして学習率を下げる、多様なタスクや事前学習の文章をデータに混ぜる、すべての重みではなく、次のページで学ぶ小さな追加部品であるLoRAのアダプターだけを学習する、などを試します。",
     },
     answer: {
       en: "First check that it is real. Run the benchmark with the same chat template and decoding settings as before, because a template mismatch alone can lower a score.\n\nIf the drop is real, measure the benchmark during training, not only at the end, to see when it starts. Then try the fixes one at a time: fewer epochs and a lower learning rate, a more varied mix of tasks, replaying a little pre-training data, as InstructGPT did, and parameter-efficient tuning. Biderman and others found in 2024 that LoRA forgets less than full fine-tuning, but also learns less of the new task.",
