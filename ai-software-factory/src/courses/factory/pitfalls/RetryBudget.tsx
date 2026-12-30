@@ -28,13 +28,13 @@ function story(b: Budget): Bi {
   const next = points(gainOf(b, b.cap + 1));
   const now: Bi = {
     en: `Attempt ${b.cap} finishes ${last} more orders in every 100. One more attempt would add ${next}.`,
-    ja: `${b.cap}回目の試行で、100件のうち${last}件が新しく完成します。もう1回増やしても、増えるのは${next}件です。`,
+    ja: `${b.cap}回目の試行で、100件のうち${last}件が新しく完成します。もう1回やり直せるようにしても、増えるのは${next}件です。`,
   };
   if (b.stuck === 0) return now;
   const n = Math.round(b.stuck * 100);
   return {
     en: `${now.en} But ${n} of the 100 can never pass, and each of those uses all ${b.cap} attempts, which costs $${b.cost * b.cap}.`,
-    ja: `${now.ja}でも、100件のうち${n}件は何度やっても合格しません。その1件ごとに${b.cap}回分、${b.cost * b.cap}ドルがかかります。`,
+    ja: `${now.ja}しかし、100件のうち${n}件は何度やっても合格しません。そのため、その1件ごとに上限の${b.cap}回まで試し、${b.cost * b.cap}ドルを使ってしまいます。`,
   };
 }
 
@@ -71,7 +71,7 @@ export function RetryBudget() {
         <span className="pit-box" aria-hidden>
           {b.stuck > 0 ? "✓" : ""}
         </span>
-        <T en="1 order in 5 has a wrong spec, so no attempt can pass" ja="5件に1件は仕様がまちがっていて、何度やっても合格しない" />
+        <T en="1 order in 5 has a wrong spec, so no attempt can pass" ja="5件に1件は仕様が間違っていて、何度やっても合格しない" />
       </button>
 
       <div className="pit-chart-title">

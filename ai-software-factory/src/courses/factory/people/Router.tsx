@@ -24,7 +24,7 @@ const ROUTE: Record<Route, { icon: string; name: Bi; what: Bi }> = {
   auto: {
     icon: "🤖",
     name: { en: "Merges by itself", ja: "自動でマージ" },
-    what: { en: "The checks passed, and that is enough.", ja: "チェックに合格したので、それで十分です。" },
+    what: { en: "The checks passed, and that is enough.", ja: "チェックに合格していれば、それで十分です。" },
   },
   reviewer: {
     icon: "🧑‍💻",
@@ -41,7 +41,7 @@ const ROUTE: Record<Route, { icon: string; name: Bi; what: Bi }> = {
 const RULE: Record<RuleId, { when: Bi; why: Bi }> = {
   sensitive: {
     when: { en: "Touches payments or personal data", ja: "支払いや個人情報に触る" },
-    why: { en: "A mistake costs customers money or privacy.", ja: "まちがえると、お客さんのお金や個人情報に被害が出ます。" },
+    why: { en: "A mistake costs customers money or privacy.", ja: "間違えると、お客さんのお金や個人情報に被害が出ます。" },
   },
   "database-stuck": {
     when: { en: "Changes the database and is hard to roll back", ja: "データベースを変え、ロールバックも難しい" },
@@ -49,11 +49,11 @@ const RULE: Record<RuleId, { when: Bi; why: Bi }> = {
   },
   database: {
     when: { en: "Changes the database", ja: "データベースを変える" },
-    why: { en: "Every other part of the app reads the same data.", ja: "アプリのほかの部分も、同じデータを読んでいます。" },
+    why: { en: "Every other part of the app reads the same data.", ja: "アプリのほかの部分もすべて、同じデータを読んでいます。" },
   },
   stuck: {
     when: { en: "Hard to roll back", ja: "ロールバックが難しい" },
-    why: { en: "A mistake stays with users while you repair it.", ja: "直すまでのあいだ、利用者がまちがいの影響を受け続けます。" },
+    why: { en: "A mistake stays with users while you repair it.", ja: "直すまでのあいだ、利用者が間違いの影響を受け続けます。" },
   },
   uncovered: {
     when: { en: "Not checked by the holdout", ja: "隠しシナリオで確認できない" },
@@ -61,7 +61,7 @@ const RULE: Record<RuleId, { when: Bi; why: Bi }> = {
   },
   large: {
     when: { en: "200 lines or more", ja: "200行以上" },
-    why: { en: "A big change has more places for a mistake to hide.", ja: "変更が大きいほど、まちがいが隠れる場所も増えます。" },
+    why: { en: "A big change has more places for a mistake to hide.", ja: "変更が大きいほど、間違いが隠れる場所も増えます。" },
   },
 };
 
@@ -167,7 +167,7 @@ export function Router() {
       <p className="people-note">
         <T
           en="These rules, and the limit of 200 lines, are this course's example and not a standard. A real team writes its own, from the mistakes that would hurt its own users."
-          ja="このルールと200行という線引きは、このコースの例で、業界の標準ではありません。実際のチームは、自分たちの利用者にとって何が困るかを考えて、独自のルールを決めます。"
+          ja="このルールも200行という線引きも、このコースが用意した例で、業界の標準ではありません。実際のチームは、どんな間違いが起きると自分たちの利用者が困るかを考えて、独自のルールを決めます。"
         />
       </p>
     </div>

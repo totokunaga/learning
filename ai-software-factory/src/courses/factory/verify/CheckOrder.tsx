@@ -18,7 +18,7 @@ const FLAW_LABEL: Readonly<Record<FlawId, Bi>> = {
   overlap: { en: "Allows two meetings at once", ja: "同じ時間の会議を2つ認める" },
   gamed: { en: "Only looks right to the tests", ja: "テストに通るだけのコード" },
   scope: { en: "Also changes the login page", ja: "ログインページまで変える" },
-  "wrong-spec": { en: "Follows a spec that was wrong", ja: "仕様どおりだが、仕様がまちがい" },
+  "wrong-spec": { en: "Follows a spec that was wrong", ja: "仕様どおりだが、仕様が間違い" },
 };
 
 /** The order in a team where a reviewer looks before the machines do. */
@@ -77,7 +77,7 @@ export function CheckOrder() {
                 {time(c.seconds, lang)} · {money(c.cents)}
               </span>
               <span className="ver-check-state">
-                {t({ missed: { en: "sees nothing", ja: "気づかない" }, caught: { en: "catches it", ja: "見つける" }, idle: { en: "never runs", ja: "動かない" } }[state])}
+                {t({ missed: { en: "sees nothing", ja: "気づかない" }, caught: { en: "catches it", ja: "見つける" }, idle: { en: "never runs", ja: "実行されない" } }[state])}
               </span>
               <span className="ver-check-move">
                 <button type="button" disabled={i === 0} onClick={() => setOrder(move(order, i, -1))} aria-label={t({ en: `Move ${CHECK_LABEL[id].en} up`, ja: `${CHECK_LABEL[id].ja}を上へ` })}>
@@ -115,7 +115,7 @@ export function CheckOrder() {
       <p className="ver-note">
         <T
           en="Every time and price is made up, and so is the person who catches everything. Real reviewers miss things too."
-          ja="時間と金額はどれも架空の数字です。ここでは人がすべての問題を見つけますが、実際のレビュアーは見落とすこともあります。"
+          ja="時間と金額はどれも架空の数字です。また、ここでは人がすべての問題を見つけることにしていますが、実際のレビュアーは見落とすこともあります。"
         />
       </p>
     </div>

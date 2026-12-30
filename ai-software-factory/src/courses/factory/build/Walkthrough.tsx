@@ -28,7 +28,7 @@ const REASON: Readonly<Record<HandoffReason, Bi>> = {
   "out-of-tokens": { en: "The token limit is used up, so the factory stops and calls a person.", ja: "トークンの上限に達したので、ファクトリーは止まり、人を呼びます。" },
   "high-risk": {
     en: "Every gate passed. The spec says that the risk is high, so a person makes the last decision.",
-    ja: "すべてのゲートに合格しました。ただ、仕様に高リスクと書いてあるので、最後は人が決めます。",
+    ja: "すべてのゲートに合格しました。ただし、仕様に高リスクと書いてあるので、最後は人が決めます。",
   },
 };
 
@@ -51,8 +51,8 @@ function story(e: FactoryEvent): Bi {
   switch (e.kind) {
     case "built":
       return e.attempt === 1
-        ? { en: "The agent read the spec and handed in its first version. Nobody has checked it yet.", ja: "エージェントが仕様を読み、最初のバージョンを出しました。まだだれも確かめていません。" }
-        : { en: "The agent read the feedback and handed in a new version.", ja: "エージェントがフィードバックを読み、新しいバージョンを出しました。" };
+        ? { en: "The agent read the spec and handed in its first version. Nobody has checked it yet.", ja: "エージェントが仕様を読み、最初のバージョンを提出しました。このコードは、まだだれも確かめていません。" }
+        : { en: "The agent read the feedback and handed in a new version.", ja: "エージェントがフィードバックを読み、新しいバージョンを提出しました。" };
     case "gate":
       if (e.failures.length === 0) return { en: "Every case came out right, so the code moves on to the next station.", ja: "すべてのケースで正解だったので、コードは次の工程へ進みます。" };
       return e.gate === "holdout"
@@ -62,7 +62,7 @@ function story(e: FactoryEvent): Bi {
           }
         : {
             en: "The agent may read these tests, so the factory tells it exactly which ones failed. The holdout does not run.",
-            ja: "見えるテストなので、どれに落ちたかをそのままエージェントに伝えます。隠しシナリオは動かしません。",
+            ja: "エージェントも読めるテストなので、どれに落ちたかをそのまま伝えます。なお、このとき隠しシナリオは動かしません。",
           };
     case "handoff":
       return REASON[e.reason];
@@ -202,7 +202,7 @@ export function Walkthrough() {
       <p className="bld-note">
         <T
           en="The agent here is a script that hands in prepared versions, and its token counts are made up. The loop, the gates, and the feedback are real. This page calls the same runFactory as the command line."
-          ja="ここのエージェントは、用意しておいたバージョンを順に出すだけの台本で、トークン数も架空の数字です。ループ、ゲート、フィードバックは本物で、このページはコマンドラインと同じrunFactoryを呼び出しています。"
+          ja="ここのエージェントは、用意しておいたバージョンを順に出すだけの台本で、トークン数も架空の数字です。一方、ループ、ゲート、フィードバックは本物で、このページはコマンドラインと同じrunFactoryを呼び出しています。"
         />
       </p>
     </div>

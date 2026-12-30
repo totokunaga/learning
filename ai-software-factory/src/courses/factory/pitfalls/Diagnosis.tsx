@@ -79,7 +79,7 @@ export function Diagnosis() {
                 <strong>{t({ en: "Not this one.", ja: "これではありません。" })}</strong>{" "}
                 {t({
                   en: `"${FAILURE[pick].name.en}" has a different sign. ${FAILURE[pick].sign.en} Read the report again and look for what went wrong first.`,
-                  ja: `「${FAILURE[pick].name.ja}」なら、兆候がちがいます。${FAILURE[pick].sign.ja}報告をもう一度読み、最初に何がまずかったのかを探してみましょう。`,
+                  ja: `「${FAILURE[pick].name.ja}」なら、別の兆候が出るはずです。${FAILURE[pick].sign.ja}報告をもう一度読み、最初に何がまずかったのかを探してみましょう。`,
                 })}
               </p>
             )}

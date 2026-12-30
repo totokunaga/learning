@@ -32,7 +32,7 @@ function Question({ q, n, draftKey }: { q: InterviewQuestion; n: number; draftKe
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         placeholder={t({ en: "Write your answer here", ja: "ここに答えを書いてみましょう" })}
-        aria-label={t({ en: `Your answer to question ${n}`, ja: `問題${n}へのあなたの答え` })}
+        aria-label={t({ en: `Your answer to question ${n}`, ja: `問題${n}の自分の答え` })}
       />
       <button className="btn interview-toggle" aria-expanded={open} aria-controls={answerId} onClick={() => setOpen(!open)}>
         {open ? <T en="Hide model answer" ja="模範解答を隠す" /> : <T en="Show model answer" ja="模範解答を見る" />}
@@ -48,7 +48,7 @@ function Question({ q, n, draftKey }: { q: InterviewQuestion; n: number; draftKe
             transition={{ duration: 0.25 }}
           >
             <p className="interview-answer-label">
-              <T en="A strong answer covers" ja="よい答えで押さえたい点" />
+              <T en="A strong answer covers" ja="よい答えに含めたいポイント" />
             </p>
             {q.diagram && <DiagramView diagram={q.diagram} />}
             <ul>
@@ -74,7 +74,7 @@ export function InterviewCard({ interview, hash }: { interview: Interview; hash:
       <p className="interview-intro">
         <T
           en="These questions are like the ones asked when a team hires someone to work with coding agents. Answer each one in your own words, as you would to an interviewer, and then open the model answer to compare."
-          ja="コーディングエージェントを使うチームの採用面接で出るような問題です。面接官に説明するつもりで、自分の言葉で答えてみましょう。そして模範解答を開き、自分の答えと比べてみましょう。"
+          ja="コーディングエージェントを使うチームの採用面接で聞かれそうな問題です。まず、面接官に説明するつもりで、自分の言葉で答えてみましょう。そのあとで模範解答を開き、自分の答えと比べてみてください。"
         />
       </p>
       <ol className="interview-list">

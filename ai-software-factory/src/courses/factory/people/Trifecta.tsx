@@ -18,8 +18,8 @@ const POWER: Record<Power, PowerInfo> = {
   untrusted: {
     name: { en: "Untrusted content", ja: "信頼できない内容" },
     done: { en: "The agent reads the message, with the instruction hidden in it.", ja: "エージェントが、指示の紛れこんだメッセージを読みます。" },
-    blocked: { en: "A person reads messages and writes the work order. The agent never sees a stranger's text.", ja: "メッセージは人が読み、作業指示書を書きます。エージェントが他人の文章を読むことはありません。" },
-    cost: { en: "A person has to read every message first, and the agent cannot read web pages.", ja: "人が先にすべてのメッセージを読む必要があります。エージェントはWebページも読めません。" },
+    blocked: { en: "A person reads messages and writes the work order. The agent never sees a stranger's text.", ja: "メッセージは人が読み、作業指示書にまとめます。そのため、エージェントが他人の文章を読むことはありません。" },
+    cost: { en: "A person has to read every message first, and the agent cannot read web pages.", ja: "すべてのメッセージを人が先に読まなければならず、エージェントはWebページも読めなくなります。" },
     circle: { x: 140, y: 84, labelX: 140, labelY: 54, label: { en: ["Untrusted", "content"], ja: ["信頼できない", "内容"] } },
   },
   private: {
@@ -33,7 +33,7 @@ const POWER: Record<Power, PowerInfo> = {
     name: { en: "A way to send out", ja: "外に送る手段" },
     done: { en: "It sends the list to the stranger's website.", ja: "一覧を、他人のWebサイトに送ります。" },
     blocked: { en: "The network lets the agent reach the code server and nothing else, so the list stays inside.", ja: "エージェントがつながるのはコードのサーバーだけなので、一覧は外に出ません。" },
-    cost: { en: "The agent cannot look things up on the web, and somebody else has to install new packages.", ja: "エージェントはWebで調べものができません。新しいパッケージも、だれかが代わりに入れる必要があります。" },
+    cost: { en: "The agent cannot look things up on the web, and somebody else has to install new packages.", ja: "エージェントはWebで調べものができなくなり、新しいパッケージも、だれかが代わりに入れることになります。" },
     circle: { x: 186, y: 160, labelX: 216, labelY: 178, label: { en: ["A way to", "send out"], ja: ["外に送る", "手段"] } },
   },
 };

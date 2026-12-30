@@ -28,7 +28,7 @@ function Loop({ a }: { a: Account }) {
       </ol>
       <p className="what-loop-back">
         {a.backTo === null ? (
-          <T en="He describes no loop." ja="くり返しについては書いていません。" />
+          <T en="He describes no loop." ja="繰り返しについては書いていません。" />
         ) : (
           <T en={`↺ Then back to step ${a.backTo + 1}.`} ja={`↺ そのあと、手順${a.backTo + 1}に戻ります。`} />
         )}
@@ -124,7 +124,7 @@ export function Accounts() {
         ) : (
           <T
             en="The first column is the same in every row. The second is where they disagree."
-            ja="「書く」の列はどの行も同じです。意見が分かれるのは「読む」の列です。"
+            ja="「書く」の列はどの行も同じですが、「読む」の列では意見が分かれています。"
           />
         )}
       </p>

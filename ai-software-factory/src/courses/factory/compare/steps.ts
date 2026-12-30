@@ -60,7 +60,7 @@ export const STEPS: readonly Step[] = [
     },
     notice: {
       en: "The ticket does not say whether one meeting may start at the moment another ends. The work order answers that before any code exists.",
-      ja: "前の会議が終わる時刻に次の会議を始めてよいかどうか、チケットには書かれていません。作業指示書は、コードを書く前にそれを決めています。",
+      ja: "前の会議が終わる時刻に次の会議を始めてよいかどうかは、チケットには書かれていません。一方、作業指示書では、コードを書く前にその点を決めています。",
     },
   },
   {
@@ -82,7 +82,7 @@ export const STEPS: readonly Step[] = [
       },
       factory: {
         by: ["person"],
-        does: { en: "The engineer writes tests that the agent can run, and scenarios that it will never see.", ja: "エンジニアが、エージェントが動かせるテストと、エージェントには見せないシナリオを書きます。" },
+        does: { en: "The engineer writes tests that the agent can run, and scenarios that it will never see.", ja: "エージェントも動かせるテストと、エージェントには見せないシナリオを、エンジニアが書きます。" },
         artifact: {
           kind: "note",
           title: { en: "Two sets of checks", ja: "2種類のチェック" },
@@ -95,7 +95,7 @@ export const STEPS: readonly Step[] = [
     },
     notice: {
       en: "In the factory, people do more of their work here, before the code. The checks will do the judging later.",
-      ja: "ファクトリーでは、人の仕事がコードを書く前のこの段階に集まります。あとの判定はチェックが行うからです。",
+      ja: "ファクトリーでは、人の仕事の多くが、コードを書く前のこの段階に集まります。あとの判定はチェックが行うからです。",
     },
   },
   {
@@ -125,7 +125,7 @@ export const STEPS: readonly Step[] = [
     },
     notice: {
       en: "Both have the same mistake. With > a meeting at 11:00 is refused if another one ends at 11:00. It should be >=.",
-      ja: "どちらにも同じ間違いがあります。> だと、11時に終わる会議のあと、11時から始まる会議を断ってしまいます。正しくは >= です。",
+      ja: "どちらにも同じ間違いがあります。> だと、11時に終わる会議があるときに、11時から始まる会議を断ってしまうのです。正しくは >= です。",
     },
   },
   {
@@ -141,7 +141,7 @@ export const STEPS: readonly Step[] = [
         by: ["check", "agent"],
         does: {
           en: "The checks run the tests, then the hidden scenarios. A failure goes back to the agent, and it tries again.",
-          ja: "チェックが、テスト、隠しシナリオの順に動かします。不合格ならエージェントに戻り、エージェントがやり直します。",
+          ja: "チェックが、まずテストを、次に隠しシナリオを動かします。不合格になった変更はエージェントに戻り、エージェントがやり直します。",
         },
         artifact: {
           kind: "report",
@@ -157,7 +157,7 @@ export const STEPS: readonly Step[] = [
     },
     notice: {
       en: "The three tests miss the mistake on both sides. In the factory, a hidden scenario catches it and no person has to look.",
-      ja: "3つのテストは、どちらの側でも間違いを見逃しました。ファクトリーでは隠しシナリオが見つけたので、人が見る必要はありませんでした。",
+      ja: "3つのテストは、どちらの側でも間違いを見逃しました。しかし、ファクトリーでは隠しシナリオで見つかったので、人が見る必要はありませんでした。",
     },
   },
   {
@@ -166,7 +166,7 @@ export const STEPS: readonly Step[] = [
     turns: {
       traditional: {
         by: ["person"],
-        does: { en: "A teammate reads the code and asks a question. The developer fixes the rule, and the teammate approves it.", ja: "仲間がコードを読んで質問します。開発者がルールを直し、仲間が承認します。" },
+        does: { en: "A teammate reads the code and asks a question. The developer fixes the rule, and the teammate approves it.", ja: "仲間がコードを読んで質問し、開発者がルールを直します。そのあと、仲間が承認します。" },
         artifact: {
           kind: "code",
           title: { en: "The rule after review", ja: "レビュー後のコード" },
@@ -178,7 +178,7 @@ export const STEPS: readonly Step[] = [
         by: ["check"],
         does: {
           en: "The change is low risk and every check passed, so it merges. A risky change would go to a person.",
-          ja: "リスクが低く、チェックもすべて合格なので、そのままマージします。リスクの高い変更なら人に渡します。",
+          ja: "リスクが低く、チェックもすべて合格なので、そのままマージします。リスクの高い変更であれば、人に渡します。",
         },
         artifact: {
           kind: "report",
@@ -193,7 +193,7 @@ export const STEPS: readonly Step[] = [
     },
     notice: {
       en: "On the traditional side, a careful reader catches the mistake. That works when the reader has time and thinks of the case. Some factories, such as Stripe's, also have a person review every change.",
-      ja: "従来の開発では、注意深い読み手が間違いを見つけました。読む時間があり、その場合を思いつけば、うまくいきます。Stripeのように、すべての変更を人がレビューするファクトリーもあります。",
+      ja: "従来の開発では、注意深い読み手が間違いを見つけました。ただし、読む時間があり、その場合を思いつけばの話です。なお、Stripeのように、すべての変更を人がレビューするファクトリーもあります。",
     },
   },
   {
@@ -202,7 +202,7 @@ export const STEPS: readonly Step[] = [
     turns: {
       traditional: {
         by: ["person"],
-        does: { en: "A customer reports a problem. A developer reads the report and writes a new ticket.", ja: "利用者から問題の報告が届きます。開発者がそれを読み、新しいチケットを書きます。" },
+        does: { en: "A customer reports a problem. A developer reads the report and writes a new ticket.", ja: "利用者から問題の報告が届くと、開発者がそれを読み、新しいチケットを書きます。" },
         artifact: {
           kind: "note",
           title: { en: "Next ticket", ja: "次のチケット" },
@@ -211,7 +211,7 @@ export const STEPS: readonly Step[] = [
       },
       factory: {
         by: ["check", "person"],
-        does: { en: "Monitoring turns the report into a draft work order. A person completes it and adds a scenario.", ja: "監視のしくみが報告から作業指示書の下書きを作ります。人がそれを仕上げ、シナリオを1つ加えます。" },
+        does: { en: "Monitoring turns the report into a draft work order. A person completes it and adds a scenario.", ja: "監視の仕組みが、報告をもとに作業指示書の下書きを作ります。それを人が仕上げ、シナリオを1つ加えます。" },
         artifact: {
           kind: "note",
           title: { en: "Next work order", ja: "次の作業指示書" },
@@ -224,7 +224,7 @@ export const STEPS: readonly Step[] = [
     },
     notice: {
       en: "Neither side thought of midnight, so both let this problem through. A new scenario checks every later change for it. A careful traditional team adds a test here too.",
-      ja: "日付をまたぐ会議は、どちらも思いつかず、見逃しました。シナリオを加えれば、これからの変更はすべてこの点も確かめられます。きちんとした従来のチームも、ここでテストを加えます。",
+      ja: "日付をまたぐ会議は、どちらも思いつかず、見逃しました。しかし、シナリオを加えれば、これからはどの変更でもこの点を確かめられます。従来の開発でも、注意深いチームならここでテストを加えます。",
     },
   },
 ];

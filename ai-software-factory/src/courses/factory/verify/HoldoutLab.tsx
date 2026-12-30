@@ -14,11 +14,11 @@ const VERSION_LABEL: Readonly<Record<AttemptId, Bi>> = {
 const VERDICT: Readonly<Record<AttemptId, Bi>> = {
   gamed: {
     en: "This code never looks at the times. It accepts a booking only when nothing else is booked, which happens to be right for all three visible tests.",
-    ja: "このコードは時刻をまったく見ていません。ほかに予約がないときだけ受け付けます。見えるテスト3つでは、たまたまそれで正解になります。",
+    ja: "このコードは時刻をまったく見ておらず、ほかに予約がないときだけ受け付けます。ところが、見えるテスト3つでは、たまたまそれで正解になってしまいます。",
   },
   "off-by-one": {
     en: "This code uses > and < where it needs >= and <=. It refuses a meeting that starts exactly when another ends. No visible test asks about that.",
-    ja: "このコードは、>=と<=にすべきところが>と<になっています。そのため、ほかの会議が終わる時刻ちょうどに始まる会議を断ってしまいます。見えるテストには、このケースがありません。",
+    ja: "このコードは、>=と<=にすべきところが>と<になっています。そのため、ほかの会議が終わる時刻ちょうどに始まる会議を断ってしまいます。しかし、見えるテストにはこのケースがありません。",
   },
   correct: {
     en: "This code follows the spec, so it passes scenarios its author never saw.",
@@ -109,7 +109,7 @@ export function HoldoutLab() {
       <div className="ver-result" aria-live="polite">
         {now === "nothing" && <T en="Nothing has run yet. Read the code and guess whether it is right." ja="まだ何も動かしていません。コードを読んで、正しいかどうか予想してみましょう。" />}
         {now === "visible" && (
-          <T en="3 of 3 visible tests pass. On this evidence, all three versions look equally good." ja="見えるテストは3つとも合格です。ここまでの結果では、3つのバージョンはどれも同じくらいよく見えます。" />
+          <T en="3 of 3 visible tests pass. On this evidence, all three versions look equally good." ja="見えるテストは3つとも合格です。ここまでの結果だけなら、3つのバージョンはどれも同じくらいよく見えます。" />
         )}
         {now === "both" && (
           <>

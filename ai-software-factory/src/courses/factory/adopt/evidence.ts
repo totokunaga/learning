@@ -32,11 +32,11 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: "observational",
     finding: {
       en: "The paper follows 720,542 workers at 655 firms. After a firm adopted agents, more code was written, but less of the gain reached the end. Reviews took much longer. \"Code review becomes the bottleneck.\"",
-      ja: "655社で働く720,542人を追った論文です。エージェントの導入後、書かれるコードは増えましたが、最後まで届いた分はそれほど増えていません。レビューにかかる時間は大きく延びました。論文は「コードレビューがボトルネックになる」と書いています。",
+      ja: "655社で働く720,542人を追った論文です。エージェントの導入後、書かれるコードは増えましたが、最後まで届いた分の伸びは、それより小さくなりました。また、レビューにかかる時間は大きく延びています。論文は「コードレビューがボトルネックになる」と書いています。",
     },
     cannot: {
       en: "Firms chose when to adopt, so other changes at the same time may explain part of it. It has no sign of peer review yet, and the rise in issues resolved is borderline.",
-      ja: "導入の時期は会社が自分で決めたので、同じころに起きた別の変化が影響しているかもしれません。査読を受けた形跡はまだなく、「解決した課題」の増加は、偶然でないと言えるかどうかの境目です。",
+      ja: "導入の時期は会社が自分で決めたので、結果の一部は、同じころに起きた別の変化によるものかもしれません。また、査読を受けた形跡はまだなく、「解決した課題」の増加も、偶然ではないと言えるかどうかの境目です。",
     },
     chart: {
       scale: "change",
@@ -56,11 +56,11 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: "trial",
     finding: {
       en: "In the first trial, tasks took 19% longer with AI. In the later one, they took 18% less time for developers who came back and 4% less for new ones.",
-      ja: "最初の実験では、AIを使うと作業時間が19%長くなりました。あとの実験では、前回も参加した開発者で18%、新しい開発者で4%短くなりました。",
+      ja: "最初の実験では、AIを使うと作業時間が19%長くなりました。ところが、あとの実験では、前回も参加した開発者で18%、新しい開発者で4%短くなりました。",
     },
     cannot: {
       en: "Both later results could also mean no change, because their ranges include zero. METR calls the signal unreliable, since many developers refused to work without AI. It tested single tasks and not a factory.",
-      ja: "あとの2つの結果は、範囲にゼロを含むので、「変化なし」かもしれません。AIなしでは働きたくないという開発者が多かったため、METR自身も信頼できる結果ではないとしています。調べたのは個々の作業で、ファクトリーではありません。",
+      ja: "あとの2つの結果は、範囲にゼロを含むので、「変化なし」だったのかもしれません。AIなしでの作業を断る開発者が多かったため、METR自身も信頼できる結果ではないとしています。また、調べたのは個々の作業で、ファクトリーではありません。",
     },
     chart: {
       scale: "change",
@@ -79,11 +79,11 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: "benchmark",
     finding: {
       en: "Maintainers looked at 296 AI pull requests that had passed the tests of a public benchmark. They would not merge about half of them.",
-      ja: "公開されているベンチマークのテストに合格した、AIのプルリクエスト296件を、開発の責任者たちが見直しました。約半分は「マージしない」という判断でした。",
+      ja: "公開されているベンチマークのテストに合格したAIのプルリクエスト296件を、開発の責任者たちが見直しました。その結果、約半分は「マージしない」と判断されました。",
     },
     cannot: {
       en: "The models date from mid-2024 to late 2025. Each had one attempt and got no feedback, so a line with retries and more checks may do better.",
-      ja: "使われたのは2024年半ばから2025年末のモデルです。試行は1回だけで、フィードバックもありません。やり直しやほかのチェックがあるラインなら、もっと良くなるかもしれません。",
+      ja: "使われたのは、2024年半ばから2025年末のモデルです。試行は1回だけで、フィードバックもありませんでした。そのため、やり直しやほかのチェックがあるラインなら、もっと良くなるかもしれません。",
     },
     chart: {
       scale: "share",
@@ -101,11 +101,11 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: "survey",
     finding: {
       en: "Of nearly 5,000 people, 90% use AI at work. Where AI use is higher, teams deliver more, and what they deliver is less stable.",
-      ja: "5,000人近くが答え、90%が仕事でAIを使っていました。AIをよく使うところほど、届ける量は増えますが、届けたものは不安定になりがちです。",
+      ja: "回答した5,000人近くのうち、90%が仕事でAIを使っていました。AIをよく使うところほど、届ける量は多いものの、届けたものは不安定な傾向があります。",
     },
     cannot: {
       en: "It reports what people say about their work. It cannot show that AI caused the difference, and it asks about AI in general, not factories.",
-      ja: "わかるのは、本人が仕事についてどう答えたかです。AIが原因だとは言えません。また、聞いているのはAI全般のことで、ファクトリーのことではありません。",
+      ja: "わかるのは、本人が仕事についてどう答えたかだけで、AIが差の原因だとは言えません。また、聞いているのはAI全般のことで、ファクトリーのことではありません。",
     },
     chart: null,
     points: {
@@ -123,7 +123,7 @@ export const EVIDENCE: readonly Evidence[] = [
     },
     cannot: {
       en: "It is a correlation, so heavy users may differ in other ways. Faros AI sells engineering analytics, so it gains when readers worry about this.",
-      ja: "相関なので、AIをよく使う会社は、ほかの点でもちがうのかもしれません。またFaros AIは開発の分析ツールを売る会社で、読んだ人が心配になるほど得をします。",
+      ja: "これは相関なので、AIをよく使うところは、ほかの点でも違うのかもしれません。また、Faros AIは開発の分析ツールを売る会社で、読んだ人がこの問題を心配するほど得をします。",
     },
     chart: {
       scale: "change",
@@ -141,11 +141,11 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: "account",
     finding: {
       en: "An agent opened 878 pull requests in ten months. A smaller share was merged than for Microsoft engineers. But once merged, they were undone about as rarely as all other pull requests, 0.6% against 0.8%.",
-      ja: "エージェントが10か月で878件のプルリクエストを出しました。マージされた割合は、Microsoftのエンジニアより低くなりました。でも、マージ後に取り消されたのは0.6%で、ほかのプルリクエスト全体の0.8%と同じくらいまれです。",
+      ja: "エージェントが10か月で878件のプルリクエストを出しました。そのうちマージされた割合は、Microsoftのエンジニアの場合より低くなりました。しかし、マージ後に取り消されたのは0.6%で、ほかのプルリクエスト全体の0.8%と同じくらいまれです。",
     },
     cannot: {
       en: "The agent got different tasks from the people, so the two rates are not a fair race. It is one project, and its maintainers decided what to merge, so it says nothing about merging unread code.",
-      ja: "エージェントと人では、任された作業がちがうので、公平な競争ではありません。1つのプロジェクトの話で、何をマージするかは開発の責任者が決めています。だから、読まずにマージしてよいかどうかはわかりません。",
+      ja: "エージェントと人では任された作業が違うので、2つの割合を公平に比べることはできません。また、これは1つのプロジェクトの話で、何をマージするかは開発の責任者が決めています。そのため、読まずにマージしてよいかどうかについては、何もわかりません。",
     },
     chart: {
       scale: "share",
@@ -165,11 +165,11 @@ export const EVIDENCE: readonly Evidence[] = [
     kind: "account",
     finding: {
       en: "The company stopped reading its code in July 2025. After about the third incident, in November, it chose to rewrite, and a cofounder spent two weeks doing it by hand.",
-      ja: "2025年7月に、自社のコードを読むのをやめました。11月、3回目くらいの障害のあとで書き直しを決め、共同創業者が2週間かけて手で書き直しました。",
+      ja: "この会社は、2025年7月に自社のコードを読むのをやめました。しかし11月、3回目くらいの障害のあとで書き直しを決め、共同創業者が2週間かけて手で書き直しました。",
     },
     cannot: {
       en: "It is one company with the models of 2025, and nothing to compare with. The author sells tools for people and agents working together.",
-      ja: "2025年のモデルを使った1社の話で、比べる相手がありません。書いた人の会社は、人とエージェントが一緒に働くための道具を売っています。",
+      ja: "2025年のモデルを使った1社の話で、比べる相手がありません。また、書いた人の会社は、人とエージェントが一緒に働くための道具を売っています。",
     },
     chart: null,
     points: { unread: { direction: "no", short: { en: "Tried it, then rewrote the code", ja: "やってみて、書き直しになった" } } },

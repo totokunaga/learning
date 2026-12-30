@@ -27,7 +27,7 @@ function Chart({ setup, day, setDay }: { setup: Setup; day: number; setDay: (d: 
   const narrow = useNarrow();
   const W = narrow ? 340 : 760;
   const H = narrow ? 260 : 280;
-  const box = { left: 34, right: narrow ? 74 : 110, top: 12, bottom: 38 };
+  const box = { left: 34, right: narrow ? 74 : 110, top: 20, bottom: 38 };
   const x = (d: number) => box.left + (d / DAYS) * (W - box.left - box.right);
   const y = (n: number) => H - box.bottom - (n / Y_MAX) * (H - box.top - box.bottom);
 
@@ -126,11 +126,11 @@ function story(s: Setup): Bi {
   if (s.checksSettleHalf)
     return {
       en: `${settled.en}They can review ${s.reviewed}, so the queue still grows by ${round1(-spare)} every day.`,
-      ja: `${settled.ja}人がレビューできるのは${s.reviewed}件なので、待ち行列はそれでも毎日${round1(-spare)}件ずつ伸びます。`,
+      ja: `${settled.ja}しかし、人がレビューできるのは${s.reviewed}件なので、待ち行列は毎日${round1(-spare)}件ずつ伸び続けます。`,
     };
   return {
     en: `People can review ${s.reviewed} a day, so the queue grows by ${round1(-spare)} every day. Writing faster only makes it grow faster.`,
-    ja: `人がレビューできるのは1日に${s.reviewed}件なので、待ち行列は毎日${round1(-spare)}件ずつ伸びます。もっと速く書いても、行列が速く伸びるだけです。`,
+    ja: `人がレビューできるのは1日に${s.reviewed}件なので、待ち行列は毎日${round1(-spare)}件ずつ伸びます。これ以上速く書いても、行列の伸びが速くなるだけです。`,
   };
 }
 
@@ -159,7 +159,7 @@ export function Queue() {
         <label className="cmp-check" htmlFor={id}>
           <input id={id} type="checkbox" checked={setup.checksSettleHalf} onChange={(e) => change({ checksSettleHalf: e.target.checked })} />
           <span>
-            <T en="Checks settle half of the changes without a person" ja="変更の半分は、人なしでチェックが決める" />
+            <T en="Checks settle half of the changes without a person" ja="変更の半分は、チェックだけで決まる" />
           </span>
         </label>
       </div>

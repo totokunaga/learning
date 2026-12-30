@@ -5,12 +5,12 @@ export const RECAP: readonly { id: string; title: Bi; point: Bi }[] = [
   {
     id: "what",
     title: { en: "What is an AI software factory?", ja: "AIソフトウェア\u200bファクトリーとは" },
-    point: { en: "It is a repeatable line that turns a written goal into running software.", ja: "書かれたゴールを動くソフトウェアに変える、くり返し使えるラインです。" },
+    point: { en: "It is a repeatable line that turns a written goal into running software.", ja: "書かれたゴールを動くソフトウェアに変える、繰り返し使えるラインです。" },
   },
   {
     id: "compare",
     title: { en: "Traditional and factory, side by side", ja: "従来の開発とファクトリーを比べる" },
-    point: { en: "Writing code gets faster, and the waiting moves to review and testing.", ja: "コードを書くのは速くなり、待ち時間はレビューと確認に移ります。" },
+    point: { en: "Writing code gets faster, and the waiting moves to review and testing.", ja: "コードを書くのは速くなりますが、待ち時間はレビューとテストに移ります。" },
   },
   {
     id: "line",
@@ -20,7 +20,7 @@ export const RECAP: readonly { id: string; title: Bi; point: Bi }[] = [
   {
     id: "context",
     title: { en: "Specs and context", ja: "仕様とコンテキスト" },
-    point: { en: "An agent knows only what it can read, so write the goal and the rules down.", ja: "エージェントが知っているのは、読めるものだけです。ゴールもルールも書いておきます。" },
+    point: { en: "An agent knows only what it can read, so write the goal and the rules down.", ja: "エージェントが知っているのは読めるものだけなので、ゴールもルールも書いておきます。" },
   },
   {
     id: "verify",
@@ -30,16 +30,16 @@ export const RECAP: readonly { id: string; title: Bi; point: Bi }[] = [
   {
     id: "build",
     title: { en: "Build a small factory", ja: "小さなファクトリーを作る" },
-    point: { en: "A loop, two gates, and a limit are enough to start.", ja: "くり返しと、2つのゲートと、上限があれば始められます。" },
+    point: { en: "A loop, two gates, and a limit are enough to start.", ja: "繰り返しと、2つのゲートと、上限があれば始められます。" },
   },
   {
     id: "people",
-    title: { en: "Where people stay", ja: "人が残る場所" },
-    point: { en: "Match the review to the risk, and never give one agent all three dangerous powers.", ja: "リスクに合わせてレビューします。危険な3つの力を、1つのエージェントにそろえて持たせません。" },
+    title: { en: "Where people stay", ja: "人が担う仕事" },
+    point: { en: "Match the review to the risk, and never give one agent all three dangerous powers.", ja: "レビューはリスクに合わせて行い、危険な3つの力を1つのエージェントにそろえて持たせないようにします。" },
   },
   {
     id: "pitfalls",
-    title: { en: "How factories fail", ja: "ファクトリーの失敗のしかた" },
+    title: { en: "How factories fail", ja: "ファクトリーはどう失敗するか" },
     point: { en: "Watch for the seven signs, and give more trust only when your numbers earn it.", ja: "7つの兆候に気をつけ、任せる範囲は、数字の裏づけがあるときだけ広げます。" },
   },
 ];

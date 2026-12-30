@@ -8,21 +8,21 @@ const QUESTION: Record<Question, { ask: Bi; verdict: Bi }> = {
     ask: { en: "Does more work get finished?", ja: "終わる仕事は増える？" },
     verdict: {
       en: "Probably, but by less than the amount of code suggests. The two sources that say yes did not run an experiment, and the one that did could not settle it.",
-      ja: "おそらく増えます。ただし、コードの量が増えるほどには増えません。「はい」に傾く2つは実験ではなく、実験をした1つでは決着がつきませんでした。",
+      ja: "おそらく増えますが、コードの量が増えるほどには増えません。「はい」に傾く2つの資料は実験ではなく、実験をした1つの資料では決着がつきませんでした。",
     },
   },
   quality: {
     ask: { en: "Does quality hold up?", ja: "品質は保てる？" },
     verdict: {
       en: "Not by itself. Three sources point to more problems. The one good result comes from a project where people judged each change.",
-      ja: "何もしなければ保てません。3つの資料は、問題が増える方向を示しています。良い結果が出た1つは、人が変更を判断しているプロジェクトです。",
+      ja: "何もしなければ、保てません。3つの資料は、問題が増える方向を示しています。一方、良い結果が出た1つは、人が変更を1つずつ判断しているプロジェクトのものです。",
     },
   },
   unread: {
     ask: { en: "Can people stop reading the code?", ja: "人はコードを読まなくてよい？" },
     verdict: {
       en: "Nobody has shown it either way. The two companies contradict each other, so treat it as an open question. Keep people reading until your own numbers say otherwise.",
-      ja: "どちらとも、まだ示されていません。2社の話は正反対です。答えの出ていない問題だと考え、自分たちの数字が出るまでは、人が読み続けるのが安全です。",
+      ja: "どちらとも、まだ示されていません。2社の話も正反対なので、答えの出ていない問題だと考えましょう。自分たちの数字で「読まなくても大丈夫だ」とわかるまでは、人が読み続けます。",
     },
   },
 };
@@ -31,11 +31,11 @@ const QUESTIONS = Object.keys(QUESTION) as Question[];
 const KIND: Record<Kind, { name: Bi; means: Bi }> = {
   observational: {
     name: { en: "Observational study", ja: "観察研究" },
-    means: { en: "It watches what happened to firms that made their own choices.", ja: "自分で選んだ会社に何が起きたかを、あとから調べます。" },
+    means: { en: "It watches what happened to firms that made their own choices.", ja: "導入を自分で決めた会社に、何が起きたかを調べます。" },
   },
   trial: {
     name: { en: "Controlled trial", ja: "比較実験" },
-    means: { en: "Chance decides which tasks use AI, so other causes even out. This is the strongest kind here.", ja: "AIを使う作業をくじで決めるので、ほかの原因の影響がならされます。ここでは、いちばん強い種類の証拠です。" },
+    means: { en: "Chance decides which tasks use AI, so other causes even out. This is the strongest kind here.", ja: "AIを使う作業をくじで決めるので、ほかの原因の影響がならされます。ここにある中では、いちばん強い種類の証拠です。" },
   },
   benchmark: {
     name: { en: "Benchmark check", ja: "ベンチマークの検証" },
@@ -47,7 +47,7 @@ const KIND: Record<Kind, { name: Bi; means: Bi }> = {
   },
   vendor: {
     name: { en: "Company report", ja: "企業のレポート" },
-    means: { en: "A company studies its customers' data and sells a product on the same subject.", ja: "会社が顧客のデータを調べたものです。その会社は、同じ分野の製品を売っています。" },
+    means: { en: "A company studies its customers' data and sells a product on the same subject.", ja: "会社が顧客のデータを調べたものですが、その会社は同じ分野の製品を売っています。" },
   },
   account: {
     name: { en: "A team's own account", ja: "当事者の話" },
@@ -106,13 +106,13 @@ function Debate() {
         <p className="adopt-quote">
           {t({
             en: '"non-interactive development where specs + scenarios drive agents that write code, run harnesses, and converge without human review."',
-            ja: "「仕様とシナリオがエージェントを動かし、エージェントはコードを書き、テストの仕組みを動かして、人のレビューなしで完成へ近づく、対話のいらない開発」",
+            ja: "「仕様とシナリオに沿って動くエージェントが、コードを書き、テストの仕組みを動かし、人のレビューなしで完成へ近づいていく、対話のいらない開発」",
           })}
         </p>
         <p>
           <T
             en="It says this works in its own team. It keeps scenarios outside the code, tests against copies of services such as Slack, and says to spend at least $1,000 in tokens per engineer per day. The article gives no numbers on mistakes."
-            ja="自社のチームではうまくいっているという話です。シナリオをコードの外に置き、Slackなどのサービスの複製を使ってテストします。トークンには、エンジニア1人につき1日1,000ドル以上使うべきだと書いています。まちがいの数についてのデータは、記事にありません。"
+            ja="自社のチームでは、このやり方がうまくいっているという話です。シナリオをコードの外に置き、Slackなどのサービスの複製を使ってテストします。また、トークンには、エンジニア1人につき1日1,000ドル以上使うべきだと書いています。ただし、間違いの数についてのデータは、記事にありません。"
           />
         </p>
       </div>
@@ -122,17 +122,17 @@ function Debate() {
         <p>
           <T
             en="It tried for about four months and rewrote the code by hand. It argues that tests do not see code getting harder to change. The author admits that he cannot prove the general claim."
-            ja="約4か月試し、コードを手で書き直しました。コードが変えにくくなっていくことに、テストは気づかないと主張しています。ただし、どこでも同じになると証明はできないと、筆者自身が認めています。"
+            ja="このやり方を約4か月試したあと、コードを手で書き直しました。そして、コードがだんだん変えにくくなっていっても、テストではわからないと主張しています。ただし、どこでも同じになるとは証明できないと、筆者自身が認めています。"
           />
         </p>
       </div>
       <p className="adopt-why">
         <strong>
-          <T en="Why can both be honest?" ja="どちらも正直な話だとしたら？" />
+          <T en="Why can both be honest?" ja="どちらも正直な話だとしたら、なぜ結果が違うのでしょうか？" />
         </strong>{" "}
         <T
           en="They built different things. The amount of testing, the money spent, the kind of product, and the models may all differ. Neither compares itself with a similar team that kept reading the code."
-          ja="2社が作ったものは別物です。テストの量も、かけたお金も、製品の種類も、使ったモデルもちがうかもしれません。どちらも、コードを読み続けた似たチームとは比べていません。"
+          ja="2社が作ったものは、別物だからです。テストの量も、かけたお金も、製品の種類も、使ったモデルも違うかもしれません。しかも、どちらの会社も、コードを読み続けた似たチームとは比べていません。"
         />
       </p>
     </div>

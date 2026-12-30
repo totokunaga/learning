@@ -22,7 +22,7 @@ export const FILES: readonly SourceFile[] = [
     what: { en: "The work order. A person writes it, and the agent gets its full text.", ja: "作業指示書です。人が書き、エージェントには全文を渡します。" },
     marks: [
       { find: "Risk: low", note: { en: "A person sets the risk. With high, the factory never merges by itself.", ja: "リスクは人が決めます。highにすると、ファクトリーが自動でマージすることはありません。" } },
-      { find: "- Out of", note: { en: "What not to build. This is the fourth sentence from the \"Specs and context\" lesson.", ja: "作らないものです。「仕様とコンテキスト」のレッスンに出てきた4つ目の文です。" } },
+      { find: "- Out of", note: { en: "What not to build. This is the fourth sentence from the \"Specs and context\" lesson.", ja: "何を作らないかを書いた行です。「仕様とコンテキスト」のレッスンに出てきた、4つ目の文にあたります。" } },
     ],
   },
   {
@@ -39,12 +39,12 @@ export const FILES: readonly SourceFile[] = [
     source: pipeline,
     what: {
       en: "The factory itself, a loop of build, check, and decide. It knows nothing about Claude Code, so this page can run it too.",
-      ja: "ファクトリーの本体です。作る、調べる、決める、をくり返します。Claude Codeのことは何も知らないので、このページでも動かせます。",
+      ja: "ファクトリーの本体で、「作る、調べる、決める」を繰り返します。Claude Codeに関わる処理は入っていないので、このページでも動かせます。",
     },
     marks: [
-      { find: "for (let attempt", note: { en: "The loop ends after a fixed number of attempts, whatever happens.", ja: "何が起きても、決まった回数の試行で終わります。" } },
+      { find: "for (let attempt", note: { en: "The loop ends after a fixed number of attempts, whatever happens.", ja: "ループは、何が起きても、決まった回数の試行で終わります。" } },
       { find: "if (!failed)", note: { en: "Every gate passed. A low-risk change merges, and a high-risk one goes to a person.", ja: "すべてのゲートに合格した場合です。低リスクならマージし、高リスクなら人に引き継ぎます。" } },
-      { find: "return gate.report", note: { en: "An open gate sends back each failure. A sealed gate sends back only its name.", ja: "openのゲートは、失敗の内容をすべて返します。sealedのゲートは、自分の名前だけを返します。" } },
+      { find: "return gate.report", note: { en: "An open gate sends back each failure. A sealed gate sends back only its name.", ja: "openのゲートは失敗の内容をすべて返しますが、sealedのゲートは自分の名前だけを返します。" } },
     ],
   },
   {
@@ -52,11 +52,11 @@ export const FILES: readonly SourceFile[] = [
     source: cases,
     what: {
       en: "The visible tests and the holdout, and the three scripted versions from the last lesson. The agent gets a copy of VISIBLE and nothing else from this file.",
-      ja: "見えるテストと隠しシナリオ、それに前のレッスンの3つのバージョンです。エージェントが受け取るのは、このファイルのうちVISIBLEのコピーだけです。",
+      ja: "見えるテストと隠しシナリオ、それに前のレッスンに出てきた3つのバージョンが入っています。このうち、エージェントが受け取るのはVISIBLEのコピーだけです。",
     },
     marks: [
       { find: "VISIBLE: readonly", note: { en: "Copied to the agent's folder as tests.json.", ja: "tests.jsonとして、エージェントのフォルダにコピーされます。" } },
-      { find: "HOLDOUT: readonly", note: { en: "Never copied. The agent's file tools cannot leave its own folder.", ja: "コピーされません。エージェントのファイル用の道具は、自分のフォルダの外には出られません。" } },
+      { find: "HOLDOUT: readonly", note: { en: "Never copied. The agent's file tools cannot leave its own folder.", ja: "エージェントには一度もコピーしません。また、エージェントのファイル用の道具は、エージェントのフォルダの外には届きません。" } },
     ],
   },
   {
@@ -77,7 +77,7 @@ export const FILES: readonly SourceFile[] = [
     source: answer,
     what: {
       en: "The only file that loads the agent's code. It receives questions and prints answers. The gate keeps the right answers to itself.",
-      ja: "エージェントのコードを読み込むのは、このファイルだけです。問題を受け取って答えを出力します。正解は、ゲートの側だけが持っています。",
+      ja: "エージェントのコードを読み込むのは、このファイルだけです。問題を受け取って答えを出力しますが、正解を持っているのはゲートの側だけです。",
     },
     marks: [{ find: "console.log(JSON.stringify", note: { en: "The agent's code runs here, once per case.", ja: "エージェントのコードは、ここでケースごとに1回ずつ動きます。" } }],
   },
@@ -86,29 +86,29 @@ export const FILES: readonly SourceFile[] = [
     source: claude,
     what: {
       en: "The adapter for a real agent. It starts Claude Code once per attempt and passes on the spec and the last feedback.",
-      ja: "本物のエージェントとつなぐ部分です。1回の試行につき1回Claude Codeを起動し、仕様と直前のフィードバックを渡します。",
+      ja: "本物のエージェントとつなぐ部分です。試行のたびにClaude Codeを1回起動し、仕様と直前のフィードバックを渡します。",
     },
     marks: [
       { find: "const TOOLS", note: { en: "Three tools and no shell, so the agent cannot run commands.", ja: "道具は3つだけです。シェルがないので、エージェントはコマンドを実行できません。" } },
-      { find: "\"--restricted\"", note: { en: "Keeps the file tools inside the agent's folder, and ignores your personal settings.", ja: "ファイル用の道具をエージェントのフォルダの中に閉じこめ、あなたの個人設定も読みません。" } },
-      { find: "\"--max-budget-usd\"", note: { en: "Claude Code stops when its own estimate of the cost reaches 30 cents. It can go slightly over.", ja: "Claude Code自身の費用の見積もりが30セントに達すると止まります。少しだけこえることもあります。" } },
+      { find: "\"--restricted\"", note: { en: "Keeps the file tools inside the agent's folder, and ignores your personal settings.", ja: "ファイル用の道具をエージェントのフォルダの中に閉じこめ、あなたの個人設定も読み込まないようにします。" } },
+      { find: "\"--max-budget-usd\"", note: { en: "Claude Code stops when its own estimate of the cost reaches 30 cents. It can go slightly over.", ja: "Claude Codeは、自分で見積もった費用が30セントに達すると止まります。ただし、少しだけこえることもあります。" } },
     ],
   },
   {
     path: "example/run.ts",
     source: run,
-    what: { en: "The command you type. It puts the other files together and prints what happened.", ja: "あなたが実行するコマンドです。ほかのファイルを組み合わせて、結果を表示します。" },
+    what: { en: "The command you type. It puts the other files together and prints what happened.", ja: "あなたが実行するコマンドです。ほかのファイルを組み合わせて動かし、何が起きたかを表示します。" },
     marks: [
-      { find: "const agent = dryRun", note: { en: "The dry run swaps the agent for a script. Everything after this line stays the same.", ja: "お試し実行では、エージェントを台本に取りかえます。この行より後は、どちらも同じです。" } },
-      { find: "const result = await runFactory", note: { en: "The same runFactory that this page uses, with room for three attempts.", ja: "このページと同じrunFactoryです。試行は3回までです。" } },
+      { find: "const agent = dryRun", note: { en: "The dry run swaps the agent for a script. Everything after this line stays the same.", ja: "お試し実行では、エージェントを台本に取り替えます。この行より後は、どちらも同じです。" } },
+      { find: "const result = await runFactory", note: { en: "The same runFactory that this page uses, with room for three attempts.", ja: "このページで使っているものと同じrunFactoryで、試行は3回までできます。" } },
     ],
   },
   {
     path: "example/real-run.txt",
     source: realRun,
-    what: { en: "What one real run printed, and the code that Claude Code wrote.", ja: "本物の実行を1回したときの出力と、Claude Codeが書いたコードです。" },
+    what: { en: "What one real run printed, and the code that Claude Code wrote.", ja: "本物のエージェントで1回動かしたときの出力と、Claude Codeが書いたコードです。" },
     marks: [
-      { find: "4 turns", note: { en: "The agent says that it could not run the tests. The gates did that.", ja: "エージェントは、テストを動かせなかったと言っています。動かしたのはゲートです。" } },
+      { find: "4 turns", note: { en: "The agent says that it could not run the tests. The gates did that.", ja: "エージェントは、テストを動かせなかったと報告しています。代わりにテストを動かしたのはゲートです。" } },
       { find: "Every gate", note: { en: "It passed at the first attempt.", ja: "1回目の試行で合格しました。" } },
     ],
   },

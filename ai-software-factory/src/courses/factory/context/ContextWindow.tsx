@@ -39,7 +39,7 @@ const STEP_LABEL: Readonly<Record<StepId, Bi>> = {
 type Part = "map" | "needed" | "unneeded" | "work" | "free";
 const PARTS: readonly { id: Part; label: Bi }[] = [
   { id: "map", label: { en: "the map", ja: "地図" } },
-  { id: "needed", label: { en: "docs for this task", ja: "この作業に要る文書" } },
+  { id: "needed", label: { en: "docs for this task", ja: "この作業に必要な文書" } },
   { id: "unneeded", label: { en: "docs for other tasks", ja: "ほかの作業の文書" } },
   { id: "work", label: { en: "the agent's work", ja: "エージェントの作業" } },
   { id: "free", label: { en: "free", ja: "空き" } },
@@ -49,12 +49,12 @@ function story(mode: Mode, done: number, s: Session): Bi {
   if (s.lost.length > 0)
     return {
       en: `The window is full. The text from the first ${s.lost.length} steps is gone, and that includes the spec. The agent has to read it again, or carry on without it.`,
-      ja: `コンテキストがいっぱいになり、最初の${s.lost.length}ステップの内容が消えました。その中には仕様もあります。エージェントは仕様を読み直すか、仕様なしで作業を続けることになります。`,
+      ja: `コンテキストがいっぱいになり、仕様を含む最初の${s.lost.length}ステップの内容が消えました。そのため、エージェントは仕様を読み直すか、仕様なしで作業を続けることになります。`,
     };
   if (done === STEPS.length)
     return {
       en: `The task is done and nothing was lost. ${s.free} thousand tokens are still free.`,
-      ja: `作業が終わりました。何も失われていません。まだ${s.free}千トークン空いています。`,
+      ja: `何も失わずに作業が終わりました。しかも、まだ${s.free}千トークン空いています。`,
     };
   return mode === "manual"
     ? {
@@ -63,7 +63,7 @@ function story(mode: Mode, done: number, s: Session): Bi {
       }
     : {
         en: "The agent read the map, then opened the one doc that this task needs.",
-        ja: "エージェントは地図を読み、この作業に要る文書を1つだけ開きました。",
+        ja: "エージェントはまず地図を読み、それから、この作業に必要な文書を1つだけ開きました。",
       };
 }
 
@@ -164,7 +164,7 @@ export function ContextWindow() {
       <p className="ctx-note">
         <T
           en="All sizes are made up, and real windows are often larger. This demo deletes the oldest steps. Real tools usually replace them with a short summary, which leaves out details."
-          ja="大きさはどれも架空の数字で、実際のコンテキストウィンドウはもっと大きいことがよくあります。このデモは古いステップを消しますが、実際のツールはたいてい短い要約に置き換えます。要約すると、細かい内容は抜け落ちます。"
+          ja="大きさはどれも架空の数字で、実際のコンテキストウィンドウはもっと大きいことがよくあります。また、このデモでは古いステップをそのまま消しますが、実際のツールはたいてい、短い要約に置き換えます。ただし、要約すると細かい内容は抜け落ちます。"
         />
       </p>
     </div>

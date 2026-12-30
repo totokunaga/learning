@@ -69,7 +69,7 @@ export function Table() {
         );
       })}
       <p className="cmp-small">
-        <T en="The advice on which way fits better is this course's own judgment." ja="どちらが向いているかは、このコースとしての判断です。" />
+        <T en="The advice on which way fits better is this course's own judgment." ja="どちらが向いているかは、このコース独自の判断です。" />
       </p>
     </div>
   );

@@ -5,13 +5,13 @@ export const photos = [
     id: "ford-1913",
     file: "File:Ford assembly line - 1913.jpg",
     alt: { en: "Workers in caps stand along a bench, each fitting parts to a round flywheel", ja: "帽子をかぶった作業員が台に沿って並び、丸いはずみ車に部品を取りつけています" },
-    caption: { en: "Ford workers in 1913. Each person does one small step and passes the part along. A software factory borrows this idea of fixed stations.", ja: "1913年のフォードの作業員たち。1人が小さな作業を1つだけ行い、部品を次の人へ送ります。ソフトウェアファクトリーは、この決まった工程という考え方を借りています。" },
+    caption: { en: "Ford workers in 1913. Each person does one small step and passes the part along. A software factory borrows this idea of fixed stations.", ja: "1913年のフォードの作業員たち。1人が小さな作業を1つだけ行い、部品を次の人へ送っていきます。ソフトウェアファクトリーは、このように工程を決めておく考え方を借りています。" },
   },
   {
     id: "fanuc-welding",
     file: "File:FANUC 6-axis welding robots.jpg",
-    alt: { en: "Two yellow robot arms with welding tips reach over long steel beams while people stand in the background", ja: "溶接の先端をつけた黄色いロボットアーム2本が、長い鋼材の上に伸びています。奥に人が立っています" },
-    caption: { en: "Fanuc welding robots in 2009. Shapiro took the name \"dark factory\" from a Fanuc plant that is staffed by robots. The plant in this photo has its lights on, and people work in it.", ja: "2009年に撮影された、ファナックの溶接ロボット。シャピロは「ダークファクトリー」という名前を、ロボットが働くファナックの工場から取りました。この写真の工場は明かりがついていて、人もいます。" },
+    alt: { en: "Two yellow robot arms with welding tips reach over long steel beams while people stand in the background", ja: "溶接の先端をつけた黄色いロボットアーム2本が、長い鋼材の上に伸びていて、奥には人が立っています" },
+    caption: { en: "Fanuc welding robots in 2009. Shapiro took the name \"dark factory\" from a Fanuc plant that is staffed by robots. The plant in this photo has its lights on, and people work in it.", ja: "2009年に撮影された、ファナックの溶接ロボット。シャピロは「ダークファクトリー」という名前を、ロボットが働くファナックの工場から取りました。ただし、この写真の工場には明かりがついていて、人も働いています。" },
   },
   {
     id: "army-software-factory",
