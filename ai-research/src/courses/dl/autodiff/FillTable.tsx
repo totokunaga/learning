@@ -111,7 +111,7 @@ export function FillTable() {
       <Readout>
         {k === 0 ? (
           <T
-            en="Each cell is one slope: how much one output changes with one input. Press Race to fill both tables."
+            en="Each cell is one slope. It says how much one output changes with one input. Press Race to fill both tables."
             ja="1つのマスが1つの傾きで、ある入力を変えたときに、ある出力がどれだけ変わるかを表します。「競争する」を押すと、両方の表が埋まっていきます。"
           />
         ) : (

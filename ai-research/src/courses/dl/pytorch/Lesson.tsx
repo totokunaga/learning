@@ -146,8 +146,8 @@ export default function PyTorchLesson() {
           }
           ja={
             <>
-              初心者のエラーの多くは、形が原因です。@で書く<Term id="matrixMultiplication">行列の掛け算</Term>
-              では、内側の大きさが一致していなければなりません。一方、+、−、× では、
+              初心者のエラーの多くは、形が原因です。@で書く<Term id="matrixMultiplication">行列の積</Term>
+              では、内側のサイズが一致していなければなりません。一方、+、−、× では、
               <Term id="broadcasting">ブロードキャスト</Term>
               が働きます。2つの形を右端からそろえて比べ、大きさが1の次元や、足りない次元を、相手に合わせて引き伸ばす仕組みです。
             </>

@@ -59,7 +59,7 @@ export const terms = {
   localSlope: {
     home: "dl/backprop",
     term: { en: "local slope", ja: "局所的な傾き" },
-    def: { en: "The slope of a single step in a calculation: how much its output changes when its own input grows a little.", ja: "計算の1ステップだけに注目した傾きです。そのステップの入力が少し増えたとき、出力がどれだけ変わるかを表します。" },
+    def: { en: "The slope of a single step in a calculation. It says how much that step's output changes when its own input grows a little.", ja: "計算の1ステップだけに注目した傾きです。そのステップの入力が少し増えたとき、出力がどれだけ変わるかを表します。" },
   },
   backwardPass: {
     home: "dl/backprop",
@@ -109,7 +109,7 @@ export const terms = {
   vectorJacobianProduct: {
     home: "dl/autodiff",
     term: { en: "vector-Jacobian product (VJP)", ja: "ベクトル・ヤコビ行列積（VJP）" },
-    def: { en: "What one step does in reverse mode: it turns the gradient for its outputs into the gradient for its inputs, without building the table.", ja: "リバースモードで1つのステップが行う計算です。表そのものは作らずに、出力についての勾配を入力についての勾配に変えます。" },
+    def: { en: "The calculation that one step does in reverse mode. It turns the gradient for its outputs into the gradient for its inputs, without building the table.", ja: "リバースモードで1つのステップが行う計算です。表そのものは作らずに、出力についての勾配を入力についての勾配に変えます。" },
   },
   mlp: {
     home: "dl/architectures",

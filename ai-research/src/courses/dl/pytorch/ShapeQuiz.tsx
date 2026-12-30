@@ -23,7 +23,7 @@ const WHY: Readonly<Record<Id, Bi>> = {
   },
   batched: {
     en: "The last two sizes are matrices, and the inner 3s match, so (2, 3) times (3, 4) gives (2, 4). The 8 in front means that this happens 8 times.",
-    ja: "最後の2つの大きさが行列を表します。内側の3どうしが一致するので、(2, 3) と (3, 4) の積は (2, 4) です。先頭の8は、これを8組まとめて行うという意味です。",
+    ja: "最後の2つの次元が行列を表します。内側の3どうしが一致するので、(2, 3) と (3, 4) の積は (2, 4) です。先頭の8は、これを8組まとめて行うという意味です。",
   },
   inner: {
     en: "The columns of x must equal the rows of w, but 3 is not 2. Turning w on its side with w.T gives (3, 2), and then it works.",
