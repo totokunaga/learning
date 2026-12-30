@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Choice, Plot, Readout, Stats } from "../../../components/viz";
+import { Choice, Plot, Readout, Stats, finePercent } from "../../../components/viz";
 import { useLang, useT, type Bi } from "../../../i18n";
 import { mean, rng } from "../../../lib/math";
 import { join } from "../../nlp/shared/corpus";
@@ -7,7 +7,6 @@ import "../shared/pretrain.css";
 import { END, modelFor } from "./lm";
 import { heldOutAfter, LONG_STARTS, type Pick } from "./scenes";
 import { repeated, wordChances, writeBeam, writeGreedy, writeSampled } from "./search";
-import { pct } from "./ShapeSample";
 import { PLAIN } from "./warp";
 import { Words } from "./Words";
 
@@ -61,8 +60,8 @@ export function LongRun() {
   const said: Bi =
     method === "real"
       ? {
-          en: `The real paragraph averages only ${pct(realAvg)} per word. Its writer kept choosing words this model gave low chances to.`,
-          ja: `本物の段落は、1語あたり平均${pct(realAvg)}しかありません。書き手は、このモデルが低い確率しかつけない語を選び続けています。`,
+          en: `The real paragraph averages only ${finePercent(realAvg)} per word. Its writer kept choosing words this model gave low chances to.`,
+          ja: `本物の段落は、1語あたり平均${finePercent(realAvg)}しかありません。書き手は、このモデルが低い確率しかつけない語を選び続けています。`,
         }
       : method === "greedy" && loop
         ? {
@@ -76,12 +75,12 @@ export function LongRun() {
             }
           : method === "beam"
             ? {
-                en: `Beam search found the most likely text here: ${pct(avg)} per word, against ${pct(realAvg)} for the real paragraph. It is stitched from the book's most common phrases${reps ? `, and ${reps} of its words repeat a run of four` : ""}.`,
-                ja: `ビームサーチは、ここでいちばんありそうな文章を見つけました。1語あたり${pct(avg)}で、本物の段落は${pct(realAvg)}です。本の中でいちばんよく出る言い回しをつなぎ合わせた文章です${reps ? `。${reps}語が4語の並びの繰り返しです` : ""}。`,
+                en: `Beam search found the most likely text here: ${finePercent(avg)} per word, against ${finePercent(realAvg)} for the real paragraph. It is stitched from the book's most common phrases${reps ? `, and ${reps} of its words repeat a run of four` : ""}.`,
+                ja: `ビームサーチは、ここでいちばんありそうな文章を見つけました。1語あたり${finePercent(avg)}で、本物の段落は${finePercent(realAvg)}です。本の中でいちばんよく出る言い回しをつなぎ合わせた文章です${reps ? `。${reps}語が4語の並びの繰り返しです` : ""}。`,
               }
             : {
-                en: `Sampling averages ${pct(avg)} per word, closer to the real paragraph's ${pct(realAvg)}, and ${reps} words repeat a run of four. Each word fits the two before it, but the whole wanders, because this small model sees only two words back.`,
-                ja: `サンプリングは1語あたり平均${pct(avg)}で、本物の段落の${pct(realAvg)}に近づきます。4語の並びの繰り返しは${reps}語です。どの語も直前の2語には合っていますが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。`,
+                en: `Sampling averages ${finePercent(avg)} per word, closer to the real paragraph's ${finePercent(realAvg)}, and ${reps} words repeat a run of four. Each word fits the two before it, but the whole wanders, because this small model sees only two words back.`,
+                ja: `サンプリングは1語あたり平均${finePercent(avg)}で、本物の段落の${finePercent(realAvg)}に近づきます。4語の並びの繰り返しは${reps}語です。どの語も直前の2語には合っていますが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。`,
               };
   const ending: Bi | null =
     method === "real" || stop === "off"
@@ -121,8 +120,8 @@ export function LongRun() {
       />
       <Stats
         items={[
-          { name: { en: "Average chance per word", ja: "1語あたりの平均の確率" }, value: pct(avg) },
-          { name: { en: "The real paragraph's average", ja: "本物の段落の平均" }, value: pct(realAvg) },
+          { name: { en: "Average chance per word", ja: "1語あたりの平均の確率" }, value: finePercent(avg) },
+          { name: { en: "The real paragraph's average", ja: "本物の段落の平均" }, value: finePercent(realAvg) },
           { name: { en: "Words in a repeated run of four", ja: "繰り返した4語の並びに入る語" }, value: t({ en: `${reps} of ${words.length}`, ja: `${words.length}語のうち${reps}語` }) },
         ]}
       />

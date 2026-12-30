@@ -17,7 +17,7 @@ function weights({ experts, width }: Design, used: number): number {
 export const stored = (m: Design) => weights(m, m.experts);
 export const usedPerToken = (m: Design) => weights(m, m.active);
 
-export type Published = { name: string; year: number; total: number; active: number };
+type Published = { name: string; year: number; total: number; active: number };
 /** In billions of parameters, as the authors report them. */
 export const PUBLISHED: readonly Published[] = [
   { name: "GLaM", year: 2021, total: 1200, active: 96.6 },

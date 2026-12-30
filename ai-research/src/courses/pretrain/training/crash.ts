@@ -6,7 +6,7 @@ export type Keep = "all" | "weights";
 /** How long one save takes, counted in steps of training time. Made up for the demo. */
 export const SAVE_COST = 5;
 
-export type Story = {
+type Story = {
   /** The smoothed loss against the time spent, in steps. Each restart starts a new piece. */
   pieces: (readonly [number, number])[][];
   saves: number[];

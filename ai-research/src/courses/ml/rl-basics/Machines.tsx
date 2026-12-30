@@ -2,8 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { range, rng, sum } from "../../../lib/math";
 import { T, useT } from "../../../i18n";
-import { Plot, Readout, Slider, Stats, toneColor, type Series } from "../../../components/viz";
-import { useRun } from "../shared/useRun";
+import { Plot, Readout, Slider, Stats, toneColor, useRun, type Series } from "../../../components/viz";
 import { BEST, PULLS, agentMove, averageOf, coins, estimate, learningCurve, newGame, pull, type Game } from "./bandit";
 
 const TURNS = 30;

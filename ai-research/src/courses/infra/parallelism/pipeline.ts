@@ -5,10 +5,10 @@
  */
 
 export type Schedule = "gpipe" | "1f1b";
-export type Kind = "F" | "B";
-export type Op = { stage: number; micro: number; kind: Kind; start: number; end: number };
+type Kind = "F" | "B";
+type Op = { stage: number; micro: number; kind: Kind; start: number; end: number };
 
-export const DURATION: Readonly<Record<Kind, number>> = { F: 1, B: 2 };
+const DURATION: Readonly<Record<Kind, number>> = { F: 1, B: 2 };
 
 /** The order in which one stage runs its steps. */
 function order(schedule: Schedule, stage: number, stages: number, micro: number): { micro: number; kind: Kind }[] {
@@ -56,7 +56,7 @@ export function simulate(schedule: Schedule, stages: number, micro: number): Op[
   return ops;
 }
 
-export type Summary = { time: number; bubble: number; inFlight: number };
+type Summary = { time: number; bubble: number; inFlight: number };
 
 /** Total time, the share of GPU time spent idle, and the most micro-batches the first GPU holds activations for at once. */
 export function summarize(ops: readonly Op[], stages: number, micro: number): Summary {

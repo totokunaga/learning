@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { rng } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
-import { Bars, Choice, Readout, Slider, Stats } from "../../../components/viz";
+import { Bars, Choice, Readout, Slider, Stats, percent } from "../../../components/viz";
 import { DRAFTS, TARGET, VOCAB, acceptance, expectedTokens, runMany, step, type DraftId, type Run, type Step } from "./speculative";
 
 const DRAFT_NAMES: Readonly<Record<DraftId, Bi>> = {
@@ -10,7 +10,6 @@ const DRAFT_NAMES: Readonly<Record<DraftId, Bi>> = {
   poor: { en: "Far from the target", ja: "ターゲットから遠い" },
 };
 const RUNS = 20_000;
-const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
 const START = 0;
 
 export function SpeculativeStage() {
@@ -146,7 +145,7 @@ export function SpeculativeStage() {
       )}
       <Stats
         items={[
-          { name: { en: `Chance the next draft token is accepted, after "${VOCAB[prev]}"`, ja: `「${VOCAB[prev]}」のあと、次の提案が受け入れられる確率` }, value: pct(acceptance(TARGET[prev]!, q[prev]!)) },
+          { name: { en: `Chance the next draft token is accepted, after "${VOCAB[prev]}"`, ja: `「${VOCAB[prev]}」のあと、次の提案が受け入れられる確率` }, value: percent(acceptance(TARGET[prev]!, q[prev]!)) },
           { name: { en: `Tokens per target pass, expected from "${VOCAB[START]}"`, ja: `「${VOCAB[START]}」から始めたときの、ターゲット1回あたりの期待トークン数` }, value: expectedTokens(START, k, q).toFixed(2) },
           ...(run ? [{ name: { en: `Measured over ${RUNS.toLocaleString("en")} steps`, ja: `${RUNS.toLocaleString("en")}回での実測` }, value: run.meanTokens.toFixed(2) }] : []),
         ]}

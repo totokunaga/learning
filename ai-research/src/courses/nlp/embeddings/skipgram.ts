@@ -1,7 +1,7 @@
 import { dot, norm, range, rng, sampleIndex, sigmoid } from "../../../lib/math";
 
 export type Vec = readonly number[];
-export type Embeddings = ReadonlyMap<string, Vec>;
+type Embeddings = ReadonlyMap<string, Vec>;
 export const cosine = (a: Vec, b: Vec) => dot(a, b) / (norm(a) * norm(b));
 
 /**
@@ -15,8 +15,8 @@ export function dropCommon(sentences: readonly (readonly string[])[], share = 0.
   return sentences.map((s) => s.filter((w) => counts.get(w)! / all.length <= share));
 }
 
-export type Options = { size: number; window: number; negatives: number; rate: number; epochs: number; seed: number; snapshots: number };
-export const DEFAULTS: Options = { size: 2, window: 2, negatives: 4, rate: 0.05, epochs: 80, seed: 2, snapshots: 40 };
+type Options = { size: number; window: number; negatives: number; rate: number; epochs: number; seed: number; snapshots: number };
+const DEFAULTS: Options = { size: 2, window: 2, negatives: 4, rate: 0.05, epochs: 80, seed: 2, snapshots: 40 };
 
 /**
  * Word2vec's skip-gram with negative sampling. For each word and each neighbor, it raises the score of the true pair and

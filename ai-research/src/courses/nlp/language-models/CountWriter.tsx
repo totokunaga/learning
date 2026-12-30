@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, type Bi } from "../../../i18n";
-import { useTicker } from "../../../components/ui";
-import { Bars, Readout, Slider, Stats } from "../../../components/viz";
+import { Bars, Readout, Slider, Stats, useTicker } from "../../../components/viz";
 import { rng } from "../../../lib/math";
 import { BOOK, isWord, pieces } from "../shared/corpus";
 import { copiedRuns, countNGrams, follow, onlyOneChoice, write } from "./ngram";

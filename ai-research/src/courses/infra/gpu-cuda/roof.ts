@@ -1,14 +1,14 @@
 import type { Gpu } from "../shared/gpus";
 
 /** What one operation costs: arithmetic, and bytes moved to and from the GPU's main memory. */
-export type Cost = { flops: number; bytes: number };
+type Cost = { flops: number; bytes: number };
 
 export const intensity = (c: Cost) => c.flops / c.bytes;
 
 /** The roofline: the highest speed, in TFLOP/s, that a kernel with this many FLOPs per byte can reach. */
 export const attainable = (g: Gpu, flopsPerByte: number, peak = g.bf16TFLOPS) => Math.min(peak, g.bandwidthTBs * flopsPerByte);
 
-export type Limit = "memory" | "arithmetic";
+type Limit = "memory" | "arithmetic";
 export const limitOf = (g: Gpu, flopsPerByte: number): Limit => (g.bandwidthTBs * flopsPerByte < g.bf16TFLOPS ? "memory" : "arithmetic");
 
 /** The shortest time, in seconds, that the work can take on this GPU. */

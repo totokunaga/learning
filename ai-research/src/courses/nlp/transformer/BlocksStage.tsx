@@ -1,12 +1,10 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Readout, toneColor } from "../../../components/viz";
+import { Readout, Training, toneColor, useTraining } from "../../../components/viz";
 import { softmax } from "../../../lib/math";
 import { NEW_PAIR } from "../language-models/places";
 import { type Node, Tape } from "../shared/grad";
 import { Sentence } from "../shared/Sentence";
-import { Training } from "../shared/Training";
-import { useTraining } from "../shared/useTraining";
 import { startTraining, STEPS } from "./train";
 import { guess, run, type Stop } from "./tiny";
 

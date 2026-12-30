@@ -14,7 +14,7 @@ export const W: Mat = [
 
 export type Split = "columns" | "rows";
 
-export type Piece = {
+type Piece = {
   gpu: number;
   /** The part of X this GPU multiplies: all of it for a column split, some of its columns for a row split. */
   x: Mat;

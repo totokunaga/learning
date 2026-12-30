@@ -21,7 +21,7 @@ const VERBS: Bi<readonly string[]> = { en: ["sees", "finds", "wants", "likes", "
 export const NEW_PAIR: Bi<readonly string[]> = { en: ["in", "the", "kitchen", "the", "man"], ja: ["台所", "で", "男の人", "が"] };
 export const STOP: Bi = { en: ".", ja: "。" };
 
-export type Scene = { words: string[]; place: number; person: number; verb: number };
+type Scene = { words: string[]; place: number; person: number; verb: number };
 export function allScenes(lang: Lang): Scene[] {
   return PLACES[lang].flatMap(({ start, things }, place) =>
     PEOPLE[lang].flatMap((who, person) =>

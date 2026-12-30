@@ -1,8 +1,8 @@
-# Write a sub-lesson
+# Write a page
 
 The course takes a first-year computer science student, who has written small programs and knows high school algebra, to the knowledge an AI or LLM researcher needs. The user's request: cover every topic, use interactive animated illustrations so the ideas are easy to see, and define each new term briefly so no student gets lost.
 
-Read these before you write: `../CLAUDE.md`, `I18N.md`, and the finished sample in `src/courses/math/linear-algebra/`. Match the sample's structure and tone. Then read `src/components/viz/` and `src/lib/math.ts`, and use them instead of writing your own charts, sliders, players, or random numbers.
+Read these before you write: `../CLAUDE.md`, `I18N.md`, and the finished sample in `src/courses/math/linear-algebra/`. Match the sample's structure and tone. Then read `src/components/viz/` and `src/lib/math.ts`, and use them instead of writing your own charts, sliders, players, training hooks, percent formatters, or random numbers.
 
 ## Files you own
 
@@ -12,10 +12,10 @@ Leave pages in your phase that someone already wrote. In `src/courses/<p>/index.
 
 ## What a page needs
 
-`Lesson.tsx` holds the prose. `interview.ts` holds the questions. Logic goes in pure `*.ts` files with one `<page>.test.ts`, each stage in its own component, and styles in `Lesson.css` with a prefix no other page uses.
+`Lesson.tsx` holds the prose. `interview.ts` holds the questions. Logic goes in pure `*.ts` files with one `<page>.test.ts`, each stage in its own component, and styles in `Lesson.css` with a prefix no other page uses. Code that two pages of a phase share goes in `src/courses/<p>/shared/`, and code that two phases share goes in `src/components/viz/` or `src/lib/`.
 
 - 2 to 4 `<h2>` sections of short prose. Start from something the student already knows, name the problem, then give the idea that solves it. Say why an AI researcher needs it.
-- 2 or 3 `Stage`s. In each one the student does something and sees the idea move. A picture with a Next button is the weakest kind, so use at most one per page. The hint is a small task with a question, never "play with the slider".
+- 2 or 3 `Stage`s. In each one the student acts and sees the result change. A picture with a Next button is the weakest kind, so use at most one per page. The hint is a small task with a question, never "play with the slider".
 - Real computation. A demo that trains a model, samples a token, or merges a pair runs the real algorithm at toy size. When a demo simplifies, or its numbers are made up, say so on the page.
 - A `Readout` that says in words what the current state means.
 - 1 or 2 `Callout`s, and at least one photo in `RealPhotos`.
@@ -25,21 +25,21 @@ Leave pages in your phase that someone already wrote. In `src/courses/<p>/index.
 
 ## Terms
 
-Every technical word gets a definition where it first appears on a page.
+Every technical term gets a definition where it first appears on a page.
 
-- A word this page explains goes in `src/glossary/<p>.ts` with `home` set to this page. Use it at least once in each language as `<Term id="...">`, at its first appearance. A page has 4 to 9 of these. They appear in the word list at the end of the page by themselves, so do not write your own list.
-- A word another page explains, such as "gradient" in a later phase, also gets `<Term>` on its first use in your page, so the student does not have to go back.
-- A definition is one or two short sentences and uses no word that is itself undefined. Spell out every abbreviation once.
-- `Term` works only in `Lesson.tsx`, outside a `Stage`. So the prose before a stage must introduce every word the stage uses.
+- A term this page explains goes in `src/glossary/<p>.ts` with `home` set to this page. Use it at least once in each language as `<Term id="...">`, at its first appearance. A page has 4 to 9 of these. The app lists them at the end of the page, so do not write your own list.
+- A term another page explains, such as "gradient" in a later phase, also gets `<Term>` on its first use in your page, so the student does not have to go back.
+- A definition is one or two short sentences and uses no term that is itself undefined. Spell out every abbreviation once.
+- `Term` works only in `Lesson.tsx`, outside a `Stage`. So the prose before a stage must introduce every term the stage uses.
 - Before you add a term, search all of `src/glossary/`. A test fails if two entries share an id or an English name.
-- Check your words in Japanese against `I18N.md`.
+- Check the Japanese of each term against `I18N.md`.
 
 ## Drawing
 
 - `Canvas` and `Plot` measure real pixels, so a label has the same size on a phone. Lay out from `w` and `h`. Use fewer items or shorter labels when `narrow` is true.
 - Give a series one `Tone` and keep it. Text stays in the text color. Never tell things apart by color alone: add a label, a shape, or a legend. Never draw two y axes.
 - Use `motion` for change over time. Put `stroke` and `fill` on a plain `<g>` around a `motion` element.
-- No gradients on controls. No three.js except for a physical object, through `Scene3D`.
+- No gradients on controls, and no three.js.
 
 ## Facts
 
@@ -47,7 +47,7 @@ Check every date, number, name, and claim about a paper against the paper or off
 
 ## Photos
 
-Follow "Add photos" in `../CLAUDE.md`. `photos.ts search` often answers "too busy". Then use `category`. Run at most two photo commands at once, since other authors share the same service. Photos show real things: people who found an idea, machines, instruments, chips, places, and documents. If only a loosely related photo exists, say plainly in the caption what it shows and how it connects.
+Follow "Add photos" in `../CLAUDE.md`. `photos.ts search` often fails with "too busy". Then use `category`. Run at most two photo commands at once, since other authors share the same service. Photos show real things: people who found an idea, machines, instruments, chips, places, and documents. If only a loosely related photo exists, say plainly in the caption what it shows and how it connects.
 
 ## Check
 

@@ -23,7 +23,7 @@ export function count(messages: readonly Message[], from: number): Counts {
   return { caught: n(true, true), missed: n(true, false), falseAlarms: n(false, true), leftAlone: n(false, false) };
 }
 
-export type Scores = { accuracy: number; precision: number | null; recall: number };
+type Scores = { accuracy: number; precision: number | null; recall: number };
 /** Precision is `null` when nothing is flagged, because there is nothing to divide by. */
 export const scores = ({ caught, missed, falseAlarms, leftAlone }: Counts): Scores => ({
   accuracy: (caught + leftAlone) / (caught + missed + falseAlarms + leftAlone),

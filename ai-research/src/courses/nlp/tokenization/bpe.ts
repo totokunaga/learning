@@ -21,7 +21,7 @@ export function pairCounts(words: readonly Word[]): Pair[] {
 }
 
 /** Joins each neighbor pair (a, b), from left to right. */
-export function mergeIn(symbols: readonly string[], a: string, b: string): string[] {
+function mergeIn(symbols: readonly string[], a: string, b: string): string[] {
   const out: string[] = [];
   for (let i = 0; i < symbols.length; i++) {
     if (symbols[i] === a && symbols[i + 1] === b) {

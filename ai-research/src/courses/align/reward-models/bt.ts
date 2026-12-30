@@ -3,7 +3,7 @@ import { rng, sigmoid } from "../../../lib/math";
 /** What the toy scorer can see about an answer. A real reward model reads the text itself and finds its own features. */
 export const FEATURES = ["correct", "length", "refuse"] as const;
 export type Feature = (typeof FEATURES)[number];
-export type Vec = Readonly<Record<Feature, number>>;
+type Vec = Readonly<Record<Feature, number>>;
 
 /** Eight answers to "What is the capital of Australia?". `length` is in units of 10 English words. */
 export const ANSWERS = [
@@ -71,11 +71,6 @@ export function simulate(who: LabelerId, n: number, seed: number, start = 0): La
     const winner: 0 | 1 = rand() < random ? (rand() < 0.5 ? 0 : 1) : rand() < chanceFirst(taste, pair) ? 0 : 1;
     return { pair, winner };
   });
-}
-
-/** The share of all pairs on which two scorers would pick the same answer. */
-export function agreement(a: Vec, b: Vec): number {
-  return PAIRS.filter((_, i) => chanceFirst(a, i) > 0.5 === chanceFirst(b, i) > 0.5).length / PAIRS.length;
 }
 
 /** How often each label agrees with the scorer fit on the labels before it: the scorer's guess before seeing the answer. */

@@ -5,7 +5,7 @@
 
 export type Scheme = "symmetric" | "asymmetric";
 
-export type Quantized = {
+type Quantized = {
   codes: number[];
   values: number[];
   /** One scale and zero point per group. */
@@ -55,7 +55,7 @@ export function quantizeKeepingOutliers(w: readonly number[], bits: number, thre
   return { ...q, values, outliers };
 }
 
-export type Errors = { meanAbs: number; maxAbs: number; zeroed: number };
+type Errors = { meanAbs: number; maxAbs: number; zeroed: number };
 
 /** How far the read-back values are from the originals, and how many nonzero weights became exactly 0. */
 export function errors(w: readonly number[], values: readonly number[]): Errors {
@@ -68,7 +68,7 @@ export function errors(w: readonly number[], values: readonly number[]): Errors 
 }
 
 /** The middle of the sorted sizes |w|. */
-export const medianSize = (w: readonly number[]) => {
+const medianSize = (w: readonly number[]) => {
   const sorted = w.map(Math.abs).sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)]!;
 };

@@ -2,7 +2,7 @@ import { sampleIndex } from "../../../lib/math";
 
 type Seen = { total: number; next: Map<string, number> };
 /** For each context, the words that followed it and how often. `tables[k]` holds contexts of k words. */
-export type NGrams = { order: number; tables: readonly ReadonlyMap<string, Readonly<Seen>>[]; words: number };
+type NGrams = { order: number; tables: readonly ReadonlyMap<string, Readonly<Seen>>[]; words: number };
 const key = (words: readonly string[]) => words.join("\u0001");
 
 /** An n-gram model of `order` n looks at the n - 1 words before. It keeps the shorter contexts too. */
@@ -20,7 +20,7 @@ export function countNGrams(text: readonly string[], order: number): NGrams {
   return { order, tables, words: tables[0]!.get("")?.next.size ?? 0 };
 }
 
-export type Next = { word: string; count: number; p: number };
+type Next = { word: string; count: number; p: number };
 const lookUp = (model: NGrams, history: readonly string[], k: number) => model.tables[k]!.get(key(history.slice(history.length - k)));
 
 /** The words that followed the last n - 1 words, from the most common. Empty when the context never appeared. */

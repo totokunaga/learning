@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { T, useLang, useT } from "../../../i18n";
-import { Bars, Readout } from "../../../components/viz";
+import { Bars, Readout, Training, useTraining } from "../../../components/viz";
 import { Sentence } from "../shared/Sentence";
-import { Training } from "../shared/Training";
-import { useTraining } from "../shared/useTraining";
 import { ANIMALS, answer, ASK, sentence, startReader, STEPS } from "./who";
 
 const start = (lang: "en" | "ja") => sentence(lang, ANIMALS[lang][0]!, ANIMALS[lang][1]!);

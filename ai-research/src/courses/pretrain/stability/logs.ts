@@ -8,7 +8,7 @@ import { gaussian, rng } from "../../../lib/math";
 export type Kind = "spike" | "diverge" | "overfit" | "slow" | "overflow";
 export const KINDS: readonly Kind[] = ["spike", "diverge", "overfit", "slow", "overflow"];
 type XY = readonly [number, number];
-export type Log = {
+type Log = {
   kind: Kind;
   loss: readonly XY[];
   val: readonly XY[];
@@ -90,5 +90,5 @@ export function logOf(kind: Kind): Log {
 }
 
 /** The order in which the page shows the logs, as runs A to E, so that the list of answers gives nothing away. */
-export const ORDER: readonly Kind[] = ["spike", "overfit", "diverge", "overflow", "slow"];
+const ORDER: readonly Kind[] = ["spike", "overfit", "diverge", "overflow", "slow"];
 export const LOGS: readonly Log[] = ORDER.map(logOf);

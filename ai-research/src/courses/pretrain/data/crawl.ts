@@ -55,7 +55,7 @@ export function identify(text: string): Detected {
 }
 
 /** The first Gopher or C4 rule that the page breaks, or null. */
-export function brokenRule(text: string, spec: Spec): Rule | null {
+function brokenRule(text: string, spec: Spec): Rule | null {
   const units = spec.units(text);
   const lines = text.split("\n").filter((l) => l.trim());
   if (units.length < spec.minLength) return "length";
@@ -89,7 +89,7 @@ export function trainQuality(good: readonly string[], bad: readonly string[], n:
 }
 
 /** From 0 to 1: how much more the page looks like the good text than the bad. */
-export function qualityScore(m: QualityModel, text: string): number {
+function qualityScore(m: QualityModel, text: string): number {
   const all = grams(text, m.n);
   let r = 0;
   for (const g of all) r += Math.log(((m.good.get(g) ?? 0) + 1) / (m.goodTotal + m.size)) - Math.log(((m.bad.get(g) ?? 0) + 1) / (m.badTotal + m.size));
@@ -97,7 +97,7 @@ export function qualityScore(m: QualityModel, text: string): number {
 }
 
 /** True when the page holds `n` units in a row from any test question. */
-export function overlapsTest(text: string, tests: readonly string[], spec: Spec): boolean {
+function overlapsTest(text: string, tests: readonly string[], spec: Spec): boolean {
   const seen = new Set<string>();
   for (const t of tests) for (const s of shingles(spec.units(t), spec.overlap)) seen.add(s);
   return [...shingles(spec.units(text), spec.overlap)].some((s) => seen.has(s));
@@ -118,7 +118,7 @@ export function anonymize(text: string): Piece[] {
   return out;
 }
 
-export type Input = { id: string; text: string };
+type Input = { id: string; text: string };
 export type Settings = { on: Readonly<Record<Step, boolean>>; threshold: number; hideEmails: boolean };
 export type Verdict = {
   id: string;

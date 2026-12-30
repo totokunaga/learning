@@ -4,7 +4,7 @@ import { gaussian, relu, rng, sigmoid } from "../../../lib/math";
 export type Act = "none" | "relu" | "tanh" | "sigmoid";
 
 /** `d` takes the input `z` and the output `a` of the curve, whichever is cheaper to use. */
-export const ACTS: Readonly<Record<Act, { f: (z: number) => number; d: (z: number, a: number) => number }>> = {
+const ACTS: Readonly<Record<Act, { f: (z: number) => number; d: (z: number, a: number) => number }>> = {
   none: { f: (z) => z, d: () => 1 },
   relu: { f: relu, d: (z) => (z > 0 ? 1 : 0) },
   tanh: { f: Math.tanh, d: (_, a) => 1 - a * a },
@@ -42,7 +42,7 @@ export function makeNet(sizes: readonly number[], act: Act, seed: number, { gain
 }
 
 /** `z[l]` holds layer `l`'s totals. `a[l]` holds its input, so `a[net.length]` is the output of the network. */
-export type Trace = { readonly z: readonly Float64Array[]; readonly a: readonly Float64Array[] };
+type Trace = { readonly z: readonly Float64Array[]; readonly a: readonly Float64Array[] };
 
 export function forward(net: Net, x: ArrayLike<number>): Trace {
   const a: Float64Array[] = [Float64Array.from(x)];

@@ -1,8 +1,8 @@
 import { gaussian, mean, range, rng, softmax, sum } from "../../../lib/math";
 
-export const KINDS = 6;
+const KINDS = 6;
 export const EXPERTS = 6;
-export type Item = { x: readonly [number, number]; kind: number; target: number };
+type Item = { x: readonly [number, number]; kind: number; target: number };
 /** Six kinds of tokens around a circle. */
 const CENTERS = range(KINDS).map((k) => [1.75 * Math.cos((k * Math.PI) / 3 + 0.3), 1.75 * Math.sin((k * Math.PI) / 3 + 0.3)] as const);
 /** What the right answer is for each kind: a different straight rule for each. */
@@ -23,7 +23,7 @@ export function makeItems(seed = 4): Item[] {
 export type Mixture = { router: number[][]; experts: number[][] };
 export type Snapshot = { mixture: Mixture; load: number[]; error: number };
 const line = (w: readonly number[], x: readonly [number, number]) => w[0]! * x[0] + w[1]! * x[1] + w[2]!;
-export const routerChances = (m: Mixture, x: readonly [number, number]) => softmax(m.router.map((w) => line(w, x)));
+const routerChances = (m: Mixture, x: readonly [number, number]) => softmax(m.router.map((w) => line(w, x)));
 export const chosen = (m: Mixture, x: readonly [number, number]) => {
   const p = routerChances(m, x);
   return p.indexOf(Math.max(...p));

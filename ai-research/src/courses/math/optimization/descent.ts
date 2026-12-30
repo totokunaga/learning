@@ -1,5 +1,5 @@
 export type CurveId = "bowl" | "valleys";
-export type Curve = { loss: (x: number) => number; slope: (x: number) => number; /** The lowest places, best first. */ minima: readonly number[] };
+type Curve = { loss: (x: number) => number; slope: (x: number) => number; /** The lowest places, best first. */ minima: readonly number[] };
 
 /** `bowl` has slope x, so the step is easy to check by hand. `valleys` has a deep valley on the left and a shallow one on the right. */
 export const CURVES: Readonly<Record<CurveId, Curve>> = {
@@ -15,9 +15,9 @@ export const HILLTOP = 0.15722;
 export const REACH = 3.8;
 export const STEPS = 30;
 
-export type Step = { x: number; loss: number; slope: number };
+type Step = { x: number; loss: number; slope: number };
 export type Ending = "best" | "local" | "diverged" | "bouncing" | "slow";
-export type Descent = { path: readonly Step[]; ending: Ending };
+type Descent = { path: readonly Step[]; ending: Ending };
 
 /** Gradient descent on one parameter: x ← x - rate × slope. Stops early when it leaves the drawing for good. */
 export function descend(id: CurveId, start: number, rate: number): Descent {

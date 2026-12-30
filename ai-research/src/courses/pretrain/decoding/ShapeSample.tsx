@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Choice, Readout, Slider, Stats } from "../../../components/viz";
+import { Choice, Readout, Slider, Stats, finePercent } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { rng } from "../../../lib/math";
 import "../shared/pretrain.css";
@@ -17,7 +17,6 @@ const CUT_NAMES: Readonly<Record<Exclude<Cut, null>, Bi>> = {
   p: { en: "cut (top-p)", ja: "除外（top-p）" },
   min: { en: "cut (min-p)", ja: "除外（min-p）" },
 };
-export const pct = (v: number) => (v >= 0.995 ? "100%" : v >= 0.1 ? `${(v * 100).toFixed(0)}%` : v >= 0.001 ? `${(v * 100).toFixed(1)}%` : v > 0 ? "<0.1%" : "0%");
 
 export function ShapeSample() {
   const t = useT();
@@ -66,7 +65,7 @@ export function ShapeSample() {
             <span className="dec-track">
               <i style={{ width: `${(shaped.scaled[i]! / max) * 100}%` }} />
             </span>
-            <span className="dec-val">{shaped.cut[i] ? t(CUT_NAMES[shaped.cut[i]!]) : pct(shaped.final[i]!)}</span>
+            <span className="dec-val">{shaped.cut[i] ? t(CUT_NAMES[shaped.cut[i]!]) : finePercent(shaped.final[i]!)}</span>
           </div>
         ))}
         <div className={restIn ? "dec-row rest" : "dec-row rest cut"}>
@@ -74,7 +73,7 @@ export function ShapeSample() {
           <span className="dec-track">
             <i style={{ width: `${(restScaled / max) * 100}%` }} />
           </span>
-          <span className="dec-val">{restIn ? pct(restFinal) : t({ en: "cut", ja: "除外" })}</span>
+          <span className="dec-val">{restIn ? finePercent(restFinal) : t({ en: "cut", ja: "除外" })}</span>
         </div>
       </div>
       <p className="pre-note">
@@ -93,8 +92,8 @@ export function ShapeSample() {
       <Stats
         items={[
           { name: { en: "Words in the running", ja: "候補の語" }, value: t({ en: `${kept.toLocaleString()} of ${m.words.length.toLocaleString()}`, ja: `${m.words.length.toLocaleString()}語のうち${kept.toLocaleString()}語` }) },
-          { name: { en: "Chance of the top word", ja: "いちばん上の語の確率" }, value: pct(best) },
-          { name: { en: "Chance of a word never seen after these two", ja: "この2語のあとに一度も出なかった語の確率" }, value: pct(tail) },
+          { name: { en: "Chance of the top word", ja: "いちばん上の語の確率" }, value: finePercent(best) },
+          { name: { en: "Chance of a word never seen after these two", ja: "この2語のあとに一度も出なかった語の確率" }, value: finePercent(tail) },
         ]}
       />
       <Readout>
@@ -110,13 +109,13 @@ export function ShapeSample() {
           />
         ) : kept < m.words.length ? (
           <T
-            en={`${kept} words are left, and the top one gets ${pct(best)}. Almost every draw is a word the book used after "${context}".`}
-            ja={`候補は${kept}語で、いちばん上の語の確率は${pct(best)}です。ほとんどの抽選で、本の中で「${context}」のあとに出た語が選ばれます。`}
+            en={`${kept} words are left, and the top one gets ${finePercent(best)}. Almost every draw is a word the book used after "${context}".`}
+            ja={`候補は${kept}語で、いちばん上の語の確率は${finePercent(best)}です。ほとんどの抽選で、本の中で「${context}」のあとに出た語が選ばれます。`}
           />
         ) : (
           <T
-            en={`At temperature ${s.temperature.toFixed(1)}, the top word gets ${pct(best)} and the words never seen after "${context}" get ${pct(tail)} together. Nothing is cut yet.`}
-            ja={`温度${s.temperature.toFixed(1)}では、いちばん上の語が${pct(best)}、「${context}」のあとに一度も出なかった語が合わせて${pct(tail)}です。まだ何も除外していません。`}
+            en={`At temperature ${s.temperature.toFixed(1)}, the top word gets ${finePercent(best)} and the words never seen after "${context}" get ${finePercent(tail)} together. Nothing is cut yet.`}
+            ja={`温度${s.temperature.toFixed(1)}では、いちばん上の語が${finePercent(best)}、「${context}」のあとに一度も出なかった語が合わせて${finePercent(tail)}です。まだ何も除外していません。`}
           />
         )}
       </Readout>

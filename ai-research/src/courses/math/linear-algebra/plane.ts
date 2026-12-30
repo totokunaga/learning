@@ -12,7 +12,7 @@ export function angle(a: V2, b: V2): number | null {
   return len === 0 ? null : (Math.acos(Math.max(-1, Math.min(1, dot(a, b) / len))) * 180) / Math.PI;
 }
 
-export type Agreement = "same" | "right-angle" | "opposite";
+type Agreement = "same" | "right-angle" | "opposite";
 export const agreement = (a: V2, b: V2): Agreement => {
   const d = dot(a, b);
   return Math.abs(d) < 0.05 ? "right-angle" : d > 0 ? "same" : "opposite";

@@ -16,10 +16,8 @@
   --warn: #fbbf24;
   --bad: #f87171;
   --good: #4ade80;
-  --electron: #38bdf8;
   --off: #334155;
   --on-accent: #0b1020;
-  --oxide: rgb(226 232 240 / .55);
   /* Chart series, in fixed order. Checked for color blindness on --panel. */
   --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181;
   color-scheme: dark;
@@ -36,10 +34,8 @@
   --warn: #b45309;
   --bad: #dc2626;
   --good: #15803d;
-  --electron: #0369a1;
   --off: #cbd5e1;
   --on-accent: #ffffff;
-  --oxide: rgb(100 116 139 / .45);
   --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4;
   color-scheme: light;
 }
@@ -66,7 +62,7 @@ code, .mono { font-family: var(--mono); }
 .rail-item:hover { background: var(--panel-2); color: var(--text); }
 .rail-item:focus-visible { outline: 2px solid var(--accent-2); outline-offset: -2px; }
 .rail-item.active { background: var(--panel-2); color: var(--text); box-shadow: inset 3px 0 0 var(--accent); }
-.rail-num { font-family: var(--mono); font-size: .8rem; opacity: .6; width: 1.2em; flex: none; }
+.rail-num { font-family: var(--mono); font-size: .8rem; opacity: .6; width: 2em; flex: none; }
 .rail-title { font-size: .92rem; }
 .progress { flex: none; margin-top: auto; height: 6px; border-radius: 99px; background: var(--line); overflow: hidden; }
 .progress-fill { height: 100%; background: var(--accent); }
@@ -79,7 +75,7 @@ code, .mono { font-family: var(--mono); }
 article h2 { margin-top: 2em; }
 
 .stage { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 22px 0; overflow: hidden; }
-.stage-title { font-weight: 700; color: var(--accent-2); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 12px; }
+.stage-title { font-weight: 700; color: var(--accent-2); font-size: .95rem; margin-bottom: 12px; }
 .stage-hint { color: var(--text); font-size: .92rem; margin: -4px 0 14px; line-height: 1.55; }
 .stage-hint-label { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: .75rem; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; }
 .stage svg { display: block; max-width: 100%; height: auto; }
@@ -91,10 +87,6 @@ article h2 { margin-top: 2em; }
 .term-tip.below { bottom: auto; top: calc(100% + 8px); }
 
 @keyframes term-in { from { opacity: 0; } }
-
-.steady { display: grid; }
-.steady > * { grid-area: 1 / 1; }
-.steady-ghost { visibility: hidden; }
 
 .callout { display: flex; gap: 12px; padding: 14px 16px; border-radius: var(--radius); background: var(--panel-2); border-left: 4px solid var(--accent); margin: 18px 0; }
 .callout.fact { border-color: var(--warn); }
@@ -222,6 +214,10 @@ article h2 { margin-top: 2em; }
 button.viz-cell { cursor: pointer; }
 .viz-cell.on { box-shadow: inset 0 0 0 2px var(--text); }
 .viz-player-count { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+/* Shown while a small model trains. */
+.viz-training { display: grid; gap: 10px; place-content: center; min-height: 260px; text-align: center; color: var(--muted); }
+.viz-training-bar { width: 220px; height: 8px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; }
+.viz-training-bar > span { display: block; height: 100%; background: var(--accent); }
 .formula { margin: 20px 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
 .formula-math { overflow-x: auto; overflow-y: hidden; }
 .formula .katex-display { margin: .4em 0; }
@@ -235,8 +231,6 @@ button.viz-cell { cursor: pointer; }
 .codewalk-n { display: inline-block; width: 2.6em; padding-right: 1em; text-align: right; color: var(--muted); user-select: none; }
 .codewalk .c { color: var(--muted); } .codewalk .s { color: var(--good); } .codewalk .k { color: var(--accent-2); } .codewalk .n { color: var(--warn); }
 
-.rail-glossary { width: 100%; }
-.rail-num { width: 2em; }
 .gloss-search { width: 100%; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: inherit; font: inherit; }
 .gloss-search:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
 .gloss-home { font-size: .85rem; color: var(--accent); margin-left: 8px; white-space: nowrap; }
@@ -248,4 +242,3 @@ button.viz-cell { cursor: pointer; }
   .rail-menu { display: block; }
   .rail:not(.menu-open) .rail-body { display: none; }
 }
-.stage-title { text-transform: none; font-size: .95rem; letter-spacing: 0; }

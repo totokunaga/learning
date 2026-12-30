@@ -5,7 +5,7 @@ import { answerLogProbs } from "../shared/tinyChat";
 
 export const BETAS = [0.1, 0.5, 1] as const;
 export type Beta = (typeof BETAS)[number];
-export const DPO_STEP = 0.006;
+const DPO_STEP = 0.006;
 
 const sum = (xs: readonly number[]) => xs.reduce((s, x) => s + x, 0);
 

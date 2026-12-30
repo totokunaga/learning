@@ -15,7 +15,7 @@ export const isOn = (shape: ShapeId, row: number, col: number) => SHAPES[shape][
 export type Picture = { shape: ShapeId; light: number };
 export const CONTRAST = 0.35;
 /** The 49 brightness values, shifted so that a medium picture is near 0. */
-export const pixels = ({ shape, light }: Picture): number[] =>
+const pixels = ({ shape, light }: Picture): number[] =>
   range(49).map((i) => light + (isOn(shape, Math.floor(i / 7), i % 7) ? CONTRAST : 0) - 0.42);
 
 const LIGHTS = [0, 0.15, 0.3, 0.45, 0.6] as const;
@@ -39,9 +39,9 @@ export function represent(w: Weights, p: Picture): number[] {
   return z.map((v) => v / n);
 }
 
-export const TEMPERATURE = 0.3;
+const TEMPERATURE = 0.3;
 /** Two views of each source, as picture numbers: `batch[k]` holds a pair. */
-export type Batch = readonly (readonly [number, number])[];
+type Batch = readonly (readonly [number, number])[];
 export function sampleBatch(ignore: Ignore, rand: () => number): Batch {
   return SOURCES[ignore].map((all) => {
     const a = Math.floor(rand() * all.length);

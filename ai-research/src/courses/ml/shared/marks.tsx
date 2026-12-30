@@ -11,7 +11,7 @@ const PATH: Readonly<Record<Shape, (r: number) => string>> = {
   wedge: (r) => `M0 ${r * 1.2}L${r * 1.1} ${-r * 0.8}H${-r * 1.1}Z`,
   diamond: (r) => `M0 ${-r * 1.25}L${r * 1.25} 0L0 ${r * 1.25}L${-r * 1.25} 0Z`,
 };
-export const shapePath = (shape: Shape, r: number) => PATH[shape](r);
+const shapePath = (shape: Shape, r: number) => PATH[shape](r);
 
 /** A data point. The shape repeats what the color says, so color is never the only sign. */
 export function Mark({ x, y, shape, tone, r = 5, hollow = false }: { x: number; y: number; shape: Shape; tone: Tone; r?: number; hollow?: boolean }) {

@@ -3,7 +3,7 @@ import { T, useT, type Bi } from "../../../i18n";
 import { Choice, Plot, Readout, Slider, Stats, toneColor } from "../../../components/viz";
 import "../shared/pretrain.css";
 import { flopsOfModel, LAWS, lossAt, MODELS, optimum, tokensFor, type LawId } from "./chinchilla";
-import { sci } from "../shared/format";
+import { sci, short } from "../shared/format";
 
 const LAW_NAMES: Readonly<Record<LawId, Bi>> = {
   hoffmann: { en: "Hoffmann 2022, as published", ja: "Hoffmann 2022（公表値）" },
@@ -15,7 +15,6 @@ const N_MIN = 7;
 const N_MAX = 13;
 /** Budgets and sizes are set on a log scale, in steps of a tenth of a power of ten. */
 const snap = (v: number) => Math.round(v * 10) / 10;
-const short = (v: number) => (v >= 1e12 ? `${(v / 1e12).toPrecision(3)}T` : v >= 1e9 ? `${(v / 1e9).toPrecision(3)}B` : `${(v / 1e6).toPrecision(3)}M`);
 
 export function SplitBudget() {
   const t = useT();

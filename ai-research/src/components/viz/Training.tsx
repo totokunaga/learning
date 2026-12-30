@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { T } from "../../i18n";
 
 export type Trainable = { step: () => void };
 const finished = new Map<string, Trainable>();
@@ -33,4 +34,18 @@ export function useTraining<M extends Trainable>(key: string, make: () => M, ste
   }, [key, steps]);
   const model = (finished.get(key) as M | undefined) ?? null;
   return { model, progress: model ? 1 : state.key === key ? state.done / steps : 0 };
+}
+
+/** Stands in for a stage while its model trains. */
+export function Training({ progress }: { progress: number }) {
+  return (
+    <div className="viz-training" role="status">
+      <span>
+        <T en={`Training in your browser, ${Math.round(progress * 100)}%`} ja={`ブラウザの中で学習中です（${Math.round(progress * 100)}%）`} />
+      </span>
+      <span className="viz-training-bar">
+        <span style={{ width: `${progress * 100}%` }} />
+      </span>
+    </div>
+  );
 }

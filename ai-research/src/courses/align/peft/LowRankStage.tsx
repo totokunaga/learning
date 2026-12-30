@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
-import { Canvas, Choice, Readout, Slider, Stats } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, Training } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Training } from "../../nlp/shared/Training";
 import { useTuned } from "../shared/useBase";
 import { fullRun, randomLike, STEPS, updateOf } from "./adapters";
 import { fullCount, loraCount, lowRank, type Mat } from "./lowRank";

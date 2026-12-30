@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
-import { Choice, Plot, Readout, Stats, type Tone } from "../../../components/viz";
+import { Choice, Plot, Readout, Stats, Training, type Tone } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Training } from "../../nlp/shared/Training";
 import { merge, modelSize } from "../shared/tinyChat";
 import { useTuned } from "../shared/useBase";
 import { END } from "../shared/world";

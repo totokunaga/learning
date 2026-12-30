@@ -1,4 +1,4 @@
-export type Label = { x: number; y: number; w: number; h: number };
+type Label = { x: number; y: number; w: number; h: number };
 type Box = { left: number; right: number; top: number; bottom: number };
 
 /**

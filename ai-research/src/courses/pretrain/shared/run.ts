@@ -43,7 +43,7 @@ export type Config = {
   readonly gain: number;
 };
 
-export const SMALL: Shape = { context: 6, embed: 8, hidden: 64 };
+const SMALL: Shape = { context: 6, embed: 8, hidden: 64 };
 export const BASE: Config = {
   shape: SMALL,
   steps: 600,
@@ -58,9 +58,11 @@ export const BASE: Config = {
 };
 
 export type Point = { step: number; loss: number; rate: number; norm: number; val: number | null };
+/** The steps of a log that measured the validation loss, as chart points. */
+export const valPoints = (log: readonly Point[]) => log.filter((p) => p.val !== null).map((p) => [p.step, p.val!] as const);
 
 /** Everything needed to continue a run. Without `memory`, AdamW starts its averages from zero again. */
-export type Checkpoint = { step: number; params: Float64Array; memory: Memory | null; log: readonly Point[] };
+type Checkpoint = { step: number; params: Float64Array; memory: Memory | null; log: readonly Point[] };
 
 function hash(a: number, b: number, c: number): number {
   let h = Math.imul(a ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(b + 0x7f4a7c15, 0xc2b2ae35) ^ Math.imul(c + 0x165667b1, 0x27d4eb2f);
@@ -70,13 +72,13 @@ function hash(a: number, b: number, c: number): number {
 }
 
 /** The places in the training text that make up sequence `from` to `from + count` of step `step`. */
-export function positions(seed: number, step: number, from: number, count: number, context: number): Int32Array {
+function positions(seed: number, step: number, from: number, count: number, context: number): Int32Array {
   const room = TRAIN.length - context;
   return Int32Array.from({ length: count }, (_, i) => context + (hash(seed, step, from + i) % room));
 }
 
 const VALID_AT = (context: number) => Int32Array.from(range(1000), (i) => context + Math.floor((i * (VALID.length - context)) / 1000));
-export const validLoss = (shape: Shape, p: Float64Array) => lossOf(shape, p, VALID, VALID_AT(shape.context));
+const validLoss = (shape: Shape, p: Float64Array) => lossOf(shape, p, VALID, VALID_AT(shape.context));
 
 /** The gradient of one optimizer step, added up over its micro-batches. */
 export function batchGradient(config: Config, p: Float64Array, step: number): { loss: number; grad: Float64Array } {

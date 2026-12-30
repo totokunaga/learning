@@ -39,9 +39,9 @@ export type Setup = {
 };
 
 /** Numbers the optimizer keeps per weight: none for plain SGD, one for momentum, two for Adam. */
-export const SLOTS: Readonly<Record<Optimizer, number>> = { sgd: 0, momentum: 1, adam: 2 };
+const SLOTS: Readonly<Record<Optimizer, number>> = { sgd: 0, momentum: 1, adam: 2 };
 
-export type PerParam = { weights: number; grads: number; optimizer: number };
+type PerParam = { weights: number; grads: number; optimizer: number };
 
 /**
  * Bytes per parameter. Mixed precision stores 16-bit weights and gradients, but the optimizer also keeps a 32-bit copy
@@ -65,7 +65,7 @@ export function layerActivations(m: Model, s: Setup): number {
   return s.precision === "fp32" ? 2 * bytes16 : bytes16;
 }
 
-export type Usage = { weights: number; grads: number; optimizer: number; activations: number };
+type Usage = { weights: number; grads: number; optimizer: number; activations: number };
 
 export function usage(m: Model, s: Setup): Usage {
   const p = perParam(s.precision, s.optimizer);

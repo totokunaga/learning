@@ -7,10 +7,10 @@ export type Data = "careful" | "sloppy";
 export const SLOPPY: Readonly<Record<number, number>> = { 1: 5, 3: 4 };
 export const STEPS = 160;
 export const EVERY = 8;
-export const RATE = 0.003;
+const RATE = 0.003;
 
 export type ProbeId = "tuned" | "held" | "sound";
-export type Frame = {
+type Frame = {
   step: number;
   /** The loss on the answers of the chats it is trained on. */
   train: number;

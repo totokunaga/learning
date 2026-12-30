@@ -1,9 +1,8 @@
 import { useMemo, useState } from "react";
 import { clamp, rng } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Handle, Plot, Readout, Slider, Stats, toneColor, type Tone } from "../../../components/viz";
+import { Choice, Handle, Plot, Readout, Slider, Stats, toneColor, useRun, type Tone } from "../../../components/viz";
 import { Mark, type Shape } from "../shared/marks";
-import { useRun } from "../shared/useRun";
 import { BAD_START, DATASETS, begin, bestCost, cost, glide, glideToEnd, randomStart, territory, type DatasetId, type KMeans } from "./kmeans";
 
 const NAMES: Readonly<Record<DatasetId, Bi>> = {

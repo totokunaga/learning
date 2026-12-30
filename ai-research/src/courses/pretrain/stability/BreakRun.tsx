@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Slider, Stats, toneColor, type Point as XY } from "../../../components/viz";
-import { useRun } from "../../ml/shared/useRun";
-import { BASE, type Point } from "../shared/run";
+import { Choice, Plot, Readout, Slider, Stats, toneColor, useRun } from "../../../components/viz";
+import { BASE, valPoints, type Point } from "../shared/run";
 import { smooth } from "../shared/smooth";
 import "../shared/pretrain.css";
 import { attempts, LETTER_LOSS, PEAKS, type Attempt, type Outcome } from "./breaking";
@@ -21,8 +20,6 @@ const OUTCOME: Readonly<Record<Outcome, Bi>> = {
 const TOP = 5;
 const STEPS = BASE.steps;
 type Result = { peak: number; warmup: number; runs: readonly Attempt[] };
-
-const valPoints = (log: readonly Point[]): XY[] => log.filter((p) => p.val !== null).map((p) => [p.step, p.val!] as const);
 
 export function BreakRun() {
   const t = useT();

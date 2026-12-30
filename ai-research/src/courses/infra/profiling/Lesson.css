@@ -3,8 +3,6 @@
 .viz-canvas svg .prof-block-label { font-size: 11px; fill: var(--panel); font-weight: 700; pointer-events: none; }
 .viz-canvas svg .prof-block-label.dark { fill: var(--text); }
 .prof-track { fill: color-mix(in srgb, var(--panel-2) 70%, transparent); stroke: var(--line); stroke-width: 1; }
-.prof-wait-bg { fill: var(--panel-2); }
-.prof-wait-line { stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: 2; }
 .prof-key { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem; }
 .prof-key li { display: flex; align-items: flex-end; gap: 6px; }
 .prof-key i { display: inline-block; width: 14px; border-radius: 2px; margin-bottom: 3px; }

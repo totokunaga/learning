@@ -13,7 +13,7 @@ export const RAW: Mat = [
 export const ODD = 2;
 export const withOdd = (raw: Mat): Mat => raw.map((row, r) => (r === ODD ? row.map((v) => v * 10) : row));
 
-export type Group = { readonly middle: number; readonly size: number };
+type Group = { readonly middle: number; readonly size: number };
 const measure = (v: readonly number[], kind: NormKind): Group => (kind === "rms" ? { middle: 0, size: Math.sqrt(mean(v.map((x) => x * x))) } : { middle: mean(v), size: Math.sqrt(variance(v)) });
 
 /** The numbers that cell (r, c) is compared with: its column in batch norm, its row in the other two. */

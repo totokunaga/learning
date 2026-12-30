@@ -9,7 +9,7 @@ import { buildWorld, END, type Example, type World } from "./world";
  * Every page of this phase starts from this base model. Its random start differs by language, chosen so that both
  * languages end up with a base model that knows most facts. Other starts know fewer.
  */
-export const SHAPE = { context: 16, size: 16, heads: 2, layers: 2, hidden: 32 } as const;
+const SHAPE = { context: 16, size: 16, heads: 2, layers: 2, hidden: 32 } as const;
 const SEED: Readonly<Record<Lang, number>> = { en: 5, ja: 3 };
 export const PRETRAIN_STEPS = 600;
 const BATCH = 16;
@@ -54,7 +54,7 @@ export function cloneModel(m: Tiny): Tiny {
 }
 
 /** The average cross-entropy over the tokens of an example that count. */
-export function exampleLoss(m: Tiny, e: Example, tape: Tape): Node {
+function exampleLoss(m: Tiny, e: Example, tape: Tape): Node {
   return tape.loss(run(m, e.ids.slice(0, -1), tape).logits, e.ids.slice(1).map((t, i) => (e.learn[i + 1] ? t : -1)));
 }
 
@@ -129,7 +129,7 @@ export function newLora(m: Tiny, rank: number, alpha: number, targets: readonly 
   };
 }
 
-export const loraTables = (l: Lora): Node[] => l.pairs.flatMap((p) => l.targets.map((t) => [p[t]!.A, p[t]!.B]).flat());
+const loraTables = (l: Lora): Node[] => l.pairs.flatMap((p) => l.targets.map((t) => [p[t]!.A, p[t]!.B]).flat());
 export const loraSize = (l: Lora) => loraTables(l).reduce((s, n) => s + n.v.length, 0);
 export const modelSize = (m: Tiny) => tables(m).reduce((s, n) => s + n.v.length, 0);
 

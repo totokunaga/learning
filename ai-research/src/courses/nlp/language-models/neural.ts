@@ -1,10 +1,10 @@
 import { gaussian, range, rng, softmax } from "../../../lib/math";
 
 /** Fills the window before a sentence has enough words. */
-export const START = "<start>";
-export type Config = { window: number; size: number; hidden: number; seed: number };
+const START = "<start>";
+type Config = { window: number; size: number; hidden: number; seed: number };
 /** `E` is one row per word, `W1` and `b1` make the hidden layer, `W2` and `b2` make one logit per word. */
-export type NeuralLM = Config & { words: readonly string[]; index: ReadonlyMap<string, number>; params: { E: Float64Array; W1: Float64Array; b1: Float64Array; W2: Float64Array; b2: Float64Array } };
+type NeuralLM = Config & { words: readonly string[]; index: ReadonlyMap<string, number>; params: { E: Float64Array; W1: Float64Array; b1: Float64Array; W2: Float64Array; b2: Float64Array } };
 type Params = NeuralLM["params"];
 const KEYS = ["E", "W1", "b1", "W2", "b2"] as const;
 

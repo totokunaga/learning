@@ -11,7 +11,7 @@ export const NOUNS: Readonly<Record<Group, Bi<readonly string[]>>> = {
 };
 
 /** Made-up sentence patterns. `_` is the noun. The Japanese is already split into words. */
-export const PATTERNS: Readonly<Record<Group, Bi<readonly string[]>>> = {
+const PATTERNS: Readonly<Record<Group, Bi<readonly string[]>>> = {
   animal: {
     en: ["the _ sleeps outside", "a hungry _ sleeps", "we feed the _", "the _ runs and plays", "a small _ plays outside", "the hungry _ eats grass"],
     ja: ["_ が 外 で 眠る", "おなか を すかせた _ が 眠る", "_ に えさ を やる", "_ が 走って 遊ぶ", "小さい _ が 外 で 遊ぶ", "おなか を すかせた _ が 草 を かむ"],

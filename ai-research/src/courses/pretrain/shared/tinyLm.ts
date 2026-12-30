@@ -37,7 +37,7 @@ export function start(shape: Shape, seed: number, gain = 1): Float64Array {
 }
 
 /** Rounds a number the way a number format would. */
-export type Round = (x: number) => number;
+type Round = (x: number) => number;
 
 /**
  * The average loss, in nats, of predicting the letter at each position in `at` from the letters before it. With `grad`,
@@ -110,7 +110,7 @@ export function lossOf(shape: Shape, p: Float64Array, text: Uint8Array, at: Arra
   return total * share;
 }
 
-export type AdamW = { readonly b1: number; readonly b2: number; readonly eps: number; readonly decay: number };
+type AdamW = { readonly b1: number; readonly b2: number; readonly eps: number; readonly decay: number };
 export const ADAMW: AdamW = { b1: 0.9, b2: 0.95, eps: 1e-8, decay: 0.01 };
 /** AdamW's memory: the recent average of each gradient and of its square, and the number of steps so far. */
 export type Memory = { m: Float64Array; v: Float64Array; t: number };
@@ -140,7 +140,3 @@ export function clip(g: Float64Array, max: number): number {
   return norm;
 }
 
-/** Random places in `text` that have a full context before them. */
-export function drawBatch(rand: () => number, text: Uint8Array, context: number, size: number): Int32Array {
-  return Int32Array.from({ length: size }, () => context + Math.floor(rand() * (text.length - context)));
-}

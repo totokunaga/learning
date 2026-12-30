@@ -4,7 +4,7 @@ export type Bell = { mean: number; sd: number };
 
 /** Where the samples really come from. The student never sees this until they ask. */
 export const SOURCE: Bell = { mean: 5, sd: 1.4 };
-export const COUNT = 8;
+const COUNT = 8;
 export const SD_RANGE = [0.7, 3] as const;
 
 export const density = (x: number, { mean: m, sd }: Bell) => Math.exp(-((x - m) ** 2) / (2 * sd ** 2)) / (sd * Math.sqrt(2 * Math.PI));

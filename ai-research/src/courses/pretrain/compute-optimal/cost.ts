@@ -3,7 +3,7 @@
  * without sparsity: the datasheet lists 1,979 teraFLOPS "with sparsity", which is twice the dense rate. Model FLOPs
  * utilization (MFU) is the share of that peak a real run achieves.
  */
-export const H100_BF16_DENSE = 989e12;
+const H100_BF16_DENSE = 989e12;
 
 export const trainingFlops = (n: number, d: number) => 6 * n * d;
 export const gpuHours = (flops: number, mfu: number) => flops / (H100_BF16_DENSE * mfu) / 3600;

@@ -3,7 +3,7 @@ import { Bars, Choice, Readout, Stats } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { ANSWERS, chanceFirst, fit, guessedRight, PAIRS, RIGHT_WRONG_PAIRS, score, simulate, wrongOverRight, type AnswerId, type Feature, type Label, type LabelerId } from "./bt";
 
-export const TEXT: Readonly<Record<AnswerId, Bi>> = {
+const TEXT: Readonly<Record<AnswerId, Bi>> = {
   short: { en: "Canberra.", ja: "キャンベラです。" },
   myth: { en: "The capital is Canberra, not Sydney, as many people think.", ja: "首都はキャンベラです。よく誤解されますが、シドニーではありません。" },
   wrong: { en: "Sydney.", ja: "シドニーです。" },

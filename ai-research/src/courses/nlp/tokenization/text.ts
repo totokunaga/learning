@@ -1,4 +1,4 @@
-import { pairCounts, ranksOf, split, train, type Pair, type Word } from "./bpe";
+import { ranksOf, split, train, type Pair, type Word } from "./bpe";
 
 export const END = "<|endoftext|>";
 /** GPT-2's rule for cutting text before the merges: a space sticks to the word after it, and no token crosses this cut. */
@@ -15,7 +15,7 @@ export type Token = {
   bytes: readonly number[];
   special?: boolean;
 };
-export type Tokenizer = { merges: readonly Pair[] };
+type Tokenizer = { merges: readonly Pair[] };
 
 export function learn(text: string, n: number): Tokenizer {
   const counts = new Map<string, number>();
@@ -52,4 +52,3 @@ export function encode({ merges }: Tokenizer, text: string, n = merges.length): 
 
 export const decode = (tokens: readonly Token[]) => new TextDecoder().decode(Uint8Array.from(tokens.flatMap((t) => (t.special ? [...encoder.encode(END)] : t.bytes))));
 export const byteLength = (s: string) => encoder.encode(s).length;
-export { pairCounts };

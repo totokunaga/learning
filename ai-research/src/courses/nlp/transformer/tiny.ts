@@ -33,7 +33,7 @@ const geluSlope = (x: number) => (gelu(x + 1e-5) - gelu(x - 1e-5)) / 2e-5;
 export type Part = "attention" | "mlp";
 /** One stop on the way up. `x` is the residual stream after the stop, and `added` is what the stop added to it. */
 export type Stop = { id: string; block: number; part: Part | "embed"; x: Node; added: Node; look?: Node[] };
-export type Trace = { stops: Stop[]; logits: Node };
+type Trace = { stops: Stop[]; logits: Node };
 
 /** Runs the model on token ids. A part whose id is in `cut` adds nothing. */
 export function run(m: Tiny, ids: readonly number[], tape: Tape, cut: ReadonlySet<string> = new Set()): Trace {

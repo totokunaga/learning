@@ -3,7 +3,7 @@ import { useT, type Bi } from "../../../i18n";
 import { Canvas, Handle, toneColor, type Frame, type Tone } from "../../../components/viz";
 import "../shared/shared.css";
 
-export type ColumnSet = { id: string; tone: Tone; values: readonly number[]; name: Bi };
+type ColumnSet = { id: string; tone: Tone; values: readonly number[]; name: Bi };
 
 /** Probabilities as columns. The student drags the tops of one set. */
 export function Columns({

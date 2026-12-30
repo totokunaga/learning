@@ -6,10 +6,10 @@ import { range } from "../../../lib/math";
  * sum of one chunk. In N − 1 steps of all-gather, the finished chunks travel around the ring until every GPU has all.
  */
 
-export type Phase = "start" | "reduce-scatter" | "all-gather";
-export type Send = { from: number; to: number; chunk: number };
+type Phase = "start" | "reduce-scatter" | "all-gather";
+type Send = { from: number; to: number; chunk: number };
 
-export type RingFrame = {
+type RingFrame = {
   phase: Phase;
   /** The step within the phase, from 1. Zero at the start. */
   step: number;

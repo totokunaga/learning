@@ -17,7 +17,7 @@ export const wordsOf = (mood: Mood, lang: "en" | "ja") => [...START[lang], LAST[
 
 type Weights = { q: Mat; k: Mat; v: Mat };
 /** Hand-made too. Head "who": verbs and pronouns ask for a noun. Head "how": nouns and pronouns ask for a state. */
-export const HEADS: Readonly<Record<HeadName, Weights>> = {
+const HEADS: Readonly<Record<HeadName, Weights>> = {
   who: {
     q: [[0, 0, 0, 0], [3, 0, 0, 0], [3, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],
     k: [[3, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]],

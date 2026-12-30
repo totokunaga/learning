@@ -2,8 +2,7 @@ import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { range, rng } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Readout, Slider, Stats, plain, toneColor } from "../../../components/viz";
-import { useRun } from "../shared/useRun";
+import { Canvas, Readout, Slider, Stats, plain, toneColor, useRun } from "../../../components/viz";
 import { ACTIONS, COLS, FIRST_WALLS, GOAL, PIT, ROWS, START, bestAction, episode, episodes, isEnd, newAgent, plan, shortest, step, toggleWall, type Action, type Agent, type World } from "./grid";
 
 const WORD: Readonly<Record<Action, Bi>> = {

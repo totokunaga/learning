@@ -2,7 +2,7 @@ import { clamp, dot, gaussian, mean, range, rng } from "../../../lib/math";
 import type { Point } from "../../../components/viz";
 import { leastSquares } from "../shared/linear";
 
-export const POINTS = 20;
+const POINTS = 20;
 export const FOLDS = 5;
 export const TOP_DEGREE = 12;
 const NOISE = 0.25;
@@ -10,7 +10,7 @@ const NOISE = 0.25;
 /** Made up. The page never draws this rule, because in real work nobody knows it. */
 const truth = (x: number) => Math.sin(2.2 * Math.PI * x + 0.4) * 0.8 + 0.6 * x;
 
-export type Example = { at: Point; fold: number };
+type Example = { at: Point; fold: number };
 /** The seed was picked so that every fold shows the point of the page. Most seeds show it for some folds only. */
 const { examples, unseen } = (() => {
   const rand = rng(3110);
@@ -34,16 +34,16 @@ export const UNSEEN = unseen;
 /** Powers of x up to `degree`, mixed into Chebyshev polynomials so that the arithmetic stays exact enough. */
 const powers = (x: number, degree: number) => range(degree + 1).map((k) => Math.cos(k * Math.acos(clamp(2 * x - 1, -1, 1))));
 
-export type Curve = readonly number[];
+type Curve = readonly number[];
 /** The polynomial with the smallest squared error on `points`, plus `lambda` times its squared weights. */
-export const fit = (points: readonly Point[], degree: number, lambda: number): Curve =>
+const fit = (points: readonly Point[], degree: number, lambda: number): Curve =>
   leastSquares(points.map(([x]) => powers(x, degree)), points.map(([, y]) => y), lambda || 1e-9);
 export const valueOf = (c: Curve, x: number) => dot(c, powers(x, c.length - 1));
 /** The square root of the average squared error, so it has the same unit as y. */
-export const typicalMiss = (c: Curve, points: readonly Point[]) => Math.sqrt(mean(points.map(([x, y]) => (valueOf(c, x) - y) ** 2)));
+const typicalMiss = (c: Curve, points: readonly Point[]) => Math.sqrt(mean(points.map(([x, y]) => (valueOf(c, x) - y) ** 2)));
 
-export type Held = number | "all";
-export type Result = { curves: readonly { fold: number; curve: Curve }[]; train: number; validation: number };
+type Held = number | "all";
+type Result = { curves: readonly { fold: number; curve: Curve }[]; train: number; validation: number };
 
 /** Fits without the held-out fifth and scores on it. With `"all"`, every fifth takes its turn, and the errors are averaged. */
 export function evaluate(degree: number, lambda: number, held: Held): Result {
@@ -58,7 +58,7 @@ export function evaluate(degree: number, lambda: number, held: Held): Result {
 /** Trains on all twenty points with the chosen settings, then scores on the test set. */
 export const testError = (degree: number, lambda: number) => typicalMiss(fit(EXAMPLES.map((e) => e.at), degree, lambda), UNSEEN);
 
-export type Verdict = "simple" | "good" | "lucky" | "wild";
+type Verdict = "simple" | "good" | "lucky" | "wild";
 /** `lucky` is a low error on one held-out fifth that the other fifths do not confirm. */
 export function verdict(degree: number, lambda: number, held: Held): Verdict {
   const r = evaluate(degree, lambda, held);

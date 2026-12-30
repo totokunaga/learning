@@ -14,7 +14,7 @@ export type Frame = {
 export const STEPS = 600;
 export const EVERY = 10;
 export const GRID = linspace(-3, 3, 61);
-export const wave = (x: number) => Math.sin(1.5 * x);
+const wave = (x: number) => Math.sin(1.5 * x);
 
 const HIDDEN = 24;
 const BATCH = 16;
@@ -27,7 +27,7 @@ const noisy = (seed: number, n: number): readonly Pair[] => {
   const random = rng(seed);
   return linspace(-3, 3, n).map((x) => [x, wave(x) + 0.1 * gaussian(random)] as const);
 };
-export const TRAIN = noisy(1, 64);
+const TRAIN = noisy(1, 64);
 export const HELD_OUT = noisy(2, 40);
 
 /** One hidden layer with tanh and dropout. `w` holds input weights, biases, output weights, and one last bias. */

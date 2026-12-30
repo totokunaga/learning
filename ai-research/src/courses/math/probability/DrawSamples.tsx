@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Legend, Plot, Readout, plain, toneColor, useTicker } from "../../../components/viz";
+import { Canvas, Choice, Legend, Plot, Readout, percent, plain, toneColor, useTicker } from "../../../components/viz";
 import { ENOUGH, GAMES, MOST, estimate, expected, history, line, play, type GameId } from "./sampling";
 import "../shared/shared.css";
 import "./Lesson.css";
@@ -18,7 +18,6 @@ const ABOUT: Readonly<Record<GameId, Bi>> = {
 };
 const STEPS = [1, 10, 100, 1000] as const;
 const fixed = (v: number) => v.toFixed(2);
-const percent = (v: number) => `${Math.round(v * 100)}%`;
 
 export function DrawSamples() {
   const t = useT();

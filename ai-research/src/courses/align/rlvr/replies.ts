@@ -4,7 +4,7 @@ import type { Bi, Lang } from "../../../i18n";
  * Replies a model might write to "What is 1/2 + 1/4?". `right` is what a careful person would decide. A reply with no
  * words is stored as `tex`, the same in both languages.
  */
-export type Reply = { id: string; right: boolean; name: Bi } & ({ tex: string } | { text: Bi });
+type Reply = { id: string; right: boolean; name: Bi } & ({ tex: string } | { text: Bi });
 
 export const QUESTION: Bi = { en: "What is 1/2 + 1/4?", ja: "1/2 + 1/4 はいくつですか？" };
 

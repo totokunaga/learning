@@ -4,7 +4,7 @@ import { transpose, type Mat } from "../../../lib/math";
 export const SCORES: Mat = [[4, 2], [1, 5], [3, 3]];
 export const WEIGHTS: Mat = [[2, 0], [1, 3]];
 
-export type Frame = {
+type Frame = {
   /** The cell being filled. */
   r: number;
   c: number;

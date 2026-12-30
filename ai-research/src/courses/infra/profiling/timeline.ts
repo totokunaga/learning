@@ -8,7 +8,7 @@ export type Lane = "loader" | "cpu" | "gpu" | "net";
 export type Kind = "load" | "launch" | "wait" | "matmul" | "elementwise" | "optimizer" | "allReduce";
 export type Block = { lane: Lane; kind: Kind; start: number; end: number };
 
-export type Run = {
+type Run = {
   /** CPU time to load and prepare one batch. */
   loadMs: number;
   /** Loader workers prepare the next batch while this step runs, so the CPU does not wait for it. */
@@ -31,7 +31,7 @@ export type Run = {
 };
 
 /** Matrix multiplies reach this share of the GPU's peak FLOP/s; nothing else counts as model FLOPs. */
-export const MATMUL_SPEED = 0.75;
+const MATMUL_SPEED = 0.75;
 
 export function simulate(run: Run): Block[] {
   const blocks: Block[] = [];

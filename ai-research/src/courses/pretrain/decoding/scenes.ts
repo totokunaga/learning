@@ -3,7 +3,7 @@ import type { WordModel } from "./lm";
 
 /** The two words a demo starts from, in the book's own language. They are the data the demos run on. */
 export type Pick = "a" | "b" | "c";
-export type Starts = Readonly<Record<Lang, Readonly<Record<Pick, readonly string[]>>>>;
+type Starts = Readonly<Record<Lang, Readonly<Record<Pick, readonly string[]>>>>;
 
 /** For shaping: one context where the model is sure, one with many good choices, and one where it is unsure. */
 export const SHAPE_STARTS: Starts = {

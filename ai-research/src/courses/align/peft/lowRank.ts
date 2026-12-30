@@ -2,7 +2,7 @@
 export type Mat = readonly (readonly number[])[];
 
 /** Eigenvalues and eigenvectors of a symmetric matrix by Jacobi rotations, largest first. Fine for small matrices. */
-export function symmetricEigen(m: Mat): { values: number[]; vectors: number[][] } {
+function symmetricEigen(m: Mat): { values: number[]; vectors: number[][] } {
   const n = m.length;
   const a = m.map((r) => [...r]);
   const v: number[][] = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));

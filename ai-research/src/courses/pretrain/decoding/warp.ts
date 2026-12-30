@@ -6,7 +6,7 @@ export const PLAIN: Settings = { temperature: 1, topK: 0, topP: 1, minP: 0 };
 
 /** Which rule removed a word, or null if it is still in the running. */
 export type Cut = "temperature" | "k" | "p" | "min" | null;
-export type Shaped = {
+type Shaped = {
   /** The chances after temperature, before any word is cut. */
   readonly scaled: Float64Array;
   /** The chances a word is actually drawn with: cut words get 0 and the rest are scaled up to add to 1. */

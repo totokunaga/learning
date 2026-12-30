@@ -1,35 +1,22 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Choice, Readout, Stats } from "../../../components/viz";
+import { useMemo, useState } from "react";
+import { Choice, Readout, Stats, Training, percent } from "../../../components/viz";
 import { T, useLang, type Bi } from "../../../i18n";
-import { Training } from "../../nlp/shared/Training";
-import type { Tiny } from "../../nlp/transformer/tiny";
-import { unsureThings } from "../shared/policy";
-import { cloneModel } from "../shared/tinyChat";
 import { usePolicy } from "../shared/useBase";
 import { chanceRight, GROUP_SIZES, grpoStep, sampleGroup, type GroupSize, type Member } from "./grpo";
 
 const SIZES = Object.fromEntries(GROUP_SIZES.map((g) => [String(g), { en: `${g} answers`, ja: `${g}個の答え` }])) as Readonly<Record<`${GroupSize}`, Bi>>;
-const pct = (p: number) => `${Math.round(p * 100)}%`;
 
 export function GrpoStage() {
   const lang = useLang();
-  const { base, model: trained, progress } = usePolicy(lang);
-  const ref = trained?.model ?? null;
-  const policy = useRef<Tiny | null>(null);
-  const [version, setVersion] = useState(0);
   const [thingIndex, setThingIndex] = useState("0");
   const [size, setSize] = useState<`${GroupSize}`>("8");
   const [group, setGroup] = useState<Member[] | null>(null);
   const [draws, setDraws] = useState(0);
   const [updates, setUpdates] = useState(0);
-  const reset = () => {
-    policy.current = ref ? cloneModel(ref) : null;
+  const { base, ref, policy, version, changed, reset, things, progress } = usePolicy(lang, () => {
     setGroup(null);
     setUpdates(0);
-    setVersion((v) => v + 1);
-  };
-  useEffect(reset, [ref]);
-  const things = useMemo(() => (ref && base ? unsureThings(ref, base.world, 3) : []), [ref, base]);
+  });
   const thing = things[Number(thingIndex)];
   const right = useMemo(() => (policy.current && base && thing ? chanceRight(policy.current, base.world, thing) : 0), [version, base, thing]);
   if (!base || !ref || !thing || !policy.current) return <Training progress={progress} />;
@@ -47,7 +34,7 @@ export function GrpoStage() {
     grpoStep(policy.current!, world, thing, group);
     setUpdates(updates + 1);
     setGroup(null);
-    setVersion((v) => v + 1);
+    changed();
   };
   const mean = group ? group.reduce((s, a) => s + a.reward, 0) / group.length : 0;
   const allSame = group !== null && group.every((a) => a.reward === group[0]!.reward);
@@ -110,7 +97,7 @@ export function GrpoStage() {
       <Stats
         items={[
           { name: { en: "group's mean reward", ja: "グループの平均の報酬" }, value: group ? mean.toFixed(2) : "−" },
-          { name: { en: `chance of "${color}" first`, ja: `最初が「${color}」になる確率` }, value: `${pct(right)} (${pct(right0)})` },
+          { name: { en: `chance of "${color}" first`, ja: `最初が「${color}」になる確率` }, value: `${percent(right)} (${percent(right0)})` },
           { name: { en: "updates", ja: "更新の回数" }, value: String(updates) },
           { name: { en: "right answers in this group", ja: "このグループの正しい答え" }, value: group ? `${group.filter((x) => x.reward).length} / ${group.length}` : "−" },
         ]}
@@ -118,8 +105,8 @@ export function GrpoStage() {
       <Readout>
         {!group ? (
           <T
-            en={`The policy gives "${color}" a ${pct(right)} chance to start the answer. Sample ${size} answers to the same question, and comparing the group shows how each answer did against the others.`}
-            ja={`方策が、答えを「${color}」で始める確率は${pct(right)}です。同じ質問への答えを${size}個サンプリングすると、それぞれの答えがほかと比べてどうだったかが、グループからわかります。`}
+            en={`The policy gives "${color}" a ${percent(right)} chance to start the answer. Sample ${size} answers to the same question, and comparing the group shows how each answer did against the others.`}
+            ja={`方策が、答えを「${color}」で始める確率は${percent(right)}です。同じ質問への答えを${size}個サンプリングすると、それぞれの答えがほかと比べてどうだったかが、グループからわかります。`}
           />
         ) : allSame ? (
           <T

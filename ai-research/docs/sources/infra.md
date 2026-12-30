@@ -2,7 +2,7 @@
 
 claim | source URL
 
-Hardware figures are dense (no sparsity) and for the SXM versions unless the page says otherwise.
+Hardware figures are dense, without sparsity, and for the SXM versions unless the page says otherwise.
 
 ## Shared hardware table (`src/courses/infra/shared/gpus.ts`)
 

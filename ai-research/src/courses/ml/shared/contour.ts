@@ -1,6 +1,6 @@
 import type { Point } from "../../../components/viz";
 
-export type Segment = readonly [Point, Point];
+type Segment = readonly [Point, Point];
 
 /** Where `f` crosses `level`, as short line segments (marching squares on a grid with straight edges). */
 export function contour(f: (x: number, y: number) => number, xs: readonly number[], ys: readonly number[], level: number): Segment[] {

@@ -6,7 +6,7 @@ export type Labeling = readonly boolean[];
 export const labelings = (n: number): Labeling[] => range(2 ** n).map((code) => range(n).map((i) => (code >> i) % 2 === 1));
 
 /** Points on one side satisfy `normal · p > offset`. */
-export type Border = { normal: Point; offset: number; margin: number };
+type Border = { normal: Point; offset: number; margin: number };
 
 /**
  * The straight border that separates the two colors with the widest gap, or null when none does. Whether one direction

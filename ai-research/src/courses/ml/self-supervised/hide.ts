@@ -80,7 +80,7 @@ export const visible = (sentence: readonly string[], at: number, mode: Mode): (s
   ...(mode === "masked" ? sentence.slice(at + 1) : []),
 ];
 
-export type Guess = { word: string; p: number };
+type Guess = { word: string; p: number };
 
 /**
  * Guesses a hidden word from counts alone: how often each word appeared in the text, and how often it had each of these

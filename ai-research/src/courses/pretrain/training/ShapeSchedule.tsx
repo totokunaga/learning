@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Slider, Stats, toneColor, type Point as XY } from "../../../components/viz";
-import { useRun } from "../../ml/shared/useRun";
-import { BASE, rateAt, train, type Decay, type Point, type Schedule } from "../shared/run";
+import { Choice, Plot, Readout, Slider, Stats, toneColor, useRun } from "../../../components/viz";
+import { BASE, rateAt, train, valPoints, type Decay, type Point, type Schedule } from "../shared/run";
 import { smooth } from "../shared/smooth";
 import "../shared/pretrain.css";
 
@@ -14,8 +13,6 @@ const DECAYS: Readonly<Record<Decay, Bi>> = {
 };
 const STEPS = BASE.steps;
 type Result = { schedule: Schedule; log: readonly Point[]; val: number };
-
-const valPoints = (log: readonly Point[]): XY[] => log.filter((p) => p.val !== null).map((p) => [p.step, p.val!] as const);
 
 export function ShapeSchedule() {
   const t = useT();

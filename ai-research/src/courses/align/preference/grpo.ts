@@ -6,12 +6,12 @@ import type { World } from "../shared/world";
 
 export const GROUP_SIZES = [4, 8, 16] as const;
 export type GroupSize = (typeof GROUP_SIZES)[number];
-export const GRPO_STEP = 0.01;
+const GRPO_STEP = 0.01;
 
 export type Member = { ids: number[]; reward: number; advantage: number };
 
 /** A checkable reward: 1 when the answer's first word is the thing's color, else 0. */
-export const rewardOf = (world: World, thing: string, ids: readonly number[]) => {
+const rewardOf = (world: World, thing: string, ids: readonly number[]) => {
   const color = world.colors.find(([t]) => t === thing)![1];
   return ids[0] === world.id(color) ? 1 : 0;
 };

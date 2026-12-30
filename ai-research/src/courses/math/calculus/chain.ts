@@ -2,11 +2,11 @@
 export const DISTANCE = 2;
 export const TRUTH = 24;
 
-export const predict = (w: number) => DISTANCE * w;
-export const lossOf = (p: number) => (p - TRUTH) ** 2;
+const predict = (w: number) => DISTANCE * w;
+const lossOf = (p: number) => (p - TRUTH) ** 2;
 
 export type Link = { from: number; to: number };
-export type Chain = {
+type Chain = {
   /** Where the nudge moves each value. */
   w: Link;
   p: Link;

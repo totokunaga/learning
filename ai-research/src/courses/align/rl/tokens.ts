@@ -4,7 +4,7 @@ import { answerLogProbs, nextProbs } from "../shared/tinyChat";
 import type { World } from "../shared/world";
 
 /** How far each push moves the weights. */
-export const PUSH = 0.008;
+const PUSH = 0.008;
 export const BETAS = [0, 0.5] as const;
 export type Beta = (typeof BETAS)[number];
 

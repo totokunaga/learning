@@ -1,12 +1,11 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT } from "../../../i18n";
-import { Plot, Readout, Stats, toneColor } from "../../../components/viz";
+import { Plot, Readout, Stats, percent, toneColor } from "../../../components/viz";
 import { SPECS } from "./crawl";
 import { BANDS, bandsCaught, catchChance, HASHES, hashSeeds, jaccard, matches, ROWS, shingles, signature } from "./minhash";
 import { PAGES } from "./pages";
 import { PRESETS } from "./variants";
 
-const percent = (v: number) => `${Math.round(v * 100)}%`;
 
 export function NearDuplicates() {
   const t = useT();

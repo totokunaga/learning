@@ -25,23 +25,23 @@ export function exam(world: World): Question[] {
 }
 
 /** The reward a program gives: 1 when the answer starts with the right word, else 0. */
-export const verified = (q: Question, ids: readonly number[]) => (ids[0] === q.want ? 1 : 0);
+const verified = (q: Question, ids: readonly number[]) => (ids[0] === q.want ? 1 : 0);
 
 /** The chance that one sample starts with the right word. */
-export const chance = (m: Tiny, q: Question) => nextProbs(m, q.prompt)[q.want]!;
+const chance = (m: Tiny, q: Question) => nextProbs(m, q.prompt)[q.want]!;
 
 /** SFT stops once the average first-try chance over the exam's color questions reaches this, or after MAX_SFT steps. */
-export const START_TARGET = 0.5;
-export const MAX_SFT = 40;
+const START_TARGET = 0.5;
+const MAX_SFT = 40;
 /** RL rounds; each one samples a group for every question and takes one GRPO-style step on it. */
 export const RL_ROUNDS = 20;
 export const GROUP = 8;
-export const RL_STEP = 0.01;
+const RL_STEP = 0.01;
 /** Samples per question when measuring pass@k. Chen and others used 200. */
 export const SAMPLES = 32;
 
 /** One GRPO-style round over the exam, without clipping or KL. Returns how many groups had every reward equal. */
-export function rlRound(m: Tiny, world: World, questions: readonly Question[], rand: () => number): number {
+function rlRound(m: Tiny, world: World, questions: readonly Question[], rand: () => number): number {
   let flat = 0;
   for (const q of questions) {
     const ids = Array.from({ length: GROUP }, () => sampleAnswer(m, world, q.prompt, rand).ids);

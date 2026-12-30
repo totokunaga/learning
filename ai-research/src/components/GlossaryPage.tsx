@@ -2,6 +2,7 @@ import { useState } from "react";
 import { entries } from "../courses";
 import { termsOf } from "../glossary";
 import { LANGS, T, useT } from "../i18n";
+import { Definitions } from "./ui";
 
 /** Every term in the course, grouped by the page that explains it. Search looks in both languages. */
 export function GlossaryPage() {
@@ -43,14 +44,7 @@ export function GlossaryPage() {
               <T en="Open the page" ja="ページを開く" />
             </a>
           </div>
-          <dl>
-            {words.map((w) => (
-              <div key={w.id} className="key-term">
-                <dt>{t(w.term)}</dt>
-                <dd>{t(w.def)}</dd>
-              </div>
-            ))}
-          </dl>
+          <Definitions words={words} />
         </section>
       ))}
     </>

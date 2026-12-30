@@ -2,15 +2,15 @@ import { gaussian, range, rng } from "../../../lib/math";
 import { CURVES, type CurveId } from "./curves";
 
 export type NormId = "none" | "layer" | "rms";
-export type Setup = { readonly curve: CurveId; readonly norm: NormId; /** Weights have standard deviation `scale / sqrt(WIDTH)`. */ readonly scale: number };
+type Setup = { readonly curve: CurveId; readonly norm: NormId; /** Weights have standard deviation `scale / sqrt(WIDTH)`. */ readonly scale: number };
 
-export const WIDTH = 64;
+const WIDTH = 64;
 export const DEPTH = 30;
 const EXAMPLES = 24;
 /** How many values of each layer the page draws. */
 const SHOWN = 26;
 
-export type LayerSignal = {
+type LayerSignal = {
   /** The standard deviation of all the layer's outputs. */
   readonly spread: number;
   /** The typical size of the gradient that arrives here, when the last layer gets 1. */
@@ -67,5 +67,5 @@ export function push({ curve, norm, scale }: Setup): LayerSignal[] {
   return all.map((v, l) => ({ spread: sd(v), gradient: rms(back[l]!) / last, sample: Array.from(v.filter((_, k) => k % Math.floor(v.length / SHOWN) === 0).slice(0, SHOWN)) }));
 }
 
-export type Health = "faded" | "exploded" | "healthy";
+type Health = "faded" | "exploded" | "healthy";
 export const health = (size: number): Health => (size < 1e-3 ? "faded" : size > 1e3 ? "exploded" : "healthy");

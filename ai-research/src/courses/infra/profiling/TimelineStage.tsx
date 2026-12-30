@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
 import { Bars, Canvas, Choice, Readout, Stats, ticks, toneColor, type Tone } from "../../../components/viz";
+import { IdleHatch } from "../shared/IdleHatch";
 import {
   ANSWERS,
   bottleneck,
@@ -158,12 +159,7 @@ export function TimelineStage() {
           const top = (i: number) => i * lane + 18;
           return (
             <>
-              <defs>
-                <pattern id={hatch} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <rect width={6} height={6} className="prof-wait-bg" />
-                  <line x1={0} y1={0} x2={0} y2={6} className="prof-wait-line" />
-                </pattern>
-              </defs>
+              <IdleHatch id={hatch} />
               {LANES.map((l, i) => (
                 <g key={l}>
                   <text x={left} y={top(i) - 5} className="prof-lane">

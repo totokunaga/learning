@@ -1,5 +1,5 @@
 export type Size = { vocabulary: number; context: number; size: number; layers: number; heads: number };
-export type Counts = { tokens: number; positions: number; attention: number; mlp: number; norms: number; total: number };
+type Counts = { tokens: number; positions: number; attention: number; mlp: number; norms: number; total: number };
 
 /** The weights of a GPT-2 style model. The table of tokens is used at both ends, so it counts once. */
 export function countWeights({ vocabulary, context, size: d, layers }: Size): Counts {

@@ -11,7 +11,7 @@ export const PIT = 11;
 export const FIRST_WALLS: ReadonlySet<number> = new Set([8, 14, 16]);
 
 export type World = { walls: ReadonlySet<number>; gamma: number; epsilon: number };
-export const RATE = 0.5;
+const RATE = 0.5;
 
 /** `q[cell][action]`: how much reward to expect from this action here, followed by the best known actions. */
 export type Table = readonly (readonly number[])[];

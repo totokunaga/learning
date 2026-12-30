@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Choice, Readout, Slider } from "../../../components/viz";
+import { Choice, Readout, Slider, finePercent } from "../../../components/viz";
 import { range, rng, sampleIndex, softmax } from "../../../lib/math";
 import { countNGrams, follow } from "./ngram";
 import { trainNeural, logitsAfter } from "./neural";
@@ -10,7 +10,6 @@ import { NEW_PAIR, STOP, trainingSentences } from "./places";
 type Kind = "neural" | "counts";
 const KINDS: Readonly<Record<Kind, Bi>> = { neural: { en: "neural network", ja: "ニューラルネットワーク" }, counts: { en: "counts", ja: "回数の表" } };
 const ROWS = 6;
-const percent = (p: number) => (p >= 0.995 ? "100%" : p === 0 ? "0%" : p < 0.001 ? "<0.1%" : `${(p * 100).toFixed(p < 0.1 ? 1 : 0)}%`);
 /** Two digits after the zeros, such as 0.00018. */
 const plainNumber = (v: number) => v.toFixed(Math.max(2, 1 - Math.floor(Math.log10(v))));
 type Option = { word: string; p: number; note: string };
@@ -50,7 +49,7 @@ export function SentenceBuilder() {
         {words.map((w, i) => (
           <span key={i} className={i < words.length - window ? "lm-token out" : "lm-token"}>
             <b>{w}</b>
-            <small>{percent(chances[i]!)}</small>
+            <small>{finePercent(chances[i]!)}</small>
           </span>
         ))}
         {!done && <span className="lm-token next">?</span>}
@@ -96,7 +95,7 @@ export function SentenceBuilder() {
               <span className="lm-bar">
                 <motion.span initial={false} animate={{ width: `${o.p * 100}%` }} transition={{ type: "spring", stiffness: 220, damping: 30 }} />
               </span>
-              <span>{percent(o.p)}</span>
+              <span>{finePercent(o.p)}</span>
               <span>{o.note}</span>
             </button>
           ) : (

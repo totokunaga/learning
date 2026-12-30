@@ -1,12 +1,11 @@
 import { useMemo, useState } from "react";
 import { clamp, rng } from "../../../lib/math";
 import { T, useT } from "../../../i18n";
-import { Plot, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Plot, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
 import { BINS, examplesFor, histogram, play, widestGap } from "./guessers";
 
 const COUNTS = [1, 3, 10, 30, 100, 300, 1000, 3000] as const;
 const SIZES = [10, 20, 50, 100, 200, 500, 1000] as const;
-const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
 const big = (v: number) => v.toLocaleString("en-US");
 
 export function Luckiest() {
@@ -40,7 +39,7 @@ export function Luckiest() {
         x={[0, 1.04]}
         y={[0, tallest * 1.25]}
         height={270}
-        xFormat={pct}
+        xFormat={percent}
         yFormat={(v) => (Number.isInteger(v) ? big(v) : "")}
         xLabel={{ en: "Error on the sample", ja: "サンプルでの誤り率" }}
         yLabel={{ en: "Guessers", ja: "人数" }}
@@ -74,22 +73,22 @@ export function Luckiest() {
       </div>
       <Stats
         items={[
-          { name: { en: "Luckiest guesser, error on the sample", ja: "いちばん運のよい人の、サンプルでの誤り率" }, value: pct(best) },
-          { name: { en: "Same guesser, error on new examples", ja: "同じ人の、新しい例での誤り率" }, value: checked ? pct(fresh) : "?" },
-          { name: { en: "Largest gap the bound allows", ja: "上限の式が許す最大のずれ" }, value: gap >= 0.5 ? t({ en: "any", ja: "制限なし" }) : `±${pct(gap)}` },
+          { name: { en: "Luckiest guesser, error on the sample", ja: "いちばん運のよい人の、サンプルでの誤り率" }, value: percent(best) },
+          { name: { en: "Same guesser, error on new examples", ja: "同じ人の、新しい例での誤り率" }, value: checked ? percent(fresh) : "?" },
+          { name: { en: "Largest gap the bound allows", ja: "上限の式が許す最大のずれ" }, value: gap >= 0.5 ? t({ en: "any", ja: "制限なし" }) : `±${percent(gap)}` },
         ]}
       />
       <Readout>
         <T
           en={
             guessers === 1
-              ? `One guesser tosses a coin ${big(examples)} times. Its error on the sample is ${pct(best)}, and its true error is 50%. `
-              : `The luckiest of ${big(guessers)} coin tossers is wrong on only ${pct(best)} of the ${big(examples)} examples. It looks like skill, but its true error is 50%, like everyone else's. `
+              ? `One guesser tosses a coin ${big(examples)} times. Its error on the sample is ${percent(best)}, and its true error is 50%. `
+              : `The luckiest of ${big(guessers)} coin tossers is wrong on only ${percent(best)} of the ${big(examples)} examples. It looks like skill, but its true error is 50%, like everyone else's. `
           }
           ja={
             guessers === 1
-              ? `1人がコインを${big(examples)}回投げて答えます。サンプルでの誤り率は${pct(best)}で、真の誤り率は50%です。`
-              : `コインを投げて答える${big(guessers)}人のうち、いちばん運のよい人は、${big(examples)}問のうち${pct(best)}しか間違えていません。実力のように見えますが、真の誤り率は、ほかの人と同じ50%です。`
+              ? `1人がコインを${big(examples)}回投げて答えます。サンプルでの誤り率は${percent(best)}で、真の誤り率は50%です。`
+              : `コインを投げて答える${big(guessers)}人のうち、いちばん運のよい人は、${big(examples)}問のうち${percent(best)}しか間違えていません。実力のように見えますが、真の誤り率は、ほかの人と同じ50%です。`
           }
         />
         <T

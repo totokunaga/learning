@@ -9,7 +9,7 @@ export const ANIMALS: Bi<readonly string[]> = { en: ["dog", "cat", "fox", "goat"
 export const ASK: Bi = { en: "who chases?", ja: "追うのは？" };
 export const sentence = (lang: Lang, chaser: string, chased: string) => (lang === "en" ? ["the", chaser, "chases", "the", chased] : [chaser, "が", chased, "を", "追う"]);
 
-export type Reader = { model: Tiny; words: readonly string[]; step: () => void };
+type Reader = { model: Tiny; words: readonly string[]; step: () => void };
 export const STEPS = 260;
 
 /** One attention head and one MLP that learn to name the chaser. Without positions, the table of places stays at 0. */

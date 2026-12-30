@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
 import { clamp, linspace } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Handle, Plot, Readout, Stats, toneColor, type Frame, type Point } from "../../../components/viz";
+import { Choice, Handle, Plot, Readout, Stats, toneColor, useRun, type Frame, type Point } from "../../../components/viz";
 import { contour } from "../shared/contour";
 import { Mark, MarkLegend } from "../shared/marks";
 import { percent } from "../shared/percent";
-import { useRun } from "../shared/useRun";
 import { DATASETS, DOMAIN, probability, train, type Classifier, type DatasetId, type FeatureSet, type Fit, type Flower, type Label } from "./classifier";
 
 const KIND = {

@@ -2,15 +2,15 @@ import { range, rng } from "../../../lib/math";
 
 export const ESSAYS = 400;
 
-export type Detector = {
+type Detector = {
   /** The share of all essays that AI wrote. */
   share: number;
   /** The chance that an AI essay is flagged, and that a human essay is flagged. */
   catches: number;
   falseAlarms: number;
 };
-export type Essay = { id: number; ai: boolean; flagged: boolean };
-export type Counts = Readonly<Record<"aiFlagged" | "humanFlagged" | "aiPassed" | "humanPassed", number>>;
+type Essay = { id: number; ai: boolean; flagged: boolean };
+type Counts = Readonly<Record<"aiFlagged" | "humanFlagged" | "aiPassed" | "humanPassed", number>>;
 
 /** A fixed shuffled order, so moving a slider changes as few essays as possible. */
 const ORDER = (() => {
@@ -42,7 +42,7 @@ export function posterior({ share, catches, falseAlarms }: Detector): number | n
 }
 
 /** Where each essay goes, as a column and row inside its group. */
-export type Slot = { group: "all" | "flagged" | "passed"; index: number };
+type Slot = { group: "all" | "flagged" | "passed"; index: number };
 export function slots(list: readonly Essay[], sorted: boolean): Slot[] {
   if (!sorted) return list.map((e) => ({ group: "all", index: e.id }));
   const place = new Map<number, Slot>();

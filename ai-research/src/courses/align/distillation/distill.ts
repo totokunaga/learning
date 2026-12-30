@@ -39,14 +39,14 @@ export type PerClass = (typeof PER_CLASS)[number];
 
 export type Point = { x: readonly [number, number]; y: number };
 
-export function points(n: number, seed: number): Point[] {
+function points(n: number, seed: number): Point[] {
   const rand = rng(seed);
   return Array.from({ length: n }, (_, i) => {
     const y = i % K;
     return { x: [CENTERS[y]![0] + SPREAD * gaussian(rand), CENTERS[y]![1] + SPREAD * gaussian(rand)], y };
   });
 }
-export const TEST = points(3000, 2);
+const TEST = points(3000, 2);
 
 /** Adam on the weights of a `Net`, as in the page on optimizers. */
 function adamFor(net: Net, rate: number) {
@@ -106,7 +106,7 @@ export type Targets = "hard" | "soft";
 export const transferSet = (perClass: PerClass, leaveOut: boolean) => points(perClass * K, 9).filter((p) => !leaveOut || p.y !== LEFT_OUT);
 
 /** What the student is asked to match on each point: the true class, or the teacher's softened guess. */
-export const targetsFor = (teacher: Net, set: readonly Point[], targets: Targets) =>
+const targetsFor = (teacher: Net, set: readonly Point[], targets: Targets) =>
   set.map((p) => (targets === "hard" ? oneHot(p.y) : softmax([...predict(teacher, p.x)], T)));
 
 export function trainStudent(teacher: Net, set: readonly Point[], targets: Targets, seed = 11): Net {

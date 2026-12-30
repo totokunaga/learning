@@ -2,7 +2,7 @@
  * Data center GPUs, as NVIDIA's own spec sheets give them. Peak FLOP/s are dense: NVIDIA's headline Tensor Core
  * numbers assume 2:4 sparsity and are twice these.
  */
-export type GpuId = "a100" | "h100" | "h200";
+type GpuId = "a100" | "h100" | "h200";
 
 export type Gpu = {
   name: string;
@@ -45,4 +45,3 @@ export function bytes(b: number): string {
   const v = b / size;
   return `${v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1).replace(/\.0$/, "") : v.toFixed(2).replace(/\.?0+$/, "")} ${name}`;
 }
-export const gigabytes = (b: number) => b / GB;

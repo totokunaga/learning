@@ -6,7 +6,7 @@ import { ringTime } from "./ring";
  * The sizes, speeds, and latency are assumed round numbers, not measurements.
  */
 
-export type Setup = {
+type Setup = {
   layers: number;
   /** Bytes of gradients each layer produces. */
   layerBytes: number;
@@ -22,8 +22,8 @@ export type Setup = {
   overlap: boolean;
 };
 
-export type Block = { lane: "compute" | "comm"; start: number; end: number; index: number };
-export type Timeline = { blocks: Block[]; backward: number; comm: number; step: number; buckets: number };
+type Block = { lane: "compute" | "comm"; start: number; end: number; index: number };
+type Timeline = { blocks: Block[]; backward: number; comm: number; step: number; buckets: number };
 
 export const ASSUMED: Setup = {
   layers: 24,

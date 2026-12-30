@@ -7,7 +7,7 @@
 
 export type Phase = "forward" | "recompute" | "backward";
 
-export type Step = {
+type Step = {
   phase: Phase;
   /** The layer this step runs, from 1. */
   layer: number;
@@ -20,7 +20,7 @@ export type Step = {
 };
 
 /** A backward step costs about twice a forward step, because it finds gradients for both the inputs and the weights. */
-export const COST: Readonly<Record<Phase, number>> = { forward: 1, recompute: 1, backward: 2 };
+const COST: Readonly<Record<Phase, number>> = { forward: 1, recompute: 1, backward: 2 };
 
 export function schedule(layers: number, every: number): Step[] {
   const marks = Array.from({ length: layers }, (_, i) => i + 1).filter((i) => (i - 1) % every === 0);
@@ -51,7 +51,7 @@ export function schedule(layers: number, every: number): Step[] {
   return steps;
 }
 
-export type Summary = { peak: number; time: number; recomputed: number };
+type Summary = { peak: number; time: number; recomputed: number };
 
 export function summarize(steps: readonly Step[]): Summary {
   return {

@@ -2,7 +2,7 @@ import { mean } from "../../../lib/math";
 import { surprise } from "./questions";
 
 export type Reach = 0 | 1 | 2 | 3;
-export type LetterModel = { alphabet: readonly string[]; counts: ReadonlyMap<string, ReadonlyMap<string, number>> };
+type LetterModel = { alphabet: readonly string[]; counts: ReadonlyMap<string, ReadonlyMap<string, number>> };
 
 /** Counts which letter followed each group of 0 to 3 letters. This is the whole training. */
 export function train(text: string): LetterModel {
@@ -31,7 +31,7 @@ export function chance(m: LetterModel, seen: string, next: string): number {
   return ((row.get(next) ?? 0) + shorter) / (total + 1);
 }
 
-export type Read = {
+type Read = {
   letter: string;
   seen: string;
   p: number;

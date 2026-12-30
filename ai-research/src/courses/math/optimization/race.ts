@@ -2,7 +2,7 @@ import type { V2 } from "../linear-algebra/plane";
 import type { Field, Span } from "../shared/contour";
 
 export type GroundId = "ravine" | "saddle";
-export type Ground = {
+type Ground = {
   loss: Field;
   gradient: (x: number, y: number) => V2;
   start: V2;
@@ -39,8 +39,8 @@ export const GROUNDS: Readonly<Record<GroundId, Ground>> = {
 export type RacerId = "sgd" | "momentum" | "adam";
 /** Chosen by hand. Each one works on both grounds, and none is tuned to win. */
 export const RATES: Readonly<Record<RacerId, number>> = { sgd: 0.15, momentum: 0.04, adam: 0.125 };
-export const MOMENTUM = 0.9;
-export const ADAM = { b1: 0.9, b2: 0.999, eps: 1e-8 } as const;
+const MOMENTUM = 0.9;
+const ADAM = { b1: 0.9, b2: 0.999, eps: 1e-8 } as const;
 export const RACE_STEPS = 80;
 
 type Memory = { m: V2; v: V2; t: number };
@@ -64,13 +64,13 @@ export const RULES: Readonly<Record<RacerId, Rule>> = {
   },
 };
 
-export type Racer = {
+type Racer = {
   path: readonly V2[];
   losses: readonly number[];
   /** The first step after which the loss stays under `DONE`. */
   arrived: number | null;
 };
-export const DONE = 0.05;
+const DONE = 0.05;
 
 export function race(ground: GroundId, id: RacerId, start: V2, boost: number): Racer {
   const { loss, gradient } = GROUNDS[ground];

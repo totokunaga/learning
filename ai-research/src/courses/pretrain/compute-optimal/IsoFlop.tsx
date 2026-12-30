@@ -2,6 +2,7 @@ import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
 import { Choice, Plot, Readout, Stats, toneColor, type Tone } from "../../../components/viz";
 import { sci } from "../shared/format";
+import { TrainingBar } from "../shared/TrainingBar";
 import { useLadder } from "../shared/useLadder";
 import "../shared/pretrain.css";
 import { bestOf, BUDGETS, flopsOf, rungsFor } from "./budgets";
@@ -34,11 +35,7 @@ export function IsoFlop() {
           <T en="Train 8 sizes on this budget" ja="この予算で8つの大きさを学習する" />
         </button>
       </div>
-      {busy && (
-        <div className="pre-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(busy.share * 100)} aria-label={t({ en: "Training progress", ja: "学習の進み具合" })}>
-          <i style={{ width: `${Math.round(busy.share * 100)}%` }} />
-        </div>
-      )}
+      {busy && <TrainingBar share={busy.share} />}
       <Plot
         x={[400, 30_000]}
         y={[1.9, 3.3]}

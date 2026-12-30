@@ -1,10 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Choice, Plot, Readout, Stats, Tex } from "../../../components/viz";
+import { useMemo, useState } from "react";
+import { Choice, Plot, Readout, Stats, Tex, Training, percent } from "../../../components/viz";
 import { T, useLang, type Bi } from "../../../i18n";
-import { Training } from "../../nlp/shared/Training";
-import type { Tiny } from "../../nlp/transformer/tiny";
-import { unsureThings } from "../shared/policy";
-import { cloneModel, nextProbs } from "../shared/tinyChat";
+import { nextProbs } from "../shared/tinyChat";
 import { usePolicy } from "../shared/useBase";
 import { END } from "../shared/world";
 import { BETAS, dpoCurve, dpoState, dpoStep, type Beta } from "./dpo";
@@ -12,25 +9,14 @@ import { chanceRight } from "./grpo";
 
 type Key = `b${Beta}`;
 const BETA_NAMES = Object.fromEntries(BETAS.map((b) => [`b${b}`, { en: `β = ${b}`, ja: `β = ${b}` }])) as Readonly<Record<Key, Bi>>;
-const pct = (p: number) => `${Math.round(p * 100)}%`;
 
 export function DpoStage() {
   const lang = useLang();
-  const { base, model: trained, progress } = usePolicy(lang);
-  const ref = trained?.model ?? null;
-  const policy = useRef<Tiny | null>(null);
-  const [version, setVersion] = useState(0);
   const [steps, setSteps] = useState(0);
   const [thingIndex, setThingIndex] = useState("0");
   const [key, setKey] = useState<Key>("b0.5");
   const beta = Number(key.slice(1)) as Beta;
-  const reset = () => {
-    policy.current = ref ? cloneModel(ref) : null;
-    setSteps(0);
-    setVersion((v) => v + 1);
-  };
-  useEffect(reset, [ref]);
-  const things = useMemo(() => (ref && base ? unsureThings(ref, base.world, 3) : []), [ref, base]);
+  const { base, ref, policy, version, changed, reset, things, progress } = usePolicy(lang, () => setSteps(0));
   const pair = useMemo(() => {
     if (!base || !ref || !things.length) return null;
     const { world } = base;
@@ -53,7 +39,7 @@ export function DpoStage() {
   const step = () => {
     dpoStep(policy.current!, ref, pair.prompt, pair.chosen, pair.rejected, beta);
     setSteps(steps + 1);
-    setVersion((v) => v + 1);
+    changed();
   };
 
   return (
@@ -115,7 +101,7 @@ export function DpoStage() {
           { name: { en: "margin", ja: "差" }, value: state.margin.toFixed(2) },
           { name: { en: "loss", ja: "損失" }, value: state.loss.toFixed(3) },
           { name: { en: "how hard it pushes, σ(−β·margin)", ja: "押す強さ σ(−β·差)" }, value: state.weight.toFixed(2) },
-          { name: { en: `chance of "${pair.color}" first`, ja: `最初が「${pair.color}」になる確率` }, value: `${pct(right)} (${pct(right0)})` },
+          { name: { en: `chance of "${pair.color}" first`, ja: `最初が「${pair.color}」になる確率` }, value: `${percent(right)} (${percent(right0)})` },
         ]}
       />
       <Readout>

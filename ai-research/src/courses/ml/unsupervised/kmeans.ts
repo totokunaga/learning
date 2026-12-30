@@ -2,7 +2,7 @@ import type { Point } from "../../../components/viz";
 import { gaussian, lerp, mean, range, rng } from "../../../lib/math";
 import { OLD_FAITHFUL } from "../shared/oldFaithful";
 
-export type Dataset = {
+type Dataset = {
   points: readonly Point[];
   /** What counts as one unit of distance on each axis. */
   unit: Point;

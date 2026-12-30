@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Legend, Readout, Stats, toneColor } from "../../../components/viz";
-import { useRun } from "../shared/useRun";
+import { Canvas, Choice, Legend, Readout, Stats, toneColor, useRun } from "../../../components/viz";
 import { PICTURES, SHAPE_IDS, START, neighbors, represent, shares, trainContrast, type Ignore, type Moment } from "./contrast";
 import { Pixels, SHAPE_NAME } from "./Picture";
 

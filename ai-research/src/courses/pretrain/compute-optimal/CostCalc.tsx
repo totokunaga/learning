@@ -3,11 +3,10 @@ import { T, useT } from "../../../i18n";
 import { Readout, Slider, Stats } from "../../../components/viz";
 import "../shared/pretrain.css";
 import { daysOn, gpuHours, LLAMA_405B, trainingFlops } from "./cost";
-import { sci } from "../shared/format";
+import { sci, short } from "../shared/format";
 
 const GPUS = [8, 64, 512, 1024, 2048, 4096, 8192, 16_384, 32_768] as const;
 const snap = (v: number) => Math.round(v * 10) / 10;
-const short = (v: number) => (v >= 1e12 ? `${(v / 1e12).toPrecision(3)}T` : v >= 1e9 ? `${(v / 1e9).toPrecision(3)}B` : `${(v / 1e6).toPrecision(3)}M`);
 const hours = (h: number) => (h >= 1e6 ? `${(h / 1e6).toFixed(2)}M` : h >= 1e3 ? `${(h / 1e3).toFixed(1)}k` : h.toFixed(0));
 
 export function CostCalc() {

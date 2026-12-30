@@ -1,7 +1,7 @@
 import type { V2 } from "./neuron";
 
 /** Two hidden neurons picked by hand. Each one likes one input and dislikes the other. */
-export const HIDDEN = [[1.2, -0.8], [-0.8, 1.2]] as const;
+const HIDDEN = [[1.2, -0.8], [-0.8, 1.2]] as const;
 
 export type Space = "input" | "weights" | "relu";
 

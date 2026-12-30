@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { clamp, range } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Handle, Plot, Readout, Stats, toneColor, type Point, type Series } from "../../../components/viz";
+import { Canvas, Choice, Handle, Plot, Readout, Stats, percent, toneColor, type Point, type Series } from "../../../components/viz";
 import { Mark, MarkLegend } from "../shared/marks";
 import { BIN, BINS, MAILBOX, count, scores, type Counts, type MailboxId, type Message } from "./threshold";
 
@@ -35,7 +35,6 @@ const DOTS: Readonly<Record<MailboxId, ReturnType<typeof stacked>>> = { half: st
 /** The same side margins as the `Plot` below it, so a dot sits right above its threshold on the axis. */
 const LEFT = 14 + 4 * 7;
 const RIGHT = 14;
-const share = (v: number) => `${Math.round(v * 100)}%`;
 
 export function Mailbox() {
   const t = useT();
@@ -128,7 +127,7 @@ export function Mailbox() {
           height={210}
           xLabel={{ en: "Threshold (score from 0 to 100)", ja: "しきい値（スコアは0〜100）" }}
           yLabel={{ en: "Share", ja: "割合" }}
-          yFormat={share}
+          yFormat={percent}
           label={{ en: "Precision, recall, and accuracy at each threshold you have tried", ja: "試したしきい値ごとの、適合率・再現率・正解率" }}
           series={series}
         >
@@ -152,16 +151,16 @@ export function Mailbox() {
       </dl>
       <Stats
         items={[
-          { name: { en: "Precision", ja: "適合率" }, value: precision === null ? "–" : share(precision) },
-          { name: { en: "Recall", ja: "再現率" }, value: share(recall) },
-          { name: { en: "Accuracy", ja: "正解率" }, value: share(accuracy) },
+          { name: { en: "Precision", ja: "適合率" }, value: precision === null ? "–" : percent(precision) },
+          { name: { en: "Recall", ja: "再現率" }, value: percent(recall) },
+          { name: { en: "Accuracy", ja: "正解率" }, value: percent(accuracy) },
         ]}
       />
       <Readout>
         {flagged === 0 ? (
           <T
-            en={`The filter flags nothing, so it catches no spam at all. Its accuracy is still ${share(accuracy)}.`}
-            ja={`何も判定に引っかからないので、迷惑メールを1通も捕まえられません。それでも、正解率は${share(accuracy)}です。`}
+            en={`The filter flags nothing, so it catches no spam at all. Its accuracy is still ${percent(accuracy)}.`}
+            ja={`何も判定に引っかからないので、迷惑メールを1通も捕まえられません。それでも、正解率は${percent(accuracy)}です。`}
           />
         ) : (
           <>

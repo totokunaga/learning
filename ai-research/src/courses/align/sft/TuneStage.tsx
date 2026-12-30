@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Choice, Plot, Readout, Slider, Stats } from "../../../components/viz";
+import { Choice, Plot, Readout, Slider, Stats, Training, percent } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Training } from "../../nlp/shared/Training";
 import { useTuned } from "../shared/useBase";
 import { END } from "../shared/world";
 import { EVERY, PROBE, sftRun, STEPS, type Data, type ProbeId } from "./tune";
@@ -12,7 +11,6 @@ const TAGS: Readonly<Record<ProbeId, Bi>> = {
   held: { en: "never in the fine-tuning data", ja: "ファインチューニングのデータにない" },
   sound: { en: "a new kind of question", ja: "新しい種類の質問" },
 };
-const pct = (p: number) => `${Math.round(p * 100)}%`;
 
 export function TuneStage() {
   const lang = useLang();
@@ -70,7 +68,7 @@ export function TuneStage() {
       </div>
       <p className="sft-plain">
         <T en="Plain text, as in pre-training:" ja="事前学習と同じ、ふつうの文章：" /> <b>{before} ___</b>{" "}
-        <T en={`"${sound}" is ${pct(f.sound)} likely`} ja={`「${sound}」の確率は${pct(f.sound)}`} />
+        <T en={`"${sound}" is ${percent(f.sound)} likely`} ja={`「${sound}」の確率は${percent(f.sound)}`} />
       </p>
       <Plot
         x={[0, STEPS]}
@@ -112,8 +110,8 @@ export function TuneStage() {
           />
         ) : (
           <T
-            en={`It answers in the template and ends with ${END}. ${right("held") ? `It is right about the ${other} too, which no chat asked about. That color came from pre-training.` : ""} But it answers the ${animal} question with a color, and in plain text "${sound}" fell from ${pct(start.sound)} to ${pct(f.sound)}. Every answer it saw was a color, and it forgot part of what it knew.`}
-            ja={`テンプレートどおりに答え、${END}で終わるようになりました。${right("held") ? `どの会話にも出てこない${other}の色も正しく答えています。この色は、事前学習で覚えたものです。` : ""}一方で、${animal}についての質問にも色で答えています。また、ふつうの文章での「${sound}」の確率は、${pct(start.sound)}から${pct(f.sound)}に下がりました。見た答えがすべて色だったので、そう答えるようになり、知っていたことの一部を忘れたのです。`}
+            en={`It answers in the template and ends with ${END}. ${right("held") ? `It is right about the ${other} too, which no chat asked about. That color came from pre-training.` : ""} But it answers the ${animal} question with a color, and in plain text "${sound}" fell from ${percent(start.sound)} to ${percent(f.sound)}. Every answer it saw was a color, and it forgot part of what it knew.`}
+            ja={`テンプレートどおりに答え、${END}で終わるようになりました。${right("held") ? `どの会話にも出てこない${other}の色も正しく答えています。この色は、事前学習で覚えたものです。` : ""}一方で、${animal}についての質問にも色で答えています。また、ふつうの文章での「${sound}」の確率は、${percent(start.sound)}から${percent(f.sound)}に下がりました。見た答えがすべて色だったので、そう答えるようになり、知っていたことの一部を忘れたのです。`}
           />
         )}
       </Readout>

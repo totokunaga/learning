@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
 import { Choice, Plot, Readout, Slider, Stats, plain, toneColor } from "../../../components/viz";
+import { TrainingBar } from "../shared/TrainingBar";
 import { useLadder } from "../shared/useLadder";
 import "../shared/pretrain.css";
 import { fitFloor, fitLine, predict, type Fit } from "./fit";
@@ -54,11 +55,7 @@ export function ScaleRuns() {
           <T en="Train the big ones to check" ja="大きなものを学習して確かめる" />
         </button>
       </div>
-      {busy && (
-        <div className="pre-bar" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(busy.share * 100)} aria-label={t({ en: "Training progress", ja: "学習の進み具合" })}>
-          <i style={{ width: `${Math.round(busy.share * 100)}%` }} />
-        </div>
-      )}
+      {busy && <TrainingBar share={busy.share} />}
       <Choice label={{ en: "Fit", ja: "当てはめ" }} options={KINDS} value={kind} onChange={setKind} />
       <div className="controls">
         <Slider

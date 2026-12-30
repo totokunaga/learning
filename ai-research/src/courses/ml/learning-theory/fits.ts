@@ -17,7 +17,7 @@ export const drawSet = (rand: () => number): Point[] =>
 /** Waves with 0, 1, 2, ... half turns. Fast waves are scaled down, so they cost more weight to use. */
 const waves = (x: number, p: number) => range(p).map((k) => Math.cos(Math.PI * k * x) / (k + 1));
 
-export type Fit = readonly number[];
+type Fit = readonly number[];
 /** Least squares with `p` parameters. When many curves hit every point, it takes the one with the smallest weights. */
 export const fit = (set: readonly Point[], p: number): Fit => leastSquares(set.map(([x]) => waves(x, p)), set.map(([, y]) => y));
 export const valueOf = (w: Fit, x: number) => dot(w, waves(x, w.length));

@@ -5,7 +5,7 @@ import { gaussian, linspace, range, rng } from "../../../lib/math";
  * its own shard. To make drift easy to see, a shard here is one stretch of x, not a random sample.
  */
 
-export type Point = { x: number; y: number };
+type Point = { x: number; y: number };
 export type Weights = { w: number; b: number };
 
 /** The points follow a curve, so the best line for one stretch of x differs from the best line for all of it. */
@@ -14,7 +14,7 @@ export const DATA: readonly Point[] = (() => {
   return linspace(-2, 2, 48).map((x) => ({ x, y: 0.6 * x + 0.25 * x * x + 0.15 * gaussian(rand) }));
 })();
 
-export const PER_WORKER = 4;
+const PER_WORKER = 4;
 export const STEPS = 30;
 export const LEARNING_RATE = 0.2;
 
@@ -50,7 +50,7 @@ export function gradient(p: Weights, idx: readonly number[]): Weights {
   return { w: gw, b: gb };
 }
 
-export type Frame = {
+type Frame = {
   /** Each worker's weights after this many steps. */
   weights: readonly Weights[];
   /** The points each worker reads in the next step. */

@@ -24,7 +24,7 @@ export const vec = (w: string): Vec => {
   return v;
 };
 export const minus = (a: Vec, b: Vec) => a.map((x, i) => x - b[i]!);
-export const plus = (a: Vec, b: Vec) => a.map((x, i) => x + b[i]!);
+const plus = (a: Vec, b: Vec) => a.map((x, i) => x + b[i]!);
 
 /** The words whose vectors point most nearly the same way as `v`. */
 export function closest(v: Vec, n: number, skip: readonly string[] = []): Near[] {
@@ -50,5 +50,3 @@ export function plane(a: string, b: string, c: string) {
   };
 }
 
-/** Where a word falls between two opposite words, from -1 (all `low`) to 1 (all `high`). */
-export const lean = (word: string, low: string, high: string) => dot(vec(word), unit(minus(vec(high), vec(low))));

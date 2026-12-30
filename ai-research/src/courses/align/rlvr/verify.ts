@@ -2,7 +2,7 @@
  * Four ways a program can grade a reply to "What is 1/2 + 1/4?". Each one returns 1 or 0, the reward. The answer is
  * 3/4. Real graders, such as the one for the MATH dataset (2021), normalize many more forms than these.
  */
-export const ANSWER = { text: "3/4", value: 0.75 } as const;
+const ANSWER = { text: "3/4", value: 0.75 } as const;
 
 export const VERIFIERS = ["exact", "contains", "last", "boxed"] as const;
 export type VerifierId = (typeof VERIFIERS)[number];

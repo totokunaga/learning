@@ -1,6 +1,6 @@
 /** How many tokens one update of data-parallel training uses. */
 
-export type Layout = {
+type Layout = {
   gpus: number;
   /** GPUs that one copy of the model is split across. One when the model fits on one GPU. */
   gpusPerCopy: number;
@@ -11,7 +11,7 @@ export type Layout = {
   tokensPerSequence: number;
 };
 
-export type GlobalBatch = { copies: number; sequences: number; tokens: number };
+type GlobalBatch = { copies: number; sequences: number; tokens: number };
 
 export function globalBatch(l: Layout): GlobalBatch {
   const copies = Math.floor(l.gpus / l.gpusPerCopy);

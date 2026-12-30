@@ -7,7 +7,7 @@ export type Op = "var" | "const" | "neg" | Binary | Fn;
 export type Expr = { op: "var"; name: string } | { op: "const"; value: number } | { op: "neg" | Fn; args: readonly [Expr] } | { op: Binary; args: readonly [Expr, Expr] };
 
 export type ParseError = { kind: "empty" | "end" | "unexpected" | "unknown"; text: string };
-export type Parsed = { ok: true; expr: Expr } | { ok: false; error: ParseError };
+type Parsed = { ok: true; expr: Expr } | { ok: false; error: ParseError };
 
 const TOKEN = /\s*(\d+\.?\d*|\.\d+|[a-z]+|[-+*/^()])/iy;
 class Bad extends Error {

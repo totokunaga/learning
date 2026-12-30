@@ -4,6 +4,9 @@
 .ix-cap { margin: 0 0 8px; font-size: .9rem; font-weight: 700; }
 .ix-note { margin: 8px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
 .ix-halo { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+/* The pattern in IdleHatch. */
+.ix-hatch-bg { fill: var(--panel-2); }
+.ix-hatch-line { stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: 2; }
 
 /* A table of numbers in the prose or in a stage. A wide one scrolls inside its own box. */
 .ix-scroll { overflow-x: auto; max-width: 100%; margin: 14px 0; }

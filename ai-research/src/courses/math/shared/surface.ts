@@ -10,7 +10,7 @@ export type View = {
   tall: number;
 };
 
-export type Patch = { points: readonly Point[]; /** From 0 at the lowest place to 1 at the highest. */ level: number };
+type Patch = { points: readonly Point[]; /** From 0 at the lowest place to 1 at the highest. */ level: number };
 
 /** Draws a height grid as seen from above and one side. The ground is a square from -1 to 1. */
 export function surface(grid: Grid, view: View) {

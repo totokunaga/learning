@@ -11,7 +11,7 @@ import { range } from "../../../lib/math";
 export const VOCAB = ["the", "cat", "dog", "sat", "ran", "."] as const;
 
 /** The target model: p(next | previous). Each row sums to 1. */
-export type Table = readonly (readonly number[])[];
+type Table = readonly (readonly number[])[];
 
 export const TARGET: Table = [
   [0.0, 0.45, 0.4, 0.05, 0.05, 0.05],

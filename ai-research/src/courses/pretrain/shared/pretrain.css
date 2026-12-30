@@ -3,7 +3,6 @@
 .pre-two > * { min-width: 0; }
 .pre-cap { margin: 10px 0 4px; font-size: .88rem; font-weight: 700; }
 .pre-note { margin: 8px 0 0; color: var(--muted); font-size: .84rem; line-height: 1.5; }
-.pre-busy { display: grid; place-content: center; min-height: 80px; color: var(--muted); font-size: .9rem; }
 .pre-bar { height: 8px; margin: 6px 0 10px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; }
 .pre-bar i { display: block; height: 100%; background: var(--accent); }
 .pre-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 4px; font-size: .86rem; }

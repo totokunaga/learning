@@ -4,7 +4,7 @@ import { sum } from "../../../lib/math";
 export const surprise = (p: number) => Math.log2(1 / p);
 export const entropy = (p: readonly number[]) => sum(p.map((v) => (v > 0 ? v * surprise(v) : 0)));
 
-export const FLOOR = 0.01;
+const FLOOR = 0.01;
 /** Gives one outcome a new share. The others keep their proportions, so the total stays 1. */
 export function withShare(p: readonly number[], i: number, value: number): number[] {
   const v = Math.min(1 - FLOOR * (p.length - 1), Math.max(FLOOR, value));
@@ -32,7 +32,7 @@ export function bestPlan(p: readonly number[]): Plan {
   return groups[0]!;
 }
 
-export type Spot = {
+type Spot = {
   plan: Plan;
   depth: number;
   /** Position from left to right, where each leaf takes 1. */

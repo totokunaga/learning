@@ -2,7 +2,7 @@
 
 export type FormatId = "fp32" | "fp16" | "bf16" | "e4m3" | "e5m2" | "int8" | "int4";
 
-export type Format = {
+type Format = {
   name: string;
   bits: number;
   /** Bits for the exponent and for the stored mantissa. Zero exponent bits means an integer format. */

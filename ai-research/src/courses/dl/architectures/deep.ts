@@ -3,7 +3,7 @@ import { points, type Point } from "../neural-networks/train";
 import { backward, copyNet, descend, forward, makeNet, predict, zeroGrads, type Net } from "../shared/net";
 
 /** The ring from the first page of this phase, with fewer points so that deep networks still train fast. */
-export const RING: readonly Point[] = points("ring").slice(0, 48);
+const RING: readonly Point[] = points("ring").slice(0, 48);
 export const STEPS = 900;
 const WIDTH = 8;
 /** Plain descent at one fixed rate, on purpose. If the gradient's size is capped at 1, most plain networks of 40 layers learn the ring too. */

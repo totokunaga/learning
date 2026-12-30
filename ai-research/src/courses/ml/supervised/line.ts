@@ -30,7 +30,7 @@ export function gradient(line: Line, data: readonly Point[]): { dw: number; db: 
   return { dw: mean(errors.map((e, i) => 2 * e * data[i]![0])), db: mean(errors.map((e) => 2 * e)) };
 }
 
-export const LEARNING_RATE = 0.05;
+const LEARNING_RATE = 0.05;
 export const step = (line: Line, data: readonly Point[], rate = LEARNING_RATE): Line => {
   const { dw, db } = gradient(line, data);
   return { w: line.w - rate * dw, b: line.b - rate * db };

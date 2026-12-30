@@ -8,7 +8,7 @@ import { countParameters } from "../shared/tinyLm";
  * them, so an example is one predicted letter, the toy's version of a token.
  */
 export type Axis = "size" | "data";
-export type Rung = { x: number; config: Config };
+type Rung = { x: number; config: Config };
 
 const SIZE_STEPS = 1500;
 const DATA_HIDDEN = 128;

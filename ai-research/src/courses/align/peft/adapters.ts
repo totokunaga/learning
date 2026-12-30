@@ -10,13 +10,13 @@ export type Task = "colors" | "sounds";
 export const RANKS = [1, 2, 4, 8] as const;
 export type Rank = (typeof RANKS)[number];
 /** As in Hu and others (2021), α stays the same for every rank, and the update is scaled by α / r. */
-export const ALPHA = 4;
-export const RATE = 0.005;
+const ALPHA = 4;
+const RATE = 0.005;
 export const STEPS = 160;
-export const EVERY = 8;
+const EVERY = 8;
 /** LoRA on the query and value matrices of both blocks, the choice of the LoRA paper. */
 export const TARGETS = ["q", "v"] as const;
-export const FULL_RATE = 0.003;
+const FULL_RATE = 0.003;
 
 const chat = (world: World, question: readonly string[], answer: readonly string[]): Example => {
   const prompt = [USER, ...question, BOT];
@@ -25,7 +25,7 @@ const chat = (world: World, question: readonly string[], answer: readonly string
 };
 
 /** Six chats about colors, or four about animal sounds. */
-export function taskChats(world: World, task: Task): Example[] {
+function taskChats(world: World, task: Task): Example[] {
   return task === "colors"
     ? world.colors.slice(0, TUNED).map(([t, c]) => chat(world, world.say.question(t), world.say.answer(c)))
     : world.sounds.slice(1, 5).map(([a, s]) => chat(world, world.say.soundQuestion(a), world.say.answer(s)));
@@ -39,7 +39,7 @@ export const probeQuestions = (world: World): Readonly<Record<Task, readonly str
 export const probeAnswers = (world: World): Readonly<Record<Task, string>> => ({ colors: world.colors[1]![1], sounds: world.sounds[1]![1] });
 
 /** A trained adapter: its two thin matrices per target, and the embeddings it learned for the template's tokens. */
-export type Adapter = { rank: Rank; lora: Lora; model: Tiny; curve: (readonly [number, number])[] };
+type Adapter = { rank: Rank; lora: Lora; model: Tiny; curve: (readonly [number, number])[] };
 
 /** Trains one adapter for each rank, one after another, on a frozen copy of the base model. */
 export function adapterRuns(base: Base, task: Task) {

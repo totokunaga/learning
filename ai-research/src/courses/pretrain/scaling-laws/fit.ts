@@ -2,7 +2,7 @@
  * Fitting a scaling law to a few measured runs and extending it to larger ones. Points are [scale, loss] pairs, where the
  * scale is a parameter count or a number of training examples.
  */
-export type XY = readonly [number, number];
+type XY = readonly [number, number];
 
 /** A pure power law, L = a · x^(−alpha). It is a straight line on log-log axes. */
 export type Line = { kind: "line"; a: number; alpha: number };

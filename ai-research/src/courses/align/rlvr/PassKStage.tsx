@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Choice, Plot, Readout, Slider, Stats } from "../../../components/viz";
+import { Choice, Plot, Readout, Slider, Stats, Training, percent } from "../../../components/viz";
 import { T, useLang, type Bi } from "../../../i18n";
 import { rng } from "../../../lib/math";
-import { Training } from "../../nlp/shared/Training";
 import type { Tiny } from "../../nlp/transformer/tiny";
 import { useTuned } from "../shared/useBase";
 import type { World } from "../shared/world";
@@ -17,7 +16,6 @@ const KINDS: Readonly<Record<Question["kind"], Bi>> = {
   color: { en: "Color questions", ja: "色の質問" },
   sound: { en: "Sound questions", ja: "鳴き声の質問" },
 };
-const pct = (p: number) => `${Math.round(p * 100)}%`;
 
 type Draw = { seed: number; start: boolean[][]; rl: boolean[][] };
 
@@ -83,7 +81,7 @@ export function PassKStage() {
         height={230}
         xLabel={{ en: "k, samples per question", ja: "k（1問あたりのサンプル数）" }}
         yLabel={{ en: "pass@k (at least one right)", ja: "pass@k（1つ以上正しい）" }}
-        yFormat={pct}
+        yFormat={percent}
         label={{ en: "pass@k of the start model and of the model after RL, for k from 1 to 32", ja: "出発点のモデルと強化学習のあとのモデルのpass@k（kは1から32）" }}
         series={[
           { id: "start", name: WHICH.start, tone: 1, y: a, dashed: true },
@@ -98,8 +96,8 @@ export function PassKStage() {
       </Plot>
       <Stats
         items={[
-          { name: { en: "pass@1, start → after RL", ja: "pass@1（出発点 → 強化学習のあと）" }, value: `${pct(at(a, 1))} → ${pct(at(b, 1))}` },
-          { name: { en: `pass@k at k = ${k}, start → after RL`, ja: `k = ${k}でのpass@k（出発点 → 強化学習のあと）` }, value: `${pct(at(a, k))} → ${pct(at(b, k))}` },
+          { name: { en: "pass@1, start → after RL", ja: "pass@1（出発点 → 強化学習のあと）" }, value: `${percent(at(a, 1))} → ${percent(at(b, 1))}` },
+          { name: { en: `pass@k at k = ${k}, start → after RL`, ja: `k = ${k}でのpass@k（出発点 → 強化学習のあと）` }, value: `${percent(at(a, k))} → ${percent(at(b, k))}` },
           { name: { en: `right at least once in ${SAMPLES}`, ja: `${SAMPLES}回で1回以上正解` }, value: `${sa.filter(Boolean).length} → ${sb.filter(Boolean).length} / ${questions.length}` },
           { name: { en: "RL groups with no signal", ja: "強化学習で学習信号がなかったグループ" }, value: `${run.flatGroups} / ${groups}` },
         ]}
@@ -128,7 +126,7 @@ export function PassKStage() {
                   <span className="vr-count">
                     {hits[i]!.filter(Boolean).length}/{SAMPLES}
                   </span>
-                  <span className="vr-pk">{pct(passAtK(SAMPLES, hits[i]!.filter(Boolean).length, k))}</span>
+                  <span className="vr-pk">{percent(passAtK(SAMPLES, hits[i]!.filter(Boolean).length, k))}</span>
                 </div>
               ),
             )}
@@ -144,18 +142,18 @@ export function PassKStage() {
       <Readout>
         {k === 1 ? (
           <T
-            en={`pass@1 is the share of single samples that are right. It is ${pct(at(a, 1))} for the start model and ${pct(at(b, 1))} after RL. Drag k up to see how often at least one of k samples is right.`}
-            ja={`pass@1は、1回のサンプルが正しい割合です。出発点のモデルは${pct(at(a, 1))}、強化学習のあとは${pct(at(b, 1))}です。kを大きくして、k個のうち少なくとも1つが正しい確率を見てみましょう。`}
+            en={`pass@1 is the share of single samples that are right. It is ${percent(at(a, 1))} for the start model and ${percent(at(b, 1))} after RL. Drag k up to see how often at least one of k samples is right.`}
+            ja={`pass@1は、1回のサンプルが正しい割合です。出発点のモデルは${percent(at(a, 1))}、強化学習のあとは${percent(at(b, 1))}です。kを大きくして、k個のうち少なくとも1つが正しい確率を見てみましょう。`}
           />
         ) : gained.length === 0 ? (
           <T
-            en={`At k = ${k}, the start model reaches ${pct(at(a, k))} and RL ${pct(at(b, k))}. Every question RL answered, the start model also answered at least once in ${SAMPLES} tries. In this draw, RL moved the right answers toward the first try, but it did not add a question.${lost.length ? ` It even lost ${list(lost)}.` : ""}`}
-            ja={`k = ${k}では、出発点のモデルが${pct(at(a, k))}、強化学習のあとが${pct(at(b, k))}です。強化学習のあとのモデルが答えられた質問は、どれも出発点のモデルも${SAMPLES}回のうちに少なくとも1回は答えています。このサンプルでは、強化学習は正しい答えを1回目に近づけましたが、答えられる質問を増やしてはいません。${lost.length ? `${list(lost)}は、かえって答えられなくなりました。` : ""}`}
+            en={`At k = ${k}, the start model reaches ${percent(at(a, k))} and RL ${percent(at(b, k))}. Every question RL answered, the start model also answered at least once in ${SAMPLES} tries. In this draw, RL moved the right answers toward the first try, but it did not add a question.${lost.length ? ` It even lost ${list(lost)}.` : ""}`}
+            ja={`k = ${k}では、出発点のモデルが${percent(at(a, k))}、強化学習のあとが${percent(at(b, k))}です。強化学習のあとのモデルが答えられた質問は、どれも出発点のモデルも${SAMPLES}回のうちに少なくとも1回は答えています。このサンプルでは、強化学習は正しい答えを1回目に近づけましたが、答えられる質問を増やしてはいません。${lost.length ? `${list(lost)}は、かえって答えられなくなりました。` : ""}`}
           />
         ) : (
           <T
-            en={`At k = ${k}, the start model reaches ${pct(at(a, k))} and RL ${pct(at(b, k))}. RL answered ${list(gained)}, which the start model never got right in ${SAMPLES} tries. During RL, the model drew ${RL_ROUNDS * GROUP} samples of each question, so a rare right answer could turn up and be rewarded. And because all questions share the same weights, an update on one question can make the right word more likely on another.`}
-            ja={`k = ${k}では、出発点のモデルが${pct(at(a, k))}、強化学習のあとが${pct(at(b, k))}です。強化学習のあとのモデルは、出発点のモデルが${SAMPLES}回で一度も正解しなかった${list(gained)}に答えました。強化学習のあいだ、モデルはそれぞれの質問の答えを${RL_ROUNDS * GROUP}個サンプリングしたので、まれな正解が現れて報酬を受けることがありました。また、すべての質問が同じ重みを共有しているので、ある質問での更新が、別の質問の正しい語を起こりやすくすることもあります。`}
+            en={`At k = ${k}, the start model reaches ${percent(at(a, k))} and RL ${percent(at(b, k))}. RL answered ${list(gained)}, which the start model never got right in ${SAMPLES} tries. During RL, the model drew ${RL_ROUNDS * GROUP} samples of each question, so a rare right answer could turn up and be rewarded. And because all questions share the same weights, an update on one question can make the right word more likely on another.`}
+            ja={`k = ${k}では、出発点のモデルが${percent(at(a, k))}、強化学習のあとが${percent(at(b, k))}です。強化学習のあとのモデルは、出発点のモデルが${SAMPLES}回で一度も正解しなかった${list(gained)}に答えました。強化学習のあいだ、モデルはそれぞれの質問の答えを${RL_ROUNDS * GROUP}個サンプリングしたので、まれな正解が現れて報酬を受けることがありました。また、すべての質問が同じ重みを共有しているので、ある質問での更新が、別の質問の正しい語を起こりやすくすることもあります。`}
           />
         )}
       </Readout>

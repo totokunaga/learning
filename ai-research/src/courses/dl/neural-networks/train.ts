@@ -33,7 +33,7 @@ export const newNet = (width: number, act: Act, seed: number): Net => makeNet([2
 /** The network's answer as a number from 0 to 1. */
 export const answer = (net: Net, x: V2) => sigmoid(predict(net, x)[0]!);
 
-export type Score = { loss: number; accuracy: number };
+type Score = { loss: number; accuracy: number };
 export function score(net: Net, data: readonly Point[]): Score {
   let [loss, right] = [0, 0];
   for (const p of data) {

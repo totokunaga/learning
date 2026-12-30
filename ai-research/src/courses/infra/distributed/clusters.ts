@@ -1,5 +1,5 @@
 /** Chips used to train well-known models, as each paper reports them. `count` is null when the paper gives no number. */
-export type Run = { model: string; year: number; chip: string; count: number | null };
+type Run = { model: string; year: number; chip: string; count: number | null };
 
 export const RUNS: readonly Run[] = [
   { model: "AlexNet", year: 2012, chip: "GTX 580", count: 2 },

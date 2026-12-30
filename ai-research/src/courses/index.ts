@@ -19,7 +19,7 @@ export const lessons: readonly Lesson[] = [
 ];
 
 /** One page in the deck, with its place inside its phase. */
-export type Entry = {
+type Entry = {
   lesson: Lesson;
   sub: SubLesson;
   /** The URL hash, `<phase>/<sub-lesson>`. */

@@ -1,6 +1,6 @@
 import { mean, sum } from "../../../lib/math";
 
-export type Ranked = { word: string; count: number };
+type Ranked = { word: string; count: number };
 
 /** Every different word with its count, from the most common. Ties keep the order of first appearance. */
 export function rankWords(words: readonly string[]): Ranked[] {

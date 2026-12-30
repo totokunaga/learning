@@ -29,7 +29,7 @@ const bump = (seen: Seen, id: number) => {
 };
 const fresh = (): Seen => ({ total: 0, next: new Map() });
 
-export function buildModel(text: string, cut: (paragraph: string) => string[]): WordModel {
+function buildModel(text: string, cut: (paragraph: string) => string[]): WordModel {
   const paragraphs = text
     .split("\n")
     .filter((p) => p.trim())

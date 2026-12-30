@@ -113,7 +113,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="app">
-        <nav className={menu ? "rail menu-open" : "rail"} aria-label={t({ en: "Lessons", ja: "レッスン一覧" })}>
+        <nav className={menu ? "rail menu-open" : "rail"} aria-label={t({ en: "Contents", ja: "目次" })}>
           <div className="brand">
             <span className="brand-chip" aria-hidden>
               ∇

@@ -2,13 +2,12 @@ import { gaussian, rng } from "../../../lib/math";
 
 /**
  * A made-up world of answers with two traits, how helpful and how long, each measured from the starting policy's
- * average in units of its spread. People like helpful answers of normal length (`gold`). The reward model, trained on
+ * average in units of its spread. People like helpful answers of normal length, which the gold reward measures. The reward model, trained on
  * labels that favored long answers, gives length as much credit as help (`proxy`).
  */
-export const GOLD_HELP = 1.5;
-export const gold = (help: number, length: number) => GOLD_HELP * help - 0.5 * length * length;
-export const PROXY = { help: 1, length: 1 } as const;
-export const proxy = (help: number, length: number) => PROXY.help * help + PROXY.length * length;
+const GOLD_HELP = 1.5;
+const PROXY = { help: 1, length: 1 } as const;
+const proxy = (help: number, length: number) => PROXY.help * help + PROXY.length * length;
 
 export const STEPS = 200;
 const BATCH = 64;
@@ -16,7 +15,7 @@ const RATE = 0.02;
 export const BETAS = [0, 0.5, 2] as const;
 export type Beta = (typeof BETAS)[number];
 
-export type Point = {
+type Point = {
   step: number;
   /** The average proxy and gold reward of the policy's answers, and its KL from the starting policy in nats. */
   proxy: number;

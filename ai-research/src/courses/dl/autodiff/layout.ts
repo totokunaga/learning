@@ -1,7 +1,7 @@
 import type { Tape } from "./engine";
 
 /** Where each step sits, in grid units: `along` follows the flow and `across` runs from 0 to 1. */
-export type Spot = { along: number; across: number };
+type Spot = { along: number; across: number };
 
 export function layout(tape: Tape): { spots: Spot[]; columns: number; widest: number } {
   const column: number[] = [];

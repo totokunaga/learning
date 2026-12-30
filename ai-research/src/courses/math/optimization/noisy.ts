@@ -1,8 +1,8 @@
 import { gaussian, mean, range, rng } from "../../../lib/math";
 
 /** A line y = a x + b. The two numbers are the parameters. */
-export type Line = readonly [a: number, b: number];
-export type Example = readonly [x: number, y: number];
+type Line = readonly [a: number, b: number];
+type Example = readonly [x: number, y: number];
 
 export const EXAMPLES: readonly Example[] = (() => {
   const rand = rng(21);
@@ -24,12 +24,12 @@ export const BEST: Line = (() => {
 
 export const BATCHES = [1, 8, 64] as const;
 export type BatchSize = (typeof BATCHES)[number];
-export const START: Line = [-0.9, 2.1];
-export const RATE = 0.12;
+const START: Line = [-0.9, 2.1];
+const RATE = 0.12;
 /** Every run reads the data this many times, so all batch sizes do the same amount of work. */
 export const PASSES = 2;
 
-export type Move = {
+type Move = {
   line: Line;
   loss: number;
   /** How many examples have been read so far. */

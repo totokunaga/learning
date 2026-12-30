@@ -1,7 +1,8 @@
 import { useId, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
+import { IdleHatch } from "../shared/IdleHatch";
 import { bubbleShare, simulate, summarize, type Schedule } from "./pipeline";
 
 const SCHEDULES: Readonly<Record<Schedule, Bi>> = {
@@ -10,7 +11,6 @@ const SCHEDULES: Readonly<Record<Schedule, Bi>> = {
 };
 const ROW = 28;
 const move = { type: "spring", stiffness: 180, damping: 26 } as const;
-const pct = (v: number) => `${(v * 100).toFixed(0)}%`;
 
 export function PipelineStage() {
   const t = useT();
@@ -34,12 +34,7 @@ export function PipelineStage() {
           const unit = (w - left - 4) / sum.time;
           return (
             <>
-              <defs>
-                <pattern id={hatch} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <rect width={6} height={6} className="para-idle-bg" />
-                  <line x1={0} y1={0} x2={0} y2={6} className="para-idle-line" />
-                </pattern>
-              </defs>
+              <IdleHatch id={hatch} />
               {Array.from({ length: stages }, (_, s) => (
                 <g key={s}>
                   <text x={0} y={s * ROW + ROW / 2 + 4} className="para-row">
@@ -86,26 +81,26 @@ export function PipelineStage() {
       </ul>
       <Stats
         items={[
-          { name: { en: "Time idle, measured", ja: "待ち時間の割合（実測）" }, value: pct(sum.bubble) },
-          { name: { en: "(p − 1) / (m + p − 1)", ja: "(p − 1) / (m + p − 1)" }, value: pct(bubbleShare(stages, micro)) },
+          { name: { en: "Time idle, measured", ja: "待ち時間の割合（実測）" }, value: percent(sum.bubble) },
+          { name: { en: "(p − 1) / (m + p − 1)", ja: "(p − 1) / (m + p − 1)" }, value: percent(bubbleShare(stages, micro)) },
           { name: { en: "Micro-batches GPU 1 keeps at once", ja: "GPU 1が同時に保持するマイクロバッチ" }, value: sum.inFlight },
         ]}
       />
       <Readout>
         {micro === 1 ? (
           <T
-            en={`With one micro-batch, only one GPU works at a time. The other ${stages - 1} wait, so ${pct(sum.bubble)} of all GPU time is idle.`}
-            ja={`マイクロバッチが1つだと、一度に働けるGPUは1台だけです。ほかの${stages - 1}台は待っているので、GPUの時間全体の${pct(sum.bubble)}が待ち時間になります。`}
+            en={`With one micro-batch, only one GPU works at a time. The other ${stages - 1} wait, so ${percent(sum.bubble)} of all GPU time is idle.`}
+            ja={`マイクロバッチが1つだと、一度に働けるGPUは1台だけです。ほかの${stages - 1}台は待っているので、GPUの時間全体の${percent(sum.bubble)}が待ち時間になります。`}
           />
         ) : schedule === "gpipe" ? (
           <T
-            en={`${micro} micro-batches fill the pipeline, and the idle share drops to ${pct(sum.bubble)}. But GPU 1 must keep the activations of all ${sum.inFlight} until their backward passes come back.`}
-            ja={`${micro}個のマイクロバッチでパイプラインが埋まり、待ち時間の割合は${pct(sum.bubble)}に下がります。ただしGPU 1は、バックワードパスが戻ってくるまで、${sum.inFlight}個すべての活性化を保持していなければなりません。`}
+            en={`${micro} micro-batches fill the pipeline, and the idle share drops to ${percent(sum.bubble)}. But GPU 1 must keep the activations of all ${sum.inFlight} until their backward passes come back.`}
+            ja={`${micro}個のマイクロバッチでパイプラインが埋まり、待ち時間の割合は${percent(sum.bubble)}に下がります。ただしGPU 1は、バックワードパスが戻ってくるまで、${sum.inFlight}個すべての活性化を保持していなければなりません。`}
           />
         ) : (
           <T
-            en={`1F1B takes exactly as long, with the same ${pct(sum.bubble)} idle. It starts each backward pass as soon as it can, so GPU 1 never keeps more than ${sum.inFlight} micro-batches, however large m is.`}
-            ja={`1F1Bでもかかる時間はまったく同じで、待ち時間も同じ${pct(sum.bubble)}です。できるだけ早くバックワードパスを始めるので、mをどれだけ大きくしても、GPU 1が保持するマイクロバッチは${sum.inFlight}個までです。`}
+            en={`1F1B takes exactly as long, with the same ${percent(sum.bubble)} idle. It starts each backward pass as soon as it can, so GPU 1 never keeps more than ${sum.inFlight} micro-batches, however large m is.`}
+            ja={`1F1Bでもかかる時間はまったく同じで、待ち時間も同じ${percent(sum.bubble)}です。できるだけ早くバックワードパスを始めるので、mをどれだけ大きくしても、GPU 1が保持するマイクロバッチは${sum.inFlight}個までです。`}
           />
         )}
       </Readout>

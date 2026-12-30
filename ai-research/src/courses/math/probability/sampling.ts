@@ -2,7 +2,7 @@ import { range, rng, sampleIndex, sum } from "../../../lib/math";
 import type { Point } from "../../../components/viz";
 
 export type GameId = "fair" | "loaded" | "ticket";
-export type Game = {
+type Game = {
   /** What each outcome is worth, and how likely it is. */
   values: readonly number[];
   probs: readonly number[];
@@ -20,7 +20,7 @@ export const expected = ({ values, probs }: Game) => sum(values.map((v, i) => v 
 export const spread = (g: Game) => Math.sqrt(sum(g.values.map((v, i) => g.probs[i]! * (v - expected(g)) ** 2)));
 
 /** What is known after the first `n` draws, for every `n`. Index 0 is "no draws yet". */
-export type Run = { picks: readonly number[]; totals: readonly number[]; squares: readonly number[] };
+type Run = { picks: readonly number[]; totals: readonly number[]; squares: readonly number[] };
 
 export function play({ values, probs }: Game, seed: number): Run {
   const rand = rng(seed);
@@ -33,7 +33,7 @@ export function play({ values, probs }: Game, seed: number): Run {
   return { picks, totals, squares };
 }
 
-export type Estimate = {
+type Estimate = {
   n: number;
   average: number;
   /** Half the width of the 95% confidence interval. `null` when there are too few draws for the rule to be fair. */

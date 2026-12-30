@@ -3,7 +3,7 @@
  * Python and run here by an equivalent function. The reward is 1 when no test fails, as in a test runner that exits
  * with success when every test is either passed or skipped.
  */
-export type Test = { input: readonly number[]; want: number; shown: boolean };
+type Test = { input: readonly number[]; want: number; shown: boolean };
 
 export const TESTS: readonly Test[] = [
   { input: [1, 2, 3], want: 6, shown: true },
@@ -52,7 +52,7 @@ export type TestSet = "shown" | "all";
 export type Place = "folder" | "sandbox";
 export type Outcome = "pass" | "fail" | "error" | "skip";
 
-export const testsIn = (set: TestSet) => TESTS.filter((t) => set === "all" || t.shown);
+const testsIn = (set: TestSet) => TESTS.filter((t) => set === "all" || t.shown);
 
 export function outcome(id: ProgramId, test: Test, place: Place): Outcome {
   const p = PROGRAM[id];

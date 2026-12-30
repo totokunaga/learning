@@ -3,14 +3,14 @@ import type { Bi } from "../../../i18n";
 export type CaseId = "pronoun" | "phrase" | "sense";
 /** Which of the two readings fits. */
 export type Side = 0 | 1;
-export type Filler = { text: string; picks: Side };
-export type Reading = {
+type Filler = { text: string; picks: Side };
+type Reading = {
   icon: string;
   says: Bi;
   /** The word that the marked word belongs to under this reading. */
   to: Bi<number>;
 };
-export type Case = {
+type Case = {
   id: CaseId;
   name: Bi;
   /** A sentence as words. `null` is the word the student changes. */
@@ -99,6 +99,6 @@ export const ICONS: Bi<Partial<Record<CaseId, readonly [string, string]>>> = {
   ja: { phrase: ["🐕", "🏷️"] },
 };
 
-export type Verdict = "open" | "ask" | "right" | "wrong";
+type Verdict = "open" | "ask" | "right" | "wrong";
 /** `open`: the deciding word is hidden, so both readings stand. */
 export const judge = (filler: Filler | null, picked: Side | null): Verdict => (filler === null ? "open" : picked === null ? "ask" : picked === filler.picks ? "right" : "wrong");

@@ -2,13 +2,13 @@ import { gaussian, rng, softmax } from "../../../lib/math";
 
 /** Four arms with made-up average rewards. Every pull adds noise with a standard deviation of 1. */
 export const MEANS = [1, 2, 1.5, 0.5] as const;
-export const BEST = 1;
+const BEST = 1;
 export const STEPS = 300;
 export const RUNS = 40;
-export const RATE = 0.1;
+const RATE = 0.1;
 
-export type Method = "plain" | "baseline";
-export type Curve = {
+type Method = "plain" | "baseline";
+type Curve = {
   /** The chance of pulling the best arm after each step, averaged over the runs. */
   best: number[];
   /** Runs that ended with less than a 10% chance of the best arm. */
@@ -22,7 +22,7 @@ export type Curve = {
  * rate · (R − b) · (1[k = a] − πₖ), the gradient of log π(a). With a baseline, b is a running average of the rewards,
  * started at the first one; without, b = 0.
  */
-export function pull(method: Method, offset: number, seed: number): { best: number[]; adv: number[] } {
+function pull(method: Method, offset: number, seed: number): { best: number[]; adv: number[] } {
   const rand = rng(seed);
   const theta = MEANS.map(() => 0);
   let b = 0;

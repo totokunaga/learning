@@ -35,5 +35,9 @@ export const powerOfTen = (v: number) => {
   const e = Math.round(Math.log10(v));
   return `10${e < 0 ? "⁻" : ""}${[...String(Math.abs(e))].map((d) => SUPER[Number(d)]).join("")}`;
 };
+/** A share as a whole percent, such as 42%. */
+export const percent = (v: number) => `${Math.round(v * 100)}%`;
+/** A probability with more detail near 0: 100%, 42%, 4.2%, <0.1%, or 0%. */
+export const finePercent = (p: number) => (p >= 0.995 ? "100%" : p >= 0.1 ? `${(p * 100).toFixed(0)}%` : p >= 0.001 ? `${(p * 100).toFixed(1)}%` : p > 0 ? "<0.1%" : "0%");
 /** A short axis number, such as 0.5, 1,200, or −3. */
 export const plain = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 3 }).replace("-", "−");

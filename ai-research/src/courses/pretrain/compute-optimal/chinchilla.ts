@@ -4,7 +4,7 @@
  * inconsistent with the paper's own other two methods. Under a budget of C = 6 · N · D FLOPs, the loss is lowest at
  * N_opt = G · (C/6)^(β/(α+β)), with G = (αA / βB)^(1/(α+β)).
  */
-export type Law = { E: number; A: number; B: number; alpha: number; beta: number };
+type Law = { E: number; A: number; B: number; alpha: number; beta: number };
 export type LawId = "hoffmann" | "besiroglu";
 
 export const LAWS: Readonly<Record<LawId, Law>> = {
@@ -12,7 +12,7 @@ export const LAWS: Readonly<Record<LawId, Law>> = {
   besiroglu: { E: 1.8172, A: 482.01, B: 2085.43, alpha: 0.3478, beta: 0.3658 },
 };
 
-export const loss = (l: Law, n: number, d: number) => l.E + l.A / n ** l.alpha + l.B / d ** l.beta;
+const loss = (l: Law, n: number, d: number) => l.E + l.A / n ** l.alpha + l.B / d ** l.beta;
 export const tokensFor = (c: number, n: number) => c / (6 * n);
 export const lossAt = (l: Law, c: number, n: number) => loss(l, n, tokensFor(c, n));
 
@@ -24,7 +24,7 @@ export function optimum(l: Law, c: number): { n: number; d: number } {
 }
 
 /** Real models: parameters and training tokens from their papers. */
-export type Model = { id: string; name: string; n: number; d: number };
+type Model = { id: string; name: string; n: number; d: number };
 export const MODELS: readonly Model[] = [
   { id: "gpt3", name: "GPT-3", n: 175e9, d: 300e9 },
   { id: "gopher", name: "Gopher", n: 280e9, d: 300e9 },

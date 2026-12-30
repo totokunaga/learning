@@ -20,8 +20,3 @@ button.nl-word:hover { border-color: var(--accent); }
 .nl-word.pick { outline: 2px solid var(--accent); outline-offset: 1px; }
 .nl-word.off { opacity: .35; }
 @media (max-width: 560px) { .nl-word { padding: 5px 8px; font-size: .98rem; } }
-
-/* Shown while a small model trains. */
-.nl-training { display: grid; gap: 10px; place-content: center; min-height: 260px; text-align: center; color: var(--muted); }
-.nl-training-bar { width: 220px; height: 8px; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--line); overflow: hidden; }
-.nl-training-bar > span { display: block; height: 100%; background: var(--accent); }

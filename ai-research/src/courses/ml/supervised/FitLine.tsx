@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { clamp } from "../../../lib/math";
 import { T } from "../../../i18n";
-import { Handle, Plot, Readout, Stats, plain, toneColor } from "../../../components/viz";
-import { useRun } from "../shared/useRun";
+import { Handle, Plot, Readout, Stats, plain, toneColor, useRun } from "../../../components/viz";
 import { ERUPTIONS, WRONG_RECORD, bestLine, descend, loss, predict, through, type Checkpoint, type Line } from "./line";
 
 const [LEFT, RIGHT] = [1.4, 5.2];

@@ -6,10 +6,9 @@ import { countParameters } from "../shared/tinyLm";
  * many steps as the budget pays for. Training costs about 6 FLOPs per parameter per example, so a model with N
  * parameters that reads D examples costs C = 6 · N · D, and a model twice as large gets half the steps.
  */
-export const HIDDEN = [2, 4, 8, 16, 32, 64, 128, 256] as const;
+const HIDDEN = [2, 4, 8, 16, 32, 64, 128, 256] as const;
 /** Budgets as shares of the run on the training page: 5,472 parameters reading 19,200 examples. */
 export const BUDGETS = [1 / 16, 1 / 4, 1] as const;
-export type Budget = (typeof BUDGETS)[number];
 
 const BASE_N = countParameters(BASE.shape);
 const BASE_D = BASE.steps * BASE.batch;
@@ -17,7 +16,7 @@ const BASE_D = BASE.steps * BASE.batch;
 /** The FLOPs of a budget, by C = 6 · N · D. */
 export const flopsOf = (budget: number) => 6 * BASE_N * BASE_D * budget;
 
-export type Rung = { hidden: number; n: number; steps: number; d: number; config: Config };
+type Rung = { hidden: number; n: number; steps: number; d: number; config: Config };
 
 export function rungsFor(budget: number): readonly Rung[] {
   return HIDDEN.map((hidden) => {

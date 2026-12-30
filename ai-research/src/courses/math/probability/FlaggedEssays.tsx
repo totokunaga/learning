@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
 import { ESSAYS, count, essays, posterior, slots } from "./bayes";
 import "./Lesson.css";
 
@@ -10,7 +10,6 @@ const VIEWS: Readonly<Record<ViewId, Bi>> = {
   mixed: { en: "All 400 mixed together", ja: "400本すべてを混ぜて表示" },
   sorted: { en: "Sort by flag", ja: "フラグの有無で分ける" },
 };
-const percent = (v: number) => `${Math.round(v * 100)}%`;
 
 export function FlaggedEssays() {
   const t = useT();

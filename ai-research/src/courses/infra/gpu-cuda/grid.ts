@@ -16,7 +16,7 @@ export type Slot = {
   active: boolean;
 };
 
-export type Launch = { blocks: number; perBlock: number; warpsPerBlock: number; slots: readonly Slot[]; idle: number };
+type Launch = { blocks: number; perBlock: number; warpsPerBlock: number; slots: readonly Slot[]; idle: number };
 
 /** The launch of the vector-add kernel: enough blocks of `perBlock` threads to cover `n` elements. */
 export function launch(n: number, perBlock: number, warp = DEMO_WARP): Launch {

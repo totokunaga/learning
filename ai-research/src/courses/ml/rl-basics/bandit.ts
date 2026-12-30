@@ -38,7 +38,7 @@ export function agentMove(g: Game, epsilon: number, rand: () => number): Game {
 export const PULLS = 300;
 const PLAYERS = 400;
 const WINDOW = 10;
-export type Curve = readonly (readonly [number, number])[];
+type Curve = readonly (readonly [number, number])[];
 
 /** The average reward per pull over many simulated agents, in blocks of ten pulls. */
 export function learningCurve(epsilon: number): Curve {

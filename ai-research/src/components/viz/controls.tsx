@@ -1,7 +1,6 @@
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../i18n";
-import { useTicker } from "../ui";
 import { toneColor, type Tone } from "./Plot";
 import { plain } from "./scale";
 
@@ -75,7 +74,7 @@ export function Stats({ items }: { items: readonly { name: Bi; value: ReactNode 
   );
 }
 
-export type Bar = {
+type Bar = {
   id: string;
   /** A word in the demo's data, such as a token, may be a plain string. */
   name: Bi | string;
@@ -183,7 +182,33 @@ export function MatrixGrid({
   );
 }
 
-export type Player = {
+/** Calls `onTick` every `ms` while `running`. Uses the latest callback without resetting the timer. */
+export function useTicker(running: boolean, ms: number, onTick: () => void) {
+  const cb = useRef(onTick);
+  cb.current = onTick;
+  useEffect(() => {
+    if (!running) return;
+    const id = window.setInterval(() => cb.current(), ms);
+    return () => window.clearInterval(id);
+  }, [running, ms]);
+}
+
+/** Plays frames that were computed beforehand, once, from the first to the last. It stays on the last one. */
+export function useRun<F>(ms = 45) {
+  const [run, setRun] = useState<{ frames: readonly F[]; i: number } | null>(null);
+  const running = run !== null && run.i < run.frames.length - 1;
+  useTicker(running, ms, () => setRun((r) => r && { ...r, i: Math.min(r.i + 1, r.frames.length - 1) }));
+  return {
+    frame: run ? run.frames[run.i]! : null,
+    /** The frames shown so far, for a chart that grows. */
+    past: run ? run.frames.slice(0, run.i + 1) : [],
+    running,
+    start: (frames: readonly F[]) => setRun({ frames, i: 0 }),
+    clear: () => setRun(null),
+  };
+}
+
+type Player = {
   /** From 0 to `steps - 1`. */
   i: number;
   steps: number;

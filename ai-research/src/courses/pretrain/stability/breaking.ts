@@ -8,10 +8,8 @@ import { ALPHABET } from "../shared/tinyLm";
  * often they appear, which is what `LETTER_LOSS` measures.
  */
 export const PEAKS = [0.003, 0.01, 0.03, 0.1, 0.2, 0.3, 0.5, 1] as const;
-export const WARMUPS = [0, 100, 300] as const;
-export type Warmup = (typeof WARMUPS)[number];
 /** The seeds of the four random starts, shown as A to D. */
-export const SEEDS = [2, 1, 3, 4] as const;
+const SEEDS = [2, 1, 3, 4] as const;
 
 /** The validation loss of always predicting each letter with its share of the training text. */
 export const LETTER_LOSS = (() => {
@@ -25,11 +23,11 @@ export const LETTER_LOSS = (() => {
 /** Below this, the run learned about as well as this model can in 600 steps. */
 export const GOOD = 2.15;
 export type Outcome = "learned" | "worse" | "broke";
-export const outcomeOf = (val: number): Outcome => (val > LETTER_LOSS - 0.1 ? "broke" : val > GOOD ? "worse" : "learned");
+const outcomeOf = (val: number): Outcome => (val > LETTER_LOSS - 0.1 ? "broke" : val > GOOD ? "worse" : "learned");
 
 export type Attempt = { seed: number; log: readonly Point[]; val: number; alive: number; outcome: Outcome };
 
-export const configFor = (peak: number, warmup: number, seed: number): Config => ({
+const configFor = (peak: number, warmup: number, seed: number): Config => ({
   ...BASE,
   seed,
   schedule: { peak, warmup, decay: "cosine", floor: 0.1 },

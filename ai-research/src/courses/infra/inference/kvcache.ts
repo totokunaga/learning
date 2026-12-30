@@ -2,7 +2,7 @@
 
 export type ModelId = "opt-13b" | "llama-65b" | "gpt3-175b" | "mistral-7b" | "llama3-8b" | "llama3-70b" | "llama3-405b";
 
-export type Model = {
+type Model = {
   name: string;
   year: number;
   params: number;
@@ -31,7 +31,7 @@ export const kvPerToken = (m: Model, bytesPerValue = 2) => 2 * m.layers * m.kvHe
 /** The same model with one KV head per query head, as it would be without grouped-query attention. */
 export const withoutGqa = (m: Model): Model => ({ ...m, kvHeads: m.heads });
 
-export type Serving = {
+type Serving = {
   /** Tokens of each sequence so far, prompt and output. */
   context: number;
   /** Sequences decoded together. */
@@ -41,7 +41,7 @@ export type Serving = {
   bandwidth: number;
 };
 
-export type Load = { weights: number; cache: number; fits: boolean; maxBatch: number; stepSeconds: number; tokensPerSecond: number };
+type Load = { weights: number; cache: number; fits: boolean; maxBatch: number; stepSeconds: number; tokensPerSecond: number };
 
 /**
  * Memory for 16-bit weights and the cache, and the fastest a decode step can be: every step reads all the weights and

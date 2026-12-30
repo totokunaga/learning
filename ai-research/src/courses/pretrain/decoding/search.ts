@@ -2,7 +2,7 @@ import { chanceOf, END, logits, type WordModel } from "./lm";
 import { argmax, draw, penalize, shape, type Settings } from "./warp";
 
 /** How a text is written: at most `length` words, a repetition penalty (1 is none), and whether END stops it. */
-export type Options = { readonly length: number; readonly penalty: number; readonly stop: boolean };
+type Options = { readonly length: number; readonly penalty: number; readonly stop: boolean };
 
 const idsOf = (m: WordModel, words: readonly string[]) => words.flatMap((w) => (m.index.has(w) ? [m.index.get(w)!] : []));
 
@@ -64,7 +64,7 @@ export function writeBeam(m: WordModel, start: readonly string[], width: number,
 }
 
 /** One kept text in a beam, at one step. `parent` is its place in the step before, or -1 at the first step. */
-export type BeamNode = { readonly word: string; readonly total: number; readonly parent: number };
+type BeamNode = { readonly word: string; readonly total: number; readonly parent: number };
 
 /** The kept texts of a beam search at each of `depth` steps, best first. Width 1 is greedy decoding. */
 export function beamSteps(m: WordModel, start: readonly string[], width: number, depth: number): BeamNode[][] {

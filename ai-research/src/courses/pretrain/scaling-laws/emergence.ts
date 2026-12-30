@@ -7,12 +7,10 @@ import { rng } from "../../../lib/math";
  * up. A score that counts the right tokens one by one rises smoothly instead.
  */
 export const SIZES: readonly number[] = Array.from({ length: 11 }, (_, i) => 10 ** (7 + i / 2));
-export const LENGTHS = [1, 3, 10, 30] as const;
-export const QUESTIONS = [100, 10_000] as const;
 export type Metric = "exact" | "tokens";
 
 /** Made up: the loss per answer token, in nats, of a model with `n` parameters. */
-export const tokenLoss = (n: number) => 2 * (n / 1e7) ** -0.4;
+const tokenLoss = (n: number) => 2 * (n / 1e7) ** -0.4;
 /** The chance that the model gets one answer token right. */
 export const tokenRight = (n: number) => Math.exp(-tokenLoss(n));
 

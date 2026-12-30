@@ -16,7 +16,7 @@ export const RECIPES: Readonly<Record<Method, { roles: Readonly<Record<ModelId, 
 };
 
 /** Bytes per parameter: 16-bit weights for a frozen model; for a trained one, also 16-bit gradients and Adam's 32-bit copy, momentum, and variance. */
-export const BYTES: Readonly<Record<Role, number>> = { trains: 16, frozen: 2, program: 0, none: 0 };
+const BYTES: Readonly<Record<Role, number>> = { trains: 16, frozen: 2, program: 0, none: 0 };
 
 /**
  * Memory for weights and optimizer state, in GB, when every model has `billions` of parameters, as PPO's critic often

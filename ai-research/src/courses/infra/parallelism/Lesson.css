@@ -11,8 +11,6 @@
 .viz-canvas svg .para-row { font-size: 12px; fill: var(--muted); }
 .viz-canvas svg .para-axis { font-size: 11.5px; fill: var(--muted); }
 .viz-canvas svg .para-op-label { font-size: 11px; fill: var(--panel); font-weight: 700; pointer-events: none; }
-.para-idle-bg { fill: var(--panel-2); }
-.para-idle-line { stroke: color-mix(in srgb, var(--muted) 45%, transparent); stroke-width: 2; }
 .para-key { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .88rem; }
 .para-key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .para-key-idle { background: repeating-linear-gradient(45deg, var(--panel-2) 0 3px, color-mix(in srgb, var(--muted) 45%, transparent) 3px 5px); border: 1px solid var(--line); }

@@ -3,7 +3,7 @@ import { vec, WORDS } from "../embeddings/vectors";
 
 export const EXPERTS = 8;
 /** One direction per expert. A word goes to the experts whose directions fit its vector best. */
-export type Router = readonly (readonly number[])[];
+type Router = readonly (readonly number[])[];
 /** Makes the scores sharp enough that softmax prefers a few experts. */
 const SHARP = 9;
 
@@ -27,7 +27,7 @@ export function makeRouter(seed = 1, rounds = 12): Router {
   return centers;
 }
 
-export type Route = { chances: number[]; picked: { expert: number; share: number }[] };
+type Route = { chances: number[]; picked: { expert: number; share: number }[] };
 /** Keeps the `k` most likely experts and scales their probabilities so that they add up to 1. */
 export function route(router: Router, word: string, k: number): Route {
   const v = vec(word);
