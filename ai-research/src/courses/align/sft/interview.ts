@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The prompt, the system message, and the template's headers are given at run time, so the model only has to read them. Putting them in the loss spends the model's effort on imitating users. In multi-turn data, every assistant turn carries loss, not only the last one.\n\nThe end token, such as <|im_end|> or <|eot_id|>, is easy to forget because it is not a word of the answer. A model that never learned to emit it runs on past the answer, often writing the next user message itself. A good check is to decode one training example with its mask and look at exactly which tokens are targets.",
-      ja: "プロンプトやシステムのメッセージ、テンプレートの見出しは、使うときに与えられるものなので、モデルは読めば十分です。これを損失に入れると、ユーザーのまねをすることに学習の力を使ってしまいます。また、何往復もある会話では、最後だけでなく、アシスタントのすべての発言が損失の対象になります。\n\n<|im_end|>や<|eot_id|>のような終わりのトークンは、答えの言葉ではないので忘れられがちです。これを出すことを学んでいないモデルは、答えのあとも書き続け、次のユーザーの発言まで自分で書いてしまうことがよくあります。学習用の例を1つマスクと一緒にデコードし、どのトークンが目標になっているかを実際に見て確かめるとよいでしょう。",
+      ja: "プロンプトやシステムのメッセージ、テンプレートの見出しは、モデルを使うときに与えられるものなので、モデルは読むだけで十分です。これらを損失に入れると、ユーザーのまねをすることに学習の力を使ってしまいます。また、何往復もある会話では、最後だけでなく、アシスタントのすべての発言が損失の対象になります。\n\n<|im_end|>や<|eot_id|>のような終わりのトークンは、答えの言葉ではないので忘れられがちです。これを出すことを学んでいないモデルは、答えのあとも書き続け、次のユーザーの発言まで自分で書いてしまうことがよくあります。学習用の例を1つマスクと一緒にデコードし、どのトークンが目標になっているかを実際に見て確かめるとよいでしょう。",
     },
   },
   {
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "LIMA's authors call it the Superficial Alignment Hypothesis. The evidence is that a strong base model, given 1,000 diverse and carefully written answers, produced responses that people rated as good as or better than GPT-4's in 43% of cases.\n\nThe result has limits. It depends on a very strong base model, on the quality and variety of the examples, and on what the raters asked about. SFT on few examples also copies their mistakes and their narrowness, and it can make the model forget. In practice, labs still use SFT on much more data, followed by preference tuning, so treat the hypothesis as a useful guide, not a law.",
-      ja: "LIMAの著者たちは、これを「表面的なアラインメント仮説」と呼んでいます。根拠は、強いベースモデルに、多様で丁寧に書かれた1,000件の答えを与えたところ、43%の場面でGPT-4と同等かそれ以上によいと評価される答えを出したことです。\n\n限界もあります。この結果は、とても強いベースモデルと、例の質と多様さ、そして評価者が何を質問したかに左右されます。また、少ない例でのSFTは、その例の間違いや偏りまでまねし、モデルに知識を忘れさせることもあります。実際の研究所では、今でもずっと多くのデータでSFTを行い、そのあと選好による学習を行っています。この仮説は、法則ではなく、役に立つ目安と考えましょう。",
+      ja: "LIMAの著者たちは、これを「表面的なアラインメント仮説（Superficial Alignment Hypothesis）」と呼んでいます。根拠は、強いベースモデルに、多様で丁寧に書かれた1,000件の答えを与えたところ、43%の場面でGPT-4と同等かそれ以上によいと評価される答えを出したことです。\n\n限界もあります。この結果は、とても強いベースモデルと、例の質と多様さ、そして評価者が何を質問したかに左右されます。また、少ない例でのSFTは、その例の間違いや偏りまでまねし、モデルに知識を忘れさせることもあります。実際には、各研究所は今でもずっと多くのデータでSFTを行い、そのあとで選好による学習も行っています。そのため、この仮説は法則ではなく、役に立つ目安と考えましょう。",
     },
   },
   {

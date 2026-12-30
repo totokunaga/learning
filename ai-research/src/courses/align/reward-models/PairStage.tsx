@@ -115,7 +115,7 @@ export function PairStage() {
         {labels.length === 0 ? (
           <T
             en="No labels yet, so every answer has a reward of 0. Each label says one answer beat another, and the scorer fits the Bradley–Terry model to all of them."
-            ja="まだラベルがないので、どの答えの報酬も0です。ラベル1つは「この答えがあの答えに勝った」ということを表し、スコアラーはすべてのラベルにBradley–Terryモデルを当てはめます。"
+            ja="まだラベルがないので、どの答えの報酬も0です。1つのラベルは、ある答えが別の答えに勝ったことを表します。スコアラーは、すべてのラベルにBradley–Terryモデルを当てはめます。"
           />
         ) : who === "long" ? (
           <T
@@ -125,7 +125,7 @@ export function PairStage() {
         ) : who === "careless" ? (
           <T
             en={`Three labels in ten are coin flips here, so the labels contradict each other. The scorer can only guess ${Math.round(guessed * 100)}% of them, and its weights stay smaller. Noisy labels make a less sure reward model.`}
-            ja={`ここでは、ラベルの10個に3個がでたらめなので、ラベルどうしが食い違います。スコアラーが先に当てられるのは${Math.round(guessed * 100)}%だけで、重みも小さいままです。ノイズの多いラベルからは、自信のない報酬モデルができます。`}
+            ja={`ここでは、ラベルの10個に3個がコインを投げて決めたようなものなので、ラベルどうしが食い違います。スコアラーが先に当てられるのは${Math.round(guessed * 100)}%だけで、重みも小さいままです。ノイズの多いラベルからは、自信のない報酬モデルができます。`}
           />
         ) : (
           <T

@@ -138,8 +138,8 @@ export function LowRankStage() {
       </div>
       <Stats
         items={[
-          { name: { en: "numbers in ΔW", ja: "ΔWの数の個数" }, value: big(fullCount(d, k)) },
-          { name: { en: "numbers in B and A", ja: "BとAの数の個数" }, value: big(loraCount(d, k, rank)) },
+          { name: { en: "numbers in ΔW", ja: "ΔWに含まれる数の個数" }, value: big(fullCount(d, k)) },
+          { name: { en: "numbers in B and A", ja: "BとAに含まれる数の個数" }, value: big(loraCount(d, k, rank)) },
           { name: { en: "share of ΔW kept", ja: "保持されるΔWの割合" }, value: `${kept}%` },
           { name: { en: "for a 4,096 × 4,096 matrix", ja: "4,096 × 4,096の行列なら" }, value: `${big(loraCount(4096, 4096, rank))} / ${big(fullCount(4096, 4096))}` },
         ]}
@@ -148,7 +148,7 @@ export function LowRankStage() {
         {loraCount(d, k, rank) >= fullCount(d, k) ? (
           <T
             en={`At rank ${rank}, B and A hold ${big(loraCount(d, k, rank))} numbers, more than the ${big(fullCount(d, k))} of ΔW itself, so they save nothing even though they keep ${kept}%. LoRA pays off only when r is much smaller than the matrix.`}
-            ja={`ランク${rank}では、BとAの数は${big(loraCount(d, k, rank))}個で、ΔWそのものの${big(fullCount(d, k))}個より多くなります。${kept}%を保持しても、何も節約できていません。LoRAが得をするのは、rが行列よりずっと小さいときだけです。`}
+            ja={`ランク${rank}では、BとAの数は${big(loraCount(d, k, rank))}個で、ΔWそのものの${big(fullCount(d, k))}個より多くなります。${kept}%を保持できても、何も節約できていません。LoRAが得をするのは、rが行列よりずっと小さいときだけです。`}
           />
         ) : source === "update" ? (
           <T

@@ -140,7 +140,7 @@ export default function RlLesson() {
           }
           ja={
             <>
-              1つのサンプルから推定した勾配はばらつきが大きく、つまり
+              1つのサンプルから推定した勾配は、ばらつき、つまり
               <Term id="variance">分散</Term>
               が大きくなります。報酬がすべて正なら、サンプリングしたどの答えも押し上げられ、よし悪しは押し上げる量の違いでしか表れません。そこで、それまでの報酬の平均などの
               <Term id="baseline">ベースライン</Term>
@@ -201,7 +201,7 @@ export default function RlLesson() {
               <Term id="klPenalty">KLペナルティ</Term>
               を引きます。KLペナルティは、方策を
               <Term id="referenceModel">参照モデル</Term>
-              と比べます。参照モデルとは、SFTのモデルを固定したコピーです。方策の答えで平均すると、このペナルティは、2つのモデルの間の
+              と比べます。参照モデルとは、SFTのモデルを凍結したコピーです。方策の答えで平均すると、このペナルティは、2つのモデルの間の
               <Term id="klDivergence">KLダイバージェンス</Term>
               のβ倍になります。Zieglerら（2019年）は、その理由を3つ挙げています。ランダムさへのボーナスの役割をすること、報酬が当てになる範囲に方策をとどめること、そして文章のまとまりを保つことです。InstructGPT（2022年）も同じ報酬を使いました。
             </>
@@ -216,7 +216,7 @@ export default function RlLesson() {
         }}
         parts={[
           { tex: "r(x, y)", means: { en: "the score of the answer", ja: "答えの点数" } },
-          { tex: "\\pi_{\\text{ref}}", means: { en: "the frozen reference model", ja: "固定した参照モデル" } },
+          { tex: "\\pi_{\\text{ref}}", means: { en: "the frozen reference model", ja: "凍結した参照モデル" } },
           { tex: "\\beta", means: { en: "how strongly to stay close. Larger β, smaller moves", ja: "どれだけ近くにとどまるか。βが大きいほど、動きは小さい" } },
         ]}
       />

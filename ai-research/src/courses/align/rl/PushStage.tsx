@@ -115,7 +115,7 @@ export function PushStage() {
         {!view ? (
           <T
             en="The policy starts as a copy of the reference model, a chat model after a little SFT. Sample an answer to see the words it drew and the chance it gave each one."
-            ja="方策は、少しだけSFTをしたチャットモデルである参照モデルのコピーから始まります。答えをサンプリングして、選ばれた単語と、それぞれにつけた確率を見てみましょう。"
+            ja="方策は、参照モデルのコピーから始まります。参照モデルは、少しだけSFTをしたチャットモデルです。答えをサンプリングして、方策が選んだ単語と、それぞれの単語につけた確率を見てみましょう。"
           />
         ) : pushes === 0 || last === null ? (
           <T

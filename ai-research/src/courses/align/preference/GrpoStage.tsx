@@ -96,7 +96,7 @@ export function GrpoStage() {
       )}
       <Stats
         items={[
-          { name: { en: "group's mean reward", ja: "グループの平均の報酬" }, value: group ? mean.toFixed(2) : "−" },
+          { name: { en: "group's mean reward", ja: "グループの平均報酬" }, value: group ? mean.toFixed(2) : "−" },
           { name: { en: `chance of "${color}" first`, ja: `最初が「${color}」になる確率` }, value: `${percent(right)} (${percent(right0)})` },
           { name: { en: "updates", ja: "更新の回数" }, value: String(updates) },
           { name: { en: "right answers in this group", ja: "このグループの正しい答え" }, value: group ? `${group.filter((x) => x.reward).length} / ${group.length}` : "−" },
@@ -111,12 +111,12 @@ export function GrpoStage() {
         ) : allSame ? (
           <T
             en={`Every answer got the same reward, ${group[0]!.reward}, so every advantage is 0 and an update would change nothing. A group only teaches when its answers differ. DAPO (2025) skips such groups and samples others instead.`}
-            ja={`すべての答えが同じ報酬（${group[0]!.reward}）を得たので、アドバンテージはすべて0で、更新しても何も変わりません。グループが教えられるのは、答えに違いがあるときだけです。DAPO（2025年）は、こうしたグループを飛ばして、別のものをサンプリングします。`}
+            ja={`すべての答えが同じ報酬（${group[0]!.reward}）を得たので、アドバンテージはすべて0で、更新しても何も変わりません。グループが教えられるのは、答えに違いがあるときだけです。DAPO（2025年）は、こうしたグループを飛ばして、別のグループをサンプリングします。`}
           />
         ) : (
           <T
             en={`${Math.round(mean * group.length)} of ${group.length} answers were right, so the group mean is ${mean.toFixed(2)}. Right answers get a positive advantage and wrong ones a negative one. No critic is needed, because the group itself is the baseline. Update, and the right color becomes more likely.`}
-            ja={`${group.length}個のうち${Math.round(mean * group.length)}個が正しかったので、グループの平均は${mean.toFixed(2)}です。正しい答えには正の、間違った答えには負のアドバンテージがつきます。クリティックは使わず、グループそのものがベースラインです。更新すると、正しい色が起こりやすくなります。`}
+            ja={`${group.length}個のうち${Math.round(mean * group.length)}個が正しかったので、グループの平均は${mean.toFixed(2)}です。正しい答えには正の、間違った答えには負のアドバンテージがつきます。グループそのものがベースラインになるので、クリティックはいりません。更新すると、正しい色が起こりやすくなります。`}
           />
         )}
       </Readout>

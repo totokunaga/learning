@@ -25,7 +25,7 @@ export const photos = [
     alt: { en: "An old woodcut of two men working a tall still that stands on a furnace", ja: "炉の上に置かれた背の高い蒸留器を、2人の男性が扱っている古い木版画" },
     caption: {
       en: "A master and his assistant distilling alcohol, in Conrad Gesner's The Newe Jewell of Health (1576). Distillation in chemistry boils off a small, pure part of a mixture. Knowledge distillation borrows the word, because a small model keeps what matters from a big one.",
-      ja: "コンラート・ゲスナーの本の英語版（1576年）にある、親方と助手がアルコールを蒸留する様子です。化学の蒸留は、混合物から純粋な一部だけを取り出します。知識蒸留はこの言葉を借りたもので、大きなモデルの大事なところだけを、小さなモデルが保持します。",
+      ja: "コンラート・ゲスナーの本の英語版（1576年）にある、親方と助手がアルコールを蒸留する様子です。化学の蒸留は、混合物から純粋な一部だけを取り出します。知識蒸留がこの言葉を借りたのは、小さなモデルが、大きなモデルの大事なところを保持するからです。",
     },
   },
   {

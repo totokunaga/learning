@@ -84,7 +84,7 @@ export function AdapterStage() {
         {plug === "none" ? (
           <T
             en="This is the base model alone, frozen. It has not learned the template, so it continues the text. Plug in an adapter and the same frozen weights answer."
-            ja="これは、固定されたベースモデルだけの状態です。テンプレートを学んでいないので、文章の続きを書いてしまいます。アダプターをつなぐと、同じ固定された重みのまま答えるようになります。"
+            ja="これは、凍結したベースモデルだけの状態です。テンプレートを学んでいないので、文章の続きを書いてしまいます。アダプターをつなぐと、同じ凍結した重みのまま答えるようになります。"
           />
         ) : merged ? (
           <T
@@ -94,7 +94,7 @@ export function AdapterStage() {
         ) : (
           <T
             en={`The ${plug === "colors" ? "color" : "animal-sound"} adapter with r = ${rank} trains ${trainedCount.toLocaleString("en-US")} numbers, ${((trainedCount / total) * 100).toFixed(1)}% of the model, and reaches a loss of ${last.toFixed(2)} on its chats. It sits beside ${TARGETS.length * base.model.blocks.length} frozen matrices. Swap it for the other adapter, and the same base model does the other task.`}
-            ja={`r = ${rank}の「${t(PLUGS[plug])}」のアダプターが学習する数は${trainedCount.toLocaleString("en-US")}個で、モデル全体の${((trainedCount / total) * 100).toFixed(1)}%です。それでも、会話での損失は${last.toFixed(2)}まで下がります。アダプターは、固定された${TARGETS.length * base.model.blocks.length}個の行列の横に置かれています。もう1つのアダプターに付け替えると、同じベースモデルが別のタスクをこなします。`}
+            ja={`r = ${rank}の「${t(PLUGS[plug])}」のアダプターが学習する数は${trainedCount.toLocaleString("en-US")}個で、モデル全体の${((trainedCount / total) * 100).toFixed(1)}%です。それでも、会話での損失は${last.toFixed(2)}まで下がります。アダプターは、凍結した${TARGETS.length * base.model.blocks.length}個の行列の横に置かれています。もう1つのアダプターに付け替えると、同じベースモデルが別のタスクをこなします。`}
           />
         )}
       </Readout>

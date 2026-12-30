@@ -24,11 +24,11 @@ export const interview: Interview = [
     },
     short: {
       en: "Write prompts that cover the tasks you need, collect and filter the teacher's answers, and fine-tune the student on them with SFT, as Alpaca and the DeepSeek-R1 students did. You give up the teacher's probabilities for every other token, so each example teaches less, and you must check that the provider's terms allow it.",
-      ja: "AlpacaやDeepSeek-R1の生徒と同じように、必要なタスクを広く含むプロンプトを書き、教師の答えを集めてふるいにかけ、その答えで生徒をSFTします。その代わり、ほかのトークンに対する教師の確率が手に入らないので1つの例から学べることが減り、提供元の規約がそれを許しているかも確かめる必要があります。",
+      ja: "AlpacaやDeepSeek-R1の生徒と同じように、必要なタスクを広く含むプロンプトを書き、教師の答えを集めてふるいにかけ、その答えで生徒をSFTします。その代わり、教師が選ばなかったトークンの確率は手に入らないので1つの例から学べることが減り、提供元の規約がこうした使い方を許しているかも確かめる必要があります。",
     },
     answer: {
       en: "The work is mostly in the data. Prompts should cover the tasks and the difficulty you care about, since the student only learns what the teacher was asked. Sampling several answers per prompt and keeping the good ones, checked by tests, by a verifier, or by another model, removes many of the teacher's mistakes before the student copies them. Deduplicate, and hold out an evaluation set the teacher never wrote.\n\nSome things are lost. A text answer is one sample, a hard target for each token, while logits would show every alternative the teacher considered. You also inherit the teacher's style and errors. Legally, some providers forbid using outputs to train competing models, as Alpaca's authors noted about OpenAI's terms in 2023.",
-      ja: "作業のほとんどはデータづくりです。生徒は教師に尋ねたことしか学べないので、プロンプトは、扱いたいタスクと難しさを広く含む必要があります。1つのプロンプトにいくつかの答えを生成させ、テストや検証器、別のモデルで確かめてよいものだけを保持すれば、生徒がまねる前に教師の間違いの多くを取り除けます。重複も除き、教師が書いていない評価用のデータを取っておきます。\n\nあきらめるものもあります。文章の答えは1つのサンプルで、トークンごとにはハードな目標にすぎません。ロジットがあれば、教師が考えた別の候補もすべて見えたはずです。また、教師の話し方や間違いも受け継ぎます。法律の面では、出力を競合するモデルの学習に使うことを禁じる提供元もあります。2023年にAlpacaの著者たちも、OpenAIの規約についてそう注意していました。",
+      ja: "作業のほとんどはデータづくりです。生徒は教師に尋ねたことしか学べないので、プロンプトは、扱いたいタスクと難しさを広く含む必要があります。1つのプロンプトに対して答えをいくつか生成し、テストや検証器、別のモデルで確かめてよいものだけを保持すれば、生徒がまねる前に教師の間違いの多くを取り除けます。重複も除き、教師が書いていない評価用のデータを取っておきます。\n\nあきらめるものもあります。文章の答えは1つのサンプルにすぎず、各トークンについてはハードな目標しか与えません。ロジットがあれば、教師が考えた別の候補もすべて見えたはずです。また、教師の話し方や間違いも受け継ぎます。法律の面では、出力を競合するモデルの学習に使うことを禁じる提供元もあります。2023年にAlpacaの著者たちも、OpenAIの規約についてそう注意していました。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The DeepSeek-R1 paper (2025) draws two conclusions. Distilling a more powerful model into a smaller one gives excellent results, while a small model trained with large-scale RL needs a lot of compute and may still fall short. But moving the frontier, the teacher's level, may still need stronger base models and larger-scale RL.\n\nThe comparison also has limits. It is one benchmark and one family of models, and the RL run had its own budget and settings. The distilled students were not given RL afterwards, which the authors say could raise them further. In short, distillation spreads a skill cheaply once some model has it, and RL is one way to create it.",
-      ja: "DeepSeek-R1の論文（2025年）は、2つの結論を出しています。1つ目は、より強いモデルを小さなモデルに蒸留するととてもよい結果になる一方、小さなモデルに大規模な強化学習を行うと、多くの計算が必要なうえ、それでも届かないことがある、ということです。2つ目は、最先端、つまり教師の水準をさらに進めるには、より強いベースモデルと、より大規模な強化学習がまだ必要かもしれない、ということです。\n\nこの比較には限界もあります。ベンチマークは1つ、モデルの系統も1つで、強化学習の実験にはそれぞれの予算と設定がありました。また、蒸留した生徒には、そのあと強化学習を行っておらず、著者たちは、行えばさらに伸びるかもしれないと述べています。まとめると、蒸留は、どれかのモデルが一度身につけた能力を安く広め、強化学習は、その能力を生み出す方法の1つだといえます。",
+      ja: "DeepSeek-R1の論文（2025年）は、2つの結論を出しています。1つ目は、より強いモデルを小さなモデルに蒸留するととてもよい結果になる一方、小さなモデルに大規模な強化学習を行うと、多くの計算が必要なうえ、それでも届かないことがある、ということです。2つ目は、最先端、つまり教師の水準をさらに進めるには、より強いベースモデルと、より大規模な強化学習がまだ必要かもしれない、ということです。\n\nこの比較には限界もあります。ベンチマークは1つ、モデルの系統も1つで、強化学習のほうにも、それ独自の予算と設定がありました。また、蒸留した生徒には、そのあと強化学習を行っておらず、著者たちは、行えばさらに伸びるかもしれないと述べています。まとめると、蒸留は、どれかのモデルが一度身につけた能力を安く広め、強化学習は、その能力を生み出す方法の1つだといえます。",
     },
   },
 ];

@@ -148,12 +148,12 @@ export function PassKStage() {
         ) : gained.length === 0 ? (
           <T
             en={`At k = ${k}, the start model reaches ${percent(at(a, k))} and RL ${percent(at(b, k))}. Every question RL answered, the start model also answered at least once in ${SAMPLES} tries. In this draw, RL moved the right answers toward the first try, but it did not add a question.${lost.length ? ` It even lost ${list(lost)}.` : ""}`}
-            ja={`k = ${k}では、出発点のモデルが${percent(at(a, k))}、強化学習のあとが${percent(at(b, k))}です。強化学習のあとのモデルが答えられた質問は、どれも出発点のモデルも${SAMPLES}回のうちに少なくとも1回は答えています。このサンプルでは、強化学習は正しい答えを1回目に近づけましたが、答えられる質問を増やしてはいません。${lost.length ? `${list(lost)}は、かえって答えられなくなりました。` : ""}`}
+            ja={`k = ${k}では、出発点のモデルが${percent(at(a, k))}、強化学習のあとが${percent(at(b, k))}です。強化学習のあとのモデルが正解した質問は、どれも、出発点のモデルも${SAMPLES}回のうち少なくとも1回は正解しています。今回のサンプリングでは、強化学習によって正しい答えが1回目から出やすくなりましたが、答えられる質問は増えていません。${lost.length ? `${list(lost)}は、かえって答えられなくなりました。` : ""}`}
           />
         ) : (
           <T
             en={`At k = ${k}, the start model reaches ${percent(at(a, k))} and RL ${percent(at(b, k))}. RL answered ${list(gained)}, which the start model never got right in ${SAMPLES} tries. During RL, the model drew ${RL_ROUNDS * GROUP} samples of each question, so a rare right answer could turn up and be rewarded. And because all questions share the same weights, an update on one question can make the right word more likely on another.`}
-            ja={`k = ${k}では、出発点のモデルが${percent(at(a, k))}、強化学習のあとが${percent(at(b, k))}です。強化学習のあとのモデルは、出発点のモデルが${SAMPLES}回で一度も正解しなかった${list(gained)}に答えました。強化学習のあいだ、モデルはそれぞれの質問の答えを${RL_ROUNDS * GROUP}個サンプリングしたので、まれな正解が現れて報酬を受けることがありました。また、すべての質問が同じ重みを共有しているので、ある質問での更新が、別の質問の正しい語を起こりやすくすることもあります。`}
+            ja={`k = ${k}では、出発点のモデルが${percent(at(a, k))}、強化学習のあとが${percent(at(b, k))}です。強化学習のあとのモデルは、出発点のモデルが${SAMPLES}回で一度も正解しなかった${list(gained)}に正解しました。強化学習のあいだ、モデルはそれぞれの質問の答えを${RL_ROUNDS * GROUP}個サンプリングしたので、まれな正解が現れて報酬を受けることがありました。また、すべての質問が同じ重みを共有しているので、ある質問での更新が、別の質問の正しい語を起こりやすくすることもあります。`}
           />
         )}
       </Readout>

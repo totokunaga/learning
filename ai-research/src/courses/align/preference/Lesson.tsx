@@ -77,7 +77,7 @@ export default function PreferenceLesson() {
       <p>
         <T
           en="PPO's critic is usually as large as the policy, so RLHF with PPO holds four big models at once. The stage below counts the memory each method needs, with 16 bytes for each trained parameter and 2 for each frozen one, as on the page about PEFT."
-          ja="PPOのクリティックは、ふつう方策と同じくらい大きいので、PPOによるRLHFでは4つの大きなモデルを同時にメモリに保持することになります。下のステージでは、PEFTのページと同じく、学習するパラメータを1つ16バイト、固定するパラメータを1つ2バイトとして、それぞれの方法に必要なメモリを数えます。"
+          ja="PPOのクリティックは、ふつう方策と同じくらい大きいので、PPOによるRLHFでは4つの大きなモデルを同時にメモリに保持することになります。下のステージでは、PEFTのページと同じく、学習するパラメータを1つ16バイト、凍結するパラメータを1つ2バイトとして、それぞれの方法に必要なメモリを数えます。"
         />
       </p>
       <Stage
@@ -129,13 +129,13 @@ export default function PreferenceLesson() {
         parts={[
           { tex: "y_w,\\ y_l", means: { en: "the chosen and the rejected answer", ja: "選ばれた答えと、選ばれなかった答え" } },
           { tex: "\\beta", means: { en: "the strength of the KL penalty that DPO stands in for", ja: "DPOが代わりを務めるKLペナルティの強さ" } },
-          { tex: "\\pi_{\\text{ref}}", means: { en: "the frozen reference, usually the SFT model", ja: "固定した参照モデル。ふつうはSFTのモデル" } },
+          { tex: "\\pi_{\\text{ref}}", means: { en: "the frozen reference, usually the SFT model", ja: "凍結した参照モデル。ふつうはSFTのモデル" } },
         ]}
       />
       <p>
         <T
           en="Below, the tiny chat model is the policy and its frozen copy is the reference. The pair is one answer with the right color, chosen, and one with the wrong color the model likes most, rejected. Each button press takes one real DPO step on the model's weights."
-          ja="下では、小さなチャットモデルが方策で、それを固定したコピーが参照モデルです。組は、正しい色の答え（選ばれた答え）と、モデルがいちばん好む間違った色の答え（選ばれなかった答え）です。ボタンを押すたびに、モデルの重みに本物のDPOの1ステップを行います。"
+          ja="下では、小さなチャットモデルが方策で、それを凍結したコピーが参照モデルです。組は、正しい色の答え（選ばれた答え）と、モデルがいちばん好む間違った色の答え（選ばれなかった答え）です。ボタンを押すたびに、モデルの重みに本物のDPOの1ステップを行います。"
         />
       </p>
       <Stage

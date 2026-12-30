@@ -45,12 +45,12 @@ export function BanditStage() {
         {offset === 0 ? (
           <T
             en={`Both learn. Without a baseline, every update is multiplied by the reward itself, about ${plain.spread.toFixed(1)} on average, so even a bad pull is pushed up a little. Subtracting the running average b keeps the multiplier near ${base.spread.toFixed(1)}, and arm 2 reaches ${percent(endBase)} against ${percent(endPlain)}.`}
-            ja={`どちらも学習します。ベースラインがないと、更新には報酬そのもの（平均で約${plain.spread.toFixed(1)}）が掛かるので、悪いアームを引いても少しは押し上げてしまいます。移動平均bを引けば、掛ける数は${base.spread.toFixed(1)}くらいにとどまり、アーム2の確率は、なしの${percent(endPlain)}に対して${percent(endBase)}まで上がります。`}
+            ja={`どちらも学習します。ベースラインがないと、更新には報酬そのもの（平均で約${plain.spread.toFixed(1)}）が掛かるので、悪いアームを引いたときでも、そのアームを少し押し上げてしまいます。移動平均bを引けば、掛ける数は${base.spread.toFixed(1)}くらいにとどまります。アーム2の確率は、ベースラインなしの${percent(endPlain)}に対して、${percent(endBase)}まで上がります。`}
           />
         ) : (
           <T
             en={`Every reward is now ${offset} higher, so every pull looks good, and whatever arm is pulled gets pushed up hard. Without a baseline, ${plain.stuck} of ${RUNS} runs lock onto a worse arm, and arm 2 ends at ${percent(endPlain)}. With the baseline, R − b is the same as before, so its line has not moved at all: ${percent(endBase)}.`}
-            ja={`すべての報酬が${offset}だけ高くなったので、どのアームもよく見え、引いたアームが何であれ強く押し上げられます。ベースラインがないと、${RUNS}回中${plain.stuck}回の試行が悪いアームに固まり、アーム2は最後に${percent(endPlain)}です。ベースラインがあれば、R − bは前と同じなので、線はまったく動きません。${percent(endBase)}のままです。`}
+            ja={`すべての報酬が${offset}だけ高くなったので、どのアームを引いてもよい結果に見えます。そのため、引いたアームが何であれ、強く押し上げられます。ベースラインがないと、${RUNS}回中${plain.stuck}回の試行が悪いアームに固まり、アーム2は最後に${percent(endPlain)}です。ベースラインがあれば、R − bは前と同じなので、線はまったく動きません。${percent(endBase)}のままです。`}
           />
         )}
       </Readout>

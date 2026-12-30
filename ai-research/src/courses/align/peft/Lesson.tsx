@@ -71,7 +71,7 @@ export default function PeftLesson() {
           ja={
             <>
               そこで、モデルそのものには手をつけないことにします。重みを
-              <Term id="frozenWeights">固定</Term>
+              <Term id="frozenWeights">凍結</Term>
               したまま、そこに足した少しの新しい数だけを学習するのです。このような方法をまとめて
               <Term id="peft">パラメータ効率のよいファインチューニング（PEFT）</Term>
               と呼びます。2019年の初期の例では、BERTのすべての層に小さな
@@ -127,10 +127,10 @@ export default function PeftLesson() {
         tex="h = W_0 x + \frac{\alpha}{r} B A x"
         say={{
           en: "The layer's output is what the frozen matrix gives, plus a small correction: the input goes through A down to r numbers, then through B back up, scaled by α over r.",
-          ja: "層の出力は、固定された行列が出す値に、小さな補正を足したものです。入力はAでr個の数に縮められ、Bで元の大きさに戻され、α / r倍されます。",
+          ja: "層の出力は、凍結した行列が出す値に、小さな補正を足したものです。入力はAでr個の数に縮められ、Bで元の大きさに戻され、α / r倍されます。",
         }}
         parts={[
-          { tex: "W_0", means: { en: "the frozen weights, d × k", ja: "固定された重み（d × k）" } },
+          { tex: "W_0", means: { en: "the frozen weights, d × k", ja: "凍結した重み（d × k）" } },
           { tex: "A,\\ B", means: { en: "the trained pair, r × k and d × r. A starts random and B starts at 0, so the model starts unchanged", ja: "学習する2つの行列（r × kとd × r）。Aはランダム、Bは0から始めるので、最初はモデルが変わらない" } },
           { tex: "r", means: { en: "the rank, often 8 or 16", ja: "ランク。8や16がよく使われる" } },
           { tex: "\\alpha", means: { en: "a fixed scale. Dividing by r lets you change r without retuning the learning rate much", ja: "決まった倍率。rで割るので、rを変えても学習率をあまり調整し直さずにすむ" } },
@@ -175,7 +175,7 @@ export default function PeftLesson() {
               <Tex tex="W_0" />
               に一度だけ足し込めます。これを
               <Term id="mergeAdapter">統合</Term>
-              と呼び、統合したモデルは元のモデルとまったく同じ速さで動きます。あるいは、たくさんのアダプターを1つの固定されたモデルと一緒に保持しておき、タスクごとに付け替えることもできます。
+              と呼び、統合したモデルは元のモデルとまったく同じ速さで動きます。あるいは、たくさんのアダプターを1つの凍結したモデルと一緒に保持しておき、タスクごとに付け替えることもできます。
             </>
           }
         />
@@ -232,7 +232,7 @@ export default function PeftLesson() {
             lines: [6, 7],
             note: {
               en: "get_peft_model freezes the base weights and adds A and B beside each target. The health check reports the numbers that train: 851,968 in the docs' run of this setup, 0.07% of the model.",
-              ja: "get_peft_modelは、ベースの重みを固定し、対象のそれぞれの横にAとBを加えます。ヘルスチェックは学習する数を表示します。ドキュメントにあるこの設定の例では851,968個で、モデル全体の0.07%です。",
+              ja: "get_peft_modelは、ベースの重みを凍結し、対象のそれぞれの横にAとBを加えます。ヘルスチェックは学習する数を表示します。ドキュメントにあるこの設定の例では851,968個で、モデル全体の0.07%です。",
             },
           },
           {
@@ -246,7 +246,7 @@ export default function PeftLesson() {
       />
 
       <h2>
-        <T en="QLoRA: keep the frozen model in 4 bits" ja="QLoRA：固定したモデルを4ビットで保持する" />
+        <T en="QLoRA: keep the frozen model in 4 bits" ja="QLoRA：凍結したモデルを4ビットで保持する" />
       </h2>
       <p>
         <T
@@ -261,7 +261,7 @@ export default function PeftLesson() {
           }
           ja={
             <>
-              LoRAを使えば、固定した重みには勾配もAdamの状態もいりません。それでも、重みそのものがメモリを占めています。そこで2023年に、Tim
+              LoRAを使えば、凍結した重みには勾配もAdamの状態もいりません。それでも、重みそのものがメモリを占めています。そこで2023年に、Tim
               Dettmersらは、この重みを1つあたりたった4ビットで保存しました。これが
               <Term id="qlora">QLoRA</Term>
               です。QLoRAが使う

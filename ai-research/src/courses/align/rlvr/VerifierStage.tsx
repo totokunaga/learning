@@ -42,7 +42,7 @@ const READOUTS: Readonly<Record<VerifierId, Bi>> = {
   },
   last: {
     en: "The last number accepts a right answer in any form, but it fails the reply that checks its work after answering, and it passes \"Maybe 1/3, maybe 3/4\" because 3/4 happens to come last. A policy can learn that order.",
-    ja: "最後の数を見る検証器は、正しい答えをどんな書き方でも認めますが、答えたあとに確かめの式を書いた返事を不正解にします。そして「1/3かもしれないし、3/4かもしれません」を正解にします。たまたま3/4が最後にあるからです。方策は、この並べ方も覚えてしまいます。",
+    ja: "最後の数を見る検証器は、正しい答えをどんな書き方でも認めますが、答えたあとに確かめの式を書いた返事を不正解にします。そして「1/3かもしれないし、3/4かもしれません」を正解にします。たまたま3/4が最後にあるからです。方策がこの並べ方を覚えてしまうおそれもあります。",
   },
   boxed: {
     en: "No wrong reply passes, and a box with two guesses in it fails. But three right replies earn 0 because they have no box. So the prompt must tell the model where to put its answer, and DeepSeek-R1 (2025) asked for the final answer in a box for this reason.",

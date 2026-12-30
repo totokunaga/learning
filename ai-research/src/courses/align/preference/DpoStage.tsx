@@ -118,7 +118,7 @@ export function DpoStage() {
         ) : (
           <T
             en={`After ${steps} steps, the chosen answer moved ${state.dw.toFixed(2)} and the rejected one ${state.dl.toFixed(2)}, so most of the margin came from pushing "${pair.wrong}" down. The loss fell to ${state.loss.toFixed(2)}, and each new step pushes with weight ${state.weight.toFixed(2)}, fading as the margin grows. No reward model was used.`}
-            ja={`${steps}ステップのあと、選ばれた答えは${state.dw.toFixed(2)}、選ばれなかった答えは${state.dl.toFixed(2)}動きました。差の大部分は、「${pair.wrong}」を押し下げたことから来ています。損失は${state.loss.toFixed(2)}まで下がり、次のステップが押す強さは${state.weight.toFixed(2)}で、差が広がるほど弱まります。報酬モデルは使っていません。`}
+            ja={`${steps}ステップのあと、選ばれた答えは${state.dw.toFixed(2)}、選ばれなかった答えは${state.dl.toFixed(2)}動きました。差の大部分は、「${pair.wrong}」を押し下げたことから来ています。損失は${state.loss.toFixed(2)}まで下がりました。次のステップが押す強さは${state.weight.toFixed(2)}で、差が広がるほど弱くなります。報酬モデルは使っていません。`}
           />
         )}
       </Readout>

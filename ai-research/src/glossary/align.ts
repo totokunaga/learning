@@ -43,18 +43,18 @@ export const terms = {
   },
   frozenWeights: {
     home: "align/peft",
-    term: { en: "frozen weights", ja: "固定された重み" },
+    term: { en: "frozen weights", ja: "凍結した重み" },
     def: { en: "Weights that are kept as they are during training. They get no updates, so they need no gradients or optimizer state.", ja: "学習中も変えずに保持される重みです。更新しないので、勾配もオプティマイザの状態も必要ありません。" },
   },
   peft: {
     home: "align/peft",
     term: { en: "parameter-efficient fine-tuning (PEFT)", ja: "パラメータ効率のよいファインチューニング（PEFT）" },
-    def: { en: "Fine-tuning that freezes the model and trains only a small number of new or chosen parameters.", ja: "モデルを固定し、新しく足したパラメータか、選んだ一部のパラメータだけを学習するファインチューニングです。" },
+    def: { en: "Fine-tuning that freezes the model and trains only a small number of new or chosen parameters.", ja: "モデルを凍結し、新しく足したパラメータか、選んだ一部のパラメータだけを学習するファインチューニングです。" },
   },
   adapter: {
     home: "align/peft",
     term: { en: "adapter", ja: "アダプター" },
-    def: { en: "A small set of trainable weights added to a frozen model, so it learns one task. Adapters for different tasks can be swapped on the same model.", ja: "固定されたモデルに足す、学習できる小さな重みのまとまりで、これを使ってタスクを1つ学びます。同じモデルで、タスクごとにアダプターを付け替えられます。" },
+    def: { en: "A small set of trainable weights added to a frozen model, so it learns one task. Adapters for different tasks can be swapped on the same model.", ja: "凍結したモデルに足す、学習できる小さな重みのまとまりで、これを使ってタスクを1つ学びます。同じモデルで、タスクごとにアダプターを付け替えられます。" },
   },
   lora: {
     home: "align/peft",
@@ -64,12 +64,12 @@ export const terms = {
   mergeAdapter: {
     home: "align/peft",
     term: { en: "merging an adapter", ja: "アダプターの統合" },
-    def: { en: "Adding a trained LoRA update into the frozen weights once, so the model runs as fast as before.", ja: "学習したLoRAの更新を、固定された重みに一度だけ足し込むことです。こうすると、モデルは元と同じ速さで動きます。" },
+    def: { en: "Adding a trained LoRA update into the frozen weights once, so the model runs as fast as before.", ja: "学習したLoRAの更新を、凍結した重みに一度だけ足し込むことです。こうすると、モデルは元と同じ速さで動きます。" },
   },
   qlora: {
     home: "align/peft",
     term: { en: "QLoRA", ja: "QLoRA" },
-    def: { en: "LoRA on a frozen model whose weights are stored in 4 bits each, which cuts the memory for fine-tuning further.", ja: "重みを1つあたり4ビットで保存した固定モデルに、LoRAをつける方法です。ファインチューニングに必要なメモリがさらに減ります。" },
+    def: { en: "LoRA on a frozen model whose weights are stored in 4 bits each, which cuts the memory for fine-tuning further.", ja: "凍結したモデルの重みを1つあたり4ビットで保存し、そこにLoRAをつける方法です。ファインチューニングに必要なメモリがさらに減ります。" },
   },
   nf4: {
     home: "align/peft",
@@ -134,7 +134,7 @@ export const terms = {
   referenceModel: {
     home: "align/rl",
     term: { en: "reference model", ja: "参照モデル" },
-    def: { en: "A frozen copy of the model from before RL, usually the SFT model, that the policy is compared with.", ja: "強化学習を始める前のモデルを固定したコピーで、ふつうはSFTのモデルです。方策と比べるのに使います。" },
+    def: { en: "A frozen copy of the model from before RL, usually the SFT model, that the policy is compared with.", ja: "強化学習を始める前のモデルを凍結したコピーで、ふつうはSFTのモデルです。方策と比べるのに使います。" },
   },
   klPenalty: {
     home: "align/rl",

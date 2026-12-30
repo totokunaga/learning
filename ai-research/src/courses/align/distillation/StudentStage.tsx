@@ -141,7 +141,7 @@ export function StudentStage() {
         {kind === "leave" && targets === "hard" ? (
           <T
             en={`The student never saw a ${c}, and a hard label never mentions ${c}. So it has no reason to answer ${c} anywhere. It gets ${percent(scores.c)} of the ${c} points right, and the ${c} region is gone. Switch to soft targets.`}
-            ja={`生徒は${c}を一度も見ておらず、ハードラベルも${c}にまったく触れません。そのため、どこでも${c}と答える理由がなく、${c}の点の正解は${percent(scores.c)}で、${c}の領域は消えています。ソフトターゲットに切り替えてみましょう。`}
+            ja={`生徒は${c}を一度も見ておらず、ハードラベルも${c}にまったく触れません。そのため、どこにも${c}と答える理由がありません。${c}の点の正解率は${percent(scores.c)}で、${c}の領域は消えています。ソフトターゲットに切り替えてみましょう。`}
           />
         ) : kind === "leave" ? (
           <T
@@ -151,12 +151,12 @@ export function StudentStage() {
         ) : targets === "hard" ? (
           <T
             en={`With ${perClass} points per class and hard labels, the student gets ${percent(scores.student)} of the test points right, against the teacher's ${percent(scores.teacher)}. With so few points, it draws its borders around a few noisy examples.`}
-            ja={`クラスごとに${perClass}個の点とハードラベルで学ぶと、生徒はテストの点の${percent(scores.student)}に正解します。教師は${percent(scores.teacher)}です。点がこれだけ少ないと、生徒は、ばらつきの大きいわずかな例に合わせて境界を引いてしまいます。`}
+            ja={`クラスごとに${perClass}個の点とハードラベルで学ぶと、生徒はテストの点の${percent(scores.student)}に正解します。一方、教師は${percent(scores.teacher)}です。点がこれだけ少ないと、生徒は、ばらつきの大きいわずかな例に合わせて境界を引いてしまいます。`}
           />
         ) : (
           <T
             en={`From the same ${perClass} points per class, soft targets bring the student to ${percent(scores.student)}, close to the teacher's ${percent(scores.teacher)}, with ${ratio} times fewer numbers. Each soft target, here at T = ${TEMP}, also tells how sure the teacher is, which a hard label hides.`}
-            ja={`同じクラスごとに${perClass}個の点でも、ソフトターゲットで学ぶと、生徒の正解は${percent(scores.student)}になり、教師の${percent(scores.teacher)}に近づきます。数の個数は教師の${ratio}分の1です。ここではT = ${TEMP}のソフトターゲットを使っています。ソフトターゲットはそれぞれ、ハードラベルでは隠れてしまう、教師がどのくらい確信しているかも伝えます。`}
+            ja={`クラスごとに同じ${perClass}個の点でも、ソフトターゲットで学ぶと、生徒の正解率は${percent(scores.student)}になり、教師の${percent(scores.teacher)}に近づきます。しかも、数の個数は教師の${ratio}分の1です。ここではT = ${TEMP}のソフトターゲットを使っています。それぞれのソフトターゲットは、教師がどのくらい確信しているかも伝えます。ハードラベルでは、この情報が隠れてしまいます。`}
           />
         )}
       </Readout>

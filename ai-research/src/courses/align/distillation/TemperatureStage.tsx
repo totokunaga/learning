@@ -48,12 +48,12 @@ export function TemperatureStage() {
         ) : temp < 1 ? (
           <T
             en={`Below 1, dividing by T makes the logits further apart, so the guess gets sharper than the teacher's own: ${finePercent(at("car"))} for the car. Raise T above 1 to soften it.`}
-            ja={`Tが1より小さいと、Tで割ることでロジットどうしの差が広がり、教師自身の答えよりも鋭くなります。乗用車は${finePercent(at("car"))}です。1より大きくして、やわらげてみましょう。`}
+            ja={`Tが1より小さいと、Tで割ることでロジットどうしの差が広がるので、分布は教師自身の答えよりも鋭くなります。乗用車は${finePercent(at("car"))}です。Tを1より大きくして、やわらげてみましょう。`}
           />
         ) : temp === 1 ? (
           <T
             en={`At T = 1 this is the teacher's ordinary guess. The car gets ${finePercent(at("car"))}, and the ${truck} only ${finePercent(at("truck"))}, too small to see. That small number still holds knowledge: the truck is ${ratioText} times as likely as the ${carrot}.`}
-            ja={`T = 1は、教師のふつうの答えです。乗用車は${finePercent(at("car"))}で、${truck}は${finePercent(at("truck"))}しかなく、棒はほとんど見えません。それでも、この小さな数には知識が入っています。教師は、収集車である確率を${carrot}である確率の${ratioText}倍と見ているのです。`}
+            ja={`T = 1のときは、教師のふつうの答えそのものです。乗用車は${finePercent(at("car"))}で、${truck}は${finePercent(at("truck"))}しかなく、棒はほとんど見えません。それでも、この小さな数には知識が入っています。教師は、収集車である確率を${carrot}である確率の${ratioText}倍と見ているのです。`}
           />
         ) : (
           <T

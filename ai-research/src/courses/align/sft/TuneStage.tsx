@@ -89,7 +89,7 @@ export function TuneStage() {
         items={[
           { name: { en: "loss on the chats", ja: "会話での損失" }, value: f.train.toFixed(2) },
           { name: { en: "loss on web text", ja: "ウェブの文章での損失" }, value: f.web.toFixed(2) },
-          { name: { en: "loss on web text at step 0", ja: "ステップ0でのウェブの文章での損失" }, value: start.web.toFixed(2) },
+          { name: { en: "loss on web text at step 0", ja: "ステップ0の、ウェブの文章での損失" }, value: start.web.toFixed(2) },
         ]}
       />
       <Readout>
@@ -111,7 +111,7 @@ export function TuneStage() {
         ) : (
           <T
             en={`It answers in the template and ends with ${END}. ${right("held") ? `It is right about the ${other} too, which no chat asked about. That color came from pre-training.` : ""} But it answers the ${animal} question with a color, and in plain text "${sound}" fell from ${percent(start.sound)} to ${percent(f.sound)}. Every answer it saw was a color, and it forgot part of what it knew.`}
-            ja={`テンプレートどおりに答え、${END}で終わるようになりました。${right("held") ? `どの会話にも出てこない${other}の色も正しく答えています。この色は、事前学習で覚えたものです。` : ""}一方で、${animal}についての質問にも色で答えています。また、ふつうの文章での「${sound}」の確率は、${percent(start.sound)}から${percent(f.sound)}に下がりました。見た答えがすべて色だったので、そう答えるようになり、知っていたことの一部を忘れたのです。`}
+            ja={`テンプレートどおりに答え、${END}で終わるようになりました。${right("held") ? `どの会話にも出てこない${other}の色も正しく答えています。この色は、事前学習で覚えたものです。` : ""}一方で、${animal}についての質問にも色で答えています。また、ふつうの文章での「${sound}」の確率は、${percent(start.sound)}から${percent(f.sound)}に下がりました。ファインチューニングで見た答えがすべて色だったので、知っていたことの一部を忘れてしまったのです。`}
           />
         )}
       </Readout>

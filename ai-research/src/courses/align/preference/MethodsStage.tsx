@@ -12,7 +12,7 @@ const MODEL_NAMES: Readonly<Record<ModelId, Bi>> = {
 };
 const ROLE_NAMES: Readonly<Record<Role, Bi>> = {
   trains: { en: "trains", ja: "学習する" },
-  frozen: { en: "frozen", ja: "固定" },
+  frozen: { en: "frozen", ja: "凍結" },
   program: { en: "a program", ja: "プログラム" },
   none: { en: "not needed", ja: "いらない" },
 };
@@ -92,7 +92,7 @@ export function MethodsStage() {
         ) : (
           <T
             en={`GRPO drops the critic. The other answers in the group are its baseline. It still samples and scores, ${verifier ? "here with a program that checks the answer, which has no weights at all" : "here with a frozen reward model"}. At ${billions}B it holds ${sum.toLocaleString("en-US")} GB.`}
-            ja={`GRPOはクリティックを使わず、グループのほかの答えをベースラインにします。サンプリングと採点はこれまでどおり行います。${verifier ? "ここでは答えを確かめるプログラムで採点するので、採点役には重みがまったくありません" : "ここでは固定した報酬モデルで採点します"}。${billions}Bで${sum.toLocaleString("en-US")} GBです。`}
+            ja={`GRPOはクリティックを使わず、グループのほかの答えをベースラインにします。サンプリングと採点はこれまでどおり行います。${verifier ? "ここでは答えを確かめるプログラムで採点するので、採点役には重みがまったくありません" : "ここでは凍結した報酬モデルで採点します"}。${billions}Bで${sum.toLocaleString("en-US")} GBです。`}
           />
         )}
       </Readout>

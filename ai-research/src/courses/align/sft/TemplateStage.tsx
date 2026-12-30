@@ -105,7 +105,7 @@ export function TemplateStage() {
         ) : endersMissed ? (
           <T
             en={`Only ${score.total} of ${pieces.length} tokens carry loss. You missed the ${ender} after an answer. It is not a word of the answer, but the model must learn to write it, or it would never stop.`}
-            ja={`損失の対象は、${pieces.length}個のうち${score.total}個だけです。答えのあとの${ender}を見落としています。答えの言葉ではありませんが、これを書けるように学習しないと、モデルはいつまでも書き続けてしまいます。`}
+            ja={`損失の対象は、${pieces.length}個のうち${score.total}個だけです。答えのあとの${ender}を見落としています。このトークンは答えの言葉ではありません。しかし、モデルがこれを書けるように学習しないと、答えをいつまでも書き続けてしまいます。`}
           />
         ) : (
           <T

@@ -20,7 +20,7 @@ export const subs: readonly SubLesson[] = [
   {
     id: "peft",
     title: { en: "Parameter-efficient fine-tuning (LoRA, QLoRA)", ja: "パラメータ効率のよいファインチューニング（LoRA、QLoRA）" },
-    tagline: { en: "Train a small add-on and leave the big model frozen", ja: "大きなモデルは固定し、小さな追加部品だけを学習する" },
+    tagline: { en: "Train a small add-on and leave the big model frozen", ja: "大きなモデルは凍結し、小さな追加部品だけを学習する" },
     icon: "🪶",
     Body: lazy(() => import("./peft/Lesson")),
     interview: peft,
