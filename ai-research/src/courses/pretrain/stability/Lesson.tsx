@@ -149,13 +149,13 @@ export default function StabilityLesson() {
               In a run that broke here, every neuron stopped firing. The first large steps pushed every neuron's sum below 0 for
               every input. A ReLU that never fires gets no gradient for its own weights. Once all 64 are silent, no gradient
               reaches the first layer at all, so nothing can bring them back, and the model can only learn how often each letter
-              appears. Large transformers break in other ways, which the next sections show. But the cures are the ones you just tried: a lower peak, a longer warmup, and a restart from a checkpoint. Near the
+              appears. Large transformers break in other ways, which the next sections show. But the cures do not change. Restart from a checkpoint saved before the break, then lower the peak or lengthen the warmup, as you just did. Near the
               edge, the same settings break one start and spare another, so one lucky run proves little.
             </>
           }
           ja={
             <>
-              ここで壊れた学習では、すべてのニューロンが発火しなくなっています。最初の何回かの大きな更新によって、どの入力に対しても、すべてのニューロンの合計が0より小さくなったのです。一度も発火しないReLUには、自分の重みへの勾配が届きません。64個すべてが発火しなくなると、最初の層には勾配がまったく届かなくなり、ニューロンが再び発火することはもうありません。その結果、モデルは各文字がどれくらいよく出るかしか学べなくなります。大きなTransformerは別の形で壊れます。その様子は次の節で見ますが、直し方はいま試したものと同じで、最大値を下げる、ウォームアップを長くする、チェックポイントから再開する、の3つです。限界の近くでは、同じ設定でも壊れる初期値と壊れない初期値があるので、1回うまくいっただけでは、ほとんど何もわかりません。
+              ここで壊れた学習では、すべてのニューロンが発火しなくなっています。最初の何回かの大きな更新によって、どの入力に対しても、すべてのニューロンの合計が0より小さくなったのです。一度も発火しないReLUには、自分の重みへの勾配が届きません。64個すべてが発火しなくなると、最初の層には勾配がまったく届かなくなり、ニューロンが再び発火することはもうありません。その結果、モデルは各文字がどれくらいよく出るかしか学べなくなります。大きなTransformerは別の形で壊れます。その様子は次の節で見ますが、直し方は変わりません。壊れる前のチェックポイントから再開し、いま試したように、最大値を下げるかウォームアップを長くします。限界の近くでは、同じ設定でも壊れる初期値と壊れない初期値があるので、1回うまくいっただけでは、ほとんど何もわかりません。
             </>
           }
         />
@@ -218,7 +218,7 @@ export default function StabilityLesson() {
         ]}
       />
       <Stage
-        title={{ en: "Clip a gradient", ja: "勾配を切り詰める" }}
+        title={{ en: "Clip a gradient", ja: "勾配をクリップする" }}
         hint={{
           en: "Drag the tip of the gradient to (3.5, 0.5) with the limit at 1.5. How far does each method turn the arrow? Then find a gradient that is longer than the limit, but that clipping by value does not change at all.",
           ja: "上限を1.5にして、勾配の先端を (3.5, 0.5) までドラッグしましょう。それぞれの方法で、矢印の向きはどれだけ変わるでしょうか？次に、上限より長いのに、値によるクリッピングではまったく変わらない勾配を探してみましょう。",

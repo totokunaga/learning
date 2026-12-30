@@ -90,7 +90,7 @@ export default function DataLesson() {
         title={{ en: "Clean a tiny crawl", ja: "小さなクロールを掃除する" }}
         hint={{
           en: "These 15 pages are made up. Turn every step off, then turn the steps on one at a time from step 1. Which steps throw away a useful page? Then move the quality bar up and down. What does a higher bar cost?",
-          ja: "この15ページは架空のものです。まずすべての手順を切り、手順1から1つずつ入れていきましょう。有用なページを捨ててしまうのは、どの手順でしょうか？次に、品質モデルの下限を上げ下げしてみます。下限を上げると、何を失うでしょうか？",
+          ja: "この15ページは架空のものです。まずすべての手順をオフにし、手順1から1つずつオンにしていきましょう。有用なページを捨ててしまうのは、どの手順でしょうか？次に、品質モデルの下限を上げ下げしてみます。下限を上げると、何を失うでしょうか？",
         }}
       >
         <Pipeline />

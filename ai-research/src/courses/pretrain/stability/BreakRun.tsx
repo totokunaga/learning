@@ -109,7 +109,7 @@ export function BreakRun() {
             label={{ en: "Length of the gradient at each step, on a log scale", ja: "各ステップの勾配の長さ（対数目盛り）" }}
             series={[
               { id: "norm", name: { en: "gradient norm", ja: "勾配ノルム" }, tone: 3, y: past.map((p) => [p.step, Math.max(0.05, p.norm)] as const) },
-              { id: "clip", name: { en: "clipped above 1", ja: "1を超えたら切り詰める" }, tone: 4, y: () => 1, dashed: true },
+              { id: "clip", name: { en: "clipped above 1", ja: "1を超えたらクリップ" }, tone: 4, y: () => 1, dashed: true },
             ]}
           />
         </div>

@@ -164,8 +164,8 @@ export default function TrainingLesson() {
       <Stage
         title={{ en: "Shape the learning rate", ja: "学習率の形を決める" }}
         hint={{
-          en: "Set the peak to 0.03 and train with a constant rate. Then keep the peak and switch to cosine. Which ends lower, and where in the run does the gap open? Last, find a peak that is too small to finish.",
-          ja: "最大の学習率を0.03にして、まず一定のまま学習させます。次に、最大値はそのままでコサインに切り替えましょう。最後の損失が低いのはどちらで、差は学習のどのあたりで開くでしょうか？最後に、小さすぎて学習が終わらない最大値を探してみましょう。",
+          en: "Set the peak to 0.03 and train with a constant rate. Then keep the peak and switch to cosine. Which ends lower, and where in the run does the gap open? Last, find a peak so small that the loss is still falling when the run ends.",
+          ja: "最大の学習率を0.03にして、まず一定のまま学習させます。次に、最大値はそのままでコサインに切り替えましょう。最後の損失が低いのはどちらで、差は学習のどのあたりで開くでしょうか？最後に、学習が終わってもまだ損失が下がり続けるほど小さな最大値を探してみましょう。",
         }}
       >
         <ShapeSchedule />
@@ -204,7 +204,7 @@ export default function TrainingLesson() {
               unexpectedly, and about 78% of those were confirmed or suspected hardware problems. That is one stop every 2.8 hours. So a run saves a{" "}
               <Term id="checkpoint">checkpoint</Term> again and again. It must hold the weights, the optimizer's state, and the
               step number. In AdamW, the optimizer's state is two averages for every weight. The step number matters because it
-              sets the learning rate and the next batch of data. Most runs use <Term id="mixedPrecision">mixed precision</Term>:
+              sets the learning rate and the next batch of data. Most runs use <Term id="mixedPrecision">mixed-precision training</Term>:
               the arithmetic runs on 16-bit numbers, while a 32-bit copy of the weights takes the updates. Paulius Micikevicius and
               others proposed this in 2017. A checkpoint
               stores that 32-bit copy and the averages, so it is several times larger than the finished model.
@@ -214,9 +214,9 @@ export default function TrainingLesson() {
             <>
               大きな学習は、途中で止まります。Llama 3 405Bを最大16,000個のGPUで学習した54日間に、ジョブは466回止まりました。そのうち419回は予定外の停止で、その約78%は、ハードウェアの問題か、その疑いがあるものでした。2.8時間に1回は止まった計算です。そのため、学習中は
               <Term id="checkpoint">チェックポイント</Term>
-              を何度も保存します。中に入れる必要があるのは、重み、オプティマイザの状態（AdamWなら重み1つにつき2つの平均）、そしてステップ数です。ステップ数によって、学習率と次に読むデータが決まるからです。また、ほとんどの学習では
-              <Term id="mixedPrecision">混合精度</Term>
-              を使います。計算は16ビットの数で行い、更新は32ビットで保持した重みのコピーに反映する方法です。2017年にPaulius
+              を何度も保存します。中に入れる必要があるのは、重み、オプティマイザの状態（AdamWなら重み1つにつき2つの平均）、そしてステップ数です。ステップ数によって、学習率と次に読むデータが決まるからです。また、ほとんどの学習は
+              <Term id="mixedPrecision">混合精度学習</Term>
+              で行います。計算は16ビットの数で行い、更新は32ビットで保持した重みのコピーに反映する方法です。2017年にPaulius
               Micikeviciusらが提案しました。チェックポイントには、この32ビットのコピーと平均も入るので、完成したモデルの何倍もの大きさになります。
             </>
           }

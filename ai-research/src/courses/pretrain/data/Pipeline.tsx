@@ -137,7 +137,7 @@ export function Pipeline() {
       </ul>
       <Readout>
         {none ? (
-          <T en="With every step off, all 15 pages go into training, junk and copies included." ja="すべての手順を切ると、不要なページも写しも含めて、15ページすべてが学習に使われます。" />
+          <T en="With every step off, all 15 pages go into training, junk and copies included." ja="すべての手順をオフにすると、不要なページも写しも含めて、15ページすべてが学習に使われます。" />
         ) : (
           <>
             <T en={`${kept.length} of ${rows.length} pages are left. `} ja={`${rows.length}ページのうち${kept.length}ページが残りました。`} />

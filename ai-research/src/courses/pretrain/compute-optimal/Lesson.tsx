@@ -247,7 +247,7 @@ export default function ComputeOptimalLesson() {
               Niklas Muennighoff and colleagues found in 2023 that up to 4 passes, or <Term id="epoch">epochs</Term>, over the
               same data were almost as good as fresh data, but with more repetition the value of extra compute fell toward zero.
               To plan a run, also turn FLOPs into time. A real run reaches only part of a <Term id="gpu">GPU</Term>'s peak
-              speed, its <Term id="mfu">MFU</Term>. Llama 3 405B reached 38 to 43%.
+              speed. That share is its <Term id="mfu">model FLOPs utilization (MFU)</Term>. Llama 3 405B reached 38 to 43%.
             </>
           }
           ja={
@@ -261,7 +261,7 @@ export default function ComputeOptimalLesson() {
               まで使うのは、新しいデータを使うのとほとんど変わらないことを見つけました。ただし、それ以上繰り返すと、計算量を増やす価値はほぼ0まで下がります。また、学習を計画するときは、FLOPを時間にも換算します。本物の学習が出せるのは、
               <Term id="gpu">GPU</Term>
               のピーク性能の一部だけで、その割合が
-              <Term id="mfu">MFU</Term>
+              <Term id="mfu">モデルFLOPs使用率（MFU）</Term>
               です。Llama 3 405Bでは38〜43%でした。
             </>
           }
@@ -278,8 +278,8 @@ export default function ComputeOptimalLesson() {
       <Stage
         title={{ en: "What does a run cost?", ja: "学習にはいくらかかるか" }}
         hint={{
-          en: "Load Llama 3.1 405B and compare the estimate with what Meta reported. Then halve the number of GPUs. What changes, and what does not? How many tokens per parameter is that model?",
-          ja: "Llama 3.1 405Bを読み込み、見積もりをMetaの報告と比べましょう。次にGPUの数を半分にします。変わるものと変わらないものは何でしょうか？このモデルは、1パラメータあたり何トークンでしょうか？",
+          en: "Meta released Llama 3 405B under the name Llama 3.1 405B. Load it and compare the estimate with what Meta reported. Then halve the number of GPUs. What changes, and what does not? How many tokens per parameter is that model?",
+          ja: "Llama 3 405Bは、Llama 3.1 405Bという名前で公開されました。これを読み込み、見積もりをMetaの報告と比べましょう。次にGPUの数を半分にします。変わるものと変わらないものは何でしょうか？このモデルは、1パラメータあたり何トークンでしょうか？",
         }}
       >
         <CostCalc />

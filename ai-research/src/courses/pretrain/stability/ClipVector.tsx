@@ -36,7 +36,7 @@ export function ClipVector() {
         maxWidth={460}
         xLabel={{ en: "First number of the gradient", ja: "勾配の1つ目の数" }}
         yLabel={{ en: "Second number", ja: "2つ目の数" }}
-        label={{ en: "A gradient with two numbers, and the two ways to clip it", ja: "2つの数からなる勾配と、それを切り詰める2つの方法" }}
+        label={{ en: "A gradient with two numbers, and the two ways to clip it", ja: "2つの数からなる勾配と、それをクリップする2つの方法" }}
       >
         {(f) => (
           <>
@@ -57,18 +57,18 @@ export function ClipVector() {
       </Plot>
       <Legend
         items={[
-          { tone: 1, name: { en: "gradient before clipping (drag its tip)", ja: "切り詰める前の勾配（先端をドラッグ）" } },
-          { tone: 2, name: { en: "clipped by norm", ja: "ノルムで切り詰めたもの" } },
-          { tone: 3, name: { en: "clipped by value", ja: "値で切り詰めたもの" }, dashed: true },
+          { tone: 1, name: { en: "gradient before clipping (drag its tip)", ja: "クリップする前の勾配（先端をドラッグ）" } },
+          { tone: 2, name: { en: "clipped by norm", ja: "ノルムでクリップしたもの" } },
+          { tone: 3, name: { en: "clipped by value", ja: "値でクリップしたもの" }, dashed: true },
           { tone: 4, name: { en: "circle: the length limit", ja: "円：長さの上限" }, dashed: true },
           { tone: 5, name: { en: "square: the limit for each number", ja: "正方形：1つずつの数の上限" }, dashed: true },
         ]}
       />
       <Stats
         items={[
-          { name: { en: "Length before", ja: "切り詰める前の長さ" }, value: length.toFixed(2) },
-          { name: { en: "Clipped by norm", ja: "ノルムで切り詰め" }, value: t({ en: `length ${lengthOf(n).toFixed(2)}, turned 0°`, ja: `長さ${lengthOf(n).toFixed(2)}、向きの変化0°` }) },
-          { name: { en: "Clipped by value", ja: "値で切り詰め" }, value: t({ en: `length ${lengthOf(v).toFixed(2)}, turned ${turned.toFixed(0)}°`, ja: `長さ${lengthOf(v).toFixed(2)}、向きの変化${turned.toFixed(0)}°` }) },
+          { name: { en: "Length before", ja: "クリップする前の長さ" }, value: length.toFixed(2) },
+          { name: { en: "Clipped by norm", ja: "ノルムでクリップ" }, value: t({ en: `length ${lengthOf(n).toFixed(2)}, turned 0°`, ja: `長さ${lengthOf(n).toFixed(2)}、向きの変化0°` }) },
+          { name: { en: "Clipped by value", ja: "値でクリップ" }, value: t({ en: `length ${lengthOf(v).toFixed(2)}, turned ${turned.toFixed(0)}°`, ja: `長さ${lengthOf(v).toFixed(2)}、向きの変化${turned.toFixed(0)}°` }) },
         ]}
       />
       <Readout>
@@ -86,15 +86,15 @@ export function ClipVector() {
             {v[0] === g[0] && v[1] === g[1] ? (
               <T
                 en="Clipping each number did nothing. Neither number is above the limit, even though the arrow is longer than the limit. With millions of numbers, each one can be small while the length is huge."
-                ja="1つずつの数を切り詰めても、何も変わりませんでした。矢印は上限より長いのに、どちらの数も上限を超えていないからです。数が何百万個もあれば、1つずつは小さくても、全体の長さは大きくなりえます。"
+                ja="数を1つずつクリップしても、何も変わりませんでした。矢印は上限より長いのに、どちらの数も上限を超えていないからです。数が何百万個もあれば、1つずつは小さくても、全体の長さは大きくなりえます。"
               />
             ) : turned >= 1 ? (
               <T
                 en={`Clipping each number on its own turned the arrow by ${turned.toFixed(0)}°, so the step no longer points where the gradient said.`}
-                ja={`1つずつの数を別々に切り詰めると、矢印の向きが${turned.toFixed(0)}°変わりました。これでは、勾配が指していた向きに進めません。`}
+                ja={`数を1つずつ別々にクリップすると、矢印の向きが${turned.toFixed(0)}°変わりました。これでは、勾配が指していた向きに進めません。`}
               />
             ) : (
-              <T en="Clipping each number on its own kept the direction this time. Drag the tip so that one number is much larger than the other." ja="今回は、1つずつ切り詰めても向きは変わりませんでした。片方の数がもう片方よりずっと大きくなるように、先端をドラッグしてみましょう。" />
+              <T en="Clipping each number on its own kept the direction this time. Drag the tip so that one number is much larger than the other." ja="今回は、1つずつクリップしても向きは変わりませんでした。片方の数がもう片方よりずっと大きくなるように、先端をドラッグしてみましょう。" />
             )}
           </>
         )}

@@ -25,7 +25,7 @@ export const PAGES: readonly Page[] = [
     why: { en: "Facts with a name and a date, in full sentences.", ja: "人名と年を含む事実が、きちんとした文で書かれています。" },
     text: {
       en: "Honey bees tell each other where to find flowers by dancing. A bee that returns to the hive walks in a figure eight and shakes its body in the middle. The angle of the dance shows the direction of the flowers compared with the Sun, and the length of the shaking shows how far away they are. Karl von Frisch shared a Nobel Prize in 1973 for this discovery.",
-      ja: "ミツバチは、ダンスをして、花のある場所を仲間に伝えます。巣に戻ったハチは8の字を描くように歩き、その真ん中で体を震わせます。ダンスの角度は太陽から見た花の方向を、震える時間の長さは花までの距離を表しています。カール・フォン・フリッシュは、この発見によって1973年にノーベル賞を共同で受賞しました。",
+      ja: "ミツバチは、ダンスをして、花のある場所を仲間に伝えます。巣に戻ったハチは8の字を描くように歩き、その真ん中で体を震わせます。ダンスの角度は太陽の方向を基準にした花の方向を、震える時間の長さは花までの距離を表しています。カール・フォン・フリッシュは、この発見によって1973年にノーベル賞を共同で受賞しました。",
     },
   },
   {
@@ -45,7 +45,7 @@ export const PAGES: readonly Page[] = [
     why: { en: "Casual, but it holds a real answer to a real question.", ja: "くだけた書き方ですが、本当の質問への本当の答えです。" },
     text: {
       en: "my chain keeps slipping when i climb hills, any ideas?? reply: check if the chain is worn, mine was stretched after 3000 km. you can measure it with a ruler, 12 links should be 12 inches. if it is longer then replace the chain and probably the cassette too. worked for me!!",
-      ja: "坂を登るとチェーンが外れるんだけど、原因わかる人いる？？ 返信：チェーンが伸びてないか見てみて。うちのは3000kmで伸びてた。定規で測れるよ。12コマで30.5cmより長かったら交換。ついでにスプロケットも替えたほうがいいかも。これで直った！！",
+      ja: "坂を登るとチェーンが滑るんだけど、原因わかる人いる？？ 返信：チェーンが伸びてないか見てみて。うちのは3000kmで伸びてた。定規で測れるよ。12コマで30.5cmより長かったら交換。ついでにスプロケットも替えたほうがいいかも。これで直った！！",
     },
   },
   {
@@ -75,7 +75,7 @@ export const PAGES: readonly Page[] = [
     why: { en: "Local news. It is useful, but it holds a person's email address.", ja: "地域のニュースで役に立ちますが、個人のメールアドレスが入っています。" },
     text: {
       en: "The town library will open a new reading room next Monday. Residents can read books, newspapers, and old maps of the town from nine in the morning until eight at night. Volunteers who want to help with the move can write to the librarian at m.tanaka@town-library.example before Friday.",
-      ja: "町の図書館に、来週の月曜日から新しい閲覧室ができます。住民は、本や新聞、町の古い地図を、朝9時から夜8時まで読むことができます。引っ越しを手伝ってくれるボランティアの方は、金曜日までに司書の田中さん（m.tanaka@town-library.example）へ連絡してください。",
+      ja: "町の図書館に、来週の月曜日から新しい閲覧室ができます。住民は、朝9時から夜8時まで、本や新聞、町の古い地図を閲覧できます。引っ越しを手伝ってくれるボランティアの方は、金曜日までに司書の田中さん（m.tanaka@town-library.example）へ連絡してください。",
     },
   },
   {
@@ -138,7 +138,7 @@ export const PAGES: readonly Page[] = [
     why: { en: "One sentence buried under tags.", ja: "1文だけの投稿が、タグに埋もれています。" },
     text: {
       en: "Sunday brunch with the best people in the world, and the best coffee #brunch #food #foodie #instafood #yum #sunday #love #friends #happy #weekend #coffee #goodvibes #photooftheday #delicious #instagood #tasty #morning #cafe",
-      ja: "最高の仲間と、日曜日のブランチを楽しみました。パンケーキもコーヒーも、本当においしかったです #ブランチ #カフェ #朝ごはん #グルメ #日曜日 #いいね #友達 #幸せ #週末 #コーヒー #おいしい #休日",
+      ja: "最高の仲間と最高のコーヒーで、日曜日のブランチを楽しみました #ブランチ #カフェ #朝ごはん #グルメ #日曜日 #いいね #友達 #幸せ #週末 #コーヒー #おいしい #休日",
     },
   },
   {
