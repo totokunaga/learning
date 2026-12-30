@@ -46,6 +46,9 @@ export function LongRun() {
   const realChances = wordChances(m, start, real);
   const avg = mean(chances);
   const realAvg = mean(realChances);
+  /** What beam search averages on the same start, so the sampling readout can say which of the two is nearer the real paragraph. */
+  const beamAvg = method === "sample" ? mean(wordChances(m, start, writeBeam(m, start, 4, o))) : 0;
+  const nearer = Math.abs(avg - realAvg) < Math.abs(beamAvg - realAvg);
   const reps = repeated(words).filter(Boolean).length;
   const ended = words[words.length - 1] === END;
   const points = (c: readonly number[]) => c.map((y, i) => [i + 1, y] as const);
@@ -79,8 +82,8 @@ export function LongRun() {
                 ja: `4つの文章のうち、確率がいちばん高いのはビームサーチの文章です。1語あたりの確率は${finePercent(avg)}で、本物の段落では${finePercent(realAvg)}です。中身は、本の中でいちばんよく出る言い回しをつなぎ合わせたものです${reps ? `。また、${reps}語が4語の並びの繰り返しです` : ""}。`,
               }
             : {
-                en: `Sampling averages ${finePercent(avg)} per word, closer to the real paragraph's ${finePercent(realAvg)}, and ${reps} words repeat a run of four. Each word fits the two before it, but the whole wanders, because this small model sees only two words back.`,
-                ja: `サンプリングでは、1語あたりの確率が平均${finePercent(avg)}で、本物の段落の${finePercent(realAvg)}に近くなります。4語の並びの繰り返しは${reps}語です。どの語も直前の2語には合っていますが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。`,
+                en: `Sampling averages ${finePercent(avg)} per word, ${nearer ? `nearer the real paragraph's ${finePercent(realAvg)} than beam search's ${finePercent(beamAvg)} is` : `against ${finePercent(beamAvg)} for beam search and ${finePercent(realAvg)} for the real paragraph`}, and ${reps} words repeat a run of four. Each word fits the two before it, but the whole wanders, because this small model sees only two words back.`,
+                ja: `サンプリングでは、1語あたりの確率が平均${finePercent(avg)}です。${nearer ? `ビームサーチの${finePercent(beamAvg)}より、本物の段落の${finePercent(realAvg)}に近い値です。` : `ビームサーチは${finePercent(beamAvg)}、本物の段落は${finePercent(realAvg)}です。`}4語の並びの繰り返しは${reps}語です。どの語も直前の2語には合っていますが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。`,
               };
   const ending: Bi | null =
     method === "real" || stop === "off"

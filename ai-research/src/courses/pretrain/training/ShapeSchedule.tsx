@@ -91,12 +91,17 @@ export function ShapeSchedule() {
                 ja={last.val < before.val - 0.005 ? `前回より${(before.val - last.val).toFixed(3)}よくなりました。` : last.val > before.val + 0.005 ? `前回より${(last.val - before.val).toFixed(3)}悪くなりました。` : "前回とほぼ同じです。"}
               />
             )}
-            {last.val > 2.5 ? (
+            {last.schedule.peak <= 0.003 ? (
+              <T en="The steps are small, so after 600 steps the loss is still falling. This run is too slow, not unstable." ja="ステップ幅が小さいので、600ステップたっても損失はまだ下がり続けています。不安定なのではなく、遅すぎるのです。" />
+            ) : last.val > 2.5 ? (
               <T en="The rate is so high that the model never settles. The page on training stability shows what goes wrong." ja="学習率が高すぎて、モデルが落ち着きません。何が起きているかは、学習の安定性のページで見ていきます。" />
             ) : last.schedule.decay === "constant" && last.schedule.peak >= 0.02 ? (
               <T en="With a constant rate the loss stops falling and bounces around one level. Try a decay at the same peak." ja="学習率が一定のままだと、損失はある高さで上下するだけで、下がらなくなります。同じ最大値のまま、減衰を試してみましょう。" />
-            ) : last.schedule.peak <= 0.003 ? (
-              <T en="The steps are small, so after 600 steps the loss is still falling. This run is too slow, not unstable." ja="ステップ幅が小さいので、600ステップたっても損失はまだ下がり続けています。不安定なのではなく、遅すぎるのです。" />
+            ) : last.schedule.decay === "constant" ? (
+              <T
+                en="The rate stays the same to the end, so there is no extra drop in the last third. At a peak this low that costs little, because the steps are already short. The gap opens at higher peaks."
+                ja="学習率が最後まで変わらないので、最後の3分の1で損失がもう一段下がることはありません。ただし、最大値がこれくらい低ければ、ステップ幅がもともと小さいので、その差はわずかです。差が開くのは、最大値がもっと高いときです。"
+              />
             ) : (
               <T en="Watch the last third of the run: as the rate falls, the loss drops a little more." ja="最後の3分の1に注目しましょう。学習率が下がるにつれて、損失がもう一段下がります。" />
             )}

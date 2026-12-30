@@ -146,8 +146,8 @@ export default function StabilityLesson() {
         <T
           en={
             <>
-              In a run that broke here, every neuron stopped firing. The first large steps pushed every neuron's sum below 0 for
-              every input. A ReLU that never fires gets no gradient for its own weights. Once all 64 are silent, no gradient
+              In a run that broke here, all or nearly all of the neurons stopped firing. The first large steps pushed their sums
+              below 0 for every input. A ReLU that never fires gets no gradient for its own weights. Once all 64 are silent, no gradient
               reaches the first layer at all, so nothing can bring them back, and the model can only learn how often each letter
               appears. Large transformers break in other ways, which the next sections show. But the first cures to try are the same. Restart from a checkpoint saved before the break, then lower the peak or lengthen the warmup, as you just did. Near the
               edge, the same settings break one start and spare another, so one lucky run proves little.
@@ -155,7 +155,7 @@ export default function StabilityLesson() {
           }
           ja={
             <>
-              ここで壊れた学習では、すべてのニューロンが発火しなくなっています。最初の何回かの大きな更新によって、どの入力に対しても、すべてのニューロンの合計が0より小さくなったのです。一度も発火しないReLUには、自分の重みへの勾配が届きません。64個すべてが発火しなくなると、最初の層には勾配がまったく届かなくなり、ニューロンが再び発火することはもうありません。その結果、モデルは各文字がどれくらいよく出るかしか学べなくなります。大きなTransformerは別の形で壊れます。その様子は次の節で見ますが、まず試す直し方は同じです。壊れる前のチェックポイントから再開し、いま試したように、最大値を下げるかウォームアップを長くします。限界の近くでは、同じ設定でも壊れる初期値と壊れない初期値があるので、1回うまくいっただけでは、ほとんど何もわかりません。
+              ここで壊れた学習では、すべて、またはほぼすべてのニューロンが発火しなくなっています。最初の何回かの大きな更新によって、どの入力に対しても、それらのニューロンの合計が0より小さくなったのです。一度も発火しないReLUには、自分の重みへの勾配が届きません。64個すべてが発火しなくなると、最初の層には勾配がまったく届かなくなり、ニューロンが再び発火することはもうありません。その結果、モデルは各文字がどれくらいよく出るかしか学べなくなります。大きなTransformerは別の形で壊れます。その様子は次の節で見ますが、まず試す直し方は同じです。壊れる前のチェックポイントから再開し、いま試したように、最大値を下げるかウォームアップを長くします。限界の近くでは、同じ設定でも壊れる初期値と壊れない初期値があるので、1回うまくいっただけでは、ほとんど何もわかりません。
             </>
           }
         />

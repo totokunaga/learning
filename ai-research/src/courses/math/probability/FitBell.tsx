@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { clamp, linspace } from "../../../lib/math";
 import { T, useT } from "../../../i18n";
 import { Handle, Plot, Readout, Slider, Stats, toneColor, twoDecimals, type Point } from "../../../components/viz";
-import { SD_RANGE, SOURCE, best, delays, density, logLikelihood, peak, sdForPeak, type Bell } from "./likelihood";
+import { SD_RANGE, SOURCE, advise, best, delays, density, logLikelihood, peak, sdForPeak, type Bell } from "./likelihood";
 import "../shared/shared.css";
 import "./Lesson.css";
 
@@ -26,6 +26,7 @@ export function FitBell() {
   const topScore = logLikelihood(data, top);
   const hill = useMemo(() => linspace(0, 10, 161).map((m): Point => [m, logLikelihood(data, { mean: m, sd: bell.sd })]), [data, bell.sd]);
   const gap = topScore - score;
+  const advice = advise(data, bell);
   const setClamped = (b: Bell) => setBell({ mean: clamp(b.mean, 0.5, 9.5), sd: clamp(b.sd, ...SD_RANGE) });
 
   return (
@@ -101,18 +102,18 @@ export function FitBell() {
         ]}
       />
       <Readout>
-        {gap < 0.02 ? (
+        {advice === "best" ? (
           <T
             en={`This is the maximum. The mean is ${twoDecimals(top.mean)}, exactly the average of the 8 delays. The data was made with mean ${SOURCE.mean}, so 8 points gave an estimate that is close but not exact.`}
             ja={`ここが最大です。平均は${twoDecimals(top.mean)}で、8個の遅れの平均とぴったり同じです。このデータは平均${SOURCE.mean}の分布から作ったものなので、8個からの推定値はそれに近いものの、ぴったりとは一致していません。`}
           />
-        ) : gap < 0.3 ? (
+        ) : advice === "close" ? (
           <T en="Very close. A small change can still raise the log-likelihood a little." ja="あと少しです。わずかに動かすと、対数尤度はまだ少しだけ上がります。" />
-        ) : bell.mean < top.mean - 0.6 ? (
+        ) : advice === "move-right" ? (
           <T en="The points on the right have short bars, and one short bar pulls the whole product down. Move the curve right." ja="右側の点の棒が短くなっています。短い棒が1本でもあると、積全体が小さくなります。曲線を右へ動かしましょう。" />
-        ) : bell.mean > top.mean + 0.6 ? (
+        ) : advice === "move-left" ? (
           <T en="The points on the left have short bars, and one short bar pulls the whole product down. Move the curve left." ja="左側の点の棒が短くなっています。短い棒が1本でもあると、積全体が小さくなります。曲線を左へ動かしましょう。" />
-        ) : bell.sd < top.sd ? (
+        ) : advice === "narrow" ? (
           <T en="The curve is in the right place but too narrow. The outer points get almost no height." ja="場所は合っていますが、幅が狭すぎます。外側の点では、曲線の高さがほとんどありません。" />
         ) : (
           <T en="The curve is in the right place but too wide. It spends height on places with no data." ja="場所は合っていますが、幅が広すぎます。データのない場所にまで高さを使っています。" />

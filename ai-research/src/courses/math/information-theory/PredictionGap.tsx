@@ -107,8 +107,8 @@ export function PredictionGap() {
           />
         ) : (
           <T
-            en={`Most of the gap comes from "${WORDS[worst]!.en}". The truth gives it ${percent(p[worst]!)} and the prediction ${percent(q[worst]!)}. Raise it to shrink the pink part.`}
-            ja={`差の多くは「${WORDS[worst]!.ja}」から来ています。本当の確率は${percent(p[worst]!)}ですが、予測は${percent(q[worst]!)}です。この単語の予測を上げると、ピンクの部分が縮みます。`}
+            en={`The biggest part of the gap comes from "${WORDS[worst]!.en}". The truth gives it ${percent(p[worst]!)} and the prediction ${percent(q[worst]!)}. Raise it to shrink the pink part.`}
+            ja={`差のいちばん大きな部分は「${WORDS[worst]!.ja}」から来ています。本当の確率は${percent(p[worst]!)}ですが、予測は${percent(q[worst]!)}です。この単語の予測を上げると、ピンクの部分が縮みます。`}
           />
         )}
       </Readout>

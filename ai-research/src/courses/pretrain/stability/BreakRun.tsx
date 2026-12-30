@@ -140,14 +140,21 @@ export function BreakRun() {
 
 function Verdict({ result, broke, run, letter }: { result: Result; broke: number; run: Attempt; letter: string }) {
   const all = result.runs.every((r) => r.outcome === "learned");
+  const alive = Math.round(run.alive * BASE.shape.hidden);
   return (
     <>
-      {run.outcome === "broke" && (
-        <T
-          en={`Start ${letter} broke: none of its 64 hidden neurons fires any more, so it can only guess each letter by how often it appears, at a loss of ${LETTER_LOSS.toFixed(2)}. `}
-          ja={`初期値${letter}は壊れました。隠れ層の64個のニューロンがどれも発火しなくなったため、モデルは各文字の出やすさだけで当てるしかありません。そのときの損失は${LETTER_LOSS.toFixed(2)}です。`}
-        />
-      )}
+      {run.outcome === "broke" &&
+        (alive === 0 ? (
+          <T
+            en={`Start ${letter} broke: none of its ${BASE.shape.hidden} hidden neurons fires any more, so the best it can do is guess each letter by how often it appears, a loss of ${LETTER_LOSS.toFixed(2)}. `}
+            ja={`初期値${letter}は壊れました。隠れ層の${BASE.shape.hidden}個のニューロンがどれも発火しなくなったため、モデルにできるのは、せいぜい各文字の出やすさだけで当てることです。そのときの損失は${LETTER_LOSS.toFixed(2)}です。`}
+          />
+        ) : (
+          <T
+            en={`Start ${letter} broke: only ${alive} of its ${BASE.shape.hidden} hidden neurons still fire, and its loss is about that of guessing each letter by how often it appears, ${LETTER_LOSS.toFixed(2)}. `}
+            ja={`初期値${letter}は壊れました。隠れ層の${BASE.shape.hidden}個のニューロンのうち、まだ発火するのは${alive}個だけで、損失は、各文字の出やすさだけで当てたときの${LETTER_LOSS.toFixed(2)}とほぼ同じです。`}
+          />
+        ))}
       {all ? (
         <T en="All four starts learned. This rate is safe. Raise it one notch and train again." ja="4つとも学習できたので、この学習率は安全です。1段階上げて、もう一度学習させましょう。" />
       ) : broke === 4 ? (

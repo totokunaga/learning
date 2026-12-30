@@ -52,7 +52,12 @@ export function CostCalc() {
         ]}
       />
       <Readout>
-        {isLlama ? (
+        {isLlama && h >= LLAMA_405B.reportedGpuHours ? (
+          <T
+            en={`Meta reported 30.84M H100 hours for this model. At ${percent(mfu)} MFU the estimate gives ${hours(h)}, more than Meta reported, so the real run used its GPUs better than this. Meta reported 38 to 43% MFU.`}
+            ja={`Metaは、このモデルにH100で3084万GPU時間かかったと報告しています。MFU ${percent(mfu)}での見積もりは${hours(h)}で、報告より多くなります。つまり、本物の学習はこれよりもGPUをうまく使っていたことになります。Metaが報告したMFUは38〜43%です。`}
+          />
+        ) : isLlama ? (
           <T
             en={`Meta reported 30.84M H100 hours for this model. The estimate gives ${hours(h)} at ${percent(mfu)} MFU. The gap is work the formula leaves out, such as the attention arithmetic, which 6ND does not count, and time lost to interruptions: 466 of them in one 54-day stretch.`}
             ja={`Metaは、このモデルにH100で3084万GPU時間かかったと報告しています。この見積もりでは、MFU ${percent(mfu)}で${hours(h)}です。その差は、6NDが数えないアテンションの計算や、学習の中断で失われた時間など、式に入っていない作業の分です。中断は、ある54日間だけで466回ありました。`}

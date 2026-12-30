@@ -109,8 +109,8 @@ export function ShapeSample() {
           />
         ) : kept < m.words.length ? (
           <T
-            en={`${kept} words are left, and the top one gets ${finePercent(best)}. Almost every draw is a word the book used after "${context}".`}
-            ja={`候補は${kept}語で、いちばん上の語の確率は${finePercent(best)}です。ほとんどの抽選で、本の中で「${context}」のあとに出た語が選ばれます。`}
+            en={`${kept} words are left, and the top one gets ${finePercent(best)}. The words never seen after "${context}" get ${finePercent(tail)} together.`}
+            ja={`候補は${kept}語で、いちばん上の語の確率は${finePercent(best)}です。「${context}」のあとに一度も出なかった語の確率は、合わせて${finePercent(tail)}です。`}
           />
         ) : (
           <T

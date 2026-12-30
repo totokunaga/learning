@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { sum } from "../../../lib/math";
 import { crossEntropy, FIRST_GUESS, kl, TRUTH } from "./gap";
 import { chance, guesses, perplexity, read, train, type Reach } from "./letters";
-import { averageQuestions, bestPlan, entropy, layout, PRESETS, questionsFor, surprise, withShare } from "./questions";
+import { averageQuestions, bestPlan, entropy, layout, PRESETS, questionsFor, surprise, verdict, withShare } from "./questions";
 import { SAMPLES, STORY } from "./story";
 
 describe("surprise and entropy", () => {
@@ -32,6 +32,15 @@ describe("the best questions", () => {
       expect(avg).toBeGreaterThanOrEqual(entropy(p) - 1e-9);
       expect(avg).toBeLessThan(entropy(p) + 1);
     }
+  });
+  it("tells equal chances apart from unequal ones that still take 2 questions each", () => {
+    const say = (p: readonly number[]) => verdict(p, bestPlan(p));
+    expect(say(PRESETS.equal)).toBe("equal");
+    expect(say([0.3, 0.3, 0.2, 0.2])).toBe("even");
+    expect(say([0.3, 0.2, 0.25, 0.25])).toBe("even");
+    expect(say(PRESETS.halving)).toBe("uneven");
+    expect(say(PRESETS.sure)).toBe("nearly-sure");
+    expect(say([0.5, 0.48, 0.01, 0.01])).toBe("uneven");
   });
   it("draws each outcome once, at its own place", () => {
     const leaves = layout(bestPlan(PRESETS.halving)).filter((s) => !s.plan.fork);

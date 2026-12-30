@@ -4,7 +4,7 @@ import { range, rng, sampleIndex } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
 import { Canvas, Choice, Readout, Stats, toneColor, twoDecimals, useTicker } from "../../../components/viz";
 import { Columns } from "./Columns";
-import { averageQuestions, bestPlan, entropy, layout, pathTo, PRESETS, questionsFor, surprise, withShare, type Plan, type PresetId } from "./questions";
+import { averageQuestions, bestPlan, entropy, layout, pathTo, PRESETS, questionsFor, surprise, verdict, withShare, type Plan, type PresetId } from "./questions";
 import "./Lesson.css";
 
 const WEATHER: readonly Bi[] = [
@@ -53,6 +53,7 @@ export function BestQuestions() {
 
   const h = entropy(p);
   const average = averageQuestions(plan, p);
+  const story = verdict(p, plan);
   const depth = Math.max(...spots.map((s) => s.depth));
   const ask = (n: Plan) => {
     const group = n.fork!.yes.leaves.map((i) => WEATHER[i]!);
@@ -158,12 +159,17 @@ export function BestQuestions() {
         ]}
       />
       <Readout>
-        {h > 1.98 ? (
+        {story === "equal" ? (
           <T
             en="All four are equally likely, so nothing helps you guess. You need 2 questions every day, and the entropy is at its highest for four outcomes, 2 bits."
             ja="4つの天気が同じ確率なので、予想の手がかりがありません。そのため、毎日2回の質問が必要です。エントロピーは、結果が4つのときの最大値である2ビットです。"
           />
-        ) : average - h > 0.3 ? (
+        ) : story === "even" ? (
+          <T
+            en={`The chances differ, but no kind of weather is likely enough to save a question, so each one still takes 2. The average is ${twoDecimals(average)}, and the entropy is ${twoDecimals(h)}. No plan can have an average below the entropy.`}
+            ja={`確率に差はありますが、質問を減らせるほど起こりやすい天気はないので、どの天気にも2回の質問が必要です。平均は${twoDecimals(average)}回、エントロピーは${twoDecimals(h)}ビットです。どんな聞き方をしても、平均がエントロピーを下回ることはありません。`}
+          />
+        ) : story === "nearly-sure" ? (
           <T
             en={`You are nearly sure before you ask, so the entropy is only ${twoDecimals(h)} bits. But you cannot ask less than one question a day. To get closer to the entropy, you would ask about several days in one question.`}
             ja={`聞く前からほとんどわかっているので、エントロピーは${twoDecimals(h)}ビットしかありません。ただし、質問を1日1回より減らすことはできません。エントロピーにさらに近づけるには、数日分をまとめて1つの質問で聞く必要があります。`}

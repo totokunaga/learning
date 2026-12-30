@@ -61,6 +61,18 @@ export function pathTo(plan: Plan, leaf: number): Plan[] {
 export const questionsFor = (plan: Plan, leaf: number) => pathTo(plan, leaf).length - 1;
 export const averageQuestions = (plan: Plan, p: readonly number[]) => sum(p.map((v, i) => v * questionsFor(plan, i)));
 
+/**
+ * Which story the readout tells. "even" is when the chances differ but every outcome still takes the same number of
+ * questions. "nearly-sure" is when one outcome is so likely that the one-question minimum keeps the average well above
+ * the entropy.
+ */
+export type Verdict = "equal" | "even" | "nearly-sure" | "uneven";
+export function verdict(p: readonly number[], plan: Plan): Verdict {
+  const counts = p.map((_, i) => questionsFor(plan, i));
+  if (counts.every((n) => n === counts[0])) return p.every((v) => Math.abs(v - 1 / p.length) < 0.005) ? "equal" : "even";
+  return Math.max(...p) > 0.75 && averageQuestions(plan, p) - entropy(p) > 0.3 ? "nearly-sure" : "uneven";
+}
+
 export type PresetId = "equal" | "halving" | "sure";
 export const PRESETS: Readonly<Record<PresetId, readonly number[]>> = {
   equal: [0.25, 0.25, 0.25, 0.25],

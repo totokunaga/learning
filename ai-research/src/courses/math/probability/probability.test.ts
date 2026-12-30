@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ESSAYS, count, essays, posterior, slots } from "./bayes";
-import { best, delays, density, logLikelihood, peak, sdForPeak } from "./likelihood";
+import { advise, best, delays, density, logLikelihood, peak, sdForPeak } from "./likelihood";
 import { GAMES, MOST, estimate, expected, history, play, spread, type GameId } from "./sampling";
 
 const ids = Object.keys(GAMES) as GameId[];
@@ -75,5 +75,16 @@ describe("maximum likelihood", () => {
     expect(peak(2)).toBeLessThan(peak(1));
     expect(sdForPeak(peak(1.7))).toBeCloseTo(1.7);
     expect(density(5, { mean: 5, sd: 1 })).toBeCloseTo(0.3989, 3);
+  });
+  it("says to move a bell whose width is already best but whose mean is off", () => {
+    for (const seed of [1, 2, 4]) {
+      const data = delays(seed);
+      const top = best(data);
+      expect(advise(data, top)).toBe("best");
+      expect(advise(data, { mean: top.mean + 0.5, sd: top.sd })).toBe("move-left");
+      expect(advise(data, { mean: top.mean - 0.5, sd: top.sd })).toBe("move-right");
+      expect(advise(data, { mean: top.mean, sd: top.sd * 0.6 })).toBe("narrow");
+      expect(advise(data, { mean: top.mean, sd: top.sd * 1.6 })).toBe("wide");
+    }
   });
 });

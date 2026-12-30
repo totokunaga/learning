@@ -4,8 +4,8 @@ import { ALPHABET } from "../shared/tinyLm";
 
 /**
  * Runs of the tiny letter model at learning rates from safe to far too high, each from four random starts. A run that
- * breaks does not end in NaN here. Its hidden neurons all go silent, and the model falls back to guessing letters by how
- * often they appear, which is what `LETTER_LOSS` measures.
+ * breaks does not end in NaN here. All or nearly all of its hidden neurons go silent, and the model falls back to
+ * guessing letters by how often they appear, which is what `LETTER_LOSS` measures.
  */
 export const PEAKS = [0.003, 0.01, 0.03, 0.1, 0.2, 0.3, 0.5, 1] as const;
 /** The seeds of the four random starts, shown as A to D. */

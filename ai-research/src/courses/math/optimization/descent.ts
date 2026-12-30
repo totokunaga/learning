@@ -29,9 +29,11 @@ export function descend(id: CurveId, start: number, rate: number): Descent {
     path.push(at(x - rate * slope));
   }
   const end = path.at(-1)!;
-  /** The longest of the last few hops says whether it has settled. */
+  /** The longest of the last few hops says whether it has settled, and hops that keep changing direction say it is bouncing. */
   const tail = path.slice(-6);
-  const hop = Math.max(...tail.slice(1).map((s, i) => Math.abs(s.x - tail[i]!.x)));
+  const hops = tail.slice(1).map((s, i) => s.x - tail[i]!.x);
+  const hop = Math.max(...hops.map(Math.abs));
+  const turns = hops.slice(1).filter((h, i) => Math.sign(h) !== Math.sign(hops[i]!)).length;
   const near = (m: number) => hop < 0.08 && Math.abs(end.x - m) < 0.08;
   const ending: Ending =
     Math.abs(end.x) > REACH && Math.abs(end.x) > Math.abs(start)
@@ -40,7 +42,7 @@ export function descend(id: CurveId, start: number, rate: number): Descent {
         ? "best"
         : c.minima.slice(1).some(near)
           ? "local"
-          : hop > 0.3
+          : hop > 0.3 || turns >= 3
             ? "bouncing"
             : "slow";
   return { path, ending };

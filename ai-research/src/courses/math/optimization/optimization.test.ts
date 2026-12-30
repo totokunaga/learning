@@ -15,6 +15,7 @@ describe("one parameter", () => {
     expect(descend("bowl", 3, 0.5).ending).toBe("best");
     expect(descend("bowl", 3, 1).path[1]!.x).toBe(0);
     expect(descend("bowl", 3, 1.98).ending).toBe("bouncing");
+    expect(descend("bowl", 3, 1.9).ending).toBe("bouncing");
     expect(descend("bowl", 3, 2.1).ending).toBe("diverged");
   });
   it("ends in whichever valley it starts above, when the steps are small", () => {

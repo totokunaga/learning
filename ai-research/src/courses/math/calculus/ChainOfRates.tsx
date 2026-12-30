@@ -107,6 +107,11 @@ export function ChainOfRates() {
             en={`The prediction is too high. Raising w by ${twoDecimals(by)} moves the prediction by ${twoDecimals(by * DISTANCE)} and the loss by ${twoDecimals(c.loss.to - c.loss.from)}. The product is positive, so lower w to shrink the loss.`}
             ja={`予測が大きすぎます。wを${twoDecimals(by)}増やすと、予測は${twoDecimals(by * DISTANCE)}、損失は${twoDecimals(c.loss.to - c.loss.from)}動きます。積がプラスなので、損失を減らすにはwを小さくします。`}
           />
+        ) : c.loss.to >= c.loss.from ? (
+          <T
+            en={`The prediction is too low, so the product is negative: raising w a little shrinks the loss. But raising w by ${twoDecimals(by)} carries the prediction past ${TRUTH}, to ${twoDecimals(c.p.to)} minutes, so the loss moves by ${twoDecimals(c.loss.to - c.loss.from)} instead of falling. Shrink the nudge.`}
+            ja={`予測が小さすぎるので、積はマイナスです。つまり、wを少しだけ増やせば損失は減ります。しかし、wを${twoDecimals(by)}増やすと、予測は${TRUTH}分を通り越して${twoDecimals(c.p.to)}分になるので、損失は減らずに${twoDecimals(c.loss.to - c.loss.from)}動きます。増やす量を小さくしてみましょう。`}
+          />
         ) : (
           <T
             en={`The prediction is too low. Raising w by ${twoDecimals(by)} moves the prediction by ${twoDecimals(by * DISTANCE)} and the loss by ${twoDecimals(c.loss.to - c.loss.from)}. The product is negative, so raise w to shrink the loss.`}

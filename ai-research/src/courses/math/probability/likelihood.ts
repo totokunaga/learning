@@ -24,3 +24,19 @@ export const logLikelihood = (data: readonly number[], b: Bell) => sum(data.map(
 
 /** The most likely bell has a formula: the mean of the data, and its own standard deviation. */
 export const best = (data: readonly number[]): Bell => ({ mean: mean(data), sd: Math.sqrt(variance(data)) });
+
+export type Advice = "best" | "close" | "move-right" | "move-left" | "narrow" | "wide";
+/**
+ * What the student should change next. The mean comes first while moving it alone, at this width, would still raise the
+ * log-likelihood by 0.3 or more. The width is judged against the best width for the current mean, which is wider than
+ * the best width overall when the mean is off.
+ */
+export function advise(data: readonly number[], bell: Bell): Advice {
+  const top = best(data);
+  const score = logLikelihood(data, bell);
+  const gap = logLikelihood(data, top) - score;
+  if (gap < 0.02) return "best";
+  if (gap < 0.3) return "close";
+  if (logLikelihood(data, { mean: top.mean, sd: bell.sd }) - score >= 0.3) return bell.mean < top.mean ? "move-right" : "move-left";
+  return bell.sd < Math.hypot(top.sd, bell.mean - top.mean) ? "narrow" : "wide";
+}
