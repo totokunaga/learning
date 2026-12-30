@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { entries, lessons } from ".";
@@ -63,10 +63,9 @@ const count = (s: string, tag: string) => [...s.matchAll(new RegExp(`<${tag}\\b`
 
 describe.each(mine.map((e) => [e.hash, e] as const))("%s", (hash, e) => {
   const page = `${hash}/Lesson.tsx`;
-  const s = existsSync(join(__dirname, page)) ? read(page) : "";
-  const written = !s.includes("<Placeholder");
+  const s = read(page);
 
-  it.runIf(written)("has the parts every sub-lesson needs", () => {
+  it("has the parts every sub-lesson needs", () => {
     expect(count(s, "h2"), "sections").toBeGreaterThanOrEqual(2);
     expect(count(s, "Stage"), "interactive stages").toBeGreaterThanOrEqual(2);
     expect(count(s, "Callout"), "callouts").toBeGreaterThanOrEqual(1);
@@ -74,7 +73,7 @@ describe.each(mine.map((e) => [e.hash, e] as const))("%s", (hash, e) => {
     expect(e.sub.interview.length).toBeGreaterThanOrEqual(2);
   });
 
-  it.runIf(written)("introduces at least four terms and gives each a pop-up where it first appears", () => {
+  it("introduces at least four terms and gives each a pop-up where it first appears", () => {
     const words = termsOf(hash);
     expect(words.length).toBeGreaterThanOrEqual(4);
     // Twice: once in the English prose and once in the Japanese.
