@@ -197,7 +197,7 @@ export function Handle({
   tone = 1,
   step = 0.1,
 }: {
-  frame: Frame;
+  frame: Pick<Frame, "x" | "y" | "xInv" | "yInv">;
   at: Point;
   onMove: (x: number, y: number) => void;
   label: Bi;

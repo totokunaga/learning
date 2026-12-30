@@ -22,7 +22,7 @@ const mine = (line: string) => new RegExp(`src/(courses|glossary|photos/manifest
 
 const results = await Promise.all(
   Object.entries(CHECKS).map(async ([name, cmd]) => {
-    const p = Bun.spawn([...cmd], { stdout: "pipe", stderr: "pipe" });
+    const p = Bun.spawn([...cmd], { stdout: "pipe", stderr: "pipe", env: { ...process.env, PHASE: phase ?? "" } });
     const [stdout, stderr, code] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text(), p.exited]);
     const text = stdout + stderr;
     if (!phase || name === "vitest") return { name, code, text };

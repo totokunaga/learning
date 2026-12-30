@@ -56,9 +56,12 @@ describe("glossary", () => {
   });
 });
 
+/** `scripts/check.ts <phase>` sets PHASE, so one author's question does not fail another's check. */
+const mine = entries.filter((e) => !process.env.PHASE || e.lesson.id === process.env.PHASE);
+
 const count = (s: string, tag: string) => [...s.matchAll(new RegExp(`<${tag}\\b`, "g"))].length;
 
-describe.each(entries.map((e) => [e.hash, e] as const))("%s", (hash, e) => {
+describe.each(mine.map((e) => [e.hash, e] as const))("%s", (hash, e) => {
   const page = `${hash}/Lesson.tsx`;
   const s = existsSync(join(__dirname, page)) ? read(page) : "";
   const written = !s.includes("<Placeholder");
@@ -80,7 +83,7 @@ describe.each(entries.map((e) => [e.hash, e] as const))("%s", (hash, e) => {
   });
 });
 
-const questions = entries.flatMap((e) => e.sub.interview.map((q, i) => ({ id: `${e.hash} Q${i + 1}`, ...q })));
+const questions = mine.flatMap((e) => e.sub.interview.map((q, i) => ({ id: `${e.hash} Q${i + 1}`, ...q })));
 const sentences = (text: string) => text.split(/(?<=[.?!])\s+(?=[A-Z0-9"“(])|(?<=[。？！])/).filter((s) => s.trim());
 const firstAsked = (question: string) => sentences(question).find((s) => s.trim().endsWith("?")) ?? "";
 
