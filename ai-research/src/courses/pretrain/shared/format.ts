@@ -9,3 +9,6 @@ export function sci(v: number): string {
 
 /** A count in millions, billions, or trillions, with three digits: 405B, 15.6T, or 820M. */
 export const short = (v: number) => (v >= 1e12 ? `${(v / 1e12).toPrecision(3)}T` : v >= 1e9 ? `${(v / 1e9).toPrecision(3)}B` : `${(v / 1e6).toPrecision(3)}M`);
+
+/** Tokens per parameter: 1875, 20, 1.7, or 0.0032, so a share far below 1 never reads as 0.0. */
+export const perParameter = (v: number) => (v >= 10 ? v.toFixed(0) : v >= 0.1 ? v.toFixed(1) : v >= 1e-4 ? v.toPrecision(2) : sci(v));

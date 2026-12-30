@@ -6,7 +6,7 @@ import { join } from "../../nlp/shared/corpus";
 import "../shared/pretrain.css";
 import { END, modelFor } from "./lm";
 import { heldOutAfter, LONG_STARTS, type Pick } from "./scenes";
-import { repeated, wordChances, writeBeam, writeGreedy, writeSampled } from "./search";
+import { fromTail, loopState, repeated, wordChances, writeBeam, writeGreedy, writeSampled } from "./search";
 import { PLAIN } from "./warp";
 import { Words } from "./Words";
 
@@ -49,7 +49,13 @@ export function LongRun() {
   /** What beam search averages on the same start, so the sampling readout can say which of the two is nearer the real paragraph. */
   const beamAvg = method === "sample" ? mean(wordChances(m, start, writeBeam(m, start, 4, o))) : 0;
   const nearer = Math.abs(avg - realAvg) < Math.abs(beamAvg - realAvg);
+  /** In beam mode, greedy decoding's text and the current sampling draw, so the readout claims the top only when beam search has it. */
+  const rivals = method === "beam" ? { greedy: writeGreedy(m, start, o), sample: writeSampled(m, start, { ...PLAIN, topP: 0.9 }, rng(seed), o) } : null;
+  const greedyAvg = rivals ? mean(wordChances(m, start, rivals.greedy)) : 0;
+  const sampleAvg = rivals ? mean(wordChances(m, start, rivals.sample)) : 0;
+  const sameAsGreedy = rivals !== null && rivals.greedy.join("\u0001") === words.join("\u0001");
   const reps = repeated(words).filter(Boolean).length;
+  const tails = method === "sample" ? fromTail(m, start, words).filter(Boolean).length : 0;
   const ended = words[words.length - 1] === END;
   const points = (c: readonly number[]) => c.map((y, i) => [i + 1, y] as const);
   const options = Object.fromEntries(
@@ -59,31 +65,46 @@ export function LongRun() {
     }),
   ) as Record<Pick, Bi>;
 
-  const loop = reps / words.length > 0.2;
+  const loop = loopState(words);
   const said: Bi =
     method === "real"
       ? {
           en: `The real paragraph averages only ${finePercent(realAvg)} per word. Its writer kept choosing words this model gave low chances to.`,
           ja: `本物の段落では、1語あたりの確率が平均${finePercent(realAvg)}しかありません。書き手は、このモデルが低い確率しかつけない語を選び続けています。`,
         }
-      : method === "greedy" && loop
+      : method === "greedy" && loop === "stuck"
         ? {
             en: `Greedy decoding came back to two words it had already written. This model looks only two words back, so from there it picks the same words again and cycles. ${reps} of ${words.length} words repeat a run of four.${penalty === "off" ? " Turn on the penalty." : ""}`,
             ja: `貪欲デコードが、すでに書いた2語の並びに戻ってきました。このモデルは直前の2語しか見ないので、そこから同じ語を選び直してぐるぐる回ります。${words.length}語のうち${reps}語が、4語の並びの繰り返しです。${penalty === "off" ? "ペナルティをオンにしてみましょう。" : ""}`,
           }
+        : method === "greedy" && loop === "escaped"
+          ? {
+              en: `Greedy decoding repeated itself for a while: ${reps} of ${words.length} words repeat a run of four. ${penalty === "on" ? "Then it broke out, because every word already in the text now scores lower." : "Then it moved on to new words."}`,
+              ja: `貪欲デコードは、しばらく同じ並びを繰り返しました。${words.length}語のうち${reps}語が、4語の並びの繰り返しです。${penalty === "on" ? "しかし、すでに文章に出た語の点数が下がるので、そこから抜け出しました。" : "そのあとは、新しい語へ進みました。"}`,
+            }
         : method === "greedy"
           ? {
               en: `No loop. ${reps} of ${words.length} words repeat a run of four. ${penalty === "on" ? "Every word already in the text now scores lower, so greedy decoding moves on to new ones." : ""}`,
               ja: `ループはありません。${words.length}語のうち、4語の並びの繰り返しは${reps}語です。${penalty === "on" ? "すでに文章に出た語の点数が下がるので、貪欲デコードは新しい語へ進みます。" : ""}`,
             }
+          : method === "beam" && sameAsGreedy
+            ? {
+                en: `With these settings, beam search writes the same text as greedy decoding: ${finePercent(avg)} per word, against ${finePercent(realAvg)} for the real paragraph.`,
+                ja: `この設定では、ビームサーチも貪欲デコードと同じ文章を書きます。1語あたりの確率は${finePercent(avg)}で、本物の段落では${finePercent(realAvg)}です。`,
+              }
+          : method === "beam" && (avg <= greedyAvg || avg <= sampleAvg)
+            ? {
+                en: `Beam search averages ${finePercent(avg)} per word, greedy decoding ${finePercent(greedyAvg)}, sampling draw ${seed} ${finePercent(sampleAvg)}, and the real paragraph ${finePercent(realAvg)}.`,
+                ja: `1語あたりの平均の確率は、ビームサーチが${finePercent(avg)}、貪欲デコードが${finePercent(greedyAvg)}、${seed}回目のサンプリングが${finePercent(sampleAvg)}、本物の段落が${finePercent(realAvg)}です。`,
+              }
           : method === "beam"
             ? {
                 en: `Of the four texts, beam search's is the most likely: ${finePercent(avg)} per word, against ${finePercent(realAvg)} for the real paragraph. It is stitched from the book's most common phrases${reps ? `, and ${reps} of its words repeat a run of four` : ""}.`,
                 ja: `4つの文章のうち、確率がいちばん高いのはビームサーチの文章です。1語あたりの確率は${finePercent(avg)}で、本物の段落では${finePercent(realAvg)}です。中身は、本の中でいちばんよく出る言い回しをつなぎ合わせたものです${reps ? `。また、${reps}語が4語の並びの繰り返しです` : ""}。`,
               }
             : {
-                en: `Sampling averages ${finePercent(avg)} per word, ${nearer ? `nearer the real paragraph's ${finePercent(realAvg)} than beam search's ${finePercent(beamAvg)} is` : `against ${finePercent(beamAvg)} for beam search and ${finePercent(realAvg)} for the real paragraph`}, and ${reps} words repeat a run of four. Each word fits the two before it, but the whole wanders, because this small model sees only two words back.`,
-                ja: `サンプリングでは、1語あたりの確率が平均${finePercent(avg)}です。${nearer ? `ビームサーチの${finePercent(beamAvg)}より、本物の段落の${finePercent(realAvg)}に近い値です。` : `ビームサーチは${finePercent(beamAvg)}、本物の段落は${finePercent(realAvg)}です。`}4語の並びの繰り返しは${reps}語です。どの語も直前の2語には合っていますが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。`,
+                en: `Sampling averages ${finePercent(avg)} per word, ${nearer ? `nearer the real paragraph's ${finePercent(realAvg)} than beam search's ${finePercent(beamAvg)} is` : `against ${finePercent(beamAvg)} for beam search and ${finePercent(realAvg)} for the real paragraph`}, and ${reps} words repeat a run of four. ${tails ? `${tails} of its ${words.length} words never followed the two words before them in the book, so they come from the tail. The whole text wanders, because this small model sees only two words back.` : "Every word followed the two words before it somewhere in the book, but the whole wanders, because this small model sees only two words back."}`,
+                ja: `サンプリングでは、1語あたりの確率が平均${finePercent(avg)}です。${nearer ? `ビームサーチの${finePercent(beamAvg)}より、本物の段落の${finePercent(realAvg)}に近い値です。` : `ビームサーチは${finePercent(beamAvg)}、本物の段落は${finePercent(realAvg)}です。`}4語の並びの繰り返しは${reps}語です。${tails ? `${words.length}語のうち${tails}語は、本の中で直前の2語のあとに一度も出なかった語、つまり裾から引いた語です。この小さなモデルは2語前までしか見ないので、文章全体もさまよいます。` : "どの語も、本の中で直前の2語のあとに出たことのある語ですが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。"}`,
               };
   const ending: Bi | null =
     method === "real" || stop === "off"

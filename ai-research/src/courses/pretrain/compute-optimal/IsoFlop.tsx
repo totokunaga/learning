@@ -87,8 +87,8 @@ export function IsoFlop() {
           />
         ) : (
           <T
-            en="The curve dips in the middle. On the left, a small model reads plenty of examples but has learned all it can hold. On the right, a large model is still improving when the budget runs out. Now train a larger budget."
-            ja="曲線は真ん中でくぼみます。左側の小さなモデルは、例をたくさん読んでも、覚えられることはもう覚えてしまっています。右側の大きなモデルは、予算が尽きた時点でまだ伸びている途中です。次は、もっと大きな予算で学習させましょう。"
+            en={`The curve dips in the middle. On the left, a small model reads plenty of examples, but its size limits how much it learns from them. On the right, a large model is still improving when the budget runs out. ${first === KEYS.at(-1) ? "Now train a smaller budget." : "Now train a larger budget."}`}
+            ja={`曲線は真ん中でくぼみます。左側の小さなモデルは、例をたくさん読めますが、小さいぶん、そこから学べる量に限りがあります。右側の大きなモデルは、予算が尽きた時点でまだ伸びている途中です。${first === KEYS.at(-1) ? "次は、もっと小さな予算で学習させましょう。" : "次は、もっと大きな予算で学習させましょう。"}`}
           />
         )}
       </Readout>

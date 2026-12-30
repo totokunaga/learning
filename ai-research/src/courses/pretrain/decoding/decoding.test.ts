@@ -5,7 +5,7 @@ import { BOOK, pieces } from "../../nlp/shared/corpus";
 import { chance, countNGrams } from "../../nlp/language-models/ngram";
 import { chanceOf, chances, END, followed, isHeldOut, logits, modelFor } from "./lm";
 import { heldOutAfter, LONG_STARTS, SHAPE_STARTS, TREE_STARTS, type Pick } from "./scenes";
-import { beamSteps, bestPath, repeated, survivors, wordChances, writeBeam, writeGreedy, writeSampled } from "./search";
+import { beamSteps, bestPath, fromTail, loopState, repeated, survivors, wordChances, writeBeam, writeGreedy, writeSampled } from "./search";
 import { argmax, penalize, PLAIN, shape } from "./warp";
 
 const PICKS: readonly Pick[] = ["a", "b", "c"];
@@ -224,6 +224,34 @@ describe("long texts", () => {
     expect(text).toHaveLength(40);
     expect(text).not.toContain(END);
     expect(share(repeated(text))).toBeGreaterThan(0.5);
+  });
+
+  it("greedy decoding is still looping at its last word without the penalty, and is not with it", () => {
+    for (const lang of LANGS)
+      for (const p of PICKS) {
+        const m = modelFor(lang);
+        const start = LONG_STARTS[lang][p];
+        expect(loopState(writeGreedy(m, start, o))).toBe("stuck");
+        expect(loopState(writeGreedy(m, start, { ...o, penalty: 1.2 }))).not.toBe("stuck");
+      }
+    expect(loopState(writeGreedy(modelFor("en"), LONG_STARTS.en.a, { ...o, penalty: 1.2 }))).toBe("escaped");
+    expect(loopState(["a", "b", "c", "d", "e"])).toBe("none");
+  });
+
+  it("sampling with top-p 0.9 still draws some words from the tail", () => {
+    for (const lang of LANGS)
+      for (const p of PICKS) {
+        const m = modelFor(lang);
+        const start = LONG_STARTS[lang][p];
+        const text = writeSampled(m, start, { ...PLAIN, topP: 0.9 }, rng(1), o);
+        expect(fromTail(m, start, text).some(Boolean)).toBe(true);
+      }
+  });
+
+  it("with the stop rule, beam search can write the same text as greedy decoding", () => {
+    const m = modelFor("en");
+    const stop = { ...o, stop: true };
+    expect(writeBeam(m, LONG_STARTS.en.a, 4, stop)).toEqual(writeGreedy(m, LONG_STARTS.en.a, stop));
   });
 
   it("marks every word of a repeated run of four", () => {

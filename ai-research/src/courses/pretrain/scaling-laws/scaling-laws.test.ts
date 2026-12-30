@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { crossing, expected, measured, SIZES, tokenRight } from "./emergence";
 import { fitFloor, fitLine, predict } from "./fit";
-import { LADDERS, measure, SMALL } from "./ladder";
+import { LADDERS, measure, SMALL, whyMissed } from "./ladder";
 
 describe("fitting a law", () => {
   it("a straight line recovers an exact power law", () => {
@@ -36,6 +36,19 @@ describe("the ladders of real runs", () => {
   it("a floor fitted to five models predicts the largest within 0.03", () => {
     const f = fitFloor(size.slice(0, 5));
     expect(Math.abs(predict(f, size.at(-1)![0]) - size.at(-1)![1])).toBeLessThan(0.03);
+  });
+
+  it("explains every miss the stage can show with the reason that fits its direction", () => {
+    const why = (axis: "size" | "data", kind: "line" | "floor", k: number) => {
+      const pts = axis === "size" ? size : data;
+      const fit = kind === "line" ? fitLine(pts.slice(0, k)) : fitFloor(pts.slice(0, k));
+      return whyMissed(axis, kind, predict(fit, pts.at(-1)![0]) - pts.at(-1)![1]);
+    };
+    const all = (axis: "size" | "data", kind: "line" | "floor") => [3, 4, 5, 6, 7].map((k) => why(axis, kind, k));
+    expect(all("size", "line")).toEqual(["bend", "bend", "bend", "bend", "bend"]);
+    expect(all("size", "floor")).toEqual(["fewPoints", "fewPoints", "close", "close", "close"]);
+    expect(all("data", "line")).toEqual(["dataLimit", "dataLimit", "dataLimit", "dataLimit", "dataLimit"]);
+    expect(all("data", "floor")).toEqual(["fewPoints", "dataLimit", "dataLimit", "dataLimit", "dataLimit"]);
   });
 
   it("on the data ladder, no fit to the small runs sees the bend", () => {

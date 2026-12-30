@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
 import { Choice, Plot, Readout, Stats, toneColor, type Tone } from "../../../components/viz";
 import { train, type Point } from "../shared/run";
-import { accumulationGap, BATCHES, configFor, EXAMPLES, FITS, type BatchSize } from "./batch";
+import { accumulationGap, BATCHES, configFor, EXAMPLES, FITS, lowest, type BatchSize } from "./batch";
 import "../shared/pretrain.css";
 
 const NAMES = Object.fromEntries(BATCHES.map((b) => [String(b), { en: `${b} examples`, ja: `${b}個` }])) as Readonly<Record<`${BatchSize}`, Bi>>;
@@ -26,7 +26,8 @@ export function BatchSteps() {
     setRuns({ ...runs, [batch]: { steps: config.steps, val: curve.at(-1)![1], curve: [[0, Math.log(32)], ...curve] } });
   };
   const trained = BATCHES.filter((b) => runs[b]);
-  const best = trained.length ? trained.reduce((a, b) => (runs[b]!.val < runs[a]!.val ? b : a)) : null;
+  const best = lowest(Object.fromEntries(trained.map((b) => [b, runs[b]!.val])));
+  const bestLoss = best.length ? runs[best[0]!]!.val.toFixed(3) : "";
 
   return (
     <div>
@@ -91,8 +92,8 @@ export function BatchSteps() {
           <T en="Train at least two batch sizes to compare them." ja="比べるために、2つ以上のバッチサイズで学習させてみましょう。" />
         ) : (
           <T
-            en={`So far batch ${best} reached the lowest loss. Every run read the same number of examples, so a larger batch makes fewer, steadier steps, and a smaller one makes many noisy ones.`}
-            ja={`これまでのところ、もっとも損失が低いのはバッチ${best}です。どの学習も同じ数の例を読んでいるので、バッチが大きいほどステップは少なく安定し、小さいほどステップは多くノイズが大きくなります。`}
+            en={`${best.length === 1 ? `So far batch ${best[0]} reached the lowest loss.` : `So far batches ${best.slice(0, -1).join(", ")} and ${best.at(-1)} tie for the lowest loss, ${bestLoss}.`} Every run read the same number of examples, so a larger batch makes fewer, steadier steps, and a smaller one makes many noisy ones.`}
+            ja={`${best.length === 1 ? `これまでのところ、もっとも損失が低いのはバッチ${best[0]}です。` : `これまでのところ、もっとも損失が低いのは${best.map((b) => `バッチ${b}`).join("と")}で、${best.length === 2 ? "どちらも" : "どれも"}${bestLoss}です。`}どの学習も同じ数の例を読んでいるので、バッチが大きいほどステップは少なく安定し、小さいほどステップは多くノイズが大きくなります。`}
           />
         )}
       </Readout>

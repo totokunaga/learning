@@ -3,7 +3,7 @@ import { T, useT, type Bi } from "../../../i18n";
 import { Choice, Plot, Readout, Slider, Stats, toneColor } from "../../../components/viz";
 import "../shared/pretrain.css";
 import { flopsOfModel, LAWS, lossAt, MODELS, optimum, tokensFor, type LawId } from "./chinchilla";
-import { sci, short } from "../shared/format";
+import { perParameter, sci, short } from "../shared/format";
 
 const LAW_NAMES: Readonly<Record<LawId, Bi>> = {
   hoffmann: { en: "Hoffmann 2022, as published", ja: "Hoffmann 2022（公表値）" },
@@ -30,9 +30,10 @@ export function SplitBudget() {
   const mine = lossAt(l, c, n);
   const low = lossAt(l, c, best.n);
   const ratio = n / best.n;
+  /** A real model loads at its own size and tokens, not the nearest slider step, so it reads as many tokens per parameter as its paper says. */
   const pick = (m: (typeof MODELS)[number]) => {
-    setLogC(snap(Math.log10(flopsOfModel(m))));
-    setLogN(snap(Math.log10(m.n)));
+    setLogC(Math.log10(flopsOfModel(m)));
+    setLogN(Math.log10(m.n));
   };
 
   return (
@@ -84,7 +85,7 @@ export function SplitBudget() {
       </div>
       <Stats
         items={[
-          { name: { en: "Your tokens D", ja: "あなたのトークン数 D" }, value: t({ en: `${short(d)}, ${(d / n).toFixed(d / n < 10 ? 1 : 0)} per parameter`, ja: `${short(d)}、1パラメータあたり${(d / n).toFixed(d / n < 10 ? 1 : 0)}` }) },
+          { name: { en: "Your tokens D", ja: "あなたのトークン数 D" }, value: t({ en: `${short(d)}, ${perParameter(d / n)} per parameter`, ja: `${short(d)}、1パラメータあたり${perParameter(d / n)}` }) },
           { name: { en: "Optimum by this fit", ja: "この法則での最適" }, value: t({ en: `${short(best.n)} on ${short(best.d)}, ${(best.d / best.n).toFixed(0)} per parameter`, ja: `${short(best.n)}、${short(best.d)}トークン、1パラメータあたり${(best.d / best.n).toFixed(0)}` }) },
           { name: { en: "Optimum by the other fit", ja: "もう一方の法則での最適" }, value: t({ en: `${short(other.n)}, ${(other.d / other.n).toFixed(0)} per parameter`, ja: `${short(other.n)}、1パラメータあたり${(other.d / other.n).toFixed(0)}` }) },
           { name: { en: "Your loss above the optimum", ja: "最適との損失の差" }, value: `+${(mine - low).toFixed(3)}` },
@@ -93,8 +94,8 @@ export function SplitBudget() {
       <Readout>
         {ratio > 1.6 ? (
           <T
-            en={`Your model is ${ratio.toFixed(1)} times larger than this fit's optimum, so it reads only ${(d / n).toFixed(1)} tokens per parameter. The same compute spent on a smaller model trained longer would reach a loss ${(mine - low).toFixed(3)} lower.`}
-            ja={`あなたのモデルは、この法則での最適より${ratio.toFixed(1)}倍大きいので、1パラメータあたり${(d / n).toFixed(1)}トークンしか読めません。同じ計算量を、もっと小さなモデルを長く学習させることに使えば、損失は${(mine - low).toFixed(3)}低くなります。`}
+            en={`Your model is ${ratio.toFixed(1)} times larger than this fit's optimum, so it reads only ${perParameter(d / n)} tokens per parameter. The same compute spent on a smaller model trained longer would reach a loss ${(mine - low).toFixed(3)} lower.`}
+            ja={`あなたのモデルは、この法則での最適より${ratio.toFixed(1)}倍大きいので、1パラメータあたり${perParameter(d / n)}トークンしか読めません。同じ計算量を、もっと小さなモデルを長く学習させることに使えば、損失は${(mine - low).toFixed(3)}低くなります。`}
           />
         ) : ratio < 1 / 1.6 ? (
           <T

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { measure } from "../scaling-laws/ladder";
 import { flopsOfModel, LAWS, lossAt, MODELS, optimum } from "./chinchilla";
-import { daysOn, gpuHours, LLAMA_405B, trainingFlops } from "./cost";
+import { againstReport, daysOn, gpuHours, LLAMA_405B, trainingFlops } from "./cost";
 import { bestOf, BUDGETS, flopsOf, rungsFor } from "./budgets";
 
 const GOPHER = MODELS.find((m) => m.id === "gopher")!;
@@ -46,6 +46,13 @@ describe("the cost of a run", () => {
     const h = gpuHours(trainingFlops(LLAMA_405B.n, LLAMA_405B.d), LLAMA_405B.mfu);
     expect(h / LLAMA_405B.reportedGpuHours).toBeGreaterThan(0.75);
     expect(h / LLAMA_405B.reportedGpuHours).toBeLessThan(1);
+  });
+
+  it("compares the estimate with Meta's report by the MFU it assumes", () => {
+    const at = (mfu: number) => againstReport(gpuHours(trainingFlops(LLAMA_405B.n, LLAMA_405B.d), mfu), mfu);
+    expect([0.2, 0.34].map(at)).toEqual(["over", "over"]);
+    expect([0.35, 0.38, 0.4, 0.43].map(at)).toEqual(["under", "under", "under", "under"]);
+    expect([0.44, 0.6].map(at)).toEqual(["fastMfu", "fastMfu"]);
   });
 
   it("a 70B model on 1.4T tokens takes about 17 days on 1,024 GPUs at 40%", () => {

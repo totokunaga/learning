@@ -2,7 +2,7 @@ import { useState } from "react";
 import { clamp } from "../../../lib/math";
 import { T, useT } from "../../../i18n";
 import { Handle, Legend, Plot, Readout, Slider, Stats, plain, toneColor, type Frame, type Tone } from "../../../components/viz";
-import { byNorm, byValue, lengthOf, turn, type V2 } from "./clip";
+import { byNorm, byValue, lengthOf, turn, valueEffect, type V2 } from "./clip";
 
 const LIMIT = 4;
 const snap = (v: number) => clamp(Math.round(v * 4) / 4, -LIMIT, LIMIT);
@@ -23,6 +23,9 @@ export function ClipVector() {
   const v = byValue(g, max);
   const length = lengthOf(g);
   const turned = turn(g, v);
+  const effect = valueEffect(g, max);
+  /** Shown with a third decimal when two would round it to 1.00, which would hide that the arrow got shorter. */
+  const factor = (max / length).toFixed((max / length).toFixed(2) === "1.00" ? 3 : 2);
 
   return (
     <div>
@@ -80,15 +83,15 @@ export function ClipVector() {
         ) : (
           <>
             <T
-              en={`Clipping by norm multiplied both numbers by ${(max / length).toFixed(2)}, so the step points the same way, only shorter. `}
-              ja={`ノルムによるクリッピングは、両方の数に${(max / length).toFixed(2)}を掛けました。ステップ幅は小さくなりましたが、向きは変わりません。`}
+              en={`Clipping by norm multiplied both numbers by ${factor}, so the step points the same way, only shorter. `}
+              ja={`ノルムによるクリッピングは、両方の数に${factor}を掛けました。ステップ幅は小さくなりましたが、向きは変わりません。`}
             />
-            {v[0] === g[0] && v[1] === g[1] ? (
+            {effect === "none" ? (
               <T
                 en="Clipping each number did nothing. Neither number is above the limit, even though the arrow is longer than the limit. With millions of numbers, each one can be small while the length is huge."
                 ja="数を1つずつクリップしても、何も変わりませんでした。矢印は上限より長いのに、どちらの数も上限を超えていないからです。数が何百万個もあれば、1つずつは小さくても、全体の長さは大きくなりえます。"
               />
-            ) : turned >= 1 ? (
+            ) : effect === "turned" ? (
               <T
                 en={`Clipping each number on its own turned the arrow by ${turned.toFixed(0)}°, so the step no longer points where the gradient said.`}
                 ja={`数を1つずつ別々にクリップすると、矢印の向きが${turned.toFixed(0)}°変わりました。これでは、勾配が指していた向きに進めません。`}

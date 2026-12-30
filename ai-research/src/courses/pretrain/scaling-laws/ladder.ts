@@ -1,5 +1,6 @@
 import { BASE, Run, type Config } from "../shared/run";
 import { countParameters } from "../shared/tinyLm";
+import type { Fit } from "./fit";
 
 /**
  * Two ladders of real runs of the tiny letter model. Along one, only the model grows: the hidden layer doubles from 2 to
@@ -38,4 +39,20 @@ export function measure(r: Rung): number {
   const run = new Run(r.config);
   while (!run.done) run.step();
   return run.log.at(-1)!.val!;
+}
+
+/** A prediction within this of the measured loss counts as on target. */
+export const CLOSE = 0.03;
+/**
+ * Why a law fitted to the small runs missed the largest one, from how far and which way it missed. "close" means it did
+ * not. A floor fit that predicts too high has put its floor too high, which few points allow ("fewPoints"). Too low on
+ * the data ladder means the largest runs read their text again and outgrow the model ("dataLimit"). Too low for a
+ * straight line on the size ladder is the bend toward a floor ("bend").
+ */
+export type Why = "close" | "fewPoints" | "dataLimit" | "bend";
+export function whyMissed(axis: Axis, kind: Fit["kind"], miss: number): Why {
+  if (Math.abs(miss) < CLOSE) return "close";
+  if (kind === "floor" && miss > 0) return "fewPoints";
+  if (axis === "data") return "dataLimit";
+  return kind === "line" ? "bend" : "fewPoints";
 }

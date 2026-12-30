@@ -14,6 +14,17 @@ export const configFor = (batch: BatchSize): Config => {
   return { ...BASE, batch, micro: Math.min(FITS, batch), steps, evalEvery: Math.round(steps / 12), schedule: { ...BASE.schedule, peak: 0.02, warmup: Math.round((30 * 32) / batch) } };
 };
 
+/**
+ * The batch sizes with the lowest final loss, at the three decimals the stage shows. More than one means a tie on
+ * screen, so the readout must not name a single winner.
+ */
+export function lowest(losses: Readonly<Partial<Record<BatchSize, number>>>): BatchSize[] {
+  const shown = (b: BatchSize) => Number(losses[b]!.toFixed(3));
+  const trained = BATCHES.filter((b) => losses[b] !== undefined);
+  const low = Math.min(...trained.map(shown));
+  return trained.filter((b) => shown(b) === low);
+}
+
 /** The largest difference between the gradient added up from micro-batches and the gradient of the whole batch at once. */
 export function accumulationGap(batch: BatchSize): number {
   const c = configFor(batch);

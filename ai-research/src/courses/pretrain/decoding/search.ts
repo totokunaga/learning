@@ -1,4 +1,4 @@
-import { chanceOf, END, logits, type WordModel } from "./lm";
+import { chanceOf, END, followed, logits, type WordModel } from "./lm";
 import { argmax, draw, penalize, shape, type Settings } from "./warp";
 
 /** How a text is written: at most `length` words, a repetition penalty (1 is none), and whether END stops it. */
@@ -115,4 +115,18 @@ export function repeated(words: readonly string[], n = 4): boolean[] {
     seen.add(run);
   }
   return marks;
+}
+
+/** Marks every word that never followed the two words before it in the counts, so that it came from the smoothed tail. */
+export const fromTail = (m: WordModel, start: readonly string[], words: readonly string[]) =>
+  words.map((w, i) => !followed(m, [...start, ...words.slice(0, i)], w));
+
+/**
+ * How a text's repeats end: "stuck" if its last word is still part of a repeated run of four, "escaped" if it repeated
+ * and then moved on, "none" if no run of four repeats.
+ */
+export function loopState(words: readonly string[]): "stuck" | "escaped" | "none" {
+  const marks = repeated(words);
+  if (!marks.some(Boolean)) return "none";
+  return marks[marks.length - 1] ? "stuck" : "escaped";
 }

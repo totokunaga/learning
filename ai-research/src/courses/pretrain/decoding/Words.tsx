@@ -1,6 +1,6 @@
 import { useT, type Lang } from "../../../i18n";
-import { END, followed, type WordModel } from "./lm";
-import { repeated } from "./search";
+import { END, type WordModel } from "./lm";
+import { fromTail, repeated } from "./search";
 
 const TIGHT = /^[.,!?;:)]$/;
 
@@ -10,7 +10,7 @@ const TIGHT = /^[.,!?;:)]$/;
  */
 export function Words({ lang, model, start, words, marks }: { lang: Lang; model: WordModel; start: readonly string[]; words: readonly string[]; marks: "tail" | "repeat" }) {
   const t = useT();
-  const flags = marks === "repeat" ? repeated(words) : words.map((w, i) => !followed(model, [...start, ...words.slice(0, i)], w));
+  const flags = marks === "repeat" ? repeated(words) : fromTail(model, start, words);
   const all = [...start, ...words];
   const gap = (i: number) => (lang === "ja" || i === 0 || TIGHT.test(all[i]!) || all[i - 1] === "(" ? "" : " ");
   return (

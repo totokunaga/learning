@@ -5,7 +5,7 @@ import { TrainingBar } from "../shared/TrainingBar";
 import { useLadder } from "../shared/useLadder";
 import "../shared/pretrain.css";
 import { fitFloor, fitLine, predict, type Fit } from "./fit";
-import { LADDERS, SMALL, type Axis } from "./ladder";
+import { CLOSE, LADDERS, SMALL, whyMissed, type Axis } from "./ladder";
 
 const AXES: Readonly<Record<Axis, Bi>> = {
   size: { en: "Model size N", ja: "モデルの大きさ N" },
@@ -142,8 +142,8 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
       />
     );
   const miss = guess - actual;
-  const off = Math.abs(miss) < 0.03;
-  const head = off ? (
+  const reason = whyMissed(axis, kind, miss);
+  const head = Math.abs(miss) < CLOSE ? (
     <T en={`Off by only ${Math.abs(miss).toFixed(3)}. `} ja={`ずれはわずか${Math.abs(miss).toFixed(3)}です。`} />
   ) : miss < 0 ? (
     <T en={`The law predicted ${(-miss).toFixed(3)} lower than the run reached. `} ja={`法則の予測は、実際の損失より${(-miss).toFixed(3)}低すぎました。`} />
@@ -151,17 +151,17 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
     <T en={`The law predicted ${miss.toFixed(3)} higher than the run reached. `} ja={`法則の予測は、実際の損失より${miss.toFixed(3)}高すぎました。`} />
   );
   const why =
-    axis === "data" ? (
+    reason === "dataLimit" ? (
       <T
         en="The last two runs draw 51,200 and 102,400 examples from only 62,000 letters of training text, so they read much of it again, and the fixed size of the model starts to hold them back. Small runs never meet these limits, so no fit to them can see the bend."
         ja="最後の2つの学習は、62,000文字しかない学習テキストから、51,200個と102,400個の例を取り出すので、同じ文章を何度も読みます。しかも、大きさが決まったモデルが足かせになり始めます。小さな学習はこうした限界にぶつからないので、それに当てはめた法則からは、この曲がりは見えません。"
       />
-    ) : kind === "line" ? (
+    ) : reason === "bend" ? (
       <T
         en="The measured points bend upward from the straight line, because the loss is heading toward a floor. Try the fit with a floor."
         ja="実測の点は、直線から上にそれていきます。損失が下限に近づいているのです。下限つきの当てはめを試しましょう。"
       />
-    ) : k < 5 ? (
+    ) : reason === "fewPoints" ? (
       <T en="With so few points, many floors fit about equally well, and this one is wrong. Add one more run to the fit." ja="点がこれだけ少ないと、いろいろな下限がほぼ同じくらいよく当てはまってしまいます。実際、この下限は外れています。当てはめに使う学習を1つ増やしましょう。" />
     ) : (
       <T

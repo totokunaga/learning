@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { BASE, train } from "../shared/run";
-import { accumulationGap, BATCHES, configFor, EXAMPLES } from "./batch";
+import { BASE, train, type Decay } from "../shared/run";
+import { accumulationGap, BATCHES, configFor, EXAMPLES, lowest } from "./batch";
 import { SAVE_COST, story } from "./crash";
+import { BOUNCE_PEAK, SLOW_PEAK, verdict } from "./schedule";
 
 describe("batch size and gradient accumulation", () => {
   it("reads the same number of examples with every batch size", () => {
@@ -13,6 +14,33 @@ describe("batch size and gradient accumulation", () => {
   it("does better with batch 32 than with 128 when both read the same number of examples", () => {
     const final = (b: 32 | 128) => train(configFor(b)).log.at(-1)!.val!;
     expect(final(32)).toBeLessThan(final(128) - 0.03);
+  });
+
+  it("calls batches 8 and 128 a tie, because their losses agree to the three decimals shown", () => {
+    const final = Object.fromEntries(BATCHES.map((b) => [b, train(configFor(b)).log.at(-1)!.val!]));
+    expect(lowest({ 8: final[8], 128: final[128] })).toEqual([8, 128]);
+    expect(lowest(final)).toEqual([32]);
+  });
+});
+
+describe("the learning-rate schedule", () => {
+  const logOf = (peak: number, decay: Decay) => train({ ...BASE, schedule: { ...BASE.schedule, peak, decay } }).log;
+  const end = (peak: number, decay: Decay) => logOf(peak, decay).at(-1)!.val!;
+
+  it("calls a peak slow where the loss still falls at the end and a constant rate beats a decay", () => {
+    for (const decay of ["constant", "cosine"] as const) {
+      const vals = logOf(SLOW_PEAK, decay).filter((p) => p.val !== null);
+      expect(vals.at(-2)!.val!).toBeGreaterThan(vals.at(-1)!.val!);
+    }
+    expect(end(SLOW_PEAK, "constant")).toBeLessThan(end(SLOW_PEAK, "cosine") - 0.03);
+    expect(verdict({ ...BASE.schedule, peak: SLOW_PEAK }, 2.1)).toBe("slow");
+  });
+
+  it("from the bounce peak up, a decay ends well below a constant rate", () => {
+    expect(end(BOUNCE_PEAK, "cosine")).toBeLessThan(end(BOUNCE_PEAK, "constant") - 0.05);
+    expect(verdict({ ...BASE.schedule, peak: BOUNCE_PEAK, decay: "constant" }, 2.1)).toBe("bouncing");
+    expect(verdict({ ...BASE.schedule, peak: 0.01, decay: "constant" }, 2.1)).toBe("flat");
+    expect(verdict({ ...BASE.schedule, peak: 0.1, decay: "constant" }, 2.6)).toBe("unsettled");
   });
 });
 

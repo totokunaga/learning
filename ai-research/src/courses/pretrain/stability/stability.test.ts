@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { attempts, GOOD, LETTER_LOSS } from "./breaking";
-import { byNorm, byValue, lengthOf, turn } from "./clip";
+import { byNorm, byValue, lengthOf, turn, valueEffect } from "./clip";
 import { FP16_MAX, KINDS, LOGS, logOf, STEPS } from "./logs";
 
 const broke = (peak: number, warmup: number) => attempts(peak, warmup).filter((a) => a.outcome === "broke").length;
@@ -58,6 +58,14 @@ describe("clipping a gradient", () => {
     expect(byValue([3, 0.5], 1)).toEqual([1, 0.5]);
     expect(turn([3, 0.5], byValue([3, 0.5], 1))).toBeGreaterThan(15);
     expect(turn([3, 3], byValue([3, 3], 1))).toBeCloseTo(0, 6);
+  });
+
+  it("names what clipping by value did at the whole degrees the stage shows", () => {
+    expect(valueEffect([3.5, 0.5], 1.5)).toBe("turned");
+    expect(valueEffect([2.25, 0.25], 2)).toBe("turned");
+    expect(turn([2.25, 0.25], byValue([2.25, 0.25], 2))).toBeLessThan(1);
+    expect(valueEffect([3.5, 3.5], 1.5)).toBe("kept");
+    expect(valueEffect([1.5, 1.5], 1.5)).toBe("none");
   });
 });
 
