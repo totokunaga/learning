@@ -34,6 +34,8 @@ export function PushStage() {
     const s = sampleAnswer(policy.current!, world, prompt, rng(500 + draws));
     setDraws(draws + 1);
     setAnswer(s.ids);
+    // No update has been pushed on the new answer yet.
+    setLast(null);
   };
   const r = reward === "good" ? 1 : -1;
   const b = Number(beta) as Beta;
@@ -128,8 +130,8 @@ export function PushStage() {
           />
         ) : last > 0 ? (
           <T
-            en={`Each update raised the log-probability of every word in the answer, so "${joinWords(lang, view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}. The other colors lost what it gained, and at the first word the policy is now ${view.drift.toFixed(2)} nats of KL away from the reference.`}
-            ja={`更新のたびに、答えのすべての単語の対数確率が上がり、「${joinWords(lang, view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になりました。ほかの色は、その分だけ確率を失っています。最初の単語で見ると、方策は今、参照モデルからKLで${view.drift.toFixed(2)}ナット離れています。`}
+            en={`A positive multiplier raises the log-probability of the whole answer, the sum over its words, so "${joinWords(lang, view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}. The step follows the sum, so a single word can still lose a little. At the first word, the policy is now ${view.drift.toFixed(2)} nats of KL away from the reference.`}
+            ja={`掛ける数がプラスだと、答え全体の対数確率、つまり各単語の対数確率の和が上がります。そのため、「${joinWords(lang, view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になりました。ただし、更新は和を上げる向きに進むので、1つ1つの単語の確率は少し下がることもあります。最初の単語で見ると、方策は今、参照モデルからKLで${view.drift.toFixed(2)}ナット離れています。`}
           />
         ) : (
           <T

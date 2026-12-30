@@ -134,8 +134,8 @@ export default function PreferenceLesson() {
       />
       <p>
         <T
-          en="Below, the tiny chat model is the policy and its frozen copy is the reference. The pair is one answer with the right color, chosen, and one with the wrong color the model likes most, rejected. Each button press takes one real DPO step on the model's weights."
-          ja="下では、小さなチャットモデルが方策で、それを凍結したコピーが参照モデルです。組は、正しい色の答え（選ばれた答え）と、モデルがいちばん好む間違った色の答え（選ばれなかった答え）です。ボタンを押すたびに、モデルの重みに本物のDPOの1ステップを行います。"
+          en="Below, the tiny chat model is the policy and its frozen copy is the reference. The pair is one answer with the right color, chosen, and one with the wrong color the model likes most, rejected. Each button press takes one DPO step on the model's weights. As on the page about reinforcement learning, the step has a fixed length, here scaled by how hard the pair still pushes."
+          ja="下では、小さなチャットモデルが方策で、それを凍結したコピーが参照モデルです。組は、正しい色の答え（選ばれた答え）と、モデルがいちばん好む間違った色の答え（選ばれなかった答え）です。ボタンを押すたびに、モデルの重みにDPOの1ステップを行います。強化学習のページと同じく、1ステップで動く距離は決まっていて、ここではその組が押す強さに応じて縮みます。"
         />
       </p>
       <Stage

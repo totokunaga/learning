@@ -184,7 +184,7 @@ export const terms = {
   ppo: {
     home: "align/preference",
     term: { en: "PPO (proximal policy optimization)", ja: "PPO（近接方策最適化）" },
-    def: { en: "A policy gradient method that reuses each batch of samples for several steps, clipping the probability ratio so the policy never moves far in one update.", ja: "サンプルの1つのバッチを何ステップか使い回す方策勾配法です。確率比をクリップして、1回の更新で方策が大きく動かないようにします。" },
+    def: { en: "A policy gradient method that reuses each batch of samples for several steps, clipping the probability ratio so that moving a token's probability far in one update earns nothing more.", ja: "サンプルの1つのバッチを何ステップか使い回す方策勾配法です。確率比をクリップして、1回の更新でトークンの確率を大きく動かしても、それ以上は得にならないようにします。" },
   },
   probabilityRatio: {
     home: "align/preference",

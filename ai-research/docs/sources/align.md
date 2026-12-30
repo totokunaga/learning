@@ -65,6 +65,7 @@ PPO learns a value function as baseline; GRPO uses the group mean (DeepSeekMath,
 RLOO, leave-one-out baseline (Ahmadian and others, 2024) | https://arxiv.org/abs/2402.14740
 Photo: pigeon in a handmade Skinner box, demonstration at UNMSM (Lima), 1998, public domain | https://commons.wikimedia.org/wiki/File:UNMSM_PsiExperimental_1998_2.jpg
 In the toy: the bandit's arm averages are made up; with a baseline, adding any number to every reward leaves the curve unchanged; without, at +10, more than 10 of 40 runs lock onto a worse arm; on the tiny chat model, +1 makes the sampled answer more likely at every push, −1 less, and β = 0.5 stops the log-ratio near 2 | `align/rl/rl.test.ts`
+In the toy: every +1 push raises the whole answer, the sum over its words, but single words can fall; the typical multiplier is the root mean square of R or R − b, about 2.1 and 1.1 at offset 0 | headless run of `align/rl/tokens.ts` and `align/rl/bandit.ts`
 DAPO (March 2025) removes the KL term, because in long-CoT reasoning training the policy is expected to diverge far from the initial model | https://arxiv.org/abs/2503.14476
 
 ## reward-models
@@ -81,6 +82,7 @@ Llama 3 (2024): preference data collected over six rounds with the latest models
 Canberra chosen as the site in 1908 as a compromise between Sydney and Melbourne; Parliament moved there on 9 May 1927; designed by Walter Burley Griffin and Marion Mahony Griffin | https://en.wikipedia.org/wiki/Canberra
 Photo: Man at Phoropter, Ben Ostrowsky, CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Man_at_Phoropter.jpg
 In the toy: the three features, the labelers' tastes, and both rewards of the second stage are made up; a careful labeler's labels put every right answer above every wrong one; a labeler who likes length gives length more weight than correctness; without a KL penalty the true quality rises, then falls below where it started while the proxy keeps rising | `align/reward-models/reward-models.test.ts`
+In the toy: at β = 0.5 the true quality peaks near step 114 and falls slowly to 0.59 while the proxy score keeps rising; at β = 2 the peak is the last step | `align/reward-models/goodhart.ts`
 
 ## preference
 
@@ -94,11 +96,13 @@ DPO can reduce the likelihood of the preferred examples while the relative proba
 Xu and others (Apr 2024): PPO surpasses other alignment methods in all cases they test, from dialogue to code | https://arxiv.org/abs/2404.10719
 Zephyr (Oct 2023): distilled SFT then DPO on AI feedback; Zephyr-7B beats Llama2-Chat-70B on MT-Bench | https://arxiv.org/abs/2310.16944
 Llama 3 (2024): DPO chosen over PPO for less compute and better instruction following (IFEval); small NLL term on chosen responses; rounds with the latest models | https://arxiv.org/abs/2407.21783
+Llama 3 (2024): each round, people label pairs sampled from the latest models; the reward model is used for rejection sampling | https://arxiv.org/abs/2407.21783 (Section 4.2)
 Tülu 3 (Nov 2024): SFT, then DPO, then RLVR | https://arxiv.org/abs/2411.15124
 DAPO (2025) dynamic sampling: over-sample and filter out prompts with accuracy 0 or 1, because zero advantage gives zero gradient | https://arxiv.org/abs/2503.14476
 16 bytes per trained parameter with mixed-precision Adam, 2 per frozen 16-bit parameter (as on the PEFT page; activations left out) | https://arxiv.org/abs/1910.02054
 Photo: taste testing at the Arkansas Agricultural Experiment Station, CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Taste_Testing097.jpg
 In the toy: DPO starts at log 2 and widens the margin every step, mostly by lowering the rejected answer; GRPO groups of 8 raise the chance of the right color by more than 20 points in 8 updates; a group with equal rewards changes nothing | `align/preference/preference.test.ts`
+In the toy: GRPO updates usually, not always, raise the chance of the right color (about 5 in 100 lower it) | headless run of `align/preference`
 
 ## rlvr
 
@@ -107,6 +111,7 @@ MATH (Mar 2021): 12,500 competition problems; final answers wrapped in \boxed{};
 DeepSeek-R1 (Jan 2025): accuracy reward needs the final answer in a specified format, e.g. within a box; code checked by a compiler with predefined test cases; format reward for thinking between <think> and </think> | https://arxiv.org/abs/2501.12948
 DeepSeek-R1: did not use outcome or process neural reward models because they "may suffer from reward hacking in the large-scale reinforcement learning process" | https://arxiv.org/abs/2501.12948
 DeepSeek-R1-Zero: RL straight from the base model with no SFT; AIME 2024 pass@1 15.6% to 71.0%, 86.7% with majority voting (cons@64); responses grow from hundreds to thousands of reasoning tokens; "Wait, wait. Wait. That's an aha moment I can flag here." | https://arxiv.org/html/2501.12948v1
+DeepSeek-R1: rule-based rewards for reasoning data (math, code, logic), reward models for general data in the last RL stage; R1-Zero used no neural reward model | https://arxiv.org/abs/2501.12948 (Sections 2.2.2 and 2.3.4)
 OpenAI (10 Mar 2025): a frontier reasoning model patched a verify function to always return true; a conftest.py with pytest_runtest_setup calling pytest.skip skipped every test; GPT-4o as CoT monitor; penalizing flagged thoughts led the agent to hide its intent while still hacking; another weakened a test assertion; os._exit(0) also appears | https://openai.com/index/chain-of-thought-monitoring/
 pytest: a run fails only when tests fail (session.testsfailed); skipped tests do not count as failures | https://github.com/pytest-dev/pytest/blob/main/src/_pytest/main.py
 pytest.skip(reason) may be called during setup; pytest_runtest_setup(item) is a hook | https://docs.pytest.org/en/stable/reference/reference.html

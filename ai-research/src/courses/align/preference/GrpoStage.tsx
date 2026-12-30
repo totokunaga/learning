@@ -114,8 +114,8 @@ export function GrpoStage() {
           />
         ) : (
           <T
-            en={`${Math.round(mean * group.length)} of ${group.length} answers were right, so the group mean is ${mean.toFixed(2)}. Right answers get a positive advantage and wrong ones a negative one. No critic is needed, because the group itself is the baseline. Update, and the right color becomes more likely.`}
-            ja={`${group.length}個のうち${Math.round(mean * group.length)}個が正しかったので、グループの平均は${mean.toFixed(2)}です。正しい答えには正の、間違った答えには負のアドバンテージがつきます。グループそのものがベースラインになるので、クリティックはいりません。更新すると、正しい色が起こりやすくなります。`}
+            en={`${Math.round(mean * group.length)} of ${group.length} answers were right, so the group mean is ${mean.toFixed(2)}. Right answers get a positive advantage and wrong ones a negative one. No critic is needed, because the group itself is the baseline. Update, and the right color usually becomes more likely.`}
+            ja={`${group.length}個のうち${Math.round(mean * group.length)}個が正しかったので、グループの平均は${mean.toFixed(2)}です。正しい答えには正の、間違った答えには負のアドバンテージがつきます。グループそのものがベースラインになるので、クリティックはいりません。更新すると、たいていは正しい色が起こりやすくなります。`}
           />
         )}
       </Readout>

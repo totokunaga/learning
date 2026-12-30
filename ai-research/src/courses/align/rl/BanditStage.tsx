@@ -44,8 +44,8 @@ export function BanditStage() {
       <Readout>
         {offset === 0 ? (
           <T
-            en={`Both learn. Without a baseline, every update is multiplied by the reward itself, about ${plain.spread.toFixed(1)} on average, so even a bad pull is pushed up a little. Subtracting the running average b keeps the multiplier near ${base.spread.toFixed(1)}, and arm 2 reaches ${percent(endBase)} against ${percent(endPlain)}.`}
-            ja={`どちらも学習します。ベースラインがないと、更新には報酬そのもの（平均で約${plain.spread.toFixed(1)}）が掛かるので、悪いアームを引いたときでも、そのアームを少し押し上げてしまいます。移動平均bを引けば、掛ける数は${base.spread.toFixed(1)}くらいにとどまります。アーム2の確率は、ベースラインなしの${percent(endPlain)}に対して、${percent(endBase)}まで上がります。`}
+            en={`Both learn. Without a baseline, every update is multiplied by the reward itself, typically about ${plain.spread.toFixed(1)} in size, so even a bad pull is pushed up a little. Subtracting the running average b makes the multiplier positive for a pull that did better than usual and negative for one that did worse, typically only about ${base.spread.toFixed(1)} in size, and arm 2 reaches ${percent(endBase)} against ${percent(endPlain)}.`}
+            ja={`どちらも学習します。ベースラインがないと、更新には報酬そのもの（典型的な大きさは約${plain.spread.toFixed(1)}）が掛かるので、悪いアームを引いたときでも、そのアームを少し押し上げてしまいます。移動平均bを引けば、掛ける数は、いつもよりよい結果なら正、悪い結果なら負になり、その典型的な大きさも約${base.spread.toFixed(1)}にとどまります。アーム2の確率は、ベースラインなしの${percent(endPlain)}に対して、${percent(endBase)}まで上がります。`}
           />
         ) : (
           <T

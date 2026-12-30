@@ -99,8 +99,8 @@ export function TuneStage() {
           />
         ) : !learned ? (
           <T
-            en={`After ${f.step} steps the loss on the chats is ${f.train.toFixed(2)}. The model is still learning the format. Keep going.`}
-            ja={`${f.step}ステップのあと、会話での損失は${f.train.toFixed(2)}です。まだ形式を学んでいる途中なので、さらに進めてみましょう。`}
+            en={`After ${f.step} steps the loss on the chats is ${f.train.toFixed(2)}, so the model is still learning them. Keep going.`}
+            ja={`${f.step}ステップのあと、会話での損失は${f.train.toFixed(2)}です。まだ会話を学んでいる途中なので、さらに進めてみましょう。`}
           />
         ) : data === "sloppy" ? (
           <T

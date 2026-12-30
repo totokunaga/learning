@@ -59,8 +59,8 @@ export function OveroptimizeStage() {
           />
         ) : step <= best.step ? (
           <T
-            en={`So far both rise. The policy writes more helpful answers, and somewhat longer ones. The true quality is ${now.gold.toFixed(2)}, and its best point, the dot, comes at step ${best.step}.`}
-            ja={`ここまでは、どちらも上がっています。方策はより役に立つ答えを、少し長めに書くようになりました。本当の質は${now.gold.toFixed(2)}です。その最高点はステップ${best.step}にあり、グラフでは丸印で示しています。`}
+            en={`So far neither line has turned down. The policy writes more helpful answers, and somewhat longer ones. The true quality is ${now.gold.toFixed(2)}, and its best point, the dot, comes at step ${best.step}.`}
+            ja={`ここまでは、どちらの線も下がり始めていません。方策はより役に立つ答えを、少し長めに書くようになりました。本当の質は${now.gold.toFixed(2)}です。その最高点はステップ${best.step}にあり、グラフでは丸印で示しています。`}
           />
         ) : beta === 0 ? (
           <T
@@ -69,8 +69,8 @@ export function OveroptimizeStage() {
           />
         ) : (
           <T
-            en={`With β = ${beta}, the penalty holds the policy within ${now.kl.toFixed(2)} nats of where it started. The score stops at ${now.proxy.toFixed(2)}, and the true quality stays at ${now.gold.toFixed(2)}, against a best of ${best.gold.toFixed(2)}. Too small a β lets it run away, and too large a β stops it early.`}
-            ja={`β = ${beta}では、ペナルティが方策を出発点からKLで${now.kl.toFixed(2)}ナット以内にとどめます。点数は${now.proxy.toFixed(2)}で止まり、本当の質は${now.gold.toFixed(2)}を保っています。最高点は${best.gold.toFixed(2)}です。βが小さすぎると暴走し、大きすぎると早く止まりすぎます。`}
+            en={`With β = ${beta}, the penalty slows the policy down. It is ${now.kl.toFixed(2)} nats of KL from where it started, and the score rises only slowly, to ${now.proxy.toFixed(2)}. The true quality is ${now.gold.toFixed(2)}, still close to its best of ${best.gold.toFixed(2)}. Too small a β lets it run away, and too large a β stops it early.`}
+            ja={`β = ${beta}では、ペナルティが方策の動きを遅くします。方策は出発点からKLで${now.kl.toFixed(2)}ナット離れ、点数はゆっくりとしか上がらず、${now.proxy.toFixed(2)}です。本当の質は${now.gold.toFixed(2)}で、最高点の${best.gold.toFixed(2)}にまだ近いままです。βが小さすぎると暴走し、大きすぎると早く止まりすぎます。`}
           />
         )}
       </Readout>

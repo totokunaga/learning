@@ -193,8 +193,8 @@ export default function DistillationLesson() {
           en={
             <>
               A language model's teacher gives a soft target at every position, which is a probability for each possible next token. When the teacher's probabilities are at
-              hand, the student can match them directly. Google's Gemma 2 models of 2B and 9B parameters (2024) were trained this way, from a larger model,
-              instead of on the next token of the text alone. Often only the teacher's text is available, for example through an API. Then the teacher writes
+              hand, the student can match them directly. Google's Gemma 2 models of 2B and 9B parameters (2024) were trained this way, matching a larger
+              model's probabilities instead of predicting the next token of the text. Often only the teacher's text is available, for example through an API. Then the teacher writes
               answers, and the student gets <Term id="supervisedFineTuning">supervised fine-tuning (SFT)</Term> on them. This is{" "}
               <Term id="sequenceDistillation">sequence-level distillation</Term>, which Yoon Kim and Alexander Rush introduced for translation in 2016.
             </>

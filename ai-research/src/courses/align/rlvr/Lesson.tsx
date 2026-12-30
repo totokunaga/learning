@@ -98,14 +98,14 @@ export default function RlvrLesson() {
           en={
             <>
               A reward model is a large network, and RL searches it for mistakes. A verifier has no weights to search. That is why DeepSeek-R1's
-              authors used only rule-based rewards. They wrote that a neural reward model may suffer from <Term id="rewardHacking">reward hacking</Term> in
+              authors used only rule-based rewards for math, code, and logic problems. They wrote that a neural reward model may suffer from <Term id="rewardHacking">reward hacking</Term> in
               large-scale RL. But a program checks only what it was written to check. If the tests try only a few inputs, a policy can fit those inputs. If
               the tests run where the policy can write files, the policy can change them.
             </>
           }
           ja={
             <>
-              報酬モデルは大きなネットワークで、強化学習はその中から間違いを探します。一方、検証器には、探されるような重みがありません。DeepSeek-R1の著者たちが規則による報酬だけを使ったのは、このためです。著者たちは、大規模な強化学習では、ニューラルネットワークの報酬モデルが
+              報酬モデルは大きなネットワークで、強化学習はその中から間違いを探します。一方、検証器には、探されるような重みがありません。DeepSeek-R1の著者たちが、数学やコード、論理の問題に規則による報酬だけを使ったのは、このためです。著者たちは、大規模な強化学習では、ニューラルネットワークの報酬モデルが
               <Term id="rewardHacking">報酬ハッキング</Term>
               に陥るおそれがある、と書いています。ただし、プログラムが確かめるのは、確かめるように書かれたことだけです。テストが少しの入力しか試さないなら、方策はその入力に合わせられます。方策がファイルを書ける場所でテストを実行するなら、方策はテストを変えられます。
             </>
@@ -270,8 +270,8 @@ export default function RlvrLesson() {
       <Stage
         title={{ en: "pass@k from real samples", ja: "本物のサンプルから求めるpass@k" }}
         hint={{
-          en: "Compare the two lines at k = 1 and at k = 32. Where is RL far ahead, and where do the lines meet? Draw new samples a few times. Does RL ever answer a question that the start model never did?",
-          ja: "k = 1とk = 32で、2本の線を比べましょう。強化学習が大きく上回るのはどこで、線が重なるのはどこでしょうか？何回かサンプリングし直してみます。出発点のモデルが一度も答えられなかった質問に、強化学習のあとのモデルが答えることはあるでしょうか？",
+          en: "Compare the two lines at k = 1 and at k = 32. Where is RL far ahead, and how much of the gap is left at large k? Draw new samples a few times. Does RL ever answer a question that the start model never did?",
+          ja: "k = 1とk = 32で、2本の線を比べましょう。強化学習が大きく上回るのはどこで、kが大きいところでは差がどれだけ残っているでしょうか？何回かサンプリングし直してみます。出発点のモデルが一度も答えられなかった質問に、強化学習のあとのモデルが答えることはあるでしょうか？",
         }}
       >
         <PassKStage />

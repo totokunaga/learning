@@ -129,7 +129,7 @@ export function PairStage() {
           />
         ) : (
           <T
-            en={`After ${labels.length} labels, the scorer likes ${LETTERS[top.i]} best, and it puts ${backwards} of ${RIGHT_WRONG_PAIRS} wrong answers above a right one. It learned weights for features, so it could also score a new answer it never saw. Keep labeling and watch the weights settle.`}
+            en={`After ${labels.length} labels, the scorer likes ${LETTERS[top.i]} best, and in ${backwards} of the ${RIGHT_WRONG_PAIRS} pairs of a right and a wrong answer, it puts the wrong one higher. It learned weights for features, so it could also score a new answer it never saw. Keep labeling and watch the weights settle.`}
             ja={`${labels.length}個のラベルのあと、スコアラーがいちばん好むのは${LETTERS[top.i]}です。間違った答えを正しい答えより上に置いた組は、${RIGHT_WRONG_PAIRS}組中${backwards}組です。特徴の重みを学んだので、見たことのない新しい答えにも点数をつけられます。ラベルをつけ続けて、重みが落ち着いていく様子を見てみましょう。`}
           />
         )}

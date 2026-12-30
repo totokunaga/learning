@@ -109,8 +109,8 @@ export default function RlLesson() {
       />
       <p>
         <T
-          en="Below is the four-armed bandit again, with made-up average rewards. This time the agent keeps no table of values. It keeps four preferences, turns them into a policy with a softmax, and learns them with REINFORCE. Each line averages 40 runs."
-          ja="下にあるのは、前にも出てきた4本のアームの多腕バンディットです。平均の報酬は架空の値です。今回のエージェントは値の表を保持しません。代わりに4つの「好みの度合い」を保持し、それをソフトマックスで方策に変えて、REINFORCEで学習します。それぞれの線は、40回の試行の平均です。"
+          en="Below is a four-armed bandit like the one on the Reinforcement learning fundamentals page, with new made-up average rewards. This time the agent keeps no table of values. It keeps four preferences, turns them into a policy with a softmax, and learns them with REINFORCE. Each line averages 40 runs."
+          ja="下にあるのは、強化学習の基礎のページと同じような、4本のアームの多腕バンディットです。平均の報酬は、新しく決めた架空の値です。今回のエージェントは値の表を保持しません。代わりに4つの「好みの度合い」を保持し、それをソフトマックスで方策に変えて、REINFORCEで学習します。それぞれの線は、40回の試行の平均です。"
         />
       </p>
       <Stage
@@ -227,8 +227,8 @@ export default function RlLesson() {
       />
       <p>
         <T
-          en="Below, the tiny chat model after only a little SFT is both the reference and the starting policy. It is still unsure of some colors, so its samples vary. You give the reward. To keep the toy steady, each update moves the weights by the same small distance, and it uses one sample, where real training averages many."
-          ja="下では、少しだけSFTをした小さなチャットモデルが、参照モデルであり、方策の出発点でもあります。まだいくつかの色に自信がないので、サンプルは毎回変わります。報酬をつけるのはあなたです。この例では、動きを安定させるために、更新のたびに重みを同じ小さな距離だけ動かし、1つのサンプルだけを使います。本物の学習では、多くのサンプルを平均します。"
+          en="Below, the tiny chat model after only a little SFT is both the reference and the starting policy. It is still unsure of some colors, so its samples vary. You give the reward. To keep the toy steady, each update moves the weights a fixed small distance times the size of R(x, y) above, and it uses one sample, where real training averages many."
+          ja="下では、少しだけSFTをした小さなチャットモデルが、参照モデルであり、方策の出発点でもあります。まだいくつかの色に自信がないので、サンプルは毎回変わります。報酬をつけるのはあなたです。この例では、動きを安定させるために、更新のたびに、決まった小さな距離に上のR(x, y)の大きさを掛けた分だけ重みを動かし、1つのサンプルだけを使います。本物の学習では、多くのサンプルを平均します。"
         />
       </p>
       <Stage
