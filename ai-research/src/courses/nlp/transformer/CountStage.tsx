@@ -73,7 +73,7 @@ export function CountStage() {
           <T en="The total did not move. More heads only cut the same matrices into thinner slices." ja="合計は変わりません。ヘッドを増やしても、同じ行列をもっと細く切り分けるだけだからです。" />
         ) : (
           <T
-            en={`The total is now ${ratio >= 1 ? `${ratio.toFixed(2)} times as large` : `${percent(ratio)} of what it was`}. Every matrix in a block has d rows and a multiple of d columns, so doubling d makes the blocks four times as large. Doubling the blocks only doubles them.`}
+            en={`The total is now ${ratio >= 1 ? `${ratio.toFixed(2)} times as large` : `${percent(ratio)} of what it was`}. Both sides of every matrix in a block grow with d, so doubling d makes the blocks four times as large. Doubling the blocks only doubles them.`}
             ja={`合計は、直前の${ratio >= 1 ? `${ratio.toFixed(2)}倍` : percent(ratio)}になりました。ブロックの中の行列は、縦も横もdに比例するので、dを2倍にするとブロックは4倍の大きさになります。ブロックの数を2倍にしても、2倍にしかなりません。`}
           />
         )}

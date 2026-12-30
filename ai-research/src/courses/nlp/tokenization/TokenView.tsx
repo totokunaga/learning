@@ -97,7 +97,7 @@ export function TokenView() {
         ) : special ? (
           <T en="The marked token is not text that somebody wrote. It is one entry in the vocabulary that tells the model where a document ends." ja="枠で囲まれたトークンは、書き手が書いた文字ではありません。文書の終わりをモデルに伝えるための、語彙の中の1項目です。" />
         ) : split ? (
-          <T en="A chip with codes such as E7 is a single byte, only a part of a character. This tokenizer has no merge for that character, so one character can cost up to four tokens." ja="「E7」のような符号が書かれたかけらは1バイト分で、文字の一部でしかありません。このトークナイザーはその文字の結合を学んでいないので、1文字に最大で4トークンもかかることがあります。" />
+          <T en="A chip with codes such as E7 holds bytes that do not add up to whole characters. This tokenizer has not learned to join all the bytes of those characters, so one character can cost up to four tokens." ja="「E7」のような符号が書かれたかけらはバイトの並びで、文字の切れ目とそろっていません。このトークナイザーは、その文字のバイトをすべてくっつける結合を学んでいないので、1文字に最大で4トークンもかかることがあります。" />
         ) : (
           <T en={`${chars} characters became ${tokens.length} tokens. ␣ marks a space, which belongs to the word after it.`} ja={`${chars}文字が、${tokens.length}トークンになりました。「␣」は空白で、後ろの単語にくっついています。`} />
         )}

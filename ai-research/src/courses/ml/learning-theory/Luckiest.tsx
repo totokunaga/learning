@@ -83,12 +83,16 @@ export function Luckiest() {
           en={
             guessers === 1
               ? `One guesser tosses a coin ${big(examples)} times. Its error on the sample is ${percent(best)}, and its true error is 50%. `
-              : `The luckiest of ${big(guessers)} coin tossers is wrong on only ${percent(best)} of the ${big(examples)} examples. It looks like skill, but its true error is 50%, like everyone else's. `
+              : best < 0.44
+                ? `The luckiest of ${big(guessers)} coin tossers is wrong on only ${percent(best)} of the ${big(examples)} examples. It looks like skill, but its true error is 50%, like everyone else's. `
+                : `The luckiest of ${big(guessers)} coin tossers is wrong on ${percent(best)} of the ${big(examples)} examples, close to its true error of 50%. `
           }
           ja={
             guessers === 1
               ? `1人がコインを${big(examples)}回投げて答えます。サンプルでの誤り率は${percent(best)}で、真の誤り率は50%です。`
-              : `コインを投げて答える${big(guessers)}人のうち、いちばん運のよい人は、${big(examples)}問のうち${percent(best)}しか間違えていません。実力のように見えますが、真の誤り率は、ほかの人と同じ50%です。`
+              : best < 0.44
+                ? `コインを投げて答える${big(guessers)}人のうち、いちばん運のよい人は、${big(examples)}問のうち${percent(best)}しか間違えていません。実力のように見えますが、真の誤り率は、ほかの人と同じ50%です。`
+                : `コインを投げて答える${big(guessers)}人のうち、いちばん運のよい人でも、${big(examples)}問での誤り率は${percent(best)}です。真の誤り率の50%に近い値です。`
           }
         />
         <T

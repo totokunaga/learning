@@ -146,8 +146,8 @@ export function Scatter() {
           />
         ) : p <= 16 ? (
           <T
-            en="The worst place. There are about as many parameters as examples, so almost only one curve hits every point, and it has to swing wildly to do it. The training error is 0."
-            ja="ここが最悪の場所です。パラメータの数が例の数とほぼ同じなので、すべての点を通る曲線はほとんど1本に決まり、その曲線は大きく振れざるを得ません。学習データでの誤差は0です。"
+            en="The hump between the two valleys. There are about as many parameters as examples, so almost only one curve hits every point, and it has to swing wildly to do it. The training error is 0."
+            ja="2つの谷の間にある山です。パラメータの数が例の数とほぼ同じなので、すべての点を通る曲線はほとんど1本に決まり、その曲線は大きく振れざるを得ません。学習データでの誤差は0です。"
           />
         ) : (
           <T

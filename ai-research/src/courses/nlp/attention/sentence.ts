@@ -36,6 +36,9 @@ export function runHead(head: HeadName, mood: Mood, lang: "en" | "ja", causal: b
   return attend(matmul(x, w.q), matmul(x, w.k), matmul(x, w.v), { causal });
 }
 
+/** Whether a word asks anything in this head, that is, whether its query is not all zeros. */
+export const asks = (head: HeadName, lang: "en" | "ja", row: number) => matmul([VECTOR[KINDS[lang][row]!]], HEADS[head].q)[0]!.some((x) => x !== 0);
+
 /** Which rows of the output change when only the last word changes. */
 export function rowsThatChange(head: HeadName, lang: "en" | "ja", causal: boolean): boolean[] {
   const [a, b] = [runHead(head, "hungry", lang, causal).out, runHead(head, "happy", lang, causal).out];

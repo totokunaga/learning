@@ -58,12 +58,19 @@ export function evaluate(degree: number, lambda: number, held: Held): Result {
 /** Trains on all twenty points with the chosen settings, then scores on the test set. */
 export const testError = (degree: number, lambda: number) => typicalMiss(fit(EXAMPLES.map((e) => e.at), degree, lambda), UNSEEN);
 
-type Verdict = "simple" | "good" | "lucky" | "wild";
-/** `lucky` is a low error on one held-out fifth that the other fifths do not confirm. */
+type Verdict = "simple" | "good" | "lucky" | "unlucky" | "wild";
+/**
+ * The lowest validation error of any degree when all five fifths take their turn. One fifth alone is not the yardstick,
+ * because a lucky degree on it would make every honest fit there look wild.
+ */
+const LOWEST = Math.min(...range(TOP_DEGREE + 1).map((d) => evaluate(d, 0, "all").validation));
+/**
+ * `wild` is a validation error well above that lowest one. `lucky` is a low error on one held-out fifth that the other
+ * fifths do not confirm, and `unlucky` is a high one that they do not confirm.
+ */
 export function verdict(degree: number, lambda: number, held: Held): Verdict {
   const r = evaluate(degree, lambda, held);
   if (r.train > 0.3) return "simple";
-  const lowest = Math.min(...range(TOP_DEGREE + 1).map((d) => evaluate(d, 0, held).validation));
-  if (r.validation > 1.25 * lowest) return "wild";
+  if (r.validation > 1.25 * LOWEST) return held !== "all" && evaluate(degree, lambda, "all").validation <= 1.25 * LOWEST ? "unlucky" : "wild";
   return held !== "all" && evaluate(degree, lambda, "all").validation > 1.7 * r.validation ? "lucky" : "good";
 }

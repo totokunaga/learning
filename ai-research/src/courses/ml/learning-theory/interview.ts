@@ -12,8 +12,8 @@ export const interview: Interview = [
       ja: "新しいデータでの誤差は、単純すぎるモデルから生じるバイアスと、サンプルのノイズを追いかけるモデルから生じるバリアンスに分けられます。大きなネットワークでは、パラメータが例よりずっと多くなるとバリアンスがふたたび下がることがあり、単純なU字形の曲線にはなりません。",
     },
     answer: {
-      en: "For squared error the split is exact: bias squared, plus variance, plus noise that no model can remove. That identity always holds. What fails is the rule of thumb that more parameters always mean more variance.\n\nThe worst point is where the model can only just fit the training data. Beyond it, many settings fit, and gradient descent tends to find smooth ones. The same thing can happen with training time or, more surprisingly, when you add data. Good regularization can remove the peak entirely.",
-      ja: "2乗誤差の場合、この分け方は厳密で、バイアスの2乗、バリアンス、どんなモデルでも消せないノイズの3つの和になります。この等式はいつでも成り立ちます。成り立たなくなるのは、「パラメータが増えれば必ずバリアンスも増える」という経験則のほうです。\n\nもっとも悪いのは、モデルが学習データにぎりぎり合わせられる大きさのときです。それを超えると、学習データに合う設定がたくさんあり、勾配降下法はその中からなめらかなものを見つける傾向があります。同じことは、学習時間を延ばしたときや、意外なことに、データを増やしたときにも起こりえます。適切な正則化を使えば、この山を完全になくせることもあります。",
+      en: "For squared error the split is exact: bias squared, plus variance, plus noise that no model can remove. That identity always holds. What fails is the rule of thumb that more parameters always mean more variance.\n\nThe peak comes where the model can only just fit the training data. Beyond it, many settings fit, and gradient descent tends to find smooth ones. The same thing can happen with training time or, more surprisingly, when you add data. Good regularization can remove the peak entirely.",
+      ja: "2乗誤差の場合、この分け方は厳密で、バイアスの2乗、バリアンス、どんなモデルでも消せないノイズの3つの和になります。この等式はいつでも成り立ちます。成り立たなくなるのは、「パラメータが増えれば必ずバリアンスも増える」という経験則のほうです。\n\n誤差の山が来るのは、モデルが学習データにぎりぎり合わせられる大きさのときです。それを超えると、学習データに合う設定がたくさんあり、勾配降下法はその中からなめらかなものを見つける傾向があります。同じことは、学習時間を延ばしたときや、意外なことに、データを増やしたときにも起こりえます。適切な正則化を使えば、この山を完全になくせることもあります。",
     },
   },
   {

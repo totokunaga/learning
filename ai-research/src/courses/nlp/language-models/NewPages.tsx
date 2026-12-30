@@ -132,7 +132,7 @@ export function NewPages() {
       <Readout>
         {!smooth ? (
           <T
-            en={`${zeros} of these ${page.length} words got a probability of 0, because the book never had them after this context. One 0 makes the whole text impossible, so the perplexity is infinite. Turn on smoothing.`}
+            en={`${zeros} of these ${page.length} words got a probability of 0, because the part of the book it read never had them after this context. One 0 makes the whole text impossible, so the perplexity is infinite. Turn on smoothing.`}
             ja={`この${page.length}語のうち${zeros}語の確率が0になりました。これまでに読んだ部分に、この並びがなかったからです。0が1つでもあると、文章全体の確率も0になり、パープレキシティは無限大になります。平滑化を使ってみましょう。`}
           />
         ) : all ? (

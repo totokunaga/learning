@@ -32,7 +32,25 @@ describe("raising the degree", () => {
     expect(verdict(4, 0, "all")).toBe("good");
     expect(verdict(TOP_DEGREE, 0, 0)).toBe("wild");
     expect(verdict(TOP_DEGREE, 0, 2)).toBe("lucky");
+    expect(verdict(3, 0, 3)).toBe("unlucky");
     expect(verdict(TOP_DEGREE, 30, 0)).toBe("simple");
+  });
+  it("never calls a curve overfitted when its held-out points fit about as well as its training points", () => {
+    for (const held of [...range(FOLDS), "all" as const])
+      for (const lambda of [0, 0.01, 0.3, 1, 3])
+        for (let d = 0; d <= TOP_DEGREE; d++) {
+          const r = evaluate(d, lambda, held);
+          if (r.validation < 1.2 * r.train) expect(verdict(d, lambda, held)).not.toBe("wild");
+        }
+  });
+  it("calls one fifth unlucky only when all five fifths in turn call the setting good", () => {
+    for (const held of range(FOLDS))
+      for (const lambda of [0, 0.001, 0.01, 0.1, 0.3, 1, 3, 10, 30])
+        for (let d = 0; d <= TOP_DEGREE; d++) {
+          const all = verdict(d, lambda, "all");
+          if (verdict(d, lambda, held) === "unlucky") expect(all).toBe("good");
+          if (all === "good") expect(verdict(d, lambda, held)).not.toBe("wild");
+        }
   });
 });
 

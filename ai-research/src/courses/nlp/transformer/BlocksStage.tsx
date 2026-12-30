@@ -63,6 +63,8 @@ export function BlocksStage() {
     if (id.startsWith("attention")) setShown(id);
   };
   const [first, usual] = [view.end[0]!, view.normal[0]!];
+  /** The guess before any part has added anything. */
+  const start = view.stops[0]!.best[0]!.word;
   const list = (b: readonly { word: string }[]) => b.map((x) => x.word).join(t({ en: ", ", ja: "、" }));
 
   return (
@@ -145,8 +147,8 @@ export function BlocksStage() {
       <Readout>
         {cut.size === 0 ? (
           <T
-            en={`At the start the vector is only the word "${words[token]}" and its place, so the guess is the word itself. The parts add to it one after another, and the model ends with ${list(view.end)}. No training sentence had this pair of place and person.`}
-            ja={`最初のベクトルには、「${words[token]}」という単語とその位置しか入っていないので、予測も同じ単語になります。そこに部品が順に情報を足していき、最後の予測は${list(view.end)}になりました。この場所と人の組み合わせは、学習用の文に一度も出てきません。`}
+            en={`At the start the vector is only the word "${words[token]}" and its place, so ${start === words[token] ? "the guess is the word itself" : `the guess, "${start}", comes from these two alone`}. The parts add to it one after another, and the model ends with ${list(view.end)}. No training sentence had this pair of place and person.`}
+            ja={`最初のベクトルには、「${words[token]}」という単語とその位置しか入っていないので、${start === words[token] ? "予測も同じ単語になります" : `予測の「${start}」も、この2つだけから出たものです`}。そこに部品が順に情報を足していき、最後の予測は${list(view.end)}になりました。この場所と人の組み合わせは、学習用の文に一度も出てきません。`}
           />
         ) : first.word === usual.word && first.p > usual.p * 0.7 ? (
           <T en={`The answer hardly changes, still ${list(view.end)}. For this token the model does not need what you cut out.`} ja={`答えはほとんど変わらず、${list(view.end)}のままです。このトークンの予測に、切り取った部品は必要ないようです。`} />

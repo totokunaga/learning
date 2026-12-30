@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { sum } from "../../../lib/math";
 import { attend, averages } from "./attend";
-import { rowsThatChange, runHead, wordsOf } from "./sentence";
+import { asks, rowsThatChange, runHead, wordsOf } from "./sentence";
 
 describe("attention", () => {
   it("matches a small example worked out by hand", () => {
@@ -31,6 +31,9 @@ describe.each(["en", "ja"] as const)("the two heads (%s)", (l) => {
   it("leak the last word into every row without a mask, and only into the last row with it", () => {
     expect(rowsThatChange("how", l, false)).toEqual(Array(7).fill(true));
     expect(rowsThatChange("how", l, true)).toEqual([false, false, false, false, false, false, true]);
+  });
+  it("lets only the noun and the pronoun look for a state in head 2", () => {
+    expect([0, 1, 2, 3, 4, 5, 6].filter((i) => asks("how", l, i))).toEqual([noun, 4]);
   });
 });
 

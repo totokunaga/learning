@@ -2,7 +2,7 @@ import { useState } from "react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { Choice, MatrixGrid, Readout, percent } from "../../../components/viz";
 import { Sentence } from "../shared/Sentence";
-import { rowsThatChange, runHead, wordsOf, type HeadName, type Mood } from "./sentence";
+import { asks, rowsThatChange, runHead, wordsOf, type HeadName, type Mood } from "./sentence";
 
 const NAMES: Readonly<Record<HeadName, Bi>> = { who: { en: "head 1, who is it?", ja: "ヘッド1「だれ？」" }, how: { en: "head 2, how are they?", ja: "ヘッド2「どんな様子？」" } };
 const MASKS: Readonly<Record<"off" | "on", Bi>> = { off: { en: "off", ja: "なし" }, on: { en: "on", ja: "あり" } };
@@ -71,7 +71,7 @@ export function MatrixStage() {
       </p>
       <Readout>
         {mask === "on" ? (
-          head === "how" && row < words.length - 1 && [1, 4, 0].includes(row) && Math.max(...weights) < 0.6 ? (
+          head === "how" && row < words.length - 1 && asks("how", lang, row) && Math.max(...weights) < 0.6 ? (
             <T
               en={`"${words[row]}" is looking for a state such as "${words.at(-1)}", but that word comes later and is hidden. So its weights are even, and it gets no information. Only the last row still depends on the last word.`}
               ja={`「${words[row]}」は「${words.at(-1)}」のような様子を探していますが、その単語はあとに出てくるので隠されています。そのため重みは均等になり、何の情報も得られません。最後の単語に左右されるのは、最後の行だけになりました。`}

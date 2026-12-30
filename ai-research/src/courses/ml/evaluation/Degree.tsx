@@ -156,6 +156,11 @@ export function Degree() {
             en="Careful. These four held-out points happen to lie near the curve, but the other fifths disagree. Hold out another fifth, or all in turn."
             ja="注意が必要です。この4個の検証用の点は、たまたま曲線の近くにありますが、ほかの組では結果が違います。別の組に替えるか、「順番に全部」を選んでみましょう。"
           />
+        ) : kind === "unlucky" ? (
+          <T
+            en={`Careful. These four held-out points happen to lie far from the curve, and it misses them by ${now.validation.toFixed(2)}. Over all five fifths in turn, this setting does well. Hold out another fifth, or all in turn.`}
+            ja={`注意が必要です。この4個の検証用の点は、たまたま曲線から遠く、ずれは${now.validation.toFixed(2)}です。5つの組を順番に全部使うと、この設定の結果はよくなります。別の組に替えるか、「順番に全部」を選んでみましょう。`}
+          />
         ) : (
           <T
             en={`Overfitting. On the points it trained on, the curve misses by only ${now.train.toFixed(2)}. On the points it never saw, it misses by ${now.validation.toFixed(2)}.`}

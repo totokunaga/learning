@@ -122,8 +122,8 @@ export function Centers() {
         {s.next === "done" ? (
           now! < best * 1.02 ? (
             <T
-              en={`No point changed its center, so the algorithm stops. None of 60 random starts ended lower than ${best.toFixed(2)}, so this is probably the best answer for k = ${k}.`}
-              ja={`どの点も中心が変わらなかったので、アルゴリズムはここで止まります。ランダムな始め方を60通り試しても、${best.toFixed(2)}より小さくはなりませんでした。おそらく、これが k = ${k} での最良の答えです。`}
+              en={`No point changed its center, so the algorithm stops. The best of 60 random starts ended at ${best.toFixed(2)}, within 2% of this, so this is probably the best answer for k = ${k}, or close to it.`}
+              ja={`どの点も中心が変わらなかったので、アルゴリズムはここで止まります。ランダムな始め方を60通り試したときの最小値は${best.toFixed(2)}で、今の値との差は2%以内です。おそらく、これが k = ${k} での最良の答えか、それに近い答えです。`}
             />
           ) : (
             <T
