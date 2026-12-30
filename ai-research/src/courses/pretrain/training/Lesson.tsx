@@ -96,8 +96,9 @@ export default function TrainingLesson() {
               <Term id="weightDecay">weight decay</Term>, which shrinks every weight by a small fraction at each step, a kind of{" "}
               <Term id="regularization">regularization</Term>. In 2017, Ilya Loshchilov and Frank Hutter showed that the usual way
               of adding a penalty to the loss does not act like weight decay inside Adam. So they proposed{" "}
-              <Term id="adamW">AdamW</Term>, which applies the decay to the weights directly. GPT-3 and LLaMA both used AdamW with a
-              weight decay of 0.1. Both also kept the length of the gradient at most 1.0 with{" "}
+              <Term id="adamW">AdamW</Term>, which applies the decay to the weights directly. LLaMA used AdamW with a weight decay of 0.1.
+              GPT-3's paper calls its optimizer Adam, but it used the same decay and cites Loshchilov and Hutter for it. Both
+              also kept the length of the gradient at most 1.0 with{" "}
               <Term id="gradientClipping">gradient clipping</Term>, which the <a href="#pretrain/stability">next page</a> explains.
             </>
           }
@@ -112,7 +113,7 @@ export default function TrainingLesson() {
               の一種です。2017年、Ilya LoshchilovとFrank
               Hutterは、損失に罰則項を足すという従来のやり方が、Adamの中では重み減衰として働かないことを示しました。そこで、減衰を重みに直接かける
               <Term id="adamW">AdamW</Term>
-              を提案しました。GPT-3もLLaMAも、重み減衰を0.1としたAdamWを使い、さらに
+              を提案しました。LLaMAは、重み減衰を0.1としたAdamWを使いました。GPT-3の論文はオプティマイザをAdamと呼んでいますが、同じ0.1の重み減衰を使い、その出典としてLoshchilovとHutterの論文を挙げています。どちらも、さらに
               <Term id="gradientClipping">勾配クリッピング</Term>
               で勾配の長さを1.0以下に抑えています。勾配クリッピングについては、
               <a href="#pretrain/stability">次のページ</a>
@@ -253,14 +254,14 @@ export default function TrainingLesson() {
         <T
           en={
             <>
-              With a crash every 2.8 hours, about 170 minutes, and a save that takes 1 minute, the rule says to save about every 18
+              With a stop every 2.8 hours, about 170 minutes, and a save that takes 1 minute, the rule says to save about every 18
               minutes. The minute is a made-up number for this example. Real save times depend on the size of the model and the
               storage.
             </>
           }
           ja={
             <>
-              2.8時間、つまり約170分に1回クラッシュし、1回の保存に1分かかるなら、この規則によると約18分ごとに保存すればよいことになります。ただし、1分というのはこの例のための架空の値です。実際の保存時間は、モデルの大きさやストレージによって変わります。
+              2.8時間、つまり約170分に1回止まり、1回の保存に1分かかるなら、この規則によると約18分ごとに保存すればよいことになります。ただし、1分というのはこの例のための架空の値です。実際の保存時間は、モデルの大きさやストレージによって変わります。
             </>
           }
         />

@@ -103,7 +103,7 @@ export function PredictionGap() {
         ) : gap > 1.5 ? (
           <T
             en={`The word "${WORDS[worst]!.en}" comes up ${percent(p[worst]!)} of the time, but the prediction gave it only ${percent(q[worst]!)}. Being sure and wrong costs a lot of bits.`}
-            ja={`「${WORDS[worst]!.ja}」は${percent(p[worst]!)}の割合で現れるのに、予測では${percent(q[worst]!)}しか割り当てていません。自信を持って間違えると、多くのビットを失います。`}
+            ja={`「${WORDS[worst]!.ja}」は${percent(p[worst]!)}の割合で現れるのに、予測では${percent(q[worst]!)}しか割り当てていません。自信を持って間違えると、多くのビットを余分に払うことになります。`}
           />
         ) : (
           <T

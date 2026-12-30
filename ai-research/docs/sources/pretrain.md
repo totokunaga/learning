@@ -45,6 +45,7 @@ Llama 3 405B: AdamW, peak 8e-5, 8,000 warmup steps, cosine to 8e-7 over 1,200,00
 Llama 3 405B: 466 job interruptions in a 54-day period, 47 planned and 419 unexpected, about 78% of the unexpected ones confirmed or suspected hardware issues; up to 16K H100 GPUs | https://arxiv.org/abs/2407.21783 (Section 3.3.4, Table 5)
 Llama 3 trains on 8K sequences without activation checkpointing (the second meaning of checkpoint) | https://arxiv.org/abs/2407.21783 (Section 3.3.2)
 AdamW: Loshchilov and Hutter, submitted November 2017, ICLR 2019; L2 regularization and weight decay are not equivalent for Adam; decoupled weight decay | https://arxiv.org/abs/1711.05101
+GPT-3 calls its optimizer Adam; Appendix B: all models use weight decay of 0.1, citing Loshchilov and Hutter [LH17] | https://ar5iv.labs.arxiv.org/html/2005.14165
 Mixed precision training: Micikevicius and others, 2017, FP32 master copy of the weights, loss scaling, nearly 2x less memory | https://arxiv.org/abs/1710.03740
 Summit: ORNL, TOP500 first from June 2018, 4,608 nodes, 9,216 POWER9 CPUs and 27,648 NVIDIA V100 GPUs, retired November 2024 (photo caption) | https://en.wikipedia.org/wiki/Summit_(supercomputer)
 The best checkpoint interval sqrt(2CM), from minimizing C/tau + tau/(2M); 18 minutes for M = 170 min and C = 1 min (C made up, and said so on the page) | derived on the page; the first-order result is usually credited to J. W. Young, Communications of the ACM 17(9), 1974, DOI 10.1145/361147.361115, not checked (paper not open), so the page does not name it

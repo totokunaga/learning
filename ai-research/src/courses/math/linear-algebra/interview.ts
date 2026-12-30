@@ -12,8 +12,8 @@ export const interview: Interview = [
       ja: "2つのベクトルがどれだけ同じ向きを向いているかが、長さも加味した値としてわかります。各層の出力は、入力と重みの1行との内積なので、ネットワークのすべての層で使われます。",
     },
     answer: {
-      en: "You multiply matching numbers and add the results. The value is positive when the arrows agree, 0 at a right angle, and negative when they point in opposite directions.\n\nBecause length matters too, a long vector can win over a better aligned short one. Divide by both lengths to compare direction only. That gives cosine similarity, which search systems use to compare embeddings.",
-      ja: "同じ位置にある数どうしを掛けて、結果を足し合わせます。矢印の向きがそろっていればプラス、直角なら0、反対向きならマイナスになります。\n\nただし長さも影響するので、向きがよく合った短いベクトルより、長いだけのベクトルのほうが大きな値になることもあります。向きだけを比べたいときは、両方の長さで割ります。これがコサイン類似度で、検索システムで埋め込みを比べるときに使われています。",
+      en: "You multiply matching numbers and add the results. The value is positive when the arrows agree, 0 at a right angle, and negative when they point in opposite directions.\n\nBecause length matters too, a long vector can win over a better aligned short one. Divide by both lengths to compare direction only. That gives cosine similarity, which search systems use to compare embeddings, the vectors that stand for words or documents.",
+      ja: "同じ位置にある数どうしを掛けて、結果を足し合わせます。矢印の向きがそろっていればプラス、直角なら0、反対向きならマイナスになります。\n\nただし長さも影響するので、向きがよく合った短いベクトルより、長いだけのベクトルのほうが大きな値になることもあります。向きだけを比べたいときは、両方の長さで割ります。これがコサイン類似度で、検索システムで埋め込み（単語や文書を表すベクトル）を比べるときに使われています。",
     },
   },
   {
@@ -27,8 +27,8 @@ export const interview: Interview = [
       ja: "内側のサイズが2と3で一致しないので、掛けられません。逆の順番なら計算でき、結果は 4 × 2 の行列になります。",
     },
     answer: {
-      en: "Each result cell is the dot product of a row from the left matrix and a column from the right one. Those two must have the same length. So write the sizes side by side, check that the two inner numbers are equal, and read the size of the result from the two outer numbers.\n\nShape errors are among the most common bugs in model code, so engineers write the shape of each tensor in a comment.",
-      ja: "結果の1マスは、左の行列の1行と右の行列の1列との内積なので、この2つは同じ長さでなければなりません。そこで、両方のサイズを横に並べて書き、内側の2つの数が等しいかを確かめます。結果のサイズは、外側の2つの数になります。\n\n形の不一致は、モデルのコードでとてもよく起きるバグです。そのため、エンジニアは各テンソルの形をコメントに書いておきます。",
+      en: "Each result cell is the dot product of a row from the left matrix and a column from the right one. Those two must have the same length. So write the sizes side by side, check that the two inner numbers are equal, and read the size of the result from the two outer numbers.\n\nShape errors are among the most common bugs in model code, so engineers write the shape of each tensor, a grid of numbers with any number of dimensions, in a comment.",
+      ja: "結果の1マスは、左の行列の1行と右の行列の1列との内積なので、この2つは同じ長さでなければなりません。そこで、両方のサイズを横に並べて書き、内側の2つの数が等しいかを確かめます。結果のサイズは、外側の2つの数になります。\n\n形の不一致は、モデルのコードでとてもよく起きるバグです。そのため、エンジニアは各テンソル（次元がいくつでもよい、数を並べた格子）の形をコメントに書いておきます。",
     },
   },
   {

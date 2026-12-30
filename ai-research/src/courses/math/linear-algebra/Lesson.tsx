@@ -111,7 +111,7 @@ export default function LinearAlgebraLesson() {
             <>
               The number of independent directions that survive is the <Term id="rank">rank</Term>. When a matrix flattens
               the plane onto a line, its rank is 1. Researchers use this on purpose. A low-rank matrix holds less
-              information, so it takes less memory. You will meet that trick again in{" "}
+              information, so it can be stored in less memory. You will meet that trick again in{" "}
               <a href="#align/peft">fine-tuning with LoRA</a>.
             </>
           }
@@ -119,7 +119,7 @@ export default function LinearAlgebraLesson() {
             <>
               つぶれずに残る独立な方向の数を、行列の
               <Term id="rank">ランク</Term>
-              と呼びます。平面を1本の直線につぶす行列なら、ランクは1です。研究者は、この性質をわざと利用します。ランクの低い行列は持っている情報が少ないので、その分メモリも少なくてすむからです。この工夫は、
+              と呼びます。平面を1本の直線につぶす行列なら、ランクは1です。研究者は、この性質をわざと利用します。ランクの低い行列は持っている情報が少ないので、その分少ないメモリで保存できるからです。この工夫は、
               <a href="#align/peft">LoRAを使ったファインチューニング</a>
               でもう一度出てきます。
             </>
