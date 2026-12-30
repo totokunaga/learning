@@ -1,0 +1,77 @@
+import { lazy } from "react";
+import type { SubLesson } from "../types";
+import { interview as nlpBasics } from "./nlp-basics/interview";
+import { interview as tokenization } from "./tokenization/interview";
+import { interview as embeddings } from "./embeddings/interview";
+import { interview as languageModels } from "./language-models/interview";
+import { interview as attention } from "./attention/interview";
+import { interview as transformer } from "./transformer/interview";
+import { interview as positions } from "./positions/interview";
+import { interview as moe } from "./moe/interview";
+
+export const subs: readonly SubLesson[] = [
+  {
+    id: "nlp-basics",
+    title: { en: "Natural language processing", ja: "自然言語処理" },
+    tagline: { en: "Why language is hard for a computer", ja: "コンピュータにとって、言葉はなぜ難しいのか" },
+    icon: "💬",
+    Body: lazy(() => import("./nlp-basics/Lesson")),
+    interview: nlpBasics,
+  },
+  {
+    id: "tokenization",
+    title: { en: "Tokenization", ja: "トークン化" },
+    tagline: { en: "Cutting text into pieces a model can count", ja: "文章を、モデルが数えられるかけらに分ける" },
+    icon: "✂️",
+    Body: lazy(() => import("./tokenization/Lesson")),
+    interview: tokenization,
+  },
+  {
+    id: "embeddings",
+    title: { en: "Word embeddings", ja: "単語埋め込み" },
+    tagline: { en: "Words as points, where near means similar", ja: "単語を点で表す。近いほど意味も似ている" },
+    icon: "🗺️",
+    Body: lazy(() => import("./embeddings/Lesson")),
+    interview: embeddings,
+  },
+  {
+    id: "language-models",
+    title: { en: "Language modeling", ja: "言語モデル" },
+    tagline: { en: "Predict the next token, again and again", ja: "次のトークンを、何度も予測する" },
+    icon: "🔮",
+    Body: lazy(() => import("./language-models/Lesson")),
+    interview: languageModels,
+  },
+  {
+    id: "attention",
+    title: { en: "Attention mechanisms", ja: "アテンション機構" },
+    tagline: { en: "Each token decides which others to look at", ja: "各トークンが、どのトークンを見るかを決める" },
+    icon: "🔦",
+    Body: lazy(() => import("./attention/Lesson")),
+    interview: attention,
+  },
+  {
+    id: "transformer",
+    title: { en: "Transformer architecture", ja: "Transformerの構造" },
+    tagline: { en: "Attention and MLP blocks, stacked", ja: "アテンションとMLPのブロックを積み重ねる" },
+    icon: "🤖",
+    Body: lazy(() => import("./transformer/Lesson")),
+    interview: transformer,
+  },
+  {
+    id: "positions",
+    title: { en: "Positional encoding", ja: "位置エンコーディング" },
+    tagline: { en: "Telling a model that word order matters", ja: "語順の大切さをモデルに伝える" },
+    icon: "📍",
+    Body: lazy(() => import("./positions/Lesson")),
+    interview: positions,
+  },
+  {
+    id: "moe",
+    title: { en: "Mixture of Experts (MoE)", ja: "混合エキスパート（MoE）" },
+    tagline: { en: "Many experts, but only a few work on each token", ja: "専門家は大勢いても、各トークンを担当するのは数人だけ" },
+    icon: "🧑‍🏫",
+    Body: lazy(() => import("./moe/Lesson")),
+    interview: moe,
+  },
+];

@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { plain, powerOfTen, scale, ticks } from "./scale";
+
+describe("scale", () => {
+  it("maps values to pixels and back, on both kinds of scale", () => {
+    const y = scale([0, 10], [200, 0]);
+    expect(y.to(5)).toBe(100);
+    expect(y.from(100)).toBe(5);
+    const x = scale([1, 1000], [0, 300], "log");
+    expect(x.to(10)).toBeCloseTo(100);
+    expect(x.from(200)).toBeCloseTo(100);
+  });
+  it("picks round ticks inside the domain", () => {
+    expect(ticks([-3, 3], 6)).toEqual([-3, -2, -1, 0, 1, 2, 3]);
+    expect(ticks([0, 1], 5)).toEqual([0, 0.2, 0.4, 0.6, 0.8, 1]);
+    expect(ticks([1e6, 1e9], 5, "log")).toEqual([1e6, 1e7, 1e8, 1e9]);
+  });
+  it("writes powers and negatives with real signs", () => {
+    expect(powerOfTen(1e-4)).toBe("10⁻⁴");
+    expect(plain(-1.5)).toBe("−1.5");
+  });
+});

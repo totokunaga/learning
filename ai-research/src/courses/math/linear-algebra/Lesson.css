@@ -1,0 +1,9 @@
+.la-matrix .viz-slider { flex-basis: 40%; }
+.la-product { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; font-size: 1.2rem; }
+.la-table-name { color: var(--muted); font-size: .8rem; text-align: center; margin-bottom: 4px; }
+.la-table table { border-collapse: separate; border-spacing: 3px; margin: 0 auto; }
+.la-table td { width: 46px; height: 42px; text-align: center; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); font-variant-numeric: tabular-nums; transition: background .25s, border-color .25s; }
+.la-table td > span { display: inline-block; }
+.la-table td.on.tone-1 { border-color: var(--s1); background: color-mix(in srgb, var(--s1) 30%, var(--panel)); }
+.la-table td.on.tone-2 { border-color: var(--s2); background: color-mix(in srgb, var(--s2) 30%, var(--panel)); }
+.la-table td.on.tone-3 { border-color: var(--s3); background: color-mix(in srgb, var(--s3) 30%, var(--panel)); }
