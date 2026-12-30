@@ -171,7 +171,7 @@ export function SpeculativeStage() {
         {run ? (
           <T
             en={`Over ${RUNS.toLocaleString("en")} steps, the first token out matches the target's probabilities to within sampling noise, even though the draft proposed it. Each pass of the target produced ${run.meanTokens.toFixed(2)} tokens on average instead of 1.`}
-            ja={`${RUNS.toLocaleString("en")}回の実行で、最初に出たトークンの割合は、提案したのがドラフトなのに、ターゲットの確率と標本のばらつきの範囲で一致しています。ターゲットの1回の計算で、平均${run.meanTokens.toFixed(2)}トークンが出ました。ふつうなら1トークンです。`}
+            ja={`${RUNS.toLocaleString("en")}回の実行で、最初に出たトークンの割合は、提案したのがドラフトなのに、ターゲットの確率とサンプリングのばらつきの範囲内で一致しています。ターゲットの1回の計算で、平均${run.meanTokens.toFixed(2)}トークンが出ました。ふつうなら1トークンです。`}
           />
         ) : last ? (
           <T

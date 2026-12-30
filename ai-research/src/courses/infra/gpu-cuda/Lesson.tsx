@@ -14,42 +14,42 @@ const STEPS: readonly CodeStep[] = [
     lines: [1, 1],
     note: {
       en: "__global__ marks a kernel: a function that the CPU starts and the GPU runs. It gets pointers to three arrays in GPU memory and their length n.",
-      ja: "__global__ は、これがカーネルであることを示します。CPUが起動し、GPUが実行する関数です。GPUのメモリにある3つの配列へのポインタと、その長さnを受け取ります。",
+      ja: "__global__ は、この関数がカーネル、つまりCPUが起動してGPUが実行する関数であることを示します。引数は、GPUのメモリにある3つの配列へのポインタと、配列の長さnです。",
     },
   },
   {
     lines: [2, 2],
     note: {
       en: "Every thread runs this same line, but the three built-in numbers differ: which block it is in, how big a block is, and which thread it is inside the block. So each thread gets its own i.",
-      ja: "すべてのスレッドが同じこの行を実行しますが、組み込みの3つの数はスレッドごとに違います。自分のブロックの番号、ブロックの大きさ、ブロックの中での自分の番号です。そのため、スレッドごとに違うiになります。",
+      ja: "すべてのスレッドがこの同じ行を実行しますが、組み込みの3つの数はスレッドごとに違います。自分のブロックの番号、ブロックの大きさ、ブロックの中での自分の番号です。そのため、iはスレッドごとに違う値になります。",
     },
   },
   {
     lines: [3, 3],
     note: {
       en: "One addition per thread. The check matters because blocks come in whole sizes, so the last block can have threads past the end of the arrays.",
-      ja: "1つのスレッドが行う足し算は1回だけです。ブロックは決まった大きさでしか作れず、最後のブロックには配列の終わりより先のスレッドができることがあるので、この確認が必要です。",
+      ja: "1つのスレッドが行う足し算は1回だけです。この確認が必要なのは、ブロックを決まった大きさでしか作れないからです。そのため、最後のブロックには、配列の終わりを越えた位置を担当するスレッドができることがあります。",
     },
   },
   {
     lines: [7, 8],
     note: {
       en: "Back on the CPU. One million numbers, already copied to the GPU. Moving data between the two memories is slow, so real programs copy once and keep it there.",
-      ja: "ここからはCPUの側です。100万個の数を、あらかじめGPUにコピーしておきます。2つのメモリの間でデータを動かすのは遅いので、実際のプログラムでは1回だけコピーして、GPUに置いたままにします。",
+      ja: "ここからはCPUの側です。100万個の数は、すでにGPUにコピーしてあります。CPUとGPUのメモリの間でデータを移すのは遅いので、実際のプログラムでは1回だけコピーし、データをGPUに保持したまま使います。",
     },
   },
   {
     lines: [9, 10],
     note: {
       en: "Choose 256 threads per block, a common size, and round the number of blocks up: 1,000,000 / 256 is 3,906.25, so 3,907 blocks. The last block has 192 threads with nothing to do.",
-      ja: "1ブロックを、よく使われる256スレッドにします。ブロック数は切り上げます。1,000,000 / 256 = 3,906.25 なので、3,907ブロックです。最後のブロックでは、192個のスレッドが何もしません。",
+      ja: "1ブロックは、よく使われる256スレッドにします。ブロック数は切り上げで求め、1,000,000 / 256 = 3,906.25 なので3,907ブロックです。最後のブロックでは、192個のスレッドが何もしません。",
     },
   },
   {
     lines: [11, 12],
     note: {
       en: "The triple angle brackets launch the grid: 3,907 blocks of 256 threads. The launch returns at once, before the GPU has finished, so the CPU waits on the next line before it uses c.",
-      ja: "3重の山かっこで、グリッドを起動します。256スレッドのブロックが3,907個です。起動の命令はGPUが終わる前にすぐ戻ってくるので、CPUはcを使う前に、次の行で終わるのを待ちます。",
+      ja: "3重の山かっこで、256スレッドのブロック3,907個からなるグリッドを起動します。起動の命令は、GPUの計算が終わる前にすぐ戻ります。そのため、CPUはcを使う前に、次の行でGPUが終わるのを待ちます。",
     },
   },
 ];
@@ -66,10 +66,10 @@ export default function GpuCudaLesson() {
             <>
               In <a href="#math/linear-algebra">Linear algebra</a>, you saw that each cell of a{" "}
               <Term id="matrixMultiplication">matrix multiplication</Term> can be computed without waiting for the others.
-              A CPU, the main processor of a computer, has a few strong cores. The two CPUs in NVIDIA's DGX H100 server
-              have 56 cores each. A <Term id="gpu">GPU</Term> is built the other way. An H100, from 2022, has 132{" "}
+              A CPU, the main processor of a computer, has a few strong cores. For example, the two CPUs in NVIDIA's DGX
+              H100 server have 56 cores each. A <Term id="gpu">GPU</Term> is built the other way. An H100, from 2022, has 132{" "}
               <Term id="streamingMultiprocessor">streaming multiprocessors</Term>, or SMs, and each SM has 128 simple
-              cores for 32-bit arithmetic: 16,896 cores on one chip.
+              cores for 32-bit arithmetic. That is 16,896 cores on one chip.
             </>
           }
           ja={
@@ -77,12 +77,12 @@ export default function GpuCudaLesson() {
               <a href="#math/linear-algebra">線形代数</a>
               のページで見たように、
               <Term id="matrixMultiplication">行列の積</Term>
-              の各マスは、ほかのマスを待たずに計算できます。コンピュータの中心となるプロセッサであるCPUは、少数の強力なコアを持っています。たとえば、NVIDIAのDGX
+              の各マスは、ほかのマスを待たずに計算できます。コンピュータの中心となるプロセッサであるCPUには、少数の強力なコアがあります。たとえば、NVIDIAのDGX
               H100というサーバーに載っている2つのCPUは、それぞれ56コアです。一方、
               <Term id="gpu">GPU</Term>
               は逆の考え方で作られています。2022年のH100には132個の
               <Term id="streamingMultiprocessor">ストリーミングマルチプロセッサ</Term>
-              （SM）があり、SMごとに32ビットの計算をする単純なコアが128個あります。1つのチップで16,896コアになります。
+              （SM）があり、SMごとに32ビットの計算をする単純なコアが128個あります。合わせると、1つのチップで16,896コアになります。
             </>
           }
         />
@@ -93,19 +93,19 @@ export default function GpuCudaLesson() {
             <>
               A CPU core tries to finish one list of instructions as fast as possible. It has large caches and guesses
               where the program will go next. A GPU spends its chip on arithmetic instead, and keeps far more work waiting
-              than it has cores. When one group of work waits for memory, the SM simply switches to another. NVIDIA's
-              guide puts it this way: GPUs hide waiting by switching to other threads. That only pays off when there are
-              thousands of independent pieces of work, which is exactly what a <Term id="layer">layer</Term> of a{" "}
-              <Term id="neuralNetwork">neural network</Term> offers.
+              than it has cores. When one group of work waits for memory, the SM switches to another. NVIDIA's
+              guide puts it this way: GPUs hide waiting by switching to other threads. That pays off only when there are
+              thousands of independent pieces of work, and a <Term id="layer">layer</Term> of a{" "}
+              <Term id="neuralNetwork">neural network</Term> has that many.
             </>
           }
           ja={
             <>
-              CPUのコアは、1つの命令の列をできるだけ速く終わらせようとします。そのために大きなキャッシュを持ち、プログラムが次にどこへ進むかを予想して先に準備します。これに対してGPUは、チップの面積を計算そのものに使い、コアの数よりずっと多くの仕事を待たせておきます。そして、ある仕事がメモリを待っている間は、SMが別の仕事に切り替えます。NVIDIAの解説でも、GPUはほかのスレッドに切り替えることで待ち時間を隠す、と説明されています。ただし、これが役に立つのは、互いに独立した仕事が何千もあるときだけです。
+              CPUのコアは、1つの命令の列をできるだけ速く終わらせようとします。そのために大きなキャッシュを持ち、プログラムが次にどこへ進むかを予想して先に準備します。これに対してGPUは、チップの面積を計算そのものに使い、コアの数よりずっと多くの仕事を待機させておきます。そして、ある仕事がメモリを待っている間に、SMは別の仕事に切り替えます。NVIDIAの解説でも、GPUはほかのスレッドに切り替えることで待ち時間を隠す、と説明されています。ただし、これが役に立つのは、互いに独立した仕事が何千もあるときだけです。
               <Term id="neuralNetwork">ニューラルネットワーク</Term>
               の
               <Term id="layer">層</Term>
-              は、まさにそうした仕事を生み出します。
+              には、それだけの数の仕事があります。
             </>
           }
         />
@@ -121,10 +121,10 @@ export default function GpuCudaLesson() {
               NVIDIA released <Term id="cuda">CUDA</Term> in 2007. With it you write a <Term id="kernel">kernel</Term>, a
               function the GPU runs. One launch starts it in many <Term id="thread">threads</Term> at once, each with its
               own number. Threads come in <Term id="threadBlock">thread blocks</Term> of up to 1,024, and all the blocks
-              of one launch form the grid. A block runs on one SM, and CUDA promises nothing about the order of blocks, so
+              of one launch form the grid. A block runs on one SM. CUDA promises nothing about the order of blocks, so
               a kernel must work whichever block runs first. Inside an SM, the threads of a block run in{" "}
               <Term id="warp">warps</Term> of 32. When the threads of one warp take different sides of an if, the ones on
-              the other side wait, so a kernel runs best when neighboring threads do the same thing.
+              the other side wait. So a kernel runs best when neighboring threads do the same thing.
             </>
           }
           ja={
@@ -133,13 +133,13 @@ export default function GpuCudaLesson() {
               <Term id="cuda">CUDA</Term>
               を公開しました。CUDAでは、GPUが実行する関数である
               <Term id="kernel">カーネル</Term>
-              を書きます。1回起動すると、たくさんの
+              を書きます。カーネルを1回起動すると、たくさんの
               <Term id="thread">スレッド</Term>
-              が同時にそれを実行し、スレッドにはそれぞれ番号がつきます。スレッドは、最大1,024個ずつの
+              が同時にそれを実行し、各スレッドには番号がつきます。スレッドは、最大1,024個ずつの
               <Term id="threadBlock">スレッドブロック</Term>
               にまとめられ、1回の起動で作られるブロック全体をグリッドと呼びます。1つのブロックは1つのSMで動きます。また、CUDAはブロックが動く順番を何も約束しないので、カーネルはどのブロックが先に動いても正しく動くように書く必要があります。SMの中では、ブロックのスレッドが32個ずつの
               <Term id="warp">ワープ</Term>
-              として動きます。そのため、1つのワープの中でif文の分かれ方がスレッドごとに違うと、反対側のスレッドは待つことになります。カーネルは、隣り合うスレッドが同じことをするときにいちばん速く動きます。
+              として動きます。1つのワープの中でif文の分岐先がスレッドによって分かれると、もう一方に進んだスレッドは待たされます。そのため、カーネルは隣り合うスレッドが同じ処理をするときにいちばん速く動きます。
             </>
           }
         />
@@ -175,9 +175,9 @@ export default function GpuCudaLesson() {
           }
           ja={
             <>
-              カーネルを自分で書く研究者は、多くありません。
+              カーネルを自分の手で書く研究者は多くありません。
               <a href="#dl/pytorch">PyTorch</a>
-              のページで.to(device)を使ったときのように、PyTorchは、NVIDIAなどがすでに調整したカーネルを、演算ごとに呼び出します。それでも、スレッドとブロックの考え方を知っていると、多くの経験則の理由がわかります。たとえば、132個のSMをすべて働かせるには、仕事を大きなかたまりで渡さなければならない理由です。
+              のページで.to(device)を使ったときのように、PyTorchは、NVIDIAなどがすでに調整したカーネルを、演算ごとに呼び出します。それでも、スレッドとブロックの考え方を知っていると、多くの経験則の理由がわかります。たとえば、132個のSMをすべて働かせるには仕事を大きなかたまりで渡す必要がありますが、その理由もこの考え方で説明できます。
             </>
           }
         />
@@ -195,7 +195,7 @@ export default function GpuCudaLesson() {
               16-bit numbers. NVIDIA first put them in the V100 in 2017. Divide the two numbers, and a kernel must do
               about 295 FLOPs for every byte it moves, or the arithmetic units sit waiting. The FLOPs per byte of a
               computation are its <Term id="arithmeticIntensity">arithmetic intensity</Term>. Adding two vectors does 1
-              addition for 12 bytes. Its intensity is 1/12, far too low.
+              addition for every 12 bytes, so its intensity is 1/12, far too low.
             </>
           }
           ja={
@@ -204,9 +204,9 @@ export default function GpuCudaLesson() {
               <Term id="tensorCore">Tensorコア</Term>
               は、16ビットの数で1秒に989兆回の
               <Term id="flop">FLOP</Term>
-              をこなします。NVIDIAがこのユニットを初めて載せたのは、2017年のV100です。この2つの数を割ると、カーネルは動かす1バイトあたり約295回のFLOPを行わないと、演算ユニットが待たされることがわかります。計算の1バイトあたりのFLOPを、その計算の
+              をこなします。NVIDIAがこのユニットを初めて載せたのは、2017年のV100です。この2つの数で割り算をすると、カーネルが動かす1バイトあたり約295回のFLOPを行わなければ、演算ユニットが待たされることがわかります。ある計算が1バイトあたりに行うFLOPの回数を、その計算の
               <Term id="arithmeticIntensity">演算強度</Term>
-              と呼びます。2つのベクトルの足し算は、12バイトで足し算1回なので、演算強度は1/12で、まったく足りません。
+              と呼びます。たとえば、2つのベクトルの足し算は12バイトにつき足し算1回なので、演算強度は1/12しかなく、まったく足りません。
             </>
           }
         />
@@ -274,10 +274,10 @@ export default function GpuCudaLesson() {
             }
             ja={
               <>
-                ルーフラインを見ると、速くする方法は2つしかないとわかります。FLOPを減らすか、動かすバイトを減らすかです。
+                ルーフラインからは、速くする方法が2つ見えてきます。FLOPを減らすか、動かすバイトを減らすかです。
                 <a href="#nlp/attention">アテンション機構</a>
-                のページで学んだアテンションは、n × nのスコアの表をメインメモリに書き出し、また読み戻します。2022年にTri
-                Daoらが発表したFlashAttentionは、同じ結果を、SMの中で小さなタイルごとに計算し、表を一度も書き出しません。計算量は同じでもメモリとのやりとりがずっと少ないので、速く動きます。文章を1トークンずつ生成するのが遅い理由も同じ考え方で説明でき、
+                のページで学んだアテンションは、n × nのスコアの表をメインメモリに書き出し、それをまた読み戻します。2022年にTri
+                Daoらが発表したFlashAttentionは、同じ結果をSMの中で小さなタイルごとに計算するので、表を一度も書き出しません。計算量は同じでもメモリとのやりとりがずっと少ないので、速く動きます。文章を1トークンずつ生成するのが遅い理由も同じ考え方で説明でき、
                 <a href="#infra/inference">推論の最適化</a>
                 のページでもう一度出てきます。
               </>

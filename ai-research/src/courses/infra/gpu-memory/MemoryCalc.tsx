@@ -94,7 +94,7 @@ export function MemoryCalc() {
         {need <= capacity ? (
           <T
             en={`It fits: ${bytes(need)} of ${bytes(capacity)}. The biggest part is ${NAMES[biggest.id as keyof typeof NAMES].en.toLowerCase()}, ${bytes(biggest.bytes)}. With these settings, up to ${most} sequences per step would fit.`}
-            ja={`収まります。${bytes(capacity)}のうち${bytes(need)}を使います。いちばん大きいのは${NAMES[biggest.id as keyof typeof NAMES].ja}で、${bytes(biggest.bytes)}です。この設定なら、1ステップに${most}系列まで入ります。`}
+            ja={`収まります。${bytes(capacity)}のうち${bytes(need)}を使います。いちばん大きいのは${NAMES[biggest.id as keyof typeof NAMES].ja}で、${bytes(biggest.bytes)}です。この設定なら、1ステップに${most}系列まで収まります。`}
           />
         ) : fixed > capacity ? (
           <T

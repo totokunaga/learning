@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "In 16 bits, a weight is 2 bytes, so decoding one sequence does about 1 FLOP per byte. An H100 needs about 295 FLOPs per byte to keep its Tensor Cores busy. A prompt of a few thousand tokens is far past that, so prefill reaches the flat part of the roofline.\n\nThe lower bound for a decode step is the bytes it must read, weights plus KV cache, divided by memory bandwidth. Batching more sequences, quantizing the weights, and speculative decoding all attack that ratio: more tokens per byte read, or fewer bytes.",
-      ja: "16ビットでは重み1つが2バイトなので、1系列のデコードは1バイトあたり約1FLOPです。H100がTensorコアを休ませないには、1バイトあたり約295FLOPが必要です。数千トークンのプロンプトならこれを大きく超えるので、プレフィルはルーフラインの平らな部分に届きます。\n\nデコードの1ステップにかかる時間の下限は、読む必要のあるバイト数（重みとKVキャッシュ）をメモリの帯域幅で割ったものです。系列をまとめてバッチにする、重みを量子化する、投機的デコーディングを使う、といった方法はどれも、この比を改善します。読んだ1バイトあたりのトークンを増やすか、バイトを減らすのです。",
+      ja: "16ビットでは重み1つが2バイトなので、1系列のデコードは1バイトあたり約1FLOPです。H100のTensorコアを休みなく働かせるには、1バイトあたり約295FLOPが必要です。数千トークンのプロンプトならこれを大きく超えるので、プレフィルはルーフラインの平らな部分に届きます。\n\nデコードの1ステップにかかる時間の下限は、読む必要のあるバイト数（重みとKVキャッシュ）をメモリの帯域幅で割ったものです。系列をまとめてバッチにする、重みを量子化する、投機的デコーディングを使う、といった方法はどれも、この比を改善します。つまり、読んだ1バイトあたりのトークンを増やすか、読むバイトを減らします。",
     },
   },
   {
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "That is more than the weights of a 40-billion-parameter model, and it must sit next to the 140 GB of 70B weights, so it needs several GPUs. Without grouped-query attention, with 64 KV heads, it would be 8 times larger, about 690 GB.\n\nTo serve more, you can store the cache in 8 bits, keep fewer requests or shorter contexts per GPU, or page the cache so that no memory is reserved for tokens a request has not produced yet.",
-      ja: "これは400億パラメータのモデルの重みより多く、しかも70Bの重み140GBと並べて置く必要があるので、複数のGPUが必要になります。グループ化クエリアテンションを使わずKVヘッドが64個なら、8倍の約690GBです。\n\nもっと多く応えるには、キャッシュを8ビットで保持する、GPUごとのリクエスト数や文脈の長さを減らす、キャッシュをページに分けて、まだ生成していないトークンのためにメモリを確保しないようにする、といった方法があります。",
+      ja: "これは400億パラメータのモデルの重みより多く、しかも70Bの重み140GBと並べて置く必要があるので、複数のGPUが必要になります。グループ化クエリアテンションを使わずKVヘッドが64個なら、8倍の約690GBです。\n\nもっと多くのリクエストに応えるには、キャッシュを8ビットで保持する、GPUごとのリクエスト数や文脈の長さを減らす、キャッシュをページに分けて、まだ生成していないトークンのためにメモリを確保しないようにする、といった方法があります。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The chance of emitting x by acceptance is q(x) · min(1, p(x)/q(x)) = min(p(x), q(x)). The chance of rejection is 1 − Σ min(p, q), and a rejection emits x with probability (p(x) − min(p(x), q(x))) divided by that same amount. The two add up to p(x).\n\nThe draft decides only the speed. If it agrees with the target often, many tokens are accepted per pass. If not, most steps produce one token and the draft's work is wasted. The guarantee holds for sampling at any temperature, as long as p and q are the distributions actually sampled from.",
-      ja: "受け入れによってxが出る確率は、q(x) · min(1, p(x)/q(x)) = min(p(x), q(x)) です。却下される確率は 1 − Σ min(p, q) で、却下のときにxが出る確率は、(p(x) − min(p(x), q(x))) をこれと同じ量で割ったものです。この2つを足すと、p(x)になります。\n\nドラフトが決めるのは速さだけです。ターゲットとよく一致すれば、1回の計算で多くのトークンが受け入れられます。そうでなければ、ほとんどのステップで1トークンしか出ず、ドラフトの計算はむだになります。pとqが実際にサンプリングに使う分布である限り、この保証はどんな温度でも成り立ちます。",
+      ja: "受け入れによってxが出る確率は、q(x) · min(1, p(x)/q(x)) = min(p(x), q(x)) です。却下される確率は 1 − Σ min(p, q) で、却下のときにxが出る確率は、(p(x) − min(p(x), q(x))) をこれと同じ量で割ったものです。この2つを足すと、p(x)になります。\n\nドラフトが決めるのは速さだけです。ターゲットとよく一致すれば、1回の計算で多くのトークンが受け入れられます。そうでなければ、ほとんどのステップで1トークンしか出ず、ドラフトの計算は無駄になります。pとqが実際にサンプリングに使う分布である限り、この保証はどんな温度でも成り立ちます。",
     },
   },
 ];

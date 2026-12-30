@@ -39,11 +39,11 @@ export const interview: Interview = [
     },
     short: {
       en: "Because with thousands of GPUs failures come every few hours, and all work since the last checkpoint is lost when the synchronous job restarts.",
-      ja: "何千台ものGPUがあると数時間ごとに故障が起こり、同期したジョブをやり直すと、最後のチェックポイントのあとの作業がすべて失われるからです。",
+      ja: "何千台ものGPUがあると数時間ごとに故障が起こり、同期学習のジョブを再開すると、最後のチェックポイントのあとの作業がすべて失われるからです。",
     },
     answer: {
       en: "Llama 3 405B saw 466 interruptions in 54 days, about one every three hours. If a checkpoint is saved every T hours, a failure loses about T/2 hours of the whole cluster's work on average.\n\nSaving costs time too. Every GPU must write its share of the weights and optimizer state, up to several gigabytes each, to shared storage at once, which floods the storage network. Teams make saving cheap by writing in the background from a copy in CPU memory, and by keeping restart time short, so they can save more often.",
-      ja: "Llama 3 405Bでは、54日間で466回、約3時間に1回の中断がありました。T時間ごとにチェックポイントを保存するなら、故障1回で、クラスタ全体の作業が平均してT/2時間分失われます。\n\n一方で、保存にも時間がかかります。すべてのGPUが、それぞれ最大で数GBの重みとオプティマイザの状態を、共有のストレージに一斉に書き込むので、ストレージのネットワークがあふれてしまいます。そこで、CPUのメモリにコピーしてから裏で書き込む、再起動の時間を短くする、といった工夫で保存を軽くし、より頻繁に保存できるようにしています。",
+      ja: "Llama 3 405Bでは、54日間で466回、約3時間に1回の中断がありました。T時間ごとにチェックポイントを保存するなら、故障1回で、クラスタ全体の作業が平均してT/2時間分失われます。\n\nただし、保存にも時間がかかります。すべてのGPUが、それぞれ最大で数GBの重みとオプティマイザの状態を、共有のストレージに一斉に書き込むので、ストレージへのネットワークが混雑します。そこで、CPUのメモリにコピーしてから裏で書き込む、再起動の時間を短くする、といった工夫で保存を軽くし、より頻繁に保存できるようにしています。",
     },
   },
 ];

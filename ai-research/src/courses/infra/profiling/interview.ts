@@ -13,14 +13,14 @@ export const interview: Interview = [
     },
     answer: {
       en: "Call torch.cuda.synchronize() before starting the timer and before stopping it, or record two CUDA events and read elapsed_time. Warm up first, because the first calls pay one-time costs.\n\nThe same rule explains a common slowdown. Calls that copy a value to the CPU, such as loss.item(), wait for the GPU just like synchronize. One in every step stops the CPU from running ahead, and the GPU then waits for each launch.",
-      ja: "時計を動かす前と止める前に torch.cuda.synchronize() を呼ぶか、CUDAのイベントを2つ記録して elapsed_time を読みます。最初の呼び出しは一度きりの費用を払うので、先に何回か実行しておきます。\n\n同じ理由で、よくある遅さも説明できます。loss.item() のように値をCPUにコピーする呼び出しは、synchronize と同じようにGPUを待ちます。これを毎ステップ呼ぶと、CPUがGPUの先へ進めなくなり、GPUは起動のたびに待つことになります。",
+      ja: "時計を動かす前と止める前に torch.cuda.synchronize() を呼ぶか、CUDAのイベントを2つ記録して elapsed_time を読みます。最初の呼び出しには一度きりのコストがかかるので、先に何回か実行しておきます。\n\n同じ理由で、よくある遅さも説明できます。loss.item() のように値をCPUにコピーする呼び出しは、synchronize と同じようにGPUを待ちます。これを毎ステップ呼ぶと、CPUがGPUの先へ進めなくなり、GPUは起動のたびに待つことになります。",
     },
   },
   {
     tracks: ["engineer", "scientist"],
     question: {
       en: "nvidia-smi shows 98% GPU utilization, but training is slow. What could be wrong, and what do you check?",
-      ja: "nvidia-smiではGPU使用率が98%なのに、学習が遅いとします。何が問題でありうるか、何を確かめるかを答えてください。",
+      ja: "nvidia-smiではGPU使用率が98%なのに、学習が遅いとします。考えられる問題と、確かめることを答えてください。",
     },
     short: {
       en: "Utilization only says that some kernel was running, not how much arithmetic it used. Compute the MFU, then look at a trace for the kernels that take the time.",

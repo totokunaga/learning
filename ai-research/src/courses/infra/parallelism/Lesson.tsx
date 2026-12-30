@@ -21,7 +21,7 @@ export default function ParallelismLesson() {
   return (
     <MotionConfig reducedMotion="user">
       <h2>
-        <T en="When one copy does not fit" ja="コピーが1つも入らないとき" />
+        <T en="When one copy does not fit" ja="モデルのコピーが1台に収まらないとき" />
       </h2>
       <p>
         <T
@@ -59,7 +59,7 @@ export default function ParallelismLesson() {
             <>
               In data parallelism, every GPU stores the same <Term id="optimizerState">optimizer state</Term>, which is
               wasteful. <Term id="zero">ZeRO</Term>, from Samyam Rajbhandari and colleagues at Microsoft in 2019, uses{" "}
-              <Term id="sharding">sharding</Term> instead: each of N GPUs keeps 1/N of the state and updates only its
+              <Term id="sharding">sharding</Term> instead. Each of N GPUs keeps 1/N of the state and updates only its
               slice of the weights. Stage 2 also shards the gradients, and stage 3 shards the weights themselves, which
               are gathered one layer at a time when needed. PyTorch's version of stage 3 is{" "}
               <Term id="fsdp">fully sharded data parallel</Term>, or FSDP. The paper shows that stages 1 and 2 send no
@@ -71,11 +71,11 @@ export default function ParallelismLesson() {
             <>
               データ並列では、すべてのGPUが同じ
               <Term id="optimizerState">オプティマイザの状態</Term>
-              を持っていて、むだがあります。2019年にMicrosoftのSamyam Rajbhandariらが発表した
+              を重複して持つので、無駄があります。2019年にMicrosoftのSamyam Rajbhandariらが発表した
               <Term id="zero">ZeRO</Term>
               は、代わりに
               <Term id="sharding">シャーディング</Term>
-              を使います。N台のGPUがそれぞれ状態の1/Nだけを保持し、重みのうち自分の受け持ちの部分だけを更新するのです。ステージ2では勾配も、ステージ3では重みそのものもシャーディングし、重みは必要なときに1層ずつ集めます。ステージ3をPyTorchで実装したものが
+              を使います。具体的には、N台のGPUがそれぞれ状態の1/Nだけを保持し、重みのうち自分が受け持つ部分だけを更新します。ステージ2では勾配も、ステージ3では重みそのものもシャーディングし、重みは必要なときに1層ずつ集めます。ステージ3をPyTorchで実装したものが
               <Term id="fsdp">完全シャーディングデータ並列</Term>
               （FSDP）です。論文によると、ステージ1と2で送るデータの量はふつうのデータ並列と変わらず、ステージ3では1.5倍になります。75億パラメータのモデルを64台のGPUで学習すると、次のようになります。
             </>
@@ -138,9 +138,9 @@ export default function ParallelismLesson() {
               <Term id="transformerBlock">Transformerブロック</Term>
               の
               <Term id="mlp">MLP</Term>
-              には、2つの行列があり、その間に
+              は2つの行列からなり、その間に
               <Term id="gelu">GELU</Term>
-              があります。1つ目の行列を列で、2つ目を行で分けると、MLPが順伝播で必要とする
+              がはさまっています。1つ目の行列を列で、2つ目を行で分けると、MLPが順伝播で必要とする
               <Term id="allReduce">オールリデュース</Term>
               は1回だけになります。列で分けただけの場合は、代わりに最後に
               <Term id="allGather">オールギャザー</Term>
@@ -155,7 +155,7 @@ export default function ParallelismLesson() {
         title={{ en: "Split one layer across GPUs", ja: "1つの層をGPUに分ける" }}
         hint={{
           en: "Split W by columns over 2 GPUs, and check one number of Y1 by hand. Then split by rows. Why is P1 not yet a part of Y you could use? Which split lets each GPU apply GELU before it talks to the others?",
-          ja: "Wを列で2つのGPUに分け、Y1の数を1つ手で確かめてみましょう。次に、行で分けます。P1がまだYの一部として使えないのはなぜでしょうか？各GPUがほかのGPUと通信する前にGELUを適用できるのは、どちらの分け方でしょうか？",
+          ja: "Wを列で2台のGPUに分け、Y1の数を1つ手で確かめてみましょう。次に、行で分けます。P1がまだYの一部として使えないのはなぜでしょうか？各GPUがほかのGPUと通信する前にGELUを適用できるのは、どちらの分け方でしょうか？",
         }}
       >
         <TensorSplitStage />
@@ -172,7 +172,7 @@ export default function ParallelismLesson() {
               <Term id="layer">layers</Term>, and only the activations at the borders travel between GPUs. But the second
               GPU cannot start until the first has finished. GPipe, from Yanping Huang and colleagues at Google in 2018,
               cuts the <Term id="batch">batch</Term> into <Term id="microBatch">micro-batches</Term>, so that the first
-              GPU can start the next one while the second works on the last. The idle time at the start and the end is
+              GPU can start the next one while the second works on the previous one. The idle time at the start and the end is
               the <Term id="pipelineBubble">pipeline bubble</Term>. With p GPUs and m micro-batches, its share of the time
               is:
             </>
@@ -217,7 +217,7 @@ export default function ParallelismLesson() {
           }
           ja={
             <>
-              GPipeの論文によると、mがpの4倍以上あれば、バブルはほとんど気にならなくなります。ただし、マイクロバッチを増やすことにも代償があります。それぞれの活性化が、バックワードパスが戻ってくるまでメモリで待つからです。2021年のMegatron-LMが使った1F1Bというスケジュールは、バックワードパスができるようになったらすぐに実行します。バブルは変わりませんが、1つ目のGPUが保持するマイクロバッチは、m個ではなく最大p個で済みます。
+              GPipeの論文によると、mがpの4倍以上あれば、バブルはほとんど気にならなくなります。ただし、マイクロバッチを増やすことにも代償があります。各マイクロバッチの活性化は、そのバックワードパスが戻ってくるまでメモリに保持されるからです。2021年のMegatron-LMが使った1F1Bというスケジュールは、バックワードパスを実行できるようになった時点ですぐに実行します。バブルは変わりませんが、1つ目のGPUが保持するマイクロバッチは、m個ではなく最大p個で済みます。
             </>
           }
         />
@@ -258,7 +258,7 @@ export default function ParallelismLesson() {
               <Term id="expertParallelism">エキスパート並列</Term>
               では、GPUごとに違うエキスパートを持たせ、
               <Term id="allToAll">オールトゥオール</Term>
-              で、各トークンを担当のエキスパートがいるGPUへ送り、また送り返します。2020年に、GoogleのGShardはこの方法で、6,000億パラメータのモデルを4日間で学習しました。使ったのは、Googleが自社で作ったニューラルネットワーク用のチップであるTPU
+              で、各トークンを担当のエキスパートがいるGPUへ送り、また元のGPUへ送り返します。2020年に、GoogleのGShardはこの方法で、6,000億パラメータのモデルを4日間で学習しました。使ったのは、Googleが自社で作ったニューラルネットワーク用のチップであるTPU
               v3の、2,048個のコアです。
             </>
           }
@@ -281,8 +281,8 @@ export default function ParallelismLesson() {
               大きな学習では、これらを組み合わせた
               <Term id="threeDParallelism">3次元並列</Term>
               を使います。それぞれの方法は、通信の量に合った場所に置きます。テンソル並列はすべての層で通信するので、1台のサーバーの中で使います。パイプライン並列は境目の活性化しか送らないので、サーバーをまたいでも使えます。データ並列が勾配を送るのは1ステップに1回なので、いちばん外側に置きます。2021年のMegatron-LMはこの方法で、1兆パラメータのモデルを3,072台のGPUで、ピーク性能の52%で学習しました。2024年のLlama
-              3 405Bは、8台のGPUでのテンソル並列、16段のパイプライン、128個のデータ並列のコピーを使いました。8 × 16 × 128
-              = 16,384台のGPUです。
+              3 405Bは、8台のGPUでのテンソル並列、16段のパイプライン、128個のデータ並列のコピーを使いました。合わせて 8 × 16 ×
+              128 = 16,384台のGPUです。
             </>
           }
         />
@@ -291,7 +291,7 @@ export default function ParallelismLesson() {
         <p>
           <T
             en="Each method fixes a different limit. If the optimizer state does not fit, shard it with ZeRO or FSDP. If one layer is too big or too slow for one GPU, split its matrices. If the model has too many layers, split them into a pipeline. If it has many experts, spread the experts. And to go faster once the model fits, add data-parallel copies."
-            ja="それぞれの方法は、違う限界を解決します。オプティマイザの状態が入らないなら、ZeROやFSDPでシャーディングします。1つの層が、1台のGPUには大きすぎるか遅すぎるなら、その行列を分けます。層が多すぎるなら、パイプラインに分けます。エキスパートが多いなら、エキスパートを散らします。そして、モデルが入ったあとでさらに速くしたいなら、データ並列のコピーを増やします。"
+            ja="それぞれの方法が解決する限界は違います。オプティマイザの状態が入らないなら、ZeROやFSDPでシャーディングします。1つの層が、1台のGPUには大きすぎるか遅すぎるなら、その行列を分けます。層が多すぎるなら、パイプラインに分けます。エキスパートが多いなら、エキスパートを複数のGPUに分散させます。そして、モデルが入ったあとでさらに速くしたいなら、データ並列のコピーを増やします。"
           />
         </p>
       </Callout>

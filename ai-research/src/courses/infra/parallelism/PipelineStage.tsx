@@ -28,7 +28,7 @@ export function PipelineStage() {
         <Slider label={{ en: "GPUs in the pipeline, p", ja: "パイプラインのGPU数 p" }} value={stages} min={2} max={8} step={1} onChange={setStages} />
         <Slider label={{ en: "Micro-batches, m", ja: "マイクロバッチの数 m" }} value={micro} min={1} max={16} step={1} onChange={setMicro} />
       </div>
-      <Canvas height={stages * ROW + 30} label={{ en: "A timeline of the pipeline, one row per GPU", ja: "パイプラインのタイムライン。1行が1つのGPU" }}>
+      <Canvas height={stages * ROW + 30} label={{ en: "A timeline of the pipeline, one row per GPU", ja: "パイプラインのタイムライン。1行が1台のGPU" }}>
         {({ w, narrow }) => {
           const left = narrow ? 44 : 56;
           const unit = (w - left - 4) / sum.time;
@@ -95,7 +95,7 @@ export function PipelineStage() {
         {micro === 1 ? (
           <T
             en={`With one micro-batch, only one GPU works at a time. The other ${stages - 1} wait, so ${pct(sum.bubble)} of all GPU time is idle.`}
-            ja={`マイクロバッチが1つだと、一度に働けるGPUは1つだけです。ほかの${stages - 1}つは待っているので、GPUの時間全体の${pct(sum.bubble)}が待ち時間になります。`}
+            ja={`マイクロバッチが1つだと、一度に働けるGPUは1台だけです。ほかの${stages - 1}台は待っているので、GPUの時間全体の${pct(sum.bubble)}が待ち時間になります。`}
           />
         ) : schedule === "gpipe" ? (
           <T

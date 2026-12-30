@@ -23,7 +23,7 @@ export default function InferenceLesson() {
               <Term id="weight">weights</Term>, so prefill keeps the arithmetic busy, much like training. Then the{" "}
               <Term id="decodePhase">decode phase</Term> makes one new token per pass. Each pass reads every weight
               from <Term id="hbm">HBM</Term> to do about 2 <Term id="flop">FLOPs</Term> with it per sequence. Decoding is
-              therefore <Term id="memoryBound">memory-bound</Term>: its speed is set by memory bandwidth, the left side
+              therefore <Term id="memoryBound">memory-bound</Term>. Its speed is set by memory bandwidth, as on the left side
               of the roofline in <a href="#infra/gpu-cuda">GPU architecture and CUDA programming</a>.
             </>
           }
@@ -37,9 +37,9 @@ export default function InferenceLesson() {
               <Term id="weight">重み</Term>
               の1回の読み込みを共有するので、学習と同じように演算ユニットを忙しく働かせられます。そのあとの
               <Term id="decodePhase">デコード段階</Term>
-              では、1回の計算ごとに新しいトークンを1つ作ります。1回ごとにすべての重みを
+              では、1回の計算ごとに新しいトークンを1つ作ります。その計算のたびにすべての重みを
               <Term id="hbm">HBM</Term>
-              から読み、それを使う
+              から読みますが、読んだ重みを使う
               <Term id="flop">FLOP</Term>
               は1系列あたり約2回です。そのためデコードは
               <Term id="memoryBound">メモリ律速</Term>
@@ -104,8 +104,8 @@ export default function InferenceLesson() {
               For OPT-13B, the vLLM paper counts 800 KB per token, with 1,024 bytes to a KB, so one request of 2,048 tokens needs 1.6 GB. Noam
               Shazeer proposed in 2019 to let all <Term id="attentionHead">attention heads</Term> share one set of keys
               and values. <Term id="groupedQueryAttention">Grouped-query attention</Term>, from Joshua Ainslie and
-              colleagues in 2023, sits in between: groups of heads share. Llama 3 70B has 64 query heads but only 8 heads
-              of keys and values, so its cache is 8 times smaller than it would be.
+              colleagues in 2023, sits in between. Each group of heads shares one set. Llama 3 70B has 64 query heads but only 8 heads
+              of keys and values, so its cache is 8 times smaller than it would be without sharing.
             </>
           }
           ja={
@@ -153,7 +153,7 @@ export default function InferenceLesson() {
             <>
               多くの系列をまとめてデコードすると、重みを1回読むだけで全員分を計算できます。そのため
               <Term id="batch">バッチ</Term>
-              にすれば、KVキャッシュがメモリを埋めるまでは、1秒あたりのトークン数をほとんどただで増やせます。ただし、1ステップは少しずつ遅くなるので、各ユーザーが1トークンを待つ時間は長くなります。これが、1人のユーザーが待つ時間であるレイテンシと、全員が1秒に受け取るトークン数であるスループットの間の、トレードオフです。また、リクエストが終わるタイミングはばらばらです。バッチの中でいちばん長い答えを待つと、終わったリクエストの分のGPUは何もしません。2022年のOrcaが示した
+              にすれば、KVキャッシュがメモリを埋めるまでは、1秒あたりのトークン数をほとんどただで増やせます。ただし、1ステップは少しずつ遅くなるので、各ユーザーが1トークンを待つ時間は長くなります。これが、レイテンシ（1人のユーザーが待つ時間）とスループット（全員が1秒に受け取るトークン数）の間のトレードオフです。また、リクエストが終わるタイミングはばらばらです。バッチがいちばん長い答えを待つと、終わったリクエストの分のGPUは何もせずに待つことになります。2022年のOrcaが示した
               <Term id="continuousBatching">連続バッチ処理</Term>
               では、ステップごとにリクエストが加わったり抜けたりできます。著者らは、GPT-3
               175Bで、同じレイテンシのまま、NVIDIAのFasterTransformerの36.9倍のスループットが出たと報告しています。
@@ -165,19 +165,19 @@ export default function InferenceLesson() {
         <T
           en={
             <>
-              The cache itself wastes memory too. Systems that reserve one long block per request for the longest
-              possible answer used only 20.4% to 38.2% of their KV memory for real tokens, the vLLM paper measured in
-              2023. Woosuk Kwon and colleagues borrowed an idea from operating systems: a{" "}
+              The cache itself wastes memory too. The vLLM paper measured in 2023 that systems that reserve one long block per request for the longest
+              possible answer used only 20.4% to 38.2% of their KV memory for real tokens. Woosuk Kwon and colleagues
+              borrowed an idea from operating systems. A{" "}
               <Term id="pagedKvCache">paged KV cache</Term> hands out small fixed-size blocks as a sequence grows. Almost
               nothing is wasted, and they reported 2 to 4 times the throughput.
             </>
           }
           ja={
             <>
-              キャッシュそのものも、メモリをむだにします。2023年のvLLMの論文によると、ありうるいちばん長い答えのために、リクエストごとに長い1つの領域を確保しておく方式では、KVキャッシュのメモリのうち実際のトークンに使われていたのは20.4%から38.2%だけでした。Woosuk
+              キャッシュそのものも、メモリを無駄にします。2023年のvLLMの論文によると、ありうるいちばん長い答えのために、リクエストごとに長い1つの領域を確保しておく方式では、KVキャッシュのメモリのうち実際のトークンに使われていたのは20.4%から38.2%だけでした。Woosuk
               Kwonらは、オペレーティングシステムの考え方を借りました。
               <Term id="pagedKvCache">ページ化KVキャッシュ</Term>
-              では、系列が伸びるのに合わせて、決まった大きさの小さなブロックを配ります。むだはほとんどなくなり、スループットは2倍から4倍になったと報告されています。
+              では、系列が伸びるのに合わせて、決まった大きさの小さなブロックを配ります。無駄はほとんどなくなり、スループットは2倍から4倍になったと報告されています。
             </>
           }
         />
@@ -212,7 +212,7 @@ export default function InferenceLesson() {
               <Term id="draftModel">ドラフトモデル</Term>
               がk個のトークンを提案し、大きなターゲットモデルがk個をまとめて確かめます。ターゲットの確率をp、ドラフトの確率をqとすると、トークンxを確率
               min(1, p(x) / q(x))
-              で受け入れます。最初に却下したところで、pからqを取り除いた残りの確率から、代わりのトークンを引きます。こうして出てくるトークンは、ターゲットの確率に正確に従います。Leviathanらは、T5-XXLで2〜3倍、Chenらは、Chinchilla
+              で受け入れます。最初に却下が出た時点で、pからqを取り除いた残りの確率から、代わりのトークンをサンプリングします。こうして出てくるトークンは、ターゲットの確率に正確に従います。Leviathanらは、T5-XXLで2〜3倍、Chenらは、Chinchilla
               70Bで2〜2.5倍速くなったと報告しています。
             </>
           }
@@ -231,7 +231,7 @@ export default function InferenceLesson() {
         <p>
           <T
             en="The made-up language here has six tokens, and both models are tables of next-token probabilities. Real drafts are smaller language models. Leviathan's team paired T5-XXL, with 11 billion parameters, with T5-small, with 77 million, and Chen's team trained a 4-billion-parameter draft for Chinchilla 70B. The acceptance rule is the same, and so is the guarantee: speculative decoding changes the speed, never the answer's probabilities."
-            ja="ここで使った言語は、トークンが6つしかない作りものです。また、2つのモデルは、次のトークンの確率の表です。実際のドラフトは、もっと小さな言語モデルです。Leviathanらは110億パラメータのT5-XXLに7,700万パラメータのT5-smallを組み合わせ、Chenらは、Chinchilla 70Bのために40億パラメータのドラフトを学習しました。それでも、受け入れの規則は同じで、保証も同じです。投機的デコーディングが変えるのは速さだけで、答えの確率は変えません。"
+            ja="ここで使った言語は、トークンが6つしかない架空のものです。また、2つのモデルはどちらも、次のトークンの確率を並べた表です。実際のドラフトは、もっと小さな言語モデルです。Leviathanらは110億パラメータのT5-XXLに7,700万パラメータのT5-smallを組み合わせ、Chenらは、Chinchilla 70Bのために40億パラメータのドラフトを学習しました。それでも、受け入れの規則も保証も同じです。投機的デコーディングが変えるのは速さだけで、答えの確率は変えません。"
           />
         </p>
       </Callout>

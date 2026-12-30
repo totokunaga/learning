@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "In each reduce-scatter step, every GPU sends one chunk to its neighbor, which adds it to its own copy of that chunk. After N − 1 steps, each GPU holds the full sum of one chunk. The all-gather then passes the finished chunks around until everyone has all of them.\n\nThe data per GPU stays below twice the array however large N is, which is the best any all-reduce can do. All links are busy in every step. The weak point is latency: there are 2(N − 1) steps, so for small messages on many GPUs, tree algorithms with logarithmic latency do better.",
-      ja: "リデュース・スキャッタの各ステップでは、どのGPUもチャンクを1つ隣へ送り、受け取った側はそれを自分のチャンクに足します。N − 1ステップのあと、各GPUは1つのチャンクの完全な合計を持ちます。そのあとのオールギャザーで、完成したチャンクを輪の上で回し、全員がすべてのチャンクを持つようにします。\n\nGPUあたりのデータ量は、Nがどれだけ大きくても配列の2倍未満で、どんなオールリデュースでもこれより少なくはできません。また、どのステップでもすべてのリンクが働いています。弱点はレイテンシです。ステップが 2(N − 1) 回あるので、GPUが多くメッセージが小さいときは、レイテンシが対数でしか増えない木の形の方法のほうが速くなります。",
+      ja: "リデュース・スキャッタの各ステップでは、どのGPUもチャンクを1つ隣へ送り、受け取った側はそれを自分のチャンクに足します。N − 1ステップのあと、各GPUは1つのチャンクの完全な合計を持ちます。そのあとのオールギャザーで、完成したチャンクを輪の上で回し、全員がすべてのチャンクを持つようにします。\n\nGPUあたりのデータ量は、Nがどれだけ大きくても配列の2倍未満で、どんなオールリデュースでもこれより少なくはできません。また、どのステップでもすべてのリンクが働いています。弱点はレイテンシです。ステップが 2(N − 1) 回あるので、GPUが多くメッセージが小さいときは、レイテンシが対数でしか増えない木構造の方式のほうが速くなります。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Look at a profile of one step: how long the all-reduces take and whether they overlap the backward pass. With data parallelism, the gradient traffic per GPU barely changes with N, but each byte now goes over 50 GB/s instead of 450 GB/s.\n\nIf tensor parallelism spans servers, move it back inside a server and use data or pipeline parallelism across servers. Check that the network is really used: the right network interfaces, one port per GPU, and NCCL picking the fast transport. Then tune bucket sizes and overlap, or raise the per-GPU batch so that each step has more compute to hide the communication.",
-      ja: "まず、1ステップのプロファイルを見ます。オールリデュースにどれだけかかっているか、バックワードパスと重なっているかを確かめるのです。データ並列なら、GPUあたりの勾配の通信量はNが増えてもほとんど変わりませんが、1バイトごとに通る道が450GB/sから50GB/sになります。\n\nテンソル並列がサーバーをまたいでいるなら、それをサーバーの中に戻し、サーバーの間ではデータ並列かパイプライン並列を使います。ネットワークが本当に使われているかも確かめます。正しいネットワークのインターフェースか、GPUごとに1つのポートがあるか、NCCLが速い経路を選んでいるか、といった点です。そのうえで、バケットの大きさや重ね方を調整するか、GPUごとのバッチを大きくして、通信を隠せるだけの計算を1ステップに持たせます。",
+      ja: "まず、1ステップのプロファイルを見て、オールリデュースにどれだけ時間がかかっているか、バックワードパスと重なっているかを確かめます。データ並列なら、GPUあたりの勾配の通信量はNが増えてもほとんど変わりませんが、各バイトが通る経路の速さが450GB/sから50GB/sに落ちます。\n\nテンソル並列がサーバーをまたいでいるなら、それをサーバーの中に戻し、サーバーの間ではデータ並列かパイプライン並列を使います。ネットワークが本当に使われているかも確かめます。正しいネットワークのインターフェースか、GPUごとに1つのポートがあるか、NCCLが速い経路を選んでいるか、といった点です。そのうえで、バケットの大きさや重ね方を調整するか、GPUごとのバッチを大きくして、通信を隠せるだけの計算を1ステップに持たせます。",
     },
   },
 ];

@@ -33,15 +33,15 @@ export default function DistributedLesson() {
               <Term id="flop">FLOP</Term>
               が必要でした。H100という
               <Term id="gpu">GPU</Term>
-              は1台あたり1秒に約400兆FLOPをこなしていたので、1台だけなら約3,000年かかる計算です。その前に、メモリの問題があります。Adamと
+              は1台あたり1秒に約400兆FLOPをこなしていたので、1台だけなら約3,000年かかる計算です。しかも、それ以前にメモリが足りません。Adamと
               <Term id="mixedPrecision">混合精度学習</Term>
               を使うと、4,050億個の
               <Term id="parameter">パラメータ</Term>
-              には約6.5TBが必要です。これは
+              には約6.5TBが必要です。この値は
               <a href="#infra/gpu-memory">GPUメモリの管理</a>
-              のページの考え方で計算でき、H100の80台分を超えます。そこでMetaは、最大16,384台のH100からなる
+              のページの考え方で計算でき、H100 80台分の容量を超えます。そこでMetaは、最大16,384台のH100からなる
               <Term id="gpuCluster">GPUクラスタ</Term>
-              で学習しました。1台のサーバーには8台のGPUが入っています。16,384台に分ければ、3,000年は約67日に縮まります。
+              で学習しました。各サーバーには8台のGPUが載っています。16,384台に分ければ、3,000年は約67日に縮まります。
             </>
           }
         />
@@ -49,7 +49,7 @@ export default function DistributedLesson() {
       <p>
         <T
           en="Clusters have grown fast. Each row gives the chips that a paper reports for training its largest model. Some papers give only the type of chip."
-          ja="クラスタは急速に大きくなってきました。次の表は、それぞれの論文が、いちばん大きなモデルの学習に使ったと報告しているチップです。チップの種類しか書いていない論文もあります。"
+          ja="クラスタは急速に大きくなってきました。次の表の各行は、それぞれの論文が、いちばん大きなモデルの学習に使ったと報告しているチップです。チップの種類しか書いていない論文もあります。"
         />
       </p>
       <div className="ix-scroll">
@@ -84,7 +84,7 @@ export default function DistributedLesson() {
       </div>
 
       <h2>
-        <T en="Copies that stay the same" ja="同じであり続けるコピー" />
+        <T en="Copies that stay the same" ja="ずっと同じままのコピー" />
       </h2>
       <p>
         <T
@@ -118,7 +118,7 @@ export default function DistributedLesson() {
         title={{ en: "Four copies, one model", ja: "4つのコピー、1つのモデル" }}
         hint={{
           en: "Play it with 4 workers and the all-reduce. Do the lines ever separate? Then choose Each copy uses its own and play again. Which copy ends up steepest, and why?",
-          ja: "4ワーカーで、オールリデュースをして再生します。直線が分かれることはあるでしょうか？次に「各コピーが自分の勾配を使う」を選んで、もう一度再生します。いちばん傾きが急になるのはどのコピーで、それはなぜでしょうか？",
+          ja: "ワーカーを4にし、「勾配をオールリデュースする」を選んで再生します。直線が分かれることはあるでしょうか？次に「各コピーが自分の勾配を使う」を選んで、もう一度再生します。いちばん傾きが急になるのはどのコピーで、それはなぜでしょうか？",
         }}
       >
         <DataParallelStage />
@@ -127,7 +127,7 @@ export default function DistributedLesson() {
         <T
           en={
             <>
-              This is <Term id="synchronousTraining">synchronous training</Term>: no copy starts the next step until the
+              This is <Term id="synchronousTraining">synchronous training</Term>. No copy starts the next step until the
               all-reduce of this one is done. So a step takes as long as the slowest GPU, and one{" "}
               <Term id="straggler">straggler</Term> slows down all the rest. The examples that one update uses, added
               over all the copies, are the <Term id="globalBatchSize">global batch size</Term>. It is the number of
@@ -147,7 +147,7 @@ export default function DistributedLesson() {
               <Term id="globalBatchSize">グローバルバッチサイズ</Term>
               です。これは、コピーの数 × 1コピーあたりの系列数 ×
               <Term id="gradientAccumulation">勾配累積</Term>
-              のパスの数 × 1系列のトークン数で決まります。そして、ハードウェアだけでなく、学習の設定として選ぶ値でもあります。Llama 3
+              のパスの数 × 1系列のトークン数で決まります。また、これはハードウェアだけで決まる値ではなく、学習の設定として選ぶ値でもあります。Llama 3
               405Bは、1回の更新を400万トークンで始め、2億5,200万トークンを学習したあとで800万に、2.87兆トークンのあとで1,600万に増やしました。
             </>
           }
@@ -192,7 +192,7 @@ export default function DistributedLesson() {
         <p>
           <T
             en="In 54 days of training Llama 3 405B, the job stopped 466 times, about once every three hours. 47 stops were planned maintenance. Of the 419 unexpected ones, about 78% came from confirmed or suspected hardware problems, and GPUs alone caused 58.7%. People had to step in only three times. Automation handled the rest, and the cluster spent more than 90% of its time on useful training. In 2022, the team behind OPT-175B, on 992 A100s, reported at least 35 manual restarts and more than 100 machines taken out of the run over two months."
-            ja="Llama 3 405Bの学習のうちの54日間で、ジョブは466回止まりました。約3時間に1回です。そのうち47回は予定されたメンテナンスでした。予定外の419回のうち、約78%はハードウェアの問題（確認されたもの、または疑われるもの）が原因で、GPUだけで58.7%を占めました。人が手を出す必要があったのは3回だけで、残りは自動で処理されました。そのおかげで、クラスタは時間の90%以上を役に立つ学習に使えました。2022年には、992台のA100でOPT-175Bを学習したチームが、2か月の間に少なくとも35回の手動での再起動があり、100台を超えるマシンを外す必要があったと報告しています。"
+            ja="Llama 3 405Bの学習のうちの54日間で、ジョブは466回止まりました。約3時間に1回です。そのうち47回は予定されたメンテナンスでした。予定外の419回のうち、約78%はハードウェアの問題（確認されたもの、または疑われるもの）が原因で、GPUだけで58.7%を占めました。人の介入が必要だったのは3回だけで、残りは自動で処理されました。また、クラスタは時間の90%以上を有効な学習に使えました。2022年には、992台のA100でOPT-175Bを学習したチームが、2か月の間に少なくとも35回の手動での再起動があり、100台を超えるマシンを外す必要があったと報告しています。"
           />
         </p>
       </Callout>

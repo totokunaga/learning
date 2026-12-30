@@ -5,7 +5,7 @@ export const interview: Interview = [
     tracks: ["scientist", "engineer"],
     question: {
       en: "Why can one large weight ruin 4-bit quantization of a whole row, and how do you fix it?",
-      ja: "大きな重みが1つあるだけで、1行全体の4ビット量子化がだめになるのはなぜですか？どう直しますか？",
+      ja: "大きな重みが1つあるだけで、1行全体の4ビット量子化が台無しになるのはなぜですか？どう直しますか？",
     },
     short: {
       en: "Because the shared scale must reach the largest value, so its steps become so wide that most small weights round to 0.",
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The 4-bit number is 70 billion × (4 + 16 / 128) bits = 70 billion × 4.125 bits, about 36 GB. The 16-bit model must be split over two GPUs. The 8-bit one fits on one, but leaves only about 10 GB for the cache and the activations.\n\nDecoding speed follows the bytes. On an H100 at 3.35 TB per second, reading 36 GB takes at least about 11 ms, so one user gets at most about 93 tokens per second. In 16 bits on two GPUs, each reads 70 GB, at least about 21 ms per token, before any communication between them.",
-      ja: "4ビットの値は、700億 × (4 + 16 / 128) ビット = 700億 × 4.125ビットで、約36GBです。16ビットのモデルは2台のGPUに分ける必要があります。8ビットなら1台に入りますが、キャッシュと活性化に使えるのは約10GBしかありません。\n\nデコードの速さは、読むバイト数で決まります。1秒に3.35TBを読めるH100で36GBを読むと、少なくとも約11ミリ秒かかるので、ユーザー1人あたり最大で1秒に約93トークンです。16ビットで2台に分けると、各GPUが70GBを読むので、GPU同士の通信を別にしても、1トークンに少なくとも約21ミリ秒かかります。",
+      ja: "4ビットの値は、700億 × (4 + 16 / 128) ビット = 700億 × 4.125ビットで、約36GBです。16ビットのモデルは2台のGPUに分ける必要があります。8ビットなら1台に入りますが、キャッシュと活性化に使えるのは約10GBしかありません。\n\nデコードの速さは、読むバイト数で決まります。1秒に3.35TBを読めるH100で36GBを読むと、少なくとも約11ミリ秒かかるので、ユーザー1人あたり最大で1秒に約93トークンです。16ビットで2台に分けると、各GPUが70GBを読むので、GPUどうしの通信を別にしても、1トークンに少なくとも約21ミリ秒かかります。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "fp16 has 5 exponent bits and 10 mantissa bits, bf16 has 8 and 7. Near 1, bf16's neighboring values are 0.0078 apart, eight times coarser than fp16's 0.00098. Training tolerates that noise, because each update is small and the optimizer keeps a 32-bit master copy of the weights.\n\nRange is harder to work around. Training in fp16 needs loss scaling: multiply the loss before the backward pass so that small gradients stay above the smallest fp16 value, then divide again before the update. bf16 converts to and from fp32 by dropping or adding 16 mantissa bits, so it needs no loss scaling.",
-      ja: "fp16は指数5ビットと仮数10ビット、bf16は指数8ビットと仮数7ビットです。1の近くでは、bf16の隣り合う値は0.0078離れていて、fp16の0.00098より8倍粗くなります。それでも学習はこの誤差に耐えられます。1回ごとの更新は小さく、オプティマイザが重みの32ビットのマスターコピーを保持するからです。\n\n範囲の問題は、回避がもっと難しくなります。fp16で学習するには、損失のスケーリングが必要です。バックワードパスの前に損失を何倍かして、小さな勾配がfp16の最小の値より下にならないようにし、更新の前にまた割り戻します。bf16とfp32の変換は、仮数の16ビットを捨てるか足すだけなので、損失のスケーリングは要りません。",
+      ja: "fp16は指数5ビットと仮数10ビット、bf16は指数8ビットと仮数7ビットです。1の近くでは、bf16の隣り合う値は0.0078離れていて、fp16の0.00098より8倍粗くなります。それでも学習はこの誤差に耐えられます。1回ごとの更新は小さく、オプティマイザが重みの32ビットのマスターコピーを保持するからです。\n\n一方、範囲の問題は回避するのがもっと難しくなります。fp16で学習するには、損失のスケーリングが必要です。バックワードパスの前に損失を何倍かに拡大して、小さな勾配がfp16の最小の値より下にならないようにし、更新の前にまた割り戻します。bf16とfp32の変換は、仮数の16ビットを捨てるか足すだけなので、損失のスケーリングは要りません。",
     },
   },
 ];

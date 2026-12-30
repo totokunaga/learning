@@ -126,7 +126,7 @@ export function OverlapStage() {
         ) : tl.comm > tl.backward ? (
           <T
             en={`The all-reduces need ${ms(tl.comm)}, more than the ${ms(tl.backward)} of backward compute, so no schedule can hide them. ${tl.buckets > 96 ? "Each bucket also pays the ring's latency, so tiny buckets add up." : "The network is the bottleneck: it needs more bandwidth, or fewer bytes."}`}
-            ja={`オールリデュースには${ms(tl.comm)}かかり、バックワードパスの計算の${ms(tl.backward)}より長いので、どう並べても隠しきれません。${tl.buckets > 96 ? "しかも、バケットごとにリングのレイテンシがかかるので、小さすぎるバケットはそれが積み重なります。" : "ネットワークがボトルネックです。帯域幅を増やすか、送るバイトを減らす必要があります。"}`}
+            ja={`オールリデュースには${ms(tl.comm)}かかり、バックワードパスの計算の${ms(tl.backward)}より長いので、どう並べても隠しきれません。${tl.buckets > 96 ? "しかも、バケットごとにリングのレイテンシがかかるので、小さすぎるバケットではそれが積み重なります。" : "ネットワークがボトルネックです。帯域幅を増やすか、送るバイトを減らす必要があります。"}`}
           />
         ) : tl.buckets === 1 ? (
           <T

@@ -99,7 +99,7 @@ const EXPLAIN: Readonly<Record<Cause, { why: Bi; fix: Bi }>> = {
   launch: {
     why: {
       en: "The kernels are tiny. Many finish in less time than the CPU needs to launch the next one, so the GPU idles between kernels, waiting for the CPU. Note the time axis: this whole step takes under 2 ms.",
-      ja: "カーネルがとても小さいのです。多くのカーネルは、CPUが次のカーネルを起動するより早く終わってしまうので、GPUはカーネルの間でCPUを待っています。時間の軸に注意しましょう。このステップは全体で2ミリ秒もかかりません。",
+      ja: "カーネルがとても小さくなっています。多くのカーネルは、CPUが次のカーネルを起動するより早く終わってしまうので、GPUはカーネルの間でCPUを待っています。時間の軸に注意しましょう。このステップは全体で2ミリ秒もかかりません。",
     },
     fix: {
       en: "The step is now captured in a CUDA graph, which the CPU launches with one call. torch.compile's reduce-overhead mode does this.",
@@ -222,7 +222,7 @@ export function TimelineStage() {
       {guess !== "none" && (
         <>
           <p className="ix-cap">
-            <T en="Where the step's time goes" ja="ステップの時間の行き先" />
+            <T en="Where the step's time goes" ja="ステップの時間の内訳" />
           </p>
           <Bars
             bars={(Object.keys(CAUSES) as Cause[]).map((c) => ({ id: c, name: CAUSES[c], value: parts[c], tone: c === "arithmetic" ? 1 : c === "memory" ? 2 : 4 }))}

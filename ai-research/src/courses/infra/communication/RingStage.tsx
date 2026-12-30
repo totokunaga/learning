@@ -127,7 +127,7 @@ export function RingStage() {
         {frame.phase === "start" ? (
           <T
             en={`Each of ${n} GPUs has its own gradient, cut into ${n} chunks. Every GPU needs the sums: ${sums.join(", ")}.`}
-            ja={`${n}台のGPUが、それぞれ自分の勾配を持っていて、${n}つのチャンクに切ってあります。すべてのGPUが必要なのは、その合計 ${sums.join("、")} です。`}
+            ja={`${n}台のGPUがそれぞれ自分の勾配を持ち、それを${n}個のチャンクに切ってあります。すべてのGPUが必要とするのは、その合計 ${sums.join("、")} です。`}
           />
         ) : frame.phase === "reduce-scatter" ? (
           <T
@@ -137,7 +137,7 @@ export function RingStage() {
         ) : (
           <T
             en={`The finished chunks travel around the ring, and each GPU copies what it receives.${player.i === frames.length - 1 ? ` Done: every GPU has ${sums.join(", ")}, after sending ${2 * (n - 1)} chunks, which is ${((2 * (n - 1)) / n).toFixed(2)} times its array.` : ""}`}
-            ja={`完成したチャンクがリングを回り、各GPUは受け取ったものをそのまま写します。${player.i === frames.length - 1 ? `完了です。どのGPUも ${sums.join("、")} を持っています。各GPUが送ったのは${2 * (n - 1)}チャンクで、自分の配列の${((2 * (n - 1)) / n).toFixed(2)}倍です。` : ""}`}
+            ja={`完成したチャンクがリングを回り、各GPUは受け取ったものをそのままコピーします。${player.i === frames.length - 1 ? `完了です。どのGPUも ${sums.join("、")} を持っています。各GPUが送ったのは${2 * (n - 1)}チャンクで、自分の配列の${((2 * (n - 1)) / n).toFixed(2)}倍です。` : ""}`}
           />
         )}
       </Readout>

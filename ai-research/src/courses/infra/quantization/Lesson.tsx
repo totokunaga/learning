@@ -64,9 +64,9 @@ export default function QuantizationLesson() {
               は
               <Term id="memoryBound">メモリ律速</Term>
               なので、速さは1トークンごとに読む重みのバイト数で決まります。Llama 3
-              70Bの重みは16ビットで140GBあり、80GBのH100が2台必要です。4ビットなら約36GBで、1台に入り、
+              70Bの重みは16ビットで140GBあり、80GBのH100が2台必要です。4ビットなら約36GBになるので1台に入り、
               <Term id="kvCache">KVキャッシュ</Term>
-              の場所も確保できます。
+              を置く余裕も残ります。
             </>
           }
         />
@@ -92,11 +92,11 @@ export default function QuantizationLesson() {
               <Term id="floatingPoint">浮動小数点数</Term>
               です。1つの数を、1.25 × 2³
               のように、符号、指数、仮数の3つで保存します。指数のビットが、いちばん小さな数からいちばん大きな数までの範囲を決めます。仮数のビットは、その間の数がどれだけ細かく並ぶかを決めます。32ビットの形式fp32は1985年のIEEE
-              754規格から来ていて、16ビットのfp16は2008年にこの規格に加わりました。fp16の指数は5ビットしかないので、65,504より大きな数は入らず、小さな
+              754規格で定められ、16ビットのfp16は2008年にこの規格に加わりました。fp16の指数は5ビットしかないので、65,504より大きな数は入らず、小さな
               <Term id="gradient">勾配</Term>
               は0に丸められてしまいます。Google Brainが考えた
               <Term id="bf16">bfloat16</Term>
-              は、fp32と同じ8ビットの指数を保持し、仮数を7ビットに減らした形式です。GoogleのTPUと、2020年のA100以降のNVIDIAのGPUは、この形式のまま計算できます。2022年には、NVIDIA、Arm、Intelが2つの8ビット形式を提案しました。仮数の多いE4M3は、重みと活性化（ある層から次の層へ渡すベクトル）のためのものです。範囲の広いE5M2は、勾配のためのものです。
+              は、fp32と同じ8ビットの指数を保持し、仮数を7ビットに減らした形式です。GoogleのTPUと、2020年のA100以降のNVIDIAのGPUは、この形式のまま計算できます。2022年には、NVIDIA、Arm、Intelが2つの8ビット形式を提案しました。仮数の多いE4M3は、重みと活性化（ある層から次の層へ渡すベクトル）のためのものです。一方、範囲の広いE5M2は勾配のためのものです。
             </>
           }
         />
@@ -107,14 +107,14 @@ export default function QuantizationLesson() {
             <>
               Integer formats such as INT8 and INT4 have no exponent. Their values are evenly spaced whole numbers, from
               −127 to 127 or from −7 to 7, so a stored integer means something only together with a scale, the subject
-              of the next section. Integer arithmetic is cheap to build. Google's first TPU, in use from 2015, ran
+              of the next section. Hardware for integer arithmetic is cheap to build. Google's first TPU, in use from 2015, ran
               networks on 65,536 units that multiply and add 8-bit integers. The <Term id="tensorCore">Tensor Cores</Term>{" "}
               of an H100 do 1,979 trillion 8-bit operations per second, twice their rate in bf16.
             </>
           }
           ja={
             <>
-              INT8やINT4のような整数の形式には、指数がありません。値は等間隔に並んだ整数で、−127から127まで、あるいは−7から7までです。そのため、保存した整数は、次の節で説明するスケールと組み合わせて、はじめて意味を持ちます。整数の演算は、安く作れます。2015年から使われたGoogleの最初のTPUは、8ビットの整数を掛けて足す65,536個のユニットでネットワークを動かしました。H100の
+              INT8やINT4のような整数の形式には、指数がありません。値は等間隔に並んだ整数で、−127から127まで、あるいは−7から7までです。そのため、保存した整数は、次の節で説明するスケールと組み合わせて、はじめて意味を持ちます。整数の演算器は安く作れます。2015年から使われたGoogleの最初のTPUは、8ビットの整数を掛けて足す65,536個のユニットでネットワークを動かしました。H100の
               <Term id="tensorCore">Tensorコア</Term>
               は、8ビットの演算を1秒に1,979兆回行います。bf16の2倍の速さです。
             </>
@@ -210,7 +210,7 @@ export default function QuantizationLesson() {
           ja={
             <>
               <Term id="relu">ReLU</Term>
-              の出力のように、決して負にならない、偏った数もあります。対称な目盛りでは、負の側の半分がむだになります。そこで使うのが
+              の出力のように、決して負にならない、偏った数もあります。対称な目盛りでは、負の側の半分が無駄になります。そこで使うのが
               <Term id="zeroPoint">ゼロ点</Term>
               zです。0を表す整数のことで、q = round(w / s) + z とします。こうすると、0から 2<sup>b</sup> − 1
               までの整数で、いちばん小さな値からいちばん大きな値までの範囲をちょうど覆えます。この方式は、2018年にGoogleのBenoit
@@ -261,12 +261,12 @@ export default function QuantizationLesson() {
           }
           ja={
             <>
-              多くの数が1つのスケールを共有すると、その中でいちばん大きな数が、全員の刻みを決めてしまいます。2022年、Tim
+              多くの数が1つのスケールを共有すると、その中でいちばん大きな数が、すべての数の刻みを決めてしまいます。2022年、Tim
               Dettmersらは、大規模言語モデルの中でこれが実際に問題になることを見つけました。約67億
               <Term id="parameter">パラメータ</Term>
               以上のモデルでは、隠れ層のベクトルのごく一部の次元、つまり
               <Term id="outlierFeature">外れ値特徴</Term>
-              が、ほかの次元の最大20倍の値をとります。その大きさのモデルでは、こうした値が1系列あたり約15万個見つかりましたが、どれもわずか6つの次元に集まっていました。これらの次元は層への入力の約0.1%にすぎないのに、0にするとモデルの予測は大きく悪くなりました。Dettmersらの方法LLM.int8()は、この少数の次元だけを16ビットで掛け算し、残りの99.9%を8ビットで計算します。
+              が、ほかの次元の最大20倍の値をとります。その大きさのモデルでは、こうした値が1系列あたり約15万個見つかりましたが、どれもわずか6つの次元に集まっていました。これらの次元は層への入力の約0.1%にすぎないのに、0にするとモデルの予測は大きく悪くなりました。Dettmersらの方法であるLLM.int8()は、この少数の次元だけを16ビットで掛け算し、残りの99.9%を8ビットで計算します。
             </>
           }
         />
@@ -276,15 +276,15 @@ export default function QuantizationLesson() {
           en={
             <>
               Outlier features are activations. Weights have fewer extreme values, but the arithmetic is the same, so the
-              stage below uses a real column of GPT-2 small that has two large weights, 1.79 and −0.67, while the other
-              254 all lie between −0.24 and 0.24. The usual fix is <Term id="groupQuantization">group-wise quantization</Term>.
+              stage below uses weights. It shows a real column of GPT-2 small with two large weights, 1.79 and −0.67. The
+              other 254 all lie between −0.24 and 0.24. The usual fix is <Term id="groupQuantization">group-wise quantization</Term>.
               Each run of g weights, often 64 or 128, gets its own scale, so a large weight spoils only its own group.
               Each 16-bit scale adds 16 / g bits per weight: 0.25 bits for groups of 64, and 0.125 for groups of 128.
             </>
           }
           ja={
             <>
-              外れ値特徴は、活性化に現れます。重みには極端な値は少ないものの、計算のしくみは同じです。そこで下のステージでは、GPT-2
+              外れ値特徴は、活性化に現れます。重みには極端な値は少ないものの、計算の仕組みは同じです。そこで下のステージでは、GPT-2
               smallの本物の1列を使います。この列には1.79と−0.67という2つの大きな重みがあり、残りの254個はすべて−0.24から0.24の間にあります。よく使う対策は
               <Term id="groupQuantization">グループ単位の量子化</Term>
               です。g個（多くは64個か128個）の重みのまとまりごとに別のスケールを持たせるので、大きな重みが狂わせるのは自分のグループだけです。16ビットのスケール1つで、重み1つあたり
@@ -297,7 +297,7 @@ export default function QuantizationLesson() {
         title={{ en: "Two large weights among small ones", ja: "小さな重みの中の、2つの大きな重み" }}
         hint={{
           en: "Start with one scale for all 256, at 4 bits. How many weights become 0, and why? Switch to a scale per 64, then per 16. Which groups still lose their small weights? Then keep the outliers in 16 bits. Compare it with a scale per 64: which gives the smaller error for the same bits per weight?",
-          ja: "4ビットで、256個で1つのスケールから始めましょう。0になる重みはいくつで、それはなぜでしょうか？64個ごと、16個ごとのスケールに切り替えると、小さな重みを失うのはどのグループでしょうか？次に、外れ値を16ビットで保持します。64個ごとのスケールと比べると、重み1つあたりのビット数が同じとき、誤差が小さいのはどちらでしょうか？",
+          ja: "4ビット、256個全体で1つのスケールという設定から始めましょう。0になる重みはいくつで、それはなぜでしょうか？64個ごと、16個ごとのスケールに切り替えると、小さな重みを失うのはどのグループでしょうか？次に、外れ値を16ビットで保持します。64個ごとのスケールと比べると、重み1つあたりのビット数が同じとき、誤差が小さいのはどちらでしょうか？",
         }}
       >
         <OutlierStage />
@@ -323,7 +323,7 @@ export default function QuantizationLesson() {
           ja={
             <>
               <Term id="postTrainingQuantization">学習後量子化</Term>
-              は、学習を終えたモデルを丸める方法で、使うのは多くても少数の入力例だけです。各重みをいちばん近い点に丸めるだけでも8ビットならうまくいきますが、3ビットや4ビットでは誤差が積み重なります。2022年のGPTQは、層の重みを1列ずつ丸めながら、まだ丸めていない重みを調整して、それまでの誤差を打ち消します。128個の文章を例として使い、OPT-175BとBLOOM-176Bを約4
+              は、学習を終えたモデルを丸める方法で、使うのは多くても少数の入力例だけです。各重みをいちばん近い点に丸めるだけでも8ビットならうまくいきますが、3ビットや4ビットでは誤差が積み重なります。2022年のGPTQは、層の重みを1列ずつ丸めながら、まだ丸めていない重みを調整して、それまでの誤差を打ち消します。入力例には128個の文章を使い、OPT-175BとBLOOM-176Bを約4
               GPU時間で3ビットや4ビットに丸めました。4ビットでは、単純に丸めただけだとOPT-175Bの
               <Term id="perplexity">パープレキシティ</Term>
               が2.2悪くなったのに対し、GPTQでは0.03しか悪くなりませんでした。2023年のAWQは、いちばん大きな活性化と掛け合わされる約1%の重みを守るだけで、誤差の多くが消えることを見つけました。AWQは、丸める前にそのチャネルを大きくスケールして、これらの重みを守ります。
@@ -338,7 +338,7 @@ export default function QuantizationLesson() {
               <Term id="quantizationAwareTraining">Quantization-aware training</Term> rounds during training instead. The{" "}
               <Term id="forwardPass">forward pass</Term> uses the rounded weights, so the <Term id="loss">loss</Term> sees
               the rounding error. The weights themselves stay in full precision, so that small gradient steps can still
-              move them, and the model learns weights that still work after rounding. The price is more training, which the
+              move them. The model learns weights that still work after rounding. The price is more training, which the
               GPTQ authors call extremely expensive for models with billions of parameters.
             </>
           }
@@ -358,17 +358,17 @@ export default function QuantizationLesson() {
         <T
           en={
             <>
-              The two meet in fine-tuning. <Term id="qlora">QLoRA</Term> stores a frozen model in 4 bits and trains small
+              Fine-tuning combines the two. <Term id="qlora">QLoRA</Term> stores a frozen model in 4 bits and trains small
               16-bit adapters on top. Its authors fine-tuned a 65-billion-parameter model on one 48 GB GPU.{" "}
               <a href="#align/peft">Parameter-efficient fine-tuning (LoRA, QLoRA)</a> shows how the adapters work.
             </>
           }
           ja={
             <>
-              この2つは、ファインチューニングで出会います。
+              ファインチューニングでは、この2つを組み合わせます。
               <Term id="qlora">QLoRA</Term>
-              は、固定したモデルを4ビットで保存し、その上に16ビットの小さなアダプターをつけて学習します。著者たちは、650億パラメータのモデルを、48GBのGPU
-              1台でファインチューニングしました。アダプターのしくみは、
+              は、凍結したモデルを4ビットで保存し、その上に16ビットの小さなアダプターをつけて学習します。著者たちは、650億パラメータのモデルを、48GBのGPU
+              1台でファインチューニングしました。アダプターの仕組みは、
               <a href="#align/peft">パラメータ効率のよいファインチューニング（LoRA、QLoRA）</a>
               のページで説明しています。
             </>
@@ -379,7 +379,7 @@ export default function QuantizationLesson() {
         <p>
           <T
             en="What to quantize depends on what limits the speed. Decoding is limited by reading weights, so storing only the weights in 4 bits, and turning them back into 16 bits inside the matrix multiplication, speeds it up. Papers write this as W4A16: 4-bit weights, 16-bit activations. Prefill and training are limited by arithmetic, so both inputs of each multiplication must be 8-bit to use the faster 8-bit units, W8A8. The activations carry the outliers, which makes that harder. SmoothQuant, from 2022, divides each activation channel by a factor and multiplies the matching weights by the same factor. The product is unchanged, and the activation outliers shrink."
-            ja="何を量子化するかは、何が速さを制限しているかで決まります。デコードは重みの読み込みで制限されるので、重みだけを4ビットで保存し、行列の積の中で16ビットに戻せば速くなります。論文ではこれをW4A16（重み4ビット、活性化16ビット）と書きます。プレフィルや学習は演算で制限されるので、速い8ビットのユニットを使うには、掛け算の両方の入力を8ビットにする必要があります（W8A8）。外れ値を持つのは活性化なので、これはずっと難しくなります。2022年のSmoothQuantは、活性化の各チャネルをある係数で割り、対応する重みに同じ係数を掛けます。積は変わらず、活性化の外れ値は小さくなります。"
+            ja="何を量子化するかは、何が速さを制限しているかで決まります。デコードは重みの読み込みで制限されるので、重みだけを4ビットで保存し、行列の積の中で16ビットに戻せば速くなります。論文ではこれをW4A16（重み4ビット、活性化16ビット）と書きます。プレフィルや学習は演算で制限されるので、速い8ビットのユニットを使うには、掛け算の両方の入力を8ビットにする必要があります（W8A8）。外れ値を持つのは活性化なので、W8A8はそのぶん難しくなります。2022年のSmoothQuantは、活性化の各チャネルをある係数で割り、対応する重みに同じ係数を掛けます。積は変わらず、活性化の外れ値は小さくなります。"
           />
         </p>
       </Callout>

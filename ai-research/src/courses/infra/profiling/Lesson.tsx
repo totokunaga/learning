@@ -14,7 +14,7 @@ const STEPS: readonly CodeStep[] = [
     lines: [4, 6],
     note: {
       en: "Make one 8,192 × 8,192 matrix of bf16 numbers on the GPU and multiply it by itself a few times first. The first calls pay one-time costs, such as loading the cuBLAS library that does the multiply, so never time them.",
-      ja: "GPUの上にbf16の数で8,192 × 8,192の行列を1つ作り、まず自分自身との積を何回か計算します。最初の何回かは、行列の積を計算するcuBLASライブラリの読み込みといった一度きりの費用を払うので、その時間は測りません。",
+      ja: "GPUの上にbf16の数で8,192 × 8,192の行列を1つ作り、まず自分自身との積を何回か計算します。最初の何回かの呼び出しには、行列の積を計算するcuBLASライブラリの読み込みのような、一度きりのコストがかかります。そのため、その時間は決して測りません。",
     },
   },
   {
@@ -28,7 +28,7 @@ const STEPS: readonly CodeStep[] = [
     lines: [12, 16],
     note: {
       en: "torch.cuda.synchronize() makes the CPU wait until the GPU has finished everything queued so far. With one before and one after, t1 − t0 is the wall-clock time of the multiply. It does 2 × 8192³, about 1.1 trillion FLOPs, so on an H100 at 989 TFLOP/s it takes at least 1.1 ms.",
-      ja: "torch.cuda.synchronize() は、それまで待ち行列に入れた仕事をGPUがすべて終えるまで、CPUを待たせます。前と後ろに1回ずつ入れると、t1 − t0 は行列の積の実時間になります。計算量は 2 × 8192³ で約1.1兆FLOPなので、989 TFLOP/sのH100でも少なくとも1.1ミリ秒かかります。",
+      ja: "torch.cuda.synchronize() は、それまで待ち行列に入れた仕事をGPUがすべて終えるまで、CPUを待たせます。前後に1回ずつ呼ぶと、t1 − t0 は行列の積の実時間になります。計算量は 2 × 8192³ で約1.1兆FLOPなので、989 TFLOP/sのH100でも少なくとも1.1ミリ秒かかります。",
     },
   },
   {
@@ -71,13 +71,13 @@ export default function ProfilingLesson() {
               1974年、Donald
               Knuthは「早すぎる最適化は諸悪の根源である」と書きました。ここで大事なのは、そのあとの指摘です。測る道具を使ったプログラマたちは、プログラムのどこが遅いかという自分の予想が外れ続けることを知った、と彼は書いています。
               <Term id="profiler">プロファイラ</Term>
-              は、予想の代わりになります。CPUの各関数と、GPUの各
+              を使えば、予想に頼らずに済みます。プロファイラは、CPUの各関数と、GPUの各
               <Term id="kernel">カーネル</Term>
-              が、いつ何をしたかを記録するのです。このフェーズのレッスンは、
+              が、いつ何をしたかを記録します。このフェーズのレッスンは、
               <a href="#infra/gpu-memory">GPUメモリの管理</a>
               のページから
               <a href="#infra/quantization">量子化</a>
-              のページまで、どれも学習や推論を速くする方法を教えてくれます。プロファイルを見れば、自分のプログラムにどれが必要かがわかります。
+              のページまで、どれも学習や推論を速くする方法を扱っています。プロファイルを見れば、自分のプログラムにどれが必要かがわかります。
             </>
           }
         />
@@ -130,7 +130,7 @@ export default function ProfilingLesson() {
           }
           ja={
             <>
-              プロファイラのトレースは、働き手ごとに1行ずつ並んだタイムラインです。データの読み込み、カーネルを起動するCPUのスレッド、GPU、ネットワークの行があります。1本の棒が、1つの仕事です。まずGPUの行のすき間を探しましょう。待っているGPUは何もしていないからです。次に、そのすき間の間に、ほかの行で何が起きているかを見ます。ステップ全体の速さを決めている部分が、その
+              プロファイラのトレースは、働き手ごとに1行ずつ並んだタイムラインです。データの読み込み、カーネルを起動するCPUのスレッド、GPU、ネットワークの行があります。1本の棒が、1つの仕事です。まずGPUの行のすき間を探しましょう。待っているGPUは何もしていないからです。次に、そのすき間の時間に、ほかの行で何が起きているかを見ます。ステップ全体の速さを決めている部分が、その
               <Term id="bottleneck">ボトルネック</Term>
               です。ほかの部分をいくら速くしても、何も変わりません。
             </>
@@ -194,7 +194,7 @@ export default function ProfilingLesson() {
             <>
               NVIDIAのコマンドラインの監視ツールnvidia-smiは、
               <Term id="gpuUtilization">GPU使用率</Term>
-              を表示します。少なくとも1つのカーネルが動いていた時間の割合です。上のステージの実行Bは、演算能力の4分の1も使っていないのに、100%と表示されます。小さなカーネルが1つずっと動いているだけでも、100%になります。
+              を表示します。これは、少なくとも1つのカーネルが動いていた時間の割合です。上のステージの実行Bは、演算能力の4分の1も使っていないのに、100%と表示されます。小さなカーネルが1つずっと動いているだけでも、100%になります。
             </>
           }
         />
@@ -253,7 +253,7 @@ export default function ProfilingLesson() {
         <p>
           <T
             en="Even the best large runs use less than half of the peak. The PaLM paper lists GPT-3 at 21.3% on V100 GPUs, Megatron-Turing NLG 530B at 30.2% on 2,240 A100s, and PaLM at 46.2% on 6,144 TPU v4 chips. Llama 3 405B, in 2024, reached 38% to 43% on 8,192 to 16,384 H100s."
-            ja="大規模な学習の中で最もよいものでも、ピークの半分も使えていません。PaLMの論文によると、GPT-3はV100 GPUで21.3%、Megatron-Turing NLG 530Bは2,240台のA100で30.2%、PaLMは6,144個のTPU v4チップで46.2%でした。2024年のLlama 3 405Bは、8,192台から16,384台のH100で、38%から43%に達しました。"
+            ja="大規模な学習の中でいちばんよいものでも、ピークの半分も使えていません。PaLMの論文によると、GPT-3はV100 GPUで21.3%、Megatron-Turing NLG 530Bは2,240台のA100で30.2%、PaLMは6,144個のTPU v4チップで46.2%でした。2024年のLlama 3 405Bは、8,192台から16,384台のH100で、38%から43%に達しました。"
           />
         </p>
       </Callout>
@@ -277,7 +277,7 @@ export default function ProfilingLesson() {
             <>
               ボトルネックの種類ごとに、よく使う対策があります。メモリの読み書きに対するいちばんの対策は
               <Term id="kernelFusion">カーネル融合</Term>
-              です。同じテンソルに対する要素ごとの処理をいくつかまとめて1つのカーネルにし、テンソルをHBMから読むのを1回で済ませます。FlashAttentionの著者たちは、多くの要素ごとの演算はコンパイラが自動で融合できると述べています。2022年の彼らのカーネルは、アテンション全体を1つのカーネルに融合し、Hugging FaceやMegatron-LMの標準的な実装より3倍速くGPT-2を学習させました。対策を1つ入れるたびに、もう一度測りましょう。実行Eで起動の問題を直したときのように、ボトルネックは移ります。
+              です。同じテンソルに対する要素ごとの処理をいくつかまとめて1つのカーネルにし、テンソルをHBMから読むのを1回で済ませます。FlashAttentionの著者たちは、多くの要素ごとの演算はコンパイラが自動で融合できると述べています。2022年の彼らのカーネルは、アテンション全体を1つのカーネルに融合し、Hugging FaceやMegatron-LMの標準的な実装より3倍速くGPT-2を学習できました。対策を1つ入れるたびに、もう一度測りましょう。実行Eで起動の問題を直したときのように、ボトルネックは別の場所へ移ります。
             </>
           }
         />
@@ -308,7 +308,7 @@ export default function ProfilingLesson() {
               <td>
                 <T
                   en="Load in worker processes ahead of time (num_workers); pinned memory, from which copies to the GPU are much faster; preparing the data once, before training"
-                  ja="ワーカープロセスで先に読み込む（num_workers）。GPUへのコピーがずっと速くなる、ピン留めしたメモリを使う。学習の前に、データを一度だけ前処理しておく"
+                  ja="ワーカープロセスで先に読み込む（num_workers）。GPUへのコピーがずっと速い、ピン留めしたメモリを使う。学習の前に、データを一度だけ前処理しておく"
                 />
               </td>
             </tr>
@@ -372,7 +372,7 @@ export default function ProfilingLesson() {
         <p>
           <T
             en="Profile a few steps in the middle of training, not the first. The first steps pay one-time costs, such as loading libraries and, with torch.compile, compiling the model, so a profile of step 1 shows problems that step 1,000 does not have."
-            ja="学習の最初ではなく、途中の数ステップをプロファイルしましょう。最初のステップは、ライブラリの読み込みや、torch.compileを使うならモデルのコンパイルといった、一度きりの費用を払うので、1ステップ目のプロファイルには、1,000ステップ目にはない問題が映ります。"
+            ja="学習の最初ではなく、途中の数ステップをプロファイルしましょう。最初のステップは、ライブラリの読み込みや、torch.compileを使うならモデルのコンパイルといった一度きりのコストがかかるので、1ステップ目のプロファイルには、1,000ステップ目にはない問題が映ります。"
           />
         </p>
       </Callout>

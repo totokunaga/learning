@@ -76,7 +76,7 @@ export function TensorSplitStage() {
       </motion.div>
       <p className="ix-cap">
         {gpus === 1 ? (
-          <T en="One GPU: nothing to combine" ja="GPUが1つなので、まとめる必要はない" />
+          <T en="One GPU: nothing to combine" ja="GPUが1台なので、まとめる必要はない" />
         ) : how === "columns" ? (
           <T en="All-gather: put the columns side by side" ja="オールギャザー：列を横に並べる" />
         ) : (
@@ -89,16 +89,16 @@ export function TensorSplitStage() {
       <Stats
         items={[
           { name: { en: "Weights stored per GPU", ja: "GPUごとに保存する重み" }, value: `${16 / gpus} / 16` },
-          { name: { en: "Same as one GPU?", ja: "GPU 1つの結果と同じ？" }, value: same ? <T en="Yes" ja="はい" /> : <T en="No" ja="いいえ" /> },
+          { name: { en: "Same as one GPU?", ja: "GPU 1台の結果と同じ？" }, value: same ? <T en="Yes" ja="はい" /> : <T en="No" ja="いいえ" /> },
         ]}
       />
       <Readout>
         {gpus === 1 ? (
-          <T en="One GPU stores all 16 weights and computes all of Y. Pick 2 or 4 GPUs to split the work." ja="GPUが1つなら、16個の重みをすべて保存し、Yをすべて計算します。GPUを2つか4つにして、仕事を分けてみましょう。" />
+          <T en="One GPU stores all 16 weights and computes all of Y. Pick 2 or 4 GPUs to split the work." ja="GPUが1台なら、16個の重みをすべて保存し、Yをすべて計算します。GPUを2台か4台にして、仕事を分けてみましょう。" />
         ) : how === "columns" ? (
           <T
             en={`Each GPU stores ${size} column${size > 1 ? "s" : ""} of W and needs all of X. It computes the same columns of Y, which are already final. An elementwise function such as GELU can run on each GPU's columns right away, before any communication.`}
-            ja={`各GPUはWの列を${size}本ずつ保存し、Xは全部使います。計算するのはYの同じ列で、それはもう最終的な値です。GELUのような要素ごとの関数なら、通信の前に、各GPUが自分の列にすぐ適用できます。`}
+            ja={`各GPUはWの列を${size}本ずつ保存し、Xは全体を使います。計算するのはYの同じ列で、これはもう最終的な値です。GELUのような要素ごとの関数なら、通信の前に、各GPUが自分の列にすぐ適用できます。`}
           />
         ) : (
           <T

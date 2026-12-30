@@ -73,7 +73,7 @@ export default function GpuMemoryLesson() {
               <Term id="mixedPrecision">混合精度学習</Term>
               を使っています。重みと勾配は16ビットで持ち（いまは
               <Term id="bf16">bfloat16（bf16）</Term>
-              がよく使われます）、オプティマイザは更新用に32ビットの重みのコピーを保持します。2019年のMicrosoftのZeROの論文は、これを足し合わせています。2
+              がよく使われます）、オプティマイザは更新用に32ビットの重みのコピーを保持します。2019年にMicrosoftが発表したZeROの論文は、この合計を出しています。2
               + 2 バイトに、コピーの4バイトとAdamの8バイトを足すと、やはり16バイトです。つまり混合精度は、計算を速くし、活性化を小さくしますが、ほかの部分は減らしません。15億パラメータのGPT-2なら、16ビットの重みは3GBでも、全部で24GBが必要です。
             </>
           }
@@ -93,10 +93,10 @@ export default function GpuMemoryLesson() {
           ja={
             <>
               <a href="#dl/backprop">順伝播と逆伝播</a>
-              のページでは、バックワードパスに、順伝播で計算した値が必要でした。それを保持するメモリが
+              のページで見たように、バックワードパスには、順伝播で計算した値が必要です。それを保持するメモリが
               <Term id="activationMemory">活性化メモリ</Term>
-              です。2022年に、NVIDIAのVijay
-              Korthikantiらは、Transformerの1層あたりの量を数えました。16ビットの値で、s個の
+              です。2022年には、NVIDIAのVijay
+              Korthikantiらが、Transformerの1層が使うこのメモリの量を数えています。16ビットの値で、s個の
               <Term id="token">トークン</Term>
               からなる系列をb個まとめて扱い、幅をh、
               <Term id="attentionHead">アテンションヘッド</Term>
@@ -131,13 +131,13 @@ export default function GpuMemoryLesson() {
             <>
               合計がGPUに入る量を超えると、プログラムは
               <Term id="outOfMemory">メモリ不足エラー</Term>
-              （OOM）で止まります。この式には埋め込みと出力の層が入っていません。また、実際のプログラムには作業用の場所も必要です。下の数は見積もりとして読んでください。
+              （OOM）で止まります。この式は、埋め込み層と出力層を含みません。また、実際のプログラムには作業用のメモリも必要です。そのため、下の数は見積もりとして読んでください。
             </>
           }
         />
       </p>
       <Stage
-        title={{ en: "Fill one GPU", ja: "GPUを1つ埋める" }}
+        title={{ en: "Fill one GPU", ja: "GPU 1台を埋める" }}
         hint={{
           en: "Start with GPT-2 124M on the RTX 4090. Which part is biggest? Double the tokens per sequence: why do the activations more than double? Then pick LLaMA 7B on an H100. Why does no batch fit with Adam, and what changes with plain SGD?",
           ja: "まず、RTX 4090でGPT-2 124Mを選びます。いちばん大きいのはどの部分でしょうか？1系列のトークン数を2倍にすると、活性化が2倍より大きく増えるのはなぜでしょうか？次に、H100でLLaMA 7Bを選びます。Adamではどのバッチでも収まらないのはなぜでしょうか？また、ふつうのSGDにすると何が変わりますか？",
@@ -148,7 +148,7 @@ export default function GpuMemoryLesson() {
       <RealPhotos ids={["fiji-hbm"]} />
 
       <h2>
-        <T en="Pay in compute to save memory" ja="計算を払って、メモリを空ける" />
+        <T en="Pay in compute to save memory" ja="計算を増やして、メモリを空ける" />
       </h2>
       <p>
         <T
@@ -188,14 +188,14 @@ export default function GpuMemoryLesson() {
               <>
                 Not every activation costs the same to recompute. Korthikanti and colleagues noticed that the tables of
                 attention scores take the most memory but little arithmetic to rebuild, so they recompute only those.
-                Together with a way of splitting the rest across GPUs, this cut activation memory by 5 times in their
+                Together with a way of splitting the rest across GPUs, this cut activation memory to one fifth in their
                 tests and removed over 90% of the extra time that recomputing whole layers costs. FlashAttention never
                 stores the tables at all. Try the score tables switch in the calculator above.
               </>
             }
             ja={
               <>
-                活性化の中には、計算し直しやすいものとそうでないものがあります。Korthikantiらは、アテンションのスコアの表がいちばんメモリを使うのに、作り直す計算は少ないことに気づきました。そこで、その表だけを計算し直すことにしました。残りの活性化を複数のGPUに分ける方法と組み合わせると、彼らの実験では活性化メモリが5分の1になり、層全体を計算し直すときに増える時間も、90%以上なくなりました。FlashAttentionは、そもそも表を保存しません。上の計算機の「スコアの表」の切り替えで試してみましょう。
+                活性化の中には、計算し直しやすいものとそうでないものがあります。Korthikantiらは、アテンションのスコアの表がいちばんメモリを使うのに、作り直す計算は少ないことに気づきました。そこで、その表だけを計算し直すことにしました。残りの活性化を複数のGPUに分ける方法と組み合わせると、彼らの実験では活性化メモリが5分の1になり、層全体を計算し直す方法で増えていた時間の90%以上がなくなりました。FlashAttentionは、そもそも表を保存しません。上の計算機の「スコアの表」の切り替えで試してみましょう。
               </>
             }
           />
@@ -227,7 +227,7 @@ export default function GpuMemoryLesson() {
               <Term id="threadBlock">スレッドブロック</Term>
               ごとの
               <Term id="sharedMemory">共有メモリ</Term>
-              があります。どちらもHBMより何千分の1も小さく、ずっと高速です。H100についてのNVIDIAの数字は、次のとおりです。
+              があります。どちらも大きさはHBMの何千分の1しかありませんが、ずっと高速です。H100についてのNVIDIAの数字は、次のとおりです。
             </>
           }
         />
@@ -306,7 +306,7 @@ export default function GpuMemoryLesson() {
           }
           ja={
             <>
-              FlashAttentionの論文は、1つ前のA100について、その差を示しています。SMの中のメモリは約19TB/s、HBMは1.5TB/sです。そのため速いカーネルは、データのタイルをHBMから共有メモリに一度コピーし、次へ進む前に何度も使います。
+              FlashAttentionの論文は、1世代前のA100について、この差を数字で示しています。SMの中のメモリは約19TB/s、HBMは1.5TB/sです。そのため速いカーネルは、データのタイルをHBMから共有メモリに一度コピーし、次へ進む前に何度も使います。
               <a href="#infra/gpu-cuda">GPUの構造とCUDAプログラミング</a>
               のページで行列の積が屋根まで上がれたのも、FlashAttentionがスコアの表をHBMに書き出さずに済むのも、この仕組みのおかげです。
             </>

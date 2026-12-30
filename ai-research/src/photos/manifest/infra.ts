@@ -34,7 +34,7 @@ export const photos = [
     },
     caption: {
       en: "Frontier at Oak Ridge National Laboratory, in 2022, when it became the fastest computer in the world. Its more than 9,400 servers each hold one AMD EPYC CPU and four AMD Instinct MI250X GPUs, more than 37,000 GPUs in all, and four 200 Gb/s network links.",
-      ja: "2022年の、オークリッジ国立研究所のFrontierです。この年、世界で最も速い計算機になりました。9,400台を超えるサーバーのそれぞれに、AMDのEPYCというCPUが1つと、AMDのInstinct MI250XというGPUが4つあり、GPUは全部で3万7,000個を超えます。サーバーごとに200Gb/sのネットワークの線が4本あります。",
+      ja: "オークリッジ国立研究所のFrontierで、2022年に世界で最も速い計算機になりました。9,400台を超えるサーバーのそれぞれに、AMDのEPYCというCPUが1つと、AMDのInstinct MI250XというGPUが4つあり、GPUは全部で3万7,000個を超えます。また、各サーバーには200Gb/sのネットワーク接続が4本あります。",
     },
   },
   {
@@ -46,7 +46,7 @@ export const photos = [
     },
     caption: {
       en: "A board of Google's TPU v4 supercomputer, from the 2023 paper that describes it. TPUs are Google's own chips for neural networks. The board holds four TPU v4 chips, cooled by liquid through the tubes, and one pod joins 4,096 chips. PaLM was trained on 6,144 of them in two pods.",
-      ja: "GoogleのTPU v4スーパーコンピュータの基板で、それを紹介した2023年の論文に載っている写真です。TPUは、Googleが自社で作ったニューラルネットワーク用のチップです。この基板には4つのTPU v4チップがあり、チューブを流れる液体で冷やします。1つのポッドは4,096チップをつなぎます。PaLMは、2つのポッドの6,144チップで学習しました。",
+      ja: "GoogleのTPU v4スーパーコンピュータの基板で、それを紹介した2023年の論文に載っている写真です。TPUは、Googleが自社で作ったニューラルネットワーク用のチップです。この基板には4つのTPU v4チップがあり、チューブを流れる液体で冷やします。1つのポッドは4,096チップをつなぎます。PaLMの学習には、2つのポッドにまたがる6,144チップが使われました。",
     },
   },
   {
@@ -79,7 +79,7 @@ export const photos = [
     alt: { en: "An older man with glasses and a blue shirt with suspenders, speaking outdoors", ja: "眼鏡をかけ、サスペンダーをつけた青いシャツの年配の男性が、屋外で話している" },
     caption: {
       en: "William Kahan in 2008. He was the main designer of the IEEE 754 standard of 1985, which fixed how computers store floating-point numbers, and he received the Turing Award in 1989. fp32 comes from that standard, and fp16 joined it in the 2008 revision. bf16 and fp8 were designed later, for machine learning.",
-      ja: "2008年のWilliam Kahanです。コンピュータが浮動小数点数をどう保存するかを定めた、1985年のIEEE 754規格の中心となった設計者で、1989年にチューリング賞を受けました。fp32はこの規格から来ていて、fp16は2008年の改訂で加わりました。bf16とfp8は、のちに機械学習のために作られた形式です。",
+      ja: "2008年のWilliam Kahanです。コンピュータが浮動小数点数をどう保存するかを定めた、1985年のIEEE 754規格の中心となった設計者で、1989年にチューリング賞を受けました。fp32はこの規格で定められ、fp16は2008年の改訂で加わりました。bf16とfp8は、のちに機械学習のために作られた形式です。",
     },
   },
   {

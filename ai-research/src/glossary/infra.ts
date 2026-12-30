@@ -115,7 +115,7 @@ export const terms = {
     term: { en: "activation memory", ja: "活性化メモリ" },
     def: {
       en: "Memory for the values the forward pass keeps for the backward pass. It grows with the batch size and with the length of the sequences.",
-      ja: "順伝播で出た値のうち、バックワードパスのために保持するもののメモリです。バッチサイズや系列の長さとともに増えます。",
+      ja: "順伝播で計算した値のうち、バックワードパスのために保持しておく値が使うメモリです。バッチサイズや系列の長さとともに増えます。",
     },
   },
   gradientCheckpointing: {
@@ -199,7 +199,7 @@ export const terms = {
     term: { en: "ZeRO", ja: "ZeRO" },
     def: {
       en: "Zero Redundancy Optimizer: data parallelism in which the GPUs shard the optimizer state, and also the gradients and weights if asked, instead of each keeping a full copy.",
-      ja: "英語で「冗長さをなくしたオプティマイザ」を意味する言葉の略です。データ並列で、各GPUが全部を持つ代わりに、オプティマイザの状態を（指定すれば勾配や重みも）シャーディングします。",
+      ja: "英語で「冗長さをなくしたオプティマイザ」を意味する言葉の略です。データ並列の一種で、各GPUがすべてを持つ代わりに、オプティマイザの状態を（指定すれば勾配や重みも）シャーディングします。",
     },
   },
   fsdp: {
@@ -312,7 +312,7 @@ export const terms = {
     term: { en: "gradient bucket", ja: "勾配バケット" },
     def: {
       en: "A group of gradients that is sent in one all-reduce as soon as all of them are ready.",
-      ja: "すべての計算が終わった時点で、1回のオールリデュースでまとめて送る勾配のかたまりです。",
+      ja: "中のすべての勾配がそろった時点で、1回のオールリデュースでまとめて送る勾配のかたまりです。",
     },
   },
   gradientCompression: {
@@ -343,7 +343,7 @@ export const terms = {
     term: { en: "KV cache", ja: "KVキャッシュ" },
     def: {
       en: "The keys and values of all earlier tokens, kept in memory so that the model does not compute them again for each new token.",
-      ja: "それまでのすべてのトークンのキーとバリューをメモリに保持しておくものです。新しいトークンのたびに計算し直さずに済みます。",
+      ja: "それまでのすべてのトークンのキーとバリューを、メモリに保持したものです。これがあれば、新しいトークンのたびにそれらを計算し直さずに済みます。",
     },
   },
   memoryBound: {
@@ -359,7 +359,7 @@ export const terms = {
     term: { en: "grouped-query attention (GQA)", ja: "グループ化クエリアテンション（GQA）" },
     def: {
       en: "Attention in which several heads share one set of keys and values, which makes the KV cache smaller.",
-      ja: "いくつかのヘッドが1組のキーとバリューを共有するアテンションです。KVキャッシュが小さくなります。",
+      ja: "いくつかのヘッドが1組のキーとバリューを共有するアテンションです。そのため、KVキャッシュが小さくなります。",
     },
   },
   continuousBatching: {
@@ -375,7 +375,7 @@ export const terms = {
     term: { en: "paged KV cache", ja: "ページ化KVキャッシュ" },
     def: {
       en: "A KV cache stored in small blocks of one fixed size, which can sit anywhere in memory and are handed out as a sequence grows. vLLM calls it PagedAttention.",
-      ja: "KVキャッシュを同じ大きさの小さなブロックに分けて、メモリのどこにでも置き、系列が伸びるたびに配る方法です。vLLMではPagedAttentionと呼びます。",
+      ja: "KVキャッシュを同じ大きさの小さなブロックに分けて保存する方法です。ブロックはメモリのどこに置いてもよく、系列が伸びるのに合わせて割り当てます。vLLMではPagedAttentionと呼びます。",
     },
   },
   speculativeDecoding: {

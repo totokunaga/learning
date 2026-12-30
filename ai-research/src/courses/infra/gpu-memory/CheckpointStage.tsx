@@ -131,12 +131,12 @@ export function CheckpointStage() {
         ) : step.phase === "recompute" ? (
           <T
             en={`The backward pass needs the inputs of this segment, which were dropped. Layer ${step.layer} runs forward again from the checkpoint to rebuild the input of layer ${step.layer + 1}. ${step.held.length} inputs in memory.`}
-            ja={`バックワードパスには、この区間の入力が必要ですが、捨ててしまいました。そこで、チェックポイントから${step.layer}層目をもう一度順伝播し、${step.layer + 1}層目の入力を作り直します。メモリにある入力は${step.held.length}個です。`}
+            ja={`バックワードパスにはこの区間の入力が必要ですが、すでに捨てています。そこで、チェックポイントから${step.layer}層目をもう一度順伝播し、${step.layer + 1}層目の入力を作り直します。メモリにある入力は${step.held.length}個です。`}
           />
         ) : (
           <T
             en={`Backward through layer ${step.layer}, which uses its input. After this, that input is no longer needed and is freed. ${step.held.length} input${step.held.length > 1 ? "s" : ""} in memory.`}
-            ja={`${step.layer}層目のバックワードパスです。ここで、この層の入力を使います。終わったら、その入力はもういらないので解放します。メモリにある入力は${step.held.length}個です。`}
+            ja={`${step.layer}層目のバックワードパスで、この層の入力を使います。終わるとその入力は不要になるので、解放します。メモリにある入力は${step.held.length}個です。`}
           />
         )}
       </Readout>

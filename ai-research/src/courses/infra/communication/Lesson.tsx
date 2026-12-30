@@ -20,8 +20,8 @@ export default function CommunicationLesson() {
             <>
               Sending a message takes time in two parts. The latency is a fixed delay before the first byte arrives.
               The bandwidth is how many bytes per second flow after that. So a message of n bytes takes about the
-              latency plus n divided by the bandwidth. Small messages are ruled by latency, and the gigabytes of{" "}
-              <Term id="gradient">gradients</Term> in one training step by bandwidth. Network speeds are usually given
+              latency plus n divided by the bandwidth. Latency sets the time of small messages, and bandwidth sets the time of the gigabytes of{" "}
+              <Term id="gradient">gradients</Term> in one training step. Network speeds are usually given
               in <Term id="bit">bits</Term> per second, Gb/s, and memory speeds in bytes per second, GB/s. One byte is 8
               bits.
             </>
@@ -29,9 +29,9 @@ export default function CommunicationLesson() {
           ja={
             <>
               メッセージを送る時間は、2つの部分からなります。レイテンシは、最初のバイトが届くまでの決まった待ち時間です。帯域幅は、そのあと1秒に何バイト流れるかです。そのため、nバイトのメッセージにかかる時間は、だいたい「レイテンシ
-              + n ÷ 帯域幅」になります。小さなメッセージはレイテンシで、1回の学習ステップでやりとりする何GBもの
+              + n ÷ 帯域幅」になります。小さなメッセージの時間はレイテンシで決まり、1回の学習ステップでやりとりする何GBもの
               <Term id="gradient">勾配</Term>
-              は帯域幅で、時間が決まります。ネットワークの速さはふつう1秒あたりの
+              の時間は帯域幅で決まります。ネットワークの速さはふつう1秒あたりの
               <Term id="bit">ビット</Term>
               数（Gb/s）で、メモリの速さは1秒あたりのバイト数（GB/s）で表します。1バイトは8ビットです。
             </>
@@ -44,7 +44,7 @@ export default function CommunicationLesson() {
             <>
               Inside NVIDIA's DGX H100 server, from 2022, the eight <Term id="gpu">GPUs</Term> are joined by{" "}
               <Term id="nvlink">NVLink</Term>. Between servers, each GPU has its own 400 Gb/s port to the network, which
-              is often <Term id="infiniBand">InfiniBand</Term>. The numbers per GPU, from NVIDIA:
+              is often <Term id="infiniBand">InfiniBand</Term>. NVIDIA gives these numbers per GPU:
             </>
           }
           ja={
@@ -53,9 +53,9 @@ export default function CommunicationLesson() {
               <Term id="gpu">GPU</Term>
               が
               <Term id="nvlink">NVLink</Term>
-              でつながっています。サーバーの間では、GPUごとに400Gb/sのネットワークのポートが1つずつあり、そのネットワークには
+              でつながっています。サーバーの間をつなぐために、GPUごとに400Gb/sのネットワークのポートが1つずつあり、このネットワークにはよく
               <Term id="infiniBand">InfiniBand</Term>
-              がよく使われます。NVIDIAによる、GPU 1台あたりの数字は次のとおりです。
+              が使われます。NVIDIAによる、GPU 1台あたりの数字は次のとおりです。
             </>
           }
         />
@@ -117,7 +117,7 @@ export default function CommunicationLesson() {
           en={
             <>
               A GPU can send to the seven others in its server 9 times faster than to a GPU in another server. That is
-              why the chattiest kind of parallelism, splitting matrices, stays inside a server, as{" "}
+              why the kind of parallelism that communicates most, splitting matrices, stays inside a server, as{" "}
               <a href="#infra/parallelism">Parallelism strategies</a> explained.
             </>
           }
@@ -170,10 +170,10 @@ export default function CommunicationLesson() {
         <T
           en={
             <>
-              The obvious all-reduce sends every array to every GPU, so each of N GPUs sends N − 1 copies of its
+              The simplest all-reduce sends every array to every GPU, so each of N GPUs sends N − 1 copies of its
               gradients. A <Term id="ringAllReduce">ring all-reduce</Term> joins the GPUs in a ring and runs a
               reduce-scatter and then an all-gather. Pitch Patarasuk and Xin Yuan proved in 2009 that it moves the least
-              data possible, and Uber's Horovod library made it common in deep learning in 2018. With a latency of α per
+              data possible. Uber's Horovod library made it common in deep learning in 2018. With a latency of α per
               step and a bandwidth of β, an all-reduce of S bytes takes:
             </>
           }
@@ -184,7 +184,7 @@ export default function CommunicationLesson() {
               <Term id="ringAllReduce">リング・オールリデュース</Term>
               では、GPUを輪につなぎ、リデュース・スキャッタのあとにオールギャザーを行います。2009年にPitch
               PatarasukとXin
-              Yuanは、これが動かすデータの量を最小にすることを証明しました。そして2018年に、UberのHorovodというライブラリによって、深層学習で広く使われるようになりました。1ステップのレイテンシをα、帯域幅をβとすると、Sバイトのオールリデュースにかかる時間は次のとおりです。
+              Yuanは、この方法で動かすデータの量が、ありうる最小の量になることを証明しました。そして2018年に、UberのHorovodというライブラリによって、深層学習で広く使われるようになりました。1ステップのレイテンシをα、帯域幅をβとすると、Sバイトのオールリデュースにかかる時間は次のとおりです。
             </>
           }
         />
@@ -216,16 +216,16 @@ export default function CommunicationLesson() {
         <T
           en={
             <>
-              The bandwidth term barely grows with N, but the ring takes 2(N − 1) steps, so its latency grows in step
-              with the number of GPUs. NVIDIA wrote in 2019 that this keeps rings from scaling past hundreds of GPUs,
-              and NCCL 2.4 added trees, whose latency grows only with the logarithm of N.
+              The bandwidth term barely grows with N, but the ring takes 2(N − 1) steps, so its latency grows in proportion
+              to the number of GPUs. NVIDIA wrote in 2019 that this keeps rings from scaling past hundreds of GPUs.
+              NCCL 2.4 added trees, whose latency grows only with the logarithm of N.
             </>
           }
           ja={
             <>
               帯域幅の項はNが増えてもほとんど変わりませんが、リングには 2(N − 1)
-              ステップかかるので、レイテンシはGPUの数に比例して増えます。2019年にNVIDIAは、そのためリングは数百台のGPUを超えるとうまく伸びないと書き、NCCL
-              2.4に木の形の方法を加えました。木では、レイテンシはNの対数に比例して増えるだけです。
+              ステップかかるので、レイテンシはGPUの数に比例して増えます。2019年にNVIDIAは、このためにリングは数百台を超えるGPUではうまくスケールしないと書き、NCCL
+              2.4に木構造の方式を加えました。木構造では、レイテンシはNの対数に比例して増えるだけです。
             </>
           }
         />
@@ -242,7 +242,7 @@ export default function CommunicationLesson() {
               only just begun. PyTorch's DistributedDataParallel, described by Shen Li and colleagues in 2020, groups the
               gradients into <Term id="gradientBucket">gradient buckets</Term>, 25 MB each by default. It starts each
               bucket's all-reduce as soon as the bucket is full, while the backward pass goes on with earlier layers.
-              Communication that runs at the same time as computation costs no time at all.
+              Communication that runs at the same time as computation adds no time to the step.
             </>
           }
           ja={
@@ -252,7 +252,7 @@ export default function CommunicationLesson() {
               が始まってすぐにできあがります。2020年にShen
               LiらがまとめたPyTorchのDistributedDataParallelは、勾配を
               <Term id="gradientBucket">勾配バケット</Term>
-              にまとめます。大きさは、標準で1つ25MBです。そして、バケットがいっぱいになったらすぐにそのオールリデュースを始め、その間にバックワードパスは前のほうの層へ進みます。計算と同時に進む通信は、時間をまったく使いません。
+              にまとめます。大きさは、デフォルトで1つ25MBです。そして、バケットがいっぱいになったらすぐにそのオールリデュースを始め、その間にバックワードパスは前のほうの層へ進みます。計算と同時に進む通信は、ステップの時間を少しも増やしません。
             </>
           }
         />
@@ -261,7 +261,7 @@ export default function CommunicationLesson() {
         title={{ en: "Overlap the all-reduce with the backward pass", ja: "オールリデュースをバックワードパスと重ねる" }}
         hint={{
           en: "Start the all-reduce after the backward pass and note the step time. Then start it during. Try 1 MB buckets and one bucket of 2.4 GB: why do both lose time? Finally pick 100 Gb/s. Why can no bucket size hide the communication now?",
-          ja: "まず、バックワードパスのあとでオールリデュースを始め、ステップの時間を見ておきます。次に、途中で始めます。1MBのバケットと、2.4GBのバケット1つを試しましょう。どちらも時間がかかるのはなぜでしょうか？最後に100Gb/sを選びます。今度はどのバケットの大きさでも通信を隠せないのはなぜでしょうか？",
+          ja: "まず、バックワードパスのあとでオールリデュースを始め、ステップの時間を見ておきます。次に、途中で始めます。1MBのバケットと、2.4GBのバケット1つを試しましょう。どちらも遅くなるのはなぜでしょうか？最後に100Gb/sを選びます。今度はどのバケットの大きさでも通信を隠せないのはなぜでしょうか？",
         }}
       >
         <OverlapStage />
@@ -287,7 +287,7 @@ export default function CommunicationLesson() {
               送る量を減らす方法もあります。
               <Term id="gradientCompression">勾配圧縮</Term>
               では、大きな勾配だけを送ったり、少ないビット数で送ったりします。2017年にYujun
-              Linらは、勾配のやりとりの99.9%はむだだと報告しました。彼らの方法では、大きな勾配だけを送り、残りは手元で足しためて次のステップに回します。こうしてResNet-50の勾配を、精度を落とさずに97MBから0.35MBに減らしました。ただし、圧縮には毎ステップ計算がかかり、勾配も少し変わってしまうので、効果が大きいのはネットワークが遅いときです。
+              Linらは、勾配のやりとりの99.9%は無駄だと報告しました。彼らの方法では、大きな勾配だけを送り、残りは手元で足し合わせてためておき、あとのステップに回します。こうしてResNet-50の勾配を、精度を落とさずに97MBから0.35MBに減らしました。ただし、圧縮には毎ステップ余分な計算がかかり、勾配も少し変わってしまうので、効果が大きいのはネットワークが遅いときです。
             </>
           }
         />
@@ -304,7 +304,7 @@ export default function CommunicationLesson() {
           }
           ja={
             <>
-              ネットワークの形、つまりトポロジーも大切です。2018年にオークリッジ国立研究所で動き始めたスーパーコンピュータのSummitは、ノンブロッキングのファットツリーを使っていました。サーバーをどう半分に分けても、片方がもう片方と全速で話せるように、スイッチを並べたものです。ただ、何万台ものGPUからなる
+              ネットワークの形、つまりトポロジーも大切です。2018年にオークリッジ国立研究所で動き始めたスーパーコンピュータのSummitは、ノンブロッキングのファットツリーを使っていました。サーバーをどう半分に分けても、片方がもう片方と全速で通信できるように、スイッチを並べたものです。ただし、何万台ものGPUからなる
               <Term id="gpuCluster">GPUクラスタ</Term>
               でこれをすると、必要なスイッチが多くなり、高くつきます。
             </>
@@ -314,8 +314,8 @@ export default function CommunicationLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en="Meta's network for Llama 3, in 2024, joined 24,000 GPUs over 400 Gb/s Ethernet in three layers. A rack held 16 GPUs. A pod of 3,072 GPUs had full speed between any two halves. Between the eight pods, there was only one seventh of that. So Meta's parallelism and job scheduler were built to know the topology, and they kept as much traffic as they could inside a pod."
-            ja="2024年にMetaがLlama 3のために作ったネットワークは、2万4,000台のGPUを、400Gb/sのイーサネットで3層につないだものでした。1つのラックには16台のGPUが入っています。3,072台のGPUからなるポッドの中では、どう半分に分けても全速が出ました。しかし、8つのポッドの間では、その7分の1しかありませんでした。そこでMetaは、並列化の方法とジョブの割り当てがトポロジーを知るように作り、通信をできるだけポッドの中に収めました。"
+            en="Meta's network for Llama 3, in 2024, joined 24,000 GPUs over 400 Gb/s Ethernet in three layers. A rack held 16 GPUs. A pod of 3,072 GPUs had full speed between any two halves. Between the eight pods, there was only one seventh of that. So Meta built its parallelism and job scheduler to take the topology into account, and they kept as much traffic as they could inside a pod."
+            ja="2024年にMetaがLlama 3のために作ったネットワークは、2万4,000台のGPUを、400Gb/sのイーサネットで3層につないだものでした。1つのラックには16台のGPUがありました。3,072台のGPUからなるポッドの中では、どう半分に分けても全速が出ました。しかし、8つのポッドの間では、その7分の1しかありませんでした。そこでMetaは、並列化の方法とジョブの割り当てをトポロジーを考慮して作り、通信をできるだけポッドの中に収めました。"
           />
         </p>
       </Callout>
