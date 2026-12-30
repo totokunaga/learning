@@ -10,14 +10,14 @@ export const photos = [
   {
     id: "fanuc-welding",
     file: "File:FANUC 6-axis welding robots.jpg",
-    alt: { en: "A yellow robot arm reaches over a long steel beam while people stand in the background", ja: "長い鋼材の上に腕を伸ばす黄色いロボットアーム。奥に人が立っています" },
-    caption: { en: "A Fanuc welding robot in 2009. The name \"dark factory\" comes from a Fanuc plant where robots work with the lights off. The plant in this photo has people in it.", ja: "2009年に撮影された、ファナックの溶接ロボット。「ダークファクトリー」という名前は、ロボットが明かりなしで働くファナックの工場から来ています。この写真の工場には人がいます。" },
+    alt: { en: "Two yellow robot arms with welding tips reach over long steel beams while people stand in the background", ja: "溶接の先端をつけた黄色いロボットアーム2本が、長い鋼材の上に伸びています。奥に人が立っています" },
+    caption: { en: "Fanuc welding robots in 2009. Shapiro took the name \"dark factory\" from a Fanuc plant that is staffed by robots. The plant in this photo has its lights on, and people work in it.", ja: "2009年に撮影された、ファナックの溶接ロボット。シャピロは「ダークファクトリー」という名前を、ロボットが働くファナックの工場から取りました。この写真の工場は明かりがついていて、人もいます。" },
   },
   {
     id: "army-software-factory",
     file: "File:The Army Software Factory (7942582).jpg",
-    alt: { en: "Three soldiers in uniform stand and talk in front of a whiteboard", ja: "制服を着た3人の兵士が、ホワイトボードの前で立って話しています" },
-    caption: { en: "Members of the US Army Software Factory explain their program. People write the software there. The name \"software factory\" is older than coding agents.", ja: "アメリカ陸軍の「ソフトウェアファクトリー」の隊員が、活動を説明しています。ここでソフトウェアを書くのは人です。「ソフトウェアファクトリー」という名前は、コーディングエージェントより前からありました。" },
+    alt: { en: "Three people in US Army uniform stand in front of a whiteboard, and one of them is talking to a seated group", ja: "アメリカ陸軍の制服を着た3人がホワイトボードの前に立ち、1人が座っている人たちに話しています" },
+    caption: { en: "Two members of the US Army Software Factory (middle and right) present their program to soldiers in Australia in 2023, with an officer of another unit. In this factory, soldiers develop the software.", ja: "2023年、アメリカ陸軍の「ソフトウェアファクトリー」の隊員2人（中央と右）が、別の部隊の士官とともに、オーストラリアで兵士たちに活動を紹介しています。このファクトリーでは、兵士がソフトウェアを開発しています。" },
   },
   {
     id: "highland-park-line",
