@@ -189,7 +189,7 @@ export default function RlBasicsLesson() {
           en={
             <>
               The return you can expect from a state is its value, and a <Term id="valueFunction">value function</Term> gives
-              that number for every state or every action. With it, choosing is easy: take the action with the highest value.{" "}
+              that number for every state or every action. With it, choosing is easy. Take the action with the highest value.{" "}
               <Term id="qLearning">Q-learning</Term>, from 1989, learns the values one move at a time. The trick is that a good
               square makes the squares next to it good.
             </>
@@ -255,7 +255,7 @@ export default function RlBasicsLesson() {
             en={
               <>
                 For a chat model, the action is one word out of tens of thousands or more, so it is easier to skip the values and improve
-                the policy itself. The model is the policy: it already gives a probability to every next word. Raise the
+                the policy itself. The model already gives a probability to every next word, so it is the policy. Raise the
                 probability of the words in answers that scored well, and lower it for the others. That idea is the policy
                 gradient, and <a href="#align/rl">phase 6</a> builds on it.
               </>

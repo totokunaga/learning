@@ -24,11 +24,11 @@ export const interview: Interview = [
     },
     short: {
       en: "No, because the inner sizes, 2 and 3, do not match. In the other order it works and gives a 4 × 2 matrix.",
-      ja: "内側の大きさが2と3で一致しないので、掛けられません。逆の順番なら計算でき、結果は 4 × 2 の行列になります。",
+      ja: "内側のサイズが2と3で一致しないので、掛けられません。逆の順番なら計算でき、結果は 4 × 2 の行列になります。",
     },
     answer: {
       en: "Each result cell is the dot product of a row from the left matrix and a column from the right one. Those two must have the same length. So write the sizes side by side, check that the two inner numbers are equal, and read the size of the result from the two outer numbers.\n\nShape errors are among the most common bugs in model code, so engineers write the shape of each tensor in a comment.",
-      ja: "結果の1マスは、左の行列の1行と右の行列の1列との内積なので、この2つは同じ長さでなければなりません。そこで、大きさを横に並べて書き、内側の2つの数が等しいかを確かめます。結果の大きさは、外側の2つの数になります。\n\n形の不一致は、モデルのコードでとてもよく起きるバグです。そのため、エンジニアは各テンソルの形をコメントに書いておきます。",
+      ja: "結果の1マスは、左の行列の1行と右の行列の1列との内積なので、この2つは同じ長さでなければなりません。そこで、両方のサイズを横に並べて書き、内側の2つの数が等しいかを確かめます。結果のサイズは、外側の2つの数になります。\n\n形の不一致は、モデルのコードでとてもよく起きるバグです。そのため、エンジニアは各テンソルの形をコメントに書いておきます。",
     },
   },
   {

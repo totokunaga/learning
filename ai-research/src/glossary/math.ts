@@ -43,7 +43,7 @@ export const terms = {
   },
   derivative: {
     home: "math/calculus",
-    term: { en: "derivative", ja: "導関数（微分）" },
+    term: { en: "derivative", ja: "微分（微分係数）" },
     def: { en: "The slope of a function at one point. It says how fast the output changes when the input grows a little.", ja: "ある点での関数の傾きです。入力を少し増やしたとき、出力がどれだけの速さで変わるかを表します。" },
   },
   gradient: {

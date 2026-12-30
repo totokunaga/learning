@@ -227,7 +227,7 @@ export default function OptimizationLesson() {
             <>
               この競争だけで、Adamがいつも最善だと言うことはできません。順位は、地形や出発点、学習率によって変わります。それでも、Adamが幅広い学習率でうまく働くのに対して、ふつうの勾配降下法では学習率を慎重に選ばなければならないことはわかります。
               <Term id="llm">大規模言語モデル</Term>
-              の学習で、Adamや、その改良版であるAdamWがよく使われる理由の1つは、ここにあります。実際、GPT-3はAdamを、Llama
+              の学習で、Adamや、それとよく似たAdamWがよく使われる理由の1つは、ここにあります。実際、GPT-3はAdamを、Llama
               3はAdamWを使いました。設定のしかたは、
               <a href="#pretrain/training">学習の進め方</a>
               で学びます。

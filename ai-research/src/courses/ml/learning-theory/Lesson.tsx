@@ -44,7 +44,7 @@ export default function LearningTheoryLesson() {
         <T
           en={
             <>
-              A fair sample helps: the examples must come from the same source as the new cases, each drawn independently. Then,
+              A fair sample helps. The examples must come from the same source as the new cases, each drawn independently. Then,
               for one rule fixed in advance, a large gap is very unlikely. But training does not fix the rule in advance. It
               looks at many rules, called the <Term id="hypothesisClass">hypothesis class</Term>, and keeps the one that did
               best on the sample. The winner may be good, or it may only be lucky.
@@ -243,7 +243,7 @@ export default function LearningTheoryLesson() {
         <p>
           <T
             en="In 2016, researchers gave the training images of an image network completely random labels. The network learned them all anyway. The same kind of network does well on new images when the labels are real. So its flexibility alone cannot explain why it works."
-            ja="2016年、ある研究グループが、画像ネットワークの学習用画像に完全にでたらめなラベルをつけました。それでも、ネットワークはそのすべてを覚えてしまいました。ところが、ラベルが本物なら、同じ種類のネットワークが新しい画像でもよい成績を出します。つまり、うまく働く理由を、柔軟さだけで説明することはできません。"
+            ja="2016年、ある研究グループが、画像を分類するネットワークの学習用画像に完全にでたらめなラベルをつけました。それでも、ネットワークはそのすべてを覚えてしまいました。ところが、ラベルが本物なら、同じ種類のネットワークが新しい画像でもよい成績を出します。つまり、うまく働く理由を、柔軟さだけで説明することはできません。"
           />
         </p>
       </Callout>
