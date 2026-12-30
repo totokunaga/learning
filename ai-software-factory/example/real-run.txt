@@ -1,0 +1,26 @@
+December 30, 2026. Claude Code 2.1.358 with Claude Opus 5.6. One run, 11 seconds.
+
+$ bun example/run.ts
+Attempt 1: Claude Code is working in /private/var/folders/ck/jft6c99928z082_ktxlhybh80000gp/T/factory-agent-IR2Rqy
+  4 turns, $0.0382. It says: I implemented `canBook` in `booking.ts` so it refuses bookings that don't end after they start or that overlap another in the same room, while allowing back-to-back meetings and other rooms; I had no way to run code here, so the `tests.json` cases have not been run.
+
+Attempt 1: the agent handed in code (13,846 tokens)
+  tests: passed
+  holdout: passed
+
+Every gate passed. A real factory would open a pull request or merge here.
+The code is in /private/var/folders/ck/jft6c99928z082_ktxlhybh80000gp/T/factory-agent-IR2Rqy/booking.ts
+
+$ cat booking.ts
+/** Times are minutes since midnight. */
+export type Booking = { room: string; start: number; end: number };
+
+/** Ranges are half-open, so a meeting may start at the minute another ends. */
+export const canBook = (existing: readonly Booking[], next: Booking): boolean =>
+  next.end > next.start &&
+  !existing.some(
+    (booking) =>
+      booking.room === next.room &&
+      next.start < booking.end &&
+      booking.start < next.end,
+  );

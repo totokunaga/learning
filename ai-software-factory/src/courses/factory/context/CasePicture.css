@@ -1,0 +1,11 @@
+.stage .casepic { flex: none; width: 132px; height: 40px; }
+.casepic-hour { stroke: var(--line); stroke-width: 1; }
+.casepic-room { font-size: 11px; font-weight: 700; fill: var(--muted); }
+.casepic-booked { fill: var(--muted); }
+.casepic-new { fill: var(--accent); }
+.casepic-new.backward { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 2; }
+.casepic-arrow { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.casepic-key { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .82rem; color: var(--muted); margin: 4px 0 10px; }
+.casepic-key span { display: inline-flex; align-items: center; gap: 6px; }
+.casepic-key i { width: 16px; height: 10px; border-radius: 3px; background: var(--muted); }
+.casepic-key i.new { background: var(--accent); }
