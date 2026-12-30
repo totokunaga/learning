@@ -158,7 +158,7 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
       />
     ) : kind === "line" ? (
       <T
-        en="The measured points bend upward from the straight line: the loss is heading toward a floor. Try the fit with a floor."
+        en="The measured points bend upward from the straight line, because the loss is heading toward a floor. Try the fit with a floor."
         ja="実測の点は、直線から上にそれていきます。損失が下限に近づいているのです。下限つきの当てはめを試しましょう。"
       />
     ) : k < 5 ? (

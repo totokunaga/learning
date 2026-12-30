@@ -32,6 +32,7 @@ Every technical term gets a definition where it first appears on a page.
 - A definition is one or two short sentences and uses no term that is itself undefined. Spell out every abbreviation once.
 - `Term` works only in `Lesson.tsx`, outside a `Stage`. So the prose before a stage must introduce every term the stage uses.
 - Before you add a term, search all of `src/glossary/`. A test fails if two entries share an id or an English name.
+- `bun scripts/term-order.ts [phase]` lists glossary terms a page uses as plain English before the page that explains them. Read each hit: add `<Term>`, explain the word in place, or leave it when it is plain English there.
 - Check the Japanese of each term against `I18N.md`.
 
 ## Drawing
