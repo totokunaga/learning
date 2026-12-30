@@ -126,7 +126,7 @@ export function Analogy() {
             {given ? (
               <T
                 en={`The closest word is "${top.word}", which you put in yourself. The other two words cancel most of each other, so the result stays near it. Published lists of analogies leave such words out.`}
-                ja={`いちばん近いのは、自分で入力した「${top.word}」です。残りの2つの単語はかなり打ち消し合うので、結果は「${top.word}」の近くにとどまります。論文に載る類推の例では、こうした単語をあらかじめ除いています。`}
+                ja={`いちばん近いのは、自分で入力した「${top.word}」です。残りの2つの単語はかなり打ち消し合うので、結果は「${top.word}」の近くにとどまります。公開されている類推の問題集では、こうした単語を答えから除いています。`}
               />
             ) : question?.id === "doctor" ? (
               <T
@@ -145,7 +145,7 @@ export function Analogy() {
         </>
       ) : (
         <Readout>
-          <T en="The table holds about 2,000 common English words in small letters. Use three of them, and choose a word to subtract that differs from the other two." ja="この表にあるのは、よく使う英語の単語、約2,000語です（すべて小文字）。その中から3つを使い、引く単語は、ほかの2つと違うものにしてください。" />
+          <T en="The table holds about 2,000 common English words in small letters. Use three of them, and choose a word to subtract that differs from the other two." ja="この表には、よく使う英語の単語が約2,000語、すべて小文字で入っています。その中から3つを選んでください。ただし、引く単語は、ほかの2つと違うものにします。" />
         </Readout>
       )}
     </div>

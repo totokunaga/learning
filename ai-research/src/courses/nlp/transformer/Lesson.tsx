@@ -88,7 +88,7 @@ export default function TransformerLesson() {
       <p>
         <T
           en="The Transformer below is real and tiny. It has 2 blocks, 2 heads, vectors of 16 numbers, and about 5,000 weights, and it trains in your browser on the sentences from the page about language models. For each part you see the best guess the model would make if it stopped there. This trick is known as the logit lens."
-          ja="下にあるのは、とても小さいけれど、本物のTransformerです。ブロックが2つ、ヘッドが2つ、ベクトルの大きさは16で、重みは約5,000個です。言語モデルのページと同じ文を使い、あなたのブラウザの中で学習します。部品ごとに、モデルがそこで終わったとしたら何を予測するかも表示します。この見方は「ロジットレンズ」と呼ばれています。"
+          ja="下にあるのは、とても小さいけれど、本物のTransformerです。ブロックが2つ、ヘッドが2つ、ベクトルの次元数は16で、重みは約5,000個です。言語モデルのページと同じ文を使い、あなたのブラウザの中で学習します。部品ごとに、モデルがそこで終わったとしたら何を予測するかも表示します。この見方は「ロジットレンズ」と呼ばれています。"
         />
       </p>
       <Stage
@@ -150,7 +150,7 @@ export default function TransformerLesson() {
         title={{ en: "Build a GPT-2, then change it", ja: "GPT-2を組み立てて、変えてみる" }}
         hint={{
           en: "Start from GPT-2 small. What grows faster, a model with twice the blocks or one with twice the vector size? One of the five sliders changes nothing. Which one, and why?",
-          ja: "GPT-2 smallから始めます。ブロックの数を2倍にするのと、ベクトルの大きさを2倍にするのとでは、どちらが大きく増えるでしょうか？また、5つのスライダーのうち1つは、動かしても何も変わりません。どれでしょうか？それはなぜでしょうか？",
+          ja: "GPT-2 smallから始めます。ブロックの数を2倍にするのと、ベクトルの次元数を2倍にするのとでは、どちらが大きく増えるでしょうか？また、5つのスライダーのうち1つは、動かしても何も変わりません。どれでしょうか？それはなぜでしょうか？",
         }}
       >
         <CountStage />

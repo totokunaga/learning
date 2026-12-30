@@ -113,7 +113,7 @@ export const terms = {
   },
   contextualEmbedding: {
     home: "nlp/embeddings",
-    term: { en: "contextual embedding", ja: "文脈つき埋め込み" },
+    term: { en: "contextual embedding", ja: "文脈化埋め込み" },
     def: { en: "A vector computed for a word in one particular sentence. The same word gets another vector in another sentence.", ja: "ある文の中にある単語について計算したベクトルです。同じ単語でも、文が変わればベクトルも変わります。" },
   },
   languageModel: {

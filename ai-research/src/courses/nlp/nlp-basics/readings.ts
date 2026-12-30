@@ -43,7 +43,7 @@ export const CASES: readonly Case[] = [
     ],
     question: { en: "What does it stand for?", ja: "「それ」は何を指していますか？" },
     because: [
-      { en: "You know that a thing that is too big does not go into a container. No rule of grammar says so.", ja: "大きすぎる物は、入れ物に入りません。それを知っているからわかるのであって、文法の規則からはわかりません。" },
+      { en: "You know that a thing that is too big does not go into a container. No rule of grammar says so.", ja: "大きすぎる物は入れ物に入らない、という知識があるからわかります。そう決める文法の規則はありません。" },
       { en: "You know that a container that is too small cannot hold much. The grammar did not change at all.", ja: "小さすぎる入れ物には、物が入りません。文法はまったく変わっていないのに、指すものが変わりました。" },
     ],
   },

@@ -78,7 +78,7 @@ export function TokenView() {
           { name: { en: "Characters", ja: "文字数" }, value: chars },
           { name: { en: "Bytes", ja: "バイト数" }, value: byteLength(text.replaceAll(END, "")) },
           { name: { en: "Tokens", ja: "トークン数" }, value: tokens.length },
-          { name: { en: "Vocabulary", ja: "語彙の大きさ" }, value: plain(256 + merges + 1) },
+          { name: { en: "Vocabulary", ja: "語彙サイズ" }, value: plain(256 + merges + 1) },
         ]}
       />
       <p className="nl-cap tk-gap">
@@ -95,7 +95,7 @@ export function TokenView() {
         {show === "ids" ? (
           <T en="The model gets only these numbers. Which letters are inside a token has to be learned from data, because the number does not show it." ja="モデルに届くのは、この数だけです。トークンの中にどの文字が入っているかは数からは見えないので、データから学ぶしかありません。" />
         ) : special ? (
-          <T en="The marked token is not text that somebody wrote. It is one entry in the vocabulary that tells the model where a document ends." ja="枠で囲まれたトークンは、だれかが書いた文字ではありません。文書の終わりをモデルに伝えるための、語彙の中の1項目です。" />
+          <T en="The marked token is not text that somebody wrote. It is one entry in the vocabulary that tells the model where a document ends." ja="枠で囲まれたトークンは、書き手が書いた文字ではありません。文書の終わりをモデルに伝えるための、語彙の中の1項目です。" />
         ) : split ? (
           <T en="A chip with codes such as E7 is a single byte, only a part of a character. This tokenizer has no merge for that character, so it pays up to three tokens for it." ja="「E7」のような符号が書かれたかけらは1バイト分で、文字の一部でしかありません。このトークナイザはその文字の結合を学んでいないので、1文字に最大で3トークンもかかります。" />
         ) : (

@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Top-k routing makes a hard choice, and the loss only sees the experts that were chosen. It has no way to know that an unused expert could have become better. So training stops at a poor split that looks fine from where it stands.\n\nThere is a second reason, which has nothing to do with quality. Experts are spread over GPUs, and a step ends when the slowest one is done. But do not push for perfect balance. If the extra loss is too strong, tokens go to experts that do not suit them. Track the load of each expert next to the normal loss, and tune the strength.",
-      ja: "top-kルーティングは、選ぶか選ばないかをはっきり決めます。損失から見えるのは、選ばれたエキスパートだけです。使われなかったエキスパートのほうがよくなれたかもしれない、ということを知る方法がありません。そのため、よくない分け方のまま、学習が落ち着いてしまいます。\n\n性能とは関係のない理由もあります。エキスパートは複数のGPUに分かれていて、いちばん遅いGPUが終わるまで、次のステップに進めません。ただし、完全な均等を目指してはいけません。追加の損失が強すぎると、向いていないエキスパートにトークンが送られます。ふつうの損失と一緒に、エキスパートごとの負荷を記録しながら、強さを調整します。",
+      ja: "top-kルーティングは、選ぶか選ばないかをはっきり決めます。そして損失から見えるのは、選ばれたエキスパートだけなので、使われなかったエキスパートがもっとよくなれたかもしれないことは、わかりません。そのため、その時点からは問題なさそうに見える、よくない分け方のまま、学習が落ち着いてしまいます。\n\n性能とは関係のない理由もあります。エキスパートは複数のGPUに分かれていて、いちばん遅いGPUが終わるまで、次のステップに進めません。ただし、完全な均等を目指してはいけません。追加の損失が強すぎると、向いていないエキスパートにトークンが送られます。ふつうの損失と一緒に、エキスパートごとの負荷を記録しながら、強さを調整します。",
     },
   },
   {
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The 13 billion tell you the speed, not the memory. Loading experts only when they are needed sounds clever, but every block picks its own two experts for every token. You would copy weights to the GPU all the time, and that is far slower than the computation itself.\n\nWhat you can do is store the weights with fewer bits, split the model over several GPUs, or keep some experts in the computer's main memory and accept a slower answer. Also mention batches. With many users at once, nearly every expert is busy in every step, so the idle weights are idle for one token but not for the whole GPU.",
-      ja: "130億という数からわかるのは速さで、メモリの量ではありません。必要なエキスパートだけを読み込めばよさそうに思えますが、どのブロックも、トークンごとに2つずつ選び直します。重みをずっとGPUにコピーし続けることになり、計算そのものよりもはるかに時間がかかります。\n\nできることは、重みを少ないビット数で保存する、複数のGPUに分ける、一部のエキスパートをコンピュータのメインメモリに置いて遅さを受け入れる、の3つです。バッチについても触れましょう。大勢の利用者がいると、ほとんどのエキスパートが毎回使われます。1つのトークンから見れば休んでいる重みも、GPU全体で見れば休んでいません。",
+      ja: "130億という数からわかるのは速さで、メモリの量ではありません。必要なエキスパートだけを読み込めばよさそうに思えますが、どのブロックも、トークンごとに2つずつ選び直します。重みをずっとGPUにコピーし続けることになり、計算そのものよりもはるかに時間がかかります。\n\nできることは3つあります。重みを少ないビット数で保存すること、モデルを複数のGPUに分けること、そして一部のエキスパートをコンピュータのメインメモリに置き、答えが遅くなるのを受け入れることです。バッチについても触れましょう。大勢の利用者がいると、ほとんどのエキスパートが毎回使われます。1つのトークンから見れば休んでいる重みも、GPU全体で見れば休んでいません。",
     },
   },
   {

@@ -48,9 +48,9 @@ export function CountStage() {
       <div className="nl-two">
         <div>
           <Slider label={{ en: "blocks", ja: "ブロックの数" }} value={size.layers} min={1} max={96} step={1} onChange={(layers) => change({ layers })} />
-          <Slider label={{ en: "vector size d", ja: "ベクトルの大きさ d" }} value={size.size} min={64} max={4096} step={64} onChange={(d) => change({ size: d })} />
+          <Slider label={{ en: "vector size d", ja: "ベクトルの次元数 d" }} value={size.size} min={64} max={4096} step={64} onChange={(d) => change({ size: d })} />
           <Slider label={{ en: "heads in each block", ja: "ブロックごとのヘッドの数" }} value={Math.max(0, HEADS.indexOf(size.heads))} min={0} max={HEADS.length - 1} step={1} format={(i) => String(HEADS[i])} onChange={(i) => change({ heads: HEADS[i]! })} />
-          <Slider label={{ en: "vocabulary", ja: "語彙の大きさ" }} value={size.vocabulary} min={257} max={200_257} step={5000} format={full} onChange={(vocabulary) => change({ vocabulary })} />
+          <Slider label={{ en: "vocabulary", ja: "語彙サイズ" }} value={size.vocabulary} min={257} max={200_257} step={5000} format={full} onChange={(vocabulary) => change({ vocabulary })} />
           <Slider label={{ en: "context window", ja: "コンテキストウィンドウ" }} value={size.context} min={1024} max={131_072} step={1024} format={full} onChange={(context) => change({ context })} />
         </div>
         <div>
@@ -74,7 +74,7 @@ export function CountStage() {
         ) : (
           <T
             en={`The total is now ${ratio >= 1 ? `${ratio.toFixed(2)} times as large` : `${Math.round(ratio * 100)}% of what it was`}. Every matrix in a block has d rows and a multiple of d columns, so doubling d makes the blocks four times as large. Doubling the blocks only doubles them.`}
-            ja={`合計は、直前の${ratio >= 1 ? `${ratio.toFixed(2)}倍` : `${Math.round(ratio * 100)}%`}になりました。ブロックの中の行列は、縦も横もdに比例するので、dを2倍にすると4倍の大きさになります。ブロックの数を2倍にしても、2倍にしかなりません。`}
+            ja={`合計は、直前の${ratio >= 1 ? `${ratio.toFixed(2)}倍` : `${Math.round(ratio * 100)}%`}になりました。ブロックの中の行列は、縦も横もdに比例するので、dを2倍にするとブロックは4倍の大きさになります。ブロックの数を2倍にしても、2倍にしかなりません。`}
           />
         )}
       </Readout>

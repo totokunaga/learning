@@ -239,7 +239,7 @@ export default function EmbeddingsLesson() {
               word2vecやGloVeが作るのは、
               <Term id="staticEmbedding">静的埋め込み</Term>
               です。どの文に出てきても、同じ単語は同じベクトルになります。上の表では、apple（りんご）にいちばん近いのはmicrosoftやsoftwareで、果物の仲間は近くにいません。一方、
-              <Term id="contextualEmbedding">文脈つき埋め込み</Term>
+              <Term id="contextualEmbedding">文脈化埋め込み</Term>
               は、文ごとに計算し直します。そのため、「アップルパイ」のappleと「アップルの株」のappleは、違うベクトルになります。2018年の初めにはELMoが
               <Term id="lstm">LSTM</Term>
               で、同じ年の後半にはBERTがTransformerで、これを実現しました。

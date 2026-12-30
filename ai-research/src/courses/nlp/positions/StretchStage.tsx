@@ -93,7 +93,7 @@ export function StretchStage() {
         ) : (
           <T
             en={`Every position is multiplied by ${squeeze.toFixed(2)}, so all angles are familiar again. The price is that neighbors are now only ${step.toFixed(0)}° apart on the fastest dial, down from ${((DIALS[0]! * 180) / Math.PI).toFixed(0)}°. The model needs a little more training to tell them apart.`}
-            ja={`どの位置にも${squeeze.toFixed(2)}を掛けたので、すべての角度が見慣れた範囲に戻りました。その代わり、いちばん速い文字盤でも、隣どうしの差が${((DIALS[0]! * 180) / Math.PI).toFixed(0)}°から${step.toFixed(0)}°に縮まりました。見分けられるようになるには、もう少し学習が必要です。`}
+            ja={`どの位置にも${squeeze.toFixed(2)}を掛けたので、すべての角度が見慣れた範囲に戻りました。その代わり、いちばん速い文字盤でも、隣どうしの差が${((DIALS[0]! * 180) / Math.PI).toFixed(0)}°から${step.toFixed(0)}°に縮まりました。モデルが隣どうしを見分けられるようになるには、もう少し学習が必要です。`}
           />
         )}
       </Readout>

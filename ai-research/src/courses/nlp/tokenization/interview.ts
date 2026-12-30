@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Take translated pairs, run only the tokenizer, and compare tokens per sentence. Also check how many tokens are parts of a character. A high share means the tokenizer saw little Japanese when it was trained.\n\nYou cannot swap the tokenizer of a finished model, because each ID is tied to a learned vector. You can choose a model with a better vocabulary, or add tokens and continue training on Japanese text so that the new vectors learn something.",
-      ja: "翻訳の対になった文章を使い、トークナイザだけを動かして、1文あたりのトークン数を比べます。文字の一部だけのトークンがどれだけあるかも調べます。その割合が高ければ、トークナイザの学習データに日本語が少なかったと考えられます。\n\nただし、完成したモデルのトークナイザだけを取り替えることはできません。IDの1つずつに、学習したベクトルが結びついているからです。より適した語彙を持つモデルを選ぶか、トークンを追加したうえで日本語の文章で学習を続け、新しいベクトルを学習させる必要があります。",
+      ja: "翻訳の対になった文章を使い、トークナイザだけを動かして、1文あたりのトークン数を比べます。文字の一部だけのトークンがどれだけあるかも調べます。その割合が高ければ、トークナイザの学習データに日本語が少なかったと考えられます。\n\nただし、完成したモデルのトークナイザだけを取り替えることはできません。IDの1つずつに、学習したベクトルが結びついているからです。できるのは、より適した語彙を持つモデルを選ぶか、トークンを追加して日本語の文章で学習を続け、新しいベクトルに意味を学ばせることです。",
     },
   },
 ];

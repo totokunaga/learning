@@ -102,7 +102,7 @@ export function JobAxis() {
         ) : (
           <T
             en={`Every job now sits in the middle. But try to name the half a job came from by looking only at its five closest jobs. Before, that worked for ${before} of ${ALL_JOBS.length} jobs. It still works for ${after}, and a coin flip would get ${chance}. ${after - chance > 5 ? "So much of the pattern is still there, in the other directions." : "For this pair of words, little of the pattern is left."}`}
-            ja={`すべての職業が真ん中に並びました。では、近い5つの職業だけを見て、もとはどちら側だったかを当てられるでしょうか？取り除く前は${ALL_JOBS.length}のうち${before}の職業で当たりました。今でも${after}の職業で当たります。コインを投げて決めれば${chance}です。${after - chance > 5 ? "つまり、偏りの多くは、ほかの方向に残っています。" : "この2語の場合、偏りはあまり残っていません。"}`}
+            ja={`すべての職業が真ん中に並びました。では、近い5つの職業だけを見て、もとはどちら側だったかを当てられるでしょうか？取り除く前は、${ALL_JOBS.length}の職業のうち${before}で当たりました。今でも${after}で当たります。なお、コインを投げて決めた場合は${chance}です。${after - chance > 5 ? "つまり、偏りの多くは、ほかの方向に残っています。" : "この2語の場合、偏りはあまり残っていません。"}`}
           />
         )}
       </Readout>

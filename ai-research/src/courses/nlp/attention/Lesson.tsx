@@ -108,12 +108,12 @@ export default function AttentionLesson() {
         tex="\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^{\top}}{\sqrt{d_k}}\right) V"
         say={{
           en: "Compare every query with every key, divide by the square root of their size, turn each row into weights, and use the weights to mix the values.",
-          ja: "すべてのクエリとすべてのキーを比べ、その大きさの平方根で割り、行ごとに重みに変え、その重みでバリューを混ぜます。",
+          ja: "すべてのクエリとすべてのキーを比べて、次元数の平方根で割ります。そして、行ごとに重みに変え、その重みでバリューを混ぜます。",
         }}
         parts={[
           { tex: "Q, K, V", means: { en: "the queries, keys, and values, one row per token", ja: "クエリ、キー、バリュー。1行が1つのトークン" } },
           { tex: "Q K^{\\top}", means: { en: "a table of scores. Row i, column j is query i times key j", ja: "スコアの表。i行j列は、i番目のクエリとj番目のキーの内積" } },
-          { tex: "d_k", means: { en: "how many numbers a query or a key has", ja: "クエリやキーに含まれる数の個数" } },
+          { tex: "d_k", means: { en: "how many numbers a query or a key has", ja: "クエリやキーに含まれる数の個数（次元数）" } },
         ]}
       />
       <p>
@@ -190,7 +190,7 @@ export default function AttentionLesson() {
         />
       </p>
       <Stage
-        title={{ en: "Grow the vectors and watch softmax", ja: "ベクトルを大きくして、ソフトマックスを見る" }}
+        title={{ en: "Grow the vectors and watch softmax", ja: "ベクトルの次元を増やして、ソフトマックスを見る" }}
         hint={{
           en: "All keys here are random, so none deserves to win. Raise d step by step. When does one key start to take everything on the left? Does the right side ever do that?",
           ja: "ここのキーはすべてランダムなので、どれか1つが勝つ理由はありません。dを少しずつ大きくしましょう。左側で、1つのキーが重みをひとり占めし始めるのは、どこからでしょうか？右側でも、同じことが起こるでしょうか？",
@@ -215,7 +215,7 @@ export default function AttentionLesson() {
           }
           ja={
             <>
-              1つのヘッドが探せるのは、1種類のものだけです。そこで、いくつものヘッドを並べて動かし、出力をつなげて、もう1つの行列で混ぜ合わせます。これをマルチヘッドアテンションと呼びます。最初のTransformerは、大きさ64のヘッドを8個使いました。合わせても、大きさ512のヘッド1個とほぼ同じ計算量ですみます。また、クエリとは別の文章から、キーとバリューを取ることもできます。これが
+              1つのヘッドが探せるのは、1種類のものだけです。そこで、いくつものヘッドを並べて動かし、出力をつなげて、もう1つの行列で混ぜ合わせます。これをマルチヘッドアテンションと呼びます。最初のTransformerは、64次元のヘッドを8個使いました。合わせても、512次元のヘッド1個とほぼ同じ計算量ですみます。また、クエリとは別の文章から、キーとバリューを取ることもできます。これが
               <Term id="crossAttention">クロスアテンション</Term>
               です。翻訳モデルが元の文を見るときや、画像生成モデルがプロンプトを見るときに使われます。
             </>

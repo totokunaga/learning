@@ -76,7 +76,7 @@ export const photos = [
   {
     id: "telephone-switchboard",
     file: "File:Bell telephone magazine (1922) (14569672417).jpg",
-    alt: { en: "A row of telephone operators at a long switchboard, with supervisors standing and sitting behind them", ja: "長い電話交換台に並んで座る交換手たちと、その後ろに立つ人や机に向かう人" },
+    alt: { en: "A row of telephone operators at a long switchboard, with supervisors standing and sitting behind them", ja: "長い電話交換台に並んで座る交換手たちと、その後ろで立ったり座ったりしている監督役の人たち" },
     caption: {
       en: "Telephone operators at a switchboard, from Bell Telephone Magazine. Each call goes to one operator, not to all of them, so the calls have to be spread evenly. A router has the same job with tokens and experts.",
       ja: "アメリカの電話会社の雑誌に載った、交換台の電話交換手たちです。1本の電話に応じるのは全員ではなく1人なので、電話が一部の人に偏らないように振り分ける必要があります。ルーターも、トークンとエキスパートについて同じ仕事をします。",

@@ -82,7 +82,7 @@ export function DigitColumns() {
           cut === "single" ? (
             <T en="Every digit is its own token, so each token meets the one below it. The price is more tokens for every number." ja="1桁が1つのトークンなので、上下のトークンが必ずそろいます。その代わり、どの数にも多くのトークンが必要です。" />
           ) : (
-            <T en="The tokens line up. A model can add token by token and carry to the next one, as you do on paper." ja="トークンの位置がそろっています。筆算と同じように、トークンごとに足して、次のトークンへ繰り上げられます。" />
+            <T en="The tokens line up. A model can add token by token and carry to the next one, as you do on paper." ja="トークンの位置がそろっています。そのため、モデルは筆算と同じように、トークンごとに足して次のトークンへ繰り上げられます。" />
           )
         ) : (
           <T

@@ -80,12 +80,12 @@ export function ShuffleStage() {
         {!moved ? (
           <T
             en="Both models trained on all 12 pairs of animals until they stopped improving. The left one can only say that one of the two animals is the chaser. Swap them."
-            ja="どちらのモデルも、動物の組12通りすべてで、よくならなくなるまで学習しました。左のモデルにわかるのは、2匹のうちどちらかが追っている、ということだけです。入れ替えてみましょう。"
+            ja="どちらのモデルも、動物の組12通りすべてで、それ以上よくならなくなるまで学習しました。左のモデルにわかるのは、2匹のうちどちらかが追っている、ということだけです。入れ替えてみましょう。"
           />
         ) : same && normal ? (
           <T
             en={`The sentence now means the opposite. The left model gives exactly the same numbers as before, because it gets the same set of vectors. The right one changes its answer to "${best}".`}
-            ja={`文の意味は逆になりました。左のモデルに届くベクトルの集まりは同じなので、答えの数字は前とまったく同じです。右のモデルは、答えを「${best}」に変えました。`}
+            ja={`文の意味は逆になりました。左のモデルに届くベクトルの集まりは同じなので、答えの数字は前とまったく同じです。一方、右のモデルは、答えを「${best}」に変えました。`}
           />
         ) : (
           <T

@@ -17,7 +17,7 @@ export function ScaleStage() {
 
   return (
     <div>
-      <Slider label={{ en: "d, the size of the queries and keys", ja: "d（クエリとキーの大きさ）" }} value={at} min={0} max={SIZES.length - 1} step={1} format={(v) => String(SIZES[v])} onChange={setAt} />
+      <Slider label={{ en: "d, the size of the queries and keys", ja: "d（クエリとキーの次元数）" }} value={at} min={0} max={SIZES.length - 1} step={1} format={(v) => String(SIZES[v])} onChange={setAt} />
       <div className="controls">
         <button type="button" className="btn primary" onClick={() => setSeed(seed + 1)}>
           <T en="Draw a new query and new keys" ja="クエリとキーを引き直す" />
@@ -51,7 +51,7 @@ export function ScaleStage() {
       />
       <Readout>
         {d <= 4 ? (
-          <T en="With small vectors the two sides look alike. Make d larger." ja="ベクトルが小さいうちは、左右はよく似ています。dを大きくしてみましょう。" />
+          <T en="With small vectors the two sides look alike. Make d larger." ja="ベクトルの次元が小さいうちは、左右はよく似ています。dを大きくしてみましょう。" />
         ) : d <= 64 ? (
           <T
             en={`The raw scores now have a usual size of ${usual.spread.toFixed(0)}, close to √${d} = ${Math.sqrt(d)}. Softmax turns such gaps into one winner, although all the keys are random.`}

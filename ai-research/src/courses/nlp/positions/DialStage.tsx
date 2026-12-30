@@ -47,13 +47,13 @@ export function DialStage() {
       </div>
       <div className="po-gap" />
       <Canvas height={(w) => Math.min(w / 4, 190) + 26} maxWidth={760} label={{ en: "Four dials. On each, the angle between the two hands depends only on the distance", ja: "4つの文字盤。どの文字盤でも、2本の針の間の角度は距離だけで決まる" }}>
-        {({ w, h }) => {
+        {({ w, h, narrow }) => {
           const r = Math.min(w / 8 - 6, (h - 26) / 2 - 4);
           return DIALS.map((rate, i) => (
             <g key={i}>
               <Dial x={(i + 0.5) * (w / 4)} y={r + 5} r={r} rate={rate} first={first} second={second} />
               <text x={(i + 0.5) * (w / 4)} y={h - 4} textAnchor="middle" style={{ fill: "var(--muted)" }}>
-                {t({ en: `${((rate * 180) / Math.PI).toFixed(rate > 0.1 ? 0 : 1)}° a place`, ja: `1つで${((rate * 180) / Math.PI).toFixed(rate > 0.1 ? 0 : 1)}°` })}
+                {t({ en: `${((rate * 180) / Math.PI).toFixed(rate > 0.1 ? 0 : 1)}° a place`, ja: `${narrow ? "" : "位置"}1つで${((rate * 180) / Math.PI).toFixed(rate > 0.1 ? 0 : 1)}°` })}
               </text>
             </g>
           ));
@@ -91,7 +91,7 @@ export function DialStage() {
       </Plot>
       <Readout>
         {distance === 0 ? (
-          <T en="Both words stand at the same place, so the hands point the same way on every dial, and the turned score is as high as it can be." ja="2つの単語が同じ位置にあるので、どの文字盤でも針は同じ向きです。回す方法のスコアは、いちばん高くなります。" />
+          <T en="Both words stand at the same place, so the hands point the same way on every dial, and the turned score is as high as it can be." ja="2つの単語が同じ位置にあるので、どの文字盤でも針は同じ向きです。そのため、回す方法のスコアは最大になります。" />
         ) : (
           <T
             en={`The words are ${distance} apart. Wherever you move them, the angle on each dial stays the same, so the turned score stays at ${turned.toFixed(2)}. With added vectors, the same pair gets another score at every place.`}

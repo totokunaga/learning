@@ -105,7 +105,7 @@ export function BalanceStage() {
       <PlayerControls player={player} />
       <Readout>
         {player.i === 0 ? (
-          <T en="Before training, the router sends tokens around by chance. There are six groups of tokens and six experts, so each group could have its own." ja="学習前のルーターは、トークンを適当に送っています。グループは6つ、エキスパートも6つなので、1つずつ担当を決められるはずです。" />
+          <T en="Before training, the router sends tokens around by chance. There are six groups of tokens and six experts, so each group could have its own." ja="学習前のルーターは、トークンをランダムに送っています。グループは6つ、エキスパートも6つなので、グループごとに担当のエキスパートを1つずつ決められるはずです。" />
         ) : !last ? (
           <T en="An expert learns only from the tokens it gets, and the router prefers experts that already do well. Watch which bars shrink to nothing." ja="エキスパートは、届いたトークンからしか学習できません。そしてルーターは、すでにうまくできるエキスパートを選びやすくなります。どの棒が消えていくかを見てください。" />
         ) : strength === "none" ? (
@@ -121,7 +121,7 @@ export function BalanceStage() {
         ) : (
           <T
             en={`The load is almost even, but the error is ${now.error.toFixed(2)}. The router now cares more about equal shares than about who is good at what, and it cuts groups in half.`}
-            ja={`負荷はほぼ均等になりましたが、誤差は${now.error.toFixed(2)}です。ルーターは、だれが得意かよりも、同じ量に分けることを優先するようになり、1つのグループを途中で切ってしまっています。`}
+            ja={`負荷はほぼ均等になりましたが、誤差は${now.error.toFixed(2)}です。ルーターは、どのエキスパートが何を得意とするかよりも、同じ量に分けることを優先するようになり、グループを途中で2つに分けてしまっています。`}
           />
         )}
       </Readout>

@@ -112,7 +112,7 @@ export function SentenceBuilder() {
           ) : (
             <T
               en={`The sentence is finished. Multiply the numbers under the words, and you get the probability of the whole sentence, ${plainNumber(total)}.`}
-              ja={`文が完成しました。単語の下にある確率をすべて掛けると、文全体の確率になります。${plainNumber(total)}です。`}
+              ja={`文が完成しました。単語の下にある確率をすべて掛けると、文全体の確率は${plainNumber(total)}になります。`}
             />
           )
         ) : stuck ? (

@@ -5,11 +5,11 @@ export const interview: Interview = [
     tracks: ["scientist", "engineer"],
     question: {
       en: "Why does scaled dot-product attention divide the scores by the square root of the key size?",
-      ja: "スケール化内積アテンションでは、なぜスコアをキーの大きさの平方根で割るのですか？",
+      ja: "スケール化内積アテンションでは、なぜスコアをキーの次元数の平方根で割るのですか？",
     },
     short: {
       en: "Because the usual size of a dot product grows with the square root of the number of terms. Without the division, softmax saturates for large keys and the gradient almost vanishes.",
-      ja: "内積のふつうの大きさは、項の数の平方根に比例して大きくなるからです。割らないと、キーが大きいときにソフトマックスが飽和し、勾配がほとんど消えてしまいます。",
+      ja: "内積のふつうの大きさは、項の数の平方根に比例して大きくなるからです。割らないと、キーの次元が大きいときにソフトマックスが飽和し、勾配がほとんど消えてしまいます。",
     },
     answer: {
       en: "Assume the entries of the query and the key are independent, with mean 0 and variance 1. Each product then has variance 1, and the sum of d of them has variance d. Dividing by √d brings the variance back to 1, whatever d is.\n\nA good follow-up is why not divide by d. That would make the scores shrink toward 0 as d grows, and the weights would become nearly even. This argument only describes the start of training. Later the model can make queries and keys longer if it wants sharp weights. The division sets a good starting point.",
@@ -39,7 +39,7 @@ export const interview: Interview = [
     },
     short: {
       en: "For n tokens of size d, the scores take about n² × d operations, and storing the weights takes n² numbers per head. For short texts the MLP costs more, and for long texts the n² part wins.",
-      ja: "大きさdのトークンがn個あると、スコアを求めるのに約n² × d回の演算が必要で、重みを保存するにはヘッドごとにn²個の数が必要です。短い文章ではMLPのほうが重く、長い文章ではn²の部分が大半を占めます。",
+      ja: "d次元のトークンがn個あると、スコアを求めるのに約n² × d回の演算が必要で、重みを保存するにはヘッドごとにn²個の数が必要です。短い文章ではMLPのほうが重く、長い文章ではn²の部分が大半を占めます。",
     },
     answer: {
       en: "The MLP in the same block costs about 8 × n × d² multiplications, and making queries, keys, values, and the output costs another 4 × n × d². The two products of attention cost 2 × n² × d. So they catch up when n is about 6 times d. For a model with d = 4,096 that is about 25,000 tokens.\n\nMemory can hurt earlier. FlashAttention computes the same result without storing the n × n table. Other methods change the result, such as looking only at a local window. During generation, keys and values of earlier tokens are kept in a cache, and that cache grows with n, not n².",

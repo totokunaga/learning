@@ -35,15 +35,15 @@ export const interview: Interview = [
     tracks: ["scientist"],
     question: {
       en: "Why did contextual embeddings replace static ones for most language tasks?",
-      ja: "ほとんどの言語のタスクで、静的埋め込みの代わりに文脈つき埋め込みが使われるようになったのは、なぜですか？",
+      ja: "ほとんどの言語のタスクで、静的埋め込みの代わりに文脈化埋め込みが使われるようになったのは、なぜですか？",
     },
     short: {
       en: "Because one vector per word has to average all of its meanings, and it cannot use the rest of the sentence. A contextual model gives the same word a different vector in each sentence.",
-      ja: "1つの単語に1つのベクトルでは、すべての意味の平均になってしまい、文のほかの部分も使えないからです。文脈つきのモデルなら、同じ単語でも、文ごとに違うベクトルになります。",
+      ja: "1つの単語に1つのベクトルでは、すべての意味の平均になってしまい、文のほかの部分も使えないからです。文脈化埋め込みなら、同じ単語でも、文ごとに違うベクトルになります。",
     },
     answer: {
       en: "\"Bank\" is the usual example. In the GloVe table on this page, its neighbors are all about finance, because news text uses that meaning most. The river bank is lost. A 2019 study of ELMo, BERT, and GPT-2 found that on average less than 5% of the variation in a word's contextual vectors could be explained by a single static vector.\n\nStatic vectors still have a place. They are tiny and fast, they need no GPU, and they are easy to inspect. For simple matching on a small device they can be enough.",
-      ja: "よく使われる例はbankです。このページのGloVeの表では、bankの近くにあるのは金融の単語ばかりです。ニュースでは、この意味で使われることがいちばん多いからです。「川岸」という意味は失われています。ELMo、BERT、GPT-2を調べた2019年の研究では、文脈つきベクトルのばらつきのうち、1つの静的なベクトルで説明できるのは、平均で5%未満でした。\n\nそれでも、静的なベクトルが役に立つ場面はあります。小さくて速く、GPUも不要で、中身を調べるのも簡単です。小さな端末での単純な照合なら、これで足りることもあります。",
+      ja: "よく使われる例はbankです。このページのGloVeの表では、bankの近くにあるのは金融の単語ばかりです。ニュースでは、この意味で使われることがいちばん多いからです。「川岸」という意味は失われています。ELMo、BERT、GPT-2を調べた2019年の研究では、文脈化されたベクトルのばらつきのうち、1つの静的なベクトルで説明できるのは、平均で5%未満でした。\n\nそれでも、静的なベクトルが役に立つ場面はあります。小さくて速く、GPUも不要で、中身を調べるのも簡単です。小さな端末での単純な照合なら、これで足りることもあります。",
     },
   },
 ];

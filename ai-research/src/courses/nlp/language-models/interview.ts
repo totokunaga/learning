@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The number of contexts grows as the vocabulary to the power of the context length. With 50,000 tokens, contexts of only 4 tokens already number about 6 × 10¹⁸. No corpus covers that, and no table could store it.\n\nA network stores a fixed number of weights instead. Each training step changes weights that many contexts use. The price is that a network can also be sure of something it never saw and that is false, while a table can point to the pages it counted. N-gram tables are still used where speed matters more than quality, for example to filter training data.",
-      ja: "文脈の数は、語彙の大きさを、文脈の長さの回数だけ掛けたものです。語彙が5万なら、4トークンの文脈だけでも約6 × 10¹⁸通りあります。それをすべて含むコーパスはなく、表に保存することもできません。\n\n一方、ニューラルネットワークの重みの数は決まっています。学習の1ステップごとに変わる重みは、たくさんの文脈で共有されています。ただし、ニューラルネットワークは、見たこともない間違った内容を、自信を持って答えてしまうこともあります。一方、表なら、どのページで数えたかを示せます。n-gramの表は、学習データの選別のように、質よりも速さが大切な場面では、今でも使われています。",
+      ja: "文脈の数は、語彙サイズを、文脈の長さの回数だけ掛け合わせた数です。語彙が5万なら、4トークンの文脈だけでも約6 × 10¹⁸通りあります。それをすべて含むコーパスはなく、表に保存することもできません。\n\n一方、ニューラルネットワークの重みの数は決まっています。学習の1ステップごとに変わる重みは、たくさんの文脈で共有されています。その代わり、ニューラルネットワークは、見たこともない間違った内容を、自信を持って答えてしまうこともあります。これに対して表なら、どのページで数えたかを示せます。n-gramの表は、学習データの選別のように、質よりも速さが大切な場面では、今でも使われています。",
     },
   },
 ];

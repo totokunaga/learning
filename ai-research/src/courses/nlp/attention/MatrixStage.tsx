@@ -8,7 +8,7 @@ const NAMES: Readonly<Record<HeadName, Bi>> = { who: { en: "head 1, who is it?",
 const MASKS: Readonly<Record<"off" | "on", Bi>> = { off: { en: "off", ja: "なし" }, on: { en: "on", ja: "あり" } };
 const MOODS: Readonly<Record<Mood, Bi>> = { hungry: { en: "hungry", ja: "空腹だ" }, happy: { en: "happy", ja: "上機嫌だ" } };
 const STEPS: readonly Bi[] = [
-  { en: "query · key", ja: "クエリ・キー" },
+  { en: "query · key", ja: "クエリ · キー" },
   { en: "divided by √4", ja: "√4で割る" },
   { en: "after the mask", ja: "マスクのあと" },
   { en: "softmax", ja: "ソフトマックス" },
@@ -74,12 +74,12 @@ export function MatrixStage() {
           head === "how" && row < words.length - 1 && [1, 4, 0].includes(row) && Math.max(...weights) < 0.6 ? (
             <T
               en={`"${words[row]}" is looking for a state such as "${words.at(-1)}", but that word comes later and is hidden. So its weights are even, and it learns nothing. Only the last row still depends on the last word.`}
-              ja={`「${words[row]}」は「${words.at(-1)}」のような様子を探していますが、その単語はあとに出てくるので隠されています。そのため重みは均等になり、何もわかりません。最後の単語に左右されるのは、最後の行だけになりました。`}
+              ja={`「${words[row]}」は「${words.at(-1)}」のような様子を探していますが、その単語はあとに出てくるので隠されています。そのため重みは均等になり、何の情報も得られません。最後の単語に左右されるのは、最後の行だけになりました。`}
             />
           ) : (
             <T
               en={`"${words[row]}" can see itself and the words before it. No row except the last depends on the last word, so the model cannot peek at a word it is supposed to predict.`}
-              ja={`「${words[row]}」が見られるのは、自分と、その前にある単語だけです。最後の行のほかは、最後の単語に左右されません。そのため、モデルは、これから予測する単語をのぞき見ることができません。`}
+              ja={`「${words[row]}」が見られるのは、自分と、その前にある単語だけです。最後の行のほかは、最後の単語に左右されません。そのため、モデルは、これから予測する単語をのぞき見できません。`}
             />
           )
         ) : head === "who" ? (
@@ -90,7 +90,7 @@ export function MatrixStage() {
         ) : (
           <T
             en={`"${words[row]}" takes ${Math.round(weights[top]! * 100)}% of its mix from "${words[top]}". Its output is ${how!.toFixed(2)} for "feeling". Without a mask, ${early} earlier words already depend on the last word.`}
-            ja={`「${words[row]}」は、${Math.round(weights[top]! * 100)}%を「${words[top]}」から受け取り、「気分」の値は${how!.toFixed(2)}になりました。マスクがないと、それより前にある${early}つの単語も、最後の単語に左右されています。`}
+            ja={`「${words[row]}」は、${Math.round(weights[top]! * 100)}%を「${words[top]}」から受け取り、「気分」の値は${how!.toFixed(2)}になりました。マスクがないので、最後の単語より前にある${early}つの単語も、すでに最後の単語に左右されています。`}
           />
         )}
       </Readout>

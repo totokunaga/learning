@@ -134,14 +134,14 @@ export function WordMap() {
             ))}
           </div>
           <p className="nl-note">
-            <T en="Click a word to compare it with the others. The program never sees these three group names. With only 2 numbers there is little room, so even different groups can look a bit alike." ja="単語をクリックすると、ほかの単語と比べられます。この3つのグループ名は、プログラムには教えていません。数が2つだけでは場所が足りないので、違うグループどうしの類似度も少し高くなります。" />
+            <T en="Click a word to compare it with the others. The program never sees these three group names. With only 2 numbers there is little room, so even different groups can look a bit alike." ja="単語をクリックすると、ほかの単語と比べられます。この3つのグループ名は、プログラムには教えていません。ベクトルが2つの数だけでは場所が足りないので、違うグループどうしでも少し似て見えることがあります。" />
           </p>
         </div>
       </div>
       <PlayerControls player={player} />
       <Readout>
         {player.i === 0 ? (
-          <T en="Every word starts at a random place near the middle. Nothing here means anything yet." ja="どの単語も、最初は中心近くのランダムな場所にあります。まだ何の意味もありません。" />
+          <T en="Every word starts at a random place near the middle. Nothing here means anything yet." ja="どの単語も、最初は中心近くのランダムな場所にあります。この時点の並び方には、まだ何の意味もありません。" />
         ) : !last ? (
           <T en="Each training step pulls a word toward the words around it in a sentence, and pushes it away from a few random words." ja="学習の1ステップごとに、単語は文の中で周りにある単語に引き寄せられ、ランダムに選んだいくつかの単語からは離されます。" />
         ) : life === "mixed" && focus === NEW_WORD[lang] ? (
@@ -159,7 +159,7 @@ export function WordMap() {
         ) : (
           <T
             en={`"${focus}" is closest to "${best.word}". Nobody said what either word means. They only appeared next to the same words.`}
-            ja={`「${focus}」にいちばん近いのは「${best.word}」です。どちらの意味も、だれも教えていません。同じような単語の隣に出てきただけです。`}
+            ja={`「${focus}」にいちばん近いのは「${best.word}」です。どちらの単語の意味も、プログラムには教えていません。2つは、同じ単語の隣に出てきただけです。`}
           />
         )}
       </Readout>

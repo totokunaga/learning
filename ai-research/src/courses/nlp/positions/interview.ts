@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "A quick test is to compare the logits of a run with the cache and one without it. They must agree up to rounding. If they agree for the first tokens and then drift, look at the positions first.\n\nOther common causes are padding on the left without shifting the positions, a cache that dropped its oldest entries without keeping their original positions, and a different base or scaling factor in training and serving. The last one is easy to miss, because short texts still look fine.",
-      ja: "キャッシュを使った場合と使わない場合のロジットを比べると、すぐに確かめられます。丸め誤差を除いて、同じにならなければなりません。最初のトークンは同じで、途中からずれていくなら、まず位置を疑います。\n\nほかによくある原因は、左側にパディングを入れたのに位置をずらしていない、古いエントリを捨てたキャッシュが元の位置を保持していない、学習時と推論時で底や縮める倍率が違う、の3つです。最後のものは、短い文章では正常に見えるので、見落としやすい間違いです。",
+      ja: "キャッシュを使った場合と使わない場合のロジットを比べると、すぐに確かめられます。丸め誤差を除いて、同じにならなければなりません。最初のトークンは同じで、途中からずれていくなら、まず位置を疑います。\n\nほかによくある原因は3つあります。左側にパディングを入れたのに位置をずらしていないこと、古いエントリを捨てたキャッシュが元の位置を保持していないこと、そして学習時と推論時で底や縮める倍率が違うことです。最後のものは、短い文章では正常に見えるので、見落としやすい間違いです。",
     },
   },
 ];

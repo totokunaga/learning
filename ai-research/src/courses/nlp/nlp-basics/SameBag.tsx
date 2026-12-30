@@ -132,7 +132,7 @@ export function SameBag() {
           />
         ) : (
           <T
-            en="Orange marks what only one bag has. Longer groups keep some of the order, so the two reviews now look different. The price is the number of possible groups."
+            en="Orange marks what only one bag has. Longer groups keep some of the order, so the two reviews now look different. The cost is a much larger number of possible groups."
             ja="オレンジは、片方の袋にしかない組です。長い組は語順の一部を保持するので、2つの口コミを区別できるようになりました。その代わり、ありうる組の数が大きく増えます。"
           />
         )}
