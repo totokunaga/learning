@@ -8,7 +8,7 @@ import { DEPTH, health, push, type NormId } from "./signal";
 
 type Pick = Exclude<CurveId, "silu">;
 const NAMES: Readonly<Record<Pick, Bi>> = {
-  tanh: { en: "Tanh", ja: "tanh（S字形）" },
+  tanh: { en: "Tanh", ja: "tanh" },
   relu: { en: "ReLU", ja: "ReLU" },
   gelu: { en: "GELU", ja: "GELU" },
   sigmoid: { en: "Sigmoid", ja: "シグモイド" },

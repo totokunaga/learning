@@ -39,7 +39,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Because pre-norm leaves the residual path free of any operation, so gradients reach every block at a healthy size from the first step. Post-norm needs a careful warm-up and becomes hard to train when it is deep.",
-      ja: "Pre-Normでは残差の通り道に何の計算もはさまらず、最初のステップから、どのブロックにもほどよい大きさの勾配が届くからです。一方、Post-Normでは学習率を慎重に上げる必要があり、層が深くなると学習が難しくなります。",
+      ja: "Pre-Normでは残差の通り道に何の計算もはさまらず、最初のステップから、どのブロックにもほどよい大きさの勾配が届くからです。一方、Post-Normでは慎重なウォームアップが必要で、層が深くなると学習が難しくなります。",
     },
     answer: {
       en: "In post-norm every addition is followed by a normalization, so a signal through 48 blocks is rescaled 96 times. Xiong and others showed in 2020 that the gradients near the output are then large at the start of training, which is why the original recipe raises the learning rate slowly.\n\nPre-norm is not free of problems. The residual stream grows with depth, because nothing on the path shrinks it, so models add one more norm before the unembedding. Some newer models put extra norms after each part, or normalize queries and keys, to keep very large runs stable. So treat this as a trade-off, not as settled.",

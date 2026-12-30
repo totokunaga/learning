@@ -9,7 +9,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Because layer normalization uses only the numbers of one example, so it works the same for any batch size, both in training and in use. Batch normalization depends on which other examples are in the batch.",
-      ja: "レイヤー正規化は1つの例の中の数だけを使うので、バッチの大きさに関係なく、学習中もそのあとも同じように働くからです。バッチ正規化の結果は、同じバッチにどんな例があるかによって変わります。",
+      ja: "レイヤー正規化は1つの例の中の数だけを使うので、バッチサイズに関係なく、学習中もそのあとも同じように働くからです。バッチ正規化の結果は、同じバッチにどんな例があるかによって変わります。",
     },
     answer: {
       en: "Text comes in different lengths, and a model that generates text often handles one sequence at a time. The mean over a batch is then noisy, or has only one value in it. Batches spread over many GPUs make it worse, because the GPUs would have to share their averages at every layer.\n\nLayer normalization avoids all of this. Many recent models go one step further and use RMSNorm, which leaves out the mean. Its authors measured similar quality with less running time.",

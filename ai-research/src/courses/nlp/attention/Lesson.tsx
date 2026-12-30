@@ -200,7 +200,7 @@ export default function AttentionLesson() {
       </Stage>
 
       <h2>
-        <T en="Many heads, two texts, and the cost" ja="たくさんのヘッド、2つの文章、そして費用" />
+        <T en="Many heads, two texts, and the cost" ja="たくさんのヘッド、2つの文章、そしてコスト" />
       </h2>
       <p>
         <T
@@ -226,7 +226,7 @@ export default function AttentionLesson() {
         <p>
           <T
             en="Every token looks at every other, so n tokens need n × n weights in each head of each layer. A text of 1,000 tokens needs a million, and one of 100,000 tokens needs 10 billion. The work grows with the square of the length. Much of the research on long texts tries to lower this cost. You will meet it again in the phases on inference and infrastructure."
-            ja="すべてのトークンがすべてのトークンを見るので、トークンがn個あれば、層ごと、ヘッドごとにn × n個の重みが必要です。1,000トークンの文章なら100万個、10万トークンなら100億個になります。計算量は、長さの2乗に比例して増えます。長い文章を扱う研究の多くは、この費用を下げるためのものです。この問題は、推論とインフラのフェーズでもう一度取り上げます。"
+            ja="すべてのトークンがすべてのトークンを見るので、トークンがn個あれば、層ごと、ヘッドごとにn × n個の重みが必要です。1,000トークンの文章なら100万個、10万トークンなら100億個になります。計算量は、長さの2乗に比例して増えます。長い文章を扱う研究の多くは、このコストを下げるためのものです。この問題は、推論とインフラのフェーズでもう一度取り上げます。"
           />
         </p>
       </Callout>

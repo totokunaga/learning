@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The makers of Mixtral did this count for several kinds of text and saw almost the same shares for arXiv papers, biology, and philosophy. The choice followed the form of the tokens more. So deleting experts would likely hurt law texts as well.\n\nIt is still a fair experiment. Remove the experts that law texts use least, one block at a time, and measure the loss on law texts against removing the same number at random. If the random choice is just as good, the plan has no basis. Fine-tuning a small dense model on law texts, or on answers of the large model, is a safer first step.",
-      ja: "Mixtralの開発者たちは、いくつかの種類の文章で、この割合を実際に調べました。arXivの論文、生物学、哲学の文章で、割合はほとんど同じでした。行き先は、話題よりもトークンの形に左右されていました。そのため、エキスパートを削除すると、法律の文章でも性能が下がる可能性が高いです。\n\nそれでも、実験してみる価値はあります。法律の文章であまり使われないエキスパートを、ブロックごとに少しずつ取り除き、法律の文章での損失を測ります。それを、同じ数をランダムに取り除いた場合と比べます。差がなければ、この計画には根拠がありません。最初の一歩としては、小さな密なモデルを、法律の文章や大きなモデルの答えで追加学習させるほうが確実です。",
+      ja: "Mixtralの開発者たちは、いくつかの種類の文章で、この割合を実際に調べました。arXivの論文、生物学、哲学の文章で、割合はほとんど同じでした。行き先は、話題よりもトークンの形に左右されていました。そのため、エキスパートを削除すると、法律の文章でも性能が下がる可能性が高いです。\n\nそれでも、実験してみる価値はあります。法律の文章であまり使われないエキスパートを、ブロックごとに少しずつ取り除き、法律の文章での損失を測ります。それを、同じ数をランダムに取り除いた場合と比べます。差がなければ、この計画には根拠がありません。最初の一歩としては、小さな密なモデルを、法律の文章や大きなモデルの答えでファインチューニングするほうが確実です。",
     },
   },
 ];

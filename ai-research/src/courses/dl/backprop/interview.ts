@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The gradient of a weight is the gradient at its neuron times the value that came in through that weight. So the inputs of every layer must still be there when the backward pass arrives. This memory grows with the depth, the batch size, and the length of the input.\n\nTraining also stores one gradient per weight, and many optimizers keep extra numbers per weight too. When memory runs out, engineers can throw away some saved values and compute them again on the way back. That method is called gradient checkpointing, and it trades extra computation for memory.",
-      ja: "重みの勾配は、その先のニューロンの勾配に、その重みを通って入ってきた値を掛けたものです。そのため、バックワードパスがその層に来るまで、各層の入力を保持しておく必要があります。このためのメモリは、層の深さ、バッチの大きさ、入力の長さに応じて増えます。\n\n学習では、重み1つにつき1つの勾配も保存します。さらに、重みごとに追加の数を保持するオプティマイザも多くあります。メモリが足りないときは、保存した値の一部を捨てておき、戻るときにもう一度計算する方法もあります。この方法を勾配チェックポインティング（gradient checkpointing）と呼び、計算が増える代わりにメモリを節約できます。",
+      ja: "重みの勾配は、その先のニューロンの勾配に、その重みを通って入ってきた値を掛けたものです。そのため、バックワードパスがその層に来るまで、各層の入力を保持しておく必要があります。このためのメモリは、層の深さ、バッチサイズ、入力の長さに応じて増えます。\n\n学習では、重み1つにつき1つの勾配も保存します。さらに、重みごとに追加の数を保持するオプティマイザも多くあります。メモリが足りないときは、保存した値の一部を捨てておき、戻るときにもう一度計算する方法もあります。この方法を勾配チェックポインティング（gradient checkpointing）と呼び、計算が増える代わりにメモリを節約できます。",
     },
   },
   {

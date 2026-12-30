@@ -82,7 +82,7 @@ export default function TransformerLesson() {
         parts={[
           { tex: "x", means: { en: "the residual stream, one vector for each token", ja: "残差ストリーム。トークンごとに1つのベクトル" } },
           { tex: "\\leftarrow", means: { en: "\"becomes\"", ja: "「新しい値にする」" } },
-          { tex: "\\mathrm{Norm}", means: { en: "layer normalization, which gives every vector the same scale", ja: "層正規化。どのベクトルも同じくらいの大きさにそろえる" } },
+          { tex: "\\mathrm{Norm}", means: { en: "layer normalization, which gives every vector the same scale", ja: "レイヤー正規化。どのベクトルも同じくらいの大きさにそろえる" } },
         ]}
       />
       <p>

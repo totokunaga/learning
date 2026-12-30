@@ -10,7 +10,7 @@ const PARTS = [
   { id: "positions", tone: 5, name: { en: "position table", ja: "位置の表" } },
   { id: "attention", tone: 1, name: { en: "attention", ja: "アテンション" } },
   { id: "mlp", tone: 2, name: { en: "MLPs", ja: "MLP" } },
-  { id: "norms", tone: 3, name: { en: "layer norms", ja: "層正規化" } },
+  { id: "norms", tone: 3, name: { en: "layer norms", ja: "レイヤー正規化" } },
 ] as const satisfies readonly { id: string; tone: number; name: Bi }[];
 const same = (a: Size, b: Size) => (Object.keys(a) as (keyof Size)[]).every((k) => a[k] === b[k]);
 const full = (n: number) => n.toLocaleString("en");

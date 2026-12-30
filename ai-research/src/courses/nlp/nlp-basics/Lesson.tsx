@@ -20,8 +20,8 @@ export default function NlpBasicsLesson() {
             <>
               A program reads code easily, because every line of code has exactly one meaning. The languages people speak
               are different. <Term id="naturalLanguageProcessing">Natural language processing</Term>, or NLP, is the work of
-              getting computers to handle them anyway. Its common tasks are sorting texts, such as spam or not spam,
-              answering questions, summarizing, and <Term id="machineTranslation">machine translation</Term>.
+              getting computers to handle them anyway. Its common tasks are answering questions, summarizing,{" "}
+              <Term id="machineTranslation">machine translation</Term>, and sorting texts, such as telling spam from normal mail.
             </>
           }
           ja={
