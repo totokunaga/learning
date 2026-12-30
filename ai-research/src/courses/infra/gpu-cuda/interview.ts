@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "A d × d layer in bf16 reads 2d² bytes of weights and does 2d² FLOPs for one token, about 1 FLOP per byte. An H100 needs about 295 FLOPs per byte to keep its Tensor Cores busy, so it runs at roughly 0.3% of its peak.\n\nWith b tokens, the same bytes of weights serve b times as many FLOPs. The intensity grows almost in proportion to b until the layer reaches the roof, at a few hundred tokens on an H100. That is why training uses large batches, and why generating text for a single user is slow.",
-      ja: "bf16で d × d の層は、1トークンあたり 2d² バイトの重みを読み、2d² 回のFLOPを行うので、1バイトあたり約1FLOPです。H100のTensorコアを休みなく働かせるには1バイトあたり約295FLOPが必要なので、ピーク性能の0.3%ほどしか出ません。\n\nトークンがb個あれば、同じ重みのバイトでb倍のFLOPをこなせます。そのため演算強度はほぼbに比例して上がり、H100では数百トークンで屋根に届きます。学習で大きなバッチを使う理由も、1人のユーザーのための文章生成が遅い理由も、ここにあります。",
+      ja: "bf16で d × d の層は、1トークンあたり 2d² バイトの重みを読み、2d² 回のFLOPを行うので、1バイトあたり約1FLOPです。H100のTensorコアを休みなく働かせるには1バイトあたり約295FLOPが必要なので、ピーク性能の0.3%ほどしか出ません。\n\nトークンがb個あれば、同じバイト数の重みでb倍のFLOPをこなせます。そのため演算強度はほぼbに比例して上がり、H100では数百トークンで屋根に届きます。学習で大きなバッチを使う理由も、1人のユーザーのための文章生成が遅い理由も、ここにあります。",
     },
   },
   {
@@ -39,11 +39,11 @@ export const interview: Interview = [
     },
     short: {
       en: "Usually not, because an elementwise operation does about one FLOP for every few bytes, so it is limited by memory bandwidth and should be judged by bytes per second instead.",
-      ja: "たいていはバグではありません。要素ごとの演算は数バイトにつき1回ほどしかFLOPを行わないので、メモリの帯域幅で決まり、1秒あたりのバイト数で評価すべきだからです。",
+      ja: "たいていはバグではありません。要素ごとの演算は数バイトにつき1回ほどしかFLOPを行わず、速さはメモリの帯域幅で決まるので、1秒あたりのバイト数で評価すべきだからです。",
     },
     answer: {
       en: "Compare its bytes per second with the memory bandwidth instead. If it moves close to 3 TB/s on an H100, the kernel is as fast as it can be.\n\nThe fix for such operations is to avoid the memory trips: fuse them with each other, or into the matrix multiplication before them, so the numbers are changed while they are still on the chip. As the FlashAttention paper notes, compilers can fuse many element-wise operations automatically.",
-      ja: "かわりに、1秒あたりに動かしたバイト数をメモリの帯域幅と比べます。H100で3TB/s近くを動かせていれば、そのカーネルはこれ以上速くなりません。\n\nこうした演算を速くするには、メモリとの往復をなくします。具体的には、演算どうしを1つにまとめるか、直前の行列の積に組み込み、数がまだチップの上にあるうちに書き換えます。FlashAttentionの論文が述べるように、多くの要素ごとの演算は、コンパイラが自動でまとめられます。",
+      ja: "かわりに、1秒あたりに動かしたバイト数をメモリの帯域幅と比べます。H100で3TB/s近くを動かせていれば、そのカーネルはこれ以上速くなりません。\n\nこうした演算を速くするには、メモリとの往復をなくします。具体的には、演算どうしを1つにまとめたり、直前の行列の積に組み込んだりして、数がまだチップの上にあるうちに書き換えます。FlashAttentionの論文にもあるように、要素ごとの演算の多くは、コンパイラが自動でまとめられます。",
     },
   },
 ];

@@ -20,11 +20,11 @@ import {
 } from "./timeline";
 
 const RUN_NAMES: Readonly<Record<RunId, Bi>> = {
-  a: { en: "Run A", ja: "実行A" },
-  b: { en: "Run B", ja: "実行B" },
-  c: { en: "Run C", ja: "実行C" },
-  d: { en: "Run D", ja: "実行D" },
-  e: { en: "Run E", ja: "実行E" },
+  a: { en: "Run A", ja: "学習A" },
+  b: { en: "Run B", ja: "学習B" },
+  c: { en: "Run C", ja: "学習C" },
+  d: { en: "Run D", ja: "学習D" },
+  e: { en: "Run E", ja: "学習E" },
 };
 const CAUSES: Readonly<Record<Cause, Bi>> = {
   data: { en: "Data loading", ja: "データの読み込み" },
@@ -55,7 +55,7 @@ const KINDS: Readonly<Record<Kind, { name: Bi; tone: Tone; height: number }>> = 
   matmul: { name: { en: "matrix multiply", ja: "行列の積" }, tone: 1, height: 1 },
   elementwise: { name: { en: "element-wise kernel", ja: "要素ごとのカーネル" }, tone: 2, height: 0.4 },
   optimizer: { name: { en: "optimizer step", ja: "オプティマイザの更新" }, tone: 5, height: 0.7 },
-  allReduce: { name: { en: "all-reduce", ja: "オールリデュース" }, tone: 5, height: 1 },
+  allReduce: { name: { en: "all-reduce", ja: "All-Reduce" }, tone: 5, height: 1 },
 };
 const KEY_ORDER: readonly Kind[] = ["load", "launch", "wait", "matmul", "elementwise", "optimizer", "allReduce"];
 
@@ -63,11 +63,11 @@ const EXPLAIN: Readonly<Record<Cause, { why: Bi; fix: Bi }>> = {
   comm: {
     why: {
       en: "The GPU finishes the backward pass, then sits idle while the network row runs six all-reduces one after another. They all wait for the end of the backward pass, though each layer's gradients were ready earlier.",
-      ja: "GPUはバックワードパスを終えたあと、ネットワークの行で6回のオールリデュースが順に進む間、何もしていません。各層の勾配はもっと早くそろっていたのに、どれもバックワードパスの終わりを待っています。",
+      ja: "GPUはバックワードパスを終えたあと、ネットワークの行で6回のAll-Reduceが順に進む間、何もしていません。各層の勾配はもっと早くそろっていたのに、どれもバックワードパスの終わりを待っています。",
     },
     fix: {
       en: "Each layer's all-reduce now starts as soon as its gradients exist, while the backward pass goes on, as PyTorch's DDP does with its buckets. Only the last layer's all-reduce is left after the backward pass.",
-      ja: "PyTorchのDDPがバケットで行うように、各層のオールリデュースを、勾配ができたらすぐ、バックワードパスの途中で始めます。バックワードパスのあとに残るのは、最後の層のオールリデュースだけです。",
+      ja: "PyTorchのDDPがバケットで行うように、各層のAll-Reduceを、勾配ができたらすぐ、バックワードパスの途中で始めます。バックワードパスのあとに残るのは、最後の層のAll-Reduceだけです。",
     },
   },
   memory: {
@@ -93,7 +93,7 @@ const EXPLAIN: Readonly<Record<Cause, { why: Bi; fix: Bi }>> = {
   arithmetic: {
     why: {
       en: "The GPU is busy almost all the time, and most of that time goes to matrix multiplies. This is a healthy step. The next gains come from fewer FLOPs or faster ones, such as lower precision, not from the code around them.",
-      ja: "GPUはほぼずっと動いていて、その時間の大半は行列の積です。これは健全なステップです。これ以上速くするには、FLOPを減らすか、精度を下げるなどしてFLOPを速くする必要があり、まわりのコードを直しても効果はありません。",
+      ja: "GPUはほぼずっと動いていて、その時間の大半は行列の積です。これは健全なステップです。これ以上速くするには、FLOPを減らすか、精度を下げるなどして1回1回のFLOPを速くする必要があります。まわりのコードを直しても効果はありません。",
     },
     fix: { en: "", ja: "" },
   },
@@ -104,7 +104,7 @@ const EXPLAIN: Readonly<Record<Cause, { why: Bi; fix: Bi }>> = {
     },
     fix: {
       en: "The step is now captured in a CUDA graph, which the CPU launches with one call. torch.compile's reduce-overhead mode does this.",
-      ja: "ステップ全体をCUDAグラフに記録し、CPUは1回の呼び出しで起動します。torch.compileのreduce-overheadモードは、これを行います。",
+      ja: "ステップ全体をCUDAグラフに記録し、CPUは1回の呼び出しで起動します。torch.compileのreduce-overheadモードを使うと、こうなります。",
     },
   },
 };

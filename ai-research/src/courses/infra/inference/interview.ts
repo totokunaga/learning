@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "That is more than the weights of a 40-billion-parameter model, and it must sit next to the 140 GB of 70B weights, so it needs several GPUs. Without grouped-query attention, with 64 KV heads, it would be 8 times larger, about 690 GB.\n\nTo serve more, you can store the cache in 8 bits, keep fewer requests or shorter contexts per GPU, or page the cache so that no memory is reserved for tokens a request has not produced yet.",
-      ja: "これは400億パラメータのモデルの重みより多く、しかも70Bの重み140GBと並べて置く必要があるので、複数のGPUが必要になります。グループ化クエリアテンションを使わずKVヘッドが64個なら、8倍の約690GBです。\n\nもっと多くのリクエストに応えるには、キャッシュを8ビットで保持する、GPUごとのリクエスト数や文脈の長さを減らす、キャッシュをページに分けて、まだ生成していないトークンのためにメモリを確保しないようにする、といった方法があります。",
+      ja: "これは400億パラメータのモデルの重みより多く、しかも70Bの重み140GBと並べて置く必要があるので、複数のGPUが必要になります。グループ化クエリアテンションを使わずKVヘッドが64個なら、8倍の約690GBです。\n\nより多くのリクエストに応えるには、いくつかの方法があります。キャッシュを8ビットで保持する方法、GPUごとのリクエスト数や文脈の長さを減らす方法、そしてキャッシュをページに分ける方法です。ページに分ければ、リクエストがまだ生成していないトークンのためにメモリを確保しておかずに済みます。",
     },
   },
   {

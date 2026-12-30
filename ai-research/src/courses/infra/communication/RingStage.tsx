@@ -9,8 +9,8 @@ type Count = "3" | "4" | "5";
 const COUNTS: Readonly<Record<Count, Bi>> = { "3": { en: "3", ja: "3" }, "4": { en: "4", ja: "4" }, "5": { en: "5", ja: "5" } };
 const PHASES = {
   start: { en: "Start", ja: "開始" },
-  "reduce-scatter": { en: "Reduce-scatter", ja: "リデュース・スキャッタ" },
-  "all-gather": { en: "All-gather", ja: "オールギャザー" },
+  "reduce-scatter": { en: "Reduce-scatter", ja: "Reduce-Scatter" },
+  "all-gather": { en: "All-gather", ja: "All-Gather" },
 } as const satisfies Record<string, Bi>;
 
 export function RingStage() {

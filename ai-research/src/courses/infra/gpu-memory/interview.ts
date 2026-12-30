@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "That is more than one 80 GB H100 holds, so the model cannot be trained on one GPU this way, whatever the batch size. Activations come on top and grow with the batch and the sequence length.\n\nThe ways out are to need fewer bytes per parameter or to spread them over GPUs. Plain SGD needs no optimizer state. Sharding, as in ZeRO and FSDP, splits the states across the GPUs of a data-parallel group. Fine-tuning methods that train only a few new weights keep the frozen ones without gradients or optimizer state.",
-      ja: "これは80GBのH100 1台の容量を超えているので、バッチをどれだけ小さくしても、この方法では1台のGPUで学習できません。さらに、その上に活性化が加わります。活性化は、バッチや系列の長さとともに増えます。\n\n解決策は、1パラメータあたりのバイト数を減らすか、複数のGPUに分けるかです。ふつうのSGDなら、オプティマイザの状態はいりません。ZeROやFSDPのようなシャーディングは、データ並列のグループのGPUに状態を分けて持たせます。少数の新しい重みだけを学習するファインチューニングの方法なら、凍結した重みには勾配もオプティマイザの状態もいりません。",
+      ja: "これは80GBのH100が1台で持てる量を超えているので、バッチをどれだけ小さくしても、この方法では1台のGPUで学習できません。活性化のメモリはこれとは別にかかり、バッチや系列の長さとともに増えます。\n\n解決策は、1パラメータあたりのバイト数を減らすか、複数のGPUに分けるかです。ふつうのSGDなら、オプティマイザの状態はいりません。ZeROやFSDPのようなシャーディングは、データ並列のグループのGPUに状態を分けて持たせます。少数の新しい重みだけを学習するファインチューニングの方法なら、凍結した重みには勾配もオプティマイザの状態もいりません。",
     },
   },
   {
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Korthikanti and colleagues estimate s·b·h·(34 + 5as/h) bytes per layer. The 34sbh part is linear in s. The 5as²b part is the scores, the softmax output, and its dropout mask, and it takes over once 5as/h is larger than 34. For LLaMA 7B at 2,048 tokens, that term is 80, so the tables are most of the activations.\n\nFlashAttention never stores the table and computes it again in tiles during the backward pass. Selective recomputation does the same at the framework level. Both make activation memory linear in s again.",
-      ja: "Korthikantiらの見積もりでは、1層あたり s·b·h·(34 + 5as/h) バイトです。34sbhの部分はsに比例します。5as²bの部分は、スコア、softmaxの出力、そのドロップアウトのマスクで、5as/hが34より大きくなると、こちらが大部分を占めます。LLaMA 7Bを2,048トークンで学習するなら、この項は80なので、活性化のほとんどをスコアの表が占めます。\n\nFlashAttentionは表を保存せず、バックワードパスの途中でタイルごとに計算し直します。選択的な再計算も、フレームワークの側で同じことをします。どちらを使っても、活性化メモリはふたたびsに比例するようになります。",
+      ja: "Korthikantiらの見積もりでは、1層あたり s·b·h·(34 + 5as/h) バイトです。34sbhの部分はsに比例します。5as²bの部分はスコア、softmaxの出力、そのドロップアウトのマスクの分で、5as/hが34より大きくなると、こちらが大部分を占めます。LLaMA 7Bを2,048トークンで学習するなら、この項は80になるので、活性化のほとんどはスコアの表です。\n\nFlashAttentionは表を保存せず、バックワードパスの途中でタイルごとに計算し直します。選択的な再計算も、フレームワークの側で同じことをします。どちらを使っても、活性化メモリはふたたびsに比例するようになります。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "With a checkpoint every √n of n layers, activation memory grows like √n instead of n. Since a backward pass costs about twice a forward pass, the step gets up to about a third slower.\n\nTurn it on when activations, not weights, cause the OOM: long sequences, big batches, or many layers. The freed memory often allows a larger batch, which can win back some of the speed. If the weights and optimizer state alone do not fit, checkpointing cannot help, and you need sharding or fewer bytes per parameter.",
-      ja: "n層のうち√n層ごとにチェックポイントを置くと、活性化メモリはnではなく√nに比例して増えるだけになります。バックワードパスは順伝播の約2倍かかるので、1ステップは最大で3分の1ほど遅くなります。\n\n使うのは、重みではなく活性化のせいでOOMになるときです。たとえば、系列が長い、バッチが大きい、層が多いといった場合です。空いたメモリでバッチを大きくできることが多く、それで速さの一部を取り戻せる場合もあります。重みとオプティマイザの状態だけで入らないなら、チェックポインティングでは解決できず、シャーディングか、1パラメータあたりのバイト数を減らすことが必要です。",
+      ja: "n層のうち√n層ごとにチェックポイントを置くと、活性化メモリはnではなく√nに比例して増えるだけになります。バックワードパスは順伝播の約2倍かかるので、1ステップは最大で3分の1ほど遅くなります。\n\n使うのは、重みではなく活性化のせいでOOMになるときです。たとえば、系列が長い、バッチが大きい、層が多いといった場合です。空いたメモリでバッチを大きくできることが多く、それで速さの一部を取り戻せる場合もあります。重みとオプティマイザの状態だけで入らないなら、チェックポインティングでは解決できず、シャーディングを使うか、1パラメータあたりのバイト数を減らす必要があります。",
     },
   },
 ];

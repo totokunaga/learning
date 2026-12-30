@@ -149,7 +149,7 @@ export function ThreadGrid() {
       <p className="ix-note">
         <T
           en={`The small gaps cut each block into warps of ${DEMO_WARP} threads, so that the picture fits. A real warp has 32. Faded cells are threads whose i is n or more: they start, check i < n, and stop.`}
-          ja={`ブロックの中の小さなすき間は、${DEMO_WARP}スレッドずつのワープの区切りです。図に収めるために4にしていますが、本物のワープは32スレッドです。薄いマスは、iがn以上になるスレッドです。起動はしますが、i < n を確かめた時点で何もせずに終わります。`}
+          ja={`ブロックの中の小さなすき間は、${DEMO_WARP}スレッドずつのワープの区切りです。図に収めるために${DEMO_WARP}にしていますが、本物のワープは32スレッドです。薄いマスは、iがn以上になるスレッドです。起動はしますが、i < n を確かめた時点で何もせずに終わります。`}
         />
       </p>
       <Stats
@@ -163,7 +163,7 @@ export function ThreadGrid() {
         {at.active ? (
           <T
             en={`Element ${at.index} belongs to thread ${at.thread} of block ${at.block}: ${at.block} × ${perBlock} + ${at.thread} = ${at.index}. That thread sits in warp ${at.warp} of its block, with threads ${at.warp * DEMO_WARP} to ${Math.min(perBlock, (at.warp + 1) * DEMO_WARP) - 1}, and all of them run each instruction together.`}
-            ja={`要素${at.index}を計算するのは、ブロック${at.block}のスレッド${at.thread}です。${at.block} × ${perBlock} + ${at.thread} = ${at.index} だからです。このスレッドは、ブロックの中のワープ${at.warp}に入っていて、スレッド${at.warp * DEMO_WARP}〜${Math.min(perBlock, (at.warp + 1) * DEMO_WARP) - 1}と一緒に、同じ命令を同時に実行します。`}
+            ja={`要素${at.index}を計算するのは、ブロック${at.block}のスレッド${at.thread}です。${at.block} × ${perBlock} + ${at.thread} = ${at.index} となるからです。このスレッドはブロックの中のワープ${at.warp}に属していて、このワープに入るスレッド${at.warp * DEMO_WARP}〜${Math.min(perBlock, (at.warp + 1) * DEMO_WARP) - 1}は、どの命令も一緒に実行します。`}
           />
         ) : (
           <T

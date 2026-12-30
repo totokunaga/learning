@@ -50,7 +50,7 @@ export function KvCacheStage() {
       <p className="ix-note">
         <T
           en={`${m.name} (${m.year}): ${m.layers} layers, ${m.heads} heads, ${m.kvHeads} of them with their own keys and values, ${m.headDim} numbers per head.${gqa ? ` Without grouped-query attention it would need ${bytes(kvPerToken(withoutGqa(m)))} per token.` : ""} Several GPUs are treated as one big memory, without the cost of talking to each other.`}
-          ja={`${m.name}（${m.year}年）：${m.layers}層、ヘッド${m.heads}個、そのうち自分のキーとバリューを持つのは${m.kvHeads}個、1ヘッドあたり${m.headDim}個の数。${gqa ? `グループ化クエリアテンションがなければ、1トークンあたり${bytes(kvPerToken(withoutGqa(m)))}必要です。` : ""}複数のGPUは、通信のコストを無視して、1つの大きなメモリとして扱っています。`}
+          ja={`${m.name}（${m.year}年）は${m.layers}層で、ヘッドは${m.heads}個です。そのうち自分のキーとバリューを持つのは${m.kvHeads}個で、1ヘッドは${m.headDim}個の数を持ちます。${gqa ? `グループ化クエリアテンションがなければ、1トークンあたり${bytes(kvPerToken(withoutGqa(m)))}が必要です。` : ""}複数のGPUは、通信のコストを考えずに、1つの大きなメモリとみなしています。`}
         />
       </p>
       <Stats
@@ -75,7 +75,7 @@ export function KvCacheStage() {
         ) : (
           <T
             en={`Each decode step must read ${bytes(load.weights + load.cache)}: all the weights and the whole cache. At ${num(gpus * g.bandwidthTBs)} TB/s that takes at least ${(load.stepSeconds * 1000).toFixed(1)} ms, so each sequence gets at most ${num(Math.floor(1 / load.stepSeconds))} tokens per second${batch > 1 ? `, and all ${batch} together at most ${num(Math.floor(load.tokensPerSecond))}` : ""}.`}
-            ja={`デコードの1ステップごとに、${bytes(load.weights + load.cache)}を読む必要があります。重み全部とキャッシュ全体です。${num(gpus * g.bandwidthTBs)}TB/sでは少なくとも${(load.stepSeconds * 1000).toFixed(1)}ミリ秒かかるので、1系列は1秒に最大${num(Math.floor(1 / load.stepSeconds))}トークンです。${batch > 1 ? `${batch}系列を合わせると、最大${num(Math.floor(load.tokensPerSecond))}トークンです。` : ""}`}
+            ja={`デコードの1ステップごとに、重み全部とキャッシュ全体、合わせて${bytes(load.weights + load.cache)}を読む必要があります。${num(gpus * g.bandwidthTBs)}TB/sでは少なくとも${(load.stepSeconds * 1000).toFixed(1)}ミリ秒かかるので、1系列が出せるのは1秒に最大${num(Math.floor(1 / load.stepSeconds))}トークンです。${batch > 1 ? `${batch}系列を合わせると、最大${num(Math.floor(load.tokensPerSecond))}トークンになります。` : ""}`}
           />
         )}
       </Readout>

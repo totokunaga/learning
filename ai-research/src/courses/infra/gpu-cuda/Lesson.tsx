@@ -28,7 +28,7 @@ const STEPS: readonly CodeStep[] = [
     lines: [3, 3],
     note: {
       en: "One addition per thread. The check matters because blocks come in whole sizes, so the last block can have threads past the end of the arrays.",
-      ja: "1つのスレッドが行う足し算は1回だけです。この確認が必要なのは、ブロックを決まった大きさでしか作れないからです。そのため、最後のブロックには、配列の終わりを越えた位置を担当するスレッドができることがあります。",
+      ja: "1つのスレッドが行う足し算は1回だけです。ブロックは決まった大きさでしか作れないので、最後のブロックには、配列の終わりを越えた位置を担当するスレッドができることがあります。この確認は、そのためにあります。",
     },
   },
   {

@@ -9,7 +9,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Because GPU calls are asynchronous: the call returns as soon as the kernel is queued, so the timer measures the queueing, not the work.",
-      ja: "GPUの呼び出しは非同期で、カーネルを待ち行列に入れた時点で戻ってくるので、時計が測るのは待ち行列に入れる時間で、計算の時間ではないからです。",
+      ja: "GPUの呼び出しは非同期で、カーネルを待ち行列に入れた時点で戻ってくるからです。そのため、時計が測るのは計算の時間ではなく、待ち行列に入れる時間です。",
     },
     answer: {
       en: "Call torch.cuda.synchronize() before starting the timer and before stopping it, or record two CUDA events and read elapsed_time. Warm up first, because the first calls pay one-time costs.\n\nThe same rule explains a common slowdown. Calls that copy a value to the CPU, such as loss.item(), wait for the GPU just like synchronize. One in every step stops the CPU from running ahead, and the GPU then waits for each launch.",
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "A 7-billion-parameter model at 1,000 tokens per second per H100 needs 6 × 7 billion × 1,000 = 42 TFLOP/s, about 4% of the 989 peak, while nvidia-smi still shows 98%.\n\nIn the trace, look for memory-bound element-wise kernels, which kernel fusion fixes, and for matrix multiplies in fp32, which leave the bf16 Tensor Cores idle. Also check for matrices too small to keep the GPU busy, which larger batches fix.",
-      ja: "70億パラメータのモデルが、H100 1台あたり1秒に1,000トークンを処理するなら、必要なのは 6 × 70億 × 1,000 = 42 TFLOP/sです。ピーク989の約4%しか使っていないのに、nvidia-smiは98%と表示します。\n\nトレースでは、カーネル融合で直せる、メモリ律速の要素ごとのカーネルを探します。fp32のままの行列の積も探します。これではbf16のTensorコアが使われません。行列が小さすぎてGPUを忙しくできていないかも確かめます。これは、バッチを大きくすれば直せます。",
+      ja: "70億パラメータのモデルが、H100 1台あたり1秒に1,000トークンを処理するなら、必要なのは 6 × 70億 × 1,000 = 42 TFLOP/sです。ピーク989の約4%しか使っていないのに、nvidia-smiは98%と表示します。\n\nトレースでは、まずメモリ律速の要素ごとのカーネルを探します。これはカーネル融合で直せます。次に、fp32のままの行列の積がないかを見ます。fp32のままでは、bf16のTensorコアが使われないからです。また、行列が小さすぎてGPUを忙しくできていない場合は、バッチを大きくすれば直せます。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Llama 3 405B reached 38% to 43% on H100s, and PaLM 46.2% on TPU v4 chips. At 17%, the profile probably shows exposed communication, pipeline bubbles, or memory-bound kernels.\n\nMFU leaves out work the model does not need. With full activation recomputation, each token also repeats the forward pass, so the hardware does about 8N FLOPs per token instead of 6N. The hardware FLOPs utilization is then about 23%. PaLM reported 57.8% that way, against an MFU of 46.2%.",
-      ja: "Llama 3 405BはH100で38%から43%、PaLMはTPU v4チップで46.2%に達しました。17%なら、プロファイルには、隠れていない通信や、パイプラインの空き時間、メモリ律速のカーネルが見えるはずです。\n\nMFUは、モデルに本来必要ない計算を数えません。活性化をすべて計算し直す場合、各トークンは順伝播をもう一度行うので、ハードウェアが行うのは、1トークンあたり6Nではなく約8N FLOPです。このときのハードウェアFLOPs使用率は約23%になります。PaLMはこの数え方で57.8%と報告していて、MFUは46.2%でした。",
+      ja: "Llama 3 405BはH100で38%から43%、PaLMはTPU v4チップで46.2%に達しました。17%なら、プロファイルにはおそらく、隠れていない通信やパイプラインバブル、メモリ律速のカーネルが見えるでしょう。\n\nMFUは、モデルに本来必要ない計算を数えません。活性化をすべて計算し直す場合、各トークンは順伝播をもう一度行うので、ハードウェアが行うのは、1トークンあたり6Nではなく約8N FLOPです。このときのハードウェアFLOPs使用率は約23%になります。PaLMはこの数え方で57.8%と報告していて、MFUは46.2%でした。",
     },
   },
 ];

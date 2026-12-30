@@ -40,7 +40,7 @@ export function OutlierStage() {
         x={[0, 256]}
         y={[-LIMIT, LIMIT]}
         height={260}
-        xLabel={{ en: "Row of the weight in the column", ja: "列の中での重みの行" }}
+        xLabel={{ en: "Row of the weight in the column", ja: "列の中での重みの行番号" }}
         yLabel={{ en: "Weight value", ja: "重みの値" }}
         label={{ en: "Each weight of a GPT-2 column and the value it reads back as", ja: "GPT-2の1列の各重みと、読み戻した値" }}
       >
@@ -90,7 +90,7 @@ export function OutlierStage() {
         ) : method === "keep" ? (
           <T
             en={`The ${kept!.outliers.length} weights more than 10 times the median size stay in 16 bits, with their positions. The other ${256 - kept!.outliers.length} share a scale of ${q.scales[0]!.toFixed(3)}, which fits them.`}
-            ja={`中央値の10倍より大きい${kept!.outliers.length}個の重みは、位置と一緒に16ビットで保持します。残りの${256 - kept!.outliers.length}個は、それに合った${q.scales[0]!.toFixed(3)}というスケールを共有します。`}
+            ja={`大きさが中央値の10倍を超える${kept!.outliers.length}個の重みは、位置と一緒に16ビットで保持します。残りの${256 - kept!.outliers.length}個は、自分たちの範囲に合った${q.scales[0]!.toFixed(3)}というスケールを共有します。`}
           />
         ) : (
           <T

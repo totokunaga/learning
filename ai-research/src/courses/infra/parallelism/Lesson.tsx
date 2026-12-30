@@ -141,9 +141,9 @@ export default function ParallelismLesson() {
               は2つの行列からなり、その間に
               <Term id="gelu">GELU</Term>
               がはさまっています。1つ目の行列を列で、2つ目を行で分けると、MLPが順伝播で必要とする
-              <Term id="allReduce">オールリデュース</Term>
+              <Term id="allReduce">All-Reduce</Term>
               は1回だけになります。列で分けただけの場合は、代わりに最後に
-              <Term id="allGather">オールギャザー</Term>
+              <Term id="allGather">All-Gather</Term>
               で部分を横に並べます。どの層でもこのように通信しなければならないので、テンソル並列は、GPUどうしが
               <Term id="nvlink">NVLink</Term>
               でつながった1台のサーバーの中で使います。
@@ -202,7 +202,7 @@ export default function ParallelismLesson() {
         }}
         parts={[
           { tex: "p", means: { en: "GPUs in the pipeline, one run of layers each", ja: "パイプラインのGPUの数。それぞれが層のまとまりを1つ受け持つ" } },
-          { tex: "m", means: { en: "micro-batches per batch", ja: "1つのバッチのマイクロバッチの数" } },
+          { tex: "m", means: { en: "micro-batches per batch", ja: "1バッチあたりのマイクロバッチの数" } },
         ]}
       />
       <p>
@@ -217,7 +217,7 @@ export default function ParallelismLesson() {
           }
           ja={
             <>
-              GPipeの論文によると、mがpの4倍以上あれば、バブルはほとんど気にならなくなります。ただし、マイクロバッチを増やすことにも代償があります。各マイクロバッチの活性化は、そのバックワードパスが戻ってくるまでメモリに保持されるからです。2021年のMegatron-LMが使った1F1Bというスケジュールは、バックワードパスを実行できるようになった時点ですぐに実行します。バブルは変わりませんが、1つ目のGPUが保持するマイクロバッチは、m個ではなく最大p個で済みます。
+              GPipeの論文によると、mがpの4倍以上あれば、バブルは無視できるほど小さくなります。ただし、マイクロバッチを増やすことにも代償があります。各マイクロバッチの活性化は、そのバックワードパスが戻ってくるまでメモリに保持されるからです。2021年のMegatron-LMが使った1F1Bというスケジュールは、バックワードパスを実行できるようになった時点ですぐに実行します。バブルは変わりませんが、1つ目のGPUが保持するマイクロバッチは、m個ではなく最大p個で済みます。
             </>
           }
         />
@@ -257,7 +257,7 @@ export default function ParallelismLesson() {
               にしか送りません。
               <Term id="expertParallelism">エキスパート並列</Term>
               では、GPUごとに違うエキスパートを持たせ、
-              <Term id="allToAll">オールトゥオール</Term>
+              <Term id="allToAll">All-to-All</Term>
               で、各トークンを担当のエキスパートがいるGPUへ送り、また元のGPUへ送り返します。2020年に、GoogleのGShardはこの方法で、6,000億パラメータのモデルを4日間で学習しました。使ったのは、Googleが自社で作ったニューラルネットワーク用のチップであるTPU
               v3の、2,048個のコアです。
             </>

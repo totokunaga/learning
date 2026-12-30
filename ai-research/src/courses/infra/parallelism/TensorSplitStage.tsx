@@ -78,9 +78,9 @@ export function TensorSplitStage() {
         {gpus === 1 ? (
           <T en="One GPU: nothing to combine" ja="GPUが1台なので、まとめる必要はない" />
         ) : how === "columns" ? (
-          <T en="All-gather: put the columns side by side" ja="オールギャザー：列を横に並べる" />
+          <T en="All-gather: put the columns side by side" ja="All-Gather：列を横に並べる" />
         ) : (
-          <T en="All-reduce: add the partial sums" ja="オールリデュース：部分和を足し合わせる" />
+          <T en="All-reduce: add the partial sums" ja="All-Reduce：部分和を足し合わせる" />
         )}
       </p>
       <div className="para-eq">
@@ -98,12 +98,12 @@ export function TensorSplitStage() {
         ) : how === "columns" ? (
           <T
             en={`Each GPU stores ${size} column${size > 1 ? "s" : ""} of W and needs all of X. It computes the same columns of Y, which are already final. An elementwise function such as GELU can run on each GPU's columns right away, before any communication.`}
-            ja={`各GPUはWの列を${size}本ずつ保存し、Xは全体を使います。計算するのはYの同じ列で、これはもう最終的な値です。GELUのような要素ごとの関数なら、通信の前に、各GPUが自分の列にすぐ適用できます。`}
+            ja={`各GPUはWの列を${size}本ずつ保存し、Xは全体を使います。各GPUが計算するのはYの同じ列で、その値はもう最終的なものです。GELUのような要素ごとの関数なら、通信の前に、各GPUが自分の列にすぐ適用できます。`}
           />
         ) : (
           <T
             en={`Each GPU stores ${size} row${size > 1 ? "s" : ""} of W and needs only the matching column${size > 1 ? "s" : ""} of X. Its product P has the full size of Y, but it is only part of the sum. Y is P1 + … + P${gpus}, so the GPUs must add their results before anything nonlinear runs.`}
-            ja={`各GPUはWの行を${size}本ずつ保存し、Xは対応する列だけを使います。積Pの大きさはYと同じですが、和の一部にすぎません。Yは P1 + … + P${gpus} なので、非線形な計算をする前に、GPUどうしで結果を足し合わせる必要があります。`}
+            ja={`各GPUはWの行を${size}本ずつ保存し、Xは対応する列だけを使います。その積PはYと同じ大きさですが、和の一部にすぎません。Yは P1 + … + P${gpus} なので、非線形な計算をする前に、GPUどうしで結果を足し合わせる必要があります。`}
           />
         )}
       </Readout>

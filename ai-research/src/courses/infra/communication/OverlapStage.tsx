@@ -41,11 +41,11 @@ export function OverlapStage() {
   return (
     <div>
       <div className="ix-two">
-        <Choice label={{ en: "Start the all-reduce", ja: "オールリデュースを始める" }} options={WHEN} value={when} onChange={setWhen} />
+        <Choice label={{ en: "Start the all-reduce", ja: "All-Reduceを始める" }} options={WHEN} value={when} onChange={setWhen} />
         <Choice label={{ en: "Network per GPU", ja: "GPUごとのネットワーク" }} options={NETS} value={net} onChange={setNet} />
       </div>
       <Choice label={{ en: "Bucket size", ja: "バケットの大きさ" }} options={BUCKETS} value={bucket} onChange={setBucket} />
-      <Canvas height={2 * LANE + 64} label={{ en: "A timeline with the backward pass on one lane and the all-reduces on the other", ja: "バックワードパスと、オールリデュースを別々の列に描いたタイムライン" }}>
+      <Canvas height={2 * LANE + 64} label={{ en: "A timeline with the backward pass on one lane and the all-reduces on the other", ja: "バックワードパスと、All-Reduceを別々の列に描いたタイムライン" }}>
         {({ w, narrow }) => {
           const left = narrow ? 64 : 104;
           const right = w - 8;
@@ -96,7 +96,7 @@ export function OverlapStage() {
         </li>
         <li>
           <i style={{ background: toneColor(3) }} />
-          <T en="All-reduce of one bucket" ja="1つのバケットのオールリデュース" />
+          <T en="All-reduce of one bucket" ja="1つのバケットのAll-Reduce" />
         </li>
         <li>
           <i className="comm-key-line" />
@@ -112,7 +112,7 @@ export function OverlapStage() {
       <Stats
         items={[
           { name: { en: "Backward pass", ja: "バックワードパス" }, value: ms(tl.backward) },
-          { name: { en: `All-reduces (${tl.buckets})`, ja: `オールリデュース（${tl.buckets}回）` }, value: ms(tl.comm) },
+          { name: { en: `All-reduces (${tl.buckets})`, ja: `All-Reduce（${tl.buckets}回）` }, value: ms(tl.comm) },
           { name: { en: "Whole step", ja: "ステップ全体" }, value: ms(tl.step) },
           { name: { en: "Communication hidden", ja: "隠せた通信" }, value: `${Math.max(0, hidden * 100).toFixed(0)}%` },
         ]}
@@ -126,17 +126,17 @@ export function OverlapStage() {
         ) : tl.comm > tl.backward ? (
           <T
             en={`The all-reduces need ${ms(tl.comm)}, more than the ${ms(tl.backward)} of backward compute, so no schedule can hide them. ${tl.buckets > 96 ? "Each bucket also pays the ring's latency, so tiny buckets add up." : "The network is the bottleneck: it needs more bandwidth, or fewer bytes."}`}
-            ja={`オールリデュースには${ms(tl.comm)}かかり、バックワードパスの計算の${ms(tl.backward)}より長いので、どう並べても隠しきれません。${tl.buckets > 96 ? "しかも、バケットごとにリングのレイテンシがかかるので、小さすぎるバケットではそれが積み重なります。" : "ネットワークがボトルネックです。帯域幅を増やすか、送るバイトを減らす必要があります。"}`}
+            ja={`All-Reduceには${ms(tl.comm)}かかり、バックワードパスの計算の${ms(tl.backward)}より長いので、どう並べても隠しきれません。${tl.buckets > 96 ? "しかも、バケットごとにリングのレイテンシがかかるので、小さすぎるバケットではそれが積み重なります。" : "ネットワークがボトルネックです。帯域幅を増やすか、送るバイトを減らす必要があります。"}`}
           />
         ) : tl.buckets === 1 ? (
           <T
             en="With one bucket for everything, the all-reduce can start only when the last gradient is ready, so nothing overlaps. Make the buckets smaller."
-            ja="全部を1つのバケットにすると、最後の勾配ができるまでオールリデュースを始められないので、何も重なりません。バケットを小さくしてみましょう。"
+            ja="全部を1つのバケットにすると、最後の勾配ができるまでAll-Reduceを始められないので、何も重なりません。バケットを小さくしてみましょう。"
           />
         ) : (
           <T
             en={`Each bucket's all-reduce runs while the backward pass works on earlier layers. ${Math.max(0, hidden * 100).toFixed(0)}% of the communication is hidden. Only the all-reduces of the first layers, which finish last, still run after the backward pass.`}
-            ja={`各バケットのオールリデュースは、バックワードパスが前のほうの層を計算している間に進みます。通信の${Math.max(0, hidden * 100).toFixed(0)}%が隠れています。バックワードパスのあとまで残るのは、最後に終わる最初のほうの層のオールリデュースだけです。`}
+            ja={`各バケットのAll-Reduceは、バックワードパスが前のほうの層を計算している間に進みます。通信の${Math.max(0, hidden * 100).toFixed(0)}%が隠れています。バックワードパスのあとまで残るのは、最後に終わる最初のほうの層のAll-Reduceだけです。`}
           />
         )}
       </Readout>

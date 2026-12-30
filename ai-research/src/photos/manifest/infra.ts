@@ -34,7 +34,7 @@ export const photos = [
     },
     caption: {
       en: "Frontier at Oak Ridge National Laboratory, in 2022, when it became the fastest computer in the world. Its more than 9,400 servers each hold one AMD EPYC CPU and four AMD Instinct MI250X GPUs, more than 37,000 GPUs in all, and four 200 Gb/s network links.",
-      ja: "オークリッジ国立研究所のFrontierで、2022年に世界で最も速い計算機になりました。9,400台を超えるサーバーのそれぞれに、AMDのEPYCというCPUが1つと、AMDのInstinct MI250XというGPUが4つあり、GPUは全部で3万7,000個を超えます。また、各サーバーには200Gb/sのネットワーク接続が4本あります。",
+      ja: "オークリッジ国立研究所のFrontierで、2022年に世界でもっとも速い計算機になりました。9,400台を超えるサーバーのそれぞれに、AMDのEPYCというCPUが1つと、AMDのInstinct MI250XというGPUが4つあり、GPUは全部で3万7,000個を超えます。また、各サーバーには200Gb/sのネットワーク接続が4本あります。",
     },
   },
   {

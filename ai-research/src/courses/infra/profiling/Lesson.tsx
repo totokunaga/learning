@@ -154,7 +154,7 @@ export default function ProfilingLesson() {
           ja={
             <>
               ボトルネックのほとんどは、5つのどれかです。データの読み込みでは、GPUはCPUがバッチを準備するのを待ちます。通信では、
-              <Term id="allReduce">オールリデュース</Term>
+              <Term id="allReduce">All-Reduce</Term>
               を待ちます。カーネルの起動では、カーネル1つ1つがとても短く、CPUが次のカーネルを起動する前にGPUが終えてしまうので、
               <Term id="launchOverhead">起動オーバーヘッド</Term>
               が速さを決めます。メモリの読み書きでは、GPUは忙しく働いていますが、その中身は
@@ -194,7 +194,7 @@ export default function ProfilingLesson() {
             <>
               NVIDIAのコマンドラインの監視ツールnvidia-smiは、
               <Term id="gpuUtilization">GPU使用率</Term>
-              を表示します。これは、少なくとも1つのカーネルが動いていた時間の割合です。上のステージの実行Bは、演算能力の4分の1も使っていないのに、100%と表示されます。小さなカーネルが1つずっと動いているだけでも、100%になります。
+              を表示します。これは、少なくとも1つのカーネルが動いていた時間の割合です。上のステージの学習Bは、演算能力の4分の1も使っていないのに、100%と表示されます。小さなカーネルが1つずっと動いているだけでも、100%になります。
             </>
           }
         />
@@ -215,15 +215,15 @@ export default function ProfilingLesson() {
             <>
               2022年のPaLMの論文が提案した
               <Term id="mfu">モデルFLOPs使用率（MFU）</Term>
-              は、もっと役に立つ問いを立てます。測った速さのとき、モデルは1秒に何FLOPを必要とし、それはハードウェアのピークと比べてどれだけか、という問いです。1トークンの学習には、
+              は、もっと役に立つ指標です。測った速さで学習するときにモデルが1秒に必要とするFLOPを、ハードウェアのピーク性能と比べます。1トークンの学習には、
               <Term id="parameter">パラメータ</Term>
-              1つあたり約6FLOPかかります。
+              1つあたり約6FLOPかかり、その内訳は
               <Term id="forwardPass">順伝播</Term>
-              で2、
+              が2、
               <Term id="backwardPass">バックワードパス</Term>
-              で4です。
+              が4です。これは、
               <a href="#pretrain/compute-optimal">計算量が最適な学習</a>
-              のページの C ≈ 6ND と同じ規則です。チェックポイントのために活性化を計算し直すような、モデルに本来必要ない計算は数えません。
+              のページで見た C ≈ 6ND と同じ規則です。ただし、チェックポイントのために活性化を計算し直すような、モデルに本来必要のない計算は数えません。
             </>
           }
         />
@@ -277,7 +277,7 @@ export default function ProfilingLesson() {
             <>
               ボトルネックの種類ごとに、よく使う対策があります。メモリの読み書きに対するいちばんの対策は
               <Term id="kernelFusion">カーネル融合</Term>
-              です。同じテンソルに対する要素ごとの処理をいくつかまとめて1つのカーネルにし、テンソルをHBMから読むのを1回で済ませます。FlashAttentionの著者たちは、多くの要素ごとの演算はコンパイラが自動で融合できると述べています。2022年の彼らのカーネルは、アテンション全体を1つのカーネルに融合し、Hugging FaceやMegatron-LMの標準的な実装より3倍速くGPT-2を学習できました。対策を1つ入れるたびに、もう一度測りましょう。実行Eで起動の問題を直したときのように、ボトルネックは別の場所へ移ります。
+              です。同じテンソルに対する要素ごとの処理をいくつかまとめて1つのカーネルにし、テンソルをHBMから読むのを1回で済ませます。FlashAttentionの著者たちは、多くの要素ごとの演算はコンパイラが自動で融合できると述べています。2022年の彼らのカーネルは、アテンション全体を1つのカーネルに融合し、Hugging FaceやMegatron-LMの標準的な実装より3倍速くGPT-2を学習できました。対策を1つ入れるたびに、もう一度測りましょう。学習Eで起動の問題を直したときのように、ボトルネックは別の場所へ移ります。
             </>
           }
         />
@@ -322,7 +322,7 @@ export default function ProfilingLesson() {
               <td>
                 <T
                   en="Overlap the all-reduce with the backward pass; send fewer bytes; keep the heaviest traffic inside one server"
-                  ja="オールリデュースをバックワードパスと重ねる。送るバイト数を減らす。いちばん多い通信を、1台のサーバーの中に収める"
+                  ja="All-Reduceをバックワードパスと重ねる。送るバイト数を減らす。いちばん多い通信を、1台のサーバーの中に収める"
                 />
               </td>
             </tr>
@@ -372,7 +372,7 @@ export default function ProfilingLesson() {
         <p>
           <T
             en="Profile a few steps in the middle of training, not the first. The first steps pay one-time costs, such as loading libraries and, with torch.compile, compiling the model, so a profile of step 1 shows problems that step 1,000 does not have."
-            ja="学習の最初ではなく、途中の数ステップをプロファイルしましょう。最初のステップは、ライブラリの読み込みや、torch.compileを使うならモデルのコンパイルといった一度きりのコストがかかるので、1ステップ目のプロファイルには、1,000ステップ目にはない問題が映ります。"
+            ja="学習の最初ではなく、途中の数ステップをプロファイルしましょう。最初のステップには、ライブラリの読み込みや、torch.compileを使う場合のモデルのコンパイルといった、一度きりのコストがかかります。そのため、1ステップ目のプロファイルには、1,000ステップ目にはない問題が映ります。"
           />
         </p>
       </Callout>

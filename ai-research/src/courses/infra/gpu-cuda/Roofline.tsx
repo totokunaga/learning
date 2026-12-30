@@ -88,12 +88,12 @@ export function Roofline() {
         {memory ? (
           <T
             en={`The layer is ${WIDTH.toLocaleString("en")} × ${WIDTH.toLocaleString("en")} weights, 34 MB in bf16. With ${tokens} token${tokens > 1 ? "s" : ""}, it does only ${fixed(ai)} FLOPs per byte, left of the ridge at ${ridge(g).toFixed(0)}. Memory limits it to ${fixed(speed)} TFLOP/s, ${fixed((speed / g.bf16TFLOPS) * 100)}% of the ${g.bf16TFLOPS} that the Tensor Cores could do.`}
-            ja={`この層の重みは ${WIDTH.toLocaleString("en")} × ${WIDTH.toLocaleString("en")} 個で、bf16なら34MBです。${tokens}トークンでは1バイトあたり${fixed(ai)}FLOPしかなく、境目の${ridge(g).toFixed(0)}より左にあります。そのためメモリが限界となり、速さは${fixed(speed)}TFLOP/sどまりです。Tensorコアが出せる${g.bf16TFLOPS}TFLOP/sの${fixed((speed / g.bf16TFLOPS) * 100)}%にすぎません。`}
+            ja={`この層の重みは ${WIDTH.toLocaleString("en")} × ${WIDTH.toLocaleString("en")} 個で、bf16なら34MBです。${tokens}トークンでは1バイトあたり${fixed(ai)}FLOPしかなく、境目の${ridge(g).toFixed(0)}より左にあります。そのため速さはメモリで決まり、${fixed(speed)}TFLOP/sにとどまります。これは、Tensorコアが出せる${g.bf16TFLOPS}TFLOP/sの${fixed((speed / g.bf16TFLOPS) * 100)}%にすぎません。`}
           />
         ) : (
           <T
             en={`With ${tokens.toLocaleString("en")} tokens, each byte of weights read from memory is used for ${fixed(ai)} FLOPs, right of the ridge at ${ridge(g).toFixed(0)}. Now arithmetic is the limit, and the Tensor Cores can run at their full ${g.bf16TFLOPS} TFLOP/s.`}
-            ja={`${tokens.toLocaleString("en")}トークンでは、メモリから読んだ重み1バイトを${fixed(ai)}FLOPに使います。境目の${ridge(g).toFixed(0)}より右なので、今度は演算が限界です。Tensorコアは、最大の${g.bf16TFLOPS}TFLOP/sで動けます。`}
+            ja={`${tokens.toLocaleString("en")}トークンでは、メモリから読んだ重み1バイトを${fixed(ai)}FLOPに使います。境目の${ridge(g).toFixed(0)}より右なので、今度は演算の速さが上限を決めます。そのためTensorコアは、最大の${g.bf16TFLOPS}TFLOP/sで動けます。`}
           />
         )}
       </Readout>

@@ -154,7 +154,7 @@ export const terms = {
   },
   allReduce: {
     home: "infra/distributed",
-    term: { en: "all-reduce", ja: "オールリデュース（all-reduce）" },
+    term: { en: "all-reduce", ja: "All-Reduce" },
     def: {
       en: "A communication step that adds up one array from every GPU and gives every GPU the sum.",
       ja: "すべてのGPUから1つずつ配列を集めて足し合わせ、その合計をすべてのGPUに配る通信です。",
@@ -263,11 +263,11 @@ export const terms = {
   collectiveOperation: {
     home: "infra/communication",
     term: { en: "collective operation", ja: "集団通信" },
-    def: { en: "A communication step in which every GPU of a group takes part, such as all-reduce.", ja: "グループのすべてのGPUが参加する通信のことで、オールリデュースなどがあります。" },
+    def: { en: "A communication step in which every GPU of a group takes part, such as all-reduce.", ja: "グループのすべてのGPUが参加する通信のことで、All-Reduceなどがあります。" },
   },
   reduceScatter: {
     home: "infra/communication",
-    term: { en: "reduce-scatter", ja: "リデュース・スキャッタ（reduce-scatter）" },
+    term: { en: "reduce-scatter", ja: "Reduce-Scatter" },
     def: {
       en: "A collective operation that adds up the arrays of all GPUs and leaves each GPU with one piece of the sum.",
       ja: "全GPUの配列を足し合わせ、その合計を一部分ずつ各GPUに配る集団通信です。",
@@ -275,20 +275,20 @@ export const terms = {
   },
   allGather: {
     home: "infra/communication",
-    term: { en: "all-gather", ja: "オールギャザー（all-gather）" },
+    term: { en: "all-gather", ja: "All-Gather" },
     def: { en: "A collective operation that collects one piece from every GPU and gives every GPU all the pieces.", ja: "全GPUから一部分ずつを集め、そのすべてを各GPUに配る集団通信です。" },
   },
   allToAll: {
     home: "infra/communication",
-    term: { en: "all-to-all", ja: "オールトゥオール（all-to-all）" },
+    term: { en: "all-to-all", ja: "All-to-All" },
     def: { en: "A collective operation in which every GPU sends a different piece of its data to each of the others.", ja: "各GPUが、自分のデータの違う部分を、ほかのGPUそれぞれへ送る集団通信です。" },
   },
   ringAllReduce: {
     home: "infra/communication",
-    term: { en: "ring all-reduce", ja: "リング・オールリデュース" },
+    term: { en: "ring all-reduce", ja: "リングAll-Reduce" },
     def: {
       en: "An all-reduce in which the GPUs form a ring and each one sends only to the next: first a reduce-scatter, then an all-gather.",
-      ja: "GPUを輪の形に並べ、それぞれが次のGPUにだけ送るオールリデュースです。まずリデュース・スキャッタを行い、次にオールギャザーを行います。",
+      ja: "GPUを輪の形に並べ、それぞれが次のGPUにだけ送るAll-Reduceです。まずReduce-Scatterを行い、次にAll-Gatherを行います。",
     },
   },
   nvlink: {
@@ -312,7 +312,7 @@ export const terms = {
     term: { en: "gradient bucket", ja: "勾配バケット" },
     def: {
       en: "A group of gradients that is sent in one all-reduce as soon as all of them are ready.",
-      ja: "中のすべての勾配がそろった時点で、1回のオールリデュースでまとめて送る勾配のかたまりです。",
+      ja: "中のすべての勾配がそろった時点で、1回のAll-Reduceでまとめて送る勾配のかたまりです。",
     },
   },
   gradientCompression: {

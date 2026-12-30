@@ -151,9 +151,9 @@ export default function InferenceLesson() {
           }
           ja={
             <>
-              多くの系列をまとめてデコードすると、重みを1回読むだけで全員分を計算できます。そのため
+              多くの系列をまとめてデコードすると、重みを1回読むだけで、すべての系列を計算できます。そのため
               <Term id="batch">バッチ</Term>
-              にすれば、KVキャッシュがメモリを埋めるまでは、1秒あたりのトークン数をほとんどただで増やせます。ただし、1ステップは少しずつ遅くなるので、各ユーザーが1トークンを待つ時間は長くなります。これが、レイテンシ（1人のユーザーが待つ時間）とスループット（全員が1秒に受け取るトークン数）の間のトレードオフです。また、リクエストが終わるタイミングはばらばらです。バッチがいちばん長い答えを待つと、終わったリクエストの分のGPUは何もせずに待つことになります。2022年のOrcaが示した
+              にすれば、KVキャッシュがメモリを埋めるまでは、1秒あたりのトークン数をほとんどコストをかけずに増やせます。ただし、1ステップは少しずつ遅くなるので、各ユーザーが1トークンを待つ時間は長くなります。これが、レイテンシ（1人のユーザーが待つ時間）とスループット（全ユーザーが1秒あたりに受け取るトークン数）の間のトレードオフです。また、リクエストが終わるタイミングはばらばらです。バッチがいちばん長い答えを待つと、終わったリクエストの分のGPUは何もせずに待つことになります。2022年のOrcaが示した
               <Term id="continuousBatching">連続バッチ処理</Term>
               では、ステップごとにリクエストが加わったり抜けたりできます。著者らは、GPT-3
               175Bで、同じレイテンシのまま、NVIDIAのFasterTransformerの36.9倍のスループットが出たと報告しています。
@@ -231,7 +231,7 @@ export default function InferenceLesson() {
         <p>
           <T
             en="The made-up language here has six tokens, and both models are tables of next-token probabilities. Real drafts are smaller language models. Leviathan's team paired T5-XXL, with 11 billion parameters, with T5-small, with 77 million, and Chen's team trained a 4-billion-parameter draft for Chinchilla 70B. The acceptance rule is the same, and so is the guarantee: speculative decoding changes the speed, never the answer's probabilities."
-            ja="ここで使った言語は、トークンが6つしかない架空のものです。また、2つのモデルはどちらも、次のトークンの確率を並べた表です。実際のドラフトは、もっと小さな言語モデルです。Leviathanらは110億パラメータのT5-XXLに7,700万パラメータのT5-smallを組み合わせ、Chenらは、Chinchilla 70Bのために40億パラメータのドラフトを学習しました。それでも、受け入れの規則も保証も同じです。投機的デコーディングが変えるのは速さだけで、答えの確率は変えません。"
+            ja="ここで使った言語は、トークンが6つしかない架空のものです。また、2つのモデルはどちらも、次のトークンの確率を並べた表です。実際のドラフトは、ターゲットより小さな言語モデルです。Leviathanらは110億パラメータのT5-XXLに7,700万パラメータのT5-smallを組み合わせ、Chenらは、Chinchilla 70Bのために40億パラメータのドラフトを学習しました。受け入れの規則と、そこから得られる保証はこの例と同じです。つまり、投機的デコーディングが変えるのは速さだけで、答えの確率は変えません。"
           />
         </p>
       </Callout>

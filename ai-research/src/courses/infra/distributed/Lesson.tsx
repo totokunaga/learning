@@ -108,7 +108,7 @@ export default function DistributedLesson() {
               をGPUの数だけ等分します。各コピーは、自分の受け持ちについて順伝播とバックワードパスを行い、自分の
               <Term id="gradient">勾配</Term>
               を得ます。次に
-              <Term id="allReduce">オールリデュース</Term>
+              <Term id="allReduce">All-Reduce</Term>
               で、すべてのGPUの勾配を足し合わせ、その合計をすべてのGPUに配ります。これをGPUの数で割れば、バッチ全体の平均の勾配になります。すべてのコピーが同じ重みから始めて同じ更新をするので、コピーはずっと同じままで、重みを送り合う必要はありません。PyTorchでは、DistributedDataParallelがこれをしてくれます。
             </>
           }
@@ -118,7 +118,7 @@ export default function DistributedLesson() {
         title={{ en: "Four copies, one model", ja: "4つのコピー、1つのモデル" }}
         hint={{
           en: "Play it with 4 workers and the all-reduce. Do the lines ever separate? Then choose Each copy uses its own and play again. Which copy ends up steepest, and why?",
-          ja: "ワーカーを4にし、「勾配をオールリデュースする」を選んで再生します。直線が分かれることはあるでしょうか？次に「各コピーが自分の勾配を使う」を選んで、もう一度再生します。いちばん傾きが急になるのはどのコピーで、それはなぜでしょうか？",
+          ja: "ワーカーを4にし、「勾配をAll-Reduceする」を選んで再生します。直線が分かれることはあるでしょうか？次に「各コピーが自分の勾配を使う」を選んで、もう一度再生します。いちばん傾きが急になるのはどのコピーで、それはなぜでしょうか？",
         }}
       >
         <DataParallelStage />
@@ -139,15 +139,15 @@ export default function DistributedLesson() {
           }
           ja={
             <>
-              これは
+              このやり方を
               <Term id="synchronousTraining">同期学習</Term>
-              です。このステップのオールリデュースが終わるまで、どのコピーも次のステップを始めません。そのため1ステップの時間は、いちばん遅いGPUで決まり、
+              と呼びます。このステップのAll-Reduceが終わるまで、どのコピーも次のステップを始めません。そのため1ステップの時間は、いちばん遅いGPUで決まり、
               <Term id="straggler">ストラグラー</Term>
               が1台あるだけで、ほかのすべてが遅くなります。1回の更新に使う例を全コピーで合計したものが
               <Term id="globalBatchSize">グローバルバッチサイズ</Term>
-              です。これは、コピーの数 × 1コピーあたりの系列数 ×
+              です。その値は、コピーの数 × 1コピーあたりの系列数 ×
               <Term id="gradientAccumulation">勾配累積</Term>
-              のパスの数 × 1系列のトークン数で決まります。また、これはハードウェアだけで決まる値ではなく、学習の設定として選ぶ値でもあります。Llama 3
+              のパスの数 × 1系列のトークン数で決まります。ただし、この値はハードウェアだけの問題ではなく、学習の設定として選ぶものでもあります。Llama 3
               405Bは、1回の更新を400万トークンで始め、2億5,200万トークンを学習したあとで800万に、2.87兆トークンのあとで1,600万に増やしました。
             </>
           }
@@ -192,7 +192,7 @@ export default function DistributedLesson() {
         <p>
           <T
             en="In 54 days of training Llama 3 405B, the job stopped 466 times, about once every three hours. 47 stops were planned maintenance. Of the 419 unexpected ones, about 78% came from confirmed or suspected hardware problems, and GPUs alone caused 58.7%. People had to step in only three times. Automation handled the rest, and the cluster spent more than 90% of its time on useful training. In 2022, the team behind OPT-175B, on 992 A100s, reported at least 35 manual restarts and more than 100 machines taken out of the run over two months."
-            ja="Llama 3 405Bの学習のうちの54日間で、ジョブは466回止まりました。約3時間に1回です。そのうち47回は予定されたメンテナンスでした。予定外の419回のうち、約78%はハードウェアの問題（確認されたもの、または疑われるもの）が原因で、GPUだけで58.7%を占めました。人の介入が必要だったのは3回だけで、残りは自動で処理されました。また、クラスタは時間の90%以上を有効な学習に使えました。2022年には、992台のA100でOPT-175Bを学習したチームが、2か月の間に少なくとも35回の手動での再起動があり、100台を超えるマシンを外す必要があったと報告しています。"
+            ja="Llama 3 405Bの学習期間のうち54日間に、ジョブは466回止まりました。およそ3時間に1回の割合です。このうち47回は予定どおりのメンテナンスで、残りの419回が予定外の停止でした。その約78%は、ハードウェアの問題が原因だと確認されたか、そう疑われたものです。GPUが原因のものだけでも58.7%にのぼります。それでも、人が対応する必要があったのは3回だけで、ほかは自動で処理されました。クラスタが有効な学習に使えた時間は、全体の90%を超えています。また2022年には、992台のA100でOPT-175Bを学習したチームが、2か月の間に少なくとも35回、手動で再起動したと報告しています。学習から外したマシンも100台を超えました。"
           />
         </p>
       </Callout>

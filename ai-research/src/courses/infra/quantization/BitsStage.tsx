@@ -116,7 +116,7 @@ export function BitsStage() {
       <Readout>
         <T
           en={`With ${bits} bits, each weight becomes one of ${levels.length} integers, spaced ${s.toFixed(4)} apart, so no weight moves by more than half that, ${(s / 2).toFixed(4)}. The 256 weights shrink from ${256 * 2} bytes in 16 bits to ${(256 * bits) / 8} bytes, plus the scale.${scheme === "asymmetric" ? ` The zero point z = ${z} is the integer that stands for 0, so the integers cover exactly the range from the smallest weight to the largest.` : ""}`}
-          ja={`${bits}ビットでは、各重みは${levels.length}個の整数のどれかになり、その間隔は${s.toFixed(4)}です。そのため、どの重みも、その半分の${(s / 2).toFixed(4)}より大きくは動きません。256個の重みは、16ビットの${256 * 2}バイトから、${(256 * bits) / 8}バイトとスケールにまで小さくなります。${scheme === "asymmetric" ? `ゼロ点 z = ${z} は0を表す整数です。そのため、整数がちょうど、いちばん小さな重みからいちばん大きな重みまでの範囲を覆います。` : ""}`}
+          ja={`${bits}ビットでは、各重みは${levels.length}個の整数のどれかになり、その間隔は${s.toFixed(4)}です。そのため、どの重みも、その半分の${(s / 2).toFixed(4)}より大きくは動きません。256個の重みは16ビットなら${256 * 2}バイトですが、これが${(256 * bits) / 8}バイトとスケール1つで済むようになります。${scheme === "asymmetric" ? `ゼロ点 z = ${z} は0を表す整数です。このゼロ点があるので、整数の表す範囲が、いちばん小さな重みからいちばん大きな重みまでにぴったり重なります。` : ""}`}
         />
       </Readout>
     </div>

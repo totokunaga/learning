@@ -170,12 +170,12 @@ export function SpeculativeStage() {
         {run ? (
           <T
             en={`Over ${RUNS.toLocaleString("en")} steps, the first token out matches the target's probabilities to within sampling noise, even though the draft proposed it. Each pass of the target produced ${run.meanTokens.toFixed(2)} tokens on average instead of 1.`}
-            ja={`${RUNS.toLocaleString("en")}回の実行で、最初に出たトークンの割合は、提案したのがドラフトなのに、ターゲットの確率とサンプリングのばらつきの範囲内で一致しています。ターゲットの1回の計算で、平均${run.meanTokens.toFixed(2)}トークンが出ました。ふつうなら1トークンです。`}
+            ja={`最初のトークンを提案したのはドラフトですが、${RUNS.toLocaleString("en")}回の実行で見ると、その出方はサンプリングのばらつきの範囲でターゲットの確率と一致しています。また、ターゲットの1回の計算から、ふつうなら1トークンのところ、平均${run.meanTokens.toFixed(2)}トークンが出ました。`}
           />
         ) : last ? (
           <T
             en={`The target checked ${last.proposals.length} draft token${last.proposals.length > 1 ? "s" : ""} in one pass and accepted ${last.output.length - 1} of them, then added one token of its own: ${last.output.length} new tokens for one pass of the large model.`}
-            ja={`ターゲットは1回の計算でドラフトのトークン${last.proposals.length}個を確かめ、そのうち${last.output.length - 1}個を採用し、さらに自分のトークンを1つ加えました。大きなモデルの1回の計算で、${last.output.length}個の新しいトークンです。`}
+            ja={`ターゲットは1回の計算で、ドラフトのトークン${last.proposals.length}個を確かめて${last.output.length - 1}個を受け入れました。さらに自分のトークンを1つ加えたので、大きなモデルの1回の計算で${last.output.length}個の新しいトークンが得られました。`}
           />
         ) : (
           <T

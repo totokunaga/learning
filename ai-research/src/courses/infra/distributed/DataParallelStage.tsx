@@ -7,7 +7,7 @@ type Count = "1" | "2" | "3" | "4";
 const COUNTS: Readonly<Record<Count, Bi>> = { "1": { en: "1", ja: "1" }, "2": { en: "2", ja: "2" }, "3": { en: "3", ja: "3" }, "4": { en: "4", ja: "4" } };
 type Sync = "reduce" | "alone";
 const SYNCS: Readonly<Record<Sync, Bi>> = {
-  reduce: { en: "All-reduce the gradients", ja: "勾配をオールリデュースする" },
+  reduce: { en: "All-reduce the gradients", ja: "勾配をAll-Reduceする" },
   alone: { en: "Each copy uses its own", ja: "各コピーが自分の勾配を使う" },
 };
 const tone = (k: number) => (k + 1) as Tone;
@@ -80,12 +80,12 @@ export function DataParallelStage() {
         ) : sync === "reduce" ? (
           <T
             en={`${workers} workers each read 4 different points, so one update uses ${globalBatch(workers)}. After the all-reduce, every copy holds the same average gradient and makes the same step. All ${workers} copies agree: y = ${first.w.toFixed(2)}x + ${first.b.toFixed(2)}.`}
-            ja={`${workers}つのワーカーがそれぞれ違う4点を読むので、1回の更新には${globalBatch(workers)}点を使います。オールリデュースのあと、すべてのコピーが同じ平均の勾配を持ち、同じだけ進みます。${workers}つのコピーはすべて y = ${first.w.toFixed(2)}x + ${first.b.toFixed(2)} で一致しています。`}
+            ja={`${workers}つのワーカーがそれぞれ違う4点を読むので、1回の更新には${globalBatch(workers)}点を使います。All-Reduceのあと、すべてのコピーが平均した同じ勾配を持ち、同じ更新をします。そのため${workers}つのコピーはすべて y = ${first.w.toFixed(2)}x + ${first.b.toFixed(2)} で一致しています。`}
           />
         ) : (
           <T
             en={`Without the all-reduce, each copy learns only from its own shard. The slopes now differ by up to ${gap.w.toFixed(2)}, so there are ${workers} different models, and none of them has seen all the data.`}
-            ja={`オールリデュースをしないと、各コピーは自分の受け持ちのデータだけから学習します。いま、傾きは最大で${gap.w.toFixed(2)}違っています。つまり、${workers}つの違うモデルができていて、どれもデータ全体を見ていません。`}
+            ja={`All-Reduceをしないと、各コピーは自分の受け持ちのデータだけから学習します。いま、傾きは最大で${gap.w.toFixed(2)}違っています。つまり、${workers}つの違うモデルができていて、そのどれもデータ全体を見ていません。`}
           />
         )}
       </Readout>

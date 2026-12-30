@@ -9,11 +9,11 @@ export const interview: Interview = [
     },
     short: {
       en: "Because they start from the same weights and, after the all-reduce, every copy applies the same averaged gradient with the same optimizer.",
-      ja: "同じ重みから始め、オールリデュースのあとは、すべてのコピーが同じ平均の勾配を同じオプティマイザで使うからです。",
+      ja: "同じ重みから始め、All-Reduceのあとは、すべてのコピーが同じ平均の勾配を同じオプティマイザで使うからです。",
     },
     answer: {
       en: "Only the gradients are exchanged, never the weights. The average over all GPUs equals the gradient of the whole global batch, so the result is the same as one GPU training on that batch.\n\nThe copies drift if anything breaks that symmetry: different random seeds for initialization, an optimizer step on a stale gradient, or nondeterministic arithmetic that rounds differently on different GPUs. Frameworks broadcast the initial weights from one GPU to rule out the first case.",
-      ja: "やりとりするのは勾配だけで、重みは送りません。全GPUの平均は、グローバルバッチ全体の勾配と等しいので、結果は1台のGPUがそのバッチで学習したのと同じになります。\n\nこの対称性が崩れると、コピーはずれていきます。たとえば、初期化の乱数のシードが違う、古い勾配でオプティマイザを進める、GPUによって丸め方が変わる非決定的な計算がある、といった場合です。1つ目を防ぐため、フレームワークは最初の重みを1台のGPUから全GPUに配ります。",
+      ja: "やりとりするのは勾配だけで、重みは送りません。全GPUの平均は、グローバルバッチ全体の勾配と等しいので、結果は1台のGPUがそのバッチで学習したのと同じになります。\n\nこの対称性が崩れると、コピーはずれていきます。たとえば、初期化の乱数シードが違う、古い勾配でオプティマイザを進める、GPUによって丸め方が変わる非決定的な計算がある、といった場合です。1つ目を防ぐため、フレームワークは最初の重みを1台のGPUから全GPUに配ります。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Llama 3 405B saw 466 interruptions in 54 days, about one every three hours. If a checkpoint is saved every T hours, a failure loses about T/2 hours of the whole cluster's work on average.\n\nSaving costs time too. Every GPU must write its share of the weights and optimizer state, up to several gigabytes each, to shared storage at once, which floods the storage network. Teams make saving cheap by writing in the background from a copy in CPU memory, and by keeping restart time short, so they can save more often.",
-      ja: "Llama 3 405Bでは、54日間で466回、約3時間に1回の中断がありました。T時間ごとにチェックポイントを保存するなら、故障1回で、クラスタ全体の作業が平均してT/2時間分失われます。\n\nただし、保存にも時間がかかります。すべてのGPUが、それぞれ最大で数GBの重みとオプティマイザの状態を、共有のストレージに一斉に書き込むので、ストレージへのネットワークが混雑します。そこで、CPUのメモリにコピーしてから裏で書き込む、再起動の時間を短くする、といった工夫で保存を軽くし、より頻繁に保存できるようにしています。",
+      ja: "Llama 3 405Bでは、54日間で466回、約3時間に1回の中断がありました。T時間ごとにチェックポイントを保存するなら、故障1回で、クラスタ全体の作業が平均してT/2時間分失われます。\n\nただし、保存にも時間がかかります。すべてのGPUが、それぞれ最大で数GBの重みとオプティマイザの状態を、共有のストレージに一斉に書き込むので、ストレージへのネットワークが混雑します。そこで、CPUのメモリにコピーしてからバックグラウンドで書き込む、再起動の時間を短くする、といった工夫で保存を軽くし、より頻繁に保存できるようにしています。",
     },
   },
 ];

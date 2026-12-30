@@ -132,7 +132,7 @@ export default function CommunicationLesson() {
       </p>
 
       <h2>
-        <T en="The ring all-reduce" ja="リング・オールリデュース" />
+        <T en="The ring all-reduce" ja="リングAll-Reduce" />
       </h2>
       <p>
         <T
@@ -154,13 +154,13 @@ export default function CommunicationLesson() {
               と呼びます。
               <Term id="dataParallelism">データ並列</Term>
               で使う
-              <Term id="allReduce">オールリデュース</Term>
+              <Term id="allReduce">All-Reduce</Term>
               のほかに、配列を足し合わせて合計を一部分ずつ各GPUに配る
-              <Term id="reduceScatter">リデュース・スキャッタ</Term>
+              <Term id="reduceScatter">Reduce-Scatter</Term>
               、すべての部分をすべてのGPUに配る
-              <Term id="allGather">オールギャザー</Term>
+              <Term id="allGather">All-Gather</Term>
               、エキスパート並列で使う
-              <Term id="allToAll">オールトゥオール</Term>
+              <Term id="allToAll">All-to-All</Term>
               があります。NVIDIAのNCCLというライブラリが、これらをすべてGPUの上で実行します。
             </>
           }
@@ -179,12 +179,12 @@ export default function CommunicationLesson() {
           }
           ja={
             <>
-              単純なオールリデュースでは、すべての配列をすべてのGPUへ送るので、N台のGPUがそれぞれ勾配のコピーをN −
+              単純なAll-Reduceでは、すべての配列をすべてのGPUへ送るので、N台のGPUがそれぞれ勾配のコピーをN −
               1個送ります。
-              <Term id="ringAllReduce">リング・オールリデュース</Term>
-              では、GPUを輪につなぎ、リデュース・スキャッタのあとにオールギャザーを行います。2009年にPitch
+              <Term id="ringAllReduce">リングAll-Reduce</Term>
+              では、GPUを輪につなぎ、Reduce-ScatterのあとにAll-Gatherを行います。2009年にPitch
               PatarasukとXin
-              Yuanは、この方法で動かすデータの量が、ありうる最小の量になることを証明しました。そして2018年に、UberのHorovodというライブラリによって、深層学習で広く使われるようになりました。1ステップのレイテンシをα、帯域幅をβとすると、Sバイトのオールリデュースにかかる時間は次のとおりです。
+              Yuanは、この方法で動かすデータの量が、ありうる最小の量になることを証明しました。そして2018年に、UberのHorovodというライブラリによって、深層学習で広く使われるようになりました。1ステップのレイテンシをα、帯域幅をβとすると、SバイトのAll-Reduceにかかる時間は次のとおりです。
             </>
           }
         />
@@ -206,7 +206,7 @@ export default function CommunicationLesson() {
         title={{ en: "Pass the chunks around the ring", ja: "チャンクを輪の上で回す" }}
         hint={{
           en: "Step through it with 4 GPUs. Before each step, say which chunk GPU 1 will send. After the reduce-scatter, which chunk is finished on GPU 1? At the end, how much has each GPU sent, compared with sending everything to everyone?",
-          ja: "4台のGPUで1ステップずつ進めます。各ステップの前に、GPU 1がどのチャンクを送るかを予想してください。リデュース・スキャッタが終わったとき、GPU 1で完成しているのはどのチャンクでしょうか？最後に、各GPUが送った量を、全部を全員に送る場合と比べてみましょう。",
+          ja: "4台のGPUで1ステップずつ進めます。各ステップの前に、GPU 1がどのチャンクを送るかを予想してください。Reduce-Scatterが終わったとき、GPU 1で完成しているのはどのチャンクでしょうか？最後に、各GPUが送った量を、全部を全員に送る場合と比べてみましょう。",
         }}
       >
         <RingStage />
@@ -252,16 +252,16 @@ export default function CommunicationLesson() {
               が始まってすぐにできあがります。2020年にShen
               LiらがまとめたPyTorchのDistributedDataParallelは、勾配を
               <Term id="gradientBucket">勾配バケット</Term>
-              にまとめます。大きさは、デフォルトで1つ25MBです。そして、バケットがいっぱいになったらすぐにそのオールリデュースを始め、その間にバックワードパスは前のほうの層へ進みます。計算と同時に進む通信は、ステップの時間を少しも増やしません。
+              にまとめます。大きさは、デフォルトで1つ25MBです。そして、バケットがいっぱいになったらすぐにそのAll-Reduceを始め、その間にバックワードパスは前のほうの層へ進みます。計算と同時に進む通信は、ステップの時間を少しも増やしません。
             </>
           }
         />
       </p>
       <Stage
-        title={{ en: "Overlap the all-reduce with the backward pass", ja: "オールリデュースをバックワードパスと重ねる" }}
+        title={{ en: "Overlap the all-reduce with the backward pass", ja: "All-Reduceをバックワードパスと重ねる" }}
         hint={{
           en: "Start the all-reduce after the backward pass and note the step time. Then start it during. Try 1 MB buckets and one bucket of 2.4 GB: why do both lose time? Finally pick 100 Gb/s. Why can no bucket size hide the communication now?",
-          ja: "まず、バックワードパスのあとでオールリデュースを始め、ステップの時間を見ておきます。次に、途中で始めます。1MBのバケットと、2.4GBのバケット1つを試しましょう。どちらも遅くなるのはなぜでしょうか？最後に100Gb/sを選びます。今度はどのバケットの大きさでも通信を隠せないのはなぜでしょうか？",
+          ja: "まず、バックワードパスのあとでAll-Reduceを始め、ステップの時間を見ておきます。次に、途中で始めます。1MBのバケットと、2.4GBのバケット1つを試しましょう。どちらも遅くなるのはなぜでしょうか？最後に100Gb/sを選びます。今度はどのバケットの大きさでも通信を隠せないのはなぜでしょうか？",
         }}
       >
         <OverlapStage />
@@ -315,7 +315,7 @@ export default function CommunicationLesson() {
         <p>
           <T
             en="Meta's network for Llama 3, in 2024, joined 24,000 GPUs over 400 Gb/s Ethernet in three layers. A rack held 16 GPUs. A pod of 3,072 GPUs had full speed between any two halves. Between the eight pods, there was only one seventh of that. So Meta built its parallelism and job scheduler to take the topology into account, and they kept as much traffic as they could inside a pod."
-            ja="2024年にMetaがLlama 3のために作ったネットワークは、2万4,000台のGPUを、400Gb/sのイーサネットで3層につないだものでした。1つのラックには16台のGPUがありました。3,072台のGPUからなるポッドの中では、どう半分に分けても全速が出ました。しかし、8つのポッドの間では、その7分の1しかありませんでした。そこでMetaは、並列化の方法とジョブの割り当てをトポロジーを考慮して作り、通信をできるだけポッドの中に収めました。"
+            ja="2024年にMetaがLlama 3のために作ったネットワークは、2万4,000台のGPUを400Gb/sのイーサネットで3層につないだものです。1つのラックには16台のGPUが入っていました。3,072台のGPUからなるポッドの中では、どう半分に分けても全速で通信できました。しかし、8つのポッドの間の帯域幅は、その7分の1しかありません。そこでMetaは、トポロジーを考慮して並列化の方法とジョブの割り当てを設計し、通信をできるだけポッドの中に収めました。"
           />
         </p>
       </Callout>
