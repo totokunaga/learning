@@ -128,8 +128,8 @@ export function PushStage() {
           />
         ) : last > 0 ? (
           <T
-            en={`Each update raised the log-probability of every word in the answer, so "${joinWords(lang, view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}. The other colors lost what it gained, and the policy is now ${view.drift.toFixed(2)} nats of KL away from the reference.`}
-            ja={`更新のたびに、答えのすべての単語の対数確率が上がり、「${joinWords(lang, view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になりました。ほかの色は、その分だけ確率を失っています。方策は今、参照モデルからKLで${view.drift.toFixed(2)}ナット離れています。`}
+            en={`Each update raised the log-probability of every word in the answer, so "${joinWords(lang, view.words)}" went from ${finePercent(view.wholeBefore)} to ${finePercent(view.whole)}. The other colors lost what it gained, and at the first word the policy is now ${view.drift.toFixed(2)} nats of KL away from the reference.`}
+            ja={`更新のたびに、答えのすべての単語の対数確率が上がり、「${joinWords(lang, view.words)}」は${finePercent(view.wholeBefore)}から${finePercent(view.whole)}になりました。ほかの色は、その分だけ確率を失っています。最初の単語で見ると、方策は今、参照モデルからKLで${view.drift.toFixed(2)}ナット離れています。`}
           />
         ) : (
           <T

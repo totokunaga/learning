@@ -19,7 +19,7 @@ export default function DistillationLesson() {
             <>
               The best models are often too big and slow to run everywhere. In 2006, Cristian Buciluă, Rich Caruana, and Alexandru Niculescu-Mizil showed a way
               out. They let a huge group of models label a large set of extra examples, then trained one small <Term id="neuralNetwork">neural network</Term> on those labels. The small
-              network was about a thousand times smaller and faster, and nearly as good. In 2015, Geoffrey Hinton, Oriol Vinyals, and Jeff Dean called the idea{" "}
+              network was about a thousand times smaller and faster, and nearly as good. In 2015, Geoffrey Hinton, Oriol Vinyals, and Jeff Dean named the idea distillation, and it is now called{" "}
               <Term id="knowledgeDistillation">knowledge distillation</Term>. A big <Term id="teacherModel">teacher model</Term> trains a small{" "}
               <Term id="studentModel">student model</Term> on a <Term id="transferSet">transfer set</Term> of inputs.
             </>
@@ -30,9 +30,9 @@ export default function DistillationLesson() {
               Niculescu-Mizilは、その解決策を示しました。たくさんのモデルを組み合わせた大きな仕組みに、追加で用意した大量の例へラベルをつけさせ、そのラベルで小さな
               <Term id="neuralNetwork">ニューラルネットワーク</Term>
               を1つ学習させたのです。小さなネットワークは、約1000分の1の大きさと計算時間で、ほぼ同じ性能でした。2015年に、Geoffrey
-              Hinton、Oriol Vinyals、Jeff Deanは、この考え方を
+              Hinton、Oriol Vinyals、Jeff Deanは、この考え方を「蒸留（distillation）」と名づけ、今では
               <Term id="knowledgeDistillation">知識蒸留</Term>
-              と名づけました。知識蒸留では、大きな
+              と呼ばれています。知識蒸留では、大きな
               <Term id="teacherModel">教師モデル</Term>
               が、入力を集めた
               <Term id="transferSet">転移セット</Term>

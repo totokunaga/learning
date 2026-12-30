@@ -23,7 +23,7 @@ const STEP_NAMES: Readonly<Record<StepId, Bi>> = {
   value: { en: "Let the critic estimate the value at each token, and turn rewards into advantages.", ja: "クリティックに各トークンでの価値を推定させ、報酬をアドバンテージに変える。" },
   pairs: { en: "Take a chosen and a rejected answer from a fixed set of labeled pairs.", ja: "ラベルつきの組を集めた決まったデータから、選ばれた答えと選ばれなかった答えを取り出す。" },
   logprobs: { en: "Compute both answers' log-probabilities under the policy and the reference.", ja: "2つの答えの対数確率を、方策と参照モデルで計算する。" },
-  group: { en: "Compare each answer with the others for the same prompt: (reward − mean) / std.", ja: "同じプロンプトへのほかの答えと比べる：（報酬 − 平均）/ 標準偏差。" },
+  group: { en: "Compare each answer with its group of answers to the same prompt: (reward − mean) / std.", ja: "同じプロンプトへの答えのグループと比べる：（報酬 − 平均）/ 標準偏差。" },
   update: { en: "Update the policy, staying close to the reference.", ja: "参照モデルから離れすぎないように、方策を更新する。" },
   updateCritic: { en: "Update the critic toward the rewards it saw.", ja: "見た報酬に近づくように、クリティックを更新する。" },
 };
@@ -91,8 +91,8 @@ export function MethodsStage() {
           />
         ) : (
           <T
-            en={`GRPO drops the critic. The other answers in the group are its baseline. It still samples and scores, ${verifier ? "here with a program that checks the answer, which has no weights at all" : "here with a frozen reward model"}. At ${billions}B it holds ${sum.toLocaleString("en-US")} GB.`}
-            ja={`GRPOはクリティックを使わず、グループのほかの答えをベースラインにします。サンプリングと採点はこれまでどおり行います。${verifier ? "ここでは答えを確かめるプログラムで採点するので、採点役には重みがまったくありません" : "ここでは凍結した報酬モデルで採点します"}。${billions}Bで${sum.toLocaleString("en-US")} GBです。`}
+            en={`GRPO drops the critic. The group's mean reward is its baseline. It still samples and scores, ${verifier ? "here with a program that checks the answer, which has no weights at all" : "here with a frozen reward model"}. At ${billions}B it holds ${sum.toLocaleString("en-US")} GB.`}
+            ja={`GRPOはクリティックを使わず、グループの平均報酬をベースラインにします。サンプリングと採点はこれまでどおり行います。${verifier ? "ここでは答えを確かめるプログラムで採点するので、採点役には重みがまったくありません" : "ここでは凍結した報酬モデルで採点します"}。${billions}Bで${sum.toLocaleString("en-US")} GBです。`}
           />
         )}
       </Readout>

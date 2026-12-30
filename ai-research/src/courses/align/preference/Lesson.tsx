@@ -157,7 +157,7 @@ export default function PreferenceLesson() {
             <>
               In 2024, DeepSeekMath introduced <Term id="grpo">GRPO (group relative policy optimization)</Term>. It keeps PPO's clipping and adds the KL
               penalty to the loss, but it drops the critic. For each prompt it samples a group of answers, 64 in that paper, and scores them. Each answer's
-              advantage is its reward compared with the rest of its group, <Tex tex="\hat{A}_i = (r_i - \operatorname{mean}(r)) / \operatorname{std}(r)" />.
+              advantage is its reward compared with its whole group, itself included, <Tex tex="\hat{A}_i = (r_i - \operatorname{mean}(r)) / \operatorname{std}(r)" />.
               DeepSeek-R1 (2025) trained its reasoning with GRPO. Below, a program gives the reward: 1 if the answer starts with the right color. To keep
               the toy simple, its update leaves out the clipping and the KL term.
             </>
@@ -166,7 +166,7 @@ export default function PreferenceLesson() {
             <>
               2024年に、DeepSeekMathは
               <Term id="grpo">GRPO（グループ相対方策最適化）</Term>
-              を発表しました。PPOのクリッピングはそのまま受け継ぎ、KLペナルティを損失に加えますが、クリティックは使いません。プロンプトごとに答えのグループ（その論文では64個）をサンプリングして採点し、各答えのアドバンテージを、グループのほかの答えと比べた報酬
+              を発表しました。PPOのクリッピングはそのまま受け継ぎ、KLペナルティを損失に加えますが、クリティックは使いません。プロンプトごとに答えのグループ（その論文では64個）をサンプリングして採点し、各答えのアドバンテージを、自分も含めたグループ全体と比べた報酬
               <Tex tex="\hat{A}_i = (r_i - \operatorname{mean}(r)) / \operatorname{std}(r)" />
               とします。DeepSeek-R1（2025年）は、GRPOで推論の力を学習しました。下では、プログラムが報酬を与えます。答えが正しい色で始まれば1です。例を簡単にするため、ここでの更新ではクリッピングとKLの項を省いています。
             </>

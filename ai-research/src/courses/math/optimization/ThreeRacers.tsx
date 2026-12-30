@@ -13,15 +13,13 @@ const LABELS: Readonly<Record<GroundId, Bi>> = {
   ravine: { en: "Narrow valley", ja: "細長い谷" },
   saddle: { en: "Saddle point", ja: "鞍点" },
 };
-type Look = { id: RacerId; name: string; tone: Tone; mark: string };
-/** Each racer has its own color and its own shape. */
+type Look = { id: RacerId; name: Bi; tone: Tone; mark: string };
+/** Each racer has its own color and its own shape. All three use the exact gradient, so the first is plain gradient descent, not SGD. */
 const RACERS: readonly Look[] = [
-  { id: "sgd", name: "SGD", tone: 2, mark: "M-7 0A7 7 0 1 0 7 0A7 7 0 1 0 -7 0Z" },
-  { id: "momentum", name: "Momentum", tone: 3, mark: "M-6.5 -6.5H6.5V6.5H-6.5Z" },
-  { id: "adam", name: "Adam", tone: 5, mark: "M0 -8.5L8 6H-8Z" },
+  { id: "sgd", name: { en: "Gradient descent", ja: "勾配降下法" }, tone: 2, mark: "M-7 0A7 7 0 1 0 7 0A7 7 0 1 0 -7 0Z" },
+  { id: "momentum", name: { en: "Momentum", ja: "モメンタム" }, tone: 3, mark: "M-6.5 -6.5H6.5V6.5H-6.5Z" },
+  { id: "adam", name: { en: "Adam", ja: "Adam" }, tone: 5, mark: "M0 -8.5L8 6H-8Z" },
 ];
-const MOMENTUM_NAME: Bi = { en: "Momentum", ja: "モメンタム" };
-const nameOf = (r: Look): Bi => (r.id === "momentum" ? MOMENTUM_NAME : { en: r.name, ja: r.name });
 
 const drawn = (g: GroundId) => {
   const { loss, x, y } = GROUNDS[g];
@@ -51,7 +49,7 @@ export function ThreeRacers() {
   const lost = runs.filter((r) => r.losses.at(-1)! > 100);
   const arrived = runs.filter((r) => r.arrived !== null).sort((a, b) => a.arrived! - b.arrived!);
   const waiting = runs.filter((r) => r.arrived === null && !lost.includes(r));
-  const list = (rs: readonly Look[], lang: "en" | "ja") => rs.map((r) => nameOf(r)[lang]).join(lang === "en" ? " and " : "と");
+  const list = (rs: readonly Look[], lang: "en" | "ja") => rs.map((r) => r.name[lang]).join(lang === "en" ? " and " : "と");
   const highest = Math.max(1, loss(...start)) * 1.1;
 
   return (
@@ -147,7 +145,7 @@ export function ThreeRacers() {
             <svg width={20} height={20} viewBox="-10 -10 20 20" aria-hidden>
               <path className="opt-mark" style={{ fill: toneColor(r.tone) }} d={r.mark} />
             </svg>
-            {t(nameOf(r))} <small>{t({ en: `rate ${three(RATES[r.id] * boost)}`, ja: `学習率${three(RATES[r.id] * boost)}` })}</small>
+            {t(r.name)} <small>{t({ en: `rate ${three(RATES[r.id] * boost)}`, ja: `学習率${three(RATES[r.id] * boost)}` })}</small>
           </span>
         ))}
         <span>
@@ -180,13 +178,13 @@ export function ThreeRacers() {
             <T en="The start is almost exactly on the line that leads to the saddle point in the middle. Both lowest points are off to the sides." ja="出発点は、中央の鞍点へまっすぐ続く線の、ほぼ真上にあります。いちばん低い場所は2つとも、その線から外れたところにあります。" />
           )
         ) : !last ? (
-          <T en={`Step ${player.i}. Loss: ${runs.map((r) => `${nameOf(r).en} ${three(Math.min(r.losses[player.i]!, 999))}`).join(", ")}.`} ja={`${player.i}ステップ目の損失は、${runs.map((r) => `${nameOf(r).ja}が${three(Math.min(r.losses[player.i]!, 999))}`).join("、")}です。`} />
+          <T en={`Step ${player.i}. Loss: ${runs.map((r) => `${r.name.en} ${three(Math.min(r.losses[player.i]!, 999))}`).join(", ")}.`} ja={`${player.i}ステップ目の損失は、${runs.map((r) => `${r.name.ja}が${three(Math.min(r.losses[player.i]!, 999))}`).join("、")}です。`} />
         ) : (
           <>
             {arrived.length > 0 && (
               <T
-                en={`Reached the bottom: ${arrived.map((r) => `${nameOf(r).en} after ${r.arrived} steps`).join(", ")}. `}
-                ja={`底に着いたのは、${arrived.map((r) => `${nameOf(r).ja}（${r.arrived}ステップ）`).join("、")}です。`}
+                en={`Reached the bottom: ${arrived.map((r) => `${r.name.en} after ${r.arrived} steps`).join(", ")}. `}
+                ja={`底に着いたのは、${arrived.map((r) => `${r.name.ja}（${r.arrived}ステップ）`).join("、")}です。`}
               />
             )}
             {waiting.length > 0 && <T en={`Still on the way after ${RACE_STEPS} steps: ${list(waiting, "en")}. `} ja={`${list(waiting, "ja")}は、${RACE_STEPS}ステップでは着きませんでした。`} />}
