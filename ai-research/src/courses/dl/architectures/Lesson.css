@@ -1,0 +1,14 @@
+.ar-slide { display: grid; grid-template-columns: 252px auto 252px; justify-content: space-between; align-items: center; gap: 14px; }
+.ar-slide > div { min-width: 0; }
+@media (max-width: 820px) { .ar-slide { grid-template-columns: 1fr auto; } .ar-slide > div:last-child { grid-column: 1 / -1; width: min(100%, 252px); } }
+.ar-paint { touch-action: none; cursor: crosshair; }
+.ar-pick { cursor: pointer; }
+.ar-window { transition: x .06s linear, y .06s linear; }
+.ar-filter { border-collapse: separate; border-spacing: 3px; margin: 0 auto; }
+.ar-filter td { width: 34px; height: 34px; text-align: center; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); font-variant-numeric: tabular-nums; }
+.ar-filter td.lit { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 25%, var(--panel)); font-weight: 700; }
+.ar-table { overflow-x: auto; margin: 18px 0; }
+.ar-table table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: .95rem; }
+.ar-table th, .ar-table td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line); }
+.ar-table thead th { color: var(--muted); font-size: .85rem; font-weight: 600; }
+@media (max-width: 600px) { .ar-table table { min-width: 0; font-size: .84rem; } .ar-table th, .ar-table td { padding: 8px 6px; } }

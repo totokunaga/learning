@@ -1,1 +1,82 @@
-[]
+[
+  {
+    "id": "mark-1-perceptron",
+    "src": "photos/mark-1-perceptron.png",
+    "width": 960,
+    "height": 778,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "John C. Hay, Albert E. Murray",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mark_I_Perceptron,_Figure_2_of_operator%27s_manual.png"
+  },
+  {
+    "id": "rosenblatt-brain-perceptron",
+    "src": "photos/rosenblatt-brain-perceptron.png",
+    "width": 960,
+    "height": 899,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Rosenblatt, F.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Organization_of_a_biological_brain_and_a_perceptron.png"
+  },
+  {
+    "id": "hinton-nobel",
+    "src": "photos/hinton-nobel.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "Jay Dixit",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_at_the_2024_Nobel_Lectures.jpg"
+  },
+  {
+    "id": "difference-engine",
+    "src": "photos/difference-engine.jpg",
+    "width": 960,
+    "height": 655,
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "author": "Steve Jurvetson from Los Altos, USA",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cranking_the_Difference_Engine_(5119474042).jpg"
+  },
+  {
+    "id": "hochreiter",
+    "src": "photos/hochreiter.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "author": "SeppHochreiter",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sepp_Hochreiter_4.jpg"
+  },
+  {
+    "id": "lecun-lecture",
+    "src": "photos/lecun-lecture.jpg",
+    "width": 960,
+    "height": 640,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Jérémy Barande",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yann_LeCun_(41208595340).jpg"
+  },
+  {
+    "id": "level-meter",
+    "src": "photos/level-meter.jpg",
+    "width": 960,
+    "height": 720,
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "author": "Andrew Plumb from Ottawa, Ontario, Canada",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ashdown_ABM-300_Bass_Amplifier_-_input_level_meter_(2007-02-24_by_Andrew_Plumb).jpg"
+  },
+  {
+    "id": "first-computer-bug",
+    "src": "photos/first-computer-bug.jpg",
+    "width": 960,
+    "height": 759,
+    "license": "Public domain",
+    "licenseUrl": null,
+    "author": "Courtesy of the Naval Surface Warfare Center, Dahlgren, VA., 1988.",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:First_Computer_Bug,_1947.jpg"
+  }
+]

@@ -1,0 +1,7 @@
+/* Shared by the pages of this phase. */
+.dl-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px 24px; align-items: center; }
+.dl-two > * { min-width: 0; }
+.dl-two.top { align-items: start; }
+.dl-cap { margin: 0 0 6px; font-size: .9rem; font-weight: 700; }
+.dl-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 6px; font-size: .88rem; }
+.dl-key span { display: inline-flex; align-items: center; gap: 6px; }

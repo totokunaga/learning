@@ -1,0 +1,12 @@
+.ad-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.ad-field { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px; color: var(--muted); font-size: .88rem; }
+.ad-field input { flex: 1 1 180px; min-width: 0; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-family: var(--mono); font-size: 1rem; }
+.ad-field input:focus { outline: 2px solid var(--accent-2); outline-offset: 1px; }
+.ad-field input[aria-invalid="true"] { border-color: var(--bad); }
+.ad-digits { margin: 14px 0 0; display: grid; gap: 6px; }
+.ad-digits > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.ad-digits dt { color: var(--muted); font-size: .88rem; }
+.ad-digits dd { margin: 0; font-family: var(--mono); font-size: 1.05rem; }
+.ad-digits b { color: var(--good); }
+.ad-wrong { opacity: .6; text-decoration: underline wavy var(--bad); text-underline-offset: 4px; }
+.ad-scale { margin-top: 20px; }

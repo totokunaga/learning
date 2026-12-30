@@ -1,0 +1,3 @@
+.bp-unit { cursor: pointer; }
+.bp-unit:focus { outline: none; }
+.bp-unit:focus-visible > circle:last-of-type { stroke-width: 4; }

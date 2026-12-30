@@ -1,0 +1,13 @@
+.pt-code { margin: 10px 0 14px; padding: 12px 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); font-size: .88rem; line-height: 1.6; }
+.pt-code > span { display: block; white-space: pre; padding: 0 6px; margin: 0 -6px; border-radius: 4px; }
+@media (max-width: 600px) { .pt-code { font-size: .8rem; } .pt-code > span { white-space: pre-wrap; } }
+.pt-code .cut { background: color-mix(in srgb, var(--bad) 22%, transparent); }
+.pt-code .cut code { text-decoration: line-through; }
+.pt-code .add { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.pt-stretch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.pt-stretch > div { display: flex; align-items: center; gap: 6px; }
+.pt-sign:empty { display: none; }
+.pt-cells { display: grid; gap: 2px; font-size: .74rem; font-variant-numeric: tabular-nums; }
+.pt-cells span { display: grid; place-items: center; width: 25px; height: 24px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel-2); }
+.pt-cells .ghost { background: none; border: 1px dashed var(--muted); color: var(--muted); }
+.pt-cells .sum { border-color: var(--accent); }
