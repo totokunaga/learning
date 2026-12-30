@@ -38,7 +38,8 @@ export function Canvas({
   const h = typeof height === "number" ? height : height(w);
   return (
     <div ref={host} className="viz-canvas" style={{ maxWidth }}>
-      {w > 0 && (
+      {/* Before the CSS arrives the box can be a few pixels wide, and a drawing would get negative sizes. */}
+      {w >= 120 && (
         <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} role="group" aria-label={t(label)}>
           {children({ w, h, narrow: w < 480 })}
         </svg>
