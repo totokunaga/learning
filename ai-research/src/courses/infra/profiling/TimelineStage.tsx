@@ -99,7 +99,7 @@ const EXPLAIN: Readonly<Record<Cause, { why: Bi; fix: Bi }>> = {
   },
   launch: {
     why: {
-      en: "The kernels are tiny. Many finish in less time than the CPU needs to launch the next one, so the GPU idles between kernels, waiting for the CPU. Note the time axis: this whole step takes under 2 ms.",
+      en: "The kernels are tiny. Many finish in less time than the CPU needs to launch the next one, so the GPU idles between kernels, waiting for the CPU. Note the time axis. This whole step takes under 2 ms.",
       ja: "カーネルがとても小さくなっています。多くのカーネルは、CPUが次のカーネルを起動するより早く終わってしまうので、GPUはカーネルの間でCPUを待っています。時間の軸に注意しましょう。このステップは全体で2ミリ秒もかかりません。",
     },
     fix: {
@@ -241,7 +241,7 @@ export function TimelineStage() {
           />
         ) : fixed ? (
           <T
-            en={`${EXPLAIN[answer].fix.en} The step went from ${ms(before, before)} to ${ms(step, step)}. ${after === "arithmetic" ? "Now the matrix multiplies take most of it." : `Now the largest remaining part is ${CAUSES[after].en.toLowerCase()}: fixing one bottleneck shows the next.`}`}
+            en={`${EXPLAIN[answer].fix.en} The step went from ${ms(before, before)} to ${ms(step, step)}. ${after === "arithmetic" ? "Now the matrix multiplies take most of it." : `Now the largest remaining part is ${CAUSES[after].en.toLowerCase()}. Fixing one bottleneck shows the next.`}`}
             ja={`${EXPLAIN[answer].fix.ja}ステップは${ms(before, before)}から${ms(step, step)}になりました。${after === "arithmetic" ? "いまは、行列の積が時間の大半を占めています。" : `いま残っているいちばん大きな部分は、${CAUSES[after].ja}です。1つのボトルネックを直すと、次のボトルネックが見えてきます。`}`}
           />
         ) : (

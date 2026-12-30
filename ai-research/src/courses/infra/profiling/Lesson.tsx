@@ -148,7 +148,9 @@ export default function ProfilingLesson() {
               <Term id="memoryBound">memory-bound</Term> element-wise kernels, such as{" "}
               <Term id="activationFunction">activation functions</Term> and normalizations. Each one reads and writes whole
               tensors in <Term id="hbm">HBM</Term>. The fifth is the arithmetic of the matrix multiplies, which is where a
-              healthy step spends its time.
+              healthy step spends its time. Each trace in the stage below also shows two numbers that the next section
+              explains, <Term id="gpuUtilization">GPU utilization</Term> and <Term id="mfu">MFU</Term>, short for model FLOPs
+              utilization.
             </>
           }
           ja={
@@ -163,7 +165,11 @@ export default function ProfilingLesson() {
               <Term id="memoryBound">メモリ律速</Term>
               の要素ごとのカーネルです。どれもテンソル全体を
               <Term id="hbm">HBM</Term>
-              から読み、書き戻します。5つ目は行列の積の演算そのもので、健全なステップは時間のほとんどをここに使います。
+              から読み、書き戻します。5つ目は行列の積の演算そのもので、健全なステップは時間のほとんどをここに使います。なお、下のステージの各トレースには、次の節で説明する
+              <Term id="gpuUtilization">GPU使用率</Term>
+              と
+              <Term id="mfu">MFU</Term>
+              （モデルFLOPs使用率）という2つの数も表示されます。
             </>
           }
         />
@@ -266,7 +272,7 @@ export default function ProfilingLesson() {
           en={
             <>
               Each kind of bottleneck has its usual fixes. For memory traffic, the main one is{" "}
-              <Term id="kernelFusion">kernel fusion</Term>: several element-wise steps on the same tensor become one kernel
+              <Term id="kernelFusion">kernel fusion</Term>. Several element-wise steps on the same tensor become one kernel
               that reads it from HBM once. The FlashAttention authors note that compilers can fuse many element-wise
               operations on their own. Their own kernel, from 2022, fuses all of attention into one and trained GPT-2 three
               times faster than the standard versions in Hugging Face and Megatron-LM. After each fix, measure again. The

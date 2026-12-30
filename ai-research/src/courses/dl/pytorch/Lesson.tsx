@@ -121,15 +121,17 @@ export default function PyTorchLesson() {
           en={
             <>
               Besides its shape, a tensor has a <Term id="dtype">dtype</Term> and a device. The dtype is the kind of
-              number. Fractions are float32 by default and take 4 bytes each, so a model with 7 billion parameters needs
-              28 GB. In a 16-bit format it needs half of that. The device is where the numbers are stored, on the CPU or on a{" "}
+              number. Fractions are float32 by default and take 4 bytes each, so a model with 7 billion{" "}
+              <Term id="parameter">parameters</Term> needs 28 GB. In a 16-bit format it needs half of that. The device is where the numbers are stored, on the CPU or on a{" "}
               <Term id="gpu">GPU</Term>. Two tensors must be on the same device before you can combine them.
             </>
           }
           ja={
             <>
               テンソルには、形のほかに、<Term id="dtype">データ型</Term>
-              とデバイスがあります。データ型は数の種類です。小数は、何も指定しなければfloat32で、1つに4バイトを使います。そのため、パラメータが70億個のモデルなら28GBが必要ですが、16ビットの形式にすれば半分で済みます。デバイスは数を置く場所で、CPUか
+              とデバイスがあります。データ型は数の種類です。小数は、何も指定しなければfloat32で、1つに4バイトを使います。そのため、
+              <Term id="parameter">パラメータ</Term>
+              が70億個のモデルなら28GBが必要ですが、16ビットの形式にすれば半分で済みます。デバイスは数を置く場所で、CPUか
               <Term id="gpu">GPU</Term>です。2つのテンソルどうしを計算するには、両方を同じデバイスに置く必要があります。
             </>
           }

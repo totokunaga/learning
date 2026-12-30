@@ -179,7 +179,7 @@ export function SpeculativeStage() {
           />
         ) : (
           <T
-            en={`The text starts with "${VOCAB[START]}". Press Draft and check: the draft proposes ${k} tokens, and the target decides which to accept.`}
+            en={`The text starts with "${VOCAB[START]}". Press Draft and check. The draft proposes ${k} tokens, and the target decides which to accept.`}
             ja={`文は「${VOCAB[START]}」から始まります。「提案して確かめる」を押すと、ドラフトが${k}個のトークンを提案し、ターゲットがどれを受け入れるかを決めます。`}
           />
         )}

@@ -223,7 +223,7 @@ export default function NeuralNetworksLesson() {
               <>
                 A <Term id="llm">large language model</Term> is made of the same parts. The largest GPT-3 model, from
                 2020, stacks 96 layers of its main block, and passes 12,288 numbers per <Term id="token">token</Term>{" "}
-                from each block to the next. Its parameters add up to 175 billion numbers.
+                from each block to the next. Its <Term id="parameter">parameters</Term> add up to 175 billion numbers.
               </>
             }
             ja={
@@ -231,7 +231,9 @@ export default function NeuralNetworksLesson() {
                 <Term id="llm">大規模言語モデル</Term>
                 も、同じ部品でできています。たとえば、2020年に発表されたGPT-3の最大のモデルでは、中心となるブロックが96層重なり、
                 <Term id="token">トークン</Term>
-                1つにつき12,288個の数がブロックから次のブロックへ渡されます。パラメータは、合わせて1750億個にもなります。
+                1つにつき12,288個の数がブロックから次のブロックへ渡されます。
+                <Term id="parameter">パラメータ</Term>
+                は、合わせて1750億個にもなります。
               </>
             }
           />

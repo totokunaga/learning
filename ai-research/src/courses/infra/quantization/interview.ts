@@ -42,8 +42,8 @@ export const interview: Interview = [
       ja: "bf16はfp32と同じ8ビットの指数を持つので、非常に大きな値も小さな値も入るのに対し、fp16は65,504を超えるとあふれ、小さな勾配は0に丸められるからです。",
     },
     answer: {
-      en: "fp16 has 5 exponent bits and 10 mantissa bits, bf16 has 8 and 7. Near 1, bf16's neighboring values are 0.0078 apart, eight times coarser than fp16's 0.00098. Training tolerates that noise, because each update is small and the optimizer keeps a 32-bit master copy of the weights.\n\nRange is harder to work around. Training in fp16 needs loss scaling: multiply the loss before the backward pass so that small gradients stay above the smallest fp16 value, then divide again before the update. bf16 converts to and from fp32 by dropping or adding 16 mantissa bits, so it needs no loss scaling.",
-      ja: "fp16は指数5ビットと仮数10ビット、bf16は指数8ビットと仮数7ビットです。1の近くでは、bf16の隣り合う値は0.0078離れていて、fp16の0.00098より8倍粗くなります。それでも学習はこの誤差に耐えられます。1回ごとの更新は小さく、オプティマイザが重みの32ビットのマスターコピーを保持するからです。\n\n一方、範囲の狭さは、もっと回避しにくい問題です。fp16で学習するには、損失スケーリングが必要です。バックワードパスの前に損失を何倍かに拡大して、小さな勾配がfp16で表せる最小の値を下回らないようにします。そして、更新の前に同じ倍率で割り戻します。bf16とfp32の変換は、仮数の16ビットを捨てるか足すだけなので、損失スケーリングは要りません。",
+      en: "fp16 has 5 exponent bits and 10 mantissa bits, bf16 has 8 and 7. Near 1, bf16's neighboring values are 0.0078 apart, eight times coarser than fp16's 0.00098. Training tolerates that noise, because each update is small and the optimizer keeps a 32-bit master copy of the weights.\n\nRange is harder to work around. Training in fp16 needs loss scaling. Multiply the loss before the backward pass so that small gradients stay above the smallest fp16 value, then divide again before the update. bf16 has the same range as fp32, so it needs no loss scaling, and it converts to and from fp32 by dropping or adding 16 mantissa bits.",
+      ja: "fp16は指数5ビットと仮数10ビット、bf16は指数8ビットと仮数7ビットです。1の近くでは、bf16の隣り合う値は0.0078離れていて、fp16の0.00098より8倍粗くなります。それでも学習はこの誤差に耐えられます。1回ごとの更新は小さく、オプティマイザが重みの32ビットのマスターコピーを保持するからです。\n\n一方、範囲の狭さは、もっと回避しにくい問題です。fp16で学習するには、損失スケーリングが必要です。バックワードパスの前に損失を何倍かに拡大して、小さな勾配がfp16で表せる最小の値を下回らないようにします。そして、更新の前に同じ倍率で割り戻します。bf16はfp32と同じ範囲を表せるので、損失スケーリングは要りません。また、fp32との変換も、仮数の16ビットを捨てるか足すだけで済みます。",
     },
   },
 ];

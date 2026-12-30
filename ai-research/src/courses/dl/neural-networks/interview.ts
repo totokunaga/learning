@@ -38,8 +38,8 @@ export const interview: Interview = [
       ja: "普遍近似定理によれば、隠れ層は1つで十分です。それなのに、研究者はなぜ深いネットワークを使うのですか？",
     },
     short: {
-      en: "The theorem says that good weights exist, not that they are few or easy to find. Deep networks can express many useful functions with far fewer neurons.",
-      ja: "定理が示すのは、よい重みが存在することだけで、数が少ないことや見つけやすいことではありません。深いネットワークなら、役に立つ関数の多くを、ずっと少ないニューロンで表せます。",
+      en: "The theorem says that good weights exist, not that the layer can be small or that training will find them. Deep networks can express many useful functions with far fewer neurons.",
+      ja: "定理が示すのは、よい重みが存在することだけで、層が小さくて済むことや、学習でその重みが見つかることまでは示しません。深いネットワークなら、役に立つ関数の多くを、ずっと少ないニューロンで表せます。",
     },
     answer: {
       en: "One hidden layer may need a huge number of neurons. Some functions that a deep network writes with few neurons need exponentially many in a shallow one, because each layer can reuse and combine what the layer before it built.\n\nDepth has a price. Gradients pass through many layers and can shrink or grow on the way. Residual connections and normalization, later in this phase, keep deep networks trainable.",

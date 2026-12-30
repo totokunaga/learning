@@ -90,8 +90,8 @@ export default function DistributedLesson() {
         <T
           en={
             <>
-              The simplest way to use many GPUs is <Term id="dataParallelism">data parallelism</Term>. Every GPU holds a
-              full copy of the model, and each step splits the <Term id="batch">batch</Term> into equal parts, one per
+              The simplest way to use many GPUs is <Term id="dataParallelism">data parallelism</Term>. Every GPU, or worker,
+              holds a full copy of the model, and each step splits the <Term id="batch">batch</Term> into equal parts, one per
               GPU. Each copy runs the forward and backward pass on its own part and gets its own{" "}
               <Term id="gradient">gradients</Term>. Then an <Term id="allReduce">all-reduce</Term> adds up the gradients
               of all the GPUs and gives every GPU the sum. Divided by the number of GPUs, that is the average gradient
@@ -103,7 +103,7 @@ export default function DistributedLesson() {
             <>
               多くのGPUを使う、いちばん簡単な方法が
               <Term id="dataParallelism">データ並列</Term>
-              です。それぞれのGPUがモデル全体のコピーを持ち、ステップごとに
+              です。それぞれのGPU（ワーカー）がモデル全体のコピーを持ち、ステップごとに
               <Term id="batch">バッチ</Term>
               をGPUの数だけ等分します。各コピーは、自分の受け持ちについて順伝播とバックワードパスを行い、自分の
               <Term id="gradient">勾配</Term>

@@ -147,7 +147,7 @@ export function ThreadGrid() {
       </Canvas>
       <p className="ix-note">
         <T
-          en={`The small gaps cut each block into warps of ${DEMO_WARP} threads, so that the picture fits. A real warp has 32. Faded cells are threads whose i is n or more: they start, check i < n, and stop.`}
+          en={`The small gaps cut each block into warps of ${DEMO_WARP} threads, so that the picture fits. A real warp has 32. Faded cells are threads whose i is n or more. They start, check i < n, and stop.`}
           ja={`ブロックの中の小さなすき間は、${DEMO_WARP}スレッドずつのワープの区切りです。図に収めるために${DEMO_WARP}にしていますが、本物のワープは32スレッドです。薄いマスは、iがn以上になるスレッドです。起動はしますが、i < n を確かめた時点で何もせずに終わります。`}
         />
       </p>

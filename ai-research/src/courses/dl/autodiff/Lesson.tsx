@@ -205,8 +205,22 @@ export default function AutodiffLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="Reverse mode has a price. It must keep the values from the forward trip, so memory grows with the number of steps. Forward mode keeps nothing, so it is a good fit for functions with few inputs and many outputs. Training a model is the opposite case, with one loss and billions of parameters, so deep learning libraries are built around reverse mode."
-            ja="リバースモードにも代償があります。行きで求めた値を保持しておく必要があるので、ステップが増えるほど多くのメモリが必要になるのです。一方、フォワードモードは何も保持する必要がないので、入力が少なくて出力が多い関数に向いています。モデルの学習はちょうどその逆で、損失は1つ、パラメータは何十億個もあります。そのため、ディープラーニングのライブラリは、リバースモードを中心に作られています。"
+            en={
+              <>
+                Reverse mode has a price. It must keep the values from the forward trip, so memory grows with the number
+                of steps. Forward mode keeps nothing, and one trip fills one column of the table, so it is a good fit for
+                functions with few inputs and many outputs. Training a model is the opposite case, with one loss and
+                billions of <Term id="parameter">parameters</Term>, so deep learning libraries are built around reverse
+                mode.
+              </>
+            }
+            ja={
+              <>
+                リバースモードにも代償があります。行きで求めた値を保持しておく必要があるので、ステップが増えるほど多くのメモリが必要になるのです。一方、フォワードモードは何も保持する必要がなく、1回で表の1列が埋まるので、入力が少なくて出力が多い関数に向いています。モデルの学習はちょうどその逆で、損失は1つ、
+                <Term id="parameter">パラメータ</Term>
+                は何十億個もあります。そのため、ディープラーニングのライブラリは、リバースモードを中心に作られています。
+              </>
+            }
           />
         </p>
       </Callout>

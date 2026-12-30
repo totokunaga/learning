@@ -12,7 +12,7 @@ export const interview: Interview = [
       ja: "GPUを輪につなぎ、配列をN個のチャンクに切って、Reduce-ScatterをN − 1ステップ、All-GatherをN − 1ステップ行います。各GPUが送るのは、自分の配列の 2(N − 1)/N 倍です。",
     },
     answer: {
-      en: "In each reduce-scatter step, every GPU sends one chunk to its neighbor, which adds it to its own copy of that chunk. After N − 1 steps, each GPU holds the full sum of one chunk. The all-gather then passes the finished chunks around until everyone has all of them.\n\nThe data per GPU stays below twice the array however large N is, which is the best any all-reduce can do. All links are busy in every step. The weak point is latency: there are 2(N − 1) steps, so for small messages on many GPUs, tree algorithms with logarithmic latency do better.",
+      en: "In each reduce-scatter step, every GPU sends one chunk to its neighbor, which adds it to its own copy of that chunk. After N − 1 steps, each GPU holds the full sum of one chunk. The all-gather then passes the finished chunks around until everyone has all of them.\n\nThe data per GPU stays below twice the array however large N is, which is the best any all-reduce can do. All links are busy in every step. The weak point is latency. There are 2(N − 1) steps, so for small messages on many GPUs, tree algorithms with logarithmic latency do better.",
       ja: "Reduce-Scatterの各ステップでは、どのGPUもチャンクを1つ隣へ送り、受け取った側はそれを自分のチャンクに足します。N − 1ステップのあと、各GPUは1つのチャンクの完全な合計を持ちます。そのあとのAll-Gatherでは、すべてのGPUがすべてのチャンクを持つまで、完成したチャンクを輪の上で回します。\n\nGPUあたりのデータ量は、Nがどれだけ大きくても配列の2倍未満で、どんなAll-Reduceでもこれより少なくはできません。また、どのステップでもすべてのリンクが働いています。弱点はレイテンシです。ステップが 2(N − 1) 回あるので、GPUが多くメッセージが小さいときは、レイテンシが対数でしか増えない木構造のアルゴリズムのほうが速くなります。",
     },
   },

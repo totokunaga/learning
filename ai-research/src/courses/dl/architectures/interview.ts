@@ -20,7 +20,7 @@ export const interview: Interview = [
     tracks: ["engineer"],
     question: {
       en: "A convolution layer has 64 filters of size 3 × 3 and takes 32 input channels. How many weights does it have, and does the picture's size matter?",
-      ja: "3 × 3のフィルターを64個持ち、入力が32チャンネルの畳み込み層があります。重みはいくつですか？また、画像の大きさは関係しますか？",
+      ja: "3 × 3のフィルターを64個持ち、入力が32チャネルの畳み込み層があります。重みはいくつですか？また、画像の大きさは関係しますか？",
     },
     short: {
       en: "It has 3 × 3 × 32 × 64 = 18,432 weights, plus 64 biases. The picture's size does not change this, but it changes the amount of computation and memory.",
@@ -28,7 +28,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "A channel is one table of values per pixel, such as the red part of a photo, or what one filter of the last layer found. Each filter must look at all 32 of them, so it is really 3 × 3 × 32 numbers.\n\nThe filter visits every position with the same weights. A picture with twice the width and height has four times as many positions, so it costs four times the multiplications and four times the memory for the outputs.",
-      ja: "チャンネルとは、画素ごとに値が1つ入った表のことです。たとえば、写真の赤の成分や、前の層のフィルター1つが見つけたものがそれにあたります。フィルターは32チャンネルすべてを見る必要があるので、実際には3 × 3 × 32個の数でできています。\n\nフィルターは、同じ重みですべての位置を回ります。画像の幅と高さが2倍になると位置の数は4倍になるので、掛け算の回数も、出力を入れるメモリも4倍になります。",
+      ja: "チャネルとは、画素ごとに値が1つ入った表のことです。たとえば、写真の赤の成分や、前の層のフィルター1つが見つけたものがそれにあたります。フィルターは32チャネルすべてを見る必要があるので、実際には3 × 3 × 32個の数でできています。\n\nフィルターは、同じ重みですべての位置を回ります。画像の幅と高さが2倍になると位置の数は4倍になるので、掛け算の回数も、出力を入れるメモリも4倍になります。",
     },
   },
   {

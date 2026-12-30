@@ -209,8 +209,8 @@ export default function ParallelismLesson() {
         <T
           en={
             <>
-              The GPipe paper found the bubble negligible once m is at least 4p. More micro-batches have a cost too:
-              each one's activations wait in memory until its backward pass comes back. Megatron-LM in 2021 used the
+              The GPipe paper found the bubble negligible once m is at least 4p. More micro-batches have a cost too.
+              Each one's activations wait in memory until its backward pass comes back. Megatron-LM in 2021 used the
               1F1B schedule, short for one forward, one backward. It runs a backward pass as soon as one is ready. The bubble stays the same, but the
               first GPU holds at most p micro-batches instead of m.
             </>

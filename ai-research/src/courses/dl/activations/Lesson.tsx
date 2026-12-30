@@ -103,7 +103,9 @@ export default function ActivationsLesson() {
               <Term id="weightInitialization">weight initialization</Term>. A neuron adds up <Tex tex="n" /> inputs, and
               the sum of <Tex tex="n" /> random numbers grows like <Tex tex="\sqrt{n}" />. Weights with a spread of{" "}
               <Tex tex="1/\sqrt{n}" /> cancel that growth. ReLU sets about half of the sums to 0, so it needs a bit
-              more, <Tex tex="\sqrt{2}/\sqrt{n}" />. In the stage below, the scale is the numerator of that fraction.
+              more, <Tex tex="\sqrt{2}/\sqrt{n}" />. In the stage below, the scale is the numerator of that fraction. The
+              stage also has a switch for <Term id="layerNorm">layer normalization</Term>, which the next section
+              explains.
             </>
           }
           ja={
@@ -114,7 +116,9 @@ export default function ActivationsLesson() {
               <Tex tex="n" /> 個のランダムな数の合計は <Tex tex="\sqrt{n}" />{" "}
               に比例して大きくなります。そこで、重みのばらつきを <Tex tex="1/\sqrt{n}" />{" "}
               にすると、この増え方をちょうど打ち消せます。ReLUは合計の約半分を0にしてしまうので、もう少し大きい{" "}
-              <Tex tex="\sqrt{2}/\sqrt{n}" /> が必要です。次のステージの「大きさ」は、この分数の分子にあたります。
+              <Tex tex="\sqrt{2}/\sqrt{n}" /> が必要です。次のステージの「大きさ」は、この分数の分子にあたります。また、このステージには、次の節で説明する
+              <Term id="layerNorm">レイヤー正規化</Term>
+              を切り替える選択肢もあります。
             </>
           }
         />

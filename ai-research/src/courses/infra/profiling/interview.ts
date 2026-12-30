@@ -8,7 +8,7 @@ export const interview: Interview = [
       ja: "PyTorchのGPUの呼び出しを time.perf_counter() で挟んで測ると、間違った時間になるのはなぜですか？",
     },
     short: {
-      en: "Because GPU calls are asynchronous: the call returns as soon as the kernel is queued, so the timer measures the queueing, not the work.",
+      en: "Because GPU calls are asynchronous. The call returns as soon as the kernel is queued, so the timer measures the queueing, not the work.",
       ja: "GPUの呼び出しは非同期で、カーネルを待ち行列に入れた時点で戻ってくるからです。そのため、時計が測るのは計算の時間ではなく、待ち行列に入れる時間です。",
     },
     answer: {

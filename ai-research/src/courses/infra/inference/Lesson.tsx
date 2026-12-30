@@ -101,19 +101,19 @@ export default function InferenceLesson() {
         <T
           en={
             <>
-              For OPT-13B, the vLLM paper counts 800 KB per token, with 1,024 bytes to a KB, so one request of 2,048 tokens needs 1.6 GB. Noam
-              Shazeer proposed in 2019 to let all <Term id="attentionHead">attention heads</Term> share one set of keys
-              and values. <Term id="groupedQueryAttention">Grouped-query attention</Term>, from Joshua Ainslie and
+              For OPT-13B, the vLLM paper counts 800 KB per token, with 1,024 bytes to a KB, so one request of 2,048 tokens needs 1.6 GB. Usually
+              each <Term id="attentionHead">attention head</Term> has its own keys and values. Noam Shazeer proposed in 2019
+              to let all heads share one set. <Term id="groupedQueryAttention">Grouped-query attention</Term>, from Joshua Ainslie and
               colleagues in 2023, sits in between. Each group of heads shares one set. Llama 3 70B has 64 query heads but only 8 heads
               of keys and values, so its cache is 8 times smaller than it would be without sharing.
             </>
           }
           ja={
             <>
-              vLLMの論文によると、OPT-13Bでは1トークンあたり800KB（1KB = 1,024バイトとして）なので、2,048トークンのリクエスト1つに1.6GBが必要です。2019年にNoam
-              Shazeerは、すべての
+              vLLMの論文によると、OPT-13Bでは1トークンあたり800KB（1KB = 1,024バイトとして）なので、2,048トークンのリクエスト1つに1.6GBが必要です。ふつうは、
               <Term id="attentionHead">アテンションヘッド</Term>
-              が1組のキーとバリューを共有する方法を提案しました。2023年にJoshua Ainslieらが発表した
+              がそれぞれ自分のキーとバリューを持ちます。2019年にNoam
+              Shazeerは、すべてのヘッドが1組のキーとバリューを共有する方法を提案しました。2023年にJoshua Ainslieらが発表した
               <Term id="groupedQueryAttention">グループ化クエリアテンション</Term>
               はその中間で、いくつかのヘッドのグループごとに共有します。Llama 3
               70Bにはクエリのヘッドが64個ありますが、キーとバリューのヘッドは8個だけなので、キャッシュは共有しない場合の8分の1です。
@@ -143,8 +143,8 @@ export default function InferenceLesson() {
               <Term id="batch">batch</Term> raises the tokens per second almost for free, until the KV cache fills the
               memory. Each step gets a little slower, though, so every user waits longer per token. That is the trade
               between latency, the time one user waits, and throughput, the tokens all users get per second. Requests
-              also end at different times. If the batch waits for its longest answer, the GPUs of the finished ones sit
-              idle. <Term id="continuousBatching">Continuous batching</Term>, from Orca in 2022, lets requests join and
+              also end at different times. If the batch waits for its longest answer, the places of the finished requests
+              stay empty, and that share of the GPU's work is wasted. <Term id="continuousBatching">Continuous batching</Term>, from Orca in 2022, lets requests join and
               leave after every step, and its authors reported 36.9 times the throughput of NVIDIA's FasterTransformer
               on GPT-3 175B at the same latency.
             </>
@@ -153,7 +153,7 @@ export default function InferenceLesson() {
             <>
               多くの系列をまとめてデコードすると、重みを1回読むだけで、すべての系列を計算できます。そのため
               <Term id="batch">バッチ</Term>
-              にすれば、KVキャッシュがメモリを埋めるまでは、1秒あたりのトークン数をほとんどコストをかけずに増やせます。ただし、1ステップは少しずつ遅くなるので、各ユーザーが1トークンを待つ時間は長くなります。これが、レイテンシ（1人のユーザーが待つ時間）とスループット（全ユーザーが1秒あたりに受け取るトークン数）の間のトレードオフです。また、リクエストが終わるタイミングはばらばらです。バッチがいちばん長い答えを待つと、終わったリクエストの分のGPUは何もせずに待つことになります。2022年のOrcaが示した
+              にすれば、KVキャッシュがメモリを埋めるまでは、1秒あたりのトークン数をほとんどコストをかけずに増やせます。ただし、1ステップは少しずつ遅くなるので、各ユーザーが1トークンを待つ時間は長くなります。これが、レイテンシ（1人のユーザーが待つ時間）とスループット（全ユーザーが1秒あたりに受け取るトークン数）の間のトレードオフです。また、リクエストが終わるタイミングはばらばらです。バッチがいちばん長い答えを待つと、終わったリクエストの分の枠は空いたままになり、その分のGPUの計算が無駄になります。2022年のOrcaが示した
               <Term id="continuousBatching">連続バッチ処理</Term>
               では、ステップごとにリクエストが加わったり抜けたりできます。著者らは、GPT-3
               175Bで、同じレイテンシのまま、NVIDIAのFasterTransformerの36.9倍のスループットが出たと報告しています。
@@ -230,7 +230,7 @@ export default function InferenceLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="The made-up language here has six tokens, and both models are tables of next-token probabilities. Real drafts are smaller language models. Leviathan's team paired T5-XXL, which has 11 billion parameters, with T5-small, which has 77 million, and Chen's team trained a 4-billion-parameter draft for Chinchilla 70B. The acceptance rule is the same, and so is the guarantee: speculative decoding changes the speed, never the answer's probabilities."
+            en="The made-up language here has six tokens, and both models are tables of next-token probabilities. Real drafts are smaller language models. Leviathan's team paired T5-XXL, which has 11 billion parameters, with T5-small, which has 77 million, and Chen's team trained a 4-billion-parameter draft for Chinchilla 70B. The acceptance rule is the same, and so is the guarantee. Speculative decoding changes the speed, never the answer's probabilities."
             ja="ここで使った言語は、トークンが6つしかない架空のものです。また、2つのモデルはどちらも、次のトークンの確率を並べた表です。実際のドラフトは、ターゲットより小さな言語モデルです。Leviathanらは110億パラメータのT5-XXLに7,700万パラメータのT5-smallを組み合わせ、Chenらは、Chinchilla 70Bのために40億パラメータのドラフトを学習しました。受け入れの規則と、そこから得られる保証はこの例と同じです。つまり、投機的デコーディングが変えるのは速さだけで、答えの確率は変えません。"
           />
         </p>

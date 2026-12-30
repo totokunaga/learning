@@ -173,8 +173,8 @@ export default function CommunicationLesson() {
               The simplest all-reduce sends every array to every GPU, so each of N GPUs sends N − 1 copies of its
               gradients. A <Term id="ringAllReduce">ring all-reduce</Term> joins the GPUs in a ring and runs a
               reduce-scatter and then an all-gather. Pitch Patarasuk and Xin Yuan proved in 2009 that it moves the least
-              data possible. Uber's Horovod library made it common in deep learning in 2018. With a latency of α per
-              step and a bandwidth of β, an all-reduce of S bytes takes:
+              data possible. Uber's Horovod library made it common in deep learning in 2018. With a latency of α for
+              each step around the ring and a bandwidth of β, an all-reduce of S bytes takes:
             </>
           }
           ja={
@@ -184,7 +184,7 @@ export default function CommunicationLesson() {
               <Term id="ringAllReduce">リングAll-Reduce</Term>
               では、GPUを輪につなぎ、Reduce-ScatterのあとにAll-Gatherを行います。2009年にPitch
               PatarasukとXin
-              Yuanは、この方法で動かすデータの量が、ありうる最小の量になることを証明しました。そして2018年に、UberのHorovodというライブラリによって、深層学習で広く使われるようになりました。1ステップのレイテンシをα、帯域幅をβとすると、SバイトのAll-Reduceにかかる時間は次のとおりです。
+              Yuanは、この方法で動かすデータの量が、ありうる最小の量になることを証明しました。そして2018年に、UberのHorovodというライブラリによって、深層学習で広く使われるようになりました。リングの1ステップのレイテンシをα、帯域幅をβとすると、SバイトのAll-Reduceにかかる時間は次のとおりです。
             </>
           }
         />
@@ -197,7 +197,7 @@ export default function CommunicationLesson() {
         }}
         parts={[
           { tex: "N", means: { en: "GPUs in the ring", ja: "リングのGPUの数" } },
-          { tex: "\\alpha", means: { en: "the latency of one step, in seconds", ja: "1ステップのレイテンシ（秒）" } },
+          { tex: "\\alpha", means: { en: "the latency of one step around the ring, in seconds", ja: "リングの1ステップのレイテンシ（秒）" } },
           { tex: "S", means: { en: "the size of each GPU's array, in bytes", ja: "各GPUの配列の大きさ（バイト）" } },
           { tex: "\\beta", means: { en: "the bandwidth of each GPU's link, in bytes per second", ja: "各GPUのリンクの帯域幅（1秒あたりのバイト数）" } },
         ]}
@@ -260,7 +260,7 @@ export default function CommunicationLesson() {
       <Stage
         title={{ en: "Overlap the all-reduce with the backward pass", ja: "All-Reduceをバックワードパスと重ねる" }}
         hint={{
-          en: "Start the all-reduce after the backward pass and note the step time. Then start it during the backward pass. Try 1 MB buckets and one bucket of 2.4 GB: why do both lose time? Finally pick 100 Gb/s. Why can no bucket size hide the communication now?",
+          en: "Start the all-reduce after the backward pass and note the step time. Then start it during the backward pass. Try 1 MB buckets and one bucket of 2.4 GB. Why do both lose time? Finally pick 100 Gb/s. Why can no bucket size hide the communication now?",
           ja: "まず、バックワードパスのあとでAll-Reduceを始め、ステップの時間を見ておきます。次に、途中で始めます。1MBのバケットと、2.4GBのバケット1つを試しましょう。どちらも遅くなるのはなぜでしょうか？最後に100Gb/sを選びます。今度はどのバケットの大きさでも通信を隠せないのはなぜでしょうか？",
         }}
       >

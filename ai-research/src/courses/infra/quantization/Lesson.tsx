@@ -36,7 +36,7 @@ export default function QuantizationLesson() {
           en={
             <>
               <Term id="mixedPrecision">Mixed-precision training</Term>, from{" "}
-              <a href="#infra/gpu-memory">GPU memory management</a>, already stores most numbers in 16 bits instead of
+              <a href="#infra/gpu-memory">GPU memory management</a>, already does most arithmetic in 16 bits instead of
               32. <Term id="quantization">Quantization</Term> goes further. It stores each <Term id="weight">weight</Term>{" "}
               in 8 or even 4 <Term id="bit">bits</Term>, by rounding it to the nearest point of a coarser grid. The main
               reason is speed. As <a href="#infra/inference">Inference optimization</a> showed, the{" "}
@@ -51,7 +51,7 @@ export default function QuantizationLesson() {
               <a href="#infra/gpu-memory">GPUメモリの管理</a>
               のページで見た
               <Term id="mixedPrecision">混合精度学習</Term>
-              では、ほとんどの数を32ビットではなく16ビットで保存していました。
+              では、計算のほとんどを32ビットではなく16ビットで行っていました。
               <Term id="quantization">量子化</Term>
               はさらに進んで、各
               <Term id="weight">重み</Term>
@@ -164,7 +164,7 @@ export default function QuantizationLesson() {
       </div>
       <p className="ix-note">
         <T
-          en="The gap after 1 is how far apart neighboring values are near 1: the smaller it is, the more precise the format. The integer rows count in whole steps before any scale is applied."
+          en="The gap after 1 is how far apart neighboring values are near 1. The smaller it is, the more precise the format. The integer rows count in whole steps before any scale is applied."
           ja="「1の次の値との差」は、1の近くで隣り合う値がどれだけ離れているかです。小さいほど精度の高い形式です。整数の行は、スケールを掛ける前の、1刻みの値です。"
         />
       </p>
@@ -296,7 +296,7 @@ export default function QuantizationLesson() {
       <Stage
         title={{ en: "Two large weights among small ones", ja: "小さな重みの中の、2つの大きな重み" }}
         hint={{
-          en: "Start with one scale for all 256, at 4 bits. How many weights become 0, and why? Switch to a scale per 64, then per 16. Which groups still lose their small weights? Then keep the outliers in 16 bits. Compare it with a scale per 64: which gives the smaller error for the same bits per weight?",
+          en: "Start with one scale for all 256, at 4 bits. How many weights become 0, and why? Switch to a scale per 64, then per 16. Which groups still lose their small weights? Then keep the outliers in 16 bits. Compare it with a scale per 64. Which gives the smaller error for the same bits per weight?",
           ja: "4ビット、256個全体で1つのスケールという設定から始めましょう。0になる重みはいくつで、それはなぜでしょうか？64個ごと、16個ごとのスケールに切り替えると、小さな重みを失うのはどのグループでしょうか？次に、外れ値を16ビットで保持します。64個ごとのスケールと比べると、重み1つあたりのビット数が同じとき、誤差が小さいのはどちらでしょうか？",
         }}
       >

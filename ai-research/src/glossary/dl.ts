@@ -44,7 +44,7 @@ export const terms = {
   universalApproximation: {
     home: "dl/neural-networks",
     term: { en: "universal approximation theorem", ja: "普遍近似定理" },
-    def: { en: "The proof that a network with one wide enough hidden layer can come as close as you like to any continuous function.", ja: "十分に幅の広い隠れ層が1つあれば、ネットワークはどんな連続関数にも好きなだけ近づけるという定理です。" },
+    def: { en: "The proof that a network with one wide enough hidden layer can come as close as you like to any continuous function on a limited range.", ja: "十分に幅の広い隠れ層が1つあれば、ネットワークは限られた範囲のどんな連続関数にも好きなだけ近づけるという定理です。" },
   },
   backpropagation: {
     home: "dl/backprop",

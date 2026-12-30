@@ -34,8 +34,8 @@ export const interview: Interview = [
   {
     tracks: ["scientist", "engineer"],
     question: {
-      en: "A deep network with sigmoid curves trains, but its first layers barely change. What is going on, and what would you try?",
-      ja: "シグモイド曲線を使った深いネットワークを学習させると、最初のほうの層がほとんど変化しません。何が起きていて、どうすればよいですか？",
+      en: "You train a deep network that uses the sigmoid, the S-shaped curve, and its first layers barely change. What is going on, and what would you try?",
+      ja: "S字形の曲線であるシグモイドを使った深いネットワークを学習させると、最初のほうの層がほとんど変化しません。何が起きていて、どうすればよいですか？",
     },
     short: {
       en: "The gradient is vanishing on its way back, because a sigmoid's slope is at most 0.25. I would log the gradient size per layer to confirm it, then change the activation function and add residual connections or normalization.",

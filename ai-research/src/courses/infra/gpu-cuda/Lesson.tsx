@@ -13,8 +13,8 @@ const STEPS: readonly CodeStep[] = [
   {
     lines: [1, 1],
     note: {
-      en: "__global__ marks a kernel: a function that the CPU starts and the GPU runs. It gets pointers to three arrays in GPU memory and their length n.",
-      ja: "__global__ は、この関数がカーネル、つまりCPUが起動してGPUが実行する関数であることを示します。引数は、GPUのメモリにある3つの配列へのポインタと、配列の長さnです。",
+      en: "__global__ marks a kernel: a function that the CPU starts and the GPU runs. It gets pointers to three arrays in GPU memory, which say where each array starts, and their length n.",
+      ja: "__global__ は、この関数がカーネル、つまりCPUが起動してGPUが実行する関数であることを示します。引数は、GPUのメモリにある3つの配列へのポインタ（配列がどこから始まるかを示す値）と、配列の長さnです。",
     },
   },
   {
@@ -91,17 +91,17 @@ export default function GpuCudaLesson() {
         <T
           en={
             <>
-              A CPU core tries to finish one list of instructions as fast as possible. It has large caches and guesses
-              where the program will go next. A GPU spends its chip on arithmetic instead, and keeps far more work waiting
+              A CPU core tries to finish one list of instructions as fast as possible. It has large caches, fast memories
+              that keep recently used data close to the core, and it guesses where the program will go next. A GPU spends its chip on arithmetic instead, and keeps far more work waiting
               than it has cores. When one group of work waits for memory, the SM switches to another. NVIDIA's
-              guide puts it this way: GPUs hide waiting by switching to other threads. That pays off only when there are
+              guide puts it this way: GPUs hide waiting by switching to other work. That pays off only when there are
               thousands of independent pieces of work, and a <Term id="layer">layer</Term> of a{" "}
               <Term id="neuralNetwork">neural network</Term> has that many.
             </>
           }
           ja={
             <>
-              CPUのコアは、1つの命令の列をできるだけ速く終わらせようとします。そのために大きなキャッシュを持ち、プログラムが次にどこへ進むかを予想して先に準備します。これに対してGPUは、チップの面積を計算そのものに使い、コアの数よりずっと多くの仕事を待機させておきます。そして、ある仕事がメモリを待っている間に、SMは別の仕事に切り替えます。NVIDIAの解説でも、GPUはほかのスレッドに切り替えることで待ち時間を隠す、と説明されています。ただし、これが役に立つのは、互いに独立した仕事が何千もあるときだけです。
+              CPUのコアは、1つの命令の列をできるだけ速く終わらせようとします。そのために大きなキャッシュ（最近使ったデータをコアの近くに保持しておく高速なメモリ）を持ち、プログラムが次にどこへ進むかを予想して先に準備します。これに対してGPUは、チップの面積を計算そのものに使い、コアの数よりずっと多くの仕事を待機させておきます。そして、ある仕事がメモリを待っている間に、SMは別の仕事に切り替えます。NVIDIAの解説でも、GPUはほかの仕事に切り替えることで待ち時間を隠す、と説明されています。ただし、これが役に立つのは、互いに独立した仕事が何千もあるときだけです。
               <Term id="neuralNetwork">ニューラルネットワーク</Term>
               の
               <Term id="layer">層</Term>

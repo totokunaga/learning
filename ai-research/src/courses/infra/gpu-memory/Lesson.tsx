@@ -140,7 +140,7 @@ export default function GpuMemoryLesson() {
       <Stage
         title={{ en: "Fill one GPU", ja: "GPU 1台を埋める" }}
         hint={{
-          en: "Start with GPT-2 124M on the RTX 4090. Which part is biggest? Double the tokens per sequence: why do the activations more than double? Then pick LLaMA 7B on an H100. Why does no batch fit with Adam, and what changes with plain SGD?",
+          en: "Start with GPT-2 124M on the RTX 4090. Which part is biggest? Double the tokens per sequence. Why do the activations more than double? Then pick LLaMA 7B on an H100. Why does no batch fit with Adam, and what changes with plain SGD?",
           ja: "まず、RTX 4090でGPT-2 124Mを選びます。いちばん大きいのはどの部分でしょうか？1系列のトークン数を2倍にすると、活性化が2倍より大きく増えるのはなぜでしょうか？次に、H100でLLaMA 7Bを選びます。Adamではどのバッチでも収まらないのはなぜでしょうか？また、ふつうのSGDにすると何が変わりますか？",
         }}
       >
