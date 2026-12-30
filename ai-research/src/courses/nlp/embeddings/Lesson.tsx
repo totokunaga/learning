@@ -21,8 +21,8 @@ export default function EmbeddingsLesson() {
             <>
               A tokenizer turns each <Term id="token">token</Term> into a number, its ID. If cat is 9 and dog is 4,200, the
               IDs say nothing about how alike they are. You could give each word a <Term id="vector">vector</Term> with a
-              single 1 at its own place and 0 everywhere else, a <Term id="oneHotVector">one-hot vector</Term>. It is
-              honest, but useless for meaning. The <Term id="dotProduct">dot product</Term> of any two of them is 0, so cat is
+              single 1 at its own place and 0 everywhere else, a <Term id="oneHotVector">one-hot vector</Term>. It tells
+              words apart, but it says nothing about meaning. The <Term id="dotProduct">dot product</Term> of any two of them is 0, so cat is
               as far from dog as it is from tax.
             </>
           }
@@ -36,7 +36,7 @@ export default function EmbeddingsLesson() {
               <Term id="oneHotVector">ワンホットベクトル</Term>
               と呼びます。単語の区別はできますが、意味は表せません。どの2つを選んでも
               <Term id="dotProduct">内積</Term>
-              は0なので、「猫」と「犬」も、「猫」と「税金」も、同じだけ離れているからです。
+              は0なので、「猫」と「犬」の離れ具合は、「猫」と「税金」と変わらないのです。
             </>
           }
         />
@@ -56,7 +56,7 @@ export default function EmbeddingsLesson() {
             <>
               ほしいのは、似た単語どうしが近くなる、短いベクトルです。このようなベクトルを
               <Term id="embedding">埋め込み</Term>
-              と呼びます。では、その数はだれが決めるのでしょうか？「ゾープにえさをやる。おなかをすかせたゾープが眠る。」という文を読んでみてください。「ゾープ」は初めて見る単語なのに、どんなものか、もうかなりわかるはずです。似た単語に囲まれている単語は、意味も似ている。この考え方を
+              と呼びます。では、その数はだれが決めるのでしょうか？「ゾープにえさをやる。おなかをすかせたゾープが眠る。」という文を読んでみてください。「ゾープ」は初めて見る単語なのに、どんなものか、もうかなりわかるはずです。このように、「似た単語と一緒に使われる単語どうしは、意味も似ている」という考え方を
               <Term id="distributionalHypothesis">分布仮説</Term>
               と呼びます。言語学者のJohn Rupert Firthは、1957年に「単語は、その仲間を見ればわかる」と書きました。
             </>
@@ -79,7 +79,7 @@ export default function EmbeddingsLesson() {
               2013年に、GoogleのTomáš Mikolovらは、この考え方をword2vecという小さくて速いプログラムにしました。その1つである
               <Term id="skipGram">スキップグラム</Term>
               では、それぞれの単語から、周りにある単語を予測します。計算を減らすために使うのが、
-              <Term id="negativeSampling">負例サンプリング</Term>
+              <Term id="negativeSampling">ネガティブサンプリング</Term>
               です。実際に隣り合う組を1つ見るたびに、ランダムな単語をいくつか選び、本物の組と偽の組を見分けられるように学習します。1組あたりの
               <Term id="loss">損失</Term>
               は、次の式で表せます。
@@ -112,7 +112,7 @@ export default function EmbeddingsLesson() {
           }
           ja={
             <>
-              下の実験では、このアルゴリズムが、72個の短い架空の文を使って、あなたのブラウザの中で学習します。ベクトルの数は2つだけなので、全体を図で見られます。2つの単語を比べるには、
+              下の実験では、このアルゴリズムが、72個の短い架空の文を使って、あなたのブラウザの中で学習します。それぞれのベクトルは2つの数だけでできているので、全体を図で見られます。2つの単語を比べるには、
               <Term id="cosineSimilarity">コサイン類似度</Term>
               を使います。同じ方向を向いていれば1になります。なお、「が」や「を」のように、どの単語の隣にも出てくる、とてもよく使う単語は飛ばしています。
             </>
@@ -174,7 +174,7 @@ export default function EmbeddingsLesson() {
           }
           ja={
             <>
-              このような例は、注意して見る必要があります。うまくいく関係もあれば、失敗する関係もあり、成功した例だけを見せると、実際よりもよく見えてしまいます。一般に成り立つのは、もう少し控えめですが、もっと役に立つ性質です。つまり、ベクトルが近い単語は、使われ方も似ています。検索や、おすすめを選ぶ仕組みは、この性質を利用しています。
+              このような例は、注意して見る必要があります。うまくいく関係もあれば、失敗する関係もあり、成功した例だけを見せると、実際よりもよく見えてしまいます。一般に成り立つのは、もう少し控えめですが、もっと役に立つ性質です。それは、ベクトルが近い単語は使われ方も似ている、ということです。検索エンジンや推薦システムは、これを利用しています。
             </>
           }
         />

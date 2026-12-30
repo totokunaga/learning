@@ -67,7 +67,7 @@ export function CountStage() {
         {preset && (before === null || ratio !== 1) ? (
           <T
             en={`This is ${NAMES[preset]}, and the total matches the published model to the last digit. ${Math.round((blocks / counts.total) * 100)}% of the parameters sit in the blocks, and the MLPs hold twice as many as attention.`}
-            ja={`これは${NAMES[preset]}です。合計は、公開されているモデルと1の位まで一致します。パラメータの${Math.round((blocks / counts.total) * 100)}%はブロックの中にあり、MLPはアテンションの2倍を持っています。`}
+            ja={`これは${NAMES[preset]}です。合計は、公開されているモデルと1の位まで一致します。パラメータの${Math.round((blocks / counts.total) * 100)}%はブロックの中にあり、MLPにはアテンションの2倍のパラメータがあります。`}
           />
         ) : ratio === 1 ? (
           <T en="The total did not move. More heads only cut the same matrices into thinner slices." ja="合計は変わりません。ヘッドを増やしても、同じ行列をもっと細く切り分けるだけだからです。" />

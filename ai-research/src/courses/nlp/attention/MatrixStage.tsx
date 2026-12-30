@@ -79,7 +79,7 @@ export function MatrixStage() {
           ) : (
             <T
               en={`"${words[row]}" can see itself and the words before it. No row except the last depends on the last word, so the model cannot peek at a word it is supposed to predict.`}
-              ja={`「${words[row]}」が見られるのは、自分と、その前にある単語だけです。最後の行のほかは、最後の単語に左右されません。だから、これから予測する単語をのぞき見ることはできません。`}
+              ja={`「${words[row]}」が見られるのは、自分と、その前にある単語だけです。最後の行のほかは、最後の単語に左右されません。そのため、モデルは、これから予測する単語をのぞき見ることができません。`}
             />
           )
         ) : head === "who" ? (

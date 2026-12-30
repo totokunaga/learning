@@ -42,7 +42,7 @@ export const photos = [
     file: "File:2011 Library of Congress USA 5466788868 card catalog.jpg",
     alt: { en: "An open drawer of a wooden card catalog with a label that reads Afforestation to Afghanistan, full of cards", ja: "「Afforestation」から「Afghanistan」までというラベルの付いた木の引き出しが開き、中にカードが詰まっている" },
     caption: {
-      en: "A card catalog at the Library of Congress. You bring a question, compare it with the labels on the drawers, and read the cards inside. In attention these are the query, the keys, and the values. Attention opens every drawer a little, and the best match the most.",
+      en: "A card catalog at the Library of Congress. You bring a question, compare it with the labels on the drawers, and read the cards inside. In attention these are the query, the keys, and the values. Attention opens every drawer a little, and opens the best match the most.",
       ja: "アメリカ議会図書館のカード目録です。知りたいことを決め、引き出しのラベルと見比べ、中のカードを読みます。アテンションでは、これがクエリ、キー、バリューに当たります。ただし、アテンションはすべての引き出しを少しずつ開け、いちばん合うものを大きく開けます。",
     },
   },
@@ -69,7 +69,7 @@ export const photos = [
     file: "File:Tide-predicting machine.JPG",
     alt: { en: "A long glass case with four rows of round metal wheels, in the Deutsches Museum", ja: "丸い金属の輪が4段に並ぶ、ドイツ博物館の細長いガラスケース" },
     caption: {
-      en: "A tide-predicting machine in the Deutsches Museum. Each wheel turns at its own speed, and the machine adds their motions. Sines and cosines of many speeds describe a time here, and a position in a sentence.",
+      en: "A tide-predicting machine in the Deutsches Museum. Each wheel turns at its own speed, and the machine adds their motions. Here, sines and cosines of many speeds describe a time. In a Transformer, they describe a position in a sentence.",
       ja: "ドイツ博物館にある、潮の満ち引きを予測する機械です。輪はそれぞれ違う速さで回り、機械はその動きを足し合わせます。いろいろな速さのサインとコサインで、この機械は時刻を表し、Transformerは文の中の位置を表します。",
     },
   },

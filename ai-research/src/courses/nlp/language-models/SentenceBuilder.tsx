@@ -122,7 +122,7 @@ export function SentenceBuilder() {
             ja={`この${Math.min(window, words.length)}語の並びは、学習用の文に一度も出てこないので、表に何もありません。ニューラルネットワークに切り替えるか、ウィンドウを小さくしてみましょう。`}
           />
         ) : placeHidden ? (
-          <T en="The place at the start is outside the window, so the model cannot use it. It spreads its guess over things from all three places." ja="文の最初にある場所がウィンドウの外に出たので、モデルはそれを使えません。そのため、3つの場所にある物すべてに予測が散らばっています。" />
+          <T en="The place at the start is outside the window, so the model cannot use it. It spreads its guess over things from all three places." ja="文の最初にある場所がウィンドウから外れたので、モデルはそれを使えません。そのため、3つの場所にある物すべてに予測が散らばっています。" />
         ) : same && kind === "neural" ? (
           <T
             en={'No training sentence puts a man in the kitchen. The network still gives sensible words, because it learned "man" from the field and the street, and "kitchen" from other people.'}

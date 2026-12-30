@@ -62,7 +62,7 @@ export default function TransformerLesson() {
               <Term id="embedding">埋め込み</Term>
               に、文章の中の位置を表すベクトルを足したものです（位置については次のページで説明します）。どの部品も、このベクトルを読み、
               <Term id="residualConnection">残差接続</Term>
-              を通して、自分の結果を足します。何かが置き換えられることはありません。1本のベクトルがモデルの中をまっすぐ通っていて、部品がそこにメモを書き足していく、と考えるとよいでしょう。研究者はこれを
+              を通して、自分の結果を足します。何かが置き換えられることはありません。そのため、1本のベクトルがモデルの中をまっすぐ通っていて、部品がそこにメモを書き足していく、と考えるとよいでしょう。研究者はこれを
               <Term id="residualStream">残差ストリーム</Term>
               と呼びます。最後に、
               <Term id="unembedding">逆埋め込み</Term>
@@ -113,11 +113,11 @@ export default function TransformerLesson() {
           }
           ja={
             <>
-              どのブロックがどの仕事をするかは、人が決めたものではありません。学習の結果として決まり、最初のランダムな値が違えば、分担も変わることがあります。一方、正規化の場所は、人が設計したものです。2017年のモデルは、足し算のあとに正規化していました。しかし、2020年の論文は、これでは学習の始めが不安定になり、学習率を少しずつ上げる準備運転が必要になることを示しました。GPT-2とその後のほとんどのモデルは、上の式のように、それぞれの部品に入れる前に正規化します。これを
+              どのブロックがどの仕事をするかは、人が決めたものではありません。学習の結果として決まり、最初のランダムな値が違えば、分担も変わることがあります。一方、正規化の場所は、人が設計したものです。2017年のモデルは、足し算のあとに正規化していました。しかし、2020年の論文は、これでは学習の始めが不安定になり、学習率を少しずつ上げるウォームアップが必要になることを示しました。GPT-2とその後のほとんどのモデルは、上の式のように、それぞれの部品に入れる前に正規化します。これを
               <Term id="preNorm">Pre-Norm</Term>
               と呼びます。こうすると、最後から最初まで、
               <Term id="gradient">勾配</Term>
-              がそのまま通れる道が残ります。
+              がそのまま通れる道ができます。
             </>
           }
         />
@@ -159,7 +159,7 @@ export default function TransformerLesson() {
         <p>
           <T
             en="Even the authors got this wrong at first. OpenAI's paper gave GPT-2 small 117 million parameters. They later corrected it to 124 million. If you can count parameters by hand, you can catch such errors, and you can estimate the memory a model needs. At 2 bytes each, GPT-2 small takes about 250 MB."
-            ja="この計算は、作った本人たちも最初は間違えました。OpenAIの論文では、GPT-2 smallのパラメータ数は1億1700万個でしたが、あとで1億2400万個に訂正されました。自分で数えられれば、このような間違いに気づけます。必要なメモリも見積もれます。1個を2バイトで保存すると、GPT-2 smallは約250 MBです。"
+            ja="この計算は、作った本人たちも最初は間違えました。OpenAIの論文では、GPT-2 smallのパラメータ数は1億1700万個でしたが、あとで1億2400万個に訂正されました。自分で数えられれば、このような間違いに気づけますし、必要なメモリも見積もれます。1個を2バイトで保存すると、GPT-2 smallは約250 MBです。"
           />
         </p>
       </Callout>
@@ -187,7 +187,7 @@ export default function TransformerLesson() {
               <Term id="causalMask">因果マスク</Term>
               を使います。そして、
               <Term id="crossAttention">クロスアテンション</Term>
-              でエンコーダの結果を見ます。その後のモデルの多くは、どちらか片方だけを残しました。
+              でエンコーダの結果を見ます。その後のモデルの多くは、どちらか片方だけを使うようになりました。
             </>
           }
         />
@@ -204,7 +204,7 @@ export default function TransformerLesson() {
       <p>
         <T
           en="Chat models of today are decoders. One stack is simpler, and the training signal is rich, because every token of every text is something to predict. Encoders are still common in search and classification. Speech recognition and translation often keep both halves. And the design is no longer only for text. Cut an image into small squares, treat each square as a token, and the same blocks work. This is the vision Transformer, from 2020."
-          ja="いまの会話用のモデルは、デコーダです。積み重ねが1つですむので単純ですし、どの文章のどのトークンも予測の練習問題になるので、学習に使える手がかりも豊富です。検索や分類では、今でもエンコーダがよく使われます。音声認識や翻訳では、両方を残すことも多くあります。さらに、この設計は文章だけのものではなくなりました。画像を小さな正方形に切り、それぞれをトークンとして扱えば、同じブロックが使えます。2020年に発表されたVision Transformerです。"
+          ja="いまのチャットモデルは、デコーダです。積み重ねが1つですむので単純ですし、どの文章のどのトークンも予測の練習問題になるので、学習に使える手がかりも豊富です。検索や分類では、今でもエンコーダがよく使われます。音声認識や翻訳では、両方を使うことも多くあります。さらに、この設計は文章だけのものではなくなりました。画像を小さな正方形に切り、それぞれをトークンとして扱えば、同じブロックが使えます。これが、2020年に発表されたVision Transformerです。"
         />
       </p>
     </MotionConfig>

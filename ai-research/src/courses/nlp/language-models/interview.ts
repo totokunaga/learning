@@ -9,7 +9,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Because of the chain rule of probability. The probability of the document is the product of the probabilities of its tokens, each given the tokens before it.",
-      ja: "確率の連鎖律があるからです。文書全体の確率は、それぞれのトークンが、その前にあるトークンの後に来る確率を、すべて掛けたものになるためです。",
+      ja: "確率の連鎖律があるからです。文書全体の確率は、それぞれのトークンが、その前にあるトークンの後に来る確率を、すべて掛けたものになります。",
     },
     answer: {
       en: "The rule is exact, so nothing is lost by going from left to right. An approximation enters only when the model cuts the context, as an n-gram or a fixed window does.\n\nIn code you add the logarithms instead of multiplying, because a product of thousands of small numbers becomes too small to store. The average of the negative logarithms is the cross-entropy loss, and its exponential is the perplexity. When you compare two texts of different length, compare the average per token, because every extra token makes the product smaller.",
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The number of contexts grows as the vocabulary to the power of the context length. With 50,000 tokens, contexts of only 4 tokens already number about 6 × 10¹⁸. No corpus covers that, and no table could store it.\n\nA network stores a fixed number of weights instead. Each training step changes weights that many contexts use. The price is that a network can also be sure of something it never saw and that is false, while a table can point to the pages it counted. N-gram tables are still used where speed matters more than quality, for example to filter training data.",
-      ja: "文脈の数は、語彙の大きさを、文脈の長さの回数だけ掛けたものです。語彙が5万なら、4トークンの文脈だけでも約6 × 10¹⁸通りあります。それをすべて含むコーパスはなく、表に保存することもできません。\n\n一方、ニューラルネットワークの重みの数は決まっています。学習の1歩ごとに変わる重みは、たくさんの文脈で共有されています。ただし、見たことのない、間違ったことを、自信を持って答えることもあります。表なら、どのページで数えたかを示せます。n-gramの表は、学習データの選別のように、質よりも速さが大切な場面では、今でも使われています。",
+      ja: "文脈の数は、語彙の大きさを、文脈の長さの回数だけ掛けたものです。語彙が5万なら、4トークンの文脈だけでも約6 × 10¹⁸通りあります。それをすべて含むコーパスはなく、表に保存することもできません。\n\n一方、ニューラルネットワークの重みの数は決まっています。学習の1ステップごとに変わる重みは、たくさんの文脈で共有されています。ただし、ニューラルネットワークは、見たこともない間違った内容を、自信を持って答えてしまうこともあります。一方、表なら、どのページで数えたかを示せます。n-gramの表は、学習データの選別のように、質よりも速さが大切な場面では、今でも使われています。",
     },
   },
 ];

@@ -21,7 +21,7 @@ export default function PositionsLesson() {
             <>
               "The dog chases the cat" and "the cat chases the dog" have the same words. To you they are different stories. To{" "}
               <Term id="attention">attention</Term> they are the same. It compares a <Term id="query">query</Term> with every{" "}
-              <Term id="key">key</Term> and takes a weighted average, and an average does not change when you shuffle the
+              <Term id="key">key</Term> and takes a weighted average. An average does not change when you shuffle the
               things you average. An <Term id="rnn">RNN</Term> reads one word after another, so it gets the order for free. A{" "}
               <Term id="transformerModel">Transformer</Term> looks at all words at once, so somebody has to tell it where each
               one stands. That is the job of a <Term id="positionalEncoding">positional encoding</Term>.
@@ -35,11 +35,11 @@ export default function PositionsLesson() {
               <Term id="query">クエリ</Term>
               をすべての
               <Term id="key">キー</Term>
-              と比べて、重みつきの平均を取りますが、平均は、並べ替えても変わらないからです。
+              と比べて、重みつきの平均を取ります。そして平均は、足し合わせるものを並べ替えても変わりません。
               <Term id="rnn">RNN</Term>
               は単語を1つずつ順に読むので、順番は自然に伝わります。一方、
               <Term id="transformerModel">Transformer</Term>
-              はすべての単語を一度に見るので、それぞれの単語がどこにあるかを、だれかが教えなければなりません。その役割を持つのが
+              はすべての単語を一度に見るので、それぞれの単語がどこにあるかを、だれかが教えなければなりません。その役割を担うのが
               <Term id="positionalEncoding">位置エンコーディング</Term>
               です。
             </>
@@ -86,9 +86,9 @@ export default function PositionsLesson() {
         <T
           en={
             <>
-              But language cares more about distance than about place. An adjective belongs to the noun next to it, on line 1
-              and on line 900. In 2021, Jianlin Su and colleagues proposed <Term id="rope">RoPE</Term>. Do not add anything.
-              Cut the query and the key into pairs of numbers, treat each pair as a hand of a clock, and turn it by an angle
+              But in language, distance matters more than place. An adjective belongs to the noun next to it, on line 1
+              and on line 900. In 2021, Jianlin Su and colleagues proposed <Term id="rope">RoPE</Term>, which adds nothing.
+              It cuts the query and the key into pairs of numbers, treats each pair as a hand of a clock, and turns it by an angle
               that grows with the position. The <Term id="dotProduct">dot product</Term> of two hands depends only on the
               angle between them, so it depends only on the distance.
             </>
@@ -121,7 +121,7 @@ export default function PositionsLesson() {
         title={{ en: "Turn the dials", ja: "文字盤を回す" }}
         hint={{
           en: "Move both words together from start to end. Watch the angle between the two hands on each dial. What stays the same? Then change the distance. Which dial reacts most to one step, and which one can tell 5 apart from 20?",
-          ja: "2つの単語を一緒に、始めから終わりまで動かしましょう。それぞれの文字盤で、2本の針の間の角度を見てください。変わらないのは何でしょうか？次に、距離を変えます。1つの違いにいちばん敏感なのは、どの文字盤でしょうか？距離5と20をはっきり区別できるのは、どの文字盤でしょうか？",
+          ja: "2つの単語を一緒に、始めから終わりまで動かしましょう。それぞれの文字盤で、2本の針の間の角度を見てください。変わらないのは何でしょうか？次に、距離を変えます。距離が1変わっただけで、いちばん大きく反応するのは、どの文字盤でしょうか？距離5と20をはっきり区別できるのは、どの文字盤でしょうか？",
         }}
       >
         <DialStage />
@@ -164,9 +164,9 @@ export default function PositionsLesson() {
           }
           ja={
             <>
-              2,048トークンまでの文章で学習したモデルに、8,000トークンの文章を渡すとしましょう。学習型の表には、2,049番目の行がそもそもありません。RoPEならどんな角度も計算できますが、遅い針が、これまで一度も向いたことのない方向を指します。そこでのスコアは、学習されていません。2023年6月に、kaiokendevという名前で活動する開発者と、Metaのチームが、同じ簡単な解決法をそれぞれ見つけました。位置を縮めて、8,000個の場所をもとの範囲に収め、少しだけ追加で学習させるのです。これを
+              2,048トークンまでの文章で学習したモデルに、8,000トークンの文章を渡すとしましょう。学習型の表には、2,049番目の行がそもそもありません。RoPEならどんな角度も計算できますが、遅い針が、これまで一度も向いたことのない方向を指すようになります。そこでのスコアは、学習されていません。2023年6月に、kaiokendevという名前で活動する開発者と、Metaのチームが、同じ簡単な解決法をそれぞれ見つけました。位置を縮めて、8,000個の場所をもとの範囲に収め、少しだけ追加で学習させるのです。これを
               <Term id="positionInterpolation">位置補間</Term>
-              と呼びます。LLaMAが読める長さは、1,000歩以内の追加学習で、2,048から32,768トークンに伸びました。
+              と呼びます。LLaMAが読める長さは、1,000ステップ以内の追加学習で、2,048から32,768トークンに伸びました。
             </>
           }
         />
@@ -185,15 +185,15 @@ export default function PositionsLesson() {
           <T
             en={
               <>
-                Squeezing all dials equally is a blunt tool, because only the slow ones had a problem. Later methods such as
+                Squeezing all dials equally is a crude fix, because only the slow ones had a problem. Later methods such as
                 YaRN, also from 2023, leave the fast dials alone and stretch the slow ones. And a longer window is not the
                 same as good use of it. Test whether the model finds a fact in the middle of a long text before you trust the
-                number on the box. The cost of attention, <Tex tex="n^2" />, does not go away either.
+                advertised length. The cost of attention, <Tex tex="n^2" />, does not go away either.
               </>
             }
             ja={
               <>
-                すべての文字盤を同じだけ縮めるのは、大ざっぱな方法です。困っていたのは、遅い文字盤だけだからです。同じ2023年に発表されたYaRNなどの方法は、速い文字盤はそのままにして、遅い文字盤だけを調整します。また、ウィンドウが長いことと、それをうまく使えることは別です。宣伝されている長さを信じる前に、長い文章の途中にある事実を見つけられるかどうかを試しましょう。アテンションの
+                すべての文字盤を同じだけ縮めるのは、大ざっぱな方法です。問題があったのは、遅い文字盤だけだったからです。同じ2023年に発表されたYaRNなどの方法は、速い文字盤はそのままにして、遅い文字盤だけを調整します。また、ウィンドウが長いことと、それをうまく使えることは別です。宣伝されている長さを信じる前に、長い文章の途中にある事実を見つけられるかどうかを試しましょう。アテンションの
                 <Tex tex="n^2" />
                 の計算量も、なくなったわけではありません。
               </>

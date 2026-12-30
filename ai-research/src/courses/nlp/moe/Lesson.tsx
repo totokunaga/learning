@@ -32,7 +32,7 @@ export default function MoeLesson() {
               <Term id="transformerBlock">Transformerブロック</Term>
               では、重みの約3分の2が
               <Term id="mlp">MLP</Term>
-              にあります。MLPを広くすれば、より多くのことを覚えられます。しかし、読点1つを含めて、すべての
+              にあります。MLPを広くすれば、より多くのことを覚えられます。しかしその分、読点1つまで含めて、すべての
               <Term id="token">トークン</Term>
               の計算量が増えます。この2つを切り離すのが、
               <Term id="mixtureOfExperts">混合エキスパート</Term>
@@ -48,23 +48,23 @@ export default function MoeLesson() {
         <T
           en={
             <>
-              Who decides which experts work? A small layer called the <Term id="router">router</Term>. It multiplies the
+              Who decides which experts work? That is the job of a small layer called the <Term id="router">router</Term>. It multiplies the
               token's vector by a learned matrix, which gives one score per expert, and{" "}
               <Term id="softmax">softmax</Term> turns the scores into probabilities. In{" "}
               <Term id="topKRouting">top-k routing</Term>, only the k most likely experts get the token. Their answers are
-              added up, and each one counts as much as its probability says. The router is trained together with the experts.
+              added up, each weighted by its probability. The router is trained together with the experts.
               The share of all tokens that an expert gets is called its load.
             </>
           }
           ja={
             <>
-              どのエキスパートを使うかは、だれが決めるのでしょうか？
+              どのエキスパートを使うかは、だれが決めるのでしょうか？それを決めるのが、
               <Term id="router">ルーター</Term>
               という小さな層です。ルーターは、トークンのベクトルに学習した行列を掛けて、エキスパートごとに1つずつスコアを出します。それを
               <Term id="softmax">ソフトマックス</Term>
               で確率に変えます。
               <Term id="topKRouting">top-kルーティング</Term>
-              では、確率が高い順にk個のエキスパートだけがトークンを受け取ります。その答えを、確率の重みをつけて足し合わせます。ルーターも、エキスパートと一緒に学習します。すべてのトークンのうち、あるエキスパートに届く割合を、そのエキスパートの「負荷」と呼びます。
+              では、確率が高い順にk個のエキスパートだけがトークンを受け取ります。選ばれたエキスパートの答えは、確率で重みをつけて足し合わせます。ルーターも、エキスパートと一緒に学習します。すべてのトークンのうち、あるエキスパートに届く割合を、そのエキスパートの「負荷」と呼びます。
             </>
           }
         />
@@ -72,7 +72,7 @@ export default function MoeLesson() {
       <Formula
         tex="y = \sum_{i \,\in\, \text{top-}k} g_i\, E_i(x)"
         say={{
-          en: "Take the k experts that the router likes best. Multiply the answer of each one by its share, and add them.",
+          en: "Take the k experts with the highest router scores. Multiply the answer of each one by its share, and add them.",
           ja: "ルーターが選んだk個のエキスパートについて、それぞれの答えに割合を掛けて、足し合わせます。",
         }}
         parts={[
@@ -85,7 +85,7 @@ export default function MoeLesson() {
         title={{ en: "Route the words", ja: "単語を振り分ける" }}
         hint={{
           en: "Click the words of the sentence. Which experts do they go to? Raise k and watch the numbers on the cards. How much does the third expert add? Then look at the load. Is it even?",
-          ja: "文の単語を順に押しましょう。どのエキスパートに送られるでしょうか？次に、kを増やして、カードの数字を見てください。3つ目のエキスパートの答えは、どのくらい影響しますか？最後に負荷を見ましょう。均等になっていますか？",
+          ja: "文の単語を順にクリックしましょう。どのエキスパートに送られるでしょうか？次に、kを増やして、カードの数字を見てください。3つ目のエキスパートの答えは、どのくらい影響しますか？最後に負荷を見ましょう。均等になっていますか？",
         }}
       >
         <RouteStage />
@@ -95,7 +95,7 @@ export default function MoeLesson() {
           <T
             en={
               <>
-                The name "expert" promises too much. The router above was not trained. It groups the word vectors from the
+                The name "expert" suggests too much. The router above was not trained. It groups the word vectors from the
                 embeddings page, so its experts look like neat topics. In a real model, every block has its own router and
                 experts, and the router reads the token's vector after <Term id="attention">attention</Term> has mixed in the
                 context. In 2024, the makers of Mixtral checked who gets what. To their surprise, papers from arXiv, texts on
@@ -121,8 +121,8 @@ export default function MoeLesson() {
         <T
           en={
             <>
-              In training, an uneven load gets worse by itself. An expert that gets more tokens learns faster, so its answers
-              improve, so the router sends it even more. In the end a few experts may do almost everything while others learn
+              In training, an uneven load gets worse by itself. An expert that gets more tokens learns faster, and its answers
+              improve. Then the router sends it even more. In the end a few experts may do almost everything while others learn
               nothing. This is <Term id="expertCollapse">expert collapse</Term>. It wastes memory, and time too. The experts often sit on
               different <Term id="gpu">GPUs</Term>, and all of them wait for the busiest one. So training needs{" "}
               <Term id="loadBalancing">load balancing</Term>. The common way is an extra <Term id="loss">loss</Term> that is
@@ -133,7 +133,7 @@ export default function MoeLesson() {
             <>
               学習中は、負荷の偏りが自然に大きくなっていきます。多くのトークンが届くエキスパートは、早く学習して答えがよくなるので、ルーターはもっと多くのトークンを送ります。そのままでは、少数のエキスパートがほとんどを引き受け、残りは何も学習できなくなることがあります。これを
               <Term id="expertCollapse">エキスパートの崩壊</Term>
-              と呼びます。メモリだけでなく、時間もむだになります。エキスパートは別々の
+              と呼びます。メモリだけでなく、時間も無駄になります。エキスパートは別々の
               <Term id="gpu">GPU</Term>
               に置かれることが多く、いちばん忙しいGPUが終わるまで、ほかのGPUが待つからです。そこで、
               <Term id="loadBalancing">負荷分散</Term>
@@ -215,7 +215,7 @@ export default function MoeLesson() {
             <>
               MoEのモデルには、2つの「大きさ」があります。1つは、すべての重みを数えた合計です。もう1つは、1つのトークンの計算に使う重みの数で、
               <Term id="activeParameters">アクティブパラメータ</Term>
-              と呼ばれます。トークンあたりの計算量は、アクティブパラメータで決まります。必要なメモリは、合計で決まります。次のトークンが、どのエキスパートに送られるかわからないからです。モデルの大きさを聞いたら、どちらの数なのかを確かめましょう。名前に両方を入れたモデルもあります。Qwen3-235B-A22Bの「A22B」は、アクティブパラメータが220億個という意味です。
+              と呼ばれます。トークンあたりの計算量は、アクティブパラメータで決まります。一方、必要なメモリは合計で決まります。次のトークンがどのエキスパートに送られるかは、わからないからです。そのため、モデルの大きさを聞いたら、どちらの数なのかを確かめましょう。名前に両方を入れたモデルもあります。Qwen3-235B-A22Bの「A22B」は、アクティブパラメータが220億個という意味です。
             </>
           }
         />

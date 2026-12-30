@@ -68,7 +68,7 @@ export function SightStage() {
           <svg width={16} height={16} aria-hidden>
             <rect width={16} height={16} rx={4} style={{ fill: toneColor(1) }} />
           </svg>
-          <T en="self-attention" ja="自己アテンション" />
+          <T en="self-attention" ja="セルフアテンション" />
         </span>
         {family === "both" && (
           <span>
@@ -91,7 +91,7 @@ export function SightStage() {
         ) : family === "decoder" ? (
           <T
             en={`"${words[row]}" may read ${reads.length} of ${n} tokens, itself and those before it. So every token is a training example for the next one, and the model can write. Most large language models have this shape.`}
-            ja={`「${words[row]}」が読めるのは、${n}個のうち、自分とその前にある${reads.length}個だけです。そのため、どのトークンも次のトークンを予測する練習問題になり、モデルは文章を書けます。ほとんどの大規模言語モデルは、この形です。`}
+            ja={`「${words[row]}」が読めるのは、${n}個のうち${reads.length}個だけで、自分とそれより前にあるトークンです。そのため、どのトークンも次のトークンを予測する練習問題になり、モデルは文章を書けます。ほとんどの大規模言語モデルは、この形です。`}
           />
         ) : row < split ? (
           <T en={`"${words[row]}" belongs to the original text. The encoder reads that text in both directions and never sees the translation.`} ja={`「${words[row]}」は元の文の単語です。エンコーダは元の文を両方向に読みますが、訳文を見ることはありません。`} />

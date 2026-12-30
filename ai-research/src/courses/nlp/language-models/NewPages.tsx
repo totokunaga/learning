@@ -138,7 +138,7 @@ export function NewPages() {
         ) : all ? (
           <T
             en={`The best n for new pages is ${best.order}. With a larger n the model knows its own pages almost by heart, ${show(scores[5]!.old)}, but gets worse on new ones. That is overfitting. On new pages it is as unsure as if it chose among ${show(best.fresh)} equally likely words.`}
-            ja={`新しいページにいちばん強いのは、n = ${best.order}でした。nを大きくすると、読んだページはほぼ丸暗記できます（${show(scores[5]!.old)}）。しかし、新しいページでは悪くなります。これが過学習です。新しいページでは、${show(best.fresh)}語の中から同じ確率で1つを選ぶのと同じくらい、迷っています。`}
+            ja={`新しいページでいちばん成績がよいのは、n = ${best.order}でした。nを大きくすると、読んだページはほぼ丸暗記できます（${show(scores[5]!.old)}）。しかし、新しいページでは悪くなります。これが過学習です。新しいページでは、${show(best.fresh)}語の中から同じ確率で1つを選ぶのと同じくらい、迷っています。`}
           />
         ) : (
           <T

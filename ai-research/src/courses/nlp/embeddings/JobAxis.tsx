@@ -96,7 +96,7 @@ export function JobAxis() {
           ) : (
             <T
               en={`"${picked}" leans ${Math.abs(lean).toFixed(2)} toward "${lean > 0 ? high : low}". A job title has no gender in its meaning. The text around the word put it there.`}
-              ja={`「${name(picked)}」（${picked}）は、${lean > 0 ? high : low}のほうへ${Math.abs(lean).toFixed(2)}だけ傾いています。職業名の意味に、性別は含まれていません。学習した文章での使われ方が、この傾きを生んだのです。`}
+              ja={`「${name(picked)}」（${picked}）は、${lean > 0 ? high : low}のほうへ${Math.abs(lean).toFixed(2)}だけ傾いています。職業名の意味に、性別は含まれていません。この傾きは、学習した文章での使われ方から生まれたものです。`}
             />
           )
         ) : (

@@ -130,7 +130,7 @@ export function AskStage() {
       </div>
       <Readout>
         {sure < 0.5 ? (
-          <T en={'The query has no clear match, so "it" takes a little from every word and stays vague.'} ja="クエリにはっきり合うキーがないので、「それ」はどの単語からも少しずつ受け取り、意味はあいまいなままです。" />
+          <T en={'The query has no clear match, so "it" takes a little from every word and stays vague.'} ja="クエリにはっきり合うキーがないので、「それ」はどの単語からも少しずつ受け取り、意味は曖昧なままです。" />
         ) : top === 0 ? (
           <T en={`"it" takes ${Math.round(sure * 100)}% of its mix from "${name}". In this reading the cat stopped.`} ja={`「それ」は、${Math.round(sure * 100)}%を「${name}」から受け取っています。この読み方では、止まったのは猫です。`} />
         ) : top === 2 ? (

@@ -32,7 +32,7 @@ export default function AttentionLesson() {
               <Term id="rnn">RNN</Term>
               なら、どんな長さの文章も読めますが、読んだ内容をすべて1つのベクトルに押し込まなければなりません。2014年に、Dzmitry
               Bahdanau、Kyunghyun Cho、Yoshua
-              Bengioは、これが翻訳の質を、とくに長い文で下げていることに気づきました。そこで、モデルが元の文のすべての単語を見直し、いまどれが大切かを1歩ごとに決められるようにしました。これが
+              Bengioは、これが翻訳の質を、とくに長い文で下げていることに気づきました。そこで、モデルが元の文のすべての単語を見直し、いまどれが大切かを1ステップごとに決められるようにしました。これが
               <Term id="attention">アテンション</Term>
               の考え方です。
             </>
@@ -98,7 +98,7 @@ export default function AttentionLesson() {
               この3つのベクトルは、どこから来るのでしょうか？モデルは、それぞれのトークンのベクトルに、役割ごとに1つずつ、学習した3つの
               <Term id="matrix">行列</Term>
               を掛けます。クエリ、キー、バリューのすべてが同じ文章から来るとき、これを
-              <Term id="selfAttention">自己アテンション</Term>
+              <Term id="selfAttention">セルフアテンション</Term>
               と呼びます。すべてのトークンのクエリを1つの行列に並べ、キーとバリューも同じように並べると、計算全体を1行で書けます。
             </>
           }
@@ -200,13 +200,13 @@ export default function AttentionLesson() {
       </Stage>
 
       <h2>
-        <T en="Many heads, two texts, and the bill" ja="たくさんのヘッド、2つの文章、そして費用" />
+        <T en="Many heads, two texts, and the cost" ja="たくさんのヘッド、2つの文章、そして費用" />
       </h2>
       <p>
         <T
           en={
             <>
-              One head can look for one kind of thing. So models run several in parallel, glue their outputs together, and mix
+              One head can look for one kind of thing. So models run several in parallel, join their outputs into one vector, and mix
               them with one more matrix. This is multi-head attention. The first Transformer used 8 heads of size 64, which
               together cost about as much as one head of size 512. Queries can also come from one text and keys and values from
               another. That is <Term id="crossAttention">cross-attention</Term>, which a translator uses to look at the
@@ -225,8 +225,8 @@ export default function AttentionLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en="Every token looks at every other, so n tokens need n × n weights in each head of each layer. A text of 1,000 tokens needs a million, and one of 100,000 tokens needs 10 billion. The work grows with the square of the length. Much of the research on long texts tries to lower this bill, and you will meet it again in the phases on inference and infrastructure."
-            ja="すべてのトークンがすべてのトークンを見るので、トークンがn個あれば、層ごと、ヘッドごとにn × n個の重みが必要です。1,000トークンの文章なら100万個、10万トークンなら100億個になります。計算量は、長さの2乗に比例して増えます。長い文章を扱う研究の多くは、この費用を下げるためのものです。推論とインフラのフェーズで、もう一度出てきます。"
+            en="Every token looks at every other, so n tokens need n × n weights in each head of each layer. A text of 1,000 tokens needs a million, and one of 100,000 tokens needs 10 billion. The work grows with the square of the length. Much of the research on long texts tries to lower this cost. You will meet it again in the phases on inference and infrastructure."
+            ja="すべてのトークンがすべてのトークンを見るので、トークンがn個あれば、層ごと、ヘッドごとにn × n個の重みが必要です。1,000トークンの文章なら100万個、10万トークンなら100億個になります。計算量は、長さの2乗に比例して増えます。長い文章を扱う研究の多くは、この費用を下げるためのものです。この問題は、推論とインフラのフェーズでもう一度取り上げます。"
           />
         </p>
       </Callout>

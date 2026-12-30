@@ -75,7 +75,7 @@ export default function NlpBasicsLesson() {
               A model needs numbers, so what is the simplest way to turn a text into numbers? Count its words. A{" "}
               <Term id="bagOfWords">bag of words</Term> lists how often each word appears, and each count is one{" "}
               <Term id="feature">feature</Term>. This is enough for a decent spam filter, because words like "winner" and
-              "free" give a message away. But everything that lived in the order of the words is gone.
+              "free" give a message away. But all the information in the order of the words is lost.
             </>
           }
           ja={
@@ -137,7 +137,7 @@ export default function NlpBasicsLesson() {
           en={
             <>
               So even a huge corpus shows a model only a few examples of most words. A model that treats every word as a
-              separate item has almost nothing to learn from for the rare ones. The next two pages attack this problem.
+              separate item has almost nothing to learn from for the rare ones. The next two pages work on this problem.
               First you cut rare words into common pieces, and then you let similar words share what they learn.
             </>
           }
@@ -166,7 +166,7 @@ export default function NlpBasicsLesson() {
           }
           ja={
             <>
-              初期のシステムは、人が手で書いた規則で動いていました。1954年には、6つの文法規則だけを使って、コンピュータが60以上のロシア語の文を英語に翻訳しました。しかし、どの規則にも例外があり、すべてを書き切ることはできません。そこで1990年ごろ、IBMの研究者たちは、コンピュータに数えさせることにしました。この翻訳モデルは、2つの言語で書かれた文章の組から学習します。さらに2003年には、Yoshua
+              初期のシステムは、人が手で書いた規則で動いていました。1954年には、6つの文法規則だけを使って、コンピュータが60以上のロシア語の文を英語に翻訳しました。しかし、どの規則にも例外があり、すべてを書き切ることはできません。そこで1990年ごろ、IBMの研究者たちは、コンピュータに数えさせることにしました。このとき作られた翻訳モデルは、2つの言語で書かれた文章の組から学習します。さらに2003年には、Yoshua
               Bengioらが、次の単語を予測する
               <Term id="neuralNetwork">ニューラルネットワーク</Term>
               を学習させました。そして2016年には、Google翻訳も、数える方法からニューラルネットワークへの切り替えを始めました。

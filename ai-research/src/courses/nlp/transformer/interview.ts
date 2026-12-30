@@ -12,7 +12,7 @@ export const interview: Interview = [
       ja: "ブロックは、n個のトークンのそれぞれについて大きさdのベクトルを受け取り、同じn × dの形で返します。まずアテンションがトークンの間で情報を混ぜ、次にMLPがトークンごとに計算し、どちらも結果を入力に足します。",
     },
     answer: {
-      en: "In detail, with h heads. Normalize the input, multiply by three matrices to get queries, keys, and values, each n × d, and cut them into h slices of size d/h. Each head makes an n × n table of weights and mixes its values. Glue the slices back to n × d, multiply by the output matrix, and add the result to the input.\n\nThen normalize again, widen to n × 4d, apply the activation, shrink to n × d, and add. Since the shape never changes, you can stack as many blocks as you like. Mention the causal mask and dropout if the question is about training a decoder.",
+      en: "In detail, with h heads. Normalize the input, multiply by three matrices to get queries, keys, and values, each n × d, and cut them into h slices of size d/h. Each head makes an n × n table of weights and mixes its values. Join the slices back into n × d, multiply by the output matrix, and add the result to the input.\n\nThen normalize again, widen to n × 4d, apply the activation, shrink to n × d, and add. Since the shape never changes, you can stack as many blocks as you like. Mention the causal mask and dropout if the question is about training a decoder.",
       ja: "ヘッドがh個あるとして、詳しく説明します。まず入力を正規化し、3つの行列を掛けて、クエリ、キー、バリューを作ります。どれもn × dの形で、これを大きさd/hのh個に切り分けます。それぞれのヘッドは、n × nの重みの表を作り、バリューを混ぜます。結果をつなげてn × dに戻し、出力の行列を掛けて、入力に足します。\n\n次に、もう一度正規化し、n × 4dに広げて活性化関数に通し、n × dに戻して足します。形が変わらないので、ブロックはいくつでも積み重ねられます。デコーダの学習について聞かれているなら、因果マスクとドロップアウトにも触れましょう。",
     },
   },
@@ -27,8 +27,8 @@ export const interview: Interview = [
       ja: "1ブロックあたり約12d²個なので、12 × 32 × 4,096²で約64億個、トークンの表が2つで2.6億個です。合わせて約67億個で、1個2バイトなら約13.4 GBになります。",
     },
     answer: {
-      en: "These are the sizes of the smallest LLaMA from 2023, and its paper says 6.7B. The estimate works even though LLaMA's MLP is different. It has three matrices instead of two, each narrower, chosen so that the total stays close to 8d².\n\nGood follow-ups to prepare: training needs far more memory than the weights, because Adam keeps two extra numbers for each parameter and backpropagation keeps activations. Serving needs a cache of keys and values. And with 4-bit weights the same model fits in about 3.4 GB.",
-      ja: "これは、2023年に発表された、いちばん小さいLLaMAの大きさです。論文にも6.7Bと書かれています。LLaMAのMLPは形が違いますが、この見積もりで合います。行列が2つではなく3つあり、その分だけ幅を狭くして、合計が8d²に近くなるようにしているからです。\n\n続けて聞かれそうなことも準備しておきましょう。学習では、重みよりはるかに多くのメモリが必要です。Adamがパラメータごとに2つの数を余分に持ち、誤差逆伝播のために途中の値も残すからです。推論では、キーとバリューのキャッシュが必要です。また、重みを4ビットにすれば、同じモデルが約3.4 GBに収まります。",
+      en: "These are the sizes of the smallest LLaMA from 2023, and its paper says 6.7B. The estimate works even though LLaMA's MLP is different. It has three matrices instead of two, each narrower, chosen so that the total stays close to 8d².\n\nPrepare for these follow-ups. Training needs far more memory than the weights, because Adam keeps two extra numbers for each parameter and backpropagation keeps activations. Serving needs a cache of keys and values. And with 4-bit weights the same model fits in about 3.4 GB.",
+      ja: "これは、2023年に発表された、いちばん小さいLLaMAの大きさです。論文にも6.7Bと書かれています。LLaMAのMLPは形が違いますが、この見積もりで合います。行列が2つではなく3つあり、その分だけ幅を狭くして、合計が8d²に近くなるようにしているからです。\n\n続けて聞かれそうなことも準備しておきましょう。学習では、重みよりはるかに多くのメモリが必要です。Adamがパラメータごとに2つの数を余分に保持し、誤差逆伝播のために途中の値も保持するからです。推論では、キーとバリューのキャッシュが必要です。また、重みを4ビットにすれば、同じモデルが約3.4 GBに収まります。",
     },
   },
   {
@@ -39,7 +39,7 @@ export const interview: Interview = [
     },
     short: {
       en: "Because pre-norm leaves the residual path free of any operation, so gradients reach every block at a healthy size from the first step. Post-norm needs a careful warm-up and becomes hard to train when it is deep.",
-      ja: "Pre-Normでは残差の通り道に何の計算もはさまらず、最初の1歩から、どのブロックにもほどよい大きさの勾配が届くからです。一方、Post-Normは学習率を慎重に上げる必要があり、深くなると学習が難しくなるためです。",
+      ja: "Pre-Normでは残差の通り道に何の計算もはさまらず、最初のステップから、どのブロックにもほどよい大きさの勾配が届くからです。一方、Post-Normでは学習率を慎重に上げる必要があり、層が深くなると学習が難しくなります。",
     },
     answer: {
       en: "In post-norm every addition is followed by a normalization, so a signal through 48 blocks is rescaled 96 times. Xiong and others showed in 2020 that the gradients near the output are then large at the start of training, which is why the original recipe raises the learning rate slowly.\n\nPre-norm is not free of problems. The residual stream grows with depth, because nothing on the path shrinks it, so models add one more norm before the unembedding. Some newer models put extra norms after each part, or normalize queries and keys, to keep very large runs stable. So treat this as a trade-off, not as settled.",

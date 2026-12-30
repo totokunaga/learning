@@ -54,7 +54,7 @@ export default function LanguageModelsLesson() {
             <>
               1つずつの予測だけでは、小さな仕事に思えるかもしれません。しかし、
               <Term id="chainRuleOfProbability">確率の連鎖律</Term>
-              のおかげで、これだけで文章全体を扱えます。文全体の確率は、1歩ごとの確率の積になるからです。つまり、どの1歩もうまく予測できるモデルは、どのような文がありそうかも知っていることになります。
+              のおかげで、これだけで文章全体を扱えます。文全体の確率は、各ステップの確率の積になるからです。そのため、どのステップもうまく予測できるモデルは、どのような文がありそうかも知っていることになります。
             </>
           }
         />
@@ -154,7 +154,7 @@ export default function LanguageModelsLesson() {
         title={{ en: "Test it on new pages", ja: "新しいページで試す" }}
         hint={{
           en: "The model has read 85% of the text and is tested on the rest. Start without smoothing and find the zeros. Then switch smoothing on and try every n. Which n is best on new pages, and is it the same one that is best on the pages it has read?",
-          ja: "モデルは文章の85%を読み、残りの部分で試されます。まず平滑化なしで、確率が0の単語を探しましょう。次に、平滑化を使って、すべてのnを試します。新しいページにいちばん強いのは、どのnでしょうか？読んだページにいちばん強いnと、同じでしょうか？",
+          ja: "モデルは文章の85%を読み、残りの部分で試されます。まず平滑化なしで、確率が0の単語を探しましょう。次に、平滑化を使って、すべてのnを試します。新しいページでいちばん成績がよいのは、どのnでしょうか？それは、読んだページでいちばん成績がよいnと同じでしょうか？",
         }}
       >
         <NewPages />
@@ -197,7 +197,7 @@ export default function LanguageModelsLesson() {
         <T
           en={
             <>
-              The network below has this shape and trains in your browser in about a tenth of a second, on 180 made-up sentences about
+              The network below has this shape. It trains in your browser in about a tenth of a second, on 180 made-up sentences about
               who sees what where. It can read only a fixed number of words before the gap. That number is its{" "}
               <Term id="contextWindow">context window</Term>.
             </>
@@ -215,7 +215,7 @@ export default function LanguageModelsLesson() {
         title={{ en: "Build a sentence, one word at a time", ja: "文を1語ずつ作る" }}
         hint={{
           en: "The training sentences never put a man in the kitchen. Finish this one with the network, then with the counts. Which one gets stuck? Then make the window smaller until the kitchen falls out of it. What happens to the thing the man sees?",
-          ja: "学習用の文には、男の人が台所にいる文は1つもありません。この文の続きを、まずニューラルネットワークで、次に回数の表で作ってみましょう。行きづまるのは、どちらでしょうか？次に、台所が外に出るまで、ウィンドウを小さくします。男の人が見る物は、どう変わるでしょうか？",
+          ja: "学習用の文には、男の人が台所にいる文は1つもありません。この文の続きを、まずニューラルネットワークで、次に回数の表で作ってみましょう。行きづまるのは、どちらでしょうか？次に、台所がウィンドウから外れるまで、ウィンドウを小さくします。男の人が見る物は、どう変わるでしょうか？",
         }}
       >
         <SentenceBuilder />
@@ -228,7 +228,7 @@ export default function LanguageModelsLesson() {
                 A <Term id="llm">large language model</Term> does this same job. It reads tokens, gives each possible next token
                 a logit, and turns the logits into probabilities. What changed is the network in the middle, its size, and the
                 window. GPT-3, from 2020, has 175 billion weights and reads 2,048 tokens at once. By 2024, several models could
-                read more than 100,000. The next two pages open that network.
+                read more than 100,000. The next two pages look inside that network.
               </>
             }
             ja={

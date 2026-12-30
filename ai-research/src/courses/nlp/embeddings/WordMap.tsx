@@ -143,7 +143,7 @@ export function WordMap() {
         {player.i === 0 ? (
           <T en="Every word starts at a random place near the middle. Nothing here means anything yet." ja="どの単語も、最初は中心近くのランダムな場所にあります。まだ何の意味もありません。" />
         ) : !last ? (
-          <T en="Each training step pulls a word toward the words around it in a sentence, and pushes it away from a few random words." ja="学習の1歩ごとに、単語は文の中で周りにある単語に引き寄せられ、ランダムに選んだいくつかの単語からは離されます。" />
+          <T en="Each training step pulls a word toward the words around it in a sentence, and pushes it away from a few random words." ja="学習の1ステップごとに、単語は文の中で周りにある単語に引き寄せられ、ランダムに選んだいくつかの単語からは離されます。" />
         ) : life === "mixed" && focus === NEW_WORD[lang] ? (
           kindOf(best.word) === "food" ? (
             <T

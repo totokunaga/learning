@@ -13,7 +13,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Spam filtering and sorting news by topic work well with counts. Such a model trains in seconds, and you can read its weights to see which words mattered.\n\nIt also makes a good baseline. If a large neural network barely beats it, then the task may be easy, or the test set may be flawed. Counting pairs or triples brings back some of the order, but the number of possible groups explodes, and most of them never appear in the training data.",
-      ja: "迷惑メールの判定や、ニュースをテーマ別に分ける課題では、数えるだけでもよい結果が出ます。学習は数秒で終わり、重みを見れば、どの単語が効いたかもわかります。\n\nまた、比較の基準としても役に立ちます。大きなニューラルネットワークがこれとほとんど変わらない成績なら、課題がやさしすぎるか、テストデータに問題があるのかもしれません。2語や3語の組を数えれば語順は少し戻りますが、ありうる組の数が爆発的に増え、そのほとんどは学習データに一度も出てきません。",
+      ja: "迷惑メールの判定や、ニュースをテーマ別に分ける課題では、数えるだけでもよい結果が出ます。学習は数秒で終わり、重みを見れば、どの単語が効いたかもわかります。\n\nまた、比較の基準（ベースライン）としても役に立ちます。大きなニューラルネットワークがこれとほとんど変わらない成績なら、課題がやさしすぎるか、テストデータに問題があるのかもしれません。2語や3語の組を数えれば語順は少し戻りますが、ありうる組の数が爆発的に増え、そのほとんどは学習データに一度も出てきません。",
     },
   },
   {
@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "Change \"big\" to \"small\", and \"it\" becomes the suitcase, although the grammar is the same. Pairs like this are called Winograd schemas. In 2012 Hector Levesque proposed them as a test of machine intelligence.\n\nThe knowledge comes from training on a lot of text. The connection is what attention provides, because each token can look directly at any earlier one. When you evaluate a model on such pairs, check that it did not simply memorize famous examples like this one.",
-      ja: "「大きすぎる」を「小さすぎる」に変えると、文法は同じなのに、「それ」はスーツケースを指すようになります。このような文の組はWinograd schemaと呼ばれ、2012年にHector Levesqueが、機械の知能を測るテストとして提案しました。\n\n知識のほうは、大量の文章での学習から得られます。一方、離れた単語を結びつけるのはアテンションの役割で、各トークンは前にあるどのトークンでも直接見ることができます。なお、このような文で評価するときは、有名な例をモデルが丸暗記していないかも確かめる必要があります。",
+      ja: "「大きすぎる」を「小さすぎる」に変えると、文法は同じなのに、「それ」はスーツケースを指すようになります。このような文の組はWinograd schemaと呼ばれ、2012年にHector Levesqueが、機械の知能を測るテストとして提案しました。\n\n知識のほうは、大量の文章での学習から得られます。一方、離れた単語を結びつけるのはアテンションの役割で、各トークンは前にあるどのトークンでも直接見られます。なお、このような文で評価するときは、有名な例をモデルが丸暗記していないかも確かめる必要があります。",
     },
   },
 ];

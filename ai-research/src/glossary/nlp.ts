@@ -93,7 +93,7 @@ export const terms = {
   },
   negativeSampling: {
     home: "nlp/embeddings",
-    term: { en: "negative sampling", ja: "負例サンプリング" },
+    term: { en: "negative sampling", ja: "ネガティブサンプリング" },
     def: { en: "Training on a few random wrong pairs next to each true pair, instead of scoring the whole vocabulary.", ja: "語彙全体を計算する代わりに、正しい組1つにつき、ランダムに作った間違いの組をいくつか使って学習する方法です。" },
   },
   wordAnalogy: {
@@ -129,7 +129,7 @@ export const terms = {
   chainRuleOfProbability: {
     home: "nlp/language-models",
     term: { en: "chain rule of probability", ja: "確率の連鎖律" },
-    def: { en: "The probability that several things all happen is the product of the probability of each one, given the ones before it.", ja: "いくつかのことがすべて起こる確率は、それぞれが、前のことが起きたときに起こる確率の積になる、という法則です。" },
+    def: { en: "The probability that several things all happen is the product of the probability of each one, given the ones before it.", ja: "いくつかのことがすべて起こる確率は、「それより前のことが起きたときに、それが起こる確率」をすべて掛けたものになる、という法則です。" },
   },
   nGram: {
     home: "nlp/language-models",
@@ -183,7 +183,7 @@ export const terms = {
   },
   selfAttention: {
     home: "nlp/attention",
-    term: { en: "self-attention", ja: "自己アテンション" },
+    term: { en: "self-attention", ja: "セルフアテンション" },
     def: { en: "Attention where the tokens of one text look at each other.", ja: "1つの文章の中で、トークンどうしが互いを見るアテンションです。" },
   },
   crossAttention: {
@@ -219,7 +219,7 @@ export const terms = {
   unembedding: {
     home: "nlp/transformer",
     term: { en: "unembedding", ja: "逆埋め込み" },
-    def: { en: "The last step of a language model. It turns the final vector of a token into one logit per word of the vocabulary.", ja: "言語モデルの最後の計算です。トークンの最後のベクトルから、語彙の1つずつにロジットをつけます。" },
+    def: { en: "The last step of a language model. It turns the final vector of a token into one logit per word of the vocabulary.", ja: "言語モデルの最後の計算です。トークンの最終的なベクトルから、語彙の単語1つずつにロジットをつけます。" },
   },
   preNorm: {
     home: "nlp/transformer",
@@ -289,7 +289,7 @@ export const terms = {
   expertCollapse: {
     home: "nlp/moe",
     term: { en: "expert collapse", ja: "エキスパートの崩壊" },
-    def: { en: "When a few experts get almost all tokens and the others learn next to nothing.", ja: "少数のエキスパートにほとんどのトークンが集まり、残りが学習できなくなることです。" },
+    def: { en: "When a few experts get almost all tokens and the others learn next to nothing.", ja: "少数のエキスパートにほとんどのトークンが集まり、残りのエキスパートがほとんど学習できなくなることです。" },
   },
   loadBalancing: {
     home: "nlp/moe",
