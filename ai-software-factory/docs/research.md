@@ -2,7 +2,7 @@
 
 Every number, date and quotation in the lessons comes from this file. Read December 30, 2026. Quote only text in quotation marks here. If a lesson needs a fact that is not here, find a primary source and report it, or leave the fact out.
 
-"Read" says how the source was checked: **direct** means the paper's own text, **summary** means a tool summarized the page and its quotations were not compared with the page character by character.
+"Read" says how the source was checked: **direct** means the paper's own text, **summary** means a tool summarized the page, and then a script found the main quotations and figures in the raw page text. The Wikipedia, Piekarczyk, Claude Code docs, and "Effective harnesses" entries, and the StrongDM principles page, did not go through that script.
 
 ## Where the term comes from
 
