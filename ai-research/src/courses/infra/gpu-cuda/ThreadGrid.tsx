@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { clamp } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
 import { Canvas, Choice, Readout, Slider, Stats, toneAt, toneColor } from "../../../components/viz";
-import { DEMO_WARP, launch, owner, type Slot } from "./grid";
+import { DEMO_WARP, idleInWarp, launch, owner, type Slot } from "./grid";
 
 type Size = "4" | "8" | "16";
 const SIZES: Readonly<Record<Size, Bi>> = { "4": { en: "4", ja: "4" }, "8": { en: "8", ja: "8" }, "16": { en: "16", ja: "16" } };
@@ -60,6 +60,8 @@ export function ThreadGrid() {
   const run = launch(n, perBlock);
   const [pick, setPick] = useState({ block: 1, thread: 5 });
   const at = run.slots.find((s) => s.block === pick.block && s.thread === pick.thread) ?? run.slots.find((s) => s.index === Math.min(13, n - 1))!;
+  const idle = idleInWarp(at, n, perBlock);
+  const warpEnd = Math.min(perBlock, (at.warp + 1) * DEMO_WARP) - 1;
   const choose = (s: Slot) => setPick({ block: s.block, thread: s.thread });
   const key = (s: Slot) => (e: KeyboardEvent) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), choose(s));
   const threadSize = (w: number) => (w < 480 ? 16 : 24);
@@ -159,10 +161,15 @@ export function ThreadGrid() {
         ]}
       />
       <Readout>
-        {at.active ? (
+        {at.active && idle ? (
           <T
-            en={`Element ${at.index} belongs to thread ${at.thread} of block ${at.block}: ${at.block} × ${perBlock} + ${at.thread} = ${at.index}. That thread sits in warp ${at.warp} of its block, with threads ${at.warp * DEMO_WARP} to ${Math.min(perBlock, (at.warp + 1) * DEMO_WARP) - 1}, and all of them run each instruction together.`}
-            ja={`要素${at.index}を計算するのは、ブロック${at.block}のスレッド${at.thread}です。${at.block} × ${perBlock} + ${at.thread} = ${at.index} となるからです。このスレッドはブロックの中のワープ${at.warp}に属していて、このワープに入るスレッド${at.warp * DEMO_WARP}〜${Math.min(perBlock, (at.warp + 1) * DEMO_WARP) - 1}は、どの命令も一緒に実行します。`}
+            en={`Element ${at.index} belongs to thread ${at.thread} of block ${at.block}: ${at.block} × ${perBlock} + ${at.thread} = ${at.index}. That thread sits in warp ${at.warp} of its block, with threads ${at.warp * DEMO_WARP} to ${warpEnd}. ${idle[0] === idle[1] ? `Thread ${idle[0]} fails the check i < n, so it waits` : `Threads ${idle[0]} to ${idle[1]} fail the check i < n, so they wait`} while the rest of the warp adds.`}
+            ja={`要素${at.index}を計算するのは、ブロック${at.block}のスレッド${at.thread}です。${at.block} × ${perBlock} + ${at.thread} = ${at.index} となるからです。このスレッドはブロックの中のワープ${at.warp}に属していて、このワープにはスレッド${at.warp * DEMO_WARP}〜${warpEnd}が入っています。そのうちスレッド${idle[0] === idle[1] ? idle[0] : `${idle[0]}〜${idle[1]}`}は i < n が成り立たないので、ワープのほかのスレッドが足し算をする間、待っています。`}
+          />
+        ) : at.active ? (
+          <T
+            en={`Element ${at.index} belongs to thread ${at.thread} of block ${at.block}: ${at.block} × ${perBlock} + ${at.thread} = ${at.index}. That thread sits in warp ${at.warp} of its block, with threads ${at.warp * DEMO_WARP} to ${warpEnd}, and all of them run each instruction together.`}
+            ja={`要素${at.index}を計算するのは、ブロック${at.block}のスレッド${at.thread}です。${at.block} × ${perBlock} + ${at.thread} = ${at.index} となるからです。このスレッドはブロックの中のワープ${at.warp}に属していて、このワープに入るスレッド${at.warp * DEMO_WARP}〜${warpEnd}は、どの命令も一緒に実行します。`}
           />
         ) : (
           <T

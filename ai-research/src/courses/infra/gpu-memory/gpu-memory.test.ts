@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { schedule, summarize } from "./checkpoint";
-import { MODELS, largestBatch, layerActivations, perParam, total, usage, type Model, type Setup } from "./memory";
+import { MODELS, largest, largestBatch, layerActivations, perParam, total, usage, type Model, type Setup } from "./memory";
 
 const GB = 1e9;
 const setup = (s: Partial<Setup> = {}): Setup => ({ precision: "mixed", optimizer: "adam", batch: 1, seq: 2048, keepScores: true, ...s });
@@ -20,6 +20,16 @@ describe("bytes per parameter", () => {
     expect(u.weights).toBeCloseTo(3 * GB);
     expect(total(u)).toBeCloseTo(24 * GB);
     expect(total(usage({ ...gpt2, params: 7.5e9 }, setup({ batch: 0 })))).toBeCloseTo(120 * GB);
+  });
+});
+
+describe("the largest part", () => {
+  it("names every part that ties for the most bytes", () => {
+    const small = MODELS["gpt2-small"];
+    const short = { batch: 1, seq: 256 };
+    expect(largest(usage(small, setup({ precision: "fp32", optimizer: "sgd", ...short }))).parts).toEqual(["weights", "grads"]);
+    expect(largest(usage(small, setup({ precision: "fp32", optimizer: "momentum", ...short }))).parts).toEqual(["weights", "grads", "optimizer"]);
+    expect(largest(usage(small, setup({ precision: "fp32", optimizer: "adam", ...short }))).parts).toEqual(["optimizer"]);
   });
 });
 

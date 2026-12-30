@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
 import { Bars, Choice, Readout, Slider, Stats, percent } from "../../../components/viz";
 import { hedgedPercent } from "../shared/percent";
-import { NEW_SENTENCE, TEXT, guess, hideable, visible, vocabulary, type Mode } from "./hide";
+import { NEW_SENTENCE, TEXT, guess, hideable, leaders, visible, vocabulary, type Mode } from "./hide";
 
 const MODES: Readonly<Record<Mode, Bi>> = {
   next: { en: "Predict the next word", ja: "次の単語を予測する" },
@@ -10,6 +10,11 @@ const MODES: Readonly<Record<Mode, Bi>> = {
 };
 /** The word that is hidden at first: "drinks", and 牛乳. */
 const FIRST: Bi<number> = { en: 2, ja: 5 };
+/** Words in quotes as one list: "a" and "b", or 「a」と「b」. */
+const list = (words: readonly string[]): Bi => ({
+  en: words.length === 2 ? `"${words[0]}" and "${words[1]}"` : `${words.slice(0, -1).map((w) => `"${w}"`).join(", ")}, and "${words.at(-1)}"`,
+  ja: words.length === 2 ? `「${words[0]}」と「${words[1]}」` : words.map((w) => `「${w}」`).join("、"),
+});
 
 export function HideWords() {
   const t = useT();
@@ -27,6 +32,7 @@ export function HideWords() {
   const answer = sentence[at]!;
   const right = guesses.find((g) => g.word === answer)!.p;
   const best = guesses[0]!;
+  const top = leaders(guesses);
   const made = text.slice(0, read).reduce((n, s) => n + hideable(s, mode).length, 0);
 
   return (
@@ -87,6 +93,11 @@ export function HideWords() {
       <Readout>
         {read === 0 ? (
           <T en="The model has read nothing, so every word looks equally likely." ja="モデルはまだ何も読んでいないので、どの単語も同じくらいありそうに見えています。" />
+        ) : top.length > 1 && top.some((g) => g.word === answer) ? (
+          <T
+            en={`The best guess is a tie at ${hedgedPercent(best.p).en} each, between ${list(top.map((g) => g.word)).en}. The hidden word "${answer}" is one of them, but the sentences read so far give the model no reason to pick it over the others.`}
+            ja={`いちばんの予測は、確率${hedgedPercent(best.p).ja}ずつで並んだ${list(top.map((g) => g.word)).ja}です。隠した単語「${answer}」もその中にありますが、これまでに読んだ文には、ほかの単語よりそれを選ぶ理由がありません。`}
+          />
         ) : best.word === answer ? (
           <T
             en={`The best guess is "${best.word}", with a probability of ${hedgedPercent(best.p).en}, and it is right. The sentence itself held the answer.`}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { linspace, mean, rng } from "../../../lib/math";
-import { WAITS, density, draw, peaks } from "./density";
+import { WAITS, density, dip, draw, peaks, shape } from "./density";
 import { BAD_START, DATASETS, advance, begin, bestCost, cost, finish, glideToEnd, randomStart, territory } from "./kmeans";
 import { CENTERED, kept, principalAngle } from "./pca";
 
@@ -63,6 +63,13 @@ describe("density", () => {
     expect(peaks(1)).toBeGreaterThan(2);
     expect(peaks(5)).toBe(2);
     expect(peaks(12)).toBe(1);
+  });
+  it("starts to fill the gap near 65 minutes while it still shows two peaks", () => {
+    expect(dip(4)).toBeLessThan(0.4);
+    expect(peaks(8)).toBe(2);
+    expect(dip(8)).toBeGreaterThan(0.4);
+    expect(density(65, 8)).toBeGreaterThan(density(50, 8));
+    expect([1, 4, 8, 12].map(shape)).toEqual(["spiky", "two", "filling", "one"]);
   });
   it("draws new waits that average out like the observed ones", () => {
     expect(mean(draw(4000, 4, rng(2)))).toBeCloseTo(mean(WAITS), -0.5);

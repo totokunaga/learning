@@ -3,7 +3,7 @@ import { T, type Bi } from "../../../i18n";
 import { Choice, Readout, Slider } from "../../../components/viz";
 import { CARDS, bytes, type CardId } from "../shared/gpus";
 import { MemoryBar, type Segment } from "../shared/MemoryBar";
-import { MODELS, largestBatch, total, usage, type ModelId, type Optimizer, type Precision } from "./memory";
+import { MODELS, largest, largestBatch, total, usage, type ModelId, type Optimizer, type Precision } from "./memory";
 
 const MODEL_NAMES = Object.fromEntries(Object.entries(MODELS).map(([id, m]) => [id, { en: m.name, ja: m.name }])) as Record<ModelId, Bi>;
 const PRECISIONS: Readonly<Record<Precision, Bi>> = {
@@ -53,7 +53,13 @@ export function MemoryCalc() {
     { id: "optimizer", name: NAMES.optimizer, bytes: u.optimizer, tone: 3 },
     { id: "activations", name: NAMES.activations, bytes: u.activations, tone: 4 },
   ];
-  const biggest = segments.reduce((a, b) => (b.bytes > a.bytes ? b : a));
+  const biggest = largest(u);
+  const names = biggest.parts.map((id) => NAMES[id]);
+  /** "weights", "weights and gradients", or "weights, gradients, and optimizer state". */
+  const joined: Bi = {
+    en: names.length < 3 ? names.map((x) => x.en.toLowerCase()).join(" and ") : `${names.slice(0, -1).map((x) => x.en.toLowerCase()).join(", ")}, and ${names.at(-1)!.en.toLowerCase()}`,
+    ja: names.map((x) => x.ja).join(names.length < 3 ? "と" : "、"),
+  };
   const perParam = (need - u.activations) / m.params;
 
   return (
@@ -93,8 +99,8 @@ export function MemoryCalc() {
       <Readout>
         {need <= capacity ? (
           <T
-            en={`It fits: ${bytes(need)} of ${bytes(capacity)}. The biggest part is ${NAMES[biggest.id as keyof typeof NAMES].en.toLowerCase()}, ${bytes(biggest.bytes)}. With these settings, up to ${most} sequences per step would fit.`}
-            ja={`収まります。${bytes(capacity)}のうち${bytes(need)}を使います。いちばん大きいのは${NAMES[biggest.id as keyof typeof NAMES].ja}で、${bytes(biggest.bytes)}です。この設定なら、1ステップに${most}系列まで収まります。`}
+            en={`It fits: ${bytes(need)} of ${bytes(capacity)}. ${names.length > 1 ? `The biggest parts are ${joined.en}, ${bytes(biggest.bytes)} each.` : `The biggest part is ${joined.en}, ${bytes(biggest.bytes)}.`} With these settings, up to ${most} sequences per step would fit.`}
+            ja={`収まります。${bytes(capacity)}のうち${bytes(need)}を使います。いちばん大きいのは${joined.ja}で、${names.length > 1 ? "それぞれ" : ""}${bytes(biggest.bytes)}です。この設定なら、1ステップに${most}系列まで収まります。`}
           />
         ) : fixed > capacity ? (
           <T

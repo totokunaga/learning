@@ -99,6 +99,11 @@ export function Machines() {
         {run.running && g.last ? (
           g.last.why === "explore" ? (
             <T en={`Exploring: the agent tries machine ${NAMES[g.last.machine]} at random.`} ja={`探索：エージェントは、ランダムに選んだ${NAMES[g.last.machine]}を試しています。`} />
+          ) : g.last.tied && g.last.tied > 1 ? (
+            <T
+              en={`Exploiting: ${g.last.tied} machines share the best average so far, so the agent picks machine ${NAMES[g.last.machine]} at random from them.`}
+              ja={`活用：これまでの平均がいちばんよい台が${g.last.tied}台並んでいるので、エージェントはその中からランダムに${NAMES[g.last.machine]}を選んで引いています。`}
+            />
           ) : (
             <T en={`Exploiting: machine ${NAMES[g.last.machine]} has the best average so far.`} ja={`活用：これまでの平均がいちばんよい${NAMES[g.last.machine]}を引いています。`} />
           )

@@ -102,3 +102,6 @@ export function guess(vocabulary: readonly string[], read: readonly (readonly st
 }
 
 export const vocabulary = (text: readonly (readonly string[])[]) => [...new Set(text.flat())].sort();
+
+/** The words that share the highest probability. More than one means the counts give no reason to prefer any of them. */
+export const leaders = (guesses: readonly Guess[]) => guesses.filter((g) => g.p > guesses[0]!.p - 1e-12);

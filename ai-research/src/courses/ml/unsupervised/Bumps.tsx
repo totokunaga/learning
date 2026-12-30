@@ -3,13 +3,14 @@ import { linspace, rng } from "../../../lib/math";
 import { T } from "../../../i18n";
 import { Plot, Readout, Slider, toneColor } from "../../../components/viz";
 import { MarkLegend, Mark } from "../shared/marks";
-import { DOMAIN, WAITS, bump, density, draw, peaks } from "./density";
+import { DOMAIN, WAITS, bump, density, draw, peaks, shape } from "./density";
 
 export function Bumps() {
   const [width, setWidth] = useState(1);
   const [drawn, setDrawn] = useState<readonly number[]>([]);
   const rand = useRef(rng(8));
   const n = peaks(width);
+  const look = shape(width);
   const top = 1.15 * Math.max(...linspace(DOMAIN[0], DOMAIN[1], 351).map((x) => density(x, width)));
 
   return (
@@ -60,12 +61,17 @@ export function Bumps() {
         </button>
       </div>
       <Readout>
-        {n > 2 ? (
+        {look === "spiky" ? (
           <T
             en={`The curve has ${n} peaks. It treats small accidents in these 25 numbers as if they were rules of nature.`}
             ja={`曲線の山は${n}個あります。たまたまこの25個に出ただけの細かな偏りを、自然の規則のように扱っています。`}
           />
-        ) : n === 2 ? (
+        ) : look === "filling" ? (
+          <T
+            en="The curve still has 2 peaks, but the dip between them is shallow. The bumps are so wide that they start to fill the gap near 65 minutes, where none of these 25 waits fell."
+            ja="曲線の山はまだ2個ありますが、その間の谷は浅くなっています。山の幅が広いため、25回の待ち時間が1つもない65分前後の谷が、埋まり始めています。"
+          />
+        ) : look === "two" ? (
           <T
             en="The curve has 2 peaks. Waits near 50 minutes and near 80 minutes are common, and waits near 65 are much less common. The full record of 272 eruptions shows the same two peaks."
             ja="曲線の山は2個です。50分前後と80分前後の待ち時間が多く、65分前後はずっと少ないことがわかります。272回すべての記録を見ても、同じ2つの山があります。"

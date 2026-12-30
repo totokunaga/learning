@@ -64,7 +64,11 @@ const sample = (probs: readonly number[], u: number) => {
 };
 
 export type Proposal = { token: number; p: number; q: number; u: number; accepted: boolean };
-export type Step = { proposals: Proposal[]; extra: number; extraFrom: "leftover" | "target"; output: number[] };
+/**
+ * `drafted` holds all k tokens the draft proposed, which the target scores in one pass. `proposals` stops at the first
+ * rejection, because the tokens after it are thrown away unchecked.
+ */
+export type Step = { drafted: number[]; proposals: Proposal[]; extra: number; extraFrom: "leftover" | "target"; output: number[] };
 
 /** One draft-and-check step after token `prev`. `rand` gives numbers in [0, 1). */
 export function step(prev: number, k: number, q: Table, rand: () => number): Step {
@@ -87,14 +91,14 @@ export function step(prev: number, k: number, q: Table, rand: () => number): Ste
     if (!accepted) {
       const extra = sample(leftover(TARGET[at]!, q[at]!), rand());
       output.push(extra);
-      return { proposals, extra, extraFrom: "leftover", output };
+      return { drafted: guesses, proposals, extra, extraFrom: "leftover", output };
     }
     output.push(tok);
     at = tok;
   }
   const extra = sample(TARGET[at]!, rand());
   output.push(extra);
-  return { proposals, extra, extraFrom: "target", output };
+  return { drafted: guesses, proposals, extra, extraFrom: "target", output };
 }
 
 /** The exact expected number of tokens per target pass after `prev`: accepted draft tokens plus the one the target adds. */

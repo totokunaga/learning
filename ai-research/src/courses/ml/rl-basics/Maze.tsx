@@ -178,8 +178,8 @@ export function Maze() {
         ) : (
           <>
             <T
-              en={`Last move: ${WORD[u.action].en}${u.explored ? ", chosen at random" : ""}. Reward ${twoDecimals(u.reward)} plus ${gamma.toFixed(2)} × ${twoDecimals(u.next)}, the best value in the next square, makes ${twoDecimals(u.reward + gamma * u.next)}. So this move's value ${twoDecimals(u.before) === twoDecimals(u.after) ? `stays at ${twoDecimals(u.after)}` : `goes from ${twoDecimals(u.before)} to ${twoDecimals(u.after)}`}. `}
-              ja={`直前の動きは「${WORD[u.action].ja}」${u.explored ? "（ランダムに選択）" : ""}です。報酬${twoDecimals(u.reward)}に、次のマスの最良の価値${twoDecimals(u.next)}の${gamma.toFixed(2)}倍を足すと、${twoDecimals(u.reward + gamma * u.next)}になります。${twoDecimals(u.before) === twoDecimals(u.after) ? `この動きの価値は、${twoDecimals(u.after)}のまま変わりません。` : `そこで、この動きの価値を${twoDecimals(u.before)}から${twoDecimals(u.after)}に変えます。`}`}
+              en={`Last move: ${WORD[u.action].en}${u.explored ? ", chosen at random" : ""}. Reward ${twoDecimals(u.reward)} plus ${u.gamma.toFixed(2)} × ${twoDecimals(u.next)}, the best value in the next square, makes ${twoDecimals(u.reward + u.gamma * u.next)}. So this move's value ${twoDecimals(u.before) === twoDecimals(u.after) ? `stays at ${twoDecimals(u.after)}` : `goes from ${twoDecimals(u.before)} to ${twoDecimals(u.after)}`}. `}
+              ja={`直前の動きは「${WORD[u.action].ja}」${u.explored ? "（ランダムに選択）" : ""}です。報酬${twoDecimals(u.reward)}に、次のマスの最良の価値${twoDecimals(u.next)}の${u.gamma.toFixed(2)}倍を足すと、${twoDecimals(u.reward + u.gamma * u.next)}になります。${twoDecimals(u.before) === twoDecimals(u.after) ? `この動きの価値は、${twoDecimals(u.after)}のまま変わりません。` : `そこで、この動きの価値を${twoDecimals(u.before)}から${twoDecimals(u.after)}に変えます。`}`}
             />
             {path && (
               <T

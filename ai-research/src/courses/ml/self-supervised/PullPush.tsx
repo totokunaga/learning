@@ -112,8 +112,8 @@ export function PullPush() {
             <T en={`Training step ${run.frame!.step}. Pairs move together, and everything else moves apart.`} ja={`学習の${run.frame!.step}ステップ目です。ペアどうしが近づき、それ以外は離れていきます。`} />
           ) : (
             <T
-              en="The weights are random, so shapes and backgrounds both affect the direction, and nothing is sorted. Click a picture to see what will pull and push it."
-              ja="重みがランダムなので、形と背景の両方が向きに影響し、何も整理されていません。画像をクリックすると、何に近づき、何から離れるかが見えます。"
+              en="The weights are random, so shapes and backgrounds both affect the direction, and the pictures are only partly sorted by either. Click a picture to see what will pull and push it."
+              ja="重みがランダムなので、形と背景の両方が向きに影響し、どちらで見ても、画像は一部しかまとまっていません。画像をクリックすると、何に近づき、何から離れるかが見えます。"
             />
           )
         ) : ignore === "light" ? (

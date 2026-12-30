@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { mean, rng } from "../../../lib/math";
-import { BEST, RATES, averageOf, coins, estimate, learningCurve, newGame, pull } from "./bandit";
+import { BEST, RATES, agentMove, averageOf, coins, estimate, learningCurve, newGame, pull } from "./bandit";
 import { ACTIONS, FIRST_WALLS, GOAL, PIT, START, bestAction, episode, episodes, land, newAgent, plan, shortest, step, toggleWall, type Agent } from "./grid";
 
 describe("slot machines", () => {
@@ -11,6 +11,13 @@ describe("slot machines", () => {
     for (let i = 0; i < 4000; i++) g = pull(g, 2, "you", rand);
     expect(estimate(g, 2)).toBeCloseTo(g.rates[2]!, 1);
     expect(coins(g)).toBe(g.wins[2]);
+  });
+  it("says how many machines tied when it exploits", () => {
+    const rand = rng(3);
+    const first = agentMove(newGame(rand), 0, rand);
+    expect(first.last).toMatchObject({ why: "exploit", tied: 4 });
+    const g = { ...newGame(rand), pulls: [1, 1, 0, 0], wins: [1, 0, 0, 0] };
+    expect(agentMove(g, 0, rand).last).toMatchObject({ machine: 0, tied: 1 });
   });
   it("earns most with a little exploration, and never more than the best machine", () => {
     const [never, some, always] = [0, 0.1, 1].map((e) => averageOf(learningCurve(e)));
@@ -38,6 +45,9 @@ describe("the maze", () => {
     const s: Agent = step({ ...world, epsilon: 0 }, { ...newAgent(), q: q.map((row, i) => (i === 3 ? [0, 0.1, 0, 0] : row)), at: 3 }, rng(1));
     expect(s.at).toBe(4);
     expect(s.q[3]![ACTIONS.indexOf("right")]).toBeCloseTo(0.1 + 0.5 * (0.9 * 0.8 - 0.1));
+    const u = s.last!;
+    expect(u.gamma).toBe(0.9);
+    expect(u.after).toBeCloseTo(u.before + 0.5 * (u.reward + u.gamma * u.next - u.before));
   });
   it("finds a shortest path after 100 episodes, and a value close to γ to the power of the steps left", () => {
     const s = episodes(world, newAgent(), 100, rng(5)).at(-1)!;

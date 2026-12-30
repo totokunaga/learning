@@ -47,6 +47,16 @@ describe("speculative sampling", () => {
     expect(expectedTokens(0, 4, DRAFTS.poor)).toBeLessThan(2);
   });
 
+  it("scores all k draft tokens and stops checking at the first rejection", () => {
+    const rand = rng(7);
+    for (let i = 0; i < 200; i++) {
+      const s = step(0, 4, DRAFTS.poor, rand);
+      expect(s.drafted).toHaveLength(4);
+      const rejected = s.proposals.findIndex((p) => !p.accepted);
+      expect(rejected === -1 ? s.proposals.length : rejected + 1).toBe(s.proposals.length);
+      expect(s.output).toHaveLength(s.extraFrom === "target" ? 5 : s.proposals.length);
+    }
+  });
   it("accepts every token when the draft is the target itself", () => {
     const rand = rng(1);
     for (let i = 0; i < 200; i++) expect(step(0, 4, TARGET, rand).output).toHaveLength(5);

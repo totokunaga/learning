@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { GPUS, ridge } from "../shared/gpus";
-import { launch, owner, REAL_WARP } from "./grid";
+import { idleInWarp, launch, owner, REAL_WARP } from "./grid";
 import { attainable, fastest, intensity, layer, limitOf, vectorAdd, WIDTH } from "./roof";
 
 describe("thread grid", () => {
@@ -15,6 +15,13 @@ describe("thread grid", () => {
     expect(owner(13, 8)).toEqual({ block: 1, thread: 5 });
     const s = launch(20, 8).slots.find((x) => x.index === 13)!;
     expect([s.block, s.thread, s.warp]).toEqual([1, 5, 1]);
+  });
+  it("names the idle threads of a warp that is only partly used", () => {
+    const at = (n: number, i: number) => launch(n, 8).slots.find((x) => x.index === i)!;
+    expect(idleInWarp(at(21, 20), 21, 8)).toEqual([5, 7]);
+    expect(idleInWarp(at(23, 20), 23, 8)).toEqual([7, 7]);
+    expect(idleInWarp(at(20, 13), 20, 8)).toBeNull();
+    expect(idleInWarp(at(24, 20), 24, 8)).toBeNull();
   });
   it("launches 3,907 blocks for the million numbers of the program, with 192 idle threads", () => {
     const l = launch(1_000_000, 256, REAL_WARP);

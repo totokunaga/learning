@@ -15,7 +15,8 @@ const RATE = 0.5;
 
 /** `q[cell][action]`: how much reward to expect from this action here, followed by the best known actions. */
 export type Table = readonly (readonly number[])[];
-export type Update = { from: number; action: Action; to: number; reward: number; next: number; before: number; after: number; explored: boolean };
+/** One Q-learning update. `gamma` is the discount it used, which a later slider change does not alter. */
+export type Update = { from: number; action: Action; to: number; reward: number; next: number; gamma: number; before: number; after: number; explored: boolean };
 export type Agent = {
   q: Table;
   at: number;
@@ -58,7 +59,7 @@ export function step(world: World, s: Agent, rand: () => number): Agent {
     episodes: s.episodes + (ended ? 1 : 0),
     moves: ended ? 0 : s.moves + 1,
     lastLength: ended ? s.moves + 1 : s.lastLength,
-    last: { from: s.at, action, to, reward, next, before, after, explored },
+    last: { from: s.at, action, to, reward, next, gamma: world.gamma, before, after, explored },
   };
 }
 

@@ -96,8 +96,8 @@ export function FitLine() {
           )
         ) : (
           <T
-            en={`After a 2-minute eruption, this line predicts a wait of ${predict(line, 2).toFixed(0)} minutes. The loss is ${(now / best).toFixed(1)} times the smallest possible one.`}
-            ja={`この直線は、噴出が2分で終わったとき、次まで${predict(line, 2).toFixed(0)}分かかると予測します。損失は、最小の値の${(now / best).toFixed(1)}倍です。`}
+            en={`After a 2-minute eruption, this line predicts a wait of ${predict(line, 2).toFixed(0)} minutes. The loss is ${(now / best).toFixed(2)} times the smallest possible one.`}
+            ja={`この直線は、噴出が2分で終わったとき、次まで${predict(line, 2).toFixed(0)}分かかると予測します。損失は、最小の値の${(now / best).toFixed(2)}倍です。`}
           />
         )}
       </Readout>

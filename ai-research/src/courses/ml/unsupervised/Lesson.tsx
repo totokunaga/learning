@@ -86,14 +86,14 @@ export default function UnsupervisedLesson() {
           en={
             <>
               You saw two limits. A bad start can leave the centers stuck, so people run k-means several times and keep the
-              best result. And more centers always fit more closely, so the distance alone cannot tell you the right k.
+              best result. And the best fit always gets closer with more centers, so the distance alone cannot tell you the right k.
               Researchers use the same method on training data for language models. The SemDeDup project grouped documents
               with 11,000 centers, then searched inside each group for texts that say nearly the same thing.
             </>
           }
           ja={
             <>
-              このデモから、2つの限界がわかります。まず、始め方が悪いと、中心が途中で行きづまることがあります。そのため、ふつうはk平均法を何度か動かして、いちばんよい結果を選びます。また、中心を増やせば距離は必ず縮むので、距離だけを見ても、正しいkは決められません。同じ方法は、言語モデルの学習データを整えるときにも使われています。SemDeDupという研究では、文書を11,000個の中心でグループに分け、それぞれのグループの中から、ほぼ同じ内容の文章を探しました。
+              このデモから、2つの限界がわかります。まず、始め方が悪いと、中心が途中で行きづまることがあります。そのため、ふつうはk平均法を何度か動かして、いちばんよい結果を選びます。また、中心を増やせば、いちばんよい結果の距離は必ず縮むので、距離だけを見ても、正しいkは決められません。同じ方法は、言語モデルの学習データを整えるときにも使われています。SemDeDupという研究では、文書を11,000個の中心でグループに分け、それぞれのグループの中から、ほぼ同じ内容の文章を探しました。
             </>
           }
         />

@@ -65,12 +65,15 @@ type Verdict = "simple" | "good" | "lucky" | "unlucky" | "wild";
  */
 const LOWEST = Math.min(...range(TOP_DEGREE + 1).map((d) => evaluate(d, 0, "all").validation));
 /**
- * `wild` is a validation error well above that lowest one. `lucky` is a low error on one held-out fifth that the other
- * fifths do not confirm, and `unlucky` is a high one that they do not confirm.
+ * Five fifths in turn decide whether a setting is `simple`, `good`, or `wild`, where `wild` is a validation error well
+ * above that lowest one. One fifth alone gets the same verdict when its own error agrees. When it does not, it is
+ * `lucky`, a low error on a setting the five fifths call wild, or `unlucky`, a high error on a setting they call good.
  */
 export function verdict(degree: number, lambda: number, held: Held): Verdict {
-  const r = evaluate(degree, lambda, held);
-  if (r.train > 0.3) return "simple";
-  if (r.validation > 1.25 * LOWEST) return held !== "all" && evaluate(degree, lambda, "all").validation <= 1.25 * LOWEST ? "unlucky" : "wild";
-  return held !== "all" && evaluate(degree, lambda, "all").validation > 1.7 * r.validation ? "lucky" : "good";
+  const all = evaluate(degree, lambda, "all");
+  const overall = all.train > 0.3 ? "simple" : all.validation > 1.25 * LOWEST ? "wild" : "good";
+  if (held === "all" || overall === "simple") return overall;
+  const high = evaluate(degree, lambda, held).validation > 1.25 * LOWEST;
+  if (overall === "good") return high ? "unlucky" : "good";
+  return high ? "wild" : "lucky";
 }

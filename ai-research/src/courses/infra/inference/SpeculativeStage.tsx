@@ -11,6 +11,7 @@ const DRAFT_NAMES: Readonly<Record<DraftId, Bi>> = {
 };
 const RUNS = 20_000;
 const START = 0;
+const ORDINAL = ["first", "second", "third", "fourth", "fifth", "sixth"] as const;
 
 export function SpeculativeStage() {
   const [k, setK] = useState(4);
@@ -172,10 +173,15 @@ export function SpeculativeStage() {
             en={`Over ${RUNS.toLocaleString("en")} steps, the first token out matches the target's probabilities to within sampling noise, even though the draft proposed it. Each pass of the target produced ${run.meanTokens.toFixed(2)} tokens on average instead of 1.`}
             ja={`最初のトークンを提案したのはドラフトですが、${RUNS.toLocaleString("en")}回の実行で見ると、その出方はサンプリングのばらつきの範囲でターゲットの確率と一致しています。また、ターゲットの1回の計算から、ふつうなら1トークンのところ、平均${run.meanTokens.toFixed(2)}トークンが出ました。`}
           />
+        ) : last && last.extraFrom === "target" ? (
+          <T
+            en={`The target checked ${last.drafted.length === 1 ? "the draft's token" : last.drafted.length === 2 ? "both draft tokens" : `all ${last.drafted.length} draft tokens`} in one pass and accepted ${last.drafted.length === 1 ? "it" : "every one"}, then added one token of its own: ${last.output.length} new tokens for one pass of the large model.`}
+            ja={`ターゲットは1回の計算で、ドラフトのトークン${last.drafted.length === 1 ? "1個を確かめ、受け入れました" : `${last.drafted.length}個をまとめて確かめ、すべて受け入れました`}。さらに自分のトークンを1つ加えたので、大きなモデルの1回の計算で${last.output.length}個の新しいトークンが得られました。`}
+          />
         ) : last ? (
           <T
-            en={`The target checked ${last.proposals.length} draft token${last.proposals.length > 1 ? "s" : ""} in one pass and accepted ${last.output.length - 1} of them, then added one token of its own: ${last.output.length} new tokens for one pass of the large model.`}
-            ja={`ターゲットは1回の計算で、ドラフトのトークン${last.proposals.length}個を確かめて${last.output.length - 1}個を受け入れました。さらに自分のトークンを1つ加えたので、大きなモデルの1回の計算で${last.output.length}個の新しいトークンが得られました。`}
+            en={`The target checked ${last.drafted.length === 1 ? "the draft's token" : last.drafted.length === 2 ? "both draft tokens" : `all ${last.drafted.length} draft tokens`} in one pass. ${last.proposals.length === 1 ? (last.drafted.length === 1 ? "It rejected it" : "It rejected the first one") : `It accepted the first ${last.proposals.length === 2 ? "one" : last.proposals.length - 1} and rejected the ${ORDINAL[last.proposals.length - 1]}`}${last.drafted.length > last.proposals.length ? `, so the ${last.drafted.length - last.proposals.length} after it ${last.drafted.length - last.proposals.length === 1 ? "was" : "were"} thrown away` : ""}. In place of the rejected token it drew one of its own: ${last.output.length} new token${last.output.length > 1 ? "s" : ""} for one pass of the large model.`}
+            ja={`ターゲットは1回の計算で、ドラフトのトークン${last.drafted.length === 1 ? "1個を確かめ" : `${last.drafted.length}個をまとめて確かめ`}ました。${last.proposals.length === 1 ? (last.drafted.length === 1 ? "そして、それを却下しました。" : "そして1個目を却下しました。") : `そして最初の${last.proposals.length - 1}個を受け入れ、${last.proposals.length}個目を却下しました。`}${last.drafted.length > last.proposals.length ? `そのあとの${last.drafted.length - last.proposals.length}個は捨てました。` : ""}却下したトークンの代わりに自分のトークンを1つ選んだので、大きなモデルの1回の計算で${last.output.length}個の新しいトークンが得られました。`}
           />
         ) : (
           <T

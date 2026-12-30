@@ -4,7 +4,13 @@ import { mean, range, rng, sum } from "../../../lib/math";
 export const RATES = [0.2, 0.35, 0.5, 0.7] as const;
 export const BEST = Math.max(...RATES);
 
-export type Move = { machine: number; paid: 0 | 1; why: "you" | "explore" | "exploit" };
+export type Move = {
+  machine: number;
+  paid: 0 | 1;
+  why: "you" | "explore" | "exploit";
+  /** When the agent exploits: how many machines shared the best average, so that it had to pick one of them at random. */
+  tied?: number;
+};
 export type Game = {
   rates: readonly number[];
   pulls: readonly number[];
@@ -32,7 +38,8 @@ export function agentMove(g: Game, epsilon: number, rand: () => number): Game {
   if (rand() < epsilon) return pull(g, Math.floor(rand() * g.rates.length), "explore", rand);
   const values = g.rates.map((_, i) => estimate(g, i));
   const top = range(values.length).filter((i) => values[i] === Math.max(...values));
-  return pull(g, top[Math.floor(rand() * top.length)]!, "exploit", rand);
+  const next = pull(g, top[Math.floor(rand() * top.length)]!, "exploit", rand);
+  return { ...next, last: { ...next.last!, tied: top.length } };
 }
 
 export const PULLS = 300;

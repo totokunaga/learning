@@ -74,6 +74,12 @@ export function usage(m: Model, s: Setup): Usage {
 
 export const total = (u: Usage) => u.weights + u.grads + u.optimizer + u.activations;
 
+/** The parts that take the most bytes. Several when they are the same size, as weights and gradients are in 32-bit training. */
+export function largest(u: Usage): { parts: (keyof Usage)[]; bytes: number } {
+  const bytes = Math.max(u.weights, u.grads, u.optimizer, u.activations);
+  return { parts: (["weights", "grads", "optimizer", "activations"] as const).filter((k) => u[k] === bytes), bytes };
+}
+
 /** The most sequences per step that still fit in `capacity` bytes. Zero when even the weights and their state do not. */
 export function largestBatch(m: Model, s: Setup, capacity: number): number {
   const fixed = usage(m, { ...s, batch: 0 });

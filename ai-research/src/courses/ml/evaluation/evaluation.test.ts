@@ -43,14 +43,16 @@ describe("raising the degree", () => {
           if (r.validation < 1.2 * r.train) expect(verdict(d, lambda, held)).not.toBe("wild");
         }
   });
-  it("calls one fifth unlucky only when all five fifths in turn call the setting good", () => {
+  it("calls one fifth good or unlucky only when all five fifths in turn call the setting good, and lucky only when they call it wild", () => {
     for (const held of range(FOLDS))
       for (const lambda of [0, 0.001, 0.01, 0.1, 0.3, 1, 3, 10, 30])
         for (let d = 0; d <= TOP_DEGREE; d++) {
-          const all = verdict(d, lambda, "all");
-          if (verdict(d, lambda, held) === "unlucky") expect(all).toBe("good");
-          if (all === "good") expect(verdict(d, lambda, held)).not.toBe("wild");
+          const [one, all] = [verdict(d, lambda, held), verdict(d, lambda, "all")];
+          if (one === "good" || one === "unlucky") expect(all).toBe("good");
+          if (one === "lucky" || one === "wild") expect(all).toBe("wild");
+          if (one === "simple") expect(all).toBe("simple");
         }
+    expect(verdict(10, 0.01, 1)).toBe("lucky");
   });
 });
 

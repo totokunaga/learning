@@ -30,5 +30,13 @@ export function launch(n: number, perBlock: number, warp = DEMO_WARP): Launch {
   return { blocks, perBlock, warpsPerBlock: Math.ceil(perBlock / warp), slots, idle: slots.filter((s) => !s.active).length };
 }
 
+/** The threads in this slot's warp whose i is n or more, as the first and the last thread number. Null when all have work. */
+export function idleInWarp(s: Slot, n: number, perBlock: number, warp = DEMO_WARP): readonly [number, number] | null {
+  const first = s.warp * warp;
+  const last = Math.min(perBlock, first + warp) - 1;
+  const from = Math.max(first, n - s.block * perBlock);
+  return from <= last ? [from, last] : null;
+}
+
 /** The thread that computes element `i`. */
 export const owner = (i: number, perBlock: number) => ({ block: Math.floor(i / perBlock), thread: i % perBlock });

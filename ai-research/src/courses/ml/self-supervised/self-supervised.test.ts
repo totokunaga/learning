@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { mean, range, rng } from "../../../lib/math";
 import { START, contrast, neighbors, oneOfEach, sampleBatch, score, trainContrast } from "./contrast";
-import { NEW_SENTENCE, TEXT, guess, hideable, visible, vocabulary, type Mode } from "./hide";
+import { NEW_SENTENCE, TEXT, guess, hideable, leaders, visible, vocabulary, type Mode } from "./hide";
 
 describe("hiding words", () => {
   const chance = (lang: "en" | "ja", sentences: number, word: string, mode: Mode) => {
@@ -16,6 +16,11 @@ describe("hiding words", () => {
   it("shows only the left side when predicting the next word", () => {
     expect(visible(["a", "b", "c"], 1, "next")).toEqual(["a", null]);
     expect(visible(["a", "b", "c"], 1, "masked")).toEqual(["a", null, "c"]);
+  });
+  it("reports a tie when two words have the same counts around the hidden one", () => {
+    const s = NEW_SENTENCE.en;
+    const top = leaders(guess(vocabulary(TEXT.en), TEXT.en.slice(0, 16), s, s.indexOf("kitchen"), "next"));
+    expect(top.map((g) => g.word).sort()).toEqual(["garden", "kitchen"]);
   });
   it("tests on a sentence the model has not read", () => {
     for (const lang of ["en", "ja"] as const) expect(TEXT[lang].map((s) => s.join(" "))).not.toContain(NEW_SENTENCE[lang].join(" "));
