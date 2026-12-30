@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { useT, type Bi } from "../../../i18n";
-import { Canvas, Handle, toneColor, type Frame, type Tone } from "../../../components/viz";
+import { Canvas, Handle, percent, toneColor, type Frame, type Tone } from "../../../components/viz";
 import "../shared/shared.css";
 
 type ColumnSet = { id: string; tone: Tone; values: readonly number[]; name: Bi };
@@ -64,7 +64,7 @@ export function Columns({
                           <motion.rect initial={false} animate={{ y: y(v), height: bottom - y(v) }} transition={{ duration: 0.12 }} x={x - wide / 2} width={wide} rx={3} />
                         </g>
                         <text className="viz-tick mx-halo" x={x} y={y(v) - (s.id === active ? 13 : 7)} textAnchor="middle" pointerEvents="none">
-                          {Math.round(v * 100)}%
+                          {percent(v)}
                         </text>
                       </g>
                     );

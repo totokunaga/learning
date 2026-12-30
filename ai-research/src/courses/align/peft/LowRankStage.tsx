@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Canvas, Choice, Readout, Slider, Stats, Training } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, Training, heatColor, percent } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { useTuned } from "../shared/useBase";
 import { fullRun, randomLike, STEPS, updateOf } from "./adapters";
@@ -21,7 +21,7 @@ function Heat({ m, x, y, cell, max }: { m: Mat; x: number; y: number; cell: numb
             y={r * cell}
             width={cell - 0.5}
             height={cell - 0.5}
-            style={{ fill: `color-mix(in srgb, var(--s${v < 0 ? 2 : 1}) ${Math.min(100, (Math.abs(v) / max) * 100).toFixed(0)}%, var(--panel-2))` }}
+            style={{ fill: heatColor(v, max) }}
           />
         )),
       )}
@@ -84,7 +84,7 @@ export function LowRankStage() {
   const [d, k] = [matrix.length, matrix[0]!.length];
   const max = Math.max(...matrix.flat().map(Math.abs)) * 0.8;
   const factorMax = Math.max(...approx.B.flat().map(Math.abs), ...approx.A.flat().map(Math.abs)) * 0.8;
-  const kept = Math.round(approx.kept * 100);
+  const kept = percent(approx.kept);
   const sigmaMax = approx.sigma[0]!;
 
   return (
@@ -96,7 +96,7 @@ export function LowRankStage() {
           const L = layout(w, d, k, rank);
           const labels = {
             dw: t({ en: `ΔW, the update (${d} × ${k})`, ja: `ΔW：更新（${d} × ${k}）` }),
-            ba: t({ en: `B·A, holds ${kept}% of ΔW`, ja: `B·A：ΔWの${kept}%を保持` }),
+            ba: t({ en: `B·A, holds ${kept} of ΔW`, ja: `B·A：ΔWの${kept}を保持` }),
           };
           return (
             <>
@@ -140,25 +140,25 @@ export function LowRankStage() {
         items={[
           { name: { en: "numbers in ΔW", ja: "ΔWに含まれる数の個数" }, value: big(fullCount(d, k)) },
           { name: { en: "numbers in B and A", ja: "BとAに含まれる数の個数" }, value: big(loraCount(d, k, rank)) },
-          { name: { en: "share of ΔW kept", ja: "保持されるΔWの割合" }, value: `${kept}%` },
+          { name: { en: "share of ΔW kept", ja: "保持されるΔWの割合" }, value: kept },
           { name: { en: "for a 4,096 × 4,096 matrix", ja: "4,096 × 4,096の行列なら" }, value: `${big(loraCount(4096, 4096, rank))} / ${big(fullCount(4096, 4096))}` },
         ]}
       />
       <Readout>
         {loraCount(d, k, rank) >= fullCount(d, k) ? (
           <T
-            en={`At rank ${rank}, B and A hold ${big(loraCount(d, k, rank))} numbers, more than the ${big(fullCount(d, k))} of ΔW itself, so they save nothing even though they keep ${kept}%. LoRA pays off only when r is much smaller than the matrix.`}
-            ja={`ランク${rank}では、BとAの数は${big(loraCount(d, k, rank))}個で、ΔWそのものの${big(fullCount(d, k))}個より多くなります。${kept}%を保持できても、何も節約できていません。LoRAが得をするのは、rが行列よりずっと小さいときだけです。`}
+            en={`At rank ${rank}, B and A hold ${big(loraCount(d, k, rank))} numbers, more than the ${big(fullCount(d, k))} of ΔW itself, so they save nothing even though they keep ${kept}. LoRA pays off only when r is much smaller than the matrix.`}
+            ja={`ランク${rank}では、BとAの数は${big(loraCount(d, k, rank))}個で、ΔWそのものの${big(fullCount(d, k))}個より多くなります。${kept}を保持できても、何も節約できていません。LoRAが得をするのは、rが行列よりずっと小さいときだけです。`}
           />
         ) : source === "update" ? (
           <T
-            en={`With rank ${rank}, B and A hold ${big(loraCount(d, k, rank))} numbers instead of ${big(fullCount(d, k))}, and their product keeps ${kept}% of the real update. A few directions carry most of the change, so the first bars are much taller than the rest.`}
-            ja={`ランク${rank}では、BとAの数は${big(fullCount(d, k))}個ではなく${big(loraCount(d, k, rank))}個ですみ、その積は本物の更新の${kept}%を保持します。変化の大部分を少数の方向が担っているので、最初の数本の棒がほかよりずっと高くなっています。`}
+            en={`With rank ${rank}, B and A hold ${big(loraCount(d, k, rank))} numbers instead of ${big(fullCount(d, k))}, and their product keeps ${kept} of the real update. A few directions carry most of the change, so the first bars are much taller than the rest.`}
+            ja={`ランク${rank}では、BとAの数は${big(fullCount(d, k))}個ではなく${big(loraCount(d, k, rank))}個ですみ、その積は本物の更新の${kept}を保持します。変化の大部分を少数の方向が担っているので、最初の数本の棒がほかよりずっと高くなっています。`}
           />
         ) : (
           <T
-            en={`Random numbers have no such structure. Rank ${rank} keeps only ${kept}% of them, and the bars shrink slowly. LoRA works because real updates are not random.`}
-            ja={`ランダムな数には、そのような構造がありません。ランク${rank}で保持されるのは${kept}%だけで、棒もゆっくりとしか低くなりません。LoRAがうまくいくのは、本物の更新がランダムではないからです。`}
+            en={`Random numbers have no such structure. Rank ${rank} keeps only ${kept} of them, and the bars shrink slowly. LoRA works because real updates are not random.`}
+            ja={`ランダムな数には、そのような構造がありません。ランク${rank}で保持されるのは${kept}だけで、棒もゆっくりとしか低くなりません。LoRAがうまくいくのは、本物の更新がランダムではないからです。`}
           />
         )}
       </Readout>

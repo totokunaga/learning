@@ -2,7 +2,7 @@ import { useMemo, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { range, rng, sum } from "../../../lib/math";
 import { T, useT } from "../../../i18n";
-import { Plot, Readout, Slider, Stats, toneColor, useRun, type Series } from "../../../components/viz";
+import { Plot, Readout, Slider, Stats, percent, toneColor, useRun, type Series } from "../../../components/viz";
 import { BEST, PULLS, agentMove, averageOf, coins, estimate, learningCurve, newGame, pull, type Game } from "./bandit";
 
 const TURNS = 30;
@@ -62,7 +62,7 @@ export function Machines() {
               ) : (
                 <T en="Not tried" ja="まだ試していない" />
               )}
-              {revealed && <T en={`, true rate ${(g.rates[i]! * 100).toFixed(0)}%`} ja={`、本当は${(g.rates[i]! * 100).toFixed(0)}%`} />}
+              {revealed && <T en={`, true rate ${percent(g.rates[i]!)}`} ja={`、本当は${percent(g.rates[i]!)}`} />}
             </div>
             <button
               type="button"

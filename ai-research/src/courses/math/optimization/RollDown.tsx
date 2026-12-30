@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { clamp } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Handle, PlayerControls, Plot, Readout, Slider, plain, toneColor, usePlayer, type Point } from "../../../components/viz";
+import { Choice, Handle, PlayerControls, Plot, Readout, Slider, toneColor, twoDecimals, usePlayer, type Point } from "../../../components/viz";
 import { PixelArrow } from "../shared/SquareMap";
 import { CURVES, descend, HILLTOP, REACH, STEPS, type CurveId, type Ending } from "./descent";
 import "./Lesson.css";
@@ -11,7 +11,6 @@ const LABELS: Readonly<Record<CurveId, Bi>> = {
   bowl: { en: "One valley (convex)", ja: "谷が1つ（凸）" },
   valleys: { en: "Two valleys (not convex)", ja: "谷が2つ（非凸）" },
 };
-const two = (v: number) => plain(Number(v.toFixed(2)));
 
 const ENDINGS: Readonly<Record<Ending, Bi>> = {
   best: { en: "It settled at the lowest point. Close to the bottom the slope shrinks, so the steps shrink too.", ja: "いちばん低い場所に落ち着きました。底に近づくと傾きが小さくなるので、ステップ幅もひとりでに小さくなります。" },
@@ -89,7 +88,7 @@ export function RollDown() {
                 </g>
                 {gone && (
                   <text className="mx-halo" x={(f.left + f.right) / 2} y={f.top + 24} textAnchor="middle" fontWeight={700}>
-                    {t({ en: `off the chart, at ${two(clamp(now.x, -99, 99))}`, ja: `グラフの外（${two(clamp(now.x, -99, 99))}）` })}
+                    {t({ en: `off the chart, at ${twoDecimals(clamp(now.x, -99, 99))}`, ja: `グラフの外（${twoDecimals(clamp(now.x, -99, 99))}）` })}
                   </text>
                 )}
                 {player.i === 0 && (
@@ -123,7 +122,7 @@ export function RollDown() {
         </Plot>
       </div>
       <div className="controls">
-        <Slider label={{ en: "Learning rate", ja: "学習率" }} min={0.02} max={2.2} step={0.02} value={rate} format={two} onChange={(v) => change(() => setRate(v))} />
+        <Slider label={{ en: "Learning rate", ja: "学習率" }} min={0.02} max={2.2} step={0.02} value={rate} format={twoDecimals} onChange={(v) => change(() => setRate(v))} />
       </div>
       <PlayerControls player={player} />
       <Readout>
@@ -131,8 +130,8 @@ export function RollDown() {
           t(curve === "valleys" && ending === "best" && start > HILLTOP ? JUMPED : ENDINGS[ending])
         ) : (
           <T
-            en={`The slope at ${two(now.x)} is ${two(now.slope)}. Step = ${two(rate)} × ${two(now.slope)} = ${two(rate * now.slope)}, so the next place is ${two(now.x)} − ${now.slope < 0 ? `(${two(rate * now.slope)})` : two(rate * now.slope)} = ${two(next!.x)}.`}
-            ja={`${two(now.x)}での傾きは${two(now.slope)}です。ステップ幅は ${two(rate)} × ${two(now.slope)} = ${two(rate * now.slope)} なので、次の場所は ${two(now.x)} − ${now.slope < 0 ? `(${two(rate * now.slope)})` : two(rate * now.slope)} = ${two(next!.x)} です。`}
+            en={`The slope at ${twoDecimals(now.x)} is ${twoDecimals(now.slope)}. Step = ${twoDecimals(rate)} × ${twoDecimals(now.slope)} = ${twoDecimals(rate * now.slope)}, so the next place is ${twoDecimals(now.x)} − ${now.slope < 0 ? `(${twoDecimals(rate * now.slope)})` : twoDecimals(rate * now.slope)} = ${twoDecimals(next!.x)}.`}
+            ja={`${twoDecimals(now.x)}での傾きは${twoDecimals(now.slope)}です。ステップ幅は ${twoDecimals(rate)} × ${twoDecimals(now.slope)} = ${twoDecimals(rate * now.slope)} なので、次の場所は ${twoDecimals(now.x)} − ${now.slope < 0 ? `(${twoDecimals(rate * now.slope)})` : twoDecimals(rate * now.slope)} = ${twoDecimals(next!.x)} です。`}
           />
         )}
       </Readout>

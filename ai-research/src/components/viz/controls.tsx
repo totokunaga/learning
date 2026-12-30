@@ -111,6 +111,10 @@ export function Bars({ bars, max, format = plain }: { bars: readonly Bar[]; max:
   );
 }
 
+/** The color of a number in a heat map: blue for positive, orange for negative, and stronger up to `max`, where `strength` percent of the color is mixed in. */
+export const heatColor = (v: number, max: number, strength = 100) =>
+  `color-mix(in srgb, var(--s${v < 0 ? 2 : 1}) ${(Math.min(1, Math.abs(v) / max) * strength).toFixed(0)}%, var(--panel-2))`;
+
 /** A table of numbers colored by size. `div` colors negatives and positives differently. A wide one scrolls inside its own box. */
 export function MatrixGrid({
   data,
@@ -157,8 +161,7 @@ export function MatrixGrid({
             <tr key={r}>
               {rows && <th scope="row">{rows[r]}</th>}
               {row.map((v, c) => {
-                const share = Math.min(1, Math.abs(v) / max) * 65;
-                const background = `color-mix(in srgb, var(--s${kind === "div" && v < 0 ? 2 : 1}) ${share.toFixed(0)}%, var(--panel-2))`;
+                const background = heatColor(kind === "div" ? v : Math.abs(v), max, 65);
                 const className = active?.(r, c) ? "viz-cell on" : "viz-cell";
                 return (
                   <td key={c}>

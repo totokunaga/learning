@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Handle, Readout, toneColor } from "../../../components/viz";
+import { Canvas, Handle, Readout, percent, toneColor } from "../../../components/viz";
 import { clamp, dot, softmax } from "../../../lib/math";
 
 /** Keys and values are set by hand. A trained model would learn them. Values: alive, round, an action. */
@@ -132,9 +132,9 @@ export function AskStage() {
         {sure < 0.5 ? (
           <T en={'The query has no clear match, so "it" takes a little from every word and stays vague.'} ja="クエリにはっきり合うキーがないので、「それ」はどの単語からも少しずつ受け取り、意味は曖昧なままです。" />
         ) : top === 0 ? (
-          <T en={`"it" takes ${Math.round(sure * 100)}% of its mix from "${name}". In this reading the cat stopped.`} ja={`「それ」は、${Math.round(sure * 100)}%を「${name}」から受け取っています。この読み方では、止まったのは猫です。`} />
+          <T en={`"it" takes ${percent(sure)} of its mix from "${name}". In this reading the cat stopped.`} ja={`「それ」は、${percent(sure)}を「${name}」から受け取っています。この読み方では、止まったのは猫です。`} />
         ) : top === 2 ? (
-          <T en={`"it" takes ${Math.round(sure * 100)}% of its mix from "${name}". In this reading the ball stopped.`} ja={`「それ」は、${Math.round(sure * 100)}%を「${name}」から受け取っています。この読み方では、止まったのはボールです。`} />
+          <T en={`"it" takes ${percent(sure)} of its mix from "${name}". In this reading the ball stopped.`} ja={`「それ」は、${percent(sure)}を「${name}」から受け取っています。この読み方では、止まったのはボールです。`} />
         ) : (
           <T en={`"it" looks mostly at "${name}", which does not tell us what it is. A trained model learns to avoid such queries.`} ja={`「それ」は、おもに「${name}」を見ていますが、これでは何を指すのかわかりません。学習したモデルは、このようなクエリを避けるようになります。`} />
         )}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { linspace } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
-import { Bars, Choice, Plot, Readout, Slider, toneColor } from "../../../components/viz";
+import { Bars, Choice, Plot, Readout, Slider, percent, toneColor } from "../../../components/viz";
 import { Mark, MarkLegend } from "../shared/marks";
 import { BENCHMARK, trainWithLeak, type ModelId } from "./leak";
 
@@ -39,7 +39,6 @@ export function Leaked() {
   }, [rule]);
   const misses = BENCHMARK.filter((q) => rule(q.at) !== q.answer).length;
   const ahead = outcome.memorizer.benchmark > outcome.line.benchmark;
-  const percent = (v: number) => `${Math.round(v * 100)}%`;
 
   return (
     <div>

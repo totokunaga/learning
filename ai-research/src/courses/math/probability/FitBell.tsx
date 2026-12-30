@@ -1,13 +1,12 @@
 import { useMemo, useState } from "react";
 import { clamp, linspace } from "../../../lib/math";
 import { T, useT } from "../../../i18n";
-import { Handle, Plot, Readout, Slider, Stats, plain, toneColor, type Point } from "../../../components/viz";
+import { Handle, Plot, Readout, Slider, Stats, toneColor, twoDecimals, type Point } from "../../../components/viz";
 import { SD_RANGE, SOURCE, best, delays, density, logLikelihood, peak, sdForPeak, type Bell } from "./likelihood";
 import "../shared/shared.css";
 import "./Lesson.css";
 
 const START: Bell = { mean: 2.5, sd: 1 };
-const one = (v: number) => plain(Number(v.toFixed(2)));
 const SUPER = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 /** Such as 3.2 × 10⁻⁷. */
 const science = (v: number) => {
@@ -78,8 +77,8 @@ export function FitBell() {
         )}
       </Plot>
       <div className="controls">
-        <Slider label={{ en: "Mean", ja: "平均" }} min={0.5} max={9.5} step={0.05} value={bell.mean} format={one} onChange={(mean) => setClamped({ ...bell, mean })} />
-        <Slider label={{ en: "Standard deviation", ja: "標準偏差" }} min={SD_RANGE[0]} max={SD_RANGE[1]} step={0.05} value={bell.sd} format={one} onChange={(sd) => setClamped({ ...bell, sd })} />
+        <Slider label={{ en: "Mean", ja: "平均" }} min={0.5} max={9.5} step={0.05} value={bell.mean} format={twoDecimals} onChange={(mean) => setClamped({ ...bell, mean })} />
+        <Slider label={{ en: "Standard deviation", ja: "標準偏差" }} min={SD_RANGE[0]} max={SD_RANGE[1]} step={0.05} value={bell.sd} format={twoDecimals} onChange={(sd) => setClamped({ ...bell, sd })} />
         <button type="button" className="btn" onClick={() => setBell(top)}>
           <T en="Show the best curve" ja="いちばんよい曲線を表示" />
         </button>
@@ -97,15 +96,15 @@ export function FitBell() {
       <Stats
         items={[
           { name: { en: "Likelihood: all heights multiplied", ja: "尤度（すべての高さの積）" }, value: science(Math.exp(score)) },
-          { name: { en: "Log-likelihood", ja: "対数尤度" }, value: one(score) },
-          { name: { en: "Best possible", ja: "最大値" }, value: gap < 0.3 ? one(topScore) : "?" },
+          { name: { en: "Log-likelihood", ja: "対数尤度" }, value: twoDecimals(score) },
+          { name: { en: "Best possible", ja: "最大値" }, value: gap < 0.3 ? twoDecimals(topScore) : "?" },
         ]}
       />
       <Readout>
         {gap < 0.02 ? (
           <T
-            en={`This is the maximum. The mean is ${one(top.mean)}, exactly the average of the 8 delays. The data was made with mean ${SOURCE.mean}, so 8 points gave an estimate that is close but not exact.`}
-            ja={`ここが最大です。平均は${one(top.mean)}で、8個の遅れの平均とぴったり同じです。このデータは平均${SOURCE.mean}の分布から作ったものなので、8個からの推定値はそれに近いものの、ぴったりとは一致していません。`}
+            en={`This is the maximum. The mean is ${twoDecimals(top.mean)}, exactly the average of the 8 delays. The data was made with mean ${SOURCE.mean}, so 8 points gave an estimate that is close but not exact.`}
+            ja={`ここが最大です。平均は${twoDecimals(top.mean)}で、8個の遅れの平均とぴったり同じです。このデータは平均${SOURCE.mean}の分布から作ったものなので、8個からの推定値はそれに近いものの、ぴったりとは一致していません。`}
           />
         ) : gap < 0.3 ? (
           <T en="Very close. A small change can still raise the score a little." ja="あと少しです。わずかに動かすと、まだ少しだけ上がります。" />

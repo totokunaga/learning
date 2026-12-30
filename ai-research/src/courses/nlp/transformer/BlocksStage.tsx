@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Readout, Training, toneColor, useTraining } from "../../../components/viz";
+import { Readout, Training, heatColor, percent, toneColor, useTraining } from "../../../components/viz";
 import { softmax } from "../../../lib/math";
 import { NEW_PAIR } from "../language-models/places";
 import { type Node, Tape } from "../shared/grad";
@@ -16,7 +16,7 @@ function Strip({ values, max }: { values: ArrayLike<number>; max: number }) {
   return (
     <span className="tf-strip" aria-hidden>
       {Array.from(values, (v, i) => (
-        <span key={i} style={{ background: `color-mix(in srgb, var(--s${v < 0 ? 2 : 1}) ${Math.min(100, (Math.abs(v) / max) * 100).toFixed(0)}%, var(--panel-2))` }} />
+        <span key={i} style={{ background: heatColor(v, max) }} />
       ))}
     </span>
   );
@@ -134,7 +134,7 @@ export function BlocksStage() {
               <span className="tf-guess">
                 {s.best.map((b, i) => (
                   <span key={i} style={{ opacity: 0.45 + 0.55 * Math.min(1, b.p * 2) }}>
-                    <b>{b.word}</b> {Math.round(b.p * 100)}%
+                    <b>{b.word}</b> {percent(b.p)}
                   </span>
                 ))}
               </span>

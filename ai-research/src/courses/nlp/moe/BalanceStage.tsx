@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, type Bi } from "../../../i18n";
-import { Bars, Canvas, Choice, PlayerControls, Readout, Stats, toneColor, usePlayer, type Tone } from "../../../components/viz";
+import { Bars, Canvas, Choice, PlayerControls, Readout, Stats, percent, toneColor, usePlayer, type Tone } from "../../../components/viz";
 import { mean, range } from "../../../lib/math";
 import { spread } from "../shared/spread";
 import { chosen, EXPERTS, makeItems, trainMixture } from "./balance";
@@ -91,7 +91,7 @@ export function BalanceStage() {
           <p className="nl-cap">
             <T en="Share of the tokens each expert gets" ja="それぞれのエキスパートに届くトークンの割合" />
           </p>
-          <Bars bars={now.load.map((v, e) => ({ id: String(e), name: letter(e), value: v, tone: toneOf(e), off: v < IDLE }))} max={0.5} format={(v) => `${Math.round(v * 100)}%`} />
+          <Bars bars={now.load.map((v, e) => ({ id: String(e), name: letter(e), value: v, tone: toneOf(e), off: v < IDLE }))} max={0.5} format={percent} />
           <div className="mo-gap">
             <Stats
               items={[
@@ -110,8 +110,8 @@ export function BalanceStage() {
           <T en="An expert learns only from the tokens it gets, and the router prefers experts that already do well. Watch which bars shrink to nothing." ja="エキスパートは、届いたトークンからしか学習できません。そしてルーターは、すでにうまくできるエキスパートを選びやすくなります。どの棒が消えていくかを見てください。" />
         ) : strength === "none" ? (
           <T
-            en={`${idle} of the ${EXPERTS} experts ended up with almost nothing, and the busiest one gets ${Math.round(busiest * 100)}%. You pay to store all ${EXPERTS}, but some do two jobs badly while others do almost nothing. The error is ${now.error.toFixed(2)}.`}
-            ja={`${EXPERTS}つのうち${idle}つには、ほとんど何も届かなくなりました。いちばん忙しいエキスパートには${Math.round(busiest * 100)}%が届いています。${EXPERTS}つ分のメモリを使っているのに、2つの仕事をかけ持ちして、どちらもうまくできないエキスパートがいる一方で、ほとんど何もしないエキスパートもいます。誤差は${now.error.toFixed(2)}です。`}
+            en={`${idle} of the ${EXPERTS} experts ended up with almost nothing, and the busiest one gets ${percent(busiest)}. You pay to store all ${EXPERTS}, but some do two jobs badly while others do almost nothing. The error is ${now.error.toFixed(2)}.`}
+            ja={`${EXPERTS}つのうち${idle}つには、ほとんど何も届かなくなりました。いちばん忙しいエキスパートには${percent(busiest)}が届いています。${EXPERTS}つ分のメモリを使っているのに、2つの仕事をかけ持ちして、どちらもうまくできないエキスパートがいる一方で、ほとんど何もしないエキスパートもいます。誤差は${now.error.toFixed(2)}です。`}
           />
         ) : strength === "weak" ? (
           <T

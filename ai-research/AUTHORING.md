@@ -2,7 +2,7 @@
 
 The course takes a first-year computer science student, who has written small programs and knows high school algebra, to the knowledge an AI or LLM researcher needs. The user's request: cover every topic, use interactive animated illustrations so the ideas are easy to see, and define each new term briefly so no student gets lost.
 
-Read these before you write: `../CLAUDE.md`, `I18N.md`, and the finished sample in `src/courses/math/linear-algebra/`. Match the sample's structure and tone. Then read `src/components/viz/` and `src/lib/math.ts`, and use them instead of writing your own charts, sliders, players, training hooks, percent formatters, or random numbers.
+Read these before you write: `../CLAUDE.md`, `I18N.md`, and the finished sample in `src/courses/math/linear-algebra/`. Match the sample's structure and tone. Then read `src/components/viz/` and `src/lib/math.ts`, and use them instead of writing your own charts, sliders, players, training hooks, number formatters, heat-map colors, or random numbers.
 
 ## Files you own
 

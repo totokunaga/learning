@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Legend, Readout, plain, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Legend, Readout, percent, plain, toneColor } from "../../../components/viz";
 import { Columns } from "./Columns";
 import { crossEntropy, FIRST_GUESS, kl, TRUTH } from "./gap";
 import { entropy, surprise, withShare } from "./questions";
@@ -102,13 +102,13 @@ export function PredictionGap() {
           />
         ) : gap > 1.5 ? (
           <T
-            en={`The word "${WORDS[worst]!.en}" comes up ${Math.round(p[worst]! * 100)}% of the time, but the prediction gave it only ${Math.round(q[worst]! * 100)}%. Being sure and wrong costs a lot of bits.`}
-            ja={`「${WORDS[worst]!.ja}」は${Math.round(p[worst]! * 100)}%の割合で現れるのに、予測では${Math.round(q[worst]! * 100)}%しか割り当てていません。自信を持って間違えると、多くのビットを失います。`}
+            en={`The word "${WORDS[worst]!.en}" comes up ${percent(p[worst]!)} of the time, but the prediction gave it only ${percent(q[worst]!)}. Being sure and wrong costs a lot of bits.`}
+            ja={`「${WORDS[worst]!.ja}」は${percent(p[worst]!)}の割合で現れるのに、予測では${percent(q[worst]!)}しか割り当てていません。自信を持って間違えると、多くのビットを失います。`}
           />
         ) : (
           <T
-            en={`Most of the gap comes from "${WORDS[worst]!.en}". The truth gives it ${Math.round(p[worst]! * 100)}% and the prediction ${Math.round(q[worst]! * 100)}%. Raise it to shrink the pink part.`}
-            ja={`差の多くは「${WORDS[worst]!.ja}」から来ています。本当の確率は${Math.round(p[worst]! * 100)}%ですが、予測は${Math.round(q[worst]! * 100)}%です。この単語の予測を上げると、ピンクの部分が縮みます。`}
+            en={`Most of the gap comes from "${WORDS[worst]!.en}". The truth gives it ${percent(p[worst]!)} and the prediction ${percent(q[worst]!)}. Raise it to shrink the pink part.`}
+            ja={`差の多くは「${WORDS[worst]!.ja}」から来ています。本当の確率は${percent(p[worst]!)}ですが、予測は${percent(q[worst]!)}です。この単語の予測を上げると、ピンクの部分が縮みます。`}
           />
         )}
       </Readout>

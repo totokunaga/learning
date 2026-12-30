@@ -41,3 +41,5 @@ export const percent = (v: number) => `${Math.round(v * 100)}%`;
 export const finePercent = (p: number) => (p >= 0.995 ? "100%" : p >= 0.1 ? `${(p * 100).toFixed(0)}%` : p >= 0.001 ? `${(p * 100).toFixed(1)}%` : p > 0 ? "<0.1%" : "0%");
 /** A short axis number, such as 0.5, 1,200, or −3. */
 export const plain = (v: number) => v.toLocaleString("en-US", { maximumFractionDigits: 3 }).replace("-", "−");
+/** Like `plain`, rounded to at most two decimals, such as 0.25 or −1.5. */
+export const twoDecimals = (v: number) => plain(Number(v.toFixed(2)));

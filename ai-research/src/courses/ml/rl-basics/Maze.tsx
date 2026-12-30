@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { motion } from "motion/react";
 import { range, rng } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Readout, Slider, Stats, plain, toneColor, useRun } from "../../../components/viz";
+import { Canvas, Readout, Slider, Stats, toneColor, twoDecimals, useRun } from "../../../components/viz";
 import { ACTIONS, COLS, FIRST_WALLS, GOAL, PIT, ROWS, START, bestAction, episode, episodes, isEnd, newAgent, plan, shortest, step, toggleWall, type Action, type Agent, type World } from "./grid";
 
 const WORD: Readonly<Record<Action, Bi>> = {
@@ -18,7 +18,6 @@ const QUARTER: Readonly<Record<Action, { shape: string; turn: number }>> = {
   down: { shape: "M0 0L1 1H-1Z", turn: 180 },
   left: { shape: "M0 0L-1 1V-1Z", turn: 270 },
 };
-const num = (v: number) => plain(Number(v.toFixed(2)));
 
 /** At most 90 pictures of a long episode, always with its end. */
 const thin = (s: readonly Agent[]) => {
@@ -96,7 +95,7 @@ export function Maze() {
                     ) : (
                       !isWall && (
                         <text className="rl-value" textAnchor="middle" y={4} style={{ fontSize: narrow ? 11 : 13 }}>
-                          {values.some((v) => v !== 0) ? num(Math.max(...values)) : c === START ? t({ en: "Start", ja: "開始" }) : ""}
+                          {values.some((v) => v !== 0) ? twoDecimals(Math.max(...values)) : c === START ? t({ en: "Start", ja: "開始" }) : ""}
                         </text>
                       )
                     )}
@@ -179,8 +178,8 @@ export function Maze() {
         ) : (
           <>
             <T
-              en={`Last move: ${WORD[u.action].en}${u.explored ? ", chosen at random" : ""}. Reward ${num(u.reward)} plus ${gamma.toFixed(2)} × ${num(u.next)}, the best value in the next square, makes ${num(u.reward + gamma * u.next)}. So this move's value ${num(u.before) === num(u.after) ? `stays at ${num(u.after)}` : `goes from ${num(u.before)} to ${num(u.after)}`}. `}
-              ja={`直前の動きは「${WORD[u.action].ja}」${u.explored ? "（ランダムに選択）" : ""}です。報酬${num(u.reward)}に、次のマスの最良の価値${num(u.next)}の${gamma.toFixed(2)}倍を足すと、${num(u.reward + gamma * u.next)}になります。${num(u.before) === num(u.after) ? `この動きの価値は、${num(u.after)}のまま変わりません。` : `そこで、この動きの価値を${num(u.before)}から${num(u.after)}に変えます。`}`}
+              en={`Last move: ${WORD[u.action].en}${u.explored ? ", chosen at random" : ""}. Reward ${twoDecimals(u.reward)} plus ${gamma.toFixed(2)} × ${twoDecimals(u.next)}, the best value in the next square, makes ${twoDecimals(u.reward + gamma * u.next)}. So this move's value ${twoDecimals(u.before) === twoDecimals(u.after) ? `stays at ${twoDecimals(u.after)}` : `goes from ${twoDecimals(u.before)} to ${twoDecimals(u.after)}`}. `}
+              ja={`直前の動きは「${WORD[u.action].ja}」${u.explored ? "（ランダムに選択）" : ""}です。報酬${twoDecimals(u.reward)}に、次のマスの最良の価値${twoDecimals(u.next)}の${gamma.toFixed(2)}倍を足すと、${twoDecimals(u.reward + gamma * u.next)}になります。${twoDecimals(u.before) === twoDecimals(u.after) ? `この動きの価値は、${twoDecimals(u.after)}のまま変わりません。` : `そこで、この動きの価値を${twoDecimals(u.before)}から${twoDecimals(u.after)}に変えます。`}`}
             />
             {path && (
               <T

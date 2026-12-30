@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { range } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Readout, Slider, Stats, plain, toneColor, type Tone } from "../../../components/viz";
+import { Canvas, Readout, Slider, Stats, toneColor, twoDecimals, type Tone } from "../../../components/viz";
 import { DISTANCE, nudge, TRUTH, type Link } from "./chain";
 import "./Lesson.css";
 
@@ -17,7 +17,6 @@ const ROWS: readonly Row[] = [
   { id: "loss", tone: 2, name: { en: "Loss", ja: "損失" }, from: 0, to: 9.2 },
 ];
 
-const two = (v: number) => plain(Number(v.toFixed(2)));
 
 export function ChainOfRates() {
   const t = useT();
@@ -92,9 +91,9 @@ export function ChainOfRates() {
       <Stats
         items={[
           { name: { en: "Rate, w to prediction", ja: "wから予測への割合" }, value: `× ${DISTANCE}` },
-          { name: { en: "Rate, prediction to loss", ja: "予測から損失への割合" }, value: `× ${two(c.dLoss)}` },
-          { name: { en: "Chain rule: multiply", ja: "連鎖律（掛け合わせる）" }, value: `${DISTANCE} × ${two(c.dLoss)} = ${two(c.product)}` },
-          { name: { en: "Measured: loss change ÷ nudge", ja: "実測（損失の変化 ÷ 増やした量）" }, value: two(c.measured) },
+          { name: { en: "Rate, prediction to loss", ja: "予測から損失への割合" }, value: `× ${twoDecimals(c.dLoss)}` },
+          { name: { en: "Chain rule: multiply", ja: "連鎖律（掛け合わせる）" }, value: `${DISTANCE} × ${twoDecimals(c.dLoss)} = ${twoDecimals(c.product)}` },
+          { name: { en: "Measured: loss change ÷ nudge", ja: "実測（損失の変化 ÷ 増やした量）" }, value: twoDecimals(c.measured) },
         ]}
       />
       <Readout>
@@ -105,13 +104,13 @@ export function ChainOfRates() {
           />
         ) : c.product > 0 ? (
           <T
-            en={`The guess is too high. Raising w by ${two(by)} moves the prediction by ${two(by * DISTANCE)} and the loss by ${two(c.loss.to - c.loss.from)}. The product is positive, so lower w to shrink the loss.`}
-            ja={`予測が大きすぎます。wを${two(by)}増やすと、予測は${two(by * DISTANCE)}、損失は${two(c.loss.to - c.loss.from)}動きます。積がプラスなので、損失を減らすにはwを小さくします。`}
+            en={`The guess is too high. Raising w by ${twoDecimals(by)} moves the prediction by ${twoDecimals(by * DISTANCE)} and the loss by ${twoDecimals(c.loss.to - c.loss.from)}. The product is positive, so lower w to shrink the loss.`}
+            ja={`予測が大きすぎます。wを${twoDecimals(by)}増やすと、予測は${twoDecimals(by * DISTANCE)}、損失は${twoDecimals(c.loss.to - c.loss.from)}動きます。積がプラスなので、損失を減らすにはwを小さくします。`}
           />
         ) : (
           <T
-            en={`The guess is too low. Raising w by ${two(by)} moves the prediction by ${two(by * DISTANCE)} and the loss by ${two(c.loss.to - c.loss.from)}. The product is negative, so raise w to shrink the loss.`}
-            ja={`予測が小さすぎます。wを${two(by)}増やすと、予測は${two(by * DISTANCE)}、損失は${two(c.loss.to - c.loss.from)}動きます。積がマイナスなので、損失を減らすにはwを大きくします。`}
+            en={`The guess is too low. Raising w by ${twoDecimals(by)} moves the prediction by ${twoDecimals(by * DISTANCE)} and the loss by ${twoDecimals(c.loss.to - c.loss.from)}. The product is negative, so raise w to shrink the loss.`}
+            ja={`予測が小さすぎます。wを${twoDecimals(by)}増やすと、予測は${twoDecimals(by * DISTANCE)}、損失は${twoDecimals(c.loss.to - c.loss.from)}動きます。積がマイナスなので、損失を減らすにはwを大きくします。`}
           />
         )}
       </Readout>

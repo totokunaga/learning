@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Bars, Readout, Slider } from "../../../components/viz";
+import { Bars, Readout, Slider, percent } from "../../../components/viz";
 import { countWeights, PRESETS, type Preset, type Size } from "./count";
 
 const NAMES: Readonly<Record<Preset, string>> = { small: "GPT-2 small", medium: "GPT-2 medium", large: "GPT-2 large", xl: "GPT-2 XL" };
@@ -66,15 +66,15 @@ export function CountStage() {
       <Readout>
         {preset && (before === null || ratio !== 1) ? (
           <T
-            en={`This is ${NAMES[preset]}, and the total matches the published model to the last digit. ${Math.round((blocks / counts.total) * 100)}% of the parameters sit in the blocks, and the MLPs hold twice as many as attention.`}
-            ja={`これは${NAMES[preset]}です。合計は、公開されているモデルと1の位まで一致します。パラメータの${Math.round((blocks / counts.total) * 100)}%はブロックの中にあり、MLPにはアテンションの2倍のパラメータがあります。`}
+            en={`This is ${NAMES[preset]}, and the total matches the published model to the last digit. ${percent(blocks / counts.total)} of the parameters sit in the blocks, and the MLPs hold twice as many as attention.`}
+            ja={`これは${NAMES[preset]}です。合計は、公開されているモデルと1の位まで一致します。パラメータの${percent(blocks / counts.total)}はブロックの中にあり、MLPにはアテンションの2倍のパラメータがあります。`}
           />
         ) : ratio === 1 ? (
           <T en="The total did not move. More heads only cut the same matrices into thinner slices." ja="合計は変わりません。ヘッドを増やしても、同じ行列をもっと細く切り分けるだけだからです。" />
         ) : (
           <T
-            en={`The total is now ${ratio >= 1 ? `${ratio.toFixed(2)} times as large` : `${Math.round(ratio * 100)}% of what it was`}. Every matrix in a block has d rows and a multiple of d columns, so doubling d makes the blocks four times as large. Doubling the blocks only doubles them.`}
-            ja={`合計は、直前の${ratio >= 1 ? `${ratio.toFixed(2)}倍` : `${Math.round(ratio * 100)}%`}になりました。ブロックの中の行列は、縦も横もdに比例するので、dを2倍にするとブロックは4倍の大きさになります。ブロックの数を2倍にしても、2倍にしかなりません。`}
+            en={`The total is now ${ratio >= 1 ? `${ratio.toFixed(2)} times as large` : `${percent(ratio)} of what it was`}. Every matrix in a block has d rows and a multiple of d columns, so doubling d makes the blocks four times as large. Doubling the blocks only doubles them.`}
+            ja={`合計は、直前の${ratio >= 1 ? `${ratio.toFixed(2)}倍` : percent(ratio)}になりました。ブロックの中の行列は、縦も横もdに比例するので、dを2倍にするとブロックは4倍の大きさになります。ブロックの数を2倍にしても、2倍にしかなりません。`}
           />
         )}
       </Readout>

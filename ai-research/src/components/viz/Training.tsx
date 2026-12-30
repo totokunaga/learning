@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { T } from "../../i18n";
+import { percent } from "./scale";
 
 export type Trainable = { step: () => void };
 const finished = new Map<string, Trainable>();
@@ -41,7 +42,7 @@ export function Training({ progress }: { progress: number }) {
   return (
     <div className="viz-training" role="status">
       <span>
-        <T en={`Training in your browser, ${Math.round(progress * 100)}%`} ja={`ブラウザの中で学習中です（${Math.round(progress * 100)}%）`} />
+        <T en={`Training in your browser, ${percent(progress)}`} ja={`ブラウザの中で学習中です（${percent(progress)}）`} />
       </span>
       <span className="viz-training-bar">
         <span style={{ width: `${progress * 100}%` }} />

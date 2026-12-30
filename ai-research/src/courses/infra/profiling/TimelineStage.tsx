@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Bars, Canvas, Choice, Readout, Stats, ticks, toneColor, type Tone } from "../../../components/viz";
+import { Bars, Canvas, Choice, Readout, Stats, percent, ticks, toneColor, type Tone } from "../../../components/viz";
 import { IdleHatch } from "../shared/IdleHatch";
 import {
   ANSWERS,
@@ -210,8 +210,8 @@ export function TimelineStage() {
       <Stats
         items={[
           { name: { en: "Step time", ja: "1ステップの時間" }, value: ms(step, step) },
-          { name: { en: "GPU utilization, as nvidia-smi shows it", ja: "nvidia-smiが示すGPU使用率" }, value: `${(gpuUtilization(blocks) * 100).toFixed(0)}%` },
-          { name: { en: "MFU", ja: "MFU" }, value: `${(mfu(blocks) * 100).toFixed(0)}%` },
+          { name: { en: "GPU utilization, as nvidia-smi shows it", ja: "nvidia-smiが示すGPU使用率" }, value: percent(gpuUtilization(blocks)) },
+          { name: { en: "MFU", ja: "MFU" }, value: percent(mfu(blocks)) },
         ]}
       />
       <Choice label={{ en: "What limits this step?", ja: "このステップを遅くしているのは？" }} options={GUESSES} value={guess} onChange={setGuess} />

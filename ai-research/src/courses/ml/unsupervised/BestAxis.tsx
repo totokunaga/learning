@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { range } from "../../../lib/math";
 import { T, useT } from "../../../i18n";
-import { Canvas, Handle, Plot, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Canvas, Handle, Plot, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
 import { squareFrame } from "../shared/frame";
 import { MarkLegend } from "../shared/marks";
 import { CENTERED, kept, onAxis, principalAngle, shadow } from "./pca";
@@ -88,7 +88,7 @@ export function BestAxis() {
           y={[0, 1]}
           height={280}
           xFormat={(v) => `${v}°`}
-          yFormat={(v) => `${Math.round(v * 100)}%`}
+          yFormat={percent}
           xLabel={{ en: "Angle of the axis", ja: "軸の角度" }}
           yLabel={{ en: "Variance the shadows keep", ja: "影が保持する分散の割合" }}
           label={{ en: "The share of variance kept at each angle you have tried", ja: "試した角度ごとの、保持される分散の割合" }}
@@ -121,7 +121,7 @@ export function BestAxis() {
       </div>
       <Stats
         items={[
-          { name: { en: "Variance kept", ja: "保持される分散" }, value: `${(share * 100).toFixed(0)}%` },
+          { name: { en: "Variance kept", ja: "保持される分散" }, value: percent(share) },
           { name: { en: "Variance lost", ja: "失われる分散" }, value: `${(100 - share * 100).toFixed(0)}%` },
         ]}
       />
@@ -138,8 +138,8 @@ export function BestAxis() {
           />
         ) : (
           <T
-            en={`Describe each flower by its shadow alone, one number instead of two, and ${(share * 100).toFixed(0)}% of the variance is left. Can another angle keep more?`}
-            ja={`それぞれの花を影だけで、つまり2つの数の代わりに1つの数で表すと、分散の${(share * 100).toFixed(0)}%が保持されます。もっと多く保持できる角度はあるでしょうか？`}
+            en={`Describe each flower by its shadow alone, one number instead of two, and ${percent(share)} of the variance is left. Can another angle keep more?`}
+            ja={`それぞれの花を影だけで、つまり2つの数の代わりに1つの数で表すと、分散の${percent(share)}が保持されます。もっと多く保持できる角度はあるでしょうか？`}
           />
         )}
       </Readout>

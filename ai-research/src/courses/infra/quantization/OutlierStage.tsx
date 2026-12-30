@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { range } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Plot, Choice, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Plot, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
 import { WITH_OUTLIER } from "./gpt2";
 import { bitsPerWeight, errors, outlierThreshold, quantize, quantizeKeepingOutliers } from "./quantize";
 
@@ -77,7 +77,7 @@ export function OutlierStage() {
       <Stats
         items={[
           { name: { en: "Weights that became 0", ja: "0になった重み" }, value: `${err.zeroed} / 256` },
-          { name: { en: "Average error, as a share of the average size", ja: "平均の誤差（重みの平均の大きさに対する割合）" }, value: `${((err.meanAbs / meanSize) * 100).toFixed(0)}%` },
+          { name: { en: "Average error, as a share of the average size", ja: "平均の誤差（重みの平均の大きさに対する割合）" }, value: percent(err.meanAbs / meanSize) },
           { name: { en: "Bits per weight, scales included", ja: "スケールを含めた重み1つあたりのビット数" }, value: perWeight.toFixed(2) },
         ]}
       />

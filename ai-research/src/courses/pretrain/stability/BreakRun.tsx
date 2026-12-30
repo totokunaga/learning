@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Slider, Stats, toneColor, useRun } from "../../../components/viz";
-import { BASE, valPoints, type Point } from "../shared/run";
-import { smooth } from "../shared/smooth";
+import { Choice, Plot, Readout, Slider, Stats, useRun } from "../../../components/viz";
+import { LossPlot } from "../shared/LossPlot";
+import { BASE, type Point } from "../shared/run";
 import "../shared/pretrain.css";
 import { attempts, LETTER_LOSS, PEAKS, type Attempt, type Outcome } from "./breaking";
 
@@ -52,10 +52,6 @@ export function BreakRun() {
   const now = play.frame;
   const done = result !== null && !play.running;
   const run = result?.runs[shown];
-  const loss = smooth(
-    past.map((p) => Math.min(p.loss, TOP + 1)),
-    5,
-  ).map((v, i) => [past[i]!.step, v] as const);
   const broke = result ? result.runs.filter((r) => r.outcome === "broke").length : 0;
   const highest = run ? Math.max(...run.log.slice(10).map((p) => p.loss)) : 0;
 
@@ -92,27 +88,14 @@ export function BreakRun() {
       <div className="pre-two">
         <div>
           <div className="pre-cap">{t({ en: `Loss of start ${LETTERS[shown]}`, ja: `初期値${LETTERS[shown]}の損失` })}</div>
-          <Plot
-            x={[0, STEPS]}
+          <LossPlot
+            log={past}
             y={[1.8, TOP]}
-            height={230}
-            xLabel={{ en: "Step", ja: "ステップ" }}
-            yLabel={{ en: "Loss", ja: "損失" }}
+            window={5}
+            cap={TOP + 1}
             label={{ en: "Training and validation loss of one run", ja: "1回の学習の、学習データと検証データでの損失" }}
-            series={[
-              { id: "train", name: { en: "training loss, smoothed", ja: "学習データの損失（平滑化）" }, tone: 1, y: loss },
-              { id: "val", name: { en: "validation loss", ja: "検証データの損失" }, tone: 2, y: valPoints(past) },
-              { id: "letters", name: { en: "guessing letters by frequency", ja: "文字の頻度だけで当てる" }, tone: 4, y: () => LETTER_LOSS, dashed: true },
-            ]}
-          >
-            {(f) => (
-              <g style={{ fill: toneColor(2) }}>
-                {valPoints(past).map(([x, y]) => (
-                  <circle key={x} cx={f.x(x)} cy={f.y(y)} r={4} />
-                ))}
-              </g>
-            )}
-          </Plot>
+            extra={[{ id: "letters", name: { en: "guessing letters by frequency", ja: "文字の頻度だけで当てる" }, tone: 4, y: () => LETTER_LOSS, dashed: true }]}
+          />
         </div>
         <div>
           <div className="pre-cap">{t({ en: "Gradient norm, before clipping", ja: "クリッピング前の勾配ノルム" })}</div>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useLang, useT } from "../../../i18n";
-import { Bars, Legend, PlayerControls, Plot, Readout, Slider, Stats, plain, toneColor, usePlayer } from "../../../components/viz";
+import { Bars, Legend, PlayerControls, Plot, Readout, Slider, Stats, percent, plain, toneColor, usePlayer } from "../../../components/viz";
 import { BOOK, isWord, pieces } from "../shared/corpus";
 import { onceOnly, rankWords, readingStops, sampleRanks, zipfConstant } from "./zipf";
 
@@ -75,13 +75,13 @@ export function WordCounts() {
         items={[
           { name: { en: "Words read", ja: "読んだ単語" }, value: plain(read) },
           { name: { en: "Different words", ja: "単語の種類" }, value: plain(ranked.length) },
-          { name: { en: "Seen only once", ja: "1回しか出てこない単語" }, value: `${plain(once)} (${Math.round((once / ranked.length) * 100)}%)` },
+          { name: { en: "Seen only once", ja: "1回しか出てこない単語" }, value: `${plain(once)} (${percent(once / ranked.length)})` },
         ]}
       />
       <Readout>
         <T
-          en={`"${here.word}" is at rank ${plain(rank)} and appears ${count(here.count)}. ${fits ? `Zipf's law expects ${guess < 1 ? "less than once" : `about ${plain(Math.round(guess))}`}. ` : ""}${player.i === stops.length - 1 ? `Even after the whole text, ${Math.round((once / ranked.length) * 100)}% of the different words were seen a single time.` : "Read on and see whether the rare words go away."}`}
-          ja={`「${here.word}」は${plain(rank)}位で、${count(here.count)}出てきます。${fits ? `ジップの法則から予想される回数は${guess < 1 ? "1回未満" : `約${plain(Math.round(guess))}回`}です。` : ""}${player.i === stops.length - 1 ? `最後まで読んでも、単語の種類のうち${Math.round((once / ranked.length) * 100)}%は1回しか出てきません。` : "さらに読み進めて、めったに出てこない単語が減るかどうかを確かめましょう。"}`}
+          en={`"${here.word}" is at rank ${plain(rank)} and appears ${count(here.count)}. ${fits ? `Zipf's law expects ${guess < 1 ? "less than once" : `about ${plain(Math.round(guess))}`}. ` : ""}${player.i === stops.length - 1 ? `Even after the whole text, ${percent(once / ranked.length)} of the different words were seen a single time.` : "Read on and see whether the rare words go away."}`}
+          ja={`「${here.word}」は${plain(rank)}位で、${count(here.count)}出てきます。${fits ? `ジップの法則から予想される回数は${guess < 1 ? "1回未満" : `約${plain(Math.round(guess))}回`}です。` : ""}${player.i === stops.length - 1 ? `最後まで読んでも、単語の種類のうち${percent(once / ranked.length)}は1回しか出てきません。` : "さらに読み進めて、めったに出てこない単語が減るかどうかを確かめましょう。"}`}
         />
       </Readout>
     </div>

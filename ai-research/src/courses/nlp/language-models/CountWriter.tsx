@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, type Bi } from "../../../i18n";
-import { Bars, Readout, Slider, Stats, useTicker } from "../../../components/viz";
+import { Bars, Readout, Slider, Stats, percent, useTicker } from "../../../components/viz";
 import { rng } from "../../../lib/math";
 import { BOOK, isWord, pieces } from "../shared/corpus";
 import { copiedRuns, countNGrams, follow, onlyOneChoice, write } from "./ngram";
@@ -98,7 +98,7 @@ export function CountWriter() {
         </div>
         <Stats
           items={[
-            { name: { en: "contexts with only one known next word", ja: "次の単語が1つしか知られていない文脈" }, value: `${Math.round(single * 100)}%` },
+            { name: { en: "contexts with only one known next word", ja: "次の単語が1つしか知られていない文脈" }, value: percent(single) },
             { name: { en: "longest stretch copied", ja: "そのまま写した最長の部分" }, value: <T en={`${longest} words`} ja={`${longest}語`} /> },
           ]}
         />

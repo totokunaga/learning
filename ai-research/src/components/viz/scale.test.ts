@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { plain, powerOfTen, scale, ticks } from "./scale";
+import { plain, powerOfTen, scale, ticks, twoDecimals } from "./scale";
 
 describe("scale", () => {
   it("maps values to pixels and back, on both kinds of scale", () => {
@@ -18,5 +18,6 @@ describe("scale", () => {
   it("writes powers and negatives with real signs", () => {
     expect(powerOfTen(1e-4)).toBe("10⁻⁴");
     expect(plain(-1.5)).toBe("−1.5");
+    expect(twoDecimals(-1234.567)).toBe("−1,234.57");
   });
 });

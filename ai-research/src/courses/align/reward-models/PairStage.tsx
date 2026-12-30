@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Bars, Choice, Readout, Stats } from "../../../components/viz";
+import { Bars, Choice, Readout, Stats, percent } from "../../../components/viz";
 import { T, useLang, useT, type Bi } from "../../../i18n";
 import { ANSWERS, chanceFirst, fit, guessedRight, PAIRS, RIGHT_WRONG_PAIRS, score, simulate, wrongOverRight, type AnswerId, type Feature, type Label, type LabelerId } from "./bt";
 
@@ -106,9 +106,9 @@ export function PairStage() {
       <Stats
         items={[
           { name: { en: "labels so far", ja: "これまでのラベル" }, value: String(labels.length) },
-          { name: { en: "scorer guessed the label first", ja: "スコアラーが先に当てた割合" }, value: labels.length > 1 ? `${Math.round(guessed * 100)}%` : "−" },
+          { name: { en: "scorer guessed the label first", ja: "スコアラーが先に当てた割合" }, value: labels.length > 1 ? percent(guessed) : "−" },
           { name: { en: "wrong answer above a right one", ja: "正しい答えより上の間違った答え" }, value: `${backwards} / ${RIGHT_WRONG_PAIRS}` },
-          { name: { en: "next pair, chance it picks the first", ja: "次の組で1つ目を選ぶ確率" }, value: `${Math.round(guessFirst * 100)}%` },
+          { name: { en: "next pair, chance it picks the first", ja: "次の組で1つ目を選ぶ確率" }, value: percent(guessFirst) },
         ]}
       />
       <Readout>
@@ -124,8 +124,8 @@ export function PairStage() {
           />
         ) : who === "careless" ? (
           <T
-            en={`Three labels in ten are coin flips here, so the labels contradict each other. The scorer can only guess ${Math.round(guessed * 100)}% of them, and its weights stay smaller. Noisy labels make a less sure reward model.`}
-            ja={`ここでは、ラベルの10個に3個がコインを投げて決めたようなものなので、ラベルどうしが食い違います。スコアラーが先に当てられるのは${Math.round(guessed * 100)}%だけで、重みも小さいままです。ノイズの多いラベルからは、自信のない報酬モデルができます。`}
+            en={`Three labels in ten are coin flips here, so the labels contradict each other. The scorer can only guess ${percent(guessed)} of them, and its weights stay smaller. Noisy labels make a less sure reward model.`}
+            ja={`ここでは、ラベルの10個に3個がコインを投げて決めたようなものなので、ラベルどうしが食い違います。スコアラーが先に当てられるのは${percent(guessed)}だけで、重みも小さいままです。ノイズの多いラベルからは、自信のない報酬モデルができます。`}
           />
         ) : (
           <T

@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { range, rng, sampleIndex } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Stats, plain, toneColor, useTicker } from "../../../components/viz";
+import { Canvas, Choice, Readout, Stats, toneColor, twoDecimals, useTicker } from "../../../components/viz";
 import { Columns } from "./Columns";
 import { averageQuestions, bestPlan, entropy, layout, pathTo, PRESETS, questionsFor, surprise, withShare, type Plan, type PresetId } from "./questions";
 import "./Lesson.css";
@@ -20,7 +20,6 @@ const LABELS: Readonly<Record<Pick, Bi>> = {
   sure: { en: "Almost certain", ja: "ほぼ確実" },
   own: { en: "Your own", ja: "自分で作る" },
 };
-const two = (v: number) => plain(Number(v.toFixed(2)));
 /** About how wide a label is, since Japanese characters are nearly twice as wide as Latin ones. */
 const widthOf = (s: string) => [...s].reduce((n, c) => n + (c > "\u2fff" ? 13.5 : 7.4), 0);
 
@@ -153,9 +152,9 @@ export function BestQuestions() {
       </div>
       <Stats
         items={[
-          { name: { en: "Entropy", ja: "エントロピー" }, value: t({ en: `${two(h)} bits`, ja: `${two(h)}ビット` }) },
-          { name: { en: "Average questions, calculated", ja: "質問回数の平均（計算値）" }, value: two(average) },
-          { name: { en: "Average in your rounds", ja: "質問回数の平均（試した結果）" }, value: tally.rounds ? t({ en: `${two(tally.asked / tally.rounds)} over ${tally.rounds} ${tally.rounds === 1 ? "day" : "days"}`, ja: `${two(tally.asked / tally.rounds)}（${tally.rounds}日分）` }) : "–" },
+          { name: { en: "Entropy", ja: "エントロピー" }, value: t({ en: `${twoDecimals(h)} bits`, ja: `${twoDecimals(h)}ビット` }) },
+          { name: { en: "Average questions, calculated", ja: "質問回数の平均（計算値）" }, value: twoDecimals(average) },
+          { name: { en: "Average in your rounds", ja: "質問回数の平均（試した結果）" }, value: tally.rounds ? t({ en: `${twoDecimals(tally.asked / tally.rounds)} over ${tally.rounds} ${tally.rounds === 1 ? "day" : "days"}`, ja: `${twoDecimals(tally.asked / tally.rounds)}（${tally.rounds}日分）` }) : "–" },
         ]}
       />
       <Readout>
@@ -166,13 +165,13 @@ export function BestQuestions() {
           />
         ) : average - h > 0.3 ? (
           <T
-            en={`You are nearly sure before you ask, so the entropy is only ${two(h)} bits. But you cannot ask less than one question a day. To get closer to the entropy, you would ask about several days in one question.`}
-            ja={`聞く前からほとんどわかっているので、エントロピーは${two(h)}ビットしかありません。ただし、質問を1日1回より減らすことはできません。エントロピーにさらに近づけるには、数日分をまとめて1つの質問で聞く必要があります。`}
+            en={`You are nearly sure before you ask, so the entropy is only ${twoDecimals(h)} bits. But you cannot ask less than one question a day. To get closer to the entropy, you would ask about several days in one question.`}
+            ja={`聞く前からほとんどわかっているので、エントロピーは${twoDecimals(h)}ビットしかありません。ただし、質問を1日1回より減らすことはできません。エントロピーにさらに近づけるには、数日分をまとめて1つの質問で聞く必要があります。`}
           />
         ) : (
           <T
-            en={`The likely weather gets few questions, and the rare weather gets more. The average is ${two(average)}, and the entropy is ${two(h)}. No plan can have an average below the entropy.`}
-            ja={`起こりやすい天気には少ない質問で、めったにない天気には多い質問でたどり着きます。平均は${two(average)}回、エントロピーは${two(h)}ビットです。どんな聞き方をしても、平均がエントロピーを下回ることはありません。`}
+            en={`The likely weather gets few questions, and the rare weather gets more. The average is ${twoDecimals(average)}, and the entropy is ${twoDecimals(h)}. No plan can have an average below the entropy.`}
+            ja={`起こりやすい天気には少ない質問で、めったにない天気には多い質問でたどり着きます。平均は${twoDecimals(average)}回、エントロピーは${twoDecimals(h)}ビットです。どんな聞き方をしても、平均がエントロピーを下回ることはありません。`}
           />
         )}
       </Readout>

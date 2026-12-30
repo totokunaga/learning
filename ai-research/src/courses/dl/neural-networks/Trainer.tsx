@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { range } from "../../../lib/math";
 import { T, type Bi } from "../../../i18n";
-import { Canvas, Choice, Plot, Readout, Slider, Stats, toneColor, useTicker, type Frame, type Point as XY } from "../../../components/viz";
+import { Canvas, Choice, Plot, Readout, Slider, Stats, percent, toneColor, useTicker, type Frame, type Point as XY } from "../../../components/viz";
 import { copyNet, type Act, type Net } from "../shared/net";
 import { Example, Heat, ZeroLine } from "../shared/Heat";
 import { answer, newNet, points, score, train, type DataId } from "./train";
@@ -152,7 +152,7 @@ export function Trainer() {
         items={[
           { name: { en: "Steps", ja: "ステップ" }, value: run.rounds.toLocaleString("en-US") },
           { name: { en: "Loss", ja: "損失" }, value: now.loss.toFixed(3) },
-          { name: { en: "Points it gets right", ja: "正しく分けた点" }, value: `${(now.accuracy * 100).toFixed(0)}%` },
+          { name: { en: "Points it gets right", ja: "正しく分けた点" }, value: percent(now.accuracy) },
         ]}
       />
       <Readout>

@@ -71,7 +71,7 @@ export function Scatter() {
           </>
         )}
       </Plot>
-      <div className="lt-legend">
+      <div className="viz-legend">
         <span>
           <i style={{ color: "var(--text)" }} />
           <T en="True rule" ja="本当の規則" />

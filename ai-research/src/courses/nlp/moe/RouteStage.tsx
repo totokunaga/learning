@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useLang, useT } from "../../../i18n";
-import { Bars, Readout, Slider, type Tone } from "../../../components/viz";
+import { Bars, Readout, Slider, percent, type Tone } from "../../../components/viz";
 import { range } from "../../../lib/math";
 import { has } from "../embeddings/vectors";
 import { Sentence } from "../shared/Sentence";
@@ -80,7 +80,7 @@ export function RouteStage() {
           <p className="nl-cap">
             <T en={`What the router says about "${words[picked] ?? ""}"`} ja={`「${words[picked] ?? ""}」についてのルーターの確率`} />
           </p>
-          <Bars bars={range(EXPERTS).map((e) => ({ id: String(e), name: letter(e), value: now?.chances[e] ?? 0, tone: toneOf(e), off: !now?.picked.some((p) => p.expert === e) }))} max={1} format={(v) => `${Math.round(v * 100)}%`} />
+          <Bars bars={range(EXPERTS).map((e) => ({ id: String(e), name: letter(e), value: now?.chances[e] ?? 0, tone: toneOf(e), off: !now?.picked.some((p) => p.expert === e) }))} max={1} format={percent} />
         </div>
         <div>
           <p className="nl-cap">

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Bars, Choice, Readout, Slider, Stats } from "../../../components/viz";
-import { percent } from "../shared/percent";
+import { Bars, Choice, Readout, Slider, Stats, percent } from "../../../components/viz";
+import { hedgedPercent } from "../shared/percent";
 import { NEW_SENTENCE, TEXT, guess, hideable, visible, vocabulary, type Mode } from "./hide";
 
 const MODES: Readonly<Record<Mode, Bi>> = {
@@ -69,7 +69,7 @@ export function HideWords() {
           <div className="ssl-head">
             <T en="What the small model guesses" ja="小さなモデルの予測" />
           </div>
-          <Bars bars={guesses.slice(0, 5).map((g) => ({ id: g.word, name: g.word, value: g.p, tone: g.word === answer ? 3 : 1 }))} max={1} format={(v) => `${(v * 100).toFixed(0)}%`} />
+          <Bars bars={guesses.slice(0, 5).map((g) => ({ id: g.word, name: g.word, value: g.p, tone: g.word === answer ? 3 : 1 }))} max={1} format={percent} />
           <p className="ssl-note">
             <T en="Green marks the hidden word." ja="緑の棒が、隠した単語です。" />
           </p>
@@ -89,13 +89,13 @@ export function HideWords() {
           <T en="The model has read nothing, so every word looks equally likely." ja="モデルはまだ何も読んでいないので、どの単語も同じくらいありそうに見えています。" />
         ) : best.word === answer ? (
           <T
-            en={`The best guess is "${best.word}", with a probability of ${percent(best.p).en}, and it is right. The sentence itself held the answer.`}
-            ja={`いちばんの予測は「${best.word}」（確率${percent(best.p).ja}）で、正解です。正解は、文そのものの中にありました。`}
+            en={`The best guess is "${best.word}", with a probability of ${hedgedPercent(best.p).en}, and it is right. The sentence itself held the answer.`}
+            ja={`いちばんの予測は「${best.word}」（確率${hedgedPercent(best.p).ja}）で、正解です。正解は、文そのものの中にありました。`}
           />
         ) : (
           <T
-            en={`The best guess is "${best.word}", with a probability of ${percent(best.p).en}. The hidden word is "${answer}", which got ${percent(right).en}. This gap is the loss that training would lower.`}
-            ja={`いちばんの予測は「${best.word}」（確率${percent(best.p).ja}）です。隠した単語は「${answer}」で、その確率は${percent(right).ja}でした。学習では、このような外れを損失として測り、小さくしていきます。`}
+            en={`The best guess is "${best.word}", with a probability of ${hedgedPercent(best.p).en}. The hidden word is "${answer}", which got ${hedgedPercent(right).en}. This gap is the loss that training would lower.`}
+            ja={`いちばんの予測は「${best.word}」（確率${hedgedPercent(best.p).ja}）です。隠した単語は「${answer}」で、その確率は${hedgedPercent(right).ja}でした。学習では、このような外れを損失として測り、小さくしていきます。`}
           />
         )}
       </Readout>

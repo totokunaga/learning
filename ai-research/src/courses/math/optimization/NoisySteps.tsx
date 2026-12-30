@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, PlayerControls, Plot, Readout, Stats, plain, toneColor, usePlayer, type Point } from "../../../components/viz";
+import { Choice, PlayerControls, Plot, Readout, Stats, toneColor, twoDecimals, usePlayer, type Point } from "../../../components/viz";
 import { sampleGrid } from "../shared/contour";
 import { ContourLayer, SquareMap } from "../shared/SquareMap";
 import { BATCHES, BEST, EXAMPLES, lossOf, PASSES, train, type BatchSize } from "./noisy";
@@ -16,7 +16,6 @@ const B = [-0.5, 2.6] as const;
 const GRID = sampleGrid((a, b) => lossOf([a, b]), A, B, 40);
 const LEVELS = [0.14, 0.25, 0.45, 0.8, 1.3, 2, 3, 4.2, 5.6] as const;
 const TOTAL = EXAMPLES.length * PASSES;
-const two = (v: number) => plain(Number(v.toFixed(2)));
 
 export function NoisySteps() {
   const t = useT();
@@ -93,14 +92,14 @@ export function NoisySteps() {
         items={[
           { name: { en: "Examples read", ja: "読んだ例の数" }, value: `${now.read} / ${TOTAL}` },
           { name: { en: "Steps taken", ja: "進んだステップ数" }, value: player.i },
-          { name: { en: "Loss on all the data", ja: "全データでの損失" }, value: two(now.loss) },
+          { name: { en: "Loss on all the data", ja: "全データでの損失" }, value: twoDecimals(now.loss) },
         ]}
       />
       <div className="opt-final">
         <span>{t({ en: `Loss after reading ${TOTAL} examples:`, ja: `${TOTAL}個読んだ時点での損失：` })}</span>
         {BATCHES.map((b, i) => (
           <span key={b} className={b === size ? "on" : undefined}>
-            {t(SIZES[`${b}`])} <b>{seen.has(b) ? two(finals[i]!) : "?"}</b>
+            {t(SIZES[`${b}`])} <b>{seen.has(b) ? twoDecimals(finals[i]!) : "?"}</b>
           </span>
         ))}
         <button

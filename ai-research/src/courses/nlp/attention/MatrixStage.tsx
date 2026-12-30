@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, useLang, useT, type Bi } from "../../../i18n";
-import { Choice, MatrixGrid, Readout } from "../../../components/viz";
+import { Choice, MatrixGrid, Readout, percent } from "../../../components/viz";
 import { Sentence } from "../shared/Sentence";
 import { rowsThatChange, runHead, wordsOf, type HeadName, type Mood } from "./sentence";
 
@@ -84,13 +84,13 @@ export function MatrixStage() {
           )
         ) : head === "who" ? (
           <T
-            en={`"${words[row]}" takes ${Math.round(weights[top]! * 100)}% of its mix from "${words[top]}". Its output is ${who!.toFixed(2)} for "who". Verbs and pronouns ask in this head, and the noun answers.`}
-            ja={`「${words[row]}」は、${Math.round(weights[top]! * 100)}%を「${words[top]}」から受け取り、「だれ」の値は${who!.toFixed(2)}になりました。このヘッドでは、動詞と代名詞がたずね、名詞が答えます。`}
+            en={`"${words[row]}" takes ${percent(weights[top]!)} of its mix from "${words[top]}". Its output is ${who!.toFixed(2)} for "who". Verbs and pronouns ask in this head, and the noun answers.`}
+            ja={`「${words[row]}」は、${percent(weights[top]!)}を「${words[top]}」から受け取り、「だれ」の値は${who!.toFixed(2)}になりました。このヘッドでは、動詞と代名詞がたずね、名詞が答えます。`}
           />
         ) : (
           <T
-            en={`"${words[row]}" takes ${Math.round(weights[top]! * 100)}% of its mix from "${words[top]}". Its output is ${how!.toFixed(2)} for "feeling". Without a mask, ${early} earlier words already depend on the last word.`}
-            ja={`「${words[row]}」は、${Math.round(weights[top]! * 100)}%を「${words[top]}」から受け取り、「気分」の値は${how!.toFixed(2)}になりました。マスクがないので、最後の単語より前にある${early}つの単語も、すでに最後の単語に左右されています。`}
+            en={`"${words[row]}" takes ${percent(weights[top]!)} of its mix from "${words[top]}". Its output is ${how!.toFixed(2)} for "feeling". Without a mask, ${early} earlier words already depend on the last word.`}
+            ja={`「${words[row]}」は、${percent(weights[top]!)}を「${words[top]}」から受け取り、「気分」の値は${how!.toFixed(2)}になりました。マスクがないので、最後の単語より前にある${early}つの単語も、すでに最後の単語に左右されています。`}
           />
         )}
       </Readout>

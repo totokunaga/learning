@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T } from "../../../i18n";
-import { Bars, Readout, Slider } from "../../../components/viz";
+import { Bars, Readout, Slider, percent } from "../../../components/viz";
 import { MIXTRAL, PUBLISHED, stored, usedPerToken, type Design } from "./sizes";
 
 const billions = (v: number) => `${(v / 1e9).toFixed(1)}B`;
@@ -44,13 +44,13 @@ export function SizeStage() {
       <Readout>
         {mixtral ? (
           <T
-            en={`This is Mixtral 8x7B, and the total matches the published ${billions(all)}. Each token uses ${Math.round((used / all) * 100)}% of the weights. But any token may call any expert, so all of them have to stay in memory.`}
-            ja={`これはMixtral 8x7Bで、合計は公開されている${billions(all)}と一致します。1つのトークンが使うのは、重みの${Math.round((used / all) * 100)}%です。しかし、どのトークンがどのエキスパートを使うかはわからないので、すべてをメモリに置いておく必要があります。`}
+            en={`This is Mixtral 8x7B, and the total matches the published ${billions(all)}. Each token uses ${percent(used / all)} of the weights. But any token may call any expert, so all of them have to stay in memory.`}
+            ja={`これはMixtral 8x7Bで、合計は公開されている${billions(all)}と一致します。1つのトークンが使うのは、重みの${percent(used / all)}です。しかし、どのトークンがどのエキスパートを使うかはわからないので、すべてをメモリに置いておく必要があります。`}
           />
         ) : (
           <T
-            en={`Each token uses ${billions(used)} of ${billions(all)}, or ${Math.round((used / all) * 100)}%. The number of experts only fills memory. The number used for each token, and their width, decide how much work a token costs.`}
-            ja={`1つのトークンは、${billions(all)}のうち${billions(used)}（${Math.round((used / all) * 100)}%）を使います。エキスパートの数を増やしても、増えるのはメモリだけです。トークン1つの計算量を決めるのは、使うエキスパートの数と幅です。`}
+            en={`Each token uses ${billions(used)} of ${billions(all)}, or ${percent(used / all)}. The number of experts only fills memory. The number used for each token, and their width, decide how much work a token costs.`}
+            ja={`1つのトークンは、${billions(all)}のうち${billions(used)}（${percent(used / all)}）を使います。エキスパートの数を増やしても、増えるのはメモリだけです。トークン1つの計算量を決めるのは、使うエキスパートの数と幅です。`}
           />
         )}
       </Readout>
@@ -89,7 +89,7 @@ export function SizeStage() {
                   <span className="mo-share" aria-hidden>
                     <span style={{ width: `${(p.active / p.total) * 100}%` }} />
                   </span>
-                  {((p.active / p.total) * 100).toFixed(0)}%
+                  {percent(p.active / p.total)}
                 </td>
               </tr>
             ))}

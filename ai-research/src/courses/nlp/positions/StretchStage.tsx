@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Slider, Stats, toneColor } from "../../../components/viz";
+import { Canvas, Choice, Readout, Slider, Stats, percent, toneColor } from "../../../components/viz";
 import { DIALS, reach, unseen } from "./rope";
 
 const TRAINED = 32;
@@ -76,7 +76,7 @@ export function StretchStage() {
       <div className="po-gap">
         <Stats
           items={[
-            { name: { en: "pairs further apart than any in training", ja: "学習にはない距離だけ離れた組" }, value: `${Math.round(unseen(length, TRAINED) * 100)}%` },
+            { name: { en: "pairs further apart than any in training", ja: "学習にはない距離だけ離れた組" }, value: percent(unseen(length, TRAINED)) },
             { name: { en: "dials with unseen angles", ja: "見たことのない角度が出る文字盤" }, value: String(outside) },
             { name: { en: "turn between neighbors, dial 1", ja: "隣どうしの角度の差（文字盤1）" }, value: `${step.toFixed(0)}°` },
           ]}

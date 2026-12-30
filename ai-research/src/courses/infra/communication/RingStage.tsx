@@ -2,7 +2,7 @@ import { useState } from "react";
 import { motion } from "motion/react";
 import { range } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, PlayerControls, Readout, Stats, toneColor, usePlayer } from "../../../components/viz";
+import { Canvas, Choice, PlayerControls, Readout, Stats, percent, toneColor, usePlayer } from "../../../components/viz";
 import { gradients, ringAllReduce } from "./ring";
 
 type Count = "3" | "4" | "5";
@@ -48,9 +48,15 @@ export function RingStage() {
           const y = (g: number) => 34 + g * 58;
           return (
             <>
+              {/* "chunk 1" is too wide for a narrow column, so a narrow screen names the row once and numbers the columns. */}
+              {narrow && (
+                <text x={28} y={14} textAnchor="middle" className="comm-chunk">
+                  {t({ en: "chunk", ja: "チャンク" })}
+                </text>
+              )}
               {range(n).map((c) => (
                 <text key={c} x={x(c) + cw / 2} y={14} textAnchor="middle" className="comm-chunk">
-                  {t({ en: `chunk ${c + 1}`, ja: `チャンク${c + 1}` })}
+                  {narrow ? c + 1 : t({ en: `chunk ${c + 1}`, ja: `チャンク${c + 1}` })}
                 </text>
               ))}
               {range(n).map((g) => (
@@ -119,8 +125,8 @@ export function RingStage() {
       <Stats
         items={[
           { name: { en: "Chunks each GPU has sent", ja: "各GPUが送ったチャンク" }, value: `${sent} / ${2 * (n - 1)}` },
-          { name: { en: "As a share of its array", ja: "自分の配列に対する割合" }, value: `${((sent / n) * 100).toFixed(0)}%` },
-          { name: { en: "If every GPU sent everything to every other", ja: "全GPUが全部を互いに送ると" }, value: `${(n - 1) * 100}%` },
+          { name: { en: "As a share of its array", ja: "自分の配列に対する割合" }, value: percent(sent / n) },
+          { name: { en: "If every GPU sent everything to every other", ja: "全GPUが全部を互いに送ると" }, value: percent(n - 1) },
         ]}
       />
       <Readout>

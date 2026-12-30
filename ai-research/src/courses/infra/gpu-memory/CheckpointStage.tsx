@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { T, type Bi } from "../../../i18n";
-import { Canvas, Plot, PlayerControls, Readout, Slider, Stats, toneColor, usePlayer } from "../../../components/viz";
+import { Canvas, Plot, PlayerControls, Readout, Slider, Stats, percent, toneColor, usePlayer } from "../../../components/viz";
 import { memoryCurve, schedule, summarize, type Phase } from "./checkpoint";
 
 const LAYERS = 16;
@@ -74,7 +74,7 @@ export function CheckpointStage() {
   const sum = summarize(steps);
   const player = usePlayer(steps.length, 450);
   const step = steps[player.i]!;
-  const extra = ((sum.time - ALL_SUM.time) / ALL_SUM.time) * 100;
+  const extra = (sum.time - ALL_SUM.time) / ALL_SUM.time;
 
   return (
     <div>
@@ -119,7 +119,7 @@ export function CheckpointStage() {
         items={[
           { name: { en: "Most inputs held at once", ja: "同時に持つ入力の最大数" }, value: `${sum.peak} / ${ALL_SUM.peak}` },
           { name: { en: "Layers run forward again", ja: "もう一度順伝播する層" }, value: sum.recomputed },
-          { name: { en: "Extra time", ja: "増える時間" }, value: `+${extra.toFixed(0)}%` },
+          { name: { en: "Extra time", ja: "増える時間" }, value: `+${percent(extra)}` },
         ]}
       />
       <Readout>

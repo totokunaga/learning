@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, useLang, type Bi } from "../../../i18n";
-import { Bars, Canvas, Choice, Legend, PlayerControls, Readout, Stats, plain, toneColor, usePlayer } from "../../../components/viz";
+import { Bars, Canvas, Choice, Legend, PlayerControls, Readout, Stats, plain, toneColor, twoDecimals, usePlayer } from "../../../components/viz";
 import { guesses, perplexity, read, train, type Reach } from "./letters";
 import { SAMPLES, STORY, type SampleId } from "./story";
 import "./Lesson.css";
@@ -23,7 +23,6 @@ const TOP = 10;
 const rowOn = (narrow: boolean, n: number) => (narrow && n > 17 ? 15 : n);
 const show = (c: string) => (c === " " ? "␣" : c);
 const one = (v: number) => plain(Number(v.toFixed(1)));
-const two = (v: number) => plain(Number(v.toFixed(2)));
 
 export function LetterReader() {
   const t = useT();
@@ -92,7 +91,7 @@ export function LetterReader() {
       <Stats
         items={[
           { name: { en: "Surprise at this letter", ja: "この文字に対する驚き" }, value: t({ en: `${one(now.bits)} bits`, ja: `${one(now.bits)}ビット` }) },
-          { name: { en: "Average so far: cross-entropy", ja: "ここまでの平均（交差エントロピー）" }, value: t({ en: `${two(now.average)} bits`, ja: `${two(now.average)}ビット` }) },
+          { name: { en: "Average so far: cross-entropy", ja: "ここまでの平均（交差エントロピー）" }, value: t({ en: `${twoDecimals(now.average)} bits`, ja: `${twoDecimals(now.average)}ビット` }) },
           { name: { en: "Perplexity", ja: "パープレキシティ" }, value: one(perplexity(now.average)) },
         ]}
       />
@@ -104,13 +103,13 @@ export function LetterReader() {
           />
         ) : perplexity(now.average) > model.alphabet.length ? (
           <T
-            en={`The average surprise is ${two(now.average)} bits, a perplexity of ${one(perplexity(now.average))}. The text only uses ${model.alphabet.length} different characters, so this is worse than guessing blindly. The model was sure of itself, and it was wrong.`}
-            ja={`驚きの平均は${two(now.average)}ビットで、パープレキシティは${one(perplexity(now.average))}です。使われる文字は${model.alphabet.length}種類しかないので、当てずっぽうより悪い成績です。モデルは自信を持って予測し、それが外れたのです。`}
+            en={`The average surprise is ${twoDecimals(now.average)} bits, a perplexity of ${one(perplexity(now.average))}. The text only uses ${model.alphabet.length} different characters, so this is worse than guessing blindly. The model was sure of itself, and it was wrong.`}
+            ja={`驚きの平均は${twoDecimals(now.average)}ビットで、パープレキシティは${one(perplexity(now.average))}です。使われる文字は${model.alphabet.length}種類しかないので、当てずっぽうより悪い成績です。モデルは自信を持って予測し、それが外れたのです。`}
           />
         ) : (
           <T
-            en={`Over the whole text, the average surprise is ${two(now.average)} bits. The model was as unsure as if it had picked among ${one(perplexity(now.average))} equally likely letters each time.`}
-            ja={`文章全体での驚きの平均は${two(now.average)}ビットです。つまり、モデルは毎回、同じ確率の${one(perplexity(now.average))}個の文字から1つを選ぶのと同じくらい迷っていました。`}
+            en={`Over the whole text, the average surprise is ${twoDecimals(now.average)} bits. The model was as unsure as if it had picked among ${one(perplexity(now.average))} equally likely letters each time.`}
+            ja={`文章全体での驚きの平均は${twoDecimals(now.average)}ビットです。つまり、モデルは毎回、同じ確率の${one(perplexity(now.average))}個の文字から1つを選ぶのと同じくらい迷っていました。`}
           />
         )}
       </Readout>
@@ -126,7 +125,7 @@ export function LetterReader() {
               off: k !== Number(reach),
             }))}
             max={TOP}
-            format={two}
+            format={twoDecimals}
           />
         </div>
       )}

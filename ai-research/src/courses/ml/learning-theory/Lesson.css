@@ -7,8 +7,5 @@
 .lt-case:hover { border-color: var(--muted); }
 .lt-case.bad { border-color: var(--bad); }
 .lt-case.on { border-color: var(--accent); }
-.lt-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; font-size: .88rem; }
-.lt-legend i { display: inline-block; width: 18px; margin-right: 6px; border-top: 3px solid currentColor; vertical-align: middle; }
-.lt-legend i.dashed { border-top-style: dashed; }
 .lt-errors { margin-top: 18px; }
 @media (max-width: 700px) { .lt-pair { grid-template-columns: minmax(0, 1fr); } }

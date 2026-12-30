@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Readout, Stats, toneColor, ticks } from "../../../components/viz";
+import { Canvas, Choice, Readout, Stats, percent, toneColor, ticks } from "../../../components/viz";
 import { ASSUMED, timeline } from "./overlap";
 
 type When = "overlap" | "after";
@@ -114,7 +114,7 @@ export function OverlapStage() {
           { name: { en: "Backward pass", ja: "バックワードパス" }, value: ms(tl.backward) },
           { name: { en: `All-reduces (${tl.buckets})`, ja: `All-Reduce（${tl.buckets}回）` }, value: ms(tl.comm) },
           { name: { en: "Whole step", ja: "ステップ全体" }, value: ms(tl.step) },
-          { name: { en: "Communication hidden", ja: "隠せた通信" }, value: `${Math.max(0, hidden * 100).toFixed(0)}%` },
+          { name: { en: "Communication hidden", ja: "隠せた通信" }, value: percent(Math.max(0, hidden)) },
         ]}
       />
       <Readout>
@@ -135,8 +135,8 @@ export function OverlapStage() {
           />
         ) : (
           <T
-            en={`Each bucket's all-reduce runs while the backward pass works on earlier layers. ${Math.max(0, hidden * 100).toFixed(0)}% of the communication is hidden. Only the all-reduces of the first layers, which finish last, still run after the backward pass.`}
-            ja={`各バケットのAll-Reduceは、バックワードパスが前のほうの層を計算している間に進みます。通信の${Math.max(0, hidden * 100).toFixed(0)}%が隠れています。バックワードパスのあとまで残るのは、最後に終わる最初のほうの層のAll-Reduceだけです。`}
+            en={`Each bucket's all-reduce runs while the backward pass works on earlier layers. ${percent(Math.max(0, hidden))} of the communication is hidden. Only the all-reduces of the first layers, which finish last, still run after the backward pass.`}
+            ja={`各バケットのAll-Reduceは、バックワードパスが前のほうの層を計算している間に進みます。通信の${percent(Math.max(0, hidden))}が隠れています。バックワードパスのあとまで残るのは、最後に終わる最初のほうの層のAll-Reduceだけです。`}
           />
         )}
       </Readout>

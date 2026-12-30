@@ -4,7 +4,7 @@ import { T, useT, type Bi } from "../../../i18n";
 import { Choice, Handle, Plot, Readout, Stats, toneColor, useRun, type Frame, type Point } from "../../../components/viz";
 import { contour } from "../shared/contour";
 import { Mark, MarkLegend } from "../shared/marks";
-import { percent } from "../shared/percent";
+import { hedgedPercent } from "../shared/percent";
 import { DATASETS, DOMAIN, probability, train, type Classifier, type DatasetId, type FeatureSet, type Fit, type Flower, type Label } from "./classifier";
 
 const KIND = {
@@ -154,8 +154,8 @@ export function Flowers() {
         ) : (
           <>
             <T
-              en={`The model says the new flower is virginica with a probability of ${percent(p).en}. `}
-              ja={`モデルは、新しい花がvirginicaである確率を${percent(p).ja}と予測しています。`}
+              en={`The model says the new flower is virginica with a probability of ${hedgedPercent(p).en}. `}
+              ja={`モデルは、新しい花がvirginicaである確率を${hedgedPercent(p).ja}と予測しています。`}
             />
             {fit!.right === data.length ? (
               <T en="Every training flower is on its own side of the thick boundary line." ja="学習用の花は、すべて境界線の正しい側にあります。" />

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { T, useT, type Bi } from "../../../i18n";
-import { Choice, Plot, Readout, Slider, Stats, toneColor, useRun } from "../../../components/viz";
+import { Choice, Plot, Readout, Slider, Stats, useRun } from "../../../components/viz";
+import { LossPlot } from "../shared/LossPlot";
 import { BASE, rateAt, train, valPoints, type Decay, type Point, type Schedule } from "../shared/run";
-import { smooth } from "../shared/smooth";
 import "../shared/pretrain.css";
 
 const PEAKS = [0.001, 0.002, 0.003, 0.005, 0.01, 0.02, 0.03, 0.05, 0.1] as const;
@@ -34,10 +34,6 @@ export function ShapeSchedule() {
     setLast(result);
     play.start(r.log.filter((p) => p.step % 5 === 0));
   };
-  const loss = smooth(
-    shown.map((p) => p.loss),
-    6,
-  ).map((v, i) => [shown[i]!.step, v] as const);
   const top = Math.max(PEAKS[peakAt]!, ...(last ? [last.schedule.peak] : [])) * 1.12;
 
   return (
@@ -67,27 +63,13 @@ export function ShapeSchedule() {
         {(f) => now && <circle cx={f.x(now.step)} cy={f.y(now.rate)} r={5} style={{ fill: "var(--text)" }} />}
       </Plot>
       <div className="pre-cap">{t({ en: "Loss of the run", ja: "学習中の損失" })}</div>
-      <Plot
-        x={[0, STEPS]}
+      <LossPlot
+        log={shown}
         y={[1.6, 3.6]}
-        height={230}
-        xLabel={{ en: "Step", ja: "ステップ" }}
-        yLabel={{ en: "Loss", ja: "損失" }}
+        window={6}
         label={{ en: "Training and validation loss of the small model", ja: "小さなモデルの、学習データと検証データでの損失" }}
-        series={[
-          { id: "train", name: { en: "training loss, smoothed", ja: "学習データの損失（平滑化）" }, tone: 1, y: loss },
-          { id: "val", name: { en: "validation loss", ja: "検証データの損失" }, tone: 2, y: valPoints(shown) },
-          ...(before ? [{ id: "before", name: { en: "validation loss, run before", ja: "前回の検証データの損失" }, tone: 4 as const, y: valPoints(before.log), dashed: true }] : []),
-        ]}
-      >
-        {(f) => (
-          <g style={{ fill: toneColor(2) }}>
-            {valPoints(shown).map(([x, y]) => (
-              <circle key={x} cx={f.x(x)} cy={f.y(y)} r={4} />
-            ))}
-          </g>
-        )}
-      </Plot>
+        extra={before ? [{ id: "before", name: { en: "validation loss, run before", ja: "前回の検証データの損失" }, tone: 4, y: valPoints(before.log), dashed: true }] : []}
+      />
       <Stats
         items={[
           { name: { en: "Validation loss now", ja: "現在の検証データの損失" }, value: shown.length ? (valPoints(shown).at(-1)?.[1].toFixed(3) ?? "–") : "–" },

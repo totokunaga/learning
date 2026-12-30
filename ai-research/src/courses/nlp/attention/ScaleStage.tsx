@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { T, type Bi } from "../../../i18n";
-import { Bars, Readout, Slider, Stats } from "../../../components/viz";
+import { Bars, Readout, Slider, Stats, percent } from "../../../components/viz";
 import { range } from "../../../lib/math";
 import { averages, randomAttention } from "./attend";
 
@@ -59,8 +59,8 @@ export function ScaleStage() {
           />
         ) : (
           <T
-            en={`On the raw side one key takes ${Math.round(usual.top.plain * 100)}% on average, by pure luck. A small change of the scores hardly moves the weights now, so the room to learn is about ${Math.round(usual.free.scaled / usual.free.plain)} times smaller. Divided by √d, the weights behave the same for every d.`}
-            ja={`割らないほうでは、ただの偶然で、1つのキーが平均${Math.round(usual.top.plain * 100)}%を取ってしまいます。スコアが少し変わっても重みはもうほとんど動かず、学習の余地は約${Math.round(usual.free.scaled / usual.free.plain)}分の1になりました。√dで割れば、dがいくつでも、重みの様子は変わりません。`}
+            en={`On the raw side one key takes ${percent(usual.top.plain)} on average, by pure luck. A small change of the scores hardly moves the weights now, so the room to learn is about ${Math.round(usual.free.scaled / usual.free.plain)} times smaller. Divided by √d, the weights behave the same for every d.`}
+            ja={`割らないほうでは、ただの偶然で、1つのキーが平均${percent(usual.top.plain)}を取ってしまいます。スコアが少し変わっても重みはもうほとんど動かず、学習の余地は約${Math.round(usual.free.scaled / usual.free.plain)}分の1になりました。√dで割れば、dがいくつでも、重みの様子は変わりません。`}
           />
         )}
       </Readout>
