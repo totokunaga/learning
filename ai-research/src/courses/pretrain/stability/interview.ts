@@ -43,7 +43,7 @@ export const interview: Interview = [
     },
     answer: {
       en: "The norm is taken over every number of every weight, which is why it is called the global norm. With billions of numbers, each one can be small while the length is large, so clipping by value can miss a long gradient entirely. When one number is much larger than the rest, clipping by value cuts only that one and the step turns.\n\nPascanu, Mikolov, and Bengio proposed norm clipping in 2013 because it always keeps a step that goes downhill for the current batch, and they noted that both behave alike in practice. Clipping guards against a rare huge gradient, but with Adam it does little against a learning rate that is too high, because Adam already divides each step by the recent size of the gradients.",
-      ja: "ノルムは、すべての重みのすべての数から計算するので、グローバルノルムと呼ばれます。数が何十億もあると、1つ1つは小さくても長さは大きくなりうるので、値によるクリッピングでは、長い勾配をまったく切り詰められないことがあります。1つの数だけが飛び抜けて大きいときは、値によるクリッピングがその数だけを切るので、歩く向きが変わります。\n\nPascanu、Mikolov、Bengioは2013年に、ノルムによるクリッピングを提案しました。クリッピングしても、いまのバッチにとって下り坂を向く歩幅が必ず保持されるからです。ただし、実際には2つがほぼ同じように働くとも書いています。クリッピングはたまに来る巨大な勾配を防ぎますが、Adamでは、高すぎる学習率に対してはあまり効きません。Adamは、もともと各歩幅を最近の勾配の大きさで割っているからです。",
+      ja: "ノルムは、すべての重みのすべての数から計算するので、グローバルノルムと呼ばれます。数が何十億もあると、1つ1つは小さくても長さは大きくなりうるので、値によるクリッピングでは、長い勾配をまったく切り詰められないことがあります。1つの数だけが飛び抜けて大きいときは、値によるクリッピングがその数だけを切るので、更新の向きが変わります。\n\nPascanu、Mikolov、Bengioは2013年に、ノルムによるクリッピングを提案しました。クリッピングしても、いまのバッチにとって下り坂となる更新の向きが必ず保持されるからです。ただし、実際には2つがほぼ同じように働くとも書いています。クリッピングはたまに来る巨大な勾配を防ぎますが、Adamでは、高すぎる学習率に対してはあまり効きません。Adamは、もともと各ステップ幅を最近の勾配の大きさで割っているからです。",
     },
   },
 ];

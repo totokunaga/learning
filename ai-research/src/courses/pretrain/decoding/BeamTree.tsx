@@ -103,12 +103,12 @@ export function BeamTree() {
         {width === "1" ? (
           <T
             en="Width 1 is greedy decoding: one text, extended by its single most likely word at each step. It never goes back. Try width 2."
-            ja="ビーム幅1は貪欲デコードです。文章を1つだけ持ち、各ステップでいちばんありそうな語を1つ足します。後戻りはしません。ビーム幅を2にしてみましょう。"
+            ja="ビーム幅1は貪欲デコードです。文章を1つだけ持ち、各ステップで確率がいちばん高い語を1つ足します。後戻りはしません。ビーム幅を2にしてみましょう。"
           />
         ) : best > greedyTotal + 0.01 ? (
           <T
             en={`Keeping ${width} texts found one ${Math.exp(best - greedyTotal).toFixed(1)} times as likely as greedy decoding's after ${shown} words.${rank > 1 ? ` It starts with "${first}", which was only choice number ${rank} for the first word.` : ""}`}
-            ja={`${width}つの文章を保持すると、${shown}語の時点で、貪欲デコードの${Math.exp(best - greedyTotal).toFixed(1)}倍ありそうな文章が見つかりました。${rank > 1 ? `その最初の語「${first}」は、1語目の候補としては${rank}番目でした。` : ""}`}
+            ja={`${width}つの文章を保持すると、${shown}語の時点で、貪欲デコードの文章より${Math.exp(best - greedyTotal).toFixed(1)}倍確率の高い文章が見つかりました。${rank > 1 ? `その最初の語「${first}」は、1語目の候補としては${rank}番目でした。` : ""}`}
           />
         ) : (
           <T

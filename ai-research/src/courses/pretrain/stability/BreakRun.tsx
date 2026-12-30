@@ -146,7 +146,7 @@ export function BreakRun() {
             ja="ボタンを押すと、ブラウザの中で小さな文字モデルを、同じ設定のまま、別々のランダムな初期値から4回学習させます。"
           />
         ) : !done ? (
-          <T en={`Showing start ${LETTERS[shown]}. Step ${now?.step ?? 0} of ${STEPS}.`} ja={`初期値${LETTERS[shown]}を表示中です。${STEPS}ステップ中${now?.step ?? 0}ステップ目です。`} />
+          <T en={`Showing start ${LETTERS[shown]}. Step ${now?.step ?? 0} of ${STEPS}.`} ja={`初期値${LETTERS[shown]}を表示中です（${STEPS}ステップ中${now?.step ?? 0}ステップ目）。`} />
         ) : (
           <Verdict result={result} broke={broke} run={run!} letter={LETTERS[shown]!} />
         )}
@@ -162,11 +162,11 @@ function Verdict({ result, broke, run, letter }: { result: Result; broke: number
       {run.outcome === "broke" && (
         <T
           en={`Start ${letter} broke: none of its 64 hidden neurons fires any more, so it can only guess each letter by how often it appears, at a loss of ${LETTER_LOSS.toFixed(2)}. `}
-          ja={`初期値${letter}は壊れました。隠れ層の64個のニューロンがどれも発火しなくなったので、各文字がどれくらいよく出るかだけで当てるしかなく、損失は${LETTER_LOSS.toFixed(2)}です。`}
+          ja={`初期値${letter}は壊れました。隠れ層の64個のニューロンがどれも発火しなくなったため、モデルは各文字の出やすさだけで当てるしかありません。そのときの損失は${LETTER_LOSS.toFixed(2)}です。`}
         />
       )}
       {all ? (
-        <T en="All four starts learned. This rate is safe. Raise it one notch and train again." ja="4つとも学習できました。この学習率は安全です。1段階上げて、もう一度学習させましょう。" />
+        <T en="All four starts learned. This rate is safe. Raise it one notch and train again." ja="4つとも学習できたので、この学習率は安全です。1段階上げて、もう一度学習させましょう。" />
       ) : broke === 4 ? (
         result.warmup === 300 ? (
           <T en="Every start broke, even with a long warmup. Only a lower peak rate fixes this." ja="長いウォームアップを入れても、4つとも壊れました。直すには、最大の学習率を下げるしかありません。" />
@@ -175,11 +175,11 @@ function Verdict({ result, broke, run, letter }: { result: Result; broke: number
         )
       ) : broke > 0 ? (
         <T
-          en={`${broke} of 4 starts broke. Near the edge, luck decides: the same settings break from one start and survive from another. Add warmup, or lower the rate.`}
+          en={`${broke} of 4 starts broke. Near the edge, luck decides. The same settings break from one start and survive from another. Add warmup, or lower the rate.`}
           ja={`4つのうち${broke}つが壊れました。限界の近くでは運しだいで、同じ設定でも、壊れる初期値と生き残る初期値があります。ウォームアップを入れるか、学習率を下げましょう。`}
         />
       ) : result.peak <= 0.003 ? (
-        <T en="Nothing broke, but the steps are so small that the loss is still falling at step 600. Too low is slow, not unstable." ja="何も壊れませんでしたが、歩幅が小さすぎて、600ステップ目でも損失がまだ下がっています。低すぎる学習率は遅いだけで、不安定にはなりません。" />
+        <T en="Nothing broke, but the steps are so small that the loss is still falling at step 600. Too low is slow, not unstable." ja="何も壊れませんでしたが、ステップ幅が小さすぎて、600ステップ目でも損失がまだ下がっています。低すぎる学習率は遅いだけで、不安定にはなりません。" />
       ) : (
         <T
           en="Nothing broke, but the loss ended higher than at 0.01 or 0.03. A rate that does not break the run can still cost loss."

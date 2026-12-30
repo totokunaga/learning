@@ -40,7 +40,7 @@ export default function DecodingLesson() {
               <Term id="decoding">デコード</Term>
               と呼びます。いちばん単純な規則は
               <Term id="greedyDecoding">貪欲デコード</Term>
-              で、毎回いちばんありそうなトークンを選びます。もう1つは
+              で、毎回、確率がいちばん高いトークンを選びます。もう1つは
               <Term id="sampling">サンプリング</Term>
               で、次のトークンを、それぞれの確率に従ってランダムに引きます。
             </>
@@ -100,7 +100,7 @@ export default function DecodingLesson() {
               <Tex tex="T" />
               が1より小さいと、上位のトークンがさらに多くの確率を取ります。
               <Tex tex="T" />
-              を0に近づけると、確率はすべていちばん上のトークンに集まり、貪欲デコードと同じになります。1より大きいと確率がならされて、ありそうにないトークンがよく出るようになります。ただし、
+              を0に近づけると、確率はすべていちばん上のトークンに集まり、貪欲デコードと同じになります。1より大きいと確率がならされて、確率の低いトークンもよく出るようになります。ただし、
               <Tex tex="T = 1" />
               でも、そのままのサンプリングには問題があります。語彙の大半は文章に合わないトークンで、1つずつの確率はごくわずかですが、数がとても多いので、合わせると無視できない大きさになります。たくさん引けば、いくつかはこの裾から出てしまいます。そこで、引く前に裾を切る規則が3つあります。
             </>
@@ -181,7 +181,7 @@ export default function DecodingLesson() {
             <>
               Hugging Faceの
               <code>generate</code>
-              関数は、温度、top-k、top-p、min-pの順にこれらをかけます。下のステージでは、これを小さなモデルで動かします。使うのは、言語モデルのページで作った、平滑化した
+              関数は、温度、top-k、top-p、min-pの順にこれらをかけます。下のステージでは、これらの規則を小さなモデルで試します。使うのは、言語モデルのページで作った、平滑化した
               <Term id="nGram">3-gram</Term>
               モデルで、芥川龍之介の「杜子春」の段落の10分の9を使って数えたものです。平滑化のおかげで、本の中で直前の2語のあとに一度も出なかった語も含め、1,079語のすべてに少しずつ確率がつきます。これがこのモデルの裾です。それぞれの段落の終わりには、
               {"<end>"}
@@ -196,7 +196,7 @@ export default function DecodingLesson() {
         title={{ en: "Shape the odds, then draw", ja: "確率の形を変えてから引く" }}
         hint={{
           en: 'Start with "oh dear …" at temperature 1 and press Write a few times. Then pick "it was …". How much of the chance goes to words that never followed these two? Set top-p to 0.9 and compare how many words are left in each context. Last, set the temperature to 0.',
-          ja: "「大金持 …」を選び、温度1のまま「書く」を何回か押しましょう。次に「杜子春は …」を選びます。この2語のあとに一度も出なかった語に、どれだけの確率が行っているでしょうか？top-pを0.9にして、文脈ごとに残る語の数を比べましょう。最後に温度を0にします。",
+          ja: "「大金持 …」を選び、温度1のまま「書く」を何回か押しましょう。次に「杜子春は …」を選びます。この2語のあとに一度も出なかった語に、どれだけの確率が割り当てられているでしょうか？top-pを0.9にして、文脈ごとに残る語の数を比べましょう。最後に温度を0にします。",
         }}
       >
         <ShapeSample />
@@ -204,7 +204,7 @@ export default function DecodingLesson() {
       <RealPhotos ids={["astragaloi"]} />
 
       <h2>
-        <T en="Searching for the most likely text" ja="いちばんありそうな文章を探す" />
+        <T en="Searching for the most likely text" ja="もっとも確率の高い文章を探す" />
       </h2>
       <p>
         <T
@@ -218,7 +218,7 @@ export default function DecodingLesson() {
           }
           ja={
             <>
-              貪欲デコードは、1トークンずつ最善の選択をします。しかしそれは、いちばんありそうな文章全体を見つけることとは違います。
+              貪欲デコードは、1トークンずつ最善の選択をします。しかしそれは、確率がいちばん高い文章全体を見つけることとは違います。
               <Term id="chainRuleOfProbability">確率の連鎖律</Term>
               によると、文章全体の確率は、それぞれのトークンが前のトークンのあとに来る確率の積です。小さな数をたくさん掛けるととても小さくなるので、文章の点数には、それぞれの対数の和、つまり
               <Term id="logProbability">対数確率</Term>
@@ -252,7 +252,7 @@ export default function DecodingLesson() {
           }
           ja={
             <>
-              最初にありそうなトークンを選んでも、そのあとがありそうにないトークンばかりになることがあります。逆に、少しありそうにない最初のトークンが、モデルが確信している言い回しにつながることもあります。すべての文章を調べるのは無理です。1,079語なら、5語の文章だけでも約1.5 × 10¹⁵通りになります。そこで
+              確率の高い最初のトークンを選んでも、そのあとに確率の低いトークンばかりが続くことがあります。逆に、確率が少し低い最初のトークンが、モデルが確信している言い回しにつながることもあります。すべての文章を調べるのは無理です。1,079語なら、5語の文章だけでも約1.5 × 10¹⁵通りになります。そこで
               <Term id="beamSearch">ビームサーチ</Term>
               では、少数の候補だけを保持します。各ステップで、保持している
               <Tex tex="B" />
@@ -271,7 +271,7 @@ export default function DecodingLesson() {
         title={{ en: "Greedy decoding against a beam", ja: "貪欲デコードとビームサーチ" }}
         hint={{
           en: "Start at width 1 and read greedy decoding's five words. Then try widths 2, 3, and 4. Does the best text always start with the most likely first word? Drag Steps back and forward to watch which texts get dropped.",
-          ja: "ビーム幅1から始めて、貪欲デコードの5語を読みましょう。次に幅2、3、4を試します。いちばんよい文章は、いつも最初の語がいちばんありそうな語でしょうか？ステップを前後に動かして、どの文章が捨てられるかを見ましょう。",
+          ja: "ビーム幅1から始めて、貪欲デコードの5語を読みましょう。次に幅2、3、4を試します。いちばんよい文章は、いつも確率がいちばん高い語から始まるでしょうか？ステップを前後に動かして、どの文章が捨てられるかを見ましょう。",
         }}
       >
         <BeamTree />
@@ -280,13 +280,13 @@ export default function DecodingLesson() {
         <p>
           <T
             en="A wider search is not always better. In 2019, Felix Stahlberg and Bill Byrne ran an exact search, which always finds the single most likely output, on a Transformer that translated the WMT15 English-German test set. For more than half of the sentences, the most likely translation was the empty one, just the end token. Every extra token can only lower the probability, so short outputs have an edge. Beam search gives sensible translations partly because it misses that answer. This is one reason libraries compare finished texts by log-probability per token: Hugging Face divides by the length by default."
-            ja="探す範囲を広げれば、いつもよくなるわけではありません。2019年にFelix StahlbergとBill Byrneは、WMT15の英語からドイツ語へのテストセットを訳すTransformerで、いちばんありそうな出力を必ず見つける厳密な探索を行いました。すると半分以上の文で、いちばんありそうな訳は、終わりのトークンだけの空の訳でした。トークンを1つ足すたびに確率は下がる一方なので、短い出力ほど有利なのです。ビームサーチがまともな訳を出すのは、その答えを見逃すからでもあります。ライブラリが、書き終えた文章をトークンあたりの対数確率で比べる理由の1つがこれです。Hugging Faceは、初期設定で対数確率を長さで割ります。"
+            ja="探す範囲を広げれば、いつもよくなるわけではありません。2019年にFelix StahlbergとBill Byrneは、WMT15の英語からドイツ語へのテストセットを訳すTransformerで、確率がいちばん高い出力を必ず見つける厳密な探索を行いました。すると半分以上の文で、確率がいちばん高い訳は、終わりのトークンだけの空の訳でした。トークンを1つ足すたびに確率は下がる一方なので、短い出力ほど有利なのです。ビームサーチがまともな訳を出すのは、その答えを見逃すからでもあります。ライブラリが、書き終えた文章をトークンあたりの対数確率で比べる理由の1つがこれです。Hugging Faceは、初期設定で対数確率を長さで割ります。"
           />
         </p>
       </Callout>
 
       <h2>
-        <T en="Why the most likely text is dull" ja="いちばんありそうな文章が退屈な理由" />
+        <T en="Why the most likely text is dull" ja="もっとも確率の高い文章が退屈な理由" />
       </h2>
       <p>
         <T
@@ -302,7 +302,7 @@ export default function DecodingLesson() {
           ja={
             <>
               Holtzmanらは、自由に文章を書かせる場面では、確率がいちばん高くなるようにデコードすると逆効果になることを示しました。GPT-2
-              Largeでビームサーチを使うと、文章は「味気なく、筋が通らず、同じことの繰り返しから抜け出せなく」なりました。人が書いた文章も、いちばんありそうな文章ではありません。トークンごとに見ると、その確率は上がったり下がったりしますが、ビームサーチの文章の確率は高いままです。さらに、繰り返しは自分で自分を強めます。彼らの実験では、ある言い回しが繰り返されるたびに、モデルはもう一度繰り返す確率を高くしました。
+              Largeでビームサーチを使うと、文章は「味気なく、筋が通らず、同じことの繰り返しから抜け出せなく」なりました。人が書いた文章も、確率がいちばん高い文章ではありません。トークンごとに見ると、その確率は上がったり下がったりしますが、ビームサーチの文章の確率は高いままです。さらに、繰り返しは自分で自分を強めます。彼らの実験では、ある言い回しが繰り返されるたびに、モデルはもう一度繰り返す確率を高くしました。
             </>
           }
         />
@@ -328,7 +328,7 @@ export default function DecodingLesson() {
               は、すでに文章に出たトークンのロジットを下げます。SalesforceのKeskarらが2019年にCTRLというモデルとともに提案し、貪欲デコードに約1.2のペナルティをかけると「正確な生成と、繰り返しの少なさのバランスがよくなる」と報告しました。Hugging
               Faceは、正のロジットはペナルティで割り、負のロジットにはペナルティを掛けます。プロンプトのトークンも数に入れます。
               <Term id="stopToken">停止トークン</Term>
-              は、文章を終わらせます。ふつうは文章の終わりを表す特殊トークンです。
+              は文章を終わらせるトークンで、ふつうは文章の終わりを表す特殊トークンを使います。
               <a href="#pretrain/data">データのページ</a>
               で見たように、事前学習ではすべての文書の終わりにこのトークンがあったので、モデルはいつこれを書くかを学んでいます。ほかに、呼び出す側が指定した文字列や、長さの上限で止めることもできます。Hugging
               Faceの初期設定の上限は20トークンです。
@@ -340,7 +340,7 @@ export default function DecodingLesson() {
         title={{ en: "Forty words, four ways", ja: "40語を4つの方法で" }}
         hint={{
           en: "Read the text from Greedy, then Beam, then Sampling, then the real paragraph, which the model never counted. Which has the highest average chance per word, and which reads most like a book? Turn on the repetition penalty for Greedy. Last, set the end token to stop the text. Which ways stop early, and which never write it?",
-          ja: "貪欲、ビーム、サンプリング、そしてモデルが数えなかった本物の段落の順に、文章を読みましょう。1語あたりの平均の確率がいちばん高いのはどれで、いちばん本らしく読めるのはどれでしょうか？貪欲で繰り返しペナルティをオンにしましょう。最後に、終わりのトークンで止めるようにします。早く止まるのはどれで、一度も書かないのはどれでしょうか？",
+          ja: "貪欲、ビーム、サンプリング、そしてモデルが数えなかった本物の段落の順に、文章を読みましょう。1語あたりの平均の確率がいちばん高いのはどれで、いちばん本らしく読めるのはどれでしょうか？貪欲で繰り返しペナルティをオンにしましょう。最後に、終わりのトークンで止めるようにします。早く止まるのはどれで、終わりのトークンを一度も書かないのはどれでしょうか？",
         }}
       >
         <LongRun />

@@ -61,26 +61,26 @@ export function LongRun() {
     method === "real"
       ? {
           en: `The real paragraph averages only ${finePercent(realAvg)} per word. Its writer kept choosing words this model gave low chances to.`,
-          ja: `本物の段落は、1語あたり平均${finePercent(realAvg)}しかありません。書き手は、このモデルが低い確率しかつけない語を選び続けています。`,
+          ja: `本物の段落では、1語あたりの確率が平均${finePercent(realAvg)}しかありません。書き手は、このモデルが低い確率しかつけない語を選び続けています。`,
         }
       : method === "greedy" && loop
         ? {
-            en: `Greedy decoding came back to two words it had already written. This model looks only two words back, so from there it picks the same words again and cycles: ${reps} of ${words.length} words repeat a run of four.${penalty === "off" ? " Turn on the penalty." : ""}`,
+            en: `Greedy decoding came back to two words it had already written. This model looks only two words back, so from there it picks the same words again and cycles. ${reps} of ${words.length} words repeat a run of four.${penalty === "off" ? " Turn on the penalty." : ""}`,
             ja: `貪欲デコードが、すでに書いた2語の並びに戻ってきました。このモデルは直前の2語しか見ないので、そこから同じ語を選び直してぐるぐる回ります。${words.length}語のうち${reps}語が、4語の並びの繰り返しです。${penalty === "off" ? "ペナルティをオンにしてみましょう。" : ""}`,
           }
         : method === "greedy"
           ? {
-              en: `No loop: ${reps} of ${words.length} words repeat a run of four. ${penalty === "on" ? "Every word already in the text now scores lower, so greedy decoding moves on to new ones." : ""}`,
+              en: `No loop. ${reps} of ${words.length} words repeat a run of four. ${penalty === "on" ? "Every word already in the text now scores lower, so greedy decoding moves on to new ones." : ""}`,
               ja: `ループはありません。${words.length}語のうち、4語の並びの繰り返しは${reps}語です。${penalty === "on" ? "すでに文章に出た語の点数が下がるので、貪欲デコードは新しい語へ進みます。" : ""}`,
             }
           : method === "beam"
             ? {
                 en: `Beam search found the most likely text here: ${finePercent(avg)} per word, against ${finePercent(realAvg)} for the real paragraph. It is stitched from the book's most common phrases${reps ? `, and ${reps} of its words repeat a run of four` : ""}.`,
-                ja: `ビームサーチは、ここでいちばんありそうな文章を見つけました。1語あたり${finePercent(avg)}で、本物の段落は${finePercent(realAvg)}です。本の中でいちばんよく出る言い回しをつなぎ合わせた文章です${reps ? `。${reps}語が4語の並びの繰り返しです` : ""}。`,
+                ja: `ビームサーチは、ここで確率がいちばん高い文章を見つけました。1語あたりの確率は${finePercent(avg)}で、本物の段落では${finePercent(realAvg)}です。中身は、本の中でいちばんよく出る言い回しをつなぎ合わせたものです${reps ? `。また、${reps}語が4語の並びの繰り返しです` : ""}。`,
               }
             : {
                 en: `Sampling averages ${finePercent(avg)} per word, closer to the real paragraph's ${finePercent(realAvg)}, and ${reps} words repeat a run of four. Each word fits the two before it, but the whole wanders, because this small model sees only two words back.`,
-                ja: `サンプリングは1語あたり平均${finePercent(avg)}で、本物の段落の${finePercent(realAvg)}に近づきます。4語の並びの繰り返しは${reps}語です。どの語も直前の2語には合っていますが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。`,
+                ja: `サンプリングでは、1語あたりの確率が平均${finePercent(avg)}で、本物の段落の${finePercent(realAvg)}に近くなります。4語の並びの繰り返しは${reps}語です。どの語も直前の2語には合っていますが、全体としてはさまよいます。この小さなモデルは2語前までしか見ないからです。`,
               };
   const ending: Bi | null =
     method === "real" || stop === "off"
@@ -122,7 +122,7 @@ export function LongRun() {
         items={[
           { name: { en: "Average chance per word", ja: "1語あたりの平均の確率" }, value: finePercent(avg) },
           { name: { en: "The real paragraph's average", ja: "本物の段落の平均" }, value: finePercent(realAvg) },
-          { name: { en: "Words in a repeated run of four", ja: "繰り返した4語の並びに入る語" }, value: t({ en: `${reps} of ${words.length}`, ja: `${words.length}語のうち${reps}語` }) },
+          { name: { en: "Words in a repeated run of four", ja: "繰り返された4語の並びに含まれる語" }, value: t({ en: `${reps} of ${words.length}`, ja: `${words.length}語のうち${reps}語` }) },
         ]}
       />
       <Readout>

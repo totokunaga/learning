@@ -164,7 +164,7 @@ export const terms = {
   flop: {
     home: "pretrain/compute-optimal",
     term: { en: "FLOP", ja: "FLOP" },
-    def: { en: "One addition or multiplication of decimal numbers. Training cost is counted in FLOPs.", ja: "小数の足し算または掛け算1回のことです。学習にかかる計算量は、FLOPの数で表します。" },
+    def: { en: "Short for floating-point operation. One FLOP is one addition or multiplication of decimal numbers, and training cost is counted in FLOPs.", ja: "浮動小数点演算（floating-point operation）の略で、小数の足し算か掛け算を1回行うことです。学習にかかる計算量は、FLOPの数で数えます。" },
   },
   computeOptimal: {
     home: "pretrain/compute-optimal",

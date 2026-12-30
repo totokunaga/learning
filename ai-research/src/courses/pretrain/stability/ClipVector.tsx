@@ -81,11 +81,11 @@ export function ClipVector() {
           <>
             <T
               en={`Clipping by norm multiplied both numbers by ${(max / length).toFixed(2)}, so the step points the same way, only shorter. `}
-              ja={`ノルムによるクリッピングは、両方の数に${(max / length).toFixed(2)}を掛けました。歩幅は短くなりましたが、向きは同じです。`}
+              ja={`ノルムによるクリッピングは、両方の数に${(max / length).toFixed(2)}を掛けました。ステップ幅は小さくなりましたが、向きは変わりません。`}
             />
             {v[0] === g[0] && v[1] === g[1] ? (
               <T
-                en="Clipping each number did nothing: neither number is above the limit, even though the arrow is longer than it. With millions of numbers, each one can be small while the length is huge."
+                en="Clipping each number did nothing. Neither number is above the limit, even though the arrow is longer than the limit. With millions of numbers, each one can be small while the length is huge."
                 ja="1つずつの数を切り詰めても、何も変わりませんでした。矢印は上限より長いのに、どちらの数も上限を超えていないからです。数が何百万個もあれば、1つずつは小さくても、全体の長さは大きくなりえます。"
               />
             ) : turned >= 1 ? (

@@ -41,8 +41,8 @@ export function Emerge() {
         yScale={log ? "log" : "linear"}
         height={280}
         xLabel={{ en: "Parameters", ja: "パラメータ数" }}
-        yLabel={{ en: "Score (made-up models)", ja: "得点（作り物のモデル）" }}
-        label={{ en: "Test score of eleven made-up models of growing size", ja: "大きさの違う11個の作り物のモデルの、テストの得点" }}
+        yLabel={{ en: "Score (made-up models)", ja: "得点（架空のモデル）" }}
+        label={{ en: "Test score of eleven made-up models of growing size", ja: "大きさの違う11個の架空のモデルの、テストの得点" }}
         series={[{ id: "expected", name: { en: "expected score", ja: "期待される得点" }, tone: 1, y: (x: number) => Math.max(FLOOR / 2, expected(metric, x, k)) }]}
       >
         {(f) => (
@@ -98,7 +98,7 @@ export function Emerge() {
           )
         ) : (
           <T
-            en={`Scored by exact match, the models look like they cannot do the task, and then suddenly can: the score goes from 10% to 50% within a factor of about ${tenth && half ? Math.max(1, Math.round(half / tenth)) : "–"} in size. Yet the chance of each token being right rises smoothly the whole way.`}
+            en={`Scored by exact match, the models look like they cannot do the task, and then suddenly can. The score goes from 10% to 50% within a factor of about ${tenth && half ? Math.max(1, Math.round(half / tenth)) : "–"} in size. Yet the chance of each token being right rises smoothly the whole way.`}
             ja={`完全一致で採点すると、モデルははじめ課題がまったくできず、あるとき突然できるようになったように見えます。得点が10%から50%になるまでに、大きさは約${tenth && half ? Math.max(1, Math.round(half / tenth)) : "–"}倍しか変わりません。それでも、トークン1つが正しい確率は、ずっとなめらかに上がっています。`}
           />
         )}

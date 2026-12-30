@@ -71,7 +71,7 @@ export function SplitBudget() {
           </>
         )}
       </Plot>
-      <p className="pre-note">{t({ en: "Each size gets the tokens the budget leaves: D = C / 6N.", ja: "どの大きさのモデルも、予算の残りの分だけトークンを読みます。D = C / 6N です。" })}</p>
+      <p className="pre-note">{t({ en: "Each size gets the tokens the budget leaves: D = C / 6N.", ja: "どの大きさのモデルも、予算で読める分だけトークンを読みます（D = C / 6N）。" })}</p>
       <div className="pre-key">
         <span>
           <i className="dot" style={{ borderColor: toneColor(2) }} />
@@ -85,7 +85,7 @@ export function SplitBudget() {
       <Stats
         items={[
           { name: { en: "Your tokens D", ja: "あなたのトークン数 D" }, value: t({ en: `${short(d)}, ${(d / n).toFixed(d / n < 10 ? 1 : 0)} per parameter`, ja: `${short(d)}、1パラメータあたり${(d / n).toFixed(d / n < 10 ? 1 : 0)}` }) },
-          { name: { en: "Optimum by this fit", ja: "この法則での最適" }, value: t({ en: `${short(best.n)} on ${short(best.d)}, ${(best.d / best.n).toFixed(0)} per parameter`, ja: `${short(best.n)}を${short(best.d)}で、1パラメータあたり${(best.d / best.n).toFixed(0)}` }) },
+          { name: { en: "Optimum by this fit", ja: "この法則での最適" }, value: t({ en: `${short(best.n)} on ${short(best.d)}, ${(best.d / best.n).toFixed(0)} per parameter`, ja: `${short(best.n)}、${short(best.d)}トークン、1パラメータあたり${(best.d / best.n).toFixed(0)}` }) },
           { name: { en: "Optimum by the other fit", ja: "もう一方の法則での最適" }, value: t({ en: `${short(other.n)}, ${(other.d / other.n).toFixed(0)} per parameter`, ja: `${short(other.n)}、1パラメータあたり${(other.d / other.n).toFixed(0)}` }) },
           { name: { en: "Your loss above the optimum", ja: "最適との損失の差" }, value: `+${(mine - low).toFixed(3)}` },
         ]}
@@ -99,10 +99,10 @@ export function SplitBudget() {
         ) : ratio < 1 / 1.6 ? (
           <T
             en={`Your model is ${(1 / ratio).toFixed(1)} times smaller than the optimum and reads ${(d / n).toFixed(0)} tokens per parameter. For this budget its loss is ${(mine - low).toFixed(3)} higher, but every answer it gives later costs ${(1 / ratio).toFixed(1)} times less to compute.`}
-            ja={`あなたのモデルは最適より${(1 / ratio).toFixed(1)}倍小さく、1パラメータあたり${(d / n).toFixed(0)}トークンを読みます。この予算での損失は${(mine - low).toFixed(3)}高くなりますが、あとで答えを1つ出すたびの計算量は${(1 / ratio).toFixed(1)}分の1で済みます。`}
+            ja={`あなたのモデルの大きさは最適の${(1 / ratio).toFixed(1)}分の1で、1パラメータあたり${(d / n).toFixed(0)}トークンを読みます。この予算での損失は${(mine - low).toFixed(3)}高くなりますが、あとで答えを1つ出すたびの計算量は${(1 / ratio).toFixed(1)}分の1で済みます。`}
           />
         ) : (
-          <T en="Your model is close to this fit's optimum: near the bottom, the curve is so flat that a size 1.6 times off costs little." ja="あなたのモデルは、この法則での最適に近い大きさです。底の近くでは曲線がとても平らなので、大きさが1.6倍ずれても、損はわずかです。" />
+          <T en="Your model is close to this fit's optimum. Near the bottom, the curve is so flat that a size 1.6 times off costs little." ja="あなたのモデルは、この法則での最適に近い大きさです。底の近くでは曲線がとても平らなので、大きさが1.6倍ずれても、損はわずかです。" />
         )}
       </Readout>
     </div>

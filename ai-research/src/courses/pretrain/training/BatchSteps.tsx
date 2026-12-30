@@ -31,9 +31,9 @@ export function BatchSteps() {
   return (
     <div>
       <Choice label={{ en: "Batch size", ja: "バッチサイズ" }} options={NAMES} value={pick} onChange={setPick} />
-      <div className="tr-gpu" aria-label={t({ en: `${parts} micro-batches of ${FITS} make one batch`, ja: `${FITS}個のマイクロバッチ${parts}回で1つのバッチになります` })} role="img">
+      <div className="tr-gpu" aria-label={t({ en: `${parts} micro-batches of ${FITS} make one batch`, ja: `例${FITS}個のマイクロバッチ${parts}つで、1つのバッチになります` })} role="img">
         <div className="tr-gpu-label">
-          <T en={`The pretend GPU holds ${FITS} examples. One step adds up ${parts} ${parts === 1 ? "pass" : "passes"}:`} ja={`この仮想GPUには、例が${FITS}個しか入りません。1ステップで${parts}回分を足し合わせます。`} />
+          <T en={`The pretend GPU holds ${FITS} examples. One step adds up ${parts} ${parts === 1 ? "pass" : "passes"}:`} ja={`この仮想GPUには、例が${FITS}個しか入りません。1ステップでは、${parts}回分の計算結果を足し合わせます。`} />
         </div>
         <div className="tr-passes">
           {Array.from({ length: parts }, (_, i) => (

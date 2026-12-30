@@ -109,7 +109,7 @@ export function Pipeline() {
       <Stats
         items={[
           { name: { en: "Pages kept", ja: "保持されたページ" }, value: `${kept.length} / ${rows.length}` },
-          { name: { en: "Useful pages lost", ja: "失った有用なページ" }, value: lost.length },
+          { name: { en: "Useful pages lost", ja: "削除された有用なページ" }, value: lost.length },
           { name: { en: "Junk kept", ja: "保持された不要なページ" }, value: slipped.length },
         ]}
       />

@@ -47,8 +47,8 @@ export function CostCalc() {
         items={[
           { name: { en: "Training compute, 6ND", ja: "学習の計算量 6ND" }, value: `${sci(flops)} FLOPs` },
           { name: { en: "GPU hours", ja: "GPU時間" }, value: hours(h) },
-          { name: { en: "Wall-clock time", ja: "実際にかかる時間" }, value: t({ en: days >= 2 ? `${Math.round(days).toLocaleString("en")} days` : `${(days * 24).toFixed(1)} hours`, ja: days >= 2 ? `${Math.round(days).toLocaleString("en")}日` : `${(days * 24).toFixed(1)}時間` }) },
-          { name: { en: "Tokens per parameter", ja: "1パラメータあたりのトークン" }, value: (d / n).toFixed(d / n < 10 ? 1 : 0) },
+          { name: { en: "Wall-clock time", ja: "実時間" }, value: t({ en: days >= 2 ? `${Math.round(days).toLocaleString("en")} days` : `${(days * 24).toFixed(1)} hours`, ja: days >= 2 ? `${Math.round(days).toLocaleString("en")}日` : `${(days * 24).toFixed(1)}時間` }) },
+          { name: { en: "Tokens per parameter", ja: "1パラメータあたりのトークン数" }, value: (d / n).toFixed(d / n < 10 ? 1 : 0) },
         ]}
       />
       <Readout>

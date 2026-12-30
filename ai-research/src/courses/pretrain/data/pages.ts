@@ -125,7 +125,7 @@ export const PAGES: readonly Page[] = [
     id: "template",
     site: "new-theme.example",
     truth: "junk",
-    why: { en: "Placeholder text that nobody replaced.", ja: "差し替えられないまま残った、仮の文章です。" },
+    why: { en: "Placeholder text that nobody replaced.", ja: "差し替えられないまま残った、ダミーの文章です。" },
     text: {
       en: "Welcome to our new website. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
       ja: "新しいサイトへようこそ。ここにはダミーテキストが入ります。この文章はダミーです。文字の大きさや行間を確かめるために入れています。ここにはダミーテキストが入ります。この文章はダミーです。",

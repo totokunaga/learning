@@ -99,7 +99,7 @@ export function ShapeSchedule() {
         {!last ? (
           <T en="Press the button to train the model in your browser. It reads letters of Alice's Adventures in Wonderland, in English." ja="ボタンを押すと、ブラウザの中でモデルを学習させます。モデルは、英語の『不思議の国のアリス』の文字を読みます。" />
         ) : !done ? (
-          <T en={`Training. Step ${now?.step ?? 0} of ${STEPS}.`} ja={`学習中です。${STEPS}ステップ中${now?.step ?? 0}ステップ目です。`} />
+          <T en={`Training. Step ${now?.step ?? 0} of ${STEPS}.`} ja={`学習中です（${STEPS}ステップ中${now?.step ?? 0}ステップ目）。`} />
         ) : (
           <>
             <T en={`Final validation loss: ${last.val.toFixed(3)}. `} ja={`最後の検証データの損失は${last.val.toFixed(3)}です。`} />
@@ -114,7 +114,7 @@ export function ShapeSchedule() {
             ) : last.schedule.decay === "constant" && last.schedule.peak >= 0.02 ? (
               <T en="With a constant rate the loss stops falling and bounces around one level. Try a decay at the same peak." ja="学習率が一定のままだと、損失はある高さで上下するだけで、下がらなくなります。同じ最大値のまま、減衰を試してみましょう。" />
             ) : last.schedule.peak <= 0.003 ? (
-              <T en="The steps are small, so after 600 steps the loss is still falling. This run is too slow, not unstable." ja="歩幅が小さいので、600ステップたっても損失はまだ下がり続けています。不安定なのではなく、遅すぎるのです。" />
+              <T en="The steps are small, so after 600 steps the loss is still falling. This run is too slow, not unstable." ja="ステップ幅が小さいので、600ステップたっても損失はまだ下がり続けています。不安定なのではなく、遅すぎるのです。" />
             ) : (
               <T en="Watch the last third of the run: as the rate falls, the loss drops a little more." ja="最後の3分の1に注目しましょう。学習率が下がるにつれて、損失がもう一段下がります。" />
             )}

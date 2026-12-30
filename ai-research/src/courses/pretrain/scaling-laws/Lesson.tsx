@@ -115,7 +115,7 @@ export default function ScalingLawsLesson() {
               <Term id="extrapolation">外挿</Term>
               によって、大きな学習を始める前に、その損失がどこまで下がるかがわかります。2つのやり方のどちらが大きな規模で勝つかも予測できます。
               <a href="#pretrain/training">学習のページ</a>
-              の文字モデルで、2通りの一連の学習を試してみましょう。1つ目は、データを固定したまま隠れ層を2倍ずつにしていきます。2つ目は、モデルを固定したまま、読む例の数を2倍ずつにしていきます。
+              の文字モデルで、規模を段階的に変えた学習を2通り試してみましょう。1つ目は、データを固定したまま隠れ層を2倍ずつにしていきます。2つ目は、モデルを固定したまま、読む例の数を2倍ずつにしていきます。
             </>
           }
         />
@@ -132,7 +132,7 @@ export default function ScalingLawsLesson() {
         title={{ en: "Predict the largest run", ja: "いちばん大きな学習を予測する" }}
         hint={{
           en: "Train the four small runs and note what the straight line predicts for the largest. Then train the big ones. How far off was it? Switch to a line above a floor and fit 4, then 5 runs. Last, do the same on the data ladder. Why does no fit see the bend?",
-          ja: "まず小さな4つの学習を行い、いちばん大きな学習について直線が予測する値を書き留めましょう。次に大きなものを学習させます。予測はどれだけずれたでしょうか？下限つきの直線に切り替えて、4つ、次に5つの学習に当てはめます。最後に、大きくするものを「データ量 D」に切り替えて、同じことをしましょう。どの当てはめにも曲がりが見えないのはなぜでしょうか？",
+          ja: "まず小さな4つの学習を行い、いちばん大きな学習について直線が予測する値を書き留めましょう。次に大きな学習も行います。予測はどれだけずれたでしょうか？下限つきの直線に切り替えて、4つ、次に5つの学習に当てはめます。最後に、大きくするものを「データ量 D」に切り替えて、同じことをしましょう。どの当てはめにも曲がりが見えないのはなぜでしょうか？",
         }}
       >
         <ScaleRuns />
@@ -232,7 +232,7 @@ export default function ScalingLawsLesson() {
               トークンの答えが正しい確率は
               <Tex tex="p^k" />
               で、<Tex tex="p" />
-              が1に近づくまでは、ほぼ0のままです。下のステージでは、作り物の11個のモデルが、トークン単位では着実に上達していきます。ここで変えるのは、採点のしかただけです。
+              が1に近づくまでは、ほぼ0のままです。下のステージでは、架空の11個のモデルが、トークン単位では着実に上達していきます。ここで変えるのは、採点のしかただけです。
             </>
           }
         />

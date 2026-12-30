@@ -49,10 +49,10 @@ export function ScaleRuns() {
       <Choice label={{ en: "Grow", ja: "大きくするもの" }} options={AXES} value={axis} onChange={setAxis} />
       <div className="controls">
         <button type="button" className="btn primary" disabled={busy !== null || have.length >= SMALL} onClick={() => train(axis, configs, SMALL)}>
-          <T en={`Train the ${SMALL} small runs`} ja={`小さな${SMALL}つを学習する`} />
+          <T en={`Train the ${SMALL} small runs`} ja={`小さな学習を${SMALL}つ行う`} />
         </button>
         <button type="button" className="btn" disabled={busy !== null || have.length < SMALL || have.length >= rungs.length} onClick={() => train(axis, configs)}>
-          <T en="Train the big ones to check" ja="大きなものを学習して確かめる" />
+          <T en="Train the big ones to check" ja="大きな学習も行って確かめる" />
         </button>
       </div>
       {busy && <TrainingBar share={busy.share} />}
@@ -138,7 +138,7 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
     return (
       <T
         en={`The law fitted to ${k} runs says the largest run will reach ${guess.toFixed(3)}. Write that down, then train the big ones to check.`}
-        ja={`${k}つの学習に当てはめた法則によると、いちばん大きな学習の損失は${guess.toFixed(3)}になります。この数を書き留めてから、大きなものを学習して確かめましょう。`}
+        ja={`${k}つの学習に当てはめた法則によると、いちばん大きな学習の損失は${guess.toFixed(3)}になります。この数を書き留めてから、大きな学習も行って確かめましょう。`}
       />
     );
   const miss = guess - actual;
@@ -146,15 +146,15 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
   const head = off ? (
     <T en={`Off by only ${Math.abs(miss).toFixed(3)}. `} ja={`ずれはわずか${Math.abs(miss).toFixed(3)}です。`} />
   ) : miss < 0 ? (
-    <T en={`The law promised ${(-miss).toFixed(3)} lower than the run reached. `} ja={`法則の予測は、実際の損失より${(-miss).toFixed(3)}低すぎました。`} />
+    <T en={`The law predicted ${(-miss).toFixed(3)} lower than the run reached. `} ja={`法則の予測は、実際の損失より${(-miss).toFixed(3)}低すぎました。`} />
   ) : (
-    <T en={`The law was ${miss.toFixed(3)} too gloomy. `} ja={`法則の予測は、実際の損失より${miss.toFixed(3)}高すぎました。`} />
+    <T en={`The law predicted ${miss.toFixed(3)} higher than the run reached. `} ja={`法則の予測は、実際の損失より${miss.toFixed(3)}高すぎました。`} />
   );
   const why =
     axis === "data" ? (
       <T
         en="The last two runs draw 51,200 and 102,400 examples from only 62,000 letters of training text, so they read much of it again, and the fixed size of the model starts to hold them back. Small runs never meet these limits, so no fit to them can see the bend."
-        ja="最後の2つの学習は、6万2000文字しかない学習テキストから、51,200個と102,400個の例を取り出すので、同じ文章を何度も読みます。しかも、大きさが決まったモデルが足かせになり始めます。小さな学習はこうした限界にぶつからないので、それに当てはめた法則からは、この曲がりは見えません。"
+        ja="最後の2つの学習は、62,000文字しかない学習テキストから、51,200個と102,400個の例を取り出すので、同じ文章を何度も読みます。しかも、大きさが決まったモデルが足かせになり始めます。小さな学習はこうした限界にぶつからないので、それに当てはめた法則からは、この曲がりは見えません。"
       />
     ) : kind === "line" ? (
       <T
@@ -166,7 +166,7 @@ function Verdict({ axis, kind, have, k, guess, actual }: { axis: Axis; kind: Kin
     ) : (
       <T
         en="With a floor and enough runs, the small runs predict the largest one. Here the floor is partly the data: every model reads the same 48,000 examples."
-        ja="下限を入れ、十分な数の学習を使えば、小さな学習からいちばん大きな学習を予測できます。ただしここでの下限には、データの量も混じっています。どのモデルも、同じ4万8000個の例しか読まないからです。"
+        ja="下限を入れ、十分な数の学習を使えば、小さな学習からいちばん大きな学習を予測できます。ただしここでの下限には、データの量も混じっています。どのモデルも、同じ48,000個の例しか読まないからです。"
       />
     );
   return (

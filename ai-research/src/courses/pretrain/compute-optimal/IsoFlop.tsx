@@ -69,13 +69,13 @@ export function IsoFlop() {
         items={[
           { name: { en: "Best size, in parameters", ja: "いちばんよい大きさ（パラメータ数）" }, value: best ? best.n.toLocaleString("en") : "–" },
           { name: { en: "Examples it read", ja: "読んだ例の数" }, value: best ? best.d.toLocaleString("en") : "–" },
-          { name: { en: "Examples per parameter", ja: "パラメータ1つあたりの例" }, value: best ? (best.d / best.n).toFixed(1) : "–" },
+          { name: { en: "Examples per parameter", ja: "1パラメータあたりの例の数" }, value: best ? (best.d / best.n).toFixed(1) : "–" },
         ]}
       />
       <Readout>
         {have.length === 0 ? (
           <T
-            en="Press the button. Your browser trains eight models with the same number of FLOPs: a model twice as large gets half as many steps."
+            en="Press the button. Your browser trains eight models with the same number of FLOPs. A model twice as large gets half as many steps."
             ja="ボタンを押すと、ブラウザの中で、同じFLOP数を使う8つのモデルを学習させます。2倍の大きさのモデルは、半分のステップしか学習できません。"
           />
         ) : !best ? (

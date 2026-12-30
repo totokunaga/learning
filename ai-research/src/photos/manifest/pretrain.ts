@@ -16,7 +16,7 @@ export const photos = [
     alt: { en: "Rows of black computer cabinets with green lights, the nearest marked Summit, under yellow cable trays and hoses", ja: "緑のランプが光る黒い筐体の列。手前の筐体には「Summit」と書かれ、上には黄色いケーブルトレイと配管が通っている" },
     caption: {
       en: "Summit at Oak Ridge National Laboratory in the United States, the fastest supercomputer in the world from June 2018. Its 4,608 nodes held 27,648 NVIDIA V100 GPUs. A large training run spreads its batches over thousands of GPUs like these for weeks, so parts fail. Checkpoints keep the work that is already done.",
-      ja: "アメリカのオークリッジ国立研究所にあったSummitです。2018年6月に、世界最速のスーパーコンピュータになりました。4,608台のノードに、NVIDIA V100というGPUが合わせて27,648個入っていました。大きな学習では、このような何千ものGPUにバッチを分けて何週間も計算するので、どこかの部品が壊れます。それでも作業が無駄にならないのは、チェックポイントがそれまでの成果を保持しているからです。",
+      ja: "アメリカのオークリッジ国立研究所にあったSummitです。2018年6月に、世界最速のスーパーコンピュータになりました。4,608台のノードに、NVIDIA V100というGPUが合わせて27,648個入っていました。大きな学習では、このような何千ものGPUにバッチを分けて何週間も計算するので、どこかの部品が故障します。それでも作業が無駄にならないのは、チェックポイントがそれまでの成果を保持しているからです。",
     },
   },
   {
