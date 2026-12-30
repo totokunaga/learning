@@ -165,8 +165,9 @@ export default function InferenceLesson() {
         <T
           en={
             <>
-              The cache itself wastes memory too. The vLLM paper measured in 2023 that systems that reserve one long block per request for the longest
-              possible answer used only 20.4% to 38.2% of their KV memory for real tokens. Woosuk Kwon and colleagues
+              The cache itself wastes memory too. Some systems reserve one long block per request, big enough for the
+              longest possible answer. The vLLM paper measured in 2023 that such systems used only 20.4% to 38.2% of
+              their KV memory for real tokens. Woosuk Kwon and colleagues
               borrowed an idea from operating systems. A{" "}
               <Term id="pagedKvCache">paged KV cache</Term> hands out small fixed-size blocks as a sequence grows. Almost
               nothing is wasted, and they reported 2 to 4 times the throughput.
@@ -191,9 +192,9 @@ export default function InferenceLesson() {
           en={
             <>
               Since a decode pass is limited by reading the weights, the large model could score several tokens in one
-              pass for about the price of one. <Term id="speculativeDecoding">Speculative decoding</Term>, from Yaniv
-              Leviathan, Matan Kalman, and Yossi Matias at Google in 2022, and independently from Charlie Chen and
-              colleagues at DeepMind in 2023, uses this. A small <Term id="draftModel">draft model</Term> proposes k
+              pass for about the price of one. <Term id="speculativeDecoding">Speculative decoding</Term> uses this.
+              Yaniv Leviathan, Matan Kalman, and Yossi Matias at Google published it in 2022, and Charlie Chen and
+              colleagues at DeepMind published it independently in 2023. A small <Term id="draftModel">draft model</Term> proposes k
               tokens. The large target model checks all k at once. It accepts a token x with probability min(1, p(x) /
               q(x)), where p is the target's probability and q the draft's. At the first rejection, it draws a
               replacement from what is left of p after removing q. The tokens that come out follow the target's
@@ -221,7 +222,7 @@ export default function InferenceLesson() {
       <Stage
         title={{ en: "Speculative sampling on a toy language", ja: "小さな言語で投機的サンプリング" }}
         hint={{
-          en: "Press Draft and check a few times and read the table. Why is a token sometimes rejected when q is bigger than p? Then run 20,000 steps with the far draft. Does the first token still follow the target? What does a poor draft cost you?",
+          en: "Press Draft and check a few times, then read the table. Why is a token sometimes rejected when q is bigger than p? Then run 20,000 steps with the far draft. Does the first token still follow the target? What does a poor draft cost you?",
           ja: "「提案して確かめる」を何回か押して、表を読みましょう。qがpより大きいトークンが、ときどき却下されるのはなぜでしょうか？次に、遠いドラフトで2万回実行します。最初のトークンは、それでもターゲットに従っていますか？質の悪いドラフトでは、何を失うのでしょうか？",
         }}
       >
@@ -230,7 +231,7 @@ export default function InferenceLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="The made-up language here has six tokens, and both models are tables of next-token probabilities. Real drafts are smaller language models. Leviathan's team paired T5-XXL, with 11 billion parameters, with T5-small, with 77 million, and Chen's team trained a 4-billion-parameter draft for Chinchilla 70B. The acceptance rule is the same, and so is the guarantee: speculative decoding changes the speed, never the answer's probabilities."
+            en="The made-up language here has six tokens, and both models are tables of next-token probabilities. Real drafts are smaller language models. Leviathan's team paired T5-XXL, which has 11 billion parameters, with T5-small, which has 77 million, and Chen's team trained a 4-billion-parameter draft for Chinchilla 70B. The acceptance rule is the same, and so is the guarantee: speculative decoding changes the speed, never the answer's probabilities."
             ja="ここで使った言語は、トークンが6つしかない架空のものです。また、2つのモデルはどちらも、次のトークンの確率を並べた表です。実際のドラフトは、ターゲットより小さな言語モデルです。Leviathanらは110億パラメータのT5-XXLに7,700万パラメータのT5-smallを組み合わせ、Chenらは、Chinchilla 70Bのために40億パラメータのドラフトを学習しました。受け入れの規則と、そこから得られる保証はこの例と同じです。つまり、投機的デコーディングが変えるのは速さだけで、答えの確率は変えません。"
           />
         </p>

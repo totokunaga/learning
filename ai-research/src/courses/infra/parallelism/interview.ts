@@ -42,8 +42,8 @@ export const interview: Interview = [
       ja: "N台のGPUがそれぞれ、全部のコピーではなく、重み、勾配、オプティマイザの状態の1/Nだけを持ち、各層の重みは使う直前に集めます。",
     },
     answer: {
-      en: "Memory for the model states falls from 16Ψ bytes per GPU to 16Ψ/N, so a 7.5-billion-parameter model on 64 GPUs needs about 1.9 GB each instead of 120 GB.\n\nThe cost is communication. The weights are all-gathered in the forward pass and again in the backward pass, and the gradients are reduce-scattered, for a total of 1.5 times what plain data parallelism sends. Frameworks hide much of it by fetching the next layer's weights while the current layer computes. Stages 1 and 2 save less memory but send no more than plain data parallelism.",
-      ja: "モデルの状態のメモリは、GPUあたり16Ψバイトから16Ψ/Nバイトに減ります。たとえば75億パラメータのモデルを64台のGPUで学習するなら、1台あたり120GBではなく約1.9GBで済みます。\n\n代償は通信です。重みを順伝播とバックワードパスでそれぞれAll-Gatherし、勾配をReduce-Scatterするので、合計でふつうのデータ並列の1.5倍を送ります。フレームワークは、いまの層を計算している間に次の層の重みを取ってくることで、その多くを隠します。ステージ1と2は、減るメモリは少ないものの、送る量はふつうのデータ並列と変わりません。",
+      en: "With Ψ parameters, memory for the model states falls from 16Ψ bytes per GPU to 16Ψ/N, so a 7.5-billion-parameter model on 64 GPUs needs about 1.9 GB each instead of 120 GB.\n\nThe cost is communication. The weights are all-gathered in the forward pass and again in the backward pass, and the gradients are reduce-scattered, for a total of 1.5 times what plain data parallelism sends. Frameworks hide much of it by fetching the next layer's weights while the current layer computes. Stages 1 and 2 save less memory but send no more than plain data parallelism.",
+      ja: "パラメータ数をΨとすると、モデルの状態のメモリは、GPUあたり16Ψバイトから16Ψ/Nバイトに減ります。たとえば75億パラメータのモデルを64台のGPUで学習するなら、1台あたり120GBではなく約1.9GBで済みます。\n\n代償は通信です。重みを順伝播とバックワードパスでそれぞれAll-Gatherし、勾配をReduce-Scatterするので、合計でふつうのデータ並列の1.5倍を送ります。フレームワークは、いまの層を計算している間に次の層の重みを取ってくることで、その多くを隠します。ステージ1と2は、減るメモリは少ないものの、送る量はふつうのデータ並列と変わりません。",
     },
   },
 ];

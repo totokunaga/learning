@@ -260,7 +260,7 @@ export default function CommunicationLesson() {
       <Stage
         title={{ en: "Overlap the all-reduce with the backward pass", ja: "All-Reduceをバックワードパスと重ねる" }}
         hint={{
-          en: "Start the all-reduce after the backward pass and note the step time. Then start it during. Try 1 MB buckets and one bucket of 2.4 GB: why do both lose time? Finally pick 100 Gb/s. Why can no bucket size hide the communication now?",
+          en: "Start the all-reduce after the backward pass and note the step time. Then start it during the backward pass. Try 1 MB buckets and one bucket of 2.4 GB: why do both lose time? Finally pick 100 Gb/s. Why can no bucket size hide the communication now?",
           ja: "まず、バックワードパスのあとでAll-Reduceを始め、ステップの時間を見ておきます。次に、途中で始めます。1MBのバケットと、2.4GBのバケット1つを試しましょう。どちらも遅くなるのはなぜでしょうか？最後に100Gb/sを選びます。今度はどのバケットの大きさでも通信を隠せないのはなぜでしょうか？",
         }}
       >
@@ -314,7 +314,7 @@ export default function CommunicationLesson() {
       <Callout kind="fact">
         <p>
           <T
-            en="Meta's network for Llama 3, in 2024, joined 24,000 GPUs over 400 Gb/s Ethernet in three layers. A rack held 16 GPUs. A pod of 3,072 GPUs had full speed between any two halves. Between the eight pods, there was only one seventh of that. So Meta built its parallelism and job scheduler to take the topology into account, and they kept as much traffic as they could inside a pod."
+            en="Meta's network for Llama 3, in 2024, joined 24,000 GPUs over 400 Gb/s Ethernet in three layers. A rack held 16 GPUs. A pod of 3,072 GPUs had full speed between any two halves. Between the eight pods, there was only one seventh of that. So Meta built its parallelism and job scheduler to take the topology into account, and kept as much traffic as it could inside a pod."
             ja="2024年にMetaがLlama 3のために作ったネットワークは、2万4,000台のGPUを400Gb/sのイーサネットで3層につないだものです。1つのラックには16台のGPUが入っていました。3,072台のGPUからなるポッドの中では、どう半分に分けても全速で通信できました。しかし、8つのポッドの間の帯域幅は、その7分の1しかありません。そこでMetaは、トポロジーを考慮して並列化の方法とジョブの割り当てを設計し、通信をできるだけポッドの中に収めました。"
           />
         </p>

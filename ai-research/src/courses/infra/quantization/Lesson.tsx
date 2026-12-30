@@ -316,7 +316,7 @@ export default function QuantizationLesson() {
               yet rounded to cancel the error so far. With 128 text samples as examples, it rounded OPT-175B and BLOOM-176B
               to 3 or 4 bits in about four GPU hours. At 4 bits, plain rounding made the{" "}
               <Term id="perplexity">perplexity</Term> of OPT-175B 2.2 points worse, while GPTQ lost only 0.03. AWQ, from
-              2023, found that protecting about 1% of the weights, those that meet the largest activations, removes much of
+              2023, found that protecting about 1% of the weights, those multiplied by the largest activations, removes much of
               the error. It protects them by scaling those channels up before rounding.
             </>
           }

@@ -210,14 +210,14 @@ export default function ParallelismLesson() {
           en={
             <>
               The GPipe paper found the bubble negligible once m is at least 4p. More micro-batches have a cost too:
-              each one's activations wait in memory until its backward pass comes back. The 1F1B schedule, used by
-              Megatron-LM in 2021, runs a backward pass as soon as one is ready. The bubble stays the same, but the
+              each one's activations wait in memory until its backward pass comes back. Megatron-LM in 2021 used the
+              1F1B schedule, short for one forward, one backward. It runs a backward pass as soon as one is ready. The bubble stays the same, but the
               first GPU holds at most p micro-batches instead of m.
             </>
           }
           ja={
             <>
-              GPipeの論文によると、mがpの4倍以上あれば、バブルは無視できるほど小さくなります。ただし、マイクロバッチを増やすことにも代償があります。各マイクロバッチの活性化は、そのバックワードパスが戻ってくるまでメモリに保持されるからです。2021年のMegatron-LMが使った1F1Bというスケジュールは、バックワードパスを実行できるようになった時点ですぐに実行します。バブルは変わりませんが、1つ目のGPUが保持するマイクロバッチは、m個ではなく最大p個で済みます。
+              GPipeの論文によると、mがpの4倍以上あれば、バブルは無視できるほど小さくなります。ただし、マイクロバッチを増やすことにも代償があります。各マイクロバッチの活性化は、そのバックワードパスが戻ってくるまでメモリに保持されるからです。2021年のMegatron-LMが使った1F1B（one forward, one backward）というスケジュールは、バックワードパスを実行できるようになった時点ですぐに実行します。バブルは変わりませんが、1つ目のGPUが保持するマイクロバッチは、m個ではなく最大p個で済みます。
             </>
           }
         />

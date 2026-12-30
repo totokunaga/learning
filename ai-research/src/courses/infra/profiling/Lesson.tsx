@@ -268,7 +268,7 @@ export default function ProfilingLesson() {
               Each kind of bottleneck has its usual fixes. For memory traffic, the main one is{" "}
               <Term id="kernelFusion">kernel fusion</Term>: several element-wise steps on the same tensor become one kernel
               that reads it from HBM once. The FlashAttention authors note that compilers can fuse many element-wise
-              operations on their own. Their own kernel, from 2022, fuses all of attention into one and trained GPT-2 3
+              operations on their own. Their own kernel, from 2022, fuses all of attention into one and trained GPT-2 three
               times faster than the standard versions in Hugging Face and Megatron-LM. After each fix, measure again. The
               bottleneck moves, as run E showed when its launches were fixed.
             </>
@@ -307,7 +307,7 @@ export default function ProfilingLesson() {
               </td>
               <td>
                 <T
-                  en="Load in worker processes ahead of time (num_workers); pinned memory, from which copies to the GPU are much faster; preparing the data once, before training"
+                  en="Load in worker processes ahead of time (num_workers); use pinned memory, from which copies to the GPU are much faster; prepare the data once, before training"
                   ja="ワーカープロセスで先に読み込む（num_workers）。GPUへのコピーがずっと速い、ピン留めしたメモリを使う。学習の前に、データを一度だけ前処理しておく"
                 />
               </td>

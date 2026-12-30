@@ -34,11 +34,11 @@ export const interview: Interview = [
   {
     tracks: ["engineer"],
     question: {
-      en: "A profiler shows that an elementwise operation, such as adding a bias, reaches less than 1% of the GPU's peak FLOP/s. Is that a bug?",
+      en: "A profiler shows that an element-wise operation, such as adding a bias, reaches less than 1% of the GPU's peak FLOP/s. Is that a bug?",
       ja: "プロファイラを見ると、バイアスを足すような要素ごとの演算が、GPUのピーク性能の1%未満しか出ていません。これはバグでしょうか？",
     },
     short: {
-      en: "Usually not, because an elementwise operation does about one FLOP for every few bytes, so it is limited by memory bandwidth and should be judged by bytes per second instead.",
+      en: "Usually not, because an element-wise operation does about one FLOP for every few bytes, so it is limited by memory bandwidth and should be judged by bytes per second instead.",
       ja: "たいていはバグではありません。要素ごとの演算は数バイトにつき1回ほどしかFLOPを行わず、速さはメモリの帯域幅で決まるので、1秒あたりのバイト数で評価すべきだからです。",
     },
     answer: {

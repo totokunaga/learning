@@ -19,7 +19,7 @@ export const interview: Interview = [
   {
     tracks: ["scientist"],
     question: {
-      en: "Why does activation memory grow faster than the sequence length in a standard transformer?",
+      en: "Why does activation memory grow faster than the sequence length in a standard Transformer?",
       ja: "ふつうのTransformerで、活性化メモリが系列の長さより速く増えるのはなぜですか？",
     },
     short: {

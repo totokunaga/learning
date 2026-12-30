@@ -24,7 +24,8 @@ export default function GpuMemoryLesson() {
               <Term id="optimizerState">optimizer state</Term> is what the optimizer remembers from step to step: nothing
               for plain <Term id="stochasticGradientDescent">SGD</Term>, one number per weight for{" "}
               <Term id="momentum">momentum</Term>, and two for <Term id="adam">Adam</Term>. The fourth kind, the
-              activations, depends on the data, not only on the model.
+              activations, are the values the layers compute from the input, so they depend on the data, not only on
+              the model.
             </>
           }
           ja={
@@ -42,10 +43,10 @@ export default function GpuMemoryLesson() {
               は、オプティマイザがステップをまたいで覚えておくものです。ふつうの
               <Term id="stochasticGradientDescent">SGD</Term>
               なら何もなく、
-              <Term id="momentum">モーメンタム</Term>
+              <Term id="momentum">モメンタム</Term>
               なら重み1つにつき1つ、
               <Term id="adam">Adam</Term>
-              なら2つです。4種類目の活性化は、モデルだけでなくデータによっても変わります。
+              なら2つです。4種類目の活性化は、各層が入力から計算する値なので、モデルだけでなくデータによっても変わります。
             </>
           }
         />
@@ -85,9 +86,9 @@ export default function GpuMemoryLesson() {
             <>
               In <a href="#dl/backprop">Forward propagation and backpropagation</a>, the backward pass needed values that the forward
               pass had computed. The memory that keeps them is <Term id="activationMemory">activation memory</Term>. Vijay
-              Korthikanti and colleagues at NVIDIA counted it for one transformer layer in 2022. With 16-bit values, a
-              batch of b sequences of s <Term id="token">tokens</Term>, width h, and a{" "}
-              <Term id="attentionHead">attention heads</Term>, it is about:
+              Korthikanti and colleagues at NVIDIA counted it for one Transformer layer in 2022. With 16-bit values, write b
+              for the sequences in a batch, s for the <Term id="token">tokens</Term> in each sequence, h for the width,
+              and a for the number of <Term id="attentionHead">attention heads</Term>. Then it is about:
             </>
           }
           ja={

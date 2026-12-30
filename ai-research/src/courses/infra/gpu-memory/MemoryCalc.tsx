@@ -12,7 +12,7 @@ const PRECISIONS: Readonly<Record<Precision, Bi>> = {
 };
 const OPTIMIZERS: Readonly<Record<Optimizer, Bi>> = {
   sgd: { en: "SGD", ja: "SGD" },
-  momentum: { en: "SGD with momentum", ja: "モーメンタム付きSGD" },
+  momentum: { en: "SGD with momentum", ja: "モメンタム付きSGD" },
   adam: { en: "Adam", ja: "Adam" },
 };
 type Scores = "keep" | "redo";
@@ -86,7 +86,7 @@ export function MemoryCalc() {
       <MemoryBar segments={segments} capacity={capacity} capacityName={{ en: CARDS[card].name, ja: CARDS[card].name }} />
       <p className="ix-note">
         <T
-          en={`${m.name}: ${m.params < 1e9 ? `${m.params / 1e6} million` : `${m.params / 1e9} billion`} parameters, ${m.layers} layers, width ${m.hidden.toLocaleString("en")}. Weights, gradients, and optimizer state take ${perParam} bytes per parameter. Activations are an estimate for the transformer layers only.${scores === "redo" ? " FlashAttention is one way to recompute the attention score tables instead of storing them." : ""}`}
+          en={`${m.name}: ${m.params < 1e9 ? `${m.params / 1e6} million` : `${m.params / 1e9} billion`} parameters, ${m.layers} layers, width ${m.hidden.toLocaleString("en")}. Weights, gradients, and optimizer state take ${perParam} bytes per parameter. Activations are an estimate for the Transformer layers only.${scores === "redo" ? " FlashAttention is one way to recompute the attention score tables instead of storing them." : ""}`}
           ja={`${m.name}：パラメータ${Number((m.params / 1e8).toPrecision(3))}億個、${m.layers}層、幅${m.hidden.toLocaleString("en")}。重み、勾配、オプティマイザの状態で、1パラメータあたり${perParam}バイトです。活性化は、Transformerの層だけの見積もりです。${scores === "redo" ? "アテンションのスコアの表を保存せずに計算し直す方法の1つが、FlashAttentionです。" : ""}`}
         />
       </p>

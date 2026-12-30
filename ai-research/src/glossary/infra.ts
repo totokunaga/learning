@@ -20,7 +20,7 @@ export const terms = {
     term: { en: "CUDA", ja: "CUDA" },
     def: {
       en: "NVIDIA's platform for programming its GPUs: an extension of C++ plus libraries. The name first stood for Compute Unified Device Architecture.",
-      ja: "NVIDIAのGPUをプログラムするための仕組みで、C++を拡張した言語とライブラリからなります。名前はもともと、英語で「計算のための統一デバイスアーキテクチャ」を意味する言葉の略でした。",
+      ja: "NVIDIAのGPUをプログラムするための仕組みで、C++を拡張した言語とライブラリからなります。名前はもともと、計算のための統一デバイスアーキテクチャ（Compute Unified Device Architecture）の略でした。",
     },
   },
   kernel: {
@@ -199,7 +199,7 @@ export const terms = {
     term: { en: "ZeRO", ja: "ZeRO" },
     def: {
       en: "Zero Redundancy Optimizer: data parallelism in which the GPUs shard the optimizer state, and also the gradients and weights if asked, instead of each keeping a full copy.",
-      ja: "英語で「冗長さをなくしたオプティマイザ」を意味する言葉の略です。データ並列の一種で、各GPUがすべてを持つ代わりに、オプティマイザの状態を（指定すれば勾配や重みも）シャーディングします。",
+      ja: "冗長さをなくしたオプティマイザ（Zero Redundancy Optimizer）の略です。データ並列の一種で、各GPUがすべてを持つ代わりに、オプティマイザの状態を（指定すれば勾配や重みも）シャーディングします。",
     },
   },
   fsdp: {
@@ -513,8 +513,8 @@ export const terms = {
     home: "infra/profiling",
     term: { en: "kernel fusion", ja: "カーネル融合" },
     def: {
-      en: "Joining several small kernels into one, so the data is read from memory once instead of once for every step.",
-      ja: "小さなカーネルをいくつかまとめて1つにすることです。データをメモリから読むのが、ステップごとではなく1回で済みます。",
+      en: "Joining several small kernels into one, so the data is read from memory once instead of once for each kernel.",
+      ja: "小さなカーネルをいくつかまとめて1つにすることです。データをメモリから読むのが、カーネルごとではなく1回で済みます。",
     },
   },
   launchOverhead: {

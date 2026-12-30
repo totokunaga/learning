@@ -117,7 +117,7 @@ export default function DistributedLesson() {
       <Stage
         title={{ en: "Four copies, one model", ja: "4つのコピー、1つのモデル" }}
         hint={{
-          en: "Play it with 4 workers and the all-reduce. Do the lines ever separate? Then choose Each copy uses its own and play again. Which copy ends up steepest, and why?",
+          en: "Play it with 4 workers and the all-reduce. Do the lines ever separate? Then choose Each copy uses its own, and play again. Which copy ends up steepest, and why?",
           ja: "ワーカーを4にし、「勾配をAll-Reduceする」を選んで再生します。直線が分かれることはあるでしょうか？次に「各コピーが自分の勾配を使う」を選んで、もう一度再生します。いちばん傾きが急になるのはどのコピーで、それはなぜでしょうか？",
         }}
       >
@@ -129,9 +129,9 @@ export default function DistributedLesson() {
             <>
               This is <Term id="synchronousTraining">synchronous training</Term>. No copy starts the next step until the
               all-reduce of this one is done. So a step takes as long as the slowest GPU, and one{" "}
-              <Term id="straggler">straggler</Term> slows down all the rest. The examples that one update uses, added
-              over all the copies, are the <Term id="globalBatchSize">global batch size</Term>. It is the number of
-              copies, times the sequences per copy, times the passes of{" "}
+              <Term id="straggler">straggler</Term> slows down all the rest. The number of examples, or of tokens, that one
+              update uses, added over all the copies, is the <Term id="globalBatchSize">global batch size</Term>. Counted
+              in tokens, it is the number of copies, times the sequences per copy, times the passes of{" "}
               <Term id="gradientAccumulation">gradient accumulation</Term>, times the tokens per sequence. It is a
               choice about training, not only about hardware. Llama 3 405B started with 4 million tokens per update,
               moved to 8 million after 252 million tokens, and to 16 million after 2.87 trillion.
@@ -143,9 +143,9 @@ export default function DistributedLesson() {
               <Term id="synchronousTraining">同期学習</Term>
               と呼びます。このステップのAll-Reduceが終わるまで、どのコピーも次のステップを始めません。そのため1ステップの時間は、いちばん遅いGPUで決まり、
               <Term id="straggler">ストラグラー</Term>
-              が1台あるだけで、ほかのすべてが遅くなります。1回の更新に使う例を全コピーで合計したものが
+              が1台あるだけで、ほかのすべてが遅くなります。1回の更新に使う例（またはトークン）の数を全コピーで合計したものが
               <Term id="globalBatchSize">グローバルバッチサイズ</Term>
-              です。その値は、コピーの数 × 1コピーあたりの系列数 ×
+              です。トークンで数えると、その値は、コピーの数 × 1コピーあたりの系列数 ×
               <Term id="gradientAccumulation">勾配累積</Term>
               のパスの数 × 1系列のトークン数で決まります。ただし、この値はハードウェアだけの問題ではなく、学習の設定として選ぶものでもあります。Llama 3
               405Bは、1回の更新を400万トークンで始め、2億5,200万トークンを学習したあとで800万に、2.87兆トークンのあとで1,600万に増やしました。
