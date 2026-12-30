@@ -29,7 +29,7 @@ export const terms = {
   rank: {
     home: "math/linear-algebra",
     term: { en: "rank", ja: "ランク（階数）" },
-    def: { en: "The number of independent directions a matrix keeps. A low rank means it squashes space.", ja: "行列を掛けたあとに残る、独立な方向の数です。ランクが低い行列は、空間をつぶします。" },
+    def: { en: "The number of independent directions a matrix keeps. A low rank means it squashes space.", ja: "行列を掛けたあとに保持される、独立な方向の数です。ランクが低い行列は、空間をつぶします。" },
   },
   slope: {
     home: "math/calculus",

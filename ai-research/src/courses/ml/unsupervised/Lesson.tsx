@@ -143,7 +143,7 @@ export default function UnsupervisedLesson() {
         title={{ en: "Turn the axis", ja: "軸を回す" }}
         hint={{
           en: "Each blue point is a real iris, measured in two places. Turn the axis with the orange handle until the shadows spread out as far as they can. How much variance is left? Now find the worst angle. How far apart are the best and the worst?",
-          ja: "青い点は、2か所の長さを測った本物のアヤメです。オレンジの丸をドラッグして軸を回し、影がいちばん広く散らばる角度を探しましょう。分散は何%残るでしょうか？次に、いちばん悪い角度を見つけます。最良の角度と最悪の角度は、何度離れているでしょうか？",
+          ja: "青い点は、2か所の長さを測った本物のアヤメです。オレンジの丸をドラッグして軸を回し、影がいちばん広く散らばる角度を探しましょう。分散は何%保持されるでしょうか？次に、いちばん悪い角度を見つけます。最良の角度と最悪の角度は、何度離れているでしょうか？",
         }}
       >
         <BestAxis />

@@ -90,8 +90,8 @@ export function BestAxis() {
           xFormat={(v) => `${v}°`}
           yFormat={(v) => `${Math.round(v * 100)}%`}
           xLabel={{ en: "Angle of the axis", ja: "軸の角度" }}
-          yLabel={{ en: "Variance the shadows keep", ja: "影に残る分散の割合" }}
-          label={{ en: "The share of variance kept at each angle you have tried", ja: "試した角度ごとの、残る分散の割合" }}
+          yLabel={{ en: "Variance the shadows keep", ja: "影が保持する分散の割合" }}
+          label={{ en: "The share of variance kept at each angle you have tried", ja: "試した角度ごとの、保持される分散の割合" }}
         >
           {(f) => (
             <>
@@ -121,7 +121,7 @@ export function BestAxis() {
       </div>
       <Stats
         items={[
-          { name: { en: "Variance kept", ja: "残る分散" }, value: `${(share * 100).toFixed(0)}%` },
+          { name: { en: "Variance kept", ja: "保持される分散" }, value: `${(share * 100).toFixed(0)}%` },
           { name: { en: "Variance lost", ja: "失われる分散" }, value: `${(100 - share * 100).toFixed(0)}%` },
         ]}
       />
@@ -139,7 +139,7 @@ export function BestAxis() {
         ) : (
           <T
             en={`Describe each flower by its shadow alone, one number instead of two, and ${(share * 100).toFixed(0)}% of the variance is left. Can another angle keep more?`}
-            ja={`それぞれの花を影だけで、つまり2つの数の代わりに1つの数で表すと、分散の${(share * 100).toFixed(0)}%が残ります。もっと多く残る角度はあるでしょうか？`}
+            ja={`それぞれの花を影だけで、つまり2つの数の代わりに1つの数で表すと、分散の${(share * 100).toFixed(0)}%が保持されます。もっと多く保持できる角度はあるでしょうか？`}
           />
         )}
       </Readout>
