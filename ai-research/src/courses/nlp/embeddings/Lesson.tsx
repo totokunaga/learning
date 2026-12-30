@@ -231,7 +231,8 @@ export default function EmbeddingsLesson() {
               every sentence. In the table above, the nearest neighbors of apple are Microsoft and software, and the fruit is
               nowhere near. A <Term id="contextualEmbedding">contextual embedding</Term> is computed again for each sentence, so the
               apple in "apple pie" and the one in "Apple shares" get different vectors. ELMo did this with{" "}
-              <Term id="lstm">LSTMs</Term> in early 2018, and BERT did it with a Transformer later that year.
+              <Term id="lstm">LSTMs</Term> in early 2018, and BERT did it with a{" "}
+              <Term id="transformerModel">Transformer</Term> later that year.
             </>
           }
           ja={
@@ -242,7 +243,9 @@ export default function EmbeddingsLesson() {
               <Term id="contextualEmbedding">文脈化埋め込み</Term>
               は、文ごとに計算し直します。そのため、「アップルパイ」のappleと「アップルの株」のappleは、違うベクトルになります。2018年の初めにはELMoが
               <Term id="lstm">LSTM</Term>
-              で、同じ年の後半にはBERTがTransformerで、これを実現しました。
+              で、同じ年の後半にはBERTが
+              <Term id="transformerModel">Transformer</Term>
+              で、これを実現しました。
             </>
           }
         />

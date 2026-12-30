@@ -207,7 +207,8 @@ export default function AttentionLesson() {
           en={
             <>
               One head can look for one kind of thing. So models run several in parallel, join their outputs into one vector, and mix
-              them with one more matrix. This is multi-head attention. The first Transformer used 8 heads of size 64, which
+              them with one more matrix. This is multi-head attention. The first{" "}
+              <Term id="transformerModel">Transformer</Term> used 8 heads of size 64, which
               together cost about as much as one head of size 512. Queries can also come from one text and keys and values from
               another. That is <Term id="crossAttention">cross-attention</Term>, which a translator uses to look at the
               original sentence, and an image generator uses to look at your prompt.
@@ -215,7 +216,9 @@ export default function AttentionLesson() {
           }
           ja={
             <>
-              1つのヘッドが探せるのは、1種類のものだけです。そこで、いくつものヘッドを並べて動かし、出力をつなげて、もう1つの行列で混ぜ合わせます。これをマルチヘッドアテンションと呼びます。最初のTransformerは、64次元のヘッドを8個使いました。合わせても、512次元のヘッド1個とほぼ同じ計算量ですみます。また、クエリとは別の文章から、キーとバリューを取ることもできます。これが
+              1つのヘッドが探せるのは、1種類のものだけです。そこで、いくつものヘッドを並べて動かし、出力をつなげて、もう1つの行列で混ぜ合わせます。これをマルチヘッドアテンションと呼びます。最初の
+              <Term id="transformerModel">Transformer</Term>
+              は、64次元のヘッドを8個使いました。合わせても、512次元のヘッド1個とほぼ同じ計算量ですみます。また、クエリとは別の文章から、キーとバリューを取ることもできます。これが
               <Term id="crossAttention">クロスアテンション</Term>
               です。翻訳モデルが元の文を見るときや、画像生成モデルがプロンプトを見るときに使われます。
             </>

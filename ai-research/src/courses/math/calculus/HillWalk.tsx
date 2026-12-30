@@ -16,7 +16,7 @@ const WALK = 0.9;
 const PER_100 = 0.75;
 
 const STORY: Readonly<Record<Walk, Bi>> = {
-  "flat-top": { en: "The ground is flat here. The gradient is almost zero, so it has no direction to point in. This is what the top of a hill looks like.", ja: "ここは地面が平らです。勾配がほとんど0なので、指す向きもありません。丘の頂上では、このようになります。" },
+  "flat-top": { en: "The ground is flat here. The gradient is almost zero, so it has no direction to point in. A hilltop is flat like this, and so is the low pass between the two hills.", ja: "ここは地面が平らです。勾配がほとんど0なので、指す向きもありません。丘の頂上も、2つの丘の間にある低い峠も、このように平らです。" },
   "steepest-up": { en: "This is the steepest way up. No other direction from here climbs faster. The gradient points this way.", ja: "これがいちばん急な登りです。この場所からは、ほかのどの向きに進んでも、これより急には登れません。勾配は、この向きを指しています。" },
   "steepest-down": { en: "This is the steepest way down, exactly opposite to the gradient. Training a model goes this way.", ja: "これがいちばん急な下りで、勾配のちょうど反対向きです。モデルの学習では、この向きに進みます。" },
   level: { en: "You are walking almost along a contour line, so your height barely changes. This direction is close to a right angle with the gradient.", ja: "ほぼ等高線に沿って歩いているので、高さはほとんど変わりません。この向きは、勾配とほぼ直角です。" },

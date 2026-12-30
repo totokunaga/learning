@@ -131,7 +131,7 @@ export function RollDown() {
         ) : (
           <T
             en={`The slope at ${twoDecimals(now.x)} is ${twoDecimals(now.slope)}. Step = ${twoDecimals(rate)} × ${twoDecimals(now.slope)} = ${twoDecimals(rate * now.slope)}, so the next place is ${twoDecimals(now.x)} − ${now.slope < 0 ? `(${twoDecimals(rate * now.slope)})` : twoDecimals(rate * now.slope)} = ${twoDecimals(next!.x)}.`}
-            ja={`${twoDecimals(now.x)}での傾きは${twoDecimals(now.slope)}です。ステップ幅は ${twoDecimals(rate)} × ${twoDecimals(now.slope)} = ${twoDecimals(rate * now.slope)} なので、次の場所は ${twoDecimals(now.x)} − ${now.slope < 0 ? `(${twoDecimals(rate * now.slope)})` : twoDecimals(rate * now.slope)} = ${twoDecimals(next!.x)} です。`}
+            ja={`${twoDecimals(now.x)}での傾きは${twoDecimals(now.slope)}です。ステップは ${twoDecimals(rate)} × ${twoDecimals(now.slope)} = ${twoDecimals(rate * now.slope)} なので、次の場所は ${twoDecimals(now.x)} − ${now.slope < 0 ? `(${twoDecimals(rate * now.slope)})` : twoDecimals(rate * now.slope)} = ${twoDecimals(next!.x)} です。`}
           />
         )}
       </Readout>

@@ -104,12 +104,12 @@ export function ChainOfRates() {
           />
         ) : c.product > 0 ? (
           <T
-            en={`The guess is too high. Raising w by ${twoDecimals(by)} moves the prediction by ${twoDecimals(by * DISTANCE)} and the loss by ${twoDecimals(c.loss.to - c.loss.from)}. The product is positive, so lower w to shrink the loss.`}
+            en={`The prediction is too high. Raising w by ${twoDecimals(by)} moves the prediction by ${twoDecimals(by * DISTANCE)} and the loss by ${twoDecimals(c.loss.to - c.loss.from)}. The product is positive, so lower w to shrink the loss.`}
             ja={`予測が大きすぎます。wを${twoDecimals(by)}増やすと、予測は${twoDecimals(by * DISTANCE)}、損失は${twoDecimals(c.loss.to - c.loss.from)}動きます。積がプラスなので、損失を減らすにはwを小さくします。`}
           />
         ) : (
           <T
-            en={`The guess is too low. Raising w by ${twoDecimals(by)} moves the prediction by ${twoDecimals(by * DISTANCE)} and the loss by ${twoDecimals(c.loss.to - c.loss.from)}. The product is negative, so raise w to shrink the loss.`}
+            en={`The prediction is too low. Raising w by ${twoDecimals(by)} moves the prediction by ${twoDecimals(by * DISTANCE)} and the loss by ${twoDecimals(c.loss.to - c.loss.from)}. The product is negative, so raise w to shrink the loss.`}
             ja={`予測が小さすぎます。wを${twoDecimals(by)}増やすと、予測は${twoDecimals(by * DISTANCE)}、損失は${twoDecimals(c.loss.to - c.loss.from)}動きます。積がマイナスなので、損失を減らすにはwを大きくします。`}
           />
         )}

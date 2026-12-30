@@ -163,17 +163,17 @@ export default function InformationTheoryLesson() {
           en={
             <>
               Training cannot change the entropy of language itself. So when the cross-entropy falls, the KL divergence
-              falls, and the model moves closer to real language. This is also{" "}
-              <Term id="maximumLikelihood">maximum likelihood</Term> with the sign flipped. The most likely text is the
-              least surprising text. People often report the loss as <Term id="perplexity">perplexity</Term>, which is 2 to
+              falls, and the model moves closer to real language. Lowering this loss is also{" "}
+              <Term id="maximumLikelihood">maximum likelihood</Term>, because the loss is the log-likelihood per token with
+              its sign flipped. The most likely text is the least surprising text. People often report the loss as <Term id="perplexity">perplexity</Term>, which is 2 to
               the power of the average bits.
             </>
           }
           ja={
             <>
-              学習によって、言語そのもののエントロピーを変えることはできません。そのため、交差エントロピーが下がったなら、それはKLダイバージェンスが下がり、モデルが実際の言語に近づいたということです。また、この損失は
+              学習によって、言語そのもののエントロピーを変えることはできません。そのため、交差エントロピーが下がったなら、それはKLダイバージェンスが下がり、モデルが実際の言語に近づいたということです。また、この損失は、トークンあたりの対数尤度の符号を反転したものなので、損失を下げることは
               <Term id="maximumLikelihood">最尤推定</Term>
-              の符号を反転したものでもあります。もっとも起こりやすい文章とは、もっとも驚きの少ない文章だからです。損失は、
+              を行うのと同じです。もっとも起こりやすい文章とは、もっとも驚きの少ない文章なのです。損失は、
               <Term id="perplexity">パープレキシティ</Term>
               という形で報告されることもよくあります。パープレキシティは、2を平均のビット数で累乗した値です。
             </>

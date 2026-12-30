@@ -29,14 +29,14 @@ const move = { type: "spring", stiffness: 90, damping: 18 } as const;
 
 const STORY: Readonly<Record<0 | 1 | 2, Bi>> = {
   2: {
-    en: "Lines stay straight, the origin stays put, and the grid still covers the plane. The rank is 2.",
-    ja: "直線は直線のまま、原点も動きません。格子も平面全体をおおったままです。ランクは2です。",
+    en: "Lines stay straight, the origin stays put, and the grid still covers the plane. Both directions survive, so the rank is 2.",
+    ja: "直線は直線のまま、原点も動きません。格子も平面全体をおおったままです。2つの方向がどちらもつぶれずに残るので、ランクは2です。",
   },
   1: {
-    en: "The whole plane is squashed onto one line. Many points land on the same spot, so you cannot undo this. The rank is 1.",
-    ja: "平面全体が1本の直線につぶれました。たくさんの点が同じ場所に重なるので、元には戻せません。ランクは1です。",
+    en: "The whole plane is squashed onto one line. Many points land on the same spot, so you cannot undo this. Only one direction survives, so the rank is 1.",
+    ja: "平面全体が1本の直線につぶれました。たくさんの点が同じ場所に重なるので、元には戻せません。つぶれずに残る方向は1つだけなので、ランクは1です。",
   },
-  0: { en: "Everything lands on the origin. The rank is 0.", ja: "すべてが原点に集まりました。ランクは0です。" },
+  0: { en: "Everything lands on the origin. No direction survives, so the rank is 0.", ja: "すべてが原点に集まりました。残る方向が1つもないので、ランクは0です。" },
 };
 
 export function MovePlane() {

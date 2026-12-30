@@ -107,7 +107,7 @@ export function FitBell() {
             ja={`ここが最大です。平均は${twoDecimals(top.mean)}で、8個の遅れの平均とぴったり同じです。このデータは平均${SOURCE.mean}の分布から作ったものなので、8個からの推定値はそれに近いものの、ぴったりとは一致していません。`}
           />
         ) : gap < 0.3 ? (
-          <T en="Very close. A small change can still raise the score a little." ja="あと少しです。わずかに動かすと、まだ少しだけ上がります。" />
+          <T en="Very close. A small change can still raise the log-likelihood a little." ja="あと少しです。わずかに動かすと、対数尤度はまだ少しだけ上がります。" />
         ) : bell.mean < top.mean - 0.6 ? (
           <T en="The points on the right have short bars, and one short bar pulls the whole product down. Move the curve right." ja="右側の点の棒が短くなっています。短い棒が1本でもあると、積全体が小さくなります。曲線を右へ動かしましょう。" />
         ) : bell.mean > top.mean + 0.6 ? (

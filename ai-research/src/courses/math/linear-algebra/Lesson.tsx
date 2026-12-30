@@ -166,8 +166,24 @@ export default function LinearAlgebraLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="One layer of a neural network is mostly one matrix multiplication. The data is one matrix, and the numbers the network learned are the other. Each cell can be computed without waiting for the rest, so a chip with thousands of small workers can fill many cells at the same time. That is why AI runs on GPUs."
-            ja="ニューラルネットワークの1つの層で行う計算は、ほとんどが1回の行列の積です。片方の行列がデータで、もう片方がネットワークの学習した数です。どのマスも、ほかのマスの結果を待たずに計算できるので、何千もの小さな演算ユニットを持つチップなら、たくさんのマスを同時に埋められます。AIの計算にGPUが使われるのは、このためです。"
+            en={
+              <>
+                One <Term id="layer">layer</Term> of a <Term id="neuralNetwork">neural network</Term> is mostly one matrix
+                multiplication. The data is one matrix, and the numbers the network learned are the other. Each cell can be
+                computed without waiting for the rest, so a chip with thousands of small workers can fill many cells at the
+                same time. That is why AI runs on <Term id="gpu">GPUs</Term>.
+              </>
+            }
+            ja={
+              <>
+                <Term id="neuralNetwork">ニューラルネットワーク</Term>
+                の1つの
+                <Term id="layer">層</Term>
+                で行う計算は、ほとんどが1回の行列の積です。片方の行列がデータで、もう片方がネットワークの学習した数です。どのマスも、ほかのマスの結果を待たずに計算できるので、何千もの小さな演算ユニットを持つチップなら、たくさんのマスを同時に埋められます。AIの計算に
+                <Term id="gpu">GPU</Term>
+                が使われるのは、このためです。
+              </>
+            }
           />
         </p>
       </Callout>

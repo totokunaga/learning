@@ -272,7 +272,7 @@ export default function CalculusLesson() {
               は、
               <Term id="layer">層</Term>
               ごとに1つずつ関数がつながった、長い鎖です。
-              <Term id="backpropagation">逆伝播</Term>
+              <Term id="backpropagation">誤差逆伝播法</Term>
               では、損失から出発して鎖を逆向きにたどり、途中の割合を掛け合わせていきます。この計算は、
               <a href="#dl/backprop">順伝播と逆伝播</a>
               のページで実際に手を動かして確かめます。
