@@ -3,7 +3,7 @@ import { T, type Bi } from "../../../i18n";
 import { Choice, Readout, Slider, Stats, plural } from "../../../components/viz";
 import { GPUS, bytes } from "../shared/gpus";
 import { MemoryBar } from "../shared/MemoryBar";
-import { MODELS, kvPerToken, serve, withoutGqa, type ModelId } from "./kvcache";
+import { MODELS, cachedTokens, kvPerToken, serve, withoutGqa, type ModelId } from "./kvcache";
 
 const MODEL_NAMES = Object.fromEntries(Object.entries(MODELS).map(([id, m]) => [id, { en: m.name, ja: m.name }])) as Record<ModelId, Bi>;
 type Card = "h100" | "h200";
@@ -49,14 +49,14 @@ export function KvCacheStage() {
       />
       <p className="ix-note">
         <T
-          en={`${m.name} (${m.year}): ${m.layers} layers, ${m.heads} heads, ${m.kvHeads} of them with their own keys and values, ${m.headDim} numbers per head.${gqa ? ` Without grouped-query attention it would need ${bytes(kvPerToken(withoutGqa(m)))} per token.` : ""} Several GPUs are treated as one big memory, without the cost of talking to each other.`}
-          ja={`${m.name}（${m.year}年）は${m.layers}層で、ヘッドは${m.heads}個です。そのうち自分のキーとバリューを持つのは${m.kvHeads}個で、1ヘッドは${m.headDim}個の数を持ちます。${gqa ? `グループ化クエリアテンションがなければ、1トークンあたり${bytes(kvPerToken(withoutGqa(m)))}が必要です。` : ""}複数のGPUは、通信のコストを考えずに、1つの大きなメモリとみなしています。`}
+          en={`${m.name} (${m.year}): ${m.layers} layers, ${m.heads} heads, ${m.kvHeads} of them with their own keys and values, ${m.headDim} numbers per head.${gqa ? ` Without grouped-query attention it would need ${bytes(kvPerToken(withoutGqa(m)))} per token.` : ""}${m.window ? ` Each layer looks back at most ${num(m.window)} tokens, so the cache keeps at most ${num(m.window)} tokens of each sequence.` : ""} Several GPUs are treated as one big memory, without the cost of talking to each other.`}
+          ja={`${m.name}（${m.year}年）は${m.layers}層で、ヘッドは${m.heads}個です。そのうち自分のキーとバリューを持つのは${m.kvHeads}個で、1ヘッドは${m.headDim}個の数を持ちます。${gqa ? `グループ化クエリアテンションがなければ、1トークンあたり${bytes(kvPerToken(withoutGqa(m)))}が必要です。` : ""}${m.window ? `各層は直前の${num(m.window)}トークンまでしか見ないので、キャッシュが保持するのは1系列あたり最大${num(m.window)}トークンです。` : ""}複数のGPUは、通信のコストを考えずに、1つの大きなメモリとみなしています。`}
         />
       </p>
       <Stats
         items={[
           { name: { en: "KV cache per token", ja: "1トークンあたりのKVキャッシュ" }, value: bytes(perToken) },
-          { name: { en: "Per sequence", ja: "1系列あたり" }, value: bytes(perToken * context) },
+          { name: { en: "Per sequence", ja: "1系列あたり" }, value: bytes(perToken * cachedTokens(m, context)) },
           { name: { en: "Sequences that fit", ja: "入る系列の数" }, value: num(load.maxBatch) },
           { name: { en: "Fastest decode step", ja: "デコード1ステップの最短時間" }, value: `${(load.stepSeconds * 1000).toFixed(1)} ms` },
         ]}

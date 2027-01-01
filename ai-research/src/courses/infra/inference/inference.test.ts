@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rng } from "../../../lib/math";
-import { MODELS, kvPerToken, serve, withoutGqa } from "./kvcache";
+import { MODELS, cachedTokens, kvPerToken, serve, withoutGqa } from "./kvcache";
 import { DRAFTS, TARGET, VOCAB, acceptance, expectedTokens, leftover, runMany, step } from "./speculative";
 
 describe("KV cache", () => {
@@ -25,6 +25,16 @@ describe("KV cache", () => {
     const at = (batch: number) => serve(MODELS["llama3-8b"], { context: 4096, batch, memory: 80e9, bandwidth: 3.35e12 });
     expect(at(32).tokensPerSecond).toBeGreaterThan(10 * at(1).tokensPerSecond);
     expect(at(32).stepSeconds).toBeGreaterThan(at(1).stepSeconds);
+  });
+
+  it("stops Mistral 7B's cache at its 4,096-token window, 8 times smaller than a full cache at 32,768 tokens", () => {
+    const m = MODELS["mistral-7b"];
+    const cache = (context: number) => serve(m, { context, batch: 1, memory: 80e9, bandwidth: 3.35e12 }).cache;
+    expect(cache(2048)).toBe(kvPerToken(m) * 2048);
+    expect(cache(4096)).toBe(kvPerToken(m) * 4096);
+    expect(cache(32768)).toBe(cache(4096));
+    expect((kvPerToken(m) * 32768) / cache(32768)).toBe(8);
+    expect(cachedTokens(MODELS["llama3-8b"], 32768)).toBe(32768);
   });
 
   it("does not fit GPT-3 175B's weights on one 80 GB GPU", () => {

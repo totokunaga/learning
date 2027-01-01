@@ -121,11 +121,52 @@ export default function InferenceLesson() {
           }
         />
       </p>
+      <p>
+        <T
+          en={
+            <>
+              Two other designs shrink the cache in different ways. In sliding-window attention, each layer looks back at only
+              the last W tokens, and older tokens still count, because each layer carries information one window further.
+              Mistral 7B, from 2023, uses W = 4,096, so its cache stops growing at 4,096 tokens, 8 times less than a full
+              cache for a sequence of 32,768 tokens.
+            </>
+          }
+          ja={
+            <>
+              ほかにも、別の方法でキャッシュを小さくする設計が2つあります。スライディングウィンドウアテンション（sliding-window
+              attention）では、各層が直前のW個のトークンしか見ません。それでも、層を1つ通るごとに情報が1ウィンドウ分ずつ先へ運ばれるので、もっと前のトークンも結果に影響します。2023年のMistral
+              7BはW = 4,096を使うので、キャッシュは4,096トークンで増えなくなり、32,768トークンの系列では、全部を保持する場合の8分の1で済みます。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              The other, multi-head latent attention from DeepSeek-V2 in 2024, keeps for each token and layer one short
+              vector of 512 numbers, from which every head rebuilds its keys and values by a{" "}
+              <Term id="matrixMultiplication">matrix multiplication</Term>, plus 64 numbers for the position. Those 576 numbers replace the 2 × 128 × 128 =
+              32,768 that its 128 heads would keep with keys and values of their own, and in DeepSeek's tests the model
+              did not get worse for it.
+            </>
+          }
+          ja={
+            <>
+              もう1つは、2024年のDeepSeek-V2が使うマルチヘッド潜在アテンション（multi-head latent
+              attention）です。この方法では、トークンと層ごとに512個の数からなる短いベクトルを1つだけ保持し、各ヘッドはそこから
+              <Term id="matrixMultiplication">行列の積</Term>
+              で自分のキーとバリューを作り直します。これに位置を表す64個の数を加えた576個が、128個のヘッドがそれぞれキーとバリューを持つ場合の
+              2 × 128 × 128 = 32,768個の代わりになります。DeepSeekの実験では、それでモデルの性能が落ちることはありませんでした。
+            </>
+          }
+        />
+      </p>
       <Stage
         title={{ en: "How much does the cache hold?", ja: "キャッシュはどれだけになる？" }}
         hint={{
-          en: "Start with OPT-13B and check the paper's 800 KB per token, which counts 1,024 bytes to a KB. How many 2,048-token sequences fit on one H100? Then pick Llama 3 70B on 2 GPUs. Why is its cache per token smaller than OPT-13B's, though the model is 5 times bigger? Finally raise the sequences decoded together. What happens to each step, and to the tokens per second?",
-          ja: "まずOPT-13Bを選び、論文の1トークンあたり800KB（1KB = 1,024バイト）を確かめます。H100 1台に、2,048トークンの系列はいくつ入るでしょうか？次に、GPU 2台でLlama 3 70Bを選びます。モデルは5倍大きいのに、1トークンあたりのキャッシュがOPT-13Bより小さいのはなぜでしょうか？最後に、同時にデコードする系列を増やします。1ステップの時間と、1秒あたりのトークン数はどうなりますか？",
+          en: "Start with OPT-13B and check the paper's 800 KB per token, which counts 1,024 bytes to a KB. How many 2,048-token sequences fit on one H100? Then pick Llama 3 70B on 2 GPUs. Why is its cache per token smaller than OPT-13B's, though the model is 5 times bigger? Next, pick Mistral 7B and go past 4,096 tokens. Why does its cache per sequence stop growing? Finally raise the sequences decoded together. What happens to each step, and to the tokens per second?",
+          ja: "まずOPT-13Bを選び、論文の1トークンあたり800KB（1KB = 1,024バイト）を確かめます。H100 1台に、2,048トークンの系列はいくつ入るでしょうか？次に、GPU 2台でLlama 3 70Bを選びます。モデルは5倍大きいのに、1トークンあたりのキャッシュがOPT-13Bより小さいのはなぜでしょうか？続いてMistral 7Bを選び、4,096トークンを超えてみましょう。1系列あたりのキャッシュが増えなくなるのはなぜでしょうか？最後に、同時にデコードする系列を増やします。1ステップの時間と、1秒あたりのトークン数はどうなりますか？",
         }}
       >
         <KvCacheStage />

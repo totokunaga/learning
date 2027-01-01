@@ -79,6 +79,13 @@ GShard, 2020: 600B parameters in 4 days on 2,048 TPU v3 cores. The abstract says
 TPU v4 board, 4 chips per board, 4,096 chips per pod, liquid cooled; PaLM on 6,144 chips in two pods | https://arxiv.org/abs/2304.01433 and https://arxiv.org/abs/2204.02311
 Llama 3 405B: TP 8 × PP 16 × DP 128 = 16,384 | https://arxiv.org/abs/2407.21783, Table 4
 Tensor-split and pipeline demos | arithmetic, `parallelism.test.ts`
+Llama 3 405B: width 16,384, 126 layers, 128 query heads, 8 key and value heads | https://arxiv.org/abs/2407.21783, Table 3
+Llama 3 used "4D parallelism" (TP, CP, PP, DP); context parallelism "divides the input context into segments, reducing memory bottleneck for very long sequence length inputs"; it all-gathers K and V, unlike ring-style CP (Liu et al., 2023a); dimensions ordered [TP, CP, PP, DP] by network needs | https://arxiv.org/abs/2407.21783, section 3.3.2
+Llama 3 405B long-context layout: 16,384 GPUs, TP 8, CP 16, PP 16, DP 8, sequence length 131,072, 16M tokens per batch, 380 TFLOPs per GPU, 38% MFU | https://arxiv.org/abs/2407.21783, Table 4
+Llama 3 405B raised the context from 8K to 128K in six stages during long-context pretraining | https://arxiv.org/abs/2407.21783, section 3.4.2
+Long-sequence estimate: 34 × 131,072 × 16,384 bytes ≈ 73 GB per layer for one sequence; × 126 / 128 ≈ 72 GB per GPU; / 16 ≈ 4.5 GB | arithmetic from the Korthikanti formula without the score term, an estimate (Llama 3's SwiGLU MLP differs from the GPT MLP the formula assumes)
+Ring Attention, Hao Liu, Matei Zaharia, Pieter Abbeel (UC Berkeley), 2023: distributes long sequences across devices while overlapping the communication of key-value blocks with blockwise attention | https://arxiv.org/abs/2310.01889
+Megatron-LM's "sequence parallelism" splits only the non-tensor-parallel regions (layer norms and dropout) along the sequence; another earlier work used the name for partitioning activations along the sequence throughout the network | https://arxiv.org/abs/2205.05198, sections 2 and 4.2.2
 
 ## communication
 
@@ -111,6 +118,11 @@ Speculative sampling, Charlie Chen and colleagues (DeepMind), 2023: 2 to 2.5× o
 Apple M1, November 2020, unified memory in the package | https://www.apple.com/newsroom/2020/11/apple-unleashes-m1/
 Llama 3 70B KV cache for 32 × 8,192 tokens: 320 KiB per token, about 86 GB; 690 GB with 64 KV heads | arithmetic
 Toy speculative demo (six tokens, made-up tables) | made up, stated on the page, `inference.test.ts`
+Mistral 7B: sliding window attention with window_size 4096, context_len 8192; after k layers information moves forward up to k × W tokens; rolling buffer cache of fixed size W, 8x less cache memory at a sequence length of 32k | https://arxiv.org/abs/2310.06825, Figure 1, Table 1, section 2
+Mistral 7B cache capped at 4,096 tokens in the stage; 32,768 / 4,096 = 8 | arithmetic, `inference.test.ts`
+Multi-head latent attention, DeepSeek-V2, May 2024: keys and values jointly compressed into a latent vector c_t^KV of d_c = 512, plus a decoupled RoPE key of d_h^R = 64, so the cache is (d_c + d_h^R) l elements; 128 heads of 128 dimensions; up-projections absorbed into W^Q and W^O at inference | https://arxiv.org/abs/2405.04434, sections 2.1.2 to 2.1.4 and 3.1.2
+MLA with the same heads and without compression: 2 × 128 × 128 = 32,768 elements per token and layer | arithmetic, Table 1 formula 2 n_h d_h l
+MLA did not lose quality: MoE models with MLA score above the same models with MHA on BBH, MMLU, C-Eval, CMMLU | https://arxiv.org/abs/2405.04434, Table 9 and Appendix D
 
 ## quantization
 
@@ -161,3 +173,26 @@ The five profiler traces and their step times | made up, stated on the page, `pr
 Warm up before timing: the first call of a cuBLAS operation loads the library; Python's timeit without synchronization times only the launch | https://docs.pytorch.org/tutorials/recipes/recipes/benchmark.html
 torch.compile takes extra time to compile the model on the first few executions | https://docs.pytorch.org/tutorials/intermediate/torch_compile_tutorial.html
 Ops such as .item() synchronize the CPU with the GPU | https://docs.pytorch.org/docs/2.16/notes/cuda.html (CUDA graphs section)
+
+## Reading lists
+
+CUDA Programming Guide, section 1.2 Programming Model: grids, thread blocks, warps; Figure 7: only threads with even index execute the body of the if, the others are masked off | https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html (last updated October 31, 2026)
+Roofline technical report UCB/EECS-2008-134, October 17, 2008, Williams, Waterman, Patterson: section 3, Figure 1b compares Opteron X2 and X4, same memory bandwidth, X4 slightly more than four times the peak; ridge point shifts from 1.0 to 4.4; the paper says operational intensity | https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html (PDF linked there)
+Korthikanti 2022, section 4.1: attention 11sbh + 5as²b, MLP 19sbh, layer norms 4sbh, Equation 1; Table 2 per technique | https://arxiv.org/abs/2205.05198
+Chen, Xu, Zhang, Guestrin 2016: Algorithm 1 backpropagation with data dropping in a linear chain; section 4.3 cost O(n/k) + O(k), k = √n | https://arxiv.org/abs/1604.06174
+Micikevicius 2017: Figure 1 mixed precision iteration with FP16 weights, activations, gradients and FP32 master weights; section 3.1, updates smaller than 2⁻²⁴ become zero in FP16 | https://arxiv.org/abs/1710.03740
+Goyal 2017: Figure 1 ImageNet error vs minibatch size; linear scaling rule and warmup in section 2; accuracy degrades beyond about 8k | https://arxiv.org/abs/1706.02677
+Llama 3, section 3.3.4 and Table 5: 419 unexpected interruptions by root cause; GPU HBM3 memory 72 | https://arxiv.org/abs/2407.21783
+ZeRO, Figure 1: per-device memory for the three stages, Ψ = 7.5B, Nd = 64, K = 12 for mixed-precision Adam | https://arxiv.org/abs/1910.02054
+Megatron-LM 2019, Figure 3: (a) MLP split, (b) self-attention split by heads in column parallel fashion, output linear layer split by rows, one all-reduce after it | https://arxiv.org/abs/1909.08053, section 3
+GPipe, Figure 2: (b) naive model parallelism, (c) 4 devices with 4 micro-batches and the bubble; section 2.3, bubble negligible when M ≥ 4 × K | https://arxiv.org/abs/1811.06965 (figure checked on the rendered page)
+Horovod, Figure 4 and the paragraph under it: each node talks to its peers 2(N − 1) times, first adding then replacing; Figure 1 and text: about half the resources lost to communication on 128 GPUs | https://arxiv.org/abs/1802.05799
+PyTorch Distributed 2020: section 3.2.3 Overlap Computation with Communication; Figure 7, ResNet50 on 16 GPUs, NCCL fastest between 10 MB and 25 MB buckets | https://arxiv.org/abs/2006.15704
+vLLM, Figure 2 memory waste, 20.4% to 38.2% used for token states; Figure 3 reserved, internal and external fragmentation | https://arxiv.org/abs/2309.06180
+Leviathan 2022, Figure 1 accepted (green), rejected (red), corrections (blue); Algorithm 1 SpeculativeDecodingStep | https://arxiv.org/abs/2211.17192
+GQA, Figure 2: 8 query heads with 8, 4, 1 key and value heads; section 2.2, groups built by mean-pooling the original heads | https://arxiv.org/abs/2305.13245 (figure checked on the rendered page)
+LLM.int8(), Figure 3a outliers by model size with a phase shift near 6.7B; Figure 2 schematic of the decomposition into 16-bit and 8-bit parts | https://arxiv.org/abs/2208.07339
+GPTQ, Table 3 OPT perplexity on WikiText2: OPT-175B full 8.34, RTN 4-bit 10.54, GPTQ 4-bit 8.37, RTN 3-bit 7.3e3, GPTQ 3-bit 8.68 | https://arxiv.org/abs/2210.17323
+Jacob 2017, section 2.1 Equation 1 r = S(q − Z), Z is the quantized value of real 0 so that 0 is exactly representable; section 2.2 integer-only matrix multiplication with one multiplier M | https://arxiv.org/abs/1712.05877
+PaLM Appendix B: MFU formula 6N + 12LHQT; Megatron-Turing NLG 29.7% without attention, PaLM 45.7% without and 46.2% with | https://arxiv.org/abs/2204.02311
+FlashAttention, Figure 1 right: attention on GPT-2, PyTorch time split into matmul, dropout, softmax, mask, matmul, against one fused kernel, 7.6× faster | https://arxiv.org/abs/2205.14135 (figure checked on the rendered page)

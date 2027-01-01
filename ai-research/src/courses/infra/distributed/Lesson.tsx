@@ -132,8 +132,10 @@ export default function DistributedLesson() {
               <Term id="straggler">straggler</Term> slows down all the rest. The number of examples, or of tokens, that one
               update uses, added over all the copies, is the <Term id="globalBatchSize">global batch size</Term>. Counted
               in tokens, it is the number of copies, times the sequences per copy, times the passes of{" "}
-              <Term id="gradientAccumulation">gradient accumulation</Term>, times the tokens per sequence. It is a
-              choice about training, not only about hardware. Llama 3 405B started with 4 million tokens per update,
+              <Term id="gradientAccumulation">gradient accumulation</Term>, times the tokens per sequence. A copy of a
+              large model can itself span many GPUs, as <a href="#infra/parallelism">Parallelism strategies</a> shows, so
+              the copies are the GPUs divided by the GPUs per copy. The global batch size is a choice about training, not
+              only about hardware. Llama 3 405B started with 4 million tokens per update,
               moved to 8 million after 252 million tokens, and to 16 million after 2.87 trillion.
             </>
           }
@@ -147,7 +149,9 @@ export default function DistributedLesson() {
               <Term id="globalBatchSize">グローバルバッチサイズ</Term>
               です。トークンで数えると、その値は、コピーの数 × 1コピーあたりの系列数 ×
               <Term id="gradientAccumulation">勾配累積</Term>
-              のパスの数 × 1系列のトークン数で決まります。ただし、この値はハードウェアだけの問題ではなく、学習の設定として選ぶものでもあります。Llama 3
+              のパスの数 × 1系列のトークン数で決まります。大きなモデルでは、
+              <a href="#infra/parallelism">並列化の戦略</a>
+              のページで見るように、1つのコピーそのものが多くのGPUにまたがることがあります。その場合、コピーの数は、GPUの数を1コピーあたりのGPUの数で割ったものです。ただし、グローバルバッチサイズはハードウェアだけの問題ではなく、学習の設定として選ぶものでもあります。Llama 3
               405Bは、1回の更新を400万トークンで始め、2億5,200万トークンを学習したあとで800万に、2.87兆トークンのあとで1,600万に増やしました。
             </>
           }

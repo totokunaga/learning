@@ -31,8 +31,8 @@ export default function ParallelismLesson() {
               <Term id="gpu">GPU</Term>. In <a href="#infra/gpu-memory">GPU memory management</a>, training with{" "}
               <Term id="adam">Adam</Term> in <Term id="mixedPrecision">mixed precision</Term> cost 16 bytes per{" "}
               <Term id="parameter">parameter</Term>, so past about 5 billion parameters, one copy no longer fits in 80
-              GB. There are four more things to split besides the batch: the optimizer state, each matrix, the list of
-              layers, and the experts.
+              GB. There are five more things to split besides the batch: the optimizer state, each matrix, the list of
+              layers, the experts, and each long sequence.
             </>
           }
           ja={
@@ -48,7 +48,7 @@ export default function ParallelismLesson() {
               <Term id="mixedPrecision">混合精度学習</Term>
               では、
               <Term id="parameter">パラメータ</Term>
-              1つに16バイトかかります。そのため、約50億パラメータを超えると、コピー1つが80GBに入らなくなります。バッチのほかに分けられるものは、あと4つあります。オプティマイザの状態、それぞれの行列、層の並び、そしてエキスパートです。
+              1つに16バイトかかります。そのため、約50億パラメータを超えると、コピー1つが80GBに入らなくなります。バッチのほかに分けられるものは、あと5つあります。オプティマイザの状態、それぞれの行列、層の並び、エキスパート、そして長い系列です。
             </>
           }
         />
@@ -233,7 +233,7 @@ export default function ParallelismLesson() {
       </Stage>
 
       <h2>
-        <T en="Experts, and everything at once" ja="エキスパート、そしてすべてを同時に" />
+        <T en="Experts, long sequences, and everything at once" ja="エキスパート、長い系列、そしてすべてを同時に" />
       </h2>
       <p>
         <T
@@ -268,12 +268,76 @@ export default function ParallelismLesson() {
         <T
           en={
             <>
+              Long sequences fill memory in a way of their own. In <a href="#infra/gpu-memory">GPU memory management</a>,
+              one layer kept about 34 × s × b × h bytes of <Term id="activationMemory">activation memory</Term> once the
+              tables of attention scores are not stored, so it grows with the length s of each sequence. Llama 3 405B has a
+              width h of 16,384, so one sequence of 131,072 tokens needs about 73 GB in each of its 126 layers. Spread
+              evenly over 128 GPUs, by tensor parallelism over 8 of them and a pipeline of 16 stages, that is still about
+              72 GB per GPU, nearly all of an 80 GB H100.
+            </>
+          }
+          ja={
+            <>
+              長い系列も、また別の形でメモリを埋めてしまいます。
+              <a href="#infra/gpu-memory">GPUメモリの管理</a>
+              のページでは、アテンションのスコアの表を保存しなければ、1層が保持する
+              <Term id="activationMemory">活性化メモリ</Term>
+              は約 34 × s × b × h バイトでした。つまり、1系列の長さsに比例して増えます。Llama 3
+              405Bの幅hは16,384なので、131,072トークンの系列1つで、126層のそれぞれに約73GBが必要です。8台のGPUでのテンソル並列と16段のパイプラインで128台に均等に分けても、GPUごとにまだ約72GBあり、80GBのH100がほぼ埋まってしまいます。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Context parallelism cuts each sequence into pieces and gives each GPU one piece. Most of a layer, such as the
+              MLP, works on each token alone and needs nothing from the other pieces. Attention does, because each{" "}
+              <Term id="query">query</Term> must meet the <Term id="key">keys</Term> and <Term id="value">values</Term> of
+              all earlier tokens, so in every layer the GPUs exchange keys and values.
+              Ring Attention, from Hao Liu and colleagues in 2023, passes them around a ring while each GPU computes with
+              the block it holds, and Llama 3 collects them all at once with an all-gather. Split 16 ways, the estimate
+              above shrinks to about 4.5 GB per GPU. Some papers call this sequence parallelism, but Megatron-LM uses that
+              name for a narrower split, of only the <Term id="layerNorm">layer normalizations</Term> and{" "}
+              <Term id="dropout">dropout</Term> that tensor parallelism leaves whole.
+            </>
+          }
+          ja={
+            <>
+              コンテキスト並列（context
+              parallelism）では、各系列をいくつかの部分に切り、GPUごとに1つずつ受け持たせます。MLPなど層の大部分は、トークンを1つずつ別々に計算するので、ほかの部分を必要としません。しかし、アテンションはそうはいきません。各
+              <Term id="query">クエリ</Term>
+              は、それより前のすべてのトークンの
+              <Term id="key">キー</Term>
+              と
+              <Term id="value">バリュー</Term>
+              に出会う必要があるので、GPUどうしは層ごとにキーとバリューをやりとりします。2023年にHao
+              Liuらが発表したRing
+              Attentionでは、各GPUが手元のブロックで計算している間に、キーとバリューを輪の上で隣のGPUへ回します。一方、Llama
+              3は、All-Gatherでそれらを一度にすべて集めます。16台に分ければ、上の見積もりはGPUごとに約4.5GBまで減ります。なお、これを系列並列（sequence
+              parallelism）と呼ぶ論文もありますが、Megatron-LMでは同じ名前が、テンソル並列で分けられずに残る
+              <Term id="layerNorm">レイヤー正規化</Term>
+              と
+              <Term id="dropout">ドロップアウト</Term>
+              だけを系列の方向に分ける、もっと狭い方法を指します。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
               Large runs combine the methods as <Term id="threeDParallelism">3D parallelism</Term>. Each method goes
               where its communication fits. Tensor parallelism talks in every layer, so it stays inside a server.
               Pipeline parallelism sends only activations at the borders, so it can cross servers. Data parallelism
               sends gradients once per step, so it goes outermost. Megatron-LM trained a 1-trillion-parameter model
               this way on 3,072 GPUs in 2021, at 52% of their peak speed. Llama 3 405B, in 2024, used tensor parallelism
-              over 8 GPUs, a pipeline of 16 stages, and 128 data-parallel copies: 8 × 16 × 128 = 16,384 GPUs.
+              over 8 GPUs, a pipeline of 16 stages, and 128 data-parallel copies: 8 × 16 × 128 = 16,384 GPUs. For the
+              last stage of its pretraining, on sequences of 131,072 tokens, Meta added context parallelism over 16 GPUs
+              and kept only 8 data-parallel copies: 8 × 16 × 16 × 8 is again 16,384. Meta calls this 4D parallelism, and
+              orders the four splits by how much each one talks: tensor, context, pipeline, then data parallelism outermost.
             </>
           }
           ja={
@@ -282,7 +346,8 @@ export default function ParallelismLesson() {
               <Term id="threeDParallelism">3次元並列</Term>
               を使います。それぞれの方法は、通信の量に合った場所に置きます。テンソル並列はすべての層で通信するので、1台のサーバーの中で使います。パイプライン並列は境目の活性化しか送らないので、サーバーをまたいでも使えます。データ並列が勾配を送るのは1ステップに1回なので、いちばん外側に置きます。2021年のMegatron-LMはこの方法で、1兆パラメータのモデルを3,072台のGPUで、ピーク性能の52%で学習しました。2024年のLlama
               3 405Bは、8台のGPUでのテンソル並列、16段のパイプライン、128個のデータ並列のコピーを使いました。合わせて 8 × 16 ×
-              128 = 16,384台のGPUです。
+              128 = 16,384台のGPUです。事前学習の最後の段階では、131,072トークンの系列を扱うために、16台のGPUでのコンテキスト並列を加え、データ並列のコピーを8個に減らしました。8
+              × 16 × 16 × 8 で、やはり16,384台です。Metaはこれを4次元並列と呼び、4つの分け方を、通信の多い順にテンソル、コンテキスト、パイプライン、そしていちばん外側のデータ並列と並べています。
             </>
           }
         />
@@ -290,8 +355,8 @@ export default function ParallelismLesson() {
       <Callout kind="idea">
         <p>
           <T
-            en="Each method fixes a different limit. If the optimizer state does not fit, shard it with ZeRO or FSDP. If one layer is too big or too slow for one GPU, split its matrices. If the model has too many layers, split them into a pipeline. If it has many experts, spread the experts. And to go faster once the model fits, add data-parallel copies."
-            ja="それぞれの方法が解決する限界は違います。オプティマイザの状態が入らないなら、ZeROやFSDPでシャーディングします。1つの層が、1台のGPUには大きすぎるか遅すぎるなら、その行列を分けます。層が多すぎるなら、パイプラインに分けます。エキスパートが多いなら、エキスパートを複数のGPUに分散させます。そして、モデルが入ったあとでさらに速くしたいなら、データ並列のコピーを増やします。"
+            en="Each method fixes a different limit. If the optimizer state does not fit, shard it with ZeRO or FSDP. If one layer is too big or too slow for one GPU, split its matrices. If the model has too many layers, split them into a pipeline. If it has many experts, spread the experts. If one sequence is too long for its activations to fit, split the sequence. And to go faster once the model fits, add data-parallel copies."
+            ja="それぞれの方法が解決する限界は違います。オプティマイザの状態が入らないなら、ZeROやFSDPでシャーディングします。1つの層が、1台のGPUには大きすぎるか遅すぎるなら、その行列を分けます。層が多すぎるなら、パイプラインに分けます。エキスパートが多いなら、エキスパートを複数のGPUに分散させます。1つの系列が長すぎて活性化が入らないなら、系列を分けます。そして、モデルが入ったあとでさらに速くしたいなら、データ並列のコピーを増やします。"
           />
         </p>
       </Callout>

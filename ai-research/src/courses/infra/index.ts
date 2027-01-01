@@ -8,6 +8,14 @@ import { interview as communication } from "./communication/interview";
 import { interview as inference } from "./inference/interview";
 import { interview as quantization } from "./quantization/interview";
 import { interview as profiling } from "./profiling/interview";
+import { reading as gpuCudaReading } from "./gpu-cuda/reading";
+import { reading as gpuMemoryReading } from "./gpu-memory/reading";
+import { reading as distributedReading } from "./distributed/reading";
+import { reading as parallelismReading } from "./parallelism/reading";
+import { reading as communicationReading } from "./communication/reading";
+import { reading as inferenceReading } from "./inference/reading";
+import { reading as quantizationReading } from "./quantization/reading";
+import { reading as profilingReading } from "./profiling/reading";
 
 export const subs: readonly SubLesson[] = [
   {
@@ -17,6 +25,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🖥️",
     Body: lazy(() => import("./gpu-cuda/Lesson")),
     interview: gpuCuda,
+    reading: gpuCudaReading,
   },
   {
     id: "gpu-memory",
@@ -25,6 +34,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🧱",
     Body: lazy(() => import("./gpu-memory/Lesson")),
     interview: gpuMemory,
+    reading: gpuMemoryReading,
   },
   {
     id: "distributed",
@@ -33,6 +43,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🌐",
     Body: lazy(() => import("./distributed/Lesson")),
     interview: distributed,
+    reading: distributedReading,
   },
   {
     id: "parallelism",
@@ -41,6 +52,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🪓",
     Body: lazy(() => import("./parallelism/Lesson")),
     interview: parallelism,
+    reading: parallelismReading,
   },
   {
     id: "communication",
@@ -49,6 +61,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🔗",
     Body: lazy(() => import("./communication/Lesson")),
     interview: communication,
+    reading: communicationReading,
   },
   {
     id: "inference",
@@ -57,6 +70,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🚀",
     Body: lazy(() => import("./inference/Lesson")),
     interview: inference,
+    reading: inferenceReading,
   },
   {
     id: "quantization",
@@ -65,6 +79,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🔢",
     Body: lazy(() => import("./quantization/Lesson")),
     interview: quantization,
+    reading: quantizationReading,
   },
   {
     id: "profiling",
@@ -73,5 +88,6 @@ export const subs: readonly SubLesson[] = [
     icon: "⏱️",
     Body: lazy(() => import("./profiling/Lesson")),
     interview: profiling,
+    reading: profilingReading,
   },
 ];
