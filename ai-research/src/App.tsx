@@ -216,7 +216,7 @@ export default function App() {
                     <entry.sub.Body />
                     <WordList hash={hash} />
                     <InterviewCard id={hash} interview={entry.sub.interview} />
-                    {entry.sub.reading && <ReadingList reading={entry.sub.reading} />}
+                    <ReadingList reading={entry.sub.reading} />
                   </Suspense>
                 </>
               ) : (

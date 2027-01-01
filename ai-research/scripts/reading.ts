@@ -11,11 +11,7 @@ const plain = (s: string) =>
 const phase = process.argv[2];
 let bad = 0;
 for (const e of entries.filter((e) => !phase || e.lesson.id === phase)) {
-  if (!e.sub.reading) {
-    console.log(`${e.hash}: no reading list`);
-    bad++;
-  }
-  for (const r of e.sub.reading ?? []) {
+  for (const r of e.sub.reading) {
     const res = await fetch(r.url).catch((err: Error) => err);
     const type = res instanceof Error ? "" : (res.headers.get("content-type") ?? "");
     const problem =

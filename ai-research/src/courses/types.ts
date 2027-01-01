@@ -36,7 +36,7 @@ export type SubLesson = {
   icon: string;
   Body: ComponentType;
   interview: Interview;
-  reading?: readonly [Reading, ...Reading[]];
+  reading: readonly [Reading, ...Reading[]];
 };
 
 /** One phase of the course. The student takes its sub-lessons in order. */
