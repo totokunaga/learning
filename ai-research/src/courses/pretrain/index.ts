@@ -1,11 +1,17 @@
 import { lazy } from "react";
 import type { SubLesson } from "../types";
 import { interview as data } from "./data/interview";
+import { reading as dataReading } from "./data/reading";
 import { interview as training } from "./training/interview";
+import { reading as trainingReading } from "./training/reading";
 import { interview as stability } from "./stability/interview";
+import { reading as stabilityReading } from "./stability/reading";
 import { interview as scalingLaws } from "./scaling-laws/interview";
+import { reading as scalingLawsReading } from "./scaling-laws/reading";
 import { interview as computeOptimal } from "./compute-optimal/interview";
+import { reading as computeOptimalReading } from "./compute-optimal/reading";
 import { interview as decoding } from "./decoding/interview";
+import { reading as decodingReading } from "./decoding/reading";
 
 export const subs: readonly SubLesson[] = [
   {
@@ -15,6 +21,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🗂️",
     Body: lazy(() => import("./data/Lesson")),
     interview: data,
+    reading: dataReading,
   },
   {
     id: "training",
@@ -23,6 +30,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🏋️",
     Body: lazy(() => import("./training/Lesson")),
     interview: training,
+    reading: trainingReading,
   },
   {
     id: "stability",
@@ -31,6 +39,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🌡️",
     Body: lazy(() => import("./stability/Lesson")),
     interview: stability,
+    reading: stabilityReading,
   },
   {
     id: "scaling-laws",
@@ -39,6 +48,7 @@ export const subs: readonly SubLesson[] = [
     icon: "📏",
     Body: lazy(() => import("./scaling-laws/Lesson")),
     interview: scalingLaws,
+    reading: scalingLawsReading,
   },
   {
     id: "compute-optimal",
@@ -47,6 +57,7 @@ export const subs: readonly SubLesson[] = [
     icon: "⚖️",
     Body: lazy(() => import("./compute-optimal/Lesson")),
     interview: computeOptimal,
+    reading: computeOptimalReading,
   },
   {
     id: "decoding",
@@ -55,5 +66,6 @@ export const subs: readonly SubLesson[] = [
     icon: "🎯",
     Body: lazy(() => import("./decoding/Lesson")),
     interview: decoding,
+    reading: decodingReading,
   },
 ];

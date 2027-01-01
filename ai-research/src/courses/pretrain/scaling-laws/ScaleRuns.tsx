@@ -31,6 +31,8 @@ export function ScaleRuns() {
   const configs = rungs.map((r) => r.config);
   const have = losses[axis] ?? [];
   const points = have.map((y, i) => [rungs[i]!.x, y] as const);
+  /** The slider offers only runs that exist: the small ones first, then the big ones once they are trained. The largest is never used. */
+  const most = Math.max(SMALL, Math.min(have.length, rungs.length - 1));
   const k = Math.min(use, have.length);
   const fit: Fit | null = k >= 3 ? (kind === "line" ? fitLine(points.slice(0, k)) : fitFloor(points.slice(0, k))) : null;
   const largest = rungs.at(-1)!;
@@ -60,9 +62,9 @@ export function ScaleRuns() {
       <div className="controls">
         <Slider
           label={{ en: "Runs used for the fit", ja: "当てはめに使う学習" }}
-          value={use}
+          value={Math.min(use, most)}
           min={3}
-          max={rungs.length - 1}
+          max={most}
           step={1}
           format={(v) => t({ en: `the smallest ${v}`, ja: `小さいほうから${v}つ` })}
           onChange={setUse}

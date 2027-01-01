@@ -161,6 +161,11 @@ export const terms = {
     term: { en: "label noise", ja: "ラベルノイズ" },
     def: { en: "Labels that are wrong or that contradict each other, from mistakes, haste, or real disagreement between people.", ja: "間違っていたり、互いに食い違ったりしているラベルです。うっかりや急ぎ、人どうしの本当の意見の違いから生じます。" },
   },
+  rlaif: {
+    home: "align/reward-models",
+    term: { en: "RLAIF", ja: "RLAIF" },
+    def: { en: "Reinforcement learning from AI feedback: RLHF in which a model, not a person, writes the preference labels that train the reward model.", ja: "AIのフィードバックによる強化学習（reinforcement learning from AI feedback）です。報酬モデルを学習させる選好ラベルを、人ではなくモデルが書くRLHFです。" },
+  },
   rewardHacking: {
     home: "align/reward-models",
     term: { en: "reward hacking", ja: "報酬ハッキング" },

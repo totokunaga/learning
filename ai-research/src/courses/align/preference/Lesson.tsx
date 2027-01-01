@@ -188,8 +188,34 @@ export default function PreferenceLesson() {
       </h2>
       <p>
         <T
-          en="PPO learns from the policy's own new answers, which lets it find better ones, but it is the most expensive and has the most settings to tune. DPO is cheap and stable, but it only sees a fixed set of pairs, and it can make even the chosen answers less likely, as long as the rejected ones fall faster (Pal and others, 2024). GRPO saves the critic but needs many samples per prompt, and it fits rewards that a program can check. In 2024, Xu and others found that a well-tuned PPO beat DPO on every test they tried, including dialogue and code."
-          ja="PPOは方策自身の新しい答えから学ぶので、よりよい答えを見つけられますが、いちばん高くつき、調整する設定もいちばん多い方法です。DPOは安く安定していますが、決まった組しか見ず、選ばれなかった答えがより速く下がりさえすれば、選ばれた答えまで起こりにくくしてしまうことがあります（Palら、2024年）。GRPOはクリティックを省けますが、プロンプトごとに多くのサンプルが必要で、プログラムで確かめられる報酬に向いています。2024年にXuらは、よく調整したPPOが、会話やコードを含め、試したすべてのテストでDPOを上回ったと報告しました。"
+          en={
+            <>
+              The first difference is where the answers come from. PPO and GRPO are <Term id="onPolicy">on-policy</Term>: they
+              train on answers that the current policy just wrote. Each batch is reused for only a few updates, and the clipping
+              keeps the policy close to the one that wrote it. So they can find answers better than any in the data, and they fix
+              the mistakes the policy makes now. DPO is <Term id="offPolicy">off-policy</Term>: its pairs were written earlier,
+              often by other models, and it never samples. That makes it cheap and stable, but the pairs may be text that the
+              policy would rarely write, and the further the policy moves, the less they say about its own answers. Teams close
+              part of the gap by running DPO in rounds and labeling new pairs sampled from the latest model each time, as Llama 3
+              did.
+            </>
+          }
+          ja={
+            <>
+              1つ目の違いは、答えがどこから来るかです。PPOとGRPOは
+              <Term id="onPolicy">オンポリシー</Term>
+              で、今の方策が書いたばかりの答えで学習します。1つのバッチを使い回すのは数回の更新だけで、そのあいだもクリッピングが、方策をそのバッチを書いたときの方策の近くにとどめます。そのため、データにあるどの答えよりもよい答えを見つけられ、方策が今まさにしている間違いを直せます。一方、DPOは
+              <Term id="offPolicy">オフポリシー</Term>
+              です。組は前もって、多くの場合は別のモデルが書いたもので、学習中にサンプリングはしません。そのため安く安定していますが、組の中身は方策自身がめったに書かない文章かもしれません。しかも、方策が動くほど、組は方策自身の答えについて多くを教えてくれなくなります。そこで、Llama
+              3のように、最新のモデルから新しい組をサンプリングしてはラベルをつけ、DPOを何回かに分けて行うと、この差の一部を埋められます。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en="DPO can also make even the chosen answers less likely, as long as the rejected ones fall faster (Pal and others, 2024). PPO is the most expensive method and has the most settings to tune. GRPO saves the critic but needs many samples per prompt, and it fits rewards that a program can check. In 2024, Xu and others found that a well-tuned PPO beat DPO on every test they tried, including dialogue and code."
+          ja="また、DPOは、選ばれなかった答えがより速く下がりさえすれば、選ばれた答えまで起こりにくくしてしまうことがあります（Palら、2024年）。PPOはいちばん高くつき、調整する設定もいちばん多い方法です。GRPOはクリティックを省けますが、プロンプトごとに多くのサンプルが必要で、プログラムで確かめられる報酬に向いています。2024年にXuらは、よく調整したPPOが、会話やコードを含め、試したすべてのテストでDPOを上回ったと報告しました。"
         />
       </p>
       <Callout kind="fact">

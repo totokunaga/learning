@@ -39,6 +39,7 @@ PEFT `LoraConfig(r, lora_alpha, target_modules)`, `get_peft_model`, `print_healt
 S-LoRA (Sheng and others, Nov 2023) serves thousands of adapters on one GPU, keeping them in main memory and moving active ones to the GPU | https://arxiv.org/abs/2311.03285
 Photo: GA100 die shot, CC BY 3.0 | https://commons.wikimedia.org/wiki/File:GA100_Die_Shot.jpg
 In the toy: a 16 × 32 update from full fine-tuning keeps more than 70% of its size at rank 4, far more than random numbers of the same size; every rank of LoRA learns the color chats, leaves the base matrices unchanged, and gives the same answers when merged | `align/peft/peft.test.ts`
+The bars of the low-rank stage are the singular values of ΔW, largest first, and the rank-r copy keeps the r largest | `align/peft/lowRank.ts` (`svd`)
 
 ## distillation
 
@@ -68,6 +69,7 @@ Photo: pigeon in a handmade Skinner box, demonstration at UNMSM (Lima), 1998, pu
 In the toy: the bandit's arm averages are made up; with a baseline, adding any number to every reward leaves the curve unchanged; without, at +10, more than 10 of 40 runs lock onto a worse arm; on the tiny chat model, +1 makes the sampled answer more likely at every push, −1 less, and β = 0.5 stops the log-ratio near 2 | `align/rl/rl.test.ts`
 In the toy: every +1 push raises the whole answer, the sum over its words, but single words can fall; the typical multiplier is the root mean square of R or R − b, about 2.1 and 1.1 at offset 0 | headless run of `align/rl/tokens.ts` and `align/rl/bandit.ts`
 DAPO (March 2025) removes the KL term, because in long-CoT reasoning training the policy is expected to diverge far from the initial model | https://arxiv.org/abs/2503.14476
+REINFORCE (vanilla policy gradient) is on-policy: its gradient estimate holds for samples from the current policy, so each update needs fresh samples ("VPG is an on-policy algorithm") | https://spinningup.openai.com/en/latest/algorithms/vpg.html
 
 ## reward-models
 
@@ -84,6 +86,10 @@ Canberra chosen as the site in 1908 as a compromise between Sydney and Melbourne
 Photo: Man at Phoropter, Ben Ostrowsky, CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Man_at_Phoropter.jpg
 In the toy: the three features, the labelers' tastes, and both rewards of the second stage are made up; a careful labeler's labels put every right answer above every wrong one; a labeler who likes length gives length more weight than correctness; without a KL penalty the true quality rises, then falls below where it started while the proxy keeps rising | `align/reward-models/reward-models.test.ts`
 In the toy: at β = 0.5 the true quality peaks near step 114 and falls slowly to 0.59 while the proxy score keeps rising; at β = 2 the peak is the last step | `align/reward-models/goodhart.ts`
+Constitutional AI (Bai and others, Anthropic, December 2022): 16 principles written "in an ad hoc manner for research purposes"; human feedback labels for helpfulness, AI labels for harmlessness; the feedback model reads the conversation, a principle, and Options (A) and (B), and the normalized probabilities of (A) and (B) become the preference target; the method is called RL from AI Feedback (RLAIF) | https://arxiv.org/abs/2212.08073 (Abstract, Sections 1 and 4.1)
+Lee and others (Google, 2023): RLAIF achieves performance comparable to RLHF on summarization, helpful dialogue generation, and harmless dialogue generation | https://arxiv.org/abs/2309.00267 (Abstract)
+Zheng and others (2023), LLM-as-a-judge: position bias (most judges favor the first position), verbosity bias (favoring longer answers), and self-enhancement bias (judges "may favor" answers they wrote themselves) | https://arxiv.org/abs/2306.05685 (Section 3.3)
+One judge model repeats the same quirks on every label, while different people's quirks partly cancel out | the page's argument, drawn from the two sources above and the length-bias result of Singhal and others
 
 ## preference
 
@@ -104,6 +110,8 @@ DAPO (2025) dynamic sampling: over-sample and filter out prompts with accuracy 0
 Photo: taste testing at the Arkansas Agricultural Experiment Station, CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Taste_Testing097.jpg
 In the toy: DPO starts at log 2 and widens the margin every step, mostly by lowering the rejected answer; GRPO groups of 8 raise the chance of the right color by more than 20 points in 8 updates; a group with equal rewards changes nothing | `align/preference/preference.test.ts`
 In the toy: GRPO updates usually, not always, raise the chance of the right color (about 5 in 100 lower it) | headless run of `align/preference`
+PPO is on-policy ("PPO is an on-policy algorithm"), and it runs several epochs on each batch of fresh samples | https://spinningup.openai.com/en/latest/algorithms/ppo.html ; https://arxiv.org/abs/1707.06347 (Section 5, Algorithm 1)
+DPO trains on an offline dataset of preference pairs and never samples; "in practice, one would like to reuse preference datasets publicly available, rather than generating samples"; the pairs were sampled by π_SFT, not by the policy being trained, so the method is off-policy | https://arxiv.org/abs/2305.18290 (Section 4)
 
 ## rlvr
 
@@ -133,3 +141,25 @@ Photo: Scantron 888P+ OMR test scorer, CC0, Packer1028 | https://commons.wikimed
 In the toy: the four verifiers give the same rewards in both languages; exact text has 0 false passes and 4 false fails, contains 2 and 3, last number 2 and 1, number in the box 0 and 3 | `align/rlvr/rlvr.test.ts`
 In the toy: the 2 shown tests reward all 5 programs; all 6 tests in the folder reward the right one and the test-skipper; all 6 in a sandbox reward only the right one | `align/rlvr/rlvr.test.ts`
 In the toy: SFT stops at a mean first-try chance of 50% on the color questions (5 steps in English, 13 in Japanese); 20 rounds of GRPO with groups of 8 raise pass@1 by more than 10 points; curves rise with k; in English RL also learned some sound questions, in Japanese the two curves meet at large k | `align/rlvr/rlvr.test.ts` and the trainer in `align/rlvr/passk.ts`
+
+## Reading lists
+
+Every figure, table, section, and equation named in a `reading.ts` was opened in the work itself.
+
+sft: Figure 2, the three steps (demonstrations and SFT, comparisons and a reward model, PPO) | https://arxiv.org/abs/2203.02155
+sft: Figure 6, 7B models trained on exponentially increasing sets of Stack Exchange examples; "Despite an up to 16-fold increase in data size, performance as measured by ChatGPT plateaus" | https://arxiv.org/abs/2305.11206
+peft: Table 6, ranks r = 1, 2, 4, 8, 64 on GPT-3 175B for different weight types; r = 1 is enough for Wq and Wv together | https://arxiv.org/abs/2106.09685
+peft: Figure 1, full fine-tuning, LoRA, and QLoRA; only the base model goes from 16-bit to 4-bit, the adapters stay 16-bit, the optimizer state 32-bit, and paging moves it to CPU memory | https://arxiv.org/abs/2305.14314 (rendered from the PDF)
+distillation: Section 2, temperature softmax and the T² factor because the soft-target gradients scale as 1/T²; Section 3, MNIST with all 3s left out of the transfer set | https://arxiv.org/abs/1503.02531
+distillation: Figure 1, word-level distillation (the teacher's distribution at each word) against sequence-level distillation (train on the teacher's beam search output) | https://arxiv.org/abs/1606.07947
+rl: Equation 2 in Section 2, R(x, y) = r(x, y) − β log π(y|x)/ρ(y|x); Table 10, samples without the KL penalty, including "These These These sound flowed instantly easily easily" | https://arxiv.org/abs/1909.08593
+rl: Section 2.3, the REINFORCE leave-one-out (RLOO) baseline; Figure 2, test reward during training, "RLOO outperforms all other methods consistently" | https://arxiv.org/abs/2402.14740
+reward-models: Figure 1, "the reward predictor is trained asynchronously from comparisons of trajectory segments, and the agent maximizes predicted reward" | https://arxiv.org/abs/1706.03741
+reward-models: Figure 1, policy size fixed at 1.2B, reward model size varied; "the gold reward initially increases and later decreases" | https://arxiv.org/abs/2210.10760
+reward-models: Section 4.1, the multiple-choice prompt with a conversation, a principle, and Options (A) and (B) | https://arxiv.org/abs/2212.08073
+preference: Figure 1, one term of L^CLIP against the probability ratio r for positive and negative advantage, flat beyond 1 + ε and 1 − ε | https://arxiv.org/abs/1707.06347 (read in the PDF)
+preference: Section 4, Equation 4 (optimal policy with partition function Z(x)) and Equation 5 (reward in terms of the policy); Z(x) cancels in the Bradley-Terry model | https://arxiv.org/abs/2305.18290 (read at https://arxiv.org/html/2305.18290v3)
+preference: Figure 4, "GRPO foregoes the value model, instead estimating the baseline from group scores" | https://arxiv.org/abs/2402.03300 (read at https://arxiv.org/html/2402.03300v3, the latest version)
+rlvr: Figure 1 (a) AIME accuracy of DeepSeek-R1-Zero during training, (b) its average response length; Section 2.2, accuracy and format rewards | https://arxiv.org/abs/2501.12948 (read at https://arxiv.org/html/2501.12948v2, the latest version; figure and section numbers differ from v1)
+rlvr: Section 2.1, the unbiased pass@k estimator (Equation 1); Figure 3, a numerically stable script; Appendix A, 1 − (1 − p̂)^k "results in a consistent underestimate" | https://arxiv.org/abs/2107.03374
+rlvr: Figure 2, pass@k curves of base and RLVR models on several math benchmarks; RL models lead at small k, base models catch up and surpass them "as k increases to the tens or hundreds" | https://arxiv.org/abs/2504.13837 (read at https://arxiv.org/html/2504.13837v5)

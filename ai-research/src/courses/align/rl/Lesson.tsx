@@ -81,7 +81,8 @@ export default function RlLesson() {
               A <Term id="policyGradient">policy gradient</Term> method climbs the expected reward directly. The simplest one is{" "}
               <Term id="reinforce">REINFORCE</Term>, published by Ronald Williams in 1992. Sample an answer, score it, then move every parameter along the
               gradient of that answer's log-probability, times its reward. A good answer becomes more likely and a bad one less. Each step uses only one
-              sample, but averaged over many samples it points along the true gradient.
+              sample, but averaged over many samples it points along the true gradient. This holds only for samples drawn from
+              the current policy, so REINFORCE is <Term id="onPolicy">on-policy</Term>: after each update, it needs fresh samples.
             </>
           }
           ja={
@@ -89,7 +90,9 @@ export default function RlLesson() {
               <Term id="policyGradient">方策勾配</Term>
               法は、報酬の期待値を直接大きくしていきます。いちばん単純なのは、1992年にRonald Williamsが発表した
               <Term id="reinforce">REINFORCE</Term>
-              です。答えを1つサンプリングして採点し、すべてのパラメータを、その答えの対数確率の勾配に報酬を掛けた向きに動かします。よい答えは起こりやすくなり、悪い答えは起こりにくくなります。1回のステップは1つのサンプルしか使いませんが、多くのサンプルで平均すると、本当の勾配の向きになります。
+              です。答えを1つサンプリングして採点し、すべてのパラメータを、その答えの対数確率の勾配に報酬を掛けた向きに動かします。よい答えは起こりやすくなり、悪い答えは起こりにくくなります。1回のステップは1つのサンプルしか使いませんが、多くのサンプルで平均すると、本当の勾配の向きになります。ただし、これが成り立つのは、今の方策からサンプリングした答えだけです。そのためREINFORCEは
+              <Term id="onPolicy">オンポリシー</Term>
+              の方法で、更新するたびに新しいサンプルが必要になります。
             </>
           }
         />

@@ -36,6 +36,10 @@ The New York Times v. Microsoft and OpenAI, filed December 27, 2023, still pendi
 Karl von Frisch shared the 1973 Nobel Prize in Physiology or Medicine; dance angle gives direction to the sun, waggle time gives distance (used in a made-up page) | https://en.wikipedia.org/wiki/Karl_von_Frisch
 Basho's frog haiku, 古池や蛙飛び込む水の音; Basho lived 1644 to 1694 (used in a made-up page) | https://en.wikipedia.org/wiki/Old_pond
 Internet Archive founded in 1996 and archiving the web since 1996 (photo caption) | https://en.wikipedia.org/wiki/Internet_Archive
+Banding on the page: each band's 8 numbers joined into one key, only texts sharing a key compared; one band matches with chance J^8; 1 - (1 - 0.5^8)^14 = 0.053, about 5% at J = 0.5 (0.77 at J = 0.75 is listed above) | arithmetic; the band scheme itself is FineWeb's 14 buckets of 8, listed above
+MMLU (Hendrycks and others, submitted September 2020): 57 tasks from elementary mathematics and US history to law; 15,908 questions, 14,079 in the test set; random chance 25%; the largest GPT-3 (175B) 43.9% few-shot; expert-level accuracy estimated at about 89.8% | https://arxiv.org/abs/2009.03300 (Abstract, Sections 1 and 3)
+MMLU questions have four options (MMLU-Pro: "expanding the choice set from four to ten options") | https://arxiv.org/abs/2406.01574
+Gema and others (2024): an estimated 6.49% of MMLU questions contain errors; MMLU-Redux re-annotates 5,700 questions across all 57 subjects; in the five most erroneous subjects, scoring models only on the correct questions changes their rankings (Table 2) | https://arxiv.org/abs/2406.04127
 
 ## training
 
@@ -50,6 +54,12 @@ Mixed precision training: Micikevicius and others, 2017, FP32 master copy of the
 Summit: ORNL, TOP500 first from June 2018, 4,608 nodes, 9,216 POWER9 CPUs and 27,648 NVIDIA V100 GPUs, retired November 2024 (photo caption) | https://en.wikipedia.org/wiki/Summit_(supercomputer)
 The best checkpoint interval sqrt(2CM), from minimizing C/tau + tau/(2M); 18 minutes for M = 170 min and C = 1 min (C made up, and said so on the page) | derived on the page; the first-order result is usually credited to J. W. Young, Communications of the ACM 17(9), 1974, DOI 10.1145/361147.361115, not checked (paper not open), so the page does not name it
 Batch 32 beats batch 128 on the same number of examples (19,200); resumed runs with full state match uninterrupted runs exactly | measured, `training.test.ts` and `shared.test.ts`
+AdamW paper: with Adam, "L2 regularization leads to weights with large historic parameter and/or gradient amplitudes being regularized less than they would be when using weight decay"; Algorithm 2 adds λθ to the gradient in line 6 (Adam with L2) and subtracts it from the weights in line 12 (AdamW) | https://arxiv.org/abs/1711.05101 (Section 2, Algorithm 2)
+The two-weight example: penalty 0.1 × 1.0 = 0.1 is 1% of a gradient of 10 and 10 times a gradient of 0.01; Adam's division by the recent gradient size is described loosely, as on the page | arithmetic
+Muon, Keller Jordan blog, December 8, 2024, with credited collaborators (Yuchen Jin, Vlado Boza, Jeremy Bernstein, and others): orthogonalizes the SGD-momentum update with Newton-Schulz iterations, i.e. replaces it by UVᵀ from its SVD USVᵀ, so every singular value becomes about 1; for 2D hidden-layer parameters only, with AdamW for embeddings, the output head, and scalar and vector parameters; updates from SGD-momentum and Adam are dominated by a few directions, and the authors "speculate" that orthogonalization increases the scale of "rare directions" | https://kellerjordan.github.io/posts/muon/
+Kimi K2 (Moonshot AI, July 2025): 1 trillion total parameters, 32B activated; pre-trained on 15.5T tokens with MuonClip, a Muon variant with QK-clip, "with zero loss spike" | https://arxiv.org/abs/2507.20534 (Abstract)
+GLM-4.5 (Zhipu AI and Tsinghua University, August 2025): Muon for all parameters except word embedding, bias, and RMSNorm weights | https://arxiv.org/abs/2508.06471 (Section 2.4)
+Wen and others (2025), "Fantastic Pretraining Optimizers and Where to Find Them": "the speedup of matrix-based optimizers is inversely proportional to model scale, decreasing from 1.4x over AdamW for 0.1B parameter models to merely 1.1x for 1.2B parameter models" | https://arxiv.org/abs/2509.02046 (Abstract)
 
 ## stability
 
@@ -82,6 +92,10 @@ ARC: natural grade-school science questions; the Challenge Set holds the questio
 Slide rule: log scales turn multiplication into addition; obsolete after the HP-35 of 1972 became inexpensive in the mid-1970s (photo caption) | https://en.wikipedia.org/wiki/Slide_rule
 The toy ladders: a straight line through the four smallest models predicts 1.52 for the largest against a measured 1.80; a fit with a floor on five predicts within 0.03; on the data ladder no fit to the small runs sees the bend | measured, `scaling-laws.test.ts`
 The emergence stage uses made-up per-token loss 2 · (N/1e7)^-0.4, and the page says so | `emergence.ts`
+Tensor Programs V (Yang, Hu, and others, Microsoft and OpenAI, March 2022): in the standard parametrization different widths do not share the optimal learning rate (Figure 1, widths 128 to 8,192); μP makes "each layer updated on the same order during training regardless of width", i.e. the updates' effect on activations is roughly independent of width; μTransfer tunes a small model and copies the settings zero-shot | https://arxiv.org/abs/2203.03466 (Abstract, Section 1, Figure 1)
+μP with Adam: the learning rate of hidden weights scales as 1/fan_in, so 16 times the inputs gives a 16 times smaller rate | https://arxiv.org/abs/2203.03466 (Table 3)
+GPT-3 6.7B: width shrunk from 4,096 to 256 for a proxy of about 40M parameters, tuned by random search, settings copied back; beat the published numbers; tuning cost 7% of total pretraining cost | https://arxiv.org/abs/2203.03466 (Abstract, Section 7.4)
+Wortsman and others (Google DeepMind, 2023): μParam reduces learning rate sensitivity and keeps the optimal rate in place across sizes, but does not improve the loss | https://arxiv.org/abs/2309.14322 (Section 3.2.4)
 
 ## compute-optimal
 
@@ -114,3 +128,21 @@ Stahlberg and Byrne, EMNLP 2019: exact search on a Transformer base model for th
 Knucklebones (astragali) are an early chance device and a precursor of dice; the bone is not symmetric, broad sides about 0.38, narrow about 0.12 (Maistrov) | https://en.wikipedia.org/wiki/Knucklebones
 Photo: lead and bronze astragaloi (37) and a bronze cube die (38), Kanellopoulos Museum, Athens | https://commons.wikimedia.org/wiki/File:Lead_and_bronze_astragaloi_and_dice,_Kanellopoulos_Museum,_225060.jpg
 The demo model: Witten-Bell smoothed 3-gram counts equal the language model page's `chance`; nine paragraphs in ten counted (1,748 English words, 1,079 Japanese); 1,748^5 is about 1.6e16 and 1,079^5 about 1.5e15; beam search beats greedy on the tree contexts; per word, beam text is the most likely and the held-out paragraph the least; greedy loops and the penalty breaks most of it | measured, `decoding.test.ts`
+
+## Reading lists
+
+Every figure, table, section, and algorithm named in a `reading.ts` was opened in the work itself.
+
+data: Section 3.4 on per-crawl deduplication; Figure 4, in the 2013-48 crawl the data kept by global deduplication trains a worse model than the data it removed | https://arxiv.org/abs/2406.17557 (read at https://arxiv.org/html/2406.17557v2)
+data: Table 1, near duplicates found in C4 and other datasets with the differences marked; Table 4, memorized 50-token continuations fall from about 1% to 0.1% after deduplication | https://arxiv.org/abs/2107.06499
+training: Algorithm 2, line 6 adds λθ to the gradient (Adam with L2), line 12 subtracts it from the weights (AdamW) | https://arxiv.org/abs/1711.05101
+training: Section 3.4.1, the 405B recipe (AdamW, peak 8e-5, 8,000 warmup steps, cosine, batch growth) in one paragraph; Table 5 in Section 3.3.4, 419 unexpected interruptions by root cause, faulty GPUs the largest category | https://arxiv.org/abs/2407.21783
+stability: Figure 1, final loss against learning rate for eight sizes from 2.4e6 to 1.2e9 parameters, with and without qk-layernorm; without it the loss shoots up at high rates | https://arxiv.org/abs/2309.14322 (rendered from the PDF)
+stability: Figure 6, high-curvature walls in the error surface, the dashed arrow is the rescaled (clipped) step; Algorithm 1, clipping by norm; arXiv submission November 2012 | https://arxiv.org/abs/1211.5063
+scaling-laws: Figure 1, three log-log panels (compute, dataset size, parameters); the right panel prints L = (N / 8.8·10^13)^-0.076 | https://arxiv.org/abs/2001.08361 (rendered from the PDF, page 3)
+scaling-laws: Figure 2, six panels A to F, exact-match accuracy looks sharp while token edit distance is smooth | https://arxiv.org/abs/2304.15004
+scaling-laws: Figure 1, left "Standard Practice" optimum shifts with width, right μP stays in place, widths 128 to 8,192 | https://arxiv.org/abs/2203.03466 (rendered from the PDF, page 1)
+compute-optimal: Figure 3, IsoFLOP valleys on the left, optimal parameters and tokens projected to the Gopher budget in the middle and right; Table 3, tokens for each model size | https://arxiv.org/abs/2203.15556
+compute-optimal: Figure 5, optimal tokens per parameter with the refit; caption "our estimates are consistent with the scaling policy used for Chinchilla, their estimates of their parametric model are not" | https://arxiv.org/abs/2404.10102
+decoding: Figure 2, per-token probability of beam search text and human text after the same context; "the increased variance that characterizes human text, in contrast with the endless repetition of text decoded by Beam Search" | https://arxiv.org/abs/1904.09751
+decoding: Table 1, with exact inference NMT often prefers the empty translation, "causing a dramatic drop in length ratio and BLEU" | https://arxiv.org/abs/1908.10090

@@ -1,12 +1,19 @@
 import { lazy } from "react";
 import type { SubLesson } from "../types";
 import { interview as sft } from "./sft/interview";
+import { reading as sftReading } from "./sft/reading";
 import { interview as peft } from "./peft/interview";
+import { reading as peftReading } from "./peft/reading";
 import { interview as distillation } from "./distillation/interview";
+import { reading as distillationReading } from "./distillation/reading";
 import { interview as rl } from "./rl/interview";
+import { reading as rlReading } from "./rl/reading";
 import { interview as rewardModels } from "./reward-models/interview";
+import { reading as rewardModelsReading } from "./reward-models/reading";
 import { interview as preference } from "./preference/interview";
+import { reading as preferenceReading } from "./preference/reading";
 import { interview as rlvr } from "./rlvr/interview";
+import { reading as rlvrReading } from "./rlvr/reading";
 
 export const subs: readonly SubLesson[] = [
   {
@@ -16,6 +23,7 @@ export const subs: readonly SubLesson[] = [
     icon: "📝",
     Body: lazy(() => import("./sft/Lesson")),
     interview: sft,
+    reading: sftReading,
   },
   {
     id: "peft",
@@ -24,6 +32,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🪶",
     Body: lazy(() => import("./peft/Lesson")),
     interview: peft,
+    reading: peftReading,
   },
   {
     id: "distillation",
@@ -32,6 +41,7 @@ export const subs: readonly SubLesson[] = [
     icon: "⚗️",
     Body: lazy(() => import("./distillation/Lesson")),
     interview: distillation,
+    reading: distillationReading,
   },
   {
     id: "rl",
@@ -40,6 +50,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🕹️",
     Body: lazy(() => import("./rl/Lesson")),
     interview: rl,
+    reading: rlReading,
   },
   {
     id: "reward-models",
@@ -48,6 +59,7 @@ export const subs: readonly SubLesson[] = [
     icon: "👍",
     Body: lazy(() => import("./reward-models/Lesson")),
     interview: rewardModels,
+    reading: rewardModelsReading,
   },
   {
     id: "preference",
@@ -56,6 +68,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🧭",
     Body: lazy(() => import("./preference/Lesson")),
     interview: preference,
+    reading: preferenceReading,
   },
   {
     id: "rlvr",
@@ -64,5 +77,6 @@ export const subs: readonly SubLesson[] = [
     icon: "✅",
     Body: lazy(() => import("./rlvr/Lesson")),
     interview: rlvr,
+    reading: rlvrReading,
   },
 ];

@@ -138,8 +138,21 @@ export default function PeftLesson() {
       />
       <p>
         <T
-          en="Is a real update low-rank? Below is the update to one matrix of the tiny model from the previous page, after full fine-tuning on the six chats. That matrix is the widening matrix of the second block's MLP. The stage builds the best rank-r copy of the update, which is what a perfect LoRA of that rank could learn."
-          ja="本物の更新は、本当にランクが低いのでしょうか？下にあるのは、前のページの小さなモデルを6件の会話でフルファインチューニングしたときの、ある1つの行列の更新です。その行列は、2つ目のブロックのMLPでベクトルを広げる行列です。ステージでは、この更新をランクrでいちばんよく近似した行列を作ります。これは、そのランクの理想的なLoRAが学べる行列です。"
+          en={
+            <>
+              Is a real update low-rank? Below is the update to one matrix of the tiny model from the previous page, after full
+              fine-tuning on the six chats. That matrix is the widening matrix of the second block's MLP. The stage splits the
+              update into its <Term id="singularValue">singular values</Term>, drawn as bars from largest to smallest, and keeps
+              the r largest. That is the best rank-r copy of the update, which is what a perfect LoRA of that rank could learn.
+            </>
+          }
+          ja={
+            <>
+              本物の更新は、本当にランクが低いのでしょうか？下にあるのは、前のページの小さなモデルを6件の会話でフルファインチューニングしたときの、ある1つの行列の更新です。その行列は、2つ目のブロックのMLPでベクトルを広げる行列です。ステージでは、この更新を
+              <Term id="singularValue">特異値</Term>
+              に分け、大きい順に棒で描いて、大きいほうからr個を保持します。こうしてできるのが、この更新をランクrでいちばんよく近似した行列で、そのランクの理想的なLoRAが学べる行列です。
+            </>
+          }
         />
       </p>
       <Stage

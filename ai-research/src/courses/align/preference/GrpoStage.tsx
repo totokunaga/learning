@@ -105,7 +105,7 @@ export function GrpoStage() {
       <Readout>
         {!group ? (
           <T
-            en={`The policy gives "${color}" a ${percent(right)} chance to start the answer. Sample ${size} answers to the same question, and comparing the group shows how each answer did against the others.`}
+            en={`The chance that the policy starts the answer with "${color}" is ${percent(right)}. Sample ${size} answers to the same question, and comparing the group shows how each answer did against the others.`}
             ja={`方策が、答えを「${color}」で始める確率は${percent(right)}です。同じ質問への答えを${size}個サンプリングすると、それぞれの答えがほかと比べてどうだったかが、グループからわかります。`}
           />
         ) : allSame ? (

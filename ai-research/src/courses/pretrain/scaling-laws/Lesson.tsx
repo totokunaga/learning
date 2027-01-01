@@ -184,6 +184,34 @@ export default function ScalingLawsLesson() {
           }
         />
       </p>
+      <p>
+        <T
+          en={
+            <>
+              A fit to small runs also needs every run to be trained well, and the setting that matters most is the learning
+              rate. In the usual way of setting up a network, the best learning rate shifts as the model gets wider. So a rate
+              tuned on a small model is wrong for a large one, and a run that takes months cannot be tuned by trial. In 2022,
+              Greg Yang, Edward Hu, and colleagues at Microsoft and OpenAI showed a way around this with{" "}
+              <Term id="muP">μP</Term>. It scales each layer's starting weights and learning rate with the width, so that one
+              update changes each layer's outputs by about the same amount at every width. With Adam, for example, a matrix
+              inside the network that receives 16 times as many inputs gets a learning rate 16 times smaller. Then the best
+              settings stay in place as the model widens. The team cut the width of the 6.7-billion-parameter GPT-3 from 4,096
+              to 256, tuned that copy of about 40 million parameters, and carried its settings back unchanged. The full model
+              beat its published results, and the tuning cost 7% of one training run. A 2023 study at Google DeepMind found that
+              μP did keep the best learning rate in place, though it did not lower the loss.
+            </>
+          }
+          ja={
+            <>
+              小さな学習に法則を当てはめるには、それぞれの学習がきちんと調整されている必要もあります。なかでも大事な設定は学習率です。ところが、ネットワークのふつうの設定のしかたでは、モデルの幅を広げるにつれて、最適な学習率がずれていきます。そのため、小さなモデルで調整した学習率は大きなモデルには合いません。しかも、何か月もかかる学習を試行錯誤で調整することはできません。2022年、MicrosoftとOpenAIのGreg
+              Yang、Edward Huらは、
+              <Term id="muP">μP</Term>
+              でこの問題を回避できることを示しました。μPは、各層の重みの初期値と学習率を幅に合わせて変え、1回の更新で各層の出力が変わる量を、どの幅でもほぼ同じにします。たとえばAdamでは、ネットワーク内部の行列が受け取る入力の数が16倍になると、その行列の学習率を16分の1にします。こうすると、モデルの幅を広げても、最適な設定は動きません。彼らは、67億パラメータのGPT-3の幅を4,096から256に縮めて約4000万パラメータのコピーを作り、そのコピーで設定を調整して、元の大きさのモデルにそのまま移しました。すると、元のモデルは公表されていた結果を上回り、調整にかかった費用は学習1回分の7%で済みました。なお、Google
+              DeepMindによる2023年の研究では、μPを使うと確かに最適な学習率は動かなくなりましたが、損失が下がることはありませんでした。
+            </>
+          }
+        />
+      </p>
 
       <h2>
         <T en="Abilities that seem to appear suddenly" ja="突然現れるように見える能力" />

@@ -36,6 +36,11 @@ export const terms = {
     term: { en: "decontamination", ja: "汚染除去" },
     def: { en: "Removing test questions, and text copied from them, from the training data, so that the test still measures something new.", ja: "テストの問題や、それを写した文章を学習データから取り除くことです。こうしておけば、テストで本当に新しい問題を解く力を測れます。" },
   },
+  benchmark: {
+    home: "pretrain/data",
+    term: { en: "benchmark", ja: "ベンチマーク" },
+    def: { en: "A fixed, public set of test questions that everyone scores their models on, so that results from different teams can be compared.", ja: "問題が決まっていて公開されているテストで、だれもが同じ問題で自分のモデルを採点します。こうすることで、違うチームの結果を比べられます。" },
+  },
   dataMixture: {
     home: "pretrain/data",
     term: { en: "data mixture", ja: "データの混合比" },
@@ -70,6 +75,11 @@ export const terms = {
     home: "pretrain/training",
     term: { en: "AdamW", ja: "AdamW" },
     def: { en: "Adam with weight decay applied directly to the weights, apart from the gradient step. Most LLMs are trained with it.", ja: "勾配による更新とは別に、重み減衰を重みに直接かけるようにしたAdamです。ほとんどのLLMはAdamWで学習します。" },
+  },
+  muon: {
+    home: "pretrain/training",
+    term: { en: "Muon", ja: "Muon" },
+    def: { en: "An optimizer from 2024 for the weight matrices inside a network. It keeps the directions of each momentum update and makes every one of its stretches equal to 1.", ja: "2024年に提案された、ネットワーク内部の重み行列のためのオプティマイザです。モメンタムによる更新の向きは保持したまま、その伸び縮みの倍率をすべて1にそろえます。" },
   },
   warmup: {
     home: "pretrain/training",
@@ -160,6 +170,11 @@ export const terms = {
     home: "pretrain/scaling-laws",
     term: { en: "exact match", ja: "完全一致" },
     def: { en: "A score that counts an answer as right only if every token of it is right, and gives no credit for being close.", ja: "答えのトークンがすべて正しいときだけ正解とし、惜しい答えには点を与えない採点のしかたです。" },
+  },
+  muP: {
+    home: "pretrain/scaling-laws",
+    term: { en: "μP (Maximal Update Parametrization)", ja: "μP（Maximal Update Parametrization）" },
+    def: { en: "A way to scale each layer's starting weights and learning rate with the width of the model, so that the best settings found on a narrow model also work on a wide one.", ja: "各層の重みの初期値と学習率を、モデルの幅に合わせて変える方法です。こうすると、幅の狭いモデルで見つけた最適な設定が、幅の広いモデルでもそのまま使えます。" },
   },
   flop: {
     home: "pretrain/compute-optimal",

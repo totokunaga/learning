@@ -125,6 +125,32 @@ export default function RewardModelsLesson() {
           }
         />
       </p>
+      <p>
+        <T
+          en={
+            <>
+              People are slow and costly, so labs also let a model write the comparisons. In Anthropic's Constitutional AI
+              (2022), people wrote a list of 16 principles, the constitution, and still labeled helpfulness themselves. To label
+              harmlessness, a model read a conversation, one principle, and two answers marked (A) and (B), and the chances it
+              gave to A and to B became the label. Training on labels written this way is{" "}
+              <Term id="rlaif">RLAIF (reinforcement learning from AI feedback)</Term>. In 2023, Harrison Lee and colleagues at
+              Google found RLAIF about as good as RLHF for summaries and for helpful and harmless dialogue. The risk is that the
+              judge's habits become the reward. Zheng and others (2023) found that models used as judges tend to prefer the
+              answer shown first and the longer answer, and may prefer their own writing. Different people's quirks partly
+              cancel out, but one judge model brings the same quirks to every label, and RL will push toward them as it pushed
+              toward length.
+            </>
+          }
+          ja={
+            <>
+              人の判断は時間も費用もかかるので、比較をモデルに書かせることもあります。Anthropicの「Constitutional
+              AI」（2022年）では、人が16個の原則のリスト、つまり「憲法（constitution）」を書き、役に立つかどうかのラベルはこれまでどおり人がつけました。一方、害がないかどうかのラベルは、モデルがつけました。モデルに会話と1つの原則、そして（A）と（B）の印をつけた2つの答えを読ませ、AとBにつけた確率をそのままラベルにしたのです。こうして書かれたラベルで学習することを
+              <Term id="rlaif">RLAIF（AIのフィードバックによる強化学習）</Term>
+              と呼びます。2023年に、GoogleのHarrison Leeらは、要約、役に立つ会話、害のない会話で、RLAIFがRLHFとほぼ同じくらいうまくいくことを示しました。ただし、審判役のモデルの癖が、そのまま報酬になってしまうおそれがあります。Zhengら（2023年）によると、審判役のモデルは、先に示された答えや長い答えを好みやすく、自分が書いた答えを好むこともあります。人の癖は人ごとに違うので、ある程度は打ち消し合います。しかし、1つの審判役のモデルは、すべてのラベルに同じ癖を持ち込むので、強化学習は長さのときと同じように、その癖へと方策を押していきます。
+            </>
+          }
+        />
+      </p>
 
       <h2>
         <T en="Reward hacking and Goodhart's law" ja="報酬ハッキングとグッドハートの法則" />

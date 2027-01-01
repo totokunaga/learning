@@ -1,7 +1,7 @@
 import { MotionConfig } from "motion/react";
 import { RealPhotos } from "../../../components/RealPhotos";
 import { Callout, Stage, Term } from "../../../components/ui";
-import { Formula } from "../../../components/viz";
+import { Formula, Tex } from "../../../components/viz";
 import { T } from "../../../i18n";
 import "./Lesson.css";
 import { NearDuplicates } from "./NearDuplicates";
@@ -146,7 +146,7 @@ export default function DataLesson() {
         <T
           en={
             <>
-              Comparing every pair among billions of pages would take forever. <Term id="minHash">MinHash</Term> avoids that.
+              Comparing every pair among billions of pages would take forever. <Term id="minHash">MinHash</Term> and a trick called banding avoid that.
               Andrei Broder invented it in 1997 to find duplicate pages for the AltaVista search engine. A hash function turns any
               text into a number that looks random. Hash every shingle of a text and keep only the smallest number. The chance
               that two texts get the same smallest number equals their Jaccard similarity, so many hash functions together give
@@ -156,9 +156,9 @@ export default function DataLesson() {
           }
           ja={
             <>
-              何十億ものページのすべての組み合わせを比べていたら、いつまでも終わりません。そこで使われるのが
+              何十億ものページのすべての組み合わせを比べていたら、いつまでも終わりません。そこで使われるのが、
               <Term id="minHash">MinHash</Term>
-              です。1997年にAndrei
+              と、バンド分割という工夫です。MinHashは、1997年にAndrei
               Broderが、検索エンジンAltaVistaで重複したページを見つけるために考案しました。ハッシュ関数とは、どんな文章も、でたらめに見える1つの数に変える関数です。まず、文章のすべてのシングルをハッシュ関数にかけ、いちばん小さい数だけを保持します。2つの文章の最小値が一致する確率は、ちょうどJaccard係数に等しくなります。そのため、たくさんのハッシュ関数を使えば、係数を推定できます。FineWebでは、112個のハッシュ関数を8個ずつ14組に分け、どれか1組がすべて一致したら重複とみなしました。
             </>
           }
@@ -177,6 +177,34 @@ export default function DataLesson() {
           { tex: "|A \\cup B|", means: { en: "how many shingles are in at least one", ja: "少なくとも片方に含まれるシングルの数" } },
         ]}
       />
+      <p>
+        <T
+          en={
+            <>
+              An estimate alone would still mean comparing every pair. The bands fix that. Each band's 8 numbers are joined into
+              one key, and only texts that share a key are ever compared, so most pairs are never looked at. One band matches in
+              full with chance <Tex tex="J^8" />, where <Tex tex="J" /> is the Jaccard similarity, so with 14 bands a pair is
+              caught with chance <Tex tex="1 - (1 - J^8)^{14}" />. That is about 77% for a pair at <Tex tex="J = 0.75" />, but
+              only about 5% at <Tex tex="J = 0.5" />. The stage draws this S-shaped curve.
+            </>
+          }
+          ja={
+            <>
+              ただし、推定値を出すだけでは、やはりすべての組み合わせを比べることになります。そこで役に立つのが組（バンド）です。1つの組の8個の数をつなげて1つのキーにし、同じキーを持つ文章どうしだけを比べます。こうすれば、ほとんどの組み合わせは一度も比べずに済みます。Jaccard係数を
+              <Tex tex="J" />
+              とすると、1つの組の8個がすべて一致する確率は
+              <Tex tex="J^8" />
+              なので、14組のどれかが一致する確率は
+              <Tex tex="1 - (1 - J^8)^{14}" />
+              です。
+              <Tex tex="J = 0.75" />
+              の2つの文章なら約77%の確率で見つかりますが、
+              <Tex tex="J = 0.5" />
+              では約5%しか見つかりません。下のステージには、このS字形の曲線が描かれています。
+            </>
+          }
+        />
+      </p>
       <Stage
         title={{ en: "Catch a near copy", ja: "ほぼ同じ写しを見つける" }}
         hint={{
@@ -190,8 +218,30 @@ export default function DataLesson() {
         <T
           en={
             <>
-              One kind of copy matters more than the rest. If questions from a <Term id="testSet">test set</Term> are in the
-              training data, the model can memorize the answers, and its score no longer measures what it learned. That is{" "}
+              Models are compared on a <Term id="benchmark">benchmark</Term>, a fixed public set of test questions that every
+              team scores its models on. MMLU, from 2020, is one of the most used. It has 15,908 multiple-choice questions with
+              four options each, in 57 subjects from elementary mathematics and US history to law, and a model's score is the
+              share of its test questions that the model gets right. Guessing scores 25%. When MMLU came out, the largest GPT-3
+              scored 43.9%, and the authors estimated that experts would score about 89.8%. A benchmark is only as good as its
+              answer key. In 2024, one team estimated that 6.49% of MMLU's questions contain errors, and scoring leading models
+              only on the questions without errors changed their order in some subjects.
+            </>
+          }
+          ja={
+            <>
+              モデルどうしは
+              <Term id="benchmark">ベンチマーク</Term>
+              で比べます。ベンチマークとは、問題が決まっていて公開されているテストのことで、どのチームも同じ問題で自分のモデルを採点します。よく使われるものの1つが、2020年に発表されたMMLUです。初等数学やアメリカの歴史から法律まで、57の科目にわたる15,908問の4択問題があり、テスト用の問題のうち正解した割合が点数になります。でたらめに選んでも25%は取れます。MMLUが発表されたとき、最大のGPT-3の点数は43.9%で、著者たちは、専門家なら約89.8%を取ると見積もりました。ただし、ベンチマークは正解そのものが正しくなければ役に立ちません。2024年のある調査では、MMLUの問題の6.49%に誤りがあると推定されました。そして、誤りのない問題だけで主要なモデルを採点し直すと、いくつかの科目でモデルの順位が入れ替わりました。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              One kind of copy matters more than the rest. Benchmarks are public, so their questions end up on the web. If
+              questions from a <Term id="testSet">test set</Term> are in the training data, the model can memorize the answers, and its score no longer measures what it learned. That is{" "}
               <Term id="dataLeakage">data leakage</Term>, and removing it is <Term id="decontamination">decontamination</Term>. For
               GPT-3, OpenAI looked for any 13 words in a row shared with a test question. But a bug in that filter let some overlaps
               through. The model was too expensive to train again, so the paper measured how much the overlaps changed the scores.
@@ -199,7 +249,7 @@ export default function DataLesson() {
           }
           ja={
             <>
-              写しの中でも、特に気をつけるべき種類があります。
+              写しの中でも、特に気をつけるべき種類があります。ベンチマークは公開されているので、その問題はウェブに出回ります。そして、
               <Term id="testSet">テストデータ</Term>
               の問題が学習データに入っていると、モデルは答えを暗記できてしまうので、点数が学んだ力を表さなくなります。これを
               <Term id="dataLeakage">データリーケージ</Term>

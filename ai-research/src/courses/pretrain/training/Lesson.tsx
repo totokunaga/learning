@@ -94,12 +94,14 @@ export default function TrainingLesson() {
             <>
               Most LLMs are trained with a version of <Term id="adam">Adam</Term>. It adds{" "}
               <Term id="weightDecay">weight decay</Term>, which shrinks every weight by a small fraction at each step, a kind of{" "}
-              <Term id="regularization">regularization</Term>. In 2017, Ilya Loshchilov and Frank Hutter showed that the usual way
-              of adding a penalty to the loss does not act like weight decay inside Adam. So they proposed{" "}
-              <Term id="adamW">AdamW</Term>, which applies the decay to the weights directly. LLaMA used AdamW with a weight decay of 0.1.
-              GPT-3's paper calls its optimizer Adam, but it used the same decay and cites Loshchilov and Hutter for it. Both
-              also kept the length of the gradient at most 1.0 with{" "}
-              <Term id="gradientClipping">gradient clipping</Term>, which the <a href="#pretrain/stability">next page</a> explains.
+              <Term id="regularization">regularization</Term>. The usual way to get it was a penalty on the loss, which adds, say,{" "}
+              <Tex tex="0.1 \times w" /> to the gradient of each weight <Tex tex="w" />. But Adam divides each weight's step by the
+              recent size of that weight's gradients, and it divides the penalty too. Take two weights, both 1.0. If one has
+              gradients of about 10, the penalty is 1% of its gradient and barely shrinks it. If the other has gradients of about
+              0.01, the penalty is ten times its gradient and takes over its whole step. In 2017, Ilya Loshchilov and Frank Hutter
+              pointed out that weights with large gradients are decayed less this way. They proposed{" "}
+              <Term id="adamW">AdamW</Term>, which subtracts the decay from the weights directly, the same fraction for every
+              weight.
             </>
           }
           ja={
@@ -110,10 +112,30 @@ export default function TrainingLesson() {
               <Term id="weightDecay">重み減衰</Term>
               で、ステップごとにすべての重みをわずかな割合だけ小さくします。これは
               <Term id="regularization">正則化</Term>
-              の一種です。2017年、Ilya LoshchilovとFrank
-              Hutterは、損失に罰則項を足すという従来のやり方が、Adamの中では重み減衰として働かないことを示しました。そこで、減衰を重みに直接かける
+              の一種です。重み減衰は従来、損失に罰則項を足して実現していました。すると、各重み
+              <Tex tex="w" />
+              の勾配に、たとえば
+              <Tex tex="0.1 \times w" />
+              が加わります。ところがAdamは、各重みのステップ幅をその重みの最近の勾配の大きさで割るので、この罰則の分まで一緒に割ってしまいます。たとえば、どちらも1.0の重みが2つあるとしましょう。勾配が10くらいの重みでは、罰則は勾配の1%にすぎず、重みはほとんど小さくなりません。一方、勾配が0.01くらいの重みでは、罰則が勾配の10倍になり、ステップのほぼすべてを占めてしまいます。2017年、Ilya
+              LoshchilovとFrank Hutterは、このやり方では勾配の大きな重みほど減衰が弱くなることを指摘しました。そして、減衰を重みから直接引く
               <Term id="adamW">AdamW</Term>
-              を提案しました。LLaMAは、重み減衰を0.1としたAdamWを使いました。GPT-3の論文はオプティマイザをAdamと呼んでいますが、同じ0.1の重み減衰を使い、その出典としてLoshchilovとHutterの論文を挙げています。どちらも、さらに
+              を提案しました。こうすれば、どの重みも同じ割合だけ小さくなります。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              LLaMA used AdamW with a weight decay of 0.1. GPT-3's paper calls its optimizer Adam, but it used the same decay and
+              cites Loshchilov and Hutter for it. Both also kept the length of the gradient at most 1.0 with{" "}
+              <Term id="gradientClipping">gradient clipping</Term>, which the <a href="#pretrain/stability">next page</a> explains.
+            </>
+          }
+          ja={
+            <>
+              LLaMAは、重み減衰を0.1としたAdamWを使いました。GPT-3の論文はオプティマイザをAdamと呼んでいますが、同じ0.1の重み減衰を使い、その出典としてLoshchilovとHutterの論文を挙げています。どちらも、さらに
               <Term id="gradientClipping">勾配クリッピング</Term>
               で勾配の長さを1.0以下に抑えています。勾配クリッピングについては、
               <a href="#pretrain/stability">次のページ</a>
@@ -122,6 +144,45 @@ export default function TrainingLesson() {
           }
         />
       </p>
+      <Callout kind="fact">
+        <p>
+          <T
+            en={
+              <>
+                A newer optimizer treats each weight matrix as a whole. An update to a matrix is itself a matrix, and like any
+                matrix it can be split into a turn, a stretch, and another turn, with one stretch, a{" "}
+                <Term id="singularValue">singular value</Term>, for each direction. In the updates of Adam and of plain{" "}
+                <Term id="momentum">momentum</Term>, a few directions usually stretch far more than the rest.{" "}
+                <Term id="muon">Muon</Term>, which Keller Jordan and colleagues posted in December 2024, keeps the turns of the
+                momentum update and sets every stretch to about 1. An update that stretches one direction by 3 and another by
+                0.1 becomes one that moves both by the same amount. Its authors guess that this helps directions that are rare
+                in the gradients but still matter. Muon is only for the matrices inside the network: the <Term id="embedding">embeddings</Term>, the output
+                layer, and single numbers such as biases still use AdamW. In 2025, Moonshot AI trained Kimi K2, a model with 1
+                trillion parameters, on 15.5 trillion tokens with a version of Muon and reported not a single{" "}
+                <Term id="lossSpike">loss spike</Term>. Zhipu AI also used Muon for GLM-4.5. Whether it beats a well-tuned AdamW
+                at large scale is still open: a 2025 study found that optimizers of this kind reached a given loss 1.4 times as
+                fast as AdamW at 0.1 billion parameters, but only 1.1 times as fast at 1.2 billion.
+              </>
+            }
+            ja={
+              <>
+                もっと新しいオプティマイザには、重み行列を1つのまとまりとして扱うものがあります。行列の更新もまた1つの行列なので、ほかの行列と同じく「回す、伸び縮みさせる、もう一度回す」の3つに分けられます。伸び縮みの倍率は方向ごとに1つあり、これを
+                <Term id="singularValue">特異値</Term>
+                と呼ぶのでした。Adamや、ふつうの
+                <Term id="momentum">モメンタム</Term>
+                による更新では、たいてい少数の方向だけが、ほかよりずっと大きく伸びています。2024年12月にKeller Jordanらが公開した
+                <Term id="muon">Muon</Term>
+                は、モメンタムによる更新の「回す」部分はそのままにして、伸び縮みの倍率をすべて約1にそろえます。たとえば、ある方向を3倍、別の方向を0.1倍に伸ばす更新は、どちらの方向にも同じだけ動く更新に変わります。提案者たちは、勾配の中ではまれでも学習には大切な方向が、こうして学びやすくなるのだろうと考えています。Muonを使うのはネットワーク内部の行列だけで、
+                <Term id="embedding">埋め込み</Term>
+                、出力層、バイアスのような1つずつの数には、これまでどおりAdamWを使います。2025年には、Moonshot
+                AIが、1兆パラメータのモデルKimi K2を、Muonを改良した方法で15.5兆トークン学習させ、
+                <Term id="lossSpike">損失スパイク</Term>
+                が一度も起きなかったと報告しました。Zhipu AIも、GLM-4.5の学習にMuonを使っています。ただし、大きな規模でも、よく調整したAdamWより優れているかどうかは、まだわかっていません。2025年のある研究では、このような行列を使うオプティマイザが同じ損失に届く速さは、1億パラメータではAdamWの1.4倍でしたが、12億パラメータでは1.1倍にまで縮みました。
+              </>
+            }
+          />
+        </p>
+      </Callout>
       <p>
         <T
           en={
