@@ -201,6 +201,11 @@ export const terms = {
     term: { en: "attention head", ja: "アテンションヘッド" },
     def: { en: "One set of matrices for queries, keys, and values. A layer runs many heads side by side.", ja: "クエリ、キー、バリューを作る行列の1組です。1つの層で、いくつものヘッドが並んで働きます。" },
   },
+  multiHeadAttention: {
+    home: "nlp/attention",
+    term: { en: "multi-head attention", ja: "マルチヘッドアテンション" },
+    def: { en: "Several attention heads run side by side on the same tokens. Their outputs are joined into one vector and mixed by one more matrix.", ja: "いくつものアテンションヘッドを、同じトークンに対して並べて動かす仕組みです。それぞれの出力をつなげて1つのベクトルにし、もう1つの行列で混ぜ合わせます。" },
+  },
   transformerModel: {
     home: "nlp/transformer",
     term: { en: "Transformer", ja: "Transformer" },

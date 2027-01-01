@@ -187,7 +187,10 @@ export default function AutodiffLesson() {
               A library never builds the whole table. A layer with 1,000 inputs and 1,000 outputs would need a million
               cells for each example. Instead, every kind of step comes with a small function that takes the gradient
               for its outputs, <Tex tex="v" />, and returns the gradient for its inputs, <Tex tex="v J" />. This is the{" "}
-              <Term id="vectorJacobianProduct">vector-Jacobian product</Term>. If you invent a new kind of layer, this
+              <Term id="vectorJacobianProduct">vector-Jacobian product</Term>. Take tanh on 1,000 numbers. Its table has a
+              million cells, but each output depends only on its own input, so only the 1,000 cells on the diagonal are not
+              0. Its function just multiplies each number of{" "}
+              <Tex tex="v" /> by <Tex tex="1 - y^2" />, the slope from the engine above. If you invent a new kind of layer, this
               is the only thing autodiff has to know about it. When you build the layer from existing steps, you do not
               have to write this function at all.
             </>
@@ -197,7 +200,11 @@ export default function AutodiffLesson() {
               ただし、ライブラリが表全体を作ることはありません。入力と出力が1,000個ずつある層だけでも、例1つにつき100万マスが必要になってしまうからです。その代わりに、ステップの種類ごとに小さな関数が用意されています。この関数は、出力についての勾配{" "}
               <Tex tex="v" /> を受け取り、入力についての勾配 <Tex tex="v J" /> を返します。これが
               <Term id="vectorJacobianProduct">ベクトル・ヤコビ行列積</Term>
-              です。新しい種類の層を考え出したときも、自動微分に教える必要があるのはこの関数だけです。しかも、すでにあるステップを組み合わせて作った層なら、この関数を書く必要すらありません。
+              です。たとえば、1,000個の数にtanhをかける計算の表には100万マスがあります。しかし、それぞれの出力は自分の入力だけで決まるので、0でないのは対角線上の1,000マスだけです。そのため、この関数は、
+              <Tex tex="v" />
+              のそれぞれの数に、上のエンジンにも出てきた傾き
+              <Tex tex="1 - y^2" />
+              を掛けるだけですみます。新しい種類の層を考え出したときも、自動微分に教える必要があるのはこの関数だけです。しかも、すでにあるステップを組み合わせて作った層なら、この関数を書く必要すらありません。
             </>
           }
         />

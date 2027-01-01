@@ -90,7 +90,9 @@ export default function AttentionLesson() {
               Where do the three vectors come from? The model multiplies each token's vector by three learned{" "}
               <Term id="matrix">matrices</Term>, one for each role. When the queries, keys, and values all come from the same
               text, this is <Term id="selfAttention">self-attention</Term>. Put the queries of all tokens into one matrix, and
-              do the same with the keys and the values. Then the whole step is one line.
+              do the same with the keys and the values. Then the whole step is one line. In it, <Tex tex="K^{\top}" /> is the{" "}
+              <Term id="transpose">transpose</Term> of K, with its rows turned into columns, so that multiplying Q by it compares every query with
+              every key.
             </>
           }
           ja={
@@ -99,7 +101,11 @@ export default function AttentionLesson() {
               <Term id="matrix">行列</Term>
               を掛けます。クエリ、キー、バリューのすべてが同じ文章から来るとき、これを
               <Term id="selfAttention">セルフアテンション</Term>
-              と呼びます。すべてのトークンのクエリを1つの行列に並べ、キーとバリューも同じように並べると、計算全体を1行で書けます。
+              と呼びます。すべてのトークンのクエリを1つの行列に並べ、キーとバリューも同じように並べると、計算全体を1行で書けます。式の中の
+              <Tex tex="K^{\top}" />
+              はKの
+              <Term id="transpose">転置</Term>
+              で、Kの行を列に変えたものです。Qにこれを掛けると、すべてのクエリとすべてのキーを一度に比べられます。
             </>
           }
         />
@@ -154,37 +160,80 @@ export default function AttentionLesson() {
         <T
           en={
             <>
-              A dot product adds up <Tex tex="d_k" /> small products. If the numbers are random with a{" "}
-              <Term id="variance">variance</Term> of 1, each product adds 1 to the variance of the sum. So the score has a
-              variance of <Tex tex="d_k" /> and a usual size of <Tex tex="\sqrt{d_k}" />. Large scores push softmax to its
-              limit, where one weight is almost 1 and the rest are almost 0. There it is{" "}
-              <Term id="saturation">saturated</Term>, and hardly any <Term id="gradient">gradient</Term> gets through.
-              Dividing by <Tex tex="\sqrt{d_k}" /> brings the usual size back to 1. In the stage, "room to learn" is the sum
-              of <Tex tex="p(1-p)" /> over the weights, which is how strongly the weights react to a small change of the
-              scores.
+              Start with a small case. A query and a key each have <Tex tex="d_k = 4" /> numbers, and each number is +1 or
+              −1 at random. Then each of the four products is +1 or −1 too, and the score is their sum, somewhere from −4 to
+              4. Its usual size, the standard deviation, is 2, which is <Tex tex="\sqrt{4}" />. In general, if the numbers
+              are random with a <Term id="variance">variance</Term> of 1, each product adds 1 to the variance of the sum. So
+              the score has a variance of <Tex tex="d_k" /> and a usual size of <Tex tex="\sqrt{d_k}" />: 8 for vectors of
+              64 numbers, and 32 for 1,024.
             </>
           }
           ja={
             <>
-              内積は、
-              <Tex tex="d_k" />
-              個の小さな積の和です。もとの数が、
+              まず、小さな例で考えましょう。クエリとキーが、それぞれ
+              <Tex tex="d_k = 4" />
+              個の数を持ち、どの数もランダムに+1か−1だとします。すると、4つの積もそれぞれ+1か−1になり、スコアはその和なので、−4から4までのどこかになります。そのふつうの大きさ（標準偏差）は2で、これは
+              <Tex tex="\sqrt{4}" />
+              です。一般に、もとの数が
               <Term id="variance">分散</Term>
               1のランダムな数なら、積を1つ足すごとに、和の分散は1ずつ増えます。そのため、スコアの分散は
               <Tex tex="d_k" />
               、ふつうの大きさは
               <Tex tex="\sqrt{d_k}" />
-              になります。スコアが大きくなると、ソフトマックスは限界に近づき、1つの重みがほぼ1、残りはほぼ0になります。このように
+              になります。64次元のベクトルなら8、1,024次元なら32です。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Why are large scores a problem? Take three keys with the scores 1, 0, and −1. Softmax turns them into 0.67,
+              0.24, and 0.09. Now raise <Tex tex="d_k" /> from 1 to 64. The usual size of a score grows{" "}
+              <Tex tex="\sqrt{64} = 8" /> times, so the same keys might score 8, 0, and −8. Softmax now gives 0.9997,
+              0.0003, and almost 0. One key takes everything, though it won by luck. Softmax is{" "}
+              <Term id="saturation">saturated</Term>, and that also stops learning. How strongly a weight{" "}
+              <Tex tex="p" /> reacts to its own score is the slope <Tex tex="p(1-p)" />. These slopes add up to 0.49 for
+              the first scores, but to only 0.0007 for the second, so hardly any <Term id="gradient">gradient</Term> gets
+              through.
+            </>
+          }
+          ja={
+            <>
+              では、スコアが大きいと何が困るのでしょうか？3つのキーのスコアが1、0、−1だとします。ソフトマックスは、これを0.67、0.24、0.09に変えます。次に、
+              <Tex tex="d_k" />
+              を1から64に増やしてみます。スコアのふつうの大きさは
+              <Tex tex="\sqrt{64} = 8" />
+              倍になるので、同じキーのスコアは、たとえば8、0、−8になります。すると、ソフトマックスの結果は0.9997、0.0003、ほぼ0です。勝ったのはただの偶然なのに、1つのキーが重みをひとり占めしてしまいます。このときソフトマックスは
               <Term id="saturation">飽和</Term>
-              すると、
+              していて、学習も止まってしまいます。重み
+              <Tex tex="p" />
+              が自分のスコアにどれだけ敏感に反応するかは、傾き
+              <Tex tex="p(1-p)" />
+              で表せます。この傾きの合計は、1つ目のスコアでは0.49ですが、2つ目では0.0007しかありません。そのため、
               <Term id="gradient">勾配</Term>
               はほとんど伝わりません。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Dividing by <Tex tex="\sqrt{d_k}" /> brings the usual size back to 1, whatever <Tex tex="d_k" /> is. The
+              scores 8, 0, and −8 become 1, 0, and −1 again. In the stage, "room to learn" is the sum of <Tex tex="p(1-p)" /> over the weights.
+            </>
+          }
+          ja={
+            <>
               <Tex tex="\sqrt{d_k}" />
-              で割れば、ふつうの大きさは1に戻ります。下の「学習の余地」は、重み
-              <Tex tex="p" />
-              ごとの
+              で割れば、
+              <Tex tex="d_k" />
+              がいくつでも、スコアのふつうの大きさは1に戻ります。さきほどの8、0、−8も、1、0、−1に戻ります。下の実験の「学習の余地」は、重みごとの
               <Tex tex="p(1-p)" />
-              の合計で、スコアが少し変わったときに、重みがどれだけ反応するかを表します。
+              の合計です。
             </>
           }
         />
@@ -207,7 +256,7 @@ export default function AttentionLesson() {
           en={
             <>
               One head can look for one kind of thing. So models run several in parallel, join their outputs into one vector, and mix
-              them with one more matrix. This is multi-head attention. The first{" "}
+              them with one more matrix. This is <Term id="multiHeadAttention">multi-head attention</Term>. The first{" "}
               <Term id="transformerModel">Transformer</Term> used 8 heads of size 64, which
               together cost about as much as one head of size 512. Queries can also come from one text and keys and values from
               another. That is <Term id="crossAttention">cross-attention</Term>, which a translator uses to look at the
@@ -216,7 +265,9 @@ export default function AttentionLesson() {
           }
           ja={
             <>
-              1つのヘッドが探せるのは、1種類のものだけです。そこで、いくつものヘッドを並べて動かし、出力をつなげて、もう1つの行列で混ぜ合わせます。これをマルチヘッドアテンションと呼びます。最初の
+              1つのヘッドが探せるのは、1種類のものだけです。そこで、いくつものヘッドを並べて動かし、出力をつなげて、もう1つの行列で混ぜ合わせます。これを
+              <Term id="multiHeadAttention">マルチヘッドアテンション</Term>
+              と呼びます。最初の
               <Term id="transformerModel">Transformer</Term>
               は、64次元のヘッドを8個使いました。合わせても、512次元のヘッド1個とほぼ同じ計算量ですみます。また、クエリとは別の文章から、キーとバリューを取ることもできます。これが
               <Term id="crossAttention">クロスアテンション</Term>

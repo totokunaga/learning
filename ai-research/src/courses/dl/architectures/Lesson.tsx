@@ -261,6 +261,10 @@ export default function ArchitecturesLesson() {
           />
         </p>
       </Callout>
+
+      <h2>
+        <T en="Which design, for which data?" ja="どのデータに、どの設計を使うか" />
+      </h2>
       <p>
         <T
           en={
@@ -279,6 +283,61 @@ export default function ArchitecturesLesson() {
         />
       </p>
       <Fits />
+      <p>
+        <T
+          en={
+            <>
+              The table leaves out two designs you will hear about. The first challenges the Transformer itself. Its{" "}
+              <Term id="attention">attention</Term> compares every <Term id="token">token</Term> with every other one, so
+              its work grows with the square of the length of the text. A state space model goes back to the idea of the RNN. It carries a state of
+              fixed size from token to token, so each new token costs the same, however long the text is. Older versions
+              updated the state the same way for every input, so they could not choose what to keep. Mamba, by Albert Gu
+              and Tri Dao in December 2023, computes the update from each token, a little like the gates of an LSTM. In
+              their tests, a Mamba with about 3 billion parameters matched Transformers twice its size. Some models since
+              2024, such as Jamba, mix Transformer layers with Mamba layers.
+            </>
+          }
+          ja={
+            <>
+              この表には、よく耳にする設計があと2つ入っていません。1つ目は、Transformerそのものに挑むものです。Transformerの
+              <Term id="attention">アテンション</Term>
+              は、すべての
+              <Term id="token">トークン</Term>
+              をほかのすべてのトークンと比べるので、計算量は文章の長さの2乗に比例して増えます。これに対して、状態空間モデル（state
+              space
+              model）は、RNNの考え方に立ち返ります。決まった大きさの状態をトークンからトークンへ引き継ぐので、文章がどれだけ長くても、新しいトークン1つにかかる計算は変わりません。ただし、以前のものは、どの入力でも同じやり方で状態を更新していたため、何を保持するかを選べませんでした。そこで、Albert
+              GuとTri
+              Daoが2023年12月に発表したMambaは、LSTMのゲートに少し似たやり方で、更新の仕方をトークンごとに計算します。彼らの実験では、約30億パラメータのMambaが、2倍の大きさのTransformerに並びました。2024年以降には、Jambaのように、Transformerの層とMambaの層を組み合わせたモデルも出ています。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              The second makes images. Many programs that draw a picture from a prompt, such as Stable Diffusion, use a
+              diffusion model, which learns one simple task. Take a real photo, add random noise of some strength, and ask the network to predict the noise
+              that was added. To make a new picture, start from pure noise and remove a little of the predicted noise, again
+              and again. The 2020 paper by Jonathan Ho, Ajay Jain, and Pieter Abbeel that made this work well used 1,000 such
+              steps and a CNN called a U-Net, which shrinks the picture and then grows it back. Later systems read the prompt
+              through <Term id="crossAttention">cross-attention</Term>, and some replace the CNN with a Transformer that
+              treats patches of the picture as tokens. The <a href="#nlp/transformer">Transformer page</a> in phase 4 explains
+              the rest.
+            </>
+          }
+          ja={
+            <>
+              2つ目は、画像を作るための設計です。Stable Diffusionなど、プロンプトから絵を描くプログラムの多くは、拡散モデル（diffusion
+              model）を使っています。拡散モデルが学ぶのは、1つの簡単な課題です。本物の写真に、ある強さのランダムなノイズを加え、加えたノイズをネットワークに予測させます。新しい絵を作るときは、ノイズだけの画像から始めて、予測したノイズを少しずつ取り除くことを何度も繰り返します。この方法を実用的な品質にしたのは、Jonathan
+              Ho、Ajay Jain、Pieter
+              Abbeelによる2020年の論文で、そこではこのステップを1,000回繰り返し、U-NetというCNNを使いました。U-Netは、画像をいったん縮めてから、元の大きさに戻す形をしています。その後のシステムは、
+              <Term id="crossAttention">クロスアテンション</Term>
+              でプロンプトを読み、中にはCNNの代わりに、画像の小さな区画をトークンとして扱うTransformerを使うものもあります。Transformerそのものについては、フェーズ4の<a href="#nlp/transformer">Transformerの構造</a>で学びます。
+            </>
+          }
+        />
+      </p>
     </MotionConfig>
   );
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { sum } from "../../../lib/math";
-import { attend, averages } from "./attend";
+import { softmax, sum } from "../../../lib/math";
+import { attend, averages, freedom } from "./attend";
 import { asks, rowsThatChange, runHead, wordsOf } from "./sentence";
 
 describe("attention", () => {
@@ -44,4 +44,16 @@ it("keeps the weights the same for every size when the scores are divided, and s
   expect(large.top.plain).toBeGreaterThan(0.9);
   expect(Math.abs(large.top.scaled - small.top.scaled)).toBeLessThan(0.05);
   expect(large.free.scaled / large.free.plain).toBeGreaterThan(8);
+});
+
+it("gives the numbers of the worked example in the square-root section", () => {
+  const signs = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15].map((m) => [0, 1, 2, 3].reduce((s, b) => s + ((m >> b) & 1 ? 1 : -1), 0));
+  expect(sum(signs.map((s) => s * s)) / signs.length).toBe(4);
+  const soft = softmax([1, 0, -1]);
+  expect(soft.map((p) => p.toFixed(2))).toEqual(["0.67", "0.24", "0.09"]);
+  expect(freedom(soft).toFixed(2)).toBe("0.49");
+  const hard = softmax([8, 0, -8]);
+  expect(hard.slice(0, 2).map((p) => p.toFixed(4))).toEqual(["0.9997", "0.0003"]);
+  expect(hard[2]).toBeLessThan(1e-6);
+  expect(freedom(hard).toFixed(4)).toBe("0.0007");
 });

@@ -1,14 +1,21 @@
 import { lazy } from "react";
 import type { SubLesson } from "../types";
 import { interview as nlpBasics } from "./nlp-basics/interview";
+import { reading as nlpBasicsReading } from "./nlp-basics/reading";
 import { interview as tokenization } from "./tokenization/interview";
+import { reading as tokenizationReading } from "./tokenization/reading";
 import { interview as embeddings } from "./embeddings/interview";
+import { reading as embeddingsReading } from "./embeddings/reading";
 import { interview as languageModels } from "./language-models/interview";
+import { reading as languageModelsReading } from "./language-models/reading";
 import { interview as attention } from "./attention/interview";
 import { reading as attentionReading } from "./attention/reading";
 import { interview as transformer } from "./transformer/interview";
+import { reading as transformerReading } from "./transformer/reading";
 import { interview as positions } from "./positions/interview";
+import { reading as positionsReading } from "./positions/reading";
 import { interview as moe } from "./moe/interview";
+import { reading as moeReading } from "./moe/reading";
 
 export const subs: readonly SubLesson[] = [
   {
@@ -18,6 +25,7 @@ export const subs: readonly SubLesson[] = [
     icon: "💬",
     Body: lazy(() => import("./nlp-basics/Lesson")),
     interview: nlpBasics,
+    reading: nlpBasicsReading,
   },
   {
     id: "tokenization",
@@ -26,6 +34,7 @@ export const subs: readonly SubLesson[] = [
     icon: "✂️",
     Body: lazy(() => import("./tokenization/Lesson")),
     interview: tokenization,
+    reading: tokenizationReading,
   },
   {
     id: "embeddings",
@@ -34,6 +43,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🗺️",
     Body: lazy(() => import("./embeddings/Lesson")),
     interview: embeddings,
+    reading: embeddingsReading,
   },
   {
     id: "language-models",
@@ -42,6 +52,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🔮",
     Body: lazy(() => import("./language-models/Lesson")),
     interview: languageModels,
+    reading: languageModelsReading,
   },
   {
     id: "attention",
@@ -59,6 +70,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🤖",
     Body: lazy(() => import("./transformer/Lesson")),
     interview: transformer,
+    reading: transformerReading,
   },
   {
     id: "positions",
@@ -67,6 +79,7 @@ export const subs: readonly SubLesson[] = [
     icon: "📍",
     Body: lazy(() => import("./positions/Lesson")),
     interview: positions,
+    reading: positionsReading,
   },
   {
     id: "moe",
@@ -75,5 +88,6 @@ export const subs: readonly SubLesson[] = [
     icon: "🧑‍🏫",
     Body: lazy(() => import("./moe/Lesson")),
     interview: moe,
+    reading: moeReading,
   },
 ];

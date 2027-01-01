@@ -203,8 +203,14 @@ export default function TransformerLesson() {
       </Stage>
       <p>
         <T
-          en="Chat models of today are decoders. One stack is simpler, and the training signal is rich, because every token of every text is something to predict. Encoders are still common in search and classification. Speech recognition and translation often keep both halves. And the design is no longer only for text. Cut an image into small squares, treat each square as a token, and the same blocks work. This is the vision Transformer, from 2020."
-          ja="いまのチャットモデルは、デコーダです。積み重ねが1つですむので単純ですし、どの文章のどのトークンも予測の練習問題になるので、学習に使える手がかりも豊富です。検索や分類では、今でもエンコーダがよく使われます。音声認識や翻訳では、両方を使うことも多くあります。さらに、この設計は文章だけのものではなくなりました。画像を小さな正方形に切り、それぞれをトークンとして扱えば、同じブロックが使えます。これが、2020年に発表されたVision Transformerです。"
+          en="Each family has a famous example, named in the stage. BERT, from Google in 2018, is an encoder. It learns by filling in words hidden in a text, and encoders like it are still common in search and for sorting texts. T5, from Google in 2019, keeps both halves and treats every task as turning one text into another, such as a translation or a summary. Speech recognition and translation often keep both halves today. GPT, from OpenAI in 2018, is a decoder that writes one token after another, and so are the chat models of today. One stack is simpler, and the training signal is rich, because every token of every text is something to predict."
+          ja="どの種類にも、よく知られた例があり、上の実験にもその名前が出ています。2018年にGoogleが発表したBERTはエンコーダで、文章の中で隠した単語を当てることで学習します。検索や文章の分類では、今でもこうしたエンコーダがよく使われます。2019年にGoogleが発表したT5は両方を使い、翻訳や要約のように、どの課題も「ある文章を別の文章に変える」ものとして扱います。音声認識や翻訳では、今でも両方を使うことがよくあります。一方、2018年にOpenAIが発表したGPTはデコーダで、トークンを1つずつ書いていきます。いまのチャットモデルも、デコーダです。積み重ねが1つですむので単純ですし、どの文章のどのトークンも予測の練習問題になるので、学習に使える手がかりも豊富です。"
+        />
+      </p>
+      <p>
+        <T
+          en="The design is no longer only for text. Cut an image into small squares, treat each square as a token, and the same blocks work. This is the vision Transformer, from 2020."
+          ja="さらに、この設計は文章だけのものではなくなりました。画像を小さな正方形に切り、それぞれをトークンとして扱えば、同じブロックが使えます。これが、2020年に発表されたVision Transformerです。"
         />
       </p>
     </MotionConfig>

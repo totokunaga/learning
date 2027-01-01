@@ -1,11 +1,17 @@
 import { lazy } from "react";
 import type { SubLesson } from "../types";
 import { interview as neuralNetworks } from "./neural-networks/interview";
+import { reading as neuralNetworksReading } from "./neural-networks/reading";
 import { interview as backprop } from "./backprop/interview";
+import { reading as backpropReading } from "./backprop/reading";
 import { interview as autodiff } from "./autodiff/interview";
+import { reading as autodiffReading } from "./autodiff/reading";
 import { interview as activations } from "./activations/interview";
+import { reading as activationsReading } from "./activations/reading";
 import { interview as architectures } from "./architectures/interview";
+import { reading as architecturesReading } from "./architectures/reading";
 import { interview as pytorch } from "./pytorch/interview";
+import { reading as pytorchReading } from "./pytorch/reading";
 
 export const subs: readonly SubLesson[] = [
   {
@@ -15,6 +21,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🧠",
     Body: lazy(() => import("./neural-networks/Lesson")),
     interview: neuralNetworks,
+    reading: neuralNetworksReading,
   },
   {
     id: "backprop",
@@ -23,6 +30,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🔁",
     Body: lazy(() => import("./backprop/Lesson")),
     interview: backprop,
+    reading: backpropReading,
   },
   {
     id: "autodiff",
@@ -31,6 +39,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🕸️",
     Body: lazy(() => import("./autodiff/Lesson")),
     interview: autodiff,
+    reading: autodiffReading,
   },
   {
     id: "activations",
@@ -39,6 +48,7 @@ export const subs: readonly SubLesson[] = [
     icon: "⚡",
     Body: lazy(() => import("./activations/Lesson")),
     interview: activations,
+    reading: activationsReading,
   },
   {
     id: "architectures",
@@ -47,6 +57,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🏗️",
     Body: lazy(() => import("./architectures/Lesson")),
     interview: architectures,
+    reading: architecturesReading,
   },
   {
     id: "pytorch",
@@ -55,5 +66,6 @@ export const subs: readonly SubLesson[] = [
     icon: "🔥",
     Body: lazy(() => import("./pytorch/Lesson")),
     interview: pytorch,
+    reading: pytorchReading,
   },
 ];

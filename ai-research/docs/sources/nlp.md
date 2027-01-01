@@ -70,6 +70,8 @@ Attention for translation, September 2014. A fixed-length vector is a bottleneck
 The formula, the reason for the square root, the causal mask set to minus infinity, 8 heads of size 64, and "the total computational cost is similar to that of single-head attention with full dimensionality" | https://arxiv.org/abs/1706.03762, sections 3.2.1 to 3.2.3
 The words, queries, keys, and values of the first two stages are set by hand | written for this page
 Averages of the scaling stage | worked out, `attention.test.ts`
+The worked example of the square-root section: four random signs give a variance of 4, softmax of 1, 0, -1 and of 8, 0, -8, and the sums of p(1 - p) | worked out, `attention.test.ts`
+The slope of a softmax weight with respect to its own score is p(1 - p) | calculus, the derivative of e^s / (e^s + c)
 Image generators use cross-attention to follow a prompt | https://arxiv.org/abs/2112.10752
 FlashAttention gives the exact result without storing the n x n table | https://arxiv.org/abs/2205.14135
 Cost of the block: 4nd^2 for the four projections, 8nd^2 for an MLP of width 4d, and 2n^2d for the two products, equal at n = 6d | arithmetic
@@ -87,7 +89,10 @@ Sizes of the four GPT-2 models | https://huggingface.co/openai-community/gpt2/ra
 Exact totals: 124,439,808, 354,823,168, 774,030,080, 1,557,611,200. Hugging Face lists 137,022,720, 379,988,992, 811,778,816, 1,607,942,848, which also count one 1,024 x 1,024 mask per layer | https://huggingface.co/api/models/openai-community/gpt2 and the other three
 OpenAI's first counts were wrong, 117M for the small model | https://github.com/openai/gpt-2/blob/master/README.md
 BERT is an encoder, 2018 | https://arxiv.org/abs/1810.04805
+BERT, from Google AI Language, submitted 11 October 2018, learns by a masked language model, and is fine-tuned for tasks such as question answering | https://arxiv.org/abs/1810.04805, abstract and section 3.1
 T5 keeps the encoder and the decoder, 2019 | https://arxiv.org/abs/1910.10683
+T5, Google, submitted 23 October 2019, turns every text problem into a text-to-text format, including summarization | https://arxiv.org/abs/1910.10683, abstract
+GPT, OpenAI, 11 June 2018, a multi-layer Transformer decoder | https://openai.com/index/language-unsupervised/ and https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf, section 3.1
 Vision Transformer, 2020 | https://arxiv.org/abs/2010.11929
 Extra norms after each part: Gemma 2, 2024. Normalized queries and keys: Qwen3, 2025 | https://arxiv.org/abs/2408.00118 and https://arxiv.org/abs/2505.09388
 LLaMA: 6.7B parameters, dimension 4,096, 32 layers, pre-normalization, SwiGLU | https://arxiv.org/abs/2302.13971, table 2 and section 2.2
@@ -125,3 +130,27 @@ gpt-oss-120b, August 2025, 116.8B total, 5.1B active | https://arxiv.org/abs/250
 The router of the first stage groups GloVe vectors with k-means. It is not trained | written for this page, `moe.test.ts`
 Errors and loads of the toy mixture, and the averages over 12 starts | worked out, `moe.test.ts`
 The switchboard photo is from Bell Telephone Magazine, 1922 | https://commons.wikimedia.org/wiki/File:Bell_telephone_magazine_(1922)_(14569672417).jpg
+
+## Reading lists
+
+Every figure, table, section, and equation named in a `reading.ts` was opened in the work itself.
+
+nlp-basics: the section "The Winograd Schema Challenge" lists four features, the fourth being the special word whose alternate changes the answer | https://aaai.org/papers/59-4492-the-winograd-schema-challenge/ (text at https://cdn.aaai.org/ocs/4492/4492-21843-1-PB.pdf)
+nlp-basics: chapter 2 "Words and Tokens", Figure 2.2, vocabulary growth on the Gutenberg books, closer to the square root later, in the draft of 19 August 2026 | https://web.stanford.edu/~jurafsky/slp3/ and https://web.stanford.edu/~jurafsky/slp3/2.pdf
+tokenization: Algorithm 1 "Learn BPE operations" in Python; Figure 1 on low, lowest, newer, wider; "lower" becomes "low er" | https://arxiv.org/abs/1508.07909
+tokenization: Table 1, premium of Japanese 3.00 for GPT-2 and RoBERTa and 2.30 for ChatGPT and GPT-4 | https://arxiv.org/abs/2305.15425
+tokenization: Figure 1, commas force right-to-left cutting and help GPT-3.5 and GPT-4; Table 1, number tokenization of popular models | https://arxiv.org/abs/2402.14903
+embeddings: section 2.2, equation 4 is the negative sampling objective; Figure 2, PCA of countries and capitals with nearly parallel arrows | https://arxiv.org/abs/1310.4546
+embeddings: Figure 1, the most extreme occupations along she - he on Google News vectors | https://arxiv.org/abs/1607.06520
+language-models: section 3, "The series of approximations to English", sample 6 is the second-order word approximation | https://archive.org/details/bstj27-3-379 (text at https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf)
+language-models: Figure 1, table look-up in C, tanh, softmax; Table 1, results on the Brown corpus against smoothed n-grams | https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf
+transformer: Figure 1, encoder on the left, decoder on the right, "Add & Norm" after each sub-layer | https://arxiv.org/abs/1706.03762, page 3
+transformer: the section "High-Level Architecture", each layer reads from the residual stream and adds its result back | https://transformer-circuits.pub/2021/framework/index.html
+transformer: Figure 1, Post-LN and Pre-LN layers; Figure 3, gradient norms per layer; the warm-up stage | https://arxiv.org/abs/2002.04745
+positions: Figure 1, each pair of a query or key rotated by m theta | https://arxiv.org/abs/2104.09864, page 5
+positions: Figure 3, the bias added to each score; Figure 1, sinusoidal, rotary and T5 degrade on longer inputs | https://arxiv.org/abs/2108.12409
+positions: Figure 1, positions from [0, 4096] squeezed into [0, 2048]; Figure 2, the extrapolated score can exceed 8000 | https://arxiv.org/abs/2306.15595
+moe: Figure 1, an MoE layer between stacked LSTM layers; section 4, balancing expert utilization | https://arxiv.org/abs/1701.06538
+moe: Figure 3, token routing with a capacity factor, overflowing tokens are not processed by the layer | https://arxiv.org/abs/2101.03961
+moe: Figure 7, share of tokens per expert for ArXiv, DM Mathematics, PhilPapers, PubMed Abstracts and others | https://arxiv.org/abs/2401.04088
+

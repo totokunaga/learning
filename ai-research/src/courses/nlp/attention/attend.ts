@@ -20,7 +20,7 @@ export function randomAttention(d: number, count: number, seed: number) {
   return { scores, plain: softmax(scores), scaled: softmax(scores.map((s) => s / Math.sqrt(d))) };
 }
 /** How far the weights can still move when the scores move a little, from 0 (stuck) to 1 - 1/n (even weights). */
-const freedom = (p: readonly number[]) => p.reduce((s, x) => s + x * (1 - x), 0);
+export const freedom = (p: readonly number[]) => p.reduce((s, x) => s + x * (1 - x), 0);
 
 type Averages = { spread: number; top: { plain: number; scaled: number }; free: { plain: number; scaled: number } };
 export function averages(d: number, count: number, draws = 200): Averages {
