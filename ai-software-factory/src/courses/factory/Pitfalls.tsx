@@ -33,13 +33,14 @@ export default function PitfallsLesson() {
           en={
             <>
               This lesson covers seven failures. The first few happen inside one run, and the later ones build up in the
-              team over months. Each has a sign you can look for, a cause, and a fix. The incident reports below are
+              team over months. Each has a sign you can look for, a cause, and a fix. An{" "}
+              <strong>incident</strong> is an event that breaks the service for users. The incident reports below are
               invented, but a company or a researcher has described each kind of failure.
             </>
           }
           ja={
             <>
-              このレッスンでは、7つの失敗を取り上げます。はじめのいくつかは1回の作業の中で起きますが、あとのほうの失敗は、何か月もかけてチームの中で進んでいきます。どの失敗にも、気づくための兆候と、原因と、対策があります。なお、下の障害の報告は作り話ですが、失敗の種類はどれも、会社や研究者が実際に報告しているものです。
+              このレッスンでは、7つの失敗を取り上げます。はじめのいくつかは1回の作業の中で起きますが、あとのほうの失敗は、何か月もかけてチームの中で進んでいきます。どの失敗にも、気づくための兆候と、原因と、対策があります。なお、<strong>障害</strong>とは、ページが開かない、予約が消えるなど、利用者がサービスをきちんと使えなくなる出来事のことです。下の障害の報告は作り話ですが、失敗の種類はどれも、会社や研究者が実際に報告しているものです。
             </>
           }
         />
@@ -110,11 +111,29 @@ export default function PitfallsLesson() {
           }
         />
       </p>
+      <KeyTerms
+        terms={[
+          {
+            term: { en: "Retry budget", ja: "再試行の予算" },
+            def: {
+              en: "The most attempts and the most money that one order may use before it goes to a person.",
+              ja: "1つの作業に使ってよい試行の回数と金額の上限です。使い切ったら、人に引き継ぎます。",
+            },
+          },
+          {
+            term: { en: "Independent", ja: "独立" },
+            def: {
+              en: "Two tries are independent when the result of one tells you nothing about the other. Coin tosses are. Retries by the same agent are not.",
+              ja: "2回の試行のうち、片方の結果を知っても、もう片方の結果については何もわからないことです。コイン投げは独立ですが、同じエージェントのやり直しは独立ではありません。",
+            },
+          },
+        ]}
+      />
       <Stage
         title={{ en: "How many tries are worth it?", ja: "何回までやり直す？" }}
         hint={{
-          en: "Raise the attempts from 1 to 10 and watch how little the last ones add. Look at the cost of each finished order while you do it. Then tick the box about wrong specs, and raise the attempts again.",
-          ja: "試行の上限を1回から10回まで増やし、あとの試行ほど伸びが小さくなる様子を見てみましょう。そのとき、完成した1件あたりの料金がどうなるかにも注目してください。次に、間違った仕様についての項目をオンにして、もう一度上限を増やしてみましょう。",
+          en: "Set the attempts allowed to 1, then raise it to 10 and watch how little the last ones add. Look at the cost of each finished order while you do it. Then tick the box about wrong specs, and raise the attempts again.",
+          ja: "まず試行の上限を1回に下げ、そこから10回まで増やして、あとの試行ほど伸びが小さくなる様子を見てみましょう。そのとき、完成した1件あたりの料金がどうなるかにも注目してください。次に、間違った仕様についての項目をオンにして、もう一度上限を増やしてみましょう。",
         }}
       >
         <RetryBudget />
@@ -194,31 +213,6 @@ export default function PitfallsLesson() {
           />
         </p>
       </Callout>
-      <KeyTerms
-        terms={[
-          {
-            term: { en: "Incident", ja: "障害" },
-            def: {
-              en: "An event that breaks the service for users, such as a page that does not load or a booking that disappears.",
-              ja: "ページが開かない、予約が消えるなど、利用者がサービスをきちんと使えなくなる出来事です。",
-            },
-          },
-          {
-            term: { en: "Retry budget", ja: "再試行の予算" },
-            def: {
-              en: "The most attempts and the most money that one order may use before it goes to a person.",
-              ja: "1つの作業に使ってよい試行の回数と金額の上限です。使い切ったら、人に引き継ぎます。",
-            },
-          },
-          {
-            term: { en: "Independent", ja: "独立" },
-            def: {
-              en: "Two tries are independent when the result of one tells you nothing about the other. Coin tosses are. Retries by the same agent are not.",
-              ja: "2回の試行のうち、片方の結果を知っても、もう片方の結果については何もわからないことです。コイン投げは独立ですが、同じエージェントのやり直しは独立ではありません。",
-            },
-          },
-        ]}
-      />
     </MotionConfig>
   );
 }

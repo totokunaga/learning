@@ -40,6 +40,22 @@ export default function LineLesson() {
       >
         <Tour />
       </Stage>
+      <p>
+        <T
+          en={
+            <>
+              People work at both ends of the line. They decide what to build in the first two stations, and they handle risky
+              changes and new problems in the last two. Nobody has to be present for the three stations in the middle, so those
+              can run all night.
+            </>
+          }
+          ja={
+            <>
+              人が働くのは、ラインの両端です。最初の2つの工程では何を作るかを決め、最後の2つの工程ではリスクの高い変更や新しい問題に対応します。一方、真ん中の3つの工程には人がいなくてもよいので、夜のあいだも動かしておけます。
+            </>
+          }
+        />
+      </p>
       <KeyTerms
         terms={[
           {
@@ -54,6 +70,13 @@ export default function LineLesson() {
             def: {
               en: "A check that work has to pass before it can move on. The checks and holdout stations are gates.",
               ja: "合格しないと先へ進めないチェックのことです。このラインでは、「自動チェック」と「隠しシナリオ」の工程がゲートにあたります。",
+            },
+          },
+          {
+            term: { en: "CI", ja: "CI" },
+            def: {
+              en: "Short for continuous integration. A server that builds the code and runs its tests every time someone proposes a change. In many teams it does the work of the checks station.",
+              ja: "継続的インテグレーションの略です。だれかが変更を提案するたびに、サーバーがコードをビルドしてテストを実行します。多くのチームでは、これが「自動チェック」の工程にあたります。",
             },
           },
           {

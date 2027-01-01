@@ -78,12 +78,12 @@ export const EVIDENCE: readonly Evidence[] = [
     who: { en: "METR review of test-passing changes, March 2026", ja: "METRによる見直し調査、2026年3月" },
     kind: "benchmark",
     finding: {
-      en: "Maintainers looked at 296 AI pull requests that had passed the tests of a public benchmark. They would not merge about half of them.",
-      ja: "公開されているベンチマークのテストに合格したAIのプルリクエスト296件を、開発の責任者たちが見直しました。その結果、約半分は「マージしない」と判断されました。",
+      en: "Maintainers reviewed 296 AI pull requests written for a public benchmark. Of those that passed its tests, they would not merge about half.",
+      ja: "公開されているベンチマークのためにAIが書いたプルリクエスト296件を、プロジェクトの管理者たちがレビューしました。その結果、テストに合格したものでも、約半分は「マージしない」と判断されました。",
     },
     cannot: {
       en: "The models date from mid-2024 to late 2025. Each had one attempt and got no feedback, so a line with retries and more checks may do better.",
-      ja: "使われたのは、2024年半ばから2025年末のモデルです。試行は1回だけで、フィードバックもありませんでした。そのため、やり直しやほかのチェックがあるラインなら、もっと良くなるかもしれません。",
+      ja: "使われたのは、2024年半ばから2025年後半のモデルです。試行は1回だけで、フィードバックもありませんでした。そのため、やり直しやほかのチェックがあるラインなら、もっと良くなるかもしれません。",
     },
     chart: {
       scale: "share",

@@ -55,15 +55,14 @@ export default function PeopleLesson() {
         <T
           en={
             <>
-              People cannot read everything a factory makes. A Harvard working paper from December 2026 studied 655 firms
-              as they adopted coding agents. Merged pull requests rose 26.0%, but the time from asking for a review to
-              merging rose 56.1%. The study compares firms that chose when to adopt, so it is weaker evidence than an
-              experiment, and we found no sign of peer review yet.
+              People cannot read everything a factory makes. In the Harvard study from the lesson "Traditional and factory,
+              side by side", merged pull requests rose 26.0% after firms adopted coding agents, but the wait from asking for a
+              review to merging rose 56.1%. If every change waits for a reader, the readers set the speed of the factory.
             </>
           }
           ja={
             <>
-              ファクトリーが作るものを、人がすべて読むことはできません。ハーバード大学の研究者が2026年12月に公開した論文は、コーディングエージェントを導入した655社を調べています。それによると、マージされたプルリクエストは26.0%増えましたが、レビューを頼んでからマージされるまでの時間も56.1%延びました。ただし、導入の時期は各社が自分で決めているので、実験ほど強い証拠ではありません。また、査読（ほかの研究者による審査）を受けた形跡も、まだ見つかっていません。
+              ファクトリーが作るものを、人がすべて読むことはできません。「従来の開発とファクトリーを比べる」のレッスンで見たハーバード大学の研究では、会社がコーディングエージェントを導入したあと、マージされたプルリクエストは26.0%増えましたが、レビューを頼んでからマージされるまでの時間も56.1%延びました。すべての変更が読む人を待つなら、ファクトリーの速さは読む人の速さで決まってしまいます。
             </>
           }
         />
@@ -94,6 +93,22 @@ export default function PeopleLesson() {
       >
         <Router />
       </Stage>
+      <p>
+        <T
+          en={
+            <>
+              Only one switch does it alone, which is touching payments or personal data. Changing the database or being hard
+              to roll back sends the change to one reviewer. Together they send it to a specialist, because a mistake could
+              then destroy data that nobody can bring back.
+            </>
+          }
+          ja={
+            <>
+              1つ変えただけで専門の担当者に回されるのは、支払いや個人情報に触る場合だけです。データベースを変えるだけ、またはロールバックが難しいだけなら、レビュアー1人で済みます。しかし、この2つが重なると専門の担当者に回ります。間違えたときに、二度と取り戻せない形でデータを失うおそれがあるからです。
+            </>
+          }
+        />
+      </p>
       <p>
         <T
           en={
@@ -152,6 +167,24 @@ export default function PeopleLesson() {
           }
         />
       </p>
+      <KeyTerms
+        terms={[
+          {
+            term: { en: "Prompt injection", ja: "プロンプトインジェクション" },
+            def: {
+              en: "An attack that hides an instruction in text an agent will read, such as a customer message or a web page.",
+              ja: "お客さんのメッセージやWebページなど、エージェントが読む文章に指示を紛れこませる攻撃です。",
+            },
+          },
+          {
+            term: { en: "Lethal trifecta", ja: "死の三要素（lethal trifecta）" },
+            def: {
+              en: "Private data, untrusted content, and a way to send data out, all in the hands of one agent. Simon Willison named it in June 2025.",
+              ja: "1つのエージェントが、非公開データ、信頼できない内容、外に送る手段の3つをすべて持っている状態です。Simon Willisonが2025年6月に名づけました。",
+            },
+          },
+        ]}
+      />
       <Stage
         title={{ en: "One message, three powers", ja: "1通のメッセージと3つの力" }}
         hint={{
@@ -197,38 +230,6 @@ export default function PeopleLesson() {
           />
         </p>
       </Callout>
-      <KeyTerms
-        terms={[
-          {
-            term: { en: "Rollback", ja: "ロールバック" },
-            def: {
-              en: "Going back to the previous version of the software after a bad change. It brings the old code back, but not data that the bad version deleted.",
-              ja: "悪い変更を出してしまったあとで、ソフトウェアを1つ前の版に戻すことです。コードは元に戻りますが、悪い版が消してしまったデータまでは戻りません。",
-            },
-          },
-          {
-            term: { en: "Production", ja: "本番環境" },
-            def: {
-              en: "The live system that real users depend on, with their real data.",
-              ja: "実際の利用者が、自分たちの本物のデータを入れて使っている、稼働中のシステムです。",
-            },
-          },
-          {
-            term: { en: "Prompt injection", ja: "プロンプトインジェクション" },
-            def: {
-              en: "An attack that hides an instruction in text an agent will read, such as a customer message or a web page.",
-              ja: "お客さんのメッセージやWebページなど、エージェントが読む文章に指示を紛れこませる攻撃です。",
-            },
-          },
-          {
-            term: { en: "Lethal trifecta", ja: "死の三要素（lethal trifecta）" },
-            def: {
-              en: "Private data, untrusted content, and a way to send data out, all in the hands of one agent. Simon Willison named it in June 2025.",
-              ja: "1つのエージェントが、非公開データ、信頼できない内容、外に送る手段の3つをすべて持っている状態です。Simon Willisonが2025年6月に名づけました。",
-            },
-          },
-        ]}
-      />
     </MotionConfig>
   );
 }

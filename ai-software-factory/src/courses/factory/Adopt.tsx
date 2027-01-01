@@ -50,6 +50,31 @@ export default function AdoptLesson() {
           }
         />
       </p>
+      <KeyTerms
+        terms={[
+          {
+            term: { en: "Controlled trial", ja: "比較実験" },
+            def: {
+              en: "A study that decides by chance who gets the new tool, and then compares the two groups.",
+              ja: "新しい道具をだれが使うかをくじで決め、そのあとで2つのグループを比べる研究です。",
+            },
+          },
+          {
+            term: { en: "Correlation", ja: "相関" },
+            def: {
+              en: "Two things that rise or fall together. It does not tell you that one causes the other.",
+              ja: "2つのことが、一緒に増えたり減ったりすることです。ただし、片方がもう片方の原因だとは限りません。",
+            },
+          },
+          {
+            term: { en: "Revert", ja: "取り消し（リバート）" },
+            def: {
+              en: "A change that undoes an earlier merged change.",
+              ja: "前にマージした変更を、元に戻すための変更です。",
+            },
+          },
+        ]}
+      />
       <Stage
         title={{ en: "Read the evidence", ja: "証拠を読む" }}
         hint={{
@@ -185,31 +210,6 @@ export default function AdoptLesson() {
             example: {
               en: "No source in this course reports this number. The nearest is Anthropic's C compiler project, which spent just under $20,000 on nearly 2,000 sessions, or about $10 a session.",
               ja: "このコースの資料には、この数字を報告しているものがありません。いちばん近いのはAnthropicのCコンパイラのプロジェクトで、2,000回近いセッションに2万ドル弱、つまり1回あたり約10ドルを使いました。",
-            },
-          },
-        ]}
-      />
-      <KeyTerms
-        terms={[
-          {
-            term: { en: "Controlled trial", ja: "比較実験" },
-            def: {
-              en: "A study that decides by chance who gets the new tool, and then compares the two groups.",
-              ja: "新しい道具をだれが使うかをくじで決め、そのあとで2つのグループを比べる研究です。",
-            },
-          },
-          {
-            term: { en: "Correlation", ja: "相関" },
-            def: {
-              en: "Two things that rise or fall together. It does not tell you that one causes the other.",
-              ja: "2つのことが、一緒に増えたり減ったりすることです。ただし、片方がもう片方の原因だとは限りません。",
-            },
-          },
-          {
-            term: { en: "Revert", ja: "取り消し（リバート）" },
-            def: {
-              en: "A change that undoes an earlier merged change.",
-              ja: "前にマージした変更を、元に戻すための変更です。",
             },
           },
         ]}

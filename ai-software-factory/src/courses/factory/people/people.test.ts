@@ -24,6 +24,12 @@ describe("review router", () => {
     expect(auto).toEqual([{ sensitive: false, database: false, large: false, reversible: true, covered: true }]);
   });
 
+  it("sends a safe change to a specialist after one switch only when that switch is payments or personal data", () => {
+    const safe: Change = { sensitive: false, database: false, large: false, reversible: true, covered: true };
+    const switches = Object.keys(safe) as (keyof Change)[];
+    expect(switches.filter((k) => decide({ ...safe, [k]: !safe[k] }).route === "specialist")).toEqual(["sensitive"]);
+  });
+
   it("never needs less review when a change becomes riskier", () => {
     const level = (c: Change) => ROUTES.indexOf(decide(c).route);
     for (const c of allChanges) {

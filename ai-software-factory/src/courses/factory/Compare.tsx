@@ -199,6 +199,21 @@ export default function CompareLesson() {
         <T
           en={
             <>
+              With 5 reviews a day, writing three times as many changes raises the merged total on day 20 only from 80 to 100.
+              The other 140 changes are still waiting. Once checks settle half of the changes, the same reviewers get 220 merged.
+            </>
+          }
+          ja={
+            <>
+              1日に5件しかレビューできないままだと、書く変更を3倍にしても、20日目までにマージされる数は80件から100件にしか増えません。残りの140件は、まだ待ったままです。ところが、変更の半分をチェックだけで決められるようにすると、レビューする人が同じでも220件をマージできます。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
               Real companies show the same pattern in smaller numbers. Chen and Stratton at Harvard studied 720,542
               workers at 655 firms. Firms adopted AI tools at different times, so the authors could compare early
               adopters with late ones. Their paper is recent and shows no sign of peer review yet.

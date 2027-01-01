@@ -190,8 +190,9 @@ export default function VerifyLesson() {
         <T
           en={
             <>
-              In March 2026 the research group METR reported on 296 changes that AI models had written and that had passed a
-              benchmark's tests. The maintainers, who look after the project, would not have merged about half of them.
+              In March 2026 the research group METR reported on a benchmark, which is a fixed set of tasks for comparing AI
+              models. Maintainers, the people who look after a project, reviewed 296 changes that AI models had written for it.
+              Of the changes that passed the benchmark's tests, they would not have merged about half.
               The result has limits. The models dated from mid-2024 to late 2025, and each had one attempt with no feedback, while a
               factory gives feedback and tries again. Still, it shows what tests leave out. A change can work and also be
               hard to read, break the project's habits, or solve the problem in the wrong place.
@@ -199,7 +200,7 @@ export default function VerifyLesson() {
           }
           ja={
             <>
-              研究グループのMETRは2026年3月に、AIモデルが書き、ベンチマークのテストにも通った296件の変更を調べた結果を発表しました。それによると、約半分は、プロジェクトの管理者ならマージしないものでした。ただし、この結果には限界もあります。使われたのは2024年半ばから2025年後半のモデルで、フィードバックなしの試行を1回しただけでした。一方、ファクトリーでは、フィードバックを受けてやり直せます。それでも、テストだけでは見落とすものがあることは、この結果からわかります。きちんと動く変更でも、読みにくかったり、プロジェクトの習慣に合わなかったり、直す場所を間違えていたりすることがあるのです。
+              研究グループのMETRは2026年3月に、ベンチマーク（AIモデルを比べるための決まった問題集）についての調査を発表しました。この調査では、AIモデルが書いた296件の変更を、プロジェクトの管理者たちがレビューしました。その結果、ベンチマークのテストに通った変更でも、約半分は「マージしない」と判断されました。ただし、この結果には限界もあります。使われたのは2024年半ばから2025年後半のモデルで、フィードバックなしの試行を1回しただけでした。一方、ファクトリーでは、フィードバックを受けてやり直せます。それでも、テストだけでは見落とすものがあることは、この結果からわかります。きちんと動く変更でも、読みにくかったり、プロジェクトの習慣に合わなかったり、直す場所を間違えていたりすることがあるのです。
             </>
           }
         />

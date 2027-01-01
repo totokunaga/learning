@@ -69,3 +69,8 @@ describe("the review queue", () => {
     expect(end({ ...team, written: 12, checksSettleHalf: true })).toMatchObject({ merged: 220, waiting: 20 });
   });
 });
+
+it("merges the numbers of changes that the lesson's text gives for the queue demo", () => {
+  const merged = (written: number, checksSettleHalf: boolean) => simulate({ written, reviewed: 5, checksSettleHalf })[DAYS]!.merged;
+  expect([merged(4, false), merged(12, false), merged(12, true)]).toEqual([80, 100, 220]);
+});

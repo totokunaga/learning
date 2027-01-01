@@ -143,6 +143,21 @@ export default function WhatLesson() {
         <T
           en={
             <>
+              The light in the middle room goes out first. From level 3, no person writes the code. The light in the checking
+              room goes out only at level 5. The light in the first room never goes out, because at every level a person decides what to make.
+            </>
+          }
+          ja={
+            <>
+              最初に消えるのは、真ん中の部屋の明かりです。レベル3からは、人はコードを書きません。コードを確かめる部屋の明かりが消えるのは、レベル5になってからです。そして、ゴールを決める部屋の明かりは最後まで消えません。どのレベルでも、何を作るかは人が決めるからです。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
               Shapiro uses the word "factory" only for level 5. The working definition above is wider. It covers levels 4
               and 5. It also covers level 3, if automatic checks do most of the judging and a person takes the last look.
               What it leaves out is a person typing code with an AI beside them. The three rooms and the short names of the
