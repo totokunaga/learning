@@ -12,8 +12,8 @@ export const interview: Interview = [
       ja: "まず学習率を確認します。ステップ幅が大きすぎると損失は発散するので、3分の1ほどに下げて、跳ね上がりが消えるかを見ます。",
     },
     answer: {
-      en: "NaN means \"not a number\". It appears when values grow past what the number format can hold. A rate that was safe early can be too large later, because the ground can bend more sharply in some direction as training goes on.\n\nLook at the size of the gradient just before the jump. If it grew over many steps, a lower rate, a slow start for the rate, or a cap on the gradient size will help. If it jumped in a single step, look at that batch for broken data.",
-      ja: "NaNは「数ではない」という意味で、値が数の形式で表せる範囲を超えたときなどに現れます。序盤では安全だった学習率も、学習が進んで、ある向きの傾きの変化が急になると、大きすぎる値になることがあります。\n\n次に、跳ね上がる直前の勾配の大きさを調べます。何ステップもかけて大きくなっていたなら、学習率を下げる、最初は小さな学習率から始める、勾配の大きさに上限を設ける、といった対策が有効です。1ステップで急に大きくなったなら、そのバッチに壊れたデータがないかを調べます。",
+      en: "NaN means \"not a number\". It appears when values grow past what the number format can hold. A rate that was safe early can be too large later. In experiments with full-batch gradient descent, Cohen and others (2021) found that the largest eigenvalue of the Hessian keeps rising during training, and that once it passes 2 divided by the learning rate, the steps start to swing wider along that direction.\n\nLook at the size of the gradient just before the jump. If it grew over many steps, a lower rate, a slow start for the rate, or a cap on the gradient size will help. If it jumped in a single step, look at that batch for broken data.",
+      ja: "NaNは「数ではない」という意味で、値が数の形式で表せる範囲を超えたときなどに現れます。序盤では安全だった学習率も、あとで大きすぎる値になることがあります。Cohenらは2021年に、すべてのデータで勾配を計算する勾配降下法の実験から、ヘッセ行列の最大の固有値が学習中に上がり続けること、そしてそれが「2 ÷ 学習率」を超えると、その向きにステップが大きく振れ始めることを報告しました。\n\n次に、跳ね上がる直前の勾配の大きさを調べます。何ステップもかけて大きくなっていたなら、学習率を下げる、最初は小さな学習率から始める、勾配の大きさに上限を設ける、といった対策が有効です。1ステップで急に大きくなったなら、そのバッチに壊れたデータがないかを調べます。",
     },
   },
   {

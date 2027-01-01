@@ -1,11 +1,17 @@
 import { lazy } from "react";
 import type { SubLesson } from "../types";
 import { interview as supervised } from "./supervised/interview";
+import { reading as supervisedReading } from "./supervised/reading";
 import { interview as unsupervised } from "./unsupervised/interview";
+import { reading as unsupervisedReading } from "./unsupervised/reading";
 import { interview as selfSupervised } from "./self-supervised/interview";
+import { reading as selfSupervisedReading } from "./self-supervised/reading";
 import { interview as rlBasics } from "./rl-basics/interview";
+import { reading as rlBasicsReading } from "./rl-basics/reading";
 import { interview as learningTheory } from "./learning-theory/interview";
+import { reading as learningTheoryReading } from "./learning-theory/reading";
 import { interview as evaluation } from "./evaluation/interview";
+import { reading as evaluationReading } from "./evaluation/reading";
 
 export const subs: readonly SubLesson[] = [
   {
@@ -15,6 +21,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🏷️",
     Body: lazy(() => import("./supervised/Lesson")),
     interview: supervised,
+    reading: supervisedReading,
   },
   {
     id: "unsupervised",
@@ -23,6 +30,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🧩",
     Body: lazy(() => import("./unsupervised/Lesson")),
     interview: unsupervised,
+    reading: unsupervisedReading,
   },
   {
     id: "self-supervised",
@@ -31,6 +39,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🙈",
     Body: lazy(() => import("./self-supervised/Lesson")),
     interview: selfSupervised,
+    reading: selfSupervisedReading,
   },
   {
     id: "rl-basics",
@@ -39,6 +48,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🎮",
     Body: lazy(() => import("./rl-basics/Lesson")),
     interview: rlBasics,
+    reading: rlBasicsReading,
   },
   {
     id: "learning-theory",
@@ -47,6 +57,7 @@ export const subs: readonly SubLesson[] = [
     icon: "📐",
     Body: lazy(() => import("./learning-theory/Lesson")),
     interview: learningTheory,
+    reading: learningTheoryReading,
   },
   {
     id: "evaluation",
@@ -55,5 +66,6 @@ export const subs: readonly SubLesson[] = [
     icon: "🧪",
     Body: lazy(() => import("./evaluation/Lesson")),
     interview: evaluation,
+    reading: evaluationReading,
   },
 ];

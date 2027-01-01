@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { clamp, range } from "../../../lib/math";
 import { T, useT, type Bi } from "../../../i18n";
-import { Canvas, Choice, Handle, Plot, Readout, Stats, percent, plural, toneColor, type Point, type Series } from "../../../components/viz";
+import { Canvas, Choice, Handle, Plot, Readout, Stats, finePercent, percent, plural, toneColor, twoDecimals, type Point, type Series } from "../../../components/viz";
 import { Mark, MarkLegend } from "../shared/marks";
-import { BIN, BINS, MAILBOX, count, scores, type Counts, type MailboxId, type Message } from "./threshold";
+import { BIN, BINS, MAILBOX, auc, count, f1, falseAlarmRate, roc, scores, type Counts, type MailboxId, type Message } from "./threshold";
 
 const SPAM = { shape: "triangle", tone: 2, name: { en: "Spam", ja: "迷惑メール" } } as const;
 const ORDINARY = { shape: "circle", tone: 1, name: { en: "Ordinary mail", ja: "ふつうのメール" } } as const;
@@ -31,6 +31,10 @@ const stacked = (messages: readonly Message[]) => {
   });
 };
 const DOTS: Readonly<Record<MailboxId, ReturnType<typeof stacked>>> = { half: stacked(MAILBOX.half), rare: stacked(MAILBOX.rare) };
+const CURVES: Readonly<Record<MailboxId, { points: readonly Point[]; area: number }>> = {
+  half: { points: roc(MAILBOX.half), area: auc(MAILBOX.half) },
+  rare: { points: roc(MAILBOX.rare), area: auc(MAILBOX.rare) },
+};
 
 /** The same side margins as the `Plot` below it, so a dot sits right above its threshold on the axis. */
 const LEFT = 14 + 4 * 7;
@@ -45,6 +49,8 @@ export function Mailbox() {
   const dots = DOTS[box];
   const counts = count(MAILBOX[box], from);
   const { accuracy, precision, recall } = scores(counts);
+  const score = f1(counts);
+  const curve = CURVES[box];
   const flagged = counts.caught + counts.falseAlarms;
   const spam = counts.caught + counts.missed;
 
@@ -70,10 +76,7 @@ export function Mailbox() {
         label={{ en: "Mailbox", ja: "受信箱" }}
         options={BOXES}
         value={box}
-        onChange={(b) => {
-          setBox(b);
-          setTried([from, from]);
-        }}
+        onChange={setBox}
       />
       <Canvas height={330} label={{ en: "Two hundred messages by score. Everything to the right of the threshold is flagged.", ja: "200通のメールをスコア順に並べた図。しきい値より右は、迷惑メールと判定される" }}>
         {({ w, h }) => {
@@ -120,7 +123,7 @@ export function Mailbox() {
         }}
       </Canvas>
       <MarkLegend items={[SPAM, ORDINARY, { shape: "triangle", tone: 2, hollow: true, name: { en: "Hollow: a mistake", ja: "中抜きの印：間違い" } }]} />
-      <div className="ev-scores">
+      <div className="ev-scores ev-charts">
         <Plot
           x={[0, 100]}
           y={[0, 1.04]}
@@ -138,6 +141,34 @@ export function Mailbox() {
             </g>
           )}
         </Plot>
+        <Plot
+          x={[0, 1]}
+          y={[0, 1.04]}
+          height={210}
+          xFormat={percent}
+          yFormat={percent}
+          xLabel={{ en: "Ordinary mail flagged by mistake", ja: "誤って判定されたふつうのメール" }}
+          yLabel={{ en: "Recall", ja: "再現率" }}
+          label={{ en: "The ROC curve: recall against the share of ordinary mail flagged, one point per threshold", ja: "ROC曲線。しきい値ごとに、誤って判定されたふつうのメールの割合と再現率を点にしたもの" }}
+        >
+          {(f) => {
+            const [x, y] = [falseAlarmRate(counts), recall];
+            return (
+              <g pointerEvents="none">
+                <path d={`${f.path(curve.points)}L${f.x(1)} ${f.y(0)}L${f.x(0)} ${f.y(0)}Z`} style={{ fill: toneColor(5), fillOpacity: 0.12 }} />
+                <line x1={f.x(0)} y1={f.y(0)} x2={f.x(1)} y2={f.y(1)} style={{ stroke: "var(--muted)" }} strokeWidth={1.5} strokeDasharray="5 5" />
+                <path d={f.path(curve.points)} className="viz-line" style={{ stroke: toneColor(5) }} />
+                <text className="viz-tick" x={f.x(0.62)} y={f.y(0.5)} transform={`rotate(${(-Math.atan2(f.y(0) - f.y(1), f.x(1) - f.x(0)) * 180) / Math.PI} ${f.x(0.62)} ${f.y(0.5)})`}>
+                  {t({ en: "guessing", ja: "当てずっぽう" })}
+                </text>
+                <text x={f.right - 8} y={f.bottom - 10} textAnchor="end" fontWeight={700}>
+                  AUC = {twoDecimals(curve.area)}
+                </text>
+                <circle cx={f.x(x)} cy={f.y(y)} r={6} style={{ fill: "var(--text)", stroke: "var(--panel)", strokeWidth: 2 }} />
+              </g>
+            );
+          }}
+        </Plot>
       </div>
       <dl className="ev-cells">
         {CELLS.map((c) => (
@@ -153,14 +184,15 @@ export function Mailbox() {
         items={[
           { name: { en: "Precision", ja: "適合率" }, value: precision === null ? "–" : percent(precision) },
           { name: { en: "Recall", ja: "再現率" }, value: percent(recall) },
+          { name: { en: "F1 score", ja: "F1スコア" }, value: finePercent(score) },
           { name: { en: "Accuracy", ja: "正解率" }, value: percent(accuracy) },
         ]}
       />
       <Readout>
         {flagged === 0 ? (
           <T
-            en={`The filter flags nothing, so it catches no spam at all. Its accuracy is still ${percent(accuracy)}.`}
-            ja={`フィルタは何も迷惑メールと判定しないので、1通も捕まえられません。それでも、正解率は${percent(accuracy)}です。`}
+            en={`The filter flags nothing, so it catches no spam at all. Its accuracy is still ${percent(accuracy)}, but its F1 score is 0.`}
+            ja={`フィルタは何も迷惑メールと判定しないので、1通も捕まえられません。それでも正解率は${percent(accuracy)}ですが、F1スコアは0です。`}
           />
         ) : (
           <>

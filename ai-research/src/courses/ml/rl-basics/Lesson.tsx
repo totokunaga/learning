@@ -226,6 +226,29 @@ export default function RlBasicsLesson() {
       >
         <Maze />
       </Stage>
+      <p>
+        <T
+          en={
+            <>
+              Once the values stop changing, each one agrees with its neighbors. The value of a move equals its reward plus
+              γ times the value of the best move from the square it leads to. This is the{" "}
+              <Term id="bellmanEquation">Bellman equation</Term>, named after the mathematician Richard Bellman, and every
+              Q-learning update nudges one entry toward it. With γ = 0.9, the move into the goal is worth 1, the move just
+              before it 0.9 × 1 = 0.9, the one before that 0.81, and so on. That is the fading blue you saw spread from the
+              goal.
+            </>
+          }
+          ja={
+            <>
+              価値が変わらなくなると、どの値も隣のマスの値とつじつまが合うようになります。ある動きの価値は、その報酬に、移った先のマスでの最良の動きの価値をγ倍して足したものに等しくなるのです。この関係を
+              <Term id="bellmanEquation">ベルマン方程式</Term>
+              と呼びます。名前は数学者Richard
+              Bellmanにちなみます。Q学習の1回の更新は、表の1か所をこの関係に少しずつ近づけます。γ =
+              0.9なら、ゴールに入る動きの価値は1、その1つ前の動きは 0.9 × 1 = 0.9、さらにその前は0.81と続きます。ゴールから広がっていった、だんだん薄くなる青は、この値です。
+            </>
+          }
+        />
+      </p>
 
       <h2>
         <T en="From tables to neural networks" ja="表からニューラルネットワークへ" />
@@ -249,6 +272,29 @@ export default function RlBasicsLesson() {
           }
         />
       </p>
+      <p>
+        <T
+          en={
+            <>
+              That network leaned on one more property of Q-learning. Its target uses the best next move, whatever the agent
+              really does next, even a random move while it explores. So it learns the values of the greedy policy from
+              actions that another policy chose. That makes it <Term id="offPolicy">off-policy</Term>, so it can learn from
+              old moves, random ones, or another player's. The Atari network kept its past moves in a memory and trained on
+              random samples of them, which only an off-policy method can do. An <Term id="onPolicy">on-policy</Term> method
+              learns only from actions its current policy chose, so each time the policy changes, it needs fresh data.
+            </>
+          }
+          ja={
+            <>
+              このネットワークは、Q学習のもう1つの性質にも頼っていました。Q学習の見積もりは、エージェントが次に実際に取る動きではなく、最良の次の動きを使います。探索のためにランダムに動いたときも同じです。そのため、別の方策が選んだ行動から、いちばんよい行動だけを選ぶ方策の価値を学べます。このような学び方を
+              <Term id="offPolicy">オフポリシー</Term>
+              と呼び、古い動きやランダムな動き、ほかのプレイヤーの動きからも学べます。実際、Atariのネットワークは過去の動きをメモリに保存し、そこからランダムに取り出したものを使って学習しました。これは、オフポリシーの方法でなければできません。一方、
+              <Term id="onPolicy">オンポリシー</Term>
+              の方法は、いまの方策が選んだ行動からしか学べないので、方策が変わるたびに新しいデータが必要です。
+            </>
+          }
+        />
+      </p>
       <Callout kind="idea">
         <p>
           <T
@@ -256,15 +302,18 @@ export default function RlBasicsLesson() {
               <>
                 For a chat model, the action is one word out of tens of thousands or more, so it is easier to skip the values and improve
                 the policy itself. The model already gives a probability to every next word, so it is the policy. Raise the
-                probability of the words in answers that scored well, and lower it for the words in answers that scored badly. That idea is the policy
-                gradient, and <a href="#align/rl">phase 6</a> builds on it.
+                probability of the words in answers that scored well, and lower it for the words in answers that scored badly. That idea is the{" "}
+                <Term id="policyGradient">policy gradient</Term>. It is on-policy, because the answers it learns from must come from the model being trained, and{" "}
+                <a href="#align/rl">phase 6</a> builds on it.
               </>
             }
             ja={
               <>
-                チャットモデルの行動は、数万個以上の候補から単語を1つ選ぶことです。そのため、価値を求めるよりも、方策そのものを直接よくするほうが簡単です。モデルはすでに、次に来るすべての単語に確率を与えているので、モデル自体が方策だといえます。そこで、点数の高い答えに出てきた単語の確率を上げ、点数の低い答えに出てきた単語の確率を下げます。この考え方を方策勾配と呼び、
+                チャットモデルの行動は、数万個以上の候補から単語を1つ選ぶことです。そのため、価値を求めるよりも、方策そのものを直接よくするほうが簡単です。モデルはすでに、次に来るすべての単語に確率を与えているので、モデル自体が方策だといえます。そこで、点数の高い答えに出てきた単語の確率を上げ、点数の低い答えに出てきた単語の確率を下げます。この考え方を
+                <Term id="policyGradient">方策勾配</Term>
+                と呼びます。学習に使う答えは、いま学習しているモデル自身が書いたものでなければならないので、方策勾配はオンポリシーの方法です。詳しくは
                 <a href="#align/rl">フェーズ6</a>
-                で詳しく学びます。
+                で学びます。
               </>
             }
           />

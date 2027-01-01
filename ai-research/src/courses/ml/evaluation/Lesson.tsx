@@ -169,11 +169,53 @@ export default function EvaluationLesson() {
           ja="ほとんどの分類器は、「はい」か「いいえ」で答えるのではなく、スコアを出します。何点以上を迷惑メールとみなすかという境目、つまり、しきい値を決めるのは人です。そのため、同じモデルでも、しきい値しだいで適合率と再現率の組み合わせがいくつも生まれます。"
         />
       </p>
+      <p>
+        <T
+          en={
+            <>
+              Two summaries help you compare. The <Term id="f1Score">F1 score</Term> folds precision P and recall R into
+              one number, <Tex tex="2PR / (P + R)" />. Say a filter flags all 200 messages when only 10 are spam. Its recall
+              is 100% and its precision is 5%. Their plain average would be 52.5%, but F1 is only 9.5%, because it stays low
+              unless both are high.
+            </>
+          }
+          ja={
+            <>
+              比べるときには、2つのまとめ方が役に立ちます。1つ目の
+              <Term id="f1Score">F1スコア</Term>
+              は、適合率Pと再現率Rを
+              <Tex tex="2PR / (P + R)" />
+              という1つの数にまとめます。たとえば、迷惑メールが10通しかない200通を、フィルタがすべて迷惑メールと判定したとしましょう。再現率は100%、適合率は5%です。単純に平均すれば52.5%ですが、F1スコアは9.5%にしかなりません。両方が高くないかぎり、低いままだからです。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              The second looks at every threshold at once. The <Term id="rocCurve">ROC curve</Term> puts one point for each
+              threshold, with recall up and the share of ordinary mail flagged by mistake across. ROC stands for receiver
+              operating characteristic, a name from radar engineers in World War II. The area under it, the AUC, is the
+              chance that a random spam message scores higher than a random ordinary one. So 0.5 means guessing and 1 means
+              the scores never overlap.
+            </>
+          }
+          ja={
+            <>
+              2つ目は、すべてのしきい値をまとめて見る方法です。
+              <Term id="rocCurve">ROC曲線</Term>
+              は、しきい値ごとに、再現率を縦に、ふつうのメールを誤って判定した割合を横にとって、点を打ったものです。ROCは
+              receiver operating characteristic（受信者動作特性）の略で、第二次世界大戦中のレーダー技術者に由来する名前です。曲線の下の面積をAUCと呼び、ランダムに選んだ迷惑メールが、ランダムに選んだふつうのメールより高いスコアを得る確率を表します。そのため、0.5なら当てずっぽうと同じで、1ならスコアが一度も重なりません。
+            </>
+          }
+        />
+      </p>
       <Stage
         title={{ en: "Move the threshold", ja: "しきい値を動かす" }}
         hint={{
-          en: "Drag the round handle at the top. Which mistakes appear when you go left, and which when you go right? Try to catch at least 90 of the 100 spam messages. What does it cost? Then switch to the mailbox where spam is rare, push the threshold all the way to the right, and look at the accuracy. The scores are made up.",
-          ja: "上の丸いつまみを左右に動かしましょう。左へ動かすと、どんな間違いが増えるでしょうか？右へ動かすとどうでしょうか？100通の迷惑メールのうち、90通以上を捕まえてみてください。その代わりに、何を失うでしょうか？次に、迷惑メールが少ない受信箱に切り替え、しきい値を右端まで動かして、正解率を見てください。スコアは架空の値です。",
+          en: "Drag the round handle at the top. Which mistakes appear when you go left, and which when you go right? Try to catch at least 90 of the 100 spam messages. What does it cost? Then guess: when spam becomes rare, which chart changes more, the left one or the ROC curve? Switch to check, push the threshold all the way to the right, and compare the accuracy with the F1 score. The scores are made up.",
+          ja: "上の丸いつまみを左右に動かしましょう。左へ動かすと、どんな間違いが増えるでしょうか？右へ動かすとどうでしょうか？100通の迷惑メールのうち、90通以上を捕まえてみてください。その代わりに、何を失うでしょうか？次に予想してください。迷惑メールが少なくなると、左のグラフとROC曲線のどちらが大きく変わるでしょうか？切り替えて確かめたら、しきい値を右端まで動かし、正解率とF1スコアを比べます。スコアは架空の値です。",
         }}
       >
         <Mailbox />
@@ -182,6 +224,52 @@ export default function EvaluationLesson() {
         <T
           en="Which threshold is right depends on which mistake costs more. A filter that stops dangerous requests to a chat model should miss very few, so it accepts false alarms. A system that closes accounts by itself should be nearly certain before it acts."
           ja="どのしきい値がよいかは、どちらの間違いのほうが困るかで決まります。たとえば、チャットモデルへの危険な依頼を止めるフィルタでは、見逃しをできるだけ減らしたいので、ある程度の誤判定は受け入れます。一方、自動でアカウントを停止するシステムでは、ほぼ確実なときにだけ動くようにします。"
+        />
+      </p>
+      <p>
+        <T
+          en="When spam became rare, the AUC only went from 0.95 to 0.93, because each of its two rates divides within one kind of mail. Precision mixes the two kinds, so it fell, and the best F1 fell from 0.89 to 0.56. That is why, when one kind is rare, researchers report precision and recall and not only the AUC."
+          ja="迷惑メールが少なくなっても、AUCは0.95から0.93に下がっただけでした。ROC曲線の2つの割合は、どちらも同じ種類のメールの中で割り算をしているからです。一方、適合率は2つの種類を混ぜて計算するので下がり、F1スコアの最大値も0.89から0.56に落ちました。そのため、片方の種類が少ないときには、研究者はAUCだけでなく、適合率と再現率も報告します。"
+        />
+      </p>
+
+      <p>
+        <T
+          en={
+            <>
+              One number can also mislead when you compare two training runs, because each run has luck in it. Its random
+              starting weights and the order of its examples both come from the random seed, the number that starts its
+              random number generator. So to learn what one change does, researchers run an{" "}
+              <Term id="ablation">ablation</Term>. They change only that one thing, keep the rest the same, repeat both
+              settings with several seeds, and report the average and the spread. If a trick scores 71.8% against 71.0% but
+              five seeds of each range over 2 points, it has not been shown to help.
+            </>
+          }
+          ja={
+            <>
+              2つの学習を比べるときにも、1つの数字だけでは見誤ります。1回1回の学習には運が含まれるからです。重みのランダムな初期値も、例を読む順番も、乱数を生み出す出発点の数、つまり乱数シードで決まります。そこで、1つの変更の効果を知りたいとき、研究者は
+              <Term id="ablation">アブレーション</Term>
+              を行います。その1点だけを変えてほかはすべて同じにし、両方の設定をいくつかのシードで繰り返して、平均とばらつきを報告するのです。ある工夫の正解率が71.0%に対して71.8%でも、それぞれ5つのシードでの結果が2ポイントの幅に散らばっているなら、その工夫が役に立つとはまだ言えません。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              The spread can be large. In 2020, Dodge and others <Term id="fineTuning">fine-tuned</Term> BERT hundreds
+              of times on each of four tasks, changing nothing but the seed. Their best runs beat the results that
+              earlier papers had reported for BERT.
+            </>
+          }
+          ja={
+            <>
+              このばらつきは、大きくなることがあります。2020年にDodgeらは、4つの課題それぞれで、シードだけを変えてBERTの
+              <Term id="fineTuning">ファインチューニング</Term>
+              を数百回行いました。すると、いちばんよかった回の結果は、それまでの論文がBERTについて報告していた結果を上回りました。
+            </>
+          }
         />
       </p>
 

@@ -1,0 +1,13 @@
+.sup-tree { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.sup-region { cursor: pointer; outline: none; }
+.sup-region:focus-visible { stroke: var(--accent) !important; stroke-width: 3px; }
+.sup-name { paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round; }
+.sup-outline { font-size: .86rem; line-height: 1.45; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); overflow-wrap: anywhere; }
+.sup-outline-title { color: var(--muted); font-size: .8rem; margin-bottom: 4px; }
+.sup-outline ul { list-style: none; margin: 2px 0 2px 4px; padding-left: 12px; border-left: 1px solid var(--line); }
+.sup-outline li b { color: var(--muted); font-weight: 600; margin-right: 2px; }
+.sup-q { font-weight: 600; }
+.sup-leaf { border-left: 4px solid var(--muted); padding-left: 6px; }
+.sup-leaf.tone-1 { border-left-color: var(--s1); }
+.sup-leaf.tone-2 { border-left-color: var(--s2); }
+@media (max-width: 760px) { .sup-tree { grid-template-columns: minmax(0, 1fr); } }

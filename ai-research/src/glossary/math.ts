@@ -31,6 +31,26 @@ export const terms = {
     term: { en: "rank", ja: "ランク（階数）" },
     def: { en: "The number of independent directions a matrix keeps. A low rank means it squashes space.", ja: "行列を掛けたあとに保持される、独立な方向の数です。ランクが低い行列は、空間をつぶします。" },
   },
+  norm: {
+    home: "math/linear-algebra",
+    term: { en: "norm", ja: "ノルム" },
+    def: { en: "The length of a vector. Square each of its numbers, add them, and take the square root, so (3, 4) has norm 5.", ja: "ベクトルの長さです。数をそれぞれ2乗して足し、その平方根を取ります。たとえば (3, 4) のノルムは5です。" },
+  },
+  transpose: {
+    home: "math/linear-algebra",
+    term: { en: "transpose", ja: "転置" },
+    def: { en: "Turning the rows of a matrix into its columns. The transpose of a 3 × 2 matrix A is a 2 × 3 matrix, written Aᵀ.", ja: "行列の行と列を入れ替えることです。3 × 2 の行列Aを転置すると 2 × 3 の行列になり、Aᵀ と書きます。" },
+  },
+  eigenvector: {
+    home: "math/linear-algebra",
+    term: { en: "eigenvector", ja: "固有ベクトル" },
+    def: { en: "An arrow whose direction a matrix does not turn. The matrix only stretches it, shrinks it, or flips it, and that factor is its eigenvalue.", ja: "行列を掛けても向きが変わらない矢印です。伸びるか、縮むか、反対向きになるだけで、その倍率を固有値と呼びます。" },
+  },
+  singularValue: {
+    home: "math/linear-algebra",
+    term: { en: "singular value", ja: "特異値" },
+    def: { en: "Any matrix can be done as a turn, a stretch along the axes, and another turn. The singular values are the factors of that stretch.", ja: "どんな行列も「回す、軸に沿って伸び縮みさせる、もう一度回す」の3つに分けられます。そのときの伸び縮みの倍率が特異値です。" },
+  },
   slope: {
     home: "math/calculus",
     term: { en: "slope", ja: "傾き" },
@@ -170,6 +190,11 @@ export const terms = {
     home: "math/optimization",
     term: { en: "saddle point", ja: "鞍点" },
     def: { en: "A flat point that is the lowest place in one direction and the highest in another, like the middle of a mountain pass.", ja: "ある向きではいちばん低く、別の向きではいちばん高い、平らな点です。峠の中央がこの形をしています。" },
+  },
+  hessian: {
+    home: "math/optimization",
+    term: { en: "Hessian", ja: "ヘッセ行列" },
+    def: { en: "The matrix of second derivatives: how fast each slope changes when each input moves. It says how sharply the loss curves in every direction.", ja: "2階微分、つまり各入力を動かしたときに各傾きがどれだけ速く変わるかを並べた行列です。損失があらゆる向きにどれだけ急に曲がっているかを表します。" },
   },
   momentum: {
     home: "math/optimization",

@@ -13,3 +13,5 @@
 .ev-note { display: flex; align-items: center; gap: 6px; margin: 4px 0 0; font-size: .88rem; }
 .ev-box { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--text); border-radius: 3px; }
 @media (max-width: 700px) { .ev-leak { grid-template-columns: minmax(0, 1fr); } }
+.ev-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+@media (max-width: 700px) { .ev-charts { grid-template-columns: minmax(0, 1fr); } }

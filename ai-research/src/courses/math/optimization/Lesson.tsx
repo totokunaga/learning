@@ -1,7 +1,7 @@
 import { MotionConfig } from "motion/react";
 import { RealPhotos } from "../../../components/RealPhotos";
 import { Callout, Stage, Term } from "../../../components/ui";
-import { Formula } from "../../../components/viz";
+import { Formula, Tex } from "../../../components/viz";
 import { T } from "../../../i18n";
 import { NoisySteps } from "./NoisySteps";
 import { ThreeRacers } from "./ThreeRacers";
@@ -155,7 +155,75 @@ export default function OptimizationLesson() {
           en={
             <>
               Two shapes slow gradient descent down. The first is a long narrow valley. A step short enough for the steep
-              walls is tiny along the flat floor. The second is a <Term id="saddlePoint">saddle point</Term>. The ground
+              walls is tiny along the flat floor.
+            </>
+          }
+          ja={
+            <>
+              勾配降下法が苦手とする地形が2つあります。1つ目は、細長い谷です。急な壁に合わせてステップ幅を小さくすると、平らな谷底ではほとんど前に進めません。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              Why do the steep walls set the limit? Go back to the single valley in the first stage. Its loss is{" "}
+              <Tex tex="x^2/2" />, so the slope at x is x, and one step goes from x to <Tex tex="x - \eta x = (1 - \eta)\,x" />.
+              Below <Tex tex="\eta = 2" /> the distance to the bottom shrinks at every step. Above 2, the factor{" "}
+              <Tex tex="1 - \eta" /> is below -1, so each step lands farther away on the other side. That is the divergence
+              you found. What matters is how fast the slope changes, the second derivative, which says how sharply the ground
+              curves. Here it is 1. A valley that curves c times as sharply diverges above <Tex tex="\eta = 2/c" />.
+            </>
+          }
+          ja={
+            <>
+              なぜ急な壁が上限を決めるのでしょうか？最初のステージの、谷が1つの地形に戻ってみましょう。その損失は
+              <Tex tex="x^2/2" />
+              なので、xでの傾きはxです。そのため、1ステップでxは
+              <Tex tex="x - \eta x = (1 - \eta)\,x" />
+              に移ります。
+              <Tex tex="\eta" />
+              が2より小さければ、底までの距離はステップごとに縮みます。しかし2を超えると、倍率
+              <Tex tex="1 - \eta" />
+              が-1より小さくなるので、毎回、反対側のもっと遠い場所に着地します。これが、さきほど見つけた発散です。ここで効いているのは、傾きがどれだけ速く変わるか、つまり2階微分で、地面がどれだけ急に曲がっているかを表します。この谷では1です。c倍急に曲がった谷なら、
+              <Tex tex="\eta = 2/c" />
+              を超えたところで発散します。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              With many parameters, the second derivatives form a matrix, the <Term id="hessian">Hessian</Term>. Its{" "}
+              <Term id="eigenvector">eigenvectors</Term> point along the sharpest and the gentlest bends, and their
+              eigenvalues say how sharp those bends are. One learning rate has to stay below 2 divided by the largest
+              eigenvalue, and the same rate then crawls along the gentlest direction. The narrow valley in the race below
+              curves 6 across and 0.1 along, so plain gradient descent must keep <Tex tex="\eta" /> under 2/6, about 0.33.
+              Even at that rate, each step closes only about 3% of the distance along the floor.
+            </>
+          }
+          ja={
+            <>
+              パラメータがたくさんあると、2階微分は行列になります。これが
+              <Term id="hessian">ヘッセ行列</Term>
+              です。その
+              <Term id="eigenvector">固有ベクトル</Term>
+              は、地面がもっとも急に曲がる向きと、もっともゆるやかに曲がる向きを指し、固有値はその曲がり方の急さを表します。学習率は1つなので、いちばん大きな固有値で2を割った値より小さくしなければなりません。すると、同じ学習率では、いちばんゆるやかな向きにはほとんど進めません。下の競争の「細長い谷」は、谷を横切る向きに6、谷に沿った向きに0.1の急さで曲がっています。そのため、ふつうの勾配降下法では、
+              <Tex tex="\eta" />
+              を 2/6、つまり約0.33より小さくする必要があります。その学習率でも、谷底に沿った距離は、1ステップで約3%しか縮みません。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
+              The second shape is a <Term id="saddlePoint">saddle point</Term>. The ground
               rises in one direction and falls in another, and at the center it is flat. Near it the gradient is almost 0,
               so the steps are too. A 2014 paper by Dauphin and others argues that with many parameters, saddle points are a
               bigger problem than bad local minima.
@@ -163,7 +231,7 @@ export default function OptimizationLesson() {
           }
           ja={
             <>
-              勾配降下法が苦手とする地形が2つあります。1つ目は、細長い谷です。急な壁に合わせてステップ幅を小さくすると、平らな谷底ではほとんど前に進めません。2つ目は
+              2つ目の苦手な地形は
               <Term id="saddlePoint">鞍点</Term>
               です。ある向きには上り、別の向きには下りになっていて、中央は平らです。その近くでは勾配がほとんど0なので、ステップ幅もほとんど0になってしまいます。Dauphinらの2014年の論文は、パラメータの数が多い場合には、質の悪い局所最小値よりも鞍点のほうが大きな問題だと主張しています。
             </>
@@ -219,7 +287,7 @@ export default function OptimizationLesson() {
               This race does not prove that Adam is always best. The order changes with the ground, the start, and the
               rates. What you can see is that Adam works over a wide range of learning rates, while plain gradient descent
               needs a careful choice. That is one reason <Term id="llm">large language models</Term> are usually trained with Adam or its close
-              relative AdamW. GPT-3 used Adam and Llama 3 used AdamW. You will tune one in{" "}
+              relative <Term id="adamW">AdamW</Term>. GPT-3 used Adam and Llama 3 used AdamW. You will tune one in{" "}
               <a href="#pretrain/training">Training methodology</a>.
             </>
           }
@@ -227,7 +295,9 @@ export default function OptimizationLesson() {
             <>
               この競争だけで、Adamがいつも最善だと言うことはできません。順位は、地形や出発点、学習率によって変わります。それでも、Adamが幅広い学習率でうまく働くのに対して、ふつうの勾配降下法では学習率を慎重に選ばなければならないことはわかります。
               <Term id="llm">大規模言語モデル</Term>
-              の学習で、Adamや、それとよく似たAdamWがよく使われる理由の1つは、ここにあります。実際、GPT-3はAdamを、Llama
+              の学習で、Adamや、それとよく似た
+              <Term id="adamW">AdamW</Term>
+              がよく使われる理由の1つは、ここにあります。実際、GPT-3はAdamを、Llama
               3はAdamWを使いました。設定のしかたは、
               <a href="#pretrain/training">学習の進め方</a>
               で学びます。

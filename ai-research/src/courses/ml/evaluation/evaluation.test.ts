@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { range } from "../../../lib/math";
 import { EXAMPLES, FOLDS, TOP_DEGREE, evaluate, testError, verdict } from "./curves";
 import { trainWithLeak } from "./leak";
-import { BINS, MAILBOX, count, scores } from "./threshold";
+import { BINS, MAILBOX, auc, count, f1, roc, scores } from "./threshold";
 
 const lowest = (error: (degree: number) => number) => range(TOP_DEGREE + 1).reduce((best, d) => (error(d) < error(best) ? d : best));
 
@@ -73,6 +73,43 @@ describe("moving the threshold", () => {
     const catching = (id: keyof typeof MAILBOX) => Math.max(...range(BINS).filter((b) => at(id, b).recall >= 0.9));
     expect(at("half", catching("half")).precision!).toBeGreaterThan(0.8);
     expect(at("rare", catching("rare")).precision!).toBeLessThan(0.5);
+  });
+});
+
+describe("summing up every threshold", () => {
+  it("gives the flag-everything filter in the rare mailbox an F1 of 9.5%, far below the plain average of 52.5%", () => {
+    const c = count(MAILBOX.rare, 0);
+    const { precision, recall } = scores(c);
+    expect([precision, recall]).toEqual([0.05, 1]);
+    expect(f1(c)).toBeCloseTo(0.0952, 4);
+    expect(f1(c)).toBeCloseTo((2 * precision! * recall) / (precision! + recall), 12);
+    expect(f1(count(MAILBOX.rare, BINS))).toBe(0);
+  });
+  it("runs the ROC curve from flagging nothing to flagging everything, never going down", () => {
+    for (const id of ["half", "rare"] as const) {
+      const pts = roc(MAILBOX[id]);
+      expect(pts[0]).toEqual([0, 0]);
+      expect(pts.at(-1)).toEqual([1, 1]);
+      for (let i = 1; i < pts.length; i++) {
+        expect(pts[i]![0]).toBeGreaterThanOrEqual(pts[i - 1]![0]);
+        expect(pts[i]![1]).toBeGreaterThanOrEqual(pts[i - 1]![1]);
+      }
+    }
+  });
+  it("makes the AUC the chance that a random spam scores above a random ordinary message, ties counting half", () => {
+    for (const id of ["half", "rare"] as const) {
+      const spam = MAILBOX[id].filter((m) => m.spam);
+      const ham = MAILBOX[id].filter((m) => !m.spam);
+      const wins = spam.flatMap((s) => ham.map((h) => (s.bin > h.bin ? 1 : s.bin === h.bin ? 0.5 : 0))).reduce((a: number, b) => a + b, 0);
+      expect(auc(MAILBOX[id])).toBeCloseTo(wins / (spam.length * ham.length), 10);
+    }
+  });
+  it("barely moves the AUC when spam becomes rare, while the best F1 falls", () => {
+    expect(auc(MAILBOX.half).toFixed(2)).toBe("0.95");
+    expect(auc(MAILBOX.rare).toFixed(2)).toBe("0.93");
+    const bestF1 = (id: keyof typeof MAILBOX) => Math.max(...range(BINS + 1).map((b) => f1(count(MAILBOX[id], b))));
+    expect(bestF1("half").toFixed(2)).toBe("0.89");
+    expect(bestF1("rare").toFixed(2)).toBe("0.56");
   });
 });
 

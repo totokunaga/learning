@@ -4,6 +4,7 @@ import { Callout, Stage, Term } from "../../../components/ui";
 import { CodeWalk, Formula, Tex } from "../../../components/viz";
 import { T } from "../../../i18n";
 import { FitLine } from "./FitLine";
+import { TreeSplit } from "./TreeSplit";
 import { Flowers } from "./Flowers";
 import { PROGRAM, STEPS } from "./loop";
 
@@ -132,9 +133,6 @@ export default function SupervisedLesson() {
         <FitLine />
       </Stage>
 
-      <h2>
-        <T en="The training loop" ja="学習ループ" />
-      </h2>
       <p>
         <T
           en={
@@ -248,6 +246,72 @@ export default function SupervisedLesson() {
           <T
             en="A large language model is a classifier too. Its input is the text so far, and its categories are all the words, or pieces of words, that could come next. The last step of the model is logistic regression with tens of thousands of categories instead of two, and its loss is the same cross-entropy."
             ja="大規模言語モデルも、実は分類器です。入力はここまでの文章で、種類にあたるのは、次に来る可能性のあるすべての単語や単語のかけらです。モデルの最後の部分は、種類を2つから何万個にも増やしたロジスティック回帰で、損失にも同じ交差エントロピーを使います。"
+          />
+        </p>
+      </Callout>
+
+      <h2>
+        <T en="One question at a time" ja="1回に1つずつ質問する" />
+      </h2>
+      <p>
+        <T
+          en={
+            <>
+              Logistic regression draws one boundary, and on the island a straight one failed. A{" "}
+              <Term id="decisionTree">decision tree</Term> works differently. It asks a yes-or-no question about one
+              feature, such as "Is the petal length below 4.4 cm?", and sends each flower one way or the other by its
+              answer. Then it asks a new question inside each part, and so on. Each final part, called a leaf, guesses the
+              kind that most of its flowers have. So every boundary is a straight cut along one axis, but many cuts together
+              can box in any shape.
+            </>
+          }
+          ja={
+            <>
+              ロジスティック回帰は1本の境界を引くので、架空の島では、まっすぐな境界ではうまくいきませんでした。一方、
+              <Term id="decisionTree">決定木</Term>
+              は、別のやり方を取ります。まず「花びらの長さは4.4 cm未満か」のように、1つの特徴量について「はい」か「いいえ」で答える質問をして、答えによって花を2つに分けます。次に、分かれたそれぞれの中で新しい質問をし、これを続けます。最後に残った部分を葉と呼び、葉はそこに多いほうの種類を答えます。そのため、境界の1本1本は軸に沿ったまっすぐな切れ目ですが、切れ目を重ねれば、どんな形でも囲めます。
+            </>
+          }
+        />
+      </p>
+      <Stage
+        title={{ en: "Split the flowers one question at a time", ja: "1つずつ質問して花を分ける" }}
+        hint={{
+          en: "Choose a feature and drag the cut. Before you ask, find the cut that leaves the fewest flowers in the wrong region, then compare it with the computer's choice. How few questions box in the island? Then switch to the real flowers. Why can no tree get all 100 right?",
+          ja: "特徴量を選び、切れ目を動かしましょう。質問する前に、間違った領域に入る花がいちばん少なくなる切れ目を探し、コンピュータの選んだものと比べます。架空の島は、最少で何回の質問で囲めるでしょうか？次に、本物の花に切り替えます。どんな木でも100本すべてを正しく分けられないのはなぜでしょうか？",
+        }}
+      >
+        <TreeSplit />
+      </Stage>
+      <p>
+        <T
+          en={
+            <>
+              Keep asking and every leaf becomes pure, but by then the tree has learned the noise in its own flowers too.
+              This is called <Term id="overfitting">overfitting</Term>. The usual fix is an{" "}
+              <Term id="ensemble">ensemble</Term> of many trees. A random forest, from Leo Breiman in 2001, trains each tree on
+              a random resample of the rows, lets each question look at only a random few of the features, and averages the
+              trees, so their separate mistakes partly cancel. Gradient boosting, from Jerome Friedman in 2001, grows small
+              trees one after another, and each new tree is trained to fix the errors that the trees before it still make.
+            </>
+          }
+          ja={
+            <>
+              質問を続ければ、どの葉も1種類の花だけになります。しかし、そのころには、木は手元の花のばらつき、つまりノイズまで覚えてしまっています。これを
+              <Term id="overfitting">過学習</Term>
+              と呼びます。よく使われる対策は、たくさんの木を組み合わせた
+              <Term id="ensemble">アンサンブル</Term>
+              です。2001年にLeo Breimanが提案したランダムフォレストでは、行をランダムに選び直したデータで1本ずつ木を学習し、質問ごとに、ランダムに選んだ少数の特徴量だけを見ます。そして、すべての木の予測を平均するので、木ごとの間違いが一部打ち消し合います。同じ2001年にJerome
+              Friedmanが提案した勾配ブースティングでは、小さな木を1本ずつ順に育て、新しい木には、それまでの木がまだ間違えている部分を直すように学習させます。
+            </>
+          }
+        />
+      </p>
+      <Callout kind="fact">
+        <p>
+          <T
+            en="Trees are still the method to beat on tables whose columns mix kinds, such as age, price, and country. In a 2022 study on 45 table datasets, tree ensembles such as XGBoost and random forests stayed ahead of deep networks on medium-sized data, about 10,000 rows, both on tables with mixed columns and on tables of numbers only. So when a task arrives as a table, researchers try gradient-boosted trees first, and a new method has to beat them."
+            ja="年齢、価格、国名のように種類の違う列が混ざった表のデータでは、今でも木のモデルが手ごわい相手です。2022年に、表のデータセット45個で手法を比べた研究では、列が混ざった表でも数値だけの表でも、1万行ほどの中規模のデータなら、XGBoostやランダムフォレストなどの木のアンサンブルが深いニューラルネットワークを上回り続けました。そのため、表の形で課題が来たら、研究者はまず勾配ブースティングの木を試し、新しい手法にはそれを上回ることを求めます。"
           />
         </p>
       </Callout>

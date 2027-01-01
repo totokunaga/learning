@@ -30,3 +30,21 @@ export const scores = ({ caught, missed, falseAlarms, leftAlone }: Counts): Scor
   precision: caught + falseAlarms === 0 ? null : caught / (caught + falseAlarms),
   recall: caught / (caught + missed),
 });
+
+/** 2TP / (2TP + FP + FN), which is 2PR / (P + R) and stays defined when nothing is flagged. */
+export const f1 = ({ caught, missed, falseAlarms }: Counts) => (2 * caught) / (2 * caught + falseAlarms + missed);
+/** The share of ordinary mail that is flagged by mistake. */
+export const falseAlarmRate = ({ falseAlarms, leftAlone }: Counts) => falseAlarms / (falseAlarms + leftAlone);
+
+/** One point per threshold, from flagging nothing to flagging everything: the false alarm rate, then recall. */
+export const roc = (messages: readonly Message[]): (readonly [number, number])[] =>
+  range(BINS + 1).map((i) => {
+    const c = count(messages, BINS - i);
+    return [falseAlarmRate(c), c.caught / (c.caught + c.missed)] as const;
+  });
+
+/** The area under the ROC curve, by trapezoids. */
+export const auc = (messages: readonly Message[]) => {
+  const pts = roc(messages);
+  return pts.slice(1).reduce((s, [x, y], i) => s + (x - pts[i]![0]) * (y + pts[i]![1]) / 2, 0);
+};

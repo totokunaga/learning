@@ -152,6 +152,28 @@ export default function UnsupervisedLesson() {
         <T
           en={
             <>
+              The button in the stage does not try every angle. It builds a small table from the data, the covariance
+              matrix, which holds the variance of each measurement and how strongly the two move together. The best axis is
+              the <Term id="eigenvector">eigenvector</Term> of this matrix with the largest eigenvalue, and that eigenvalue
+              is the variance the shadows keep. The matrix equals its own transpose, so its eigenvectors meet at a right
+              angle, like those of Symmetric on the <a href="#math/linear-algebra">Linear algebra</a> page.
+            </>
+          }
+          ja={
+            <>
+              ステージのボタンは、すべての角度を試しているわけではありません。データから、共分散行列という小さな表を作ります。この表には、それぞれの測定値の分散と、2つの測定値がどれだけ一緒に増えたり減ったりするかが入っています。最良の軸は、この行列の
+              <Term id="eigenvector">固有ベクトル</Term>
+              のうち、固有値がいちばん大きいものです。そして、その固有値が、影が保持する分散になります。この行列は自分の転置と等しいので、
+              <a href="#math/linear-algebra">線形代数</a>
+              のページの「対称」と同じように、固有ベクトルどうしは直角に交わります。
+            </>
+          }
+        />
+      </p>
+      <p>
+        <T
+          en={
+            <>
               With more numbers per point, PCA finds a second axis at a right angle to the first, then a third, and so on.
               Keep the first two and you can draw the data on a page. Researchers do this to look inside a language model,
               where each word is held as a <Term id="vector">vector</Term> of thousands of numbers. Be careful with such

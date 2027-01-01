@@ -55,6 +55,13 @@ describe("the maze", () => {
     expect(Math.max(...s.q[START]!)).toBeCloseTo(0.9 ** (shortest(FIRST_WALLS)! - 1), 1);
     expect(bestAction(s.q, GOAL - 1)).toBe("right");
   });
+  it("ends with values that satisfy the Bellman equation along the best path: 1 into the goal, then 0.9, 0.81", () => {
+    const s = episodes(world, newAgent(), 300, rng(5)).at(-1)!;
+    const path = plan(FIRST_WALLS, s.q)!;
+    const steps = path.slice(0, -1).map((cell, i) => ({ value: Math.max(...s.q[cell]!), next: path[i + 1]! }));
+    for (const { value, next } of steps) expect(value).toBeCloseTo((next === GOAL ? 1 : 0) + (next === GOAL ? 0 : 0.9 * Math.max(...s.q[next]!)), 2);
+    expect(steps.map((x) => x.value).slice(-3).map((v) => v.toFixed(2))).toEqual(["0.81", "0.90", "1.00"]);
+  });
   it("finds a new way when a wall blocks the old one", () => {
     const before = episodes(world, newAgent(), 100, rng(5)).at(-1)!;
     const walls = toggleWall(FIRST_WALLS, 13);

@@ -49,6 +49,16 @@ describe("PCA", () => {
     for (let a = 0; a < 180; a++) expect(kept(CENTERED, a)).toBeLessThanOrEqual(kept(CENTERED, best));
     expect(kept(CENTERED, best)).toBeCloseTo(0.88, 2);
   });
+  it("keeps the largest eigenvalue of the covariance matrix as the variance on the best axis", () => {
+    const avg = (f: (p: readonly [number, number]) => number) => CENTERED.reduce((s, p) => s + f(p), 0) / CENTERED.length;
+    const [xx, yy, xy] = [avg(([x]) => x * x), avg(([, y]) => y * y), avg(([x, y]) => x * y)];
+    const largest = (xx + yy) / 2 + Math.sqrt(((xx - yy) / 2) ** 2 + xy ** 2);
+    expect(kept(CENTERED, principalAngle(CENTERED))).toBeCloseTo(largest / (xx + yy), 10);
+    const deg = (principalAngle(CENTERED) * Math.PI) / 180;
+    const [u, v] = [Math.cos(deg), Math.sin(deg)];
+    expect(xx * u + xy * v).toBeCloseTo(largest * u, 10);
+    expect(xy * u + yy * v).toBeCloseTo(largest * v, 10);
+  });
   it("puts the worst angle at a right angle to the best", () => {
     const best = principalAngle(CENTERED);
     expect(kept(CENTERED, best) + kept(CENTERED, best + 90)).toBeCloseTo(1);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { contour } from "../shared/contour";
-import { DATASETS, probability, train } from "./classifier";
+import { DATASETS, DOMAIN, probability, train } from "./classifier";
+import { ask, best, grow, guess, leaves, mistakes, seed, tally, wrong } from "./tree";
 import { ERUPTIONS, WRONG_RECORD, bestLine, descend, loss, predict } from "./line";
 import { runLoop } from "./loop";
 
@@ -52,5 +53,48 @@ describe("contour", () => {
     const segments = contour((x, y) => x * x + y * y, grid, grid, 1);
     expect(segments.length).toBeGreaterThan(20);
     for (const [[x, y]] of segments) expect(Math.hypot(x, y)).toBeCloseTo(1, 1);
+  });
+});
+
+describe("asking one question at a time", () => {
+  const box = [DOMAIN.x, DOMAIN.y] as const;
+  const everyone = (n: number) => Array.from({ length: n }, (_, i) => i);
+  it("boxes in the island with four questions, where a straight line fails", () => {
+    const steps = grow(DATASETS.island, box);
+    expect(steps.map((t) => mistakes(t, DATASETS.island))).toEqual([32, 14, 6, 2, 0]);
+  });
+  it("first asks whether the petal width of a real iris is below 1.75 cm", () => {
+    const q = best(everyone(100), DATASETS.iris)!;
+    expect(q.axis).toBe(1);
+    expect(q.at).toBeCloseTo(1.75);
+    expect(mistakes(ask(seed(DATASETS.iris, box), "", q, DATASETS.iris), DATASETS.iris)).toBe(6);
+  });
+  it("never gets every real iris right, because two of different kinds share one spot", () => {
+    const end = grow(DATASETS.iris, box).at(-1)!;
+    expect(mistakes(end, DATASETS.iris)).toBe(1);
+    const shared = DATASETS.iris.filter((d) => d.at[0] === 4.8 && d.at[1] === 1.8).map((d) => d.label);
+    expect(new Set(shared)).toEqual(new Set([0, 1]));
+    const stuck = leaves(end).find((l) => wrong(l.rows, DATASETS.iris) > 0)!;
+    expect(stuck.rows.some((r) => DATASETS.iris[r]!.at.join() === "4.8,1.8")).toBe(true);
+  });
+  it("keeps every flower in exactly one region, inside that region's box", () => {
+    for (const data of [DATASETS.island, DATASETS.iris]) {
+      const all = leaves(grow(data, box).at(-1)!);
+      expect(all.flatMap((l) => l.rows).sort((a, b) => a - b)).toEqual(everyone(data.length));
+      for (const l of all)
+        for (const r of l.rows)
+          for (const axis of [0, 1] as const) {
+            expect(data[r]!.at[axis]).toBeGreaterThanOrEqual(l.box[axis][0]);
+            expect(data[r]!.at[axis]).toBeLessThanOrEqual(l.box[axis][1]);
+          }
+    }
+  });
+  it("never raises the mistakes when the computer asks, and names a tie with no guess", () => {
+    for (const data of [DATASETS.island, DATASETS.iris]) {
+      const m = grow(data, box).map((t) => mistakes(t, data));
+      for (let i = 1; i < m.length; i++) expect(m[i]).toBeLessThanOrEqual(m[i - 1]!);
+    }
+    expect(guess(everyone(64), DATASETS.island)).toBeNull();
+    expect(tally(everyone(64), DATASETS.island)).toEqual([32, 32]);
   });
 });

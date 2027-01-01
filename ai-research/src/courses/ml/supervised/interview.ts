@@ -42,8 +42,8 @@ export const interview: Interview = [
       ja: "まずデータを図に描き、まっすぐな境界で分けられるかを確かめます。分けられないなら、特徴量を足すか、曲がった境界を持てるモデルに替え、分けられるなら、学習ループのバグを探します。",
     },
     answer: {
-      en: "When one category surrounds the other, logistic regression on the raw features cannot do much better than guessing, however long you train. Adding the square of each feature fixes it, and so does a neural network, which learns its own features.\n\nIf a straight line should work, check the usual suspects: labels that do not match their rows, a learning rate that is far too small or too large, features with very different sizes, and a gradient with the wrong sign. The loss curve tells you a lot. It should start near 0.69 for two balanced categories, because that is what guessing one half costs, and then go down.",
-      ja: "片方の種類がもう片方を囲んでいる場合、元の特徴量だけを使うロジスティック回帰は、どれだけ学習しても当てずっぽうと大差ありません。それぞれの特徴量の2乗を加えれば解決しますし、特徴量を自分で学ぶニューラルネットワークを使っても解決します。\n\nまっすぐな境界で分けられるはずなら、よくある原因を順に調べます。行とずれたラベル、小さすぎるか大きすぎる学習率、大きさがばらばらな特徴量、符号を間違えた勾配などです。損失の曲線も大きな手がかりになります。2種類が半々なら、最初の損失は0.69くらいのはずです。どちらにも2分の1の確率を与えたときの損失が、その値だからです。そこから下がっていくかを確かめます。",
+      en: "When one category surrounds the other, logistic regression on the raw features cannot do much better than guessing, however long you train. Adding the square of each feature fixes it. So does a decision tree, which boxes the inner kind in with a few cuts, and so does a neural network, which learns its own features.\n\nIf a straight line should work, check the usual suspects: labels that do not match their rows, a learning rate that is far too small or too large, features with very different sizes, and a gradient with the wrong sign. The loss curve tells you a lot. It should start near 0.69 for two balanced categories, because that is what guessing one half costs, and then go down.",
+      ja: "片方の種類がもう片方を囲んでいる場合、元の特徴量だけを使うロジスティック回帰は、どれだけ学習しても当てずっぽうと大差ありません。それぞれの特徴量の2乗を加えれば解決します。いくつかの切れ目で内側の種類を囲む決定木や、特徴量を自分で学ぶニューラルネットワークを使っても解決します。\n\nまっすぐな境界で分けられるはずなら、よくある原因を順に調べます。行とずれたラベル、小さすぎるか大きすぎる学習率、大きさがばらばらな特徴量、符号を間違えた勾配などです。損失の曲線も大きな手がかりになります。2種類が半々なら、最初の損失は0.69くらいのはずです。どちらにも2分の1の確率を与えたときの損失が、その値だからです。そこから下がっていくかを確かめます。",
     },
   },
 ];

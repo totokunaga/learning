@@ -46,6 +46,16 @@ export const terms = {
     term: { en: "decision boundary", ja: "決定境界" },
     def: { en: "The place where a model switches from one answer to another.", ja: "モデルの答えが、ある種類から別の種類に切り替わる場所です。" },
   },
+  decisionTree: {
+    home: "ml/supervised",
+    term: { en: "decision tree", ja: "決定木" },
+    def: { en: "A model that asks one yes-or-no question about one feature at a time, such as \"Is the petal longer than 4.8 cm?\", and predicts from where the answers lead.", ja: "「花びらは4.8 cmより長いか」のように、1つの特徴量について「はい」か「いいえ」で答える質問を1つずつ重ね、答えの行き着いた先で予測するモデルです。" },
+  },
+  ensemble: {
+    home: "ml/supervised",
+    term: { en: "ensemble", ja: "アンサンブル" },
+    def: { en: "Many models whose predictions are combined, by a vote or a sum. Random forests and gradient boosting are ensembles of decision trees.", ja: "複数のモデルの予測を、多数決や足し算でまとめたものです。ランダムフォレストや勾配ブースティングは、決定木のアンサンブルです。" },
+  },
   unsupervisedLearning: {
     home: "ml/unsupervised",
     term: { en: "unsupervised learning", ja: "教師なし学習" },
@@ -176,6 +186,21 @@ export const terms = {
     term: { en: "Q-learning", ja: "Q学習" },
     def: { en: "A method that learns the value of each action in each state from single moves, by using the value of the next state.", ja: "次の状態の価値を使って、それぞれの状態での各行動の価値を、1回動くたびに学ぶ方法です。" },
   },
+  bellmanEquation: {
+    home: "ml/rl-basics",
+    term: { en: "Bellman equation", ja: "ベルマン方程式" },
+    def: { en: "The rule that the value of an action equals the reward you expect from it, plus the discounted value of the best action that follows.", ja: "ある行動の価値は、その行動から期待できる報酬に、次の最良の行動の価値を割り引いて足したものに等しい、という関係です。" },
+  },
+  onPolicy: {
+    home: "ml/rl-basics",
+    term: { en: "on-policy", ja: "オンポリシー" },
+    def: { en: "Learning only from actions that the current policy chose. When the policy changes, older data no longer fits.", ja: "いまの方策が選んだ行動だけから学ぶことです。方策が変わると、それより前のデータは使えなくなります。" },
+  },
+  offPolicy: {
+    home: "ml/rl-basics",
+    term: { en: "off-policy", ja: "オフポリシー" },
+    def: { en: "Learning about one policy from actions that another one chose, such as old data, random tries, or another model.", ja: "ある方策について、別の方策が選んだ行動から学ぶことです。古いデータや、ランダムに試した行動、別のモデルの出力なども使えます。" },
+  },
   empiricalRisk: {
     home: "ml/learning-theory",
     term: { en: "empirical risk", ja: "経験リスク" },
@@ -245,6 +270,21 @@ export const terms = {
     home: "ml/evaluation",
     term: { en: "recall", ja: "再現率" },
     def: { en: "Of everything the model should have flagged, the share it did flag.", ja: "本当に当てはまるもののうち、モデルが見つけられたものの割合です。" },
+  },
+  f1Score: {
+    home: "ml/evaluation",
+    term: { en: "F1 score", ja: "F1スコア" },
+    def: { en: "One score made from precision P and recall R, 2PR / (P + R). Unlike their plain average, it is high only when both are high.", ja: "適合率Pと再現率Rから作る1つの点数で、2PR / (P + R) です。単純な平均と違い、両方が高いときだけ高くなります。" },
+  },
+  rocCurve: {
+    home: "ml/evaluation",
+    term: { en: "ROC curve", ja: "ROC曲線" },
+    def: { en: "One point per threshold, with the share of negatives wrongly flagged across and recall up. The area under it, the AUC, is the chance that a random positive scores above a random negative.", ja: "しきい値ごとに、誤って判定された陰性の割合を横に、再現率を縦にとって点を打った曲線です。その下の面積AUCは、ランダムに選んだ陽性が、ランダムに選んだ陰性より高いスコアを得る確率です。" },
+  },
+  ablation: {
+    home: "ml/evaluation",
+    term: { en: "ablation", ja: "アブレーション" },
+    def: { en: "An experiment that removes or changes one part of a method and keeps everything else the same, to measure what that part adds.", ja: "手法の一部だけを取り除いたり変えたりし、ほかはすべて同じにして、その部分がどれだけ役に立っているかを測る実験です。" },
   },
   dataLeakage: {
     home: "ml/evaluation",

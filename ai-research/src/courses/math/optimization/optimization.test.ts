@@ -98,3 +98,29 @@ describe("race", () => {
     expect(race("ravine", "adam", GROUNDS.ravine.start, 4).losses.at(-1)).toBeLessThan(5);
   });
 });
+
+describe("curvature", () => {
+  /** Plain gradient descent on the narrow valley, from its usual start, at one fixed rate. */
+  const walk = (rate: number, steps = 200) => {
+    let [x, y] = GROUNDS.ravine.start;
+    for (let k = 0; k < steps; k++) {
+      const [gx, gy] = GROUNDS.ravine.gradient(x, y);
+      [x, y] = [x - rate * gx, y - rate * gy];
+    }
+    return [x, y] as const;
+  };
+  it("has second derivatives of 0.1 along the narrow valley and 6 across it", () => {
+    const e = 1e-3;
+    const second = (f: (t: number) => number) => (f(e) - 2 * f(0) + f(-e)) / e ** 2;
+    expect(second((t) => GROUNDS.ravine.loss(t, 0))).toBeCloseTo(0.1, 4);
+    expect(second((t) => GROUNDS.ravine.loss(0, t))).toBeCloseTo(6, 4);
+  });
+  it("diverges across the valley just above a rate of 2/6, and not just below", () => {
+    expect(Math.abs(walk(2 / 6 - 0.01)[1])).toBeLessThan(0.01);
+    expect(Math.abs(walk(2 / 6 + 0.01)[1])).toBeGreaterThan(100);
+  });
+  it("closes only about 3% of the distance along the floor per step at that rate", () => {
+    const [x] = walk(2 / 6 - 0.01, 1);
+    expect(1 - x / GROUNDS.ravine.start[0]).toBeCloseTo(0.032, 3);
+  });
+});

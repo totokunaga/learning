@@ -39,8 +39,8 @@ export const interview: Interview = [
       ja: "一部の方向が完全につぶれて、違う入力が同じ出力に重なってしまうからです。",
     },
     answer: {
-      en: "The rank counts the independent directions that survive. A 2 × 2 matrix with rank 1 sends the whole plane onto a line, and no other matrix can undo that.\n\nThe same fact is useful when you want to save space. A large matrix with rank r can be stored as the product of a tall thin matrix and a short wide one. LoRA, in phase 6, trains exactly such a pair.",
-      ja: "ランクは、つぶれずに残る独立な方向の数です。たとえばランク1の2 × 2行列は、平面全体を1本の直線に移すので、どんな行列を掛けても元には戻せません。\n\n一方、この性質は、保存に必要な容量を減らしたいときに役立ちます。ランクがrの大きな行列は、縦長の細い行列と横長の細い行列の積として保存できます。フェーズ6で学ぶLoRAは、まさにこのような2つの行列を学習します。",
+      en: "The rank counts the independent directions that survive. A 2 × 2 matrix with rank 1 sends the whole plane onto a line, and no other matrix can undo that.\n\nThe same fact is useful when you want to save space. A large matrix with rank r can be stored as the product of a tall thin matrix and a short wide one. For any matrix, the singular value decomposition gives the best such pair of rank r: keep its r largest singular values. LoRA, in phase 6, stores its update as two thin matrices of this shape, and learns them by training.",
+      ja: "ランクは、つぶれずに残る独立な方向の数です。たとえばランク1の2 × 2行列は、平面全体を1本の直線に移すので、どんな行列を掛けても元には戻せません。\n\n一方、この性質は、保存に必要な容量を減らしたいときに役立ちます。ランクがrの大きな行列は、縦長の細い行列と横長の細い行列の積として保存できます。どんな行列でも、特異値分解で大きいほうからr個の特異値を保持すれば、ランクrの組として最良のものが得られます。フェーズ6で学ぶLoRAは、重みの更新をこの形の細い2つの行列で表し、その中身を学習で求めます。",
     },
   },
 ];

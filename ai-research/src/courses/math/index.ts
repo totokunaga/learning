@@ -1,10 +1,15 @@
 import { lazy } from "react";
 import type { SubLesson } from "../types";
 import { interview as linearAlgebra } from "./linear-algebra/interview";
+import { reading as linearAlgebraReading } from "./linear-algebra/reading";
 import { interview as calculus } from "./calculus/interview";
+import { reading as calculusReading } from "./calculus/reading";
 import { interview as probability } from "./probability/interview";
+import { reading as probabilityReading } from "./probability/reading";
 import { interview as informationTheory } from "./information-theory/interview";
+import { reading as informationTheoryReading } from "./information-theory/reading";
 import { interview as optimization } from "./optimization/interview";
+import { reading as optimizationReading } from "./optimization/reading";
 
 export const subs: readonly SubLesson[] = [
   {
@@ -14,6 +19,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🧮",
     Body: lazy(() => import("./linear-algebra/Lesson")),
     interview: linearAlgebra,
+    reading: linearAlgebraReading,
   },
   {
     id: "calculus",
@@ -22,6 +28,7 @@ export const subs: readonly SubLesson[] = [
     icon: "📈",
     Body: lazy(() => import("./calculus/Lesson")),
     interview: calculus,
+    reading: calculusReading,
   },
   {
     id: "probability",
@@ -30,6 +37,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🎲",
     Body: lazy(() => import("./probability/Lesson")),
     interview: probability,
+    reading: probabilityReading,
   },
   {
     id: "information-theory",
@@ -38,6 +46,7 @@ export const subs: readonly SubLesson[] = [
     icon: "📡",
     Body: lazy(() => import("./information-theory/Lesson")),
     interview: informationTheory,
+    reading: informationTheoryReading,
   },
   {
     id: "optimization",
@@ -46,5 +55,6 @@ export const subs: readonly SubLesson[] = [
     icon: "⛰️",
     Body: lazy(() => import("./optimization/Lesson")),
     interview: optimization,
+    reading: optimizationReading,
   },
 ];
