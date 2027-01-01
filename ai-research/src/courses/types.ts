@@ -17,6 +17,17 @@ export type InterviewQuestion = {
 /** Two or more questions, so a sub-lesson cannot ship with fewer. */
 export type Interview = readonly [InterviewQuestion, InterviewQuestion, ...InterviewQuestion[]];
 
+/** A paper or book chapter for the student to read after the page. */
+export type Reading = {
+  /** The title as published. It is never translated. */
+  work: string;
+  by: Bi;
+  year: number;
+  url: string;
+  /** One sentence on what to look for, such as a figure, a table, or a section. */
+  why: Bi;
+};
+
 /** One page. Its folder is `src/courses/<phase>/<id>/`. */
 export type SubLesson = {
   id: string;
@@ -25,6 +36,7 @@ export type SubLesson = {
   icon: string;
   Body: ComponentType;
   interview: Interview;
+  reading?: readonly [Reading, ...Reading[]];
 };
 
 /** One phase of the course. The student takes its sub-lessons in order. */

@@ -5,6 +5,7 @@ import { interview as tokenization } from "./tokenization/interview";
 import { interview as embeddings } from "./embeddings/interview";
 import { interview as languageModels } from "./language-models/interview";
 import { interview as attention } from "./attention/interview";
+import { reading as attentionReading } from "./attention/reading";
 import { interview as transformer } from "./transformer/interview";
 import { interview as positions } from "./positions/interview";
 import { interview as moe } from "./moe/interview";
@@ -49,6 +50,7 @@ export const subs: readonly SubLesson[] = [
     icon: "🔦",
     Body: lazy(() => import("./attention/Lesson")),
     interview: attention,
+    reading: attentionReading,
   },
   {
     id: "transformer",

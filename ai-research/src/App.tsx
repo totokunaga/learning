@@ -4,6 +4,7 @@ import { entries, lessons } from "./courses";
 import { GlossaryPage } from "./components/GlossaryPage";
 import { WordList } from "./components/ui";
 import { InterviewCard } from "./components/InterviewCard";
+import { ReadingList } from "./components/ReadingList";
 import { LANGS, T, useLang, useSetLang, useT, type Bi, type Lang } from "./i18n";
 import { THEMES, useTheme, type Theme } from "./theme";
 
@@ -215,6 +216,7 @@ export default function App() {
                     <entry.sub.Body />
                     <WordList hash={hash} />
                     <InterviewCard id={hash} interview={entry.sub.interview} />
+                    {entry.sub.reading && <ReadingList reading={entry.sub.reading} />}
                   </Suspense>
                 </>
               ) : (

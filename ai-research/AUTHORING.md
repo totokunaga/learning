@@ -20,6 +20,7 @@ Leave pages in your phase that someone already wrote. In `src/courses/<p>/index.
 - A `Readout` that says in words what the current state means.
 - 1 or 2 `Callout`s, and at least one photo in `RealPhotos`.
 - 2 or 3 interview questions.
+- 1 to 3 works in `reading.ts`, wired as `reading` in the phase's `index.ts`. Pick the paper the page's idea comes from, or a free textbook chapter for mathematics. `why` is one sentence that names a figure, table, or section the student can follow after this page, and what to look for there. Open the work and check that it is there. `bun scripts/reading.ts <phase>` opens every link and compares titles.
 - Equations only through `Formula`, which makes you say the equation in words and name every symbol. Two per page at most. Use `Tex` for inline math.
 - Code only where the topic is about code, through `CodeWalk`. Check every API name against its official documentation.
 
