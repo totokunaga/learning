@@ -214,8 +214,8 @@ export default function EvaluationLesson() {
       <Stage
         title={{ en: "Move the threshold", ja: "しきい値を動かす" }}
         hint={{
-          en: "Drag the round handle at the top. Which mistakes appear when you go left, and which when you go right? Try to catch at least 90 of the 100 spam messages. What does it cost? Then guess: when spam becomes rare, which chart changes more, the left one or the ROC curve? Switch to check, push the threshold all the way to the right, and compare the accuracy with the F1 score. The scores are made up.",
-          ja: "上の丸いつまみを左右に動かしましょう。左へ動かすと、どんな間違いが増えるでしょうか？右へ動かすとどうでしょうか？100通の迷惑メールのうち、90通以上を捕まえてみてください。その代わりに、何を失うでしょうか？次に予想してください。迷惑メールが少なくなると、左のグラフとROC曲線のどちらが大きく変わるでしょうか？切り替えて確かめたら、しきい値を右端まで動かし、正解率とF1スコアを比べます。スコアは架空の値です。",
+          en: "Drag the round handle at the top. Which mistakes appear when you go left, and which when you go right? Try to catch at least 90 of the 100 spam messages. What does it cost? Then guess: when spam becomes rare, which changes more, the precision curve or the ROC curve? Switch to check, push the threshold all the way to the right, and compare the accuracy with the F1 score. The scores are made up.",
+          ja: "上の丸いつまみを左右に動かしましょう。左へ動かすと、どんな間違いが増えるでしょうか？右へ動かすとどうでしょうか？100通の迷惑メールのうち、90通以上を捕まえてみてください。その代わりに、何を失うでしょうか？次に予想してください。迷惑メールが少なくなると、適合率の曲線とROC曲線のどちらが大きく変わるでしょうか？切り替えて確かめたら、しきい値を右端まで動かし、正解率とF1スコアを比べます。スコアは架空の値です。",
         }}
       >
         <Mailbox />
