@@ -34,7 +34,7 @@ export const interview: Interview = [
     diagram: line,
     points: [
       {
-        en: "Intake and spec turn a loose request into a work order with examples. Without them the agent guesses, and every later station checks the guess, not the wish.",
+        en: "Intake and spec turn a loose request into a work order with examples. Without them the agent guesses, and every later station checks the code against that guess.",
         ja: "受付と仕様の工程では、ざっくりした依頼を、例のついた作業指示書に変えます。これがないと、エージェントは推測で作ります。その結果、あとの工程が確かめるのも、本当の希望ではなく、その推測になってしまいます。",
       },
       {
@@ -82,7 +82,7 @@ export const interview: Interview = [
     },
     points: [
       {
-        en: "First decide whether to roll back. If the old version allowed these bookings, put it back now and fix the new one calmly.",
+        en: "First decide whether to roll back. If the old version allowed these bookings, put it back now, and then fix the new one.",
         ja: "まず、ロールバックするかどうかを決めます。前の版で予約できていたなら、すぐに前の版に戻し、新しい版は落ち着いて直します。",
       },
       {

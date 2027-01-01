@@ -125,7 +125,7 @@ export default function CompareLesson() {
           en={
             <>
               Neither way is better for everything. Each row below compares one thing and then says when each way fits
-              better. Where a row has a number, it names the company or study that reported it. One word in it may be new.
+              better. Where a row has a number, it names the company or study that reported it. One row is about cost.
               AI companies charge by the <Term def={GLOSSARY.token}>token</Term>.
             </>
           }

@@ -178,13 +178,13 @@ export default function BuildLesson() {
             <>
               You do not need every part on the first day. Start with one kind of small task, one agent, and the tests you
               already have, and run it by hand. Add the next part when you have seen the trouble that it stops, or when
-              that trouble would be too expensive to see even once. Limits and a closed room belong to the second group.
+              that trouble would be too expensive to see even once. Limits and a sandbox belong to the second group.
               Have both before you leave a run alone overnight.
             </>
           }
           ja={
             <>
-              初日からすべての部品をそろえる必要はありません。まずは、小さな作業を1種類、エージェントを1つ、そしていまあるテストだけで始め、自分の手で動かします。その後、問題が実際に起きるのを見たら、それを防ぐ部品を加えていきます。ただし、一度起きるだけでも損失が大きすぎる問題については、起きる前に部品を加えておきます。上限と閉じた部屋は、こちらにあたります。ですから、この2つは、ファクトリーを動かしたまま一晩離れる前にそろえておきましょう。
+              初日からすべての部品をそろえる必要はありません。まずは、小さな作業を1種類、エージェントを1つ、そしていまあるテストだけで始め、自分の手で動かします。その後、問題が実際に起きるのを見たら、それを防ぐ部品を加えていきます。ただし、一度起きるだけでも損失が大きすぎる問題については、起きる前に部品を加えておきます。上限とサンドボックスは、こちらにあたります。ですから、この2つは、ファクトリーを動かしたまま一晩離れる前にそろえておきましょう。
             </>
           }
         />

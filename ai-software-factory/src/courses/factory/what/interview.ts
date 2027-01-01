@@ -98,8 +98,8 @@ export const interview: Interview = [
   },
   {
     question: {
-      en: "A colleague says, \"Software factory is just a new sticker on an idea from the 1960s.\" What is the same, and what is different?",
-      ja: "同僚が「ソフトウェアファクトリーなんて、1960年代の考えに新しいラベルを貼っただけだ」と言いました。何が同じで、何が違いますか？",
+      en: "A colleague says, \"Software factory is just a new name for an idea from the 1960s.\" What is the same, and what is different?",
+      ja: "同僚が「ソフトウェアファクトリーなんて、1960年代の考えに新しい名前をつけただけだ」と言いました。何が同じで、何が違いますか？",
     },
     points: [
       {

@@ -83,7 +83,7 @@ export default function ContextLesson() {
       </p>
 
       <h2>
-        <T en="A map, not a manual" ja="分厚い説明書より、短い地図を" />
+        <T en="Give the agent a short map" ja="エージェントには短い地図を渡す" />
       </h2>
       <p>
         <T

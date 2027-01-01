@@ -61,7 +61,7 @@ export default function VerifyLesson() {
       <Stage
         title={{ en: "Three versions, two sets of tests", ja: "3つのバージョンと2種類のテスト" }}
         hint={{
-          en: "An agent wrote three versions of canBook. Pick one, read the code, and run the visible tests. Then run the holdout. This page really runs the code on every case. Which versions pass both sets?",
+          en: "An agent wrote three versions of canBook. Pick one, read the code, and run the visible tests. Then run the holdout. This page runs the code on every case. Which versions pass both sets?",
           ja: "エージェントがcanBookを3通り書きました。まず1つ選んでコードを読み、見えるテストを動かしましょう。次に、隠しシナリオも動かします。このページでは、すべてのケースで実際にコードを実行しています。両方に合格するのはどのバージョンでしょうか？",
         }}
       >

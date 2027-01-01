@@ -43,7 +43,7 @@ const ITEM: Record<Item, { have: Bi; next: Bi }> = {
   review: {
     have: { en: "Somebody has time to read the changes.", ja: "変更を読む時間のある人がいる。" },
     next: {
-      en: "Find the reading time first, such as an hour a day for one person. Until then, more changes would only make the pile longer.",
+      en: "Find the reading time first, such as an hour a day for one person. Until then, more changes would only make the queue longer.",
       ja: "まず、「1人が1日1時間」のように、読む時間を確保しましょう。それまでは、変更を増やしても待ち行列が長くなるだけです。",
     },
   },

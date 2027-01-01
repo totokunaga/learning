@@ -10,7 +10,7 @@ export default function PitfallsLesson() {
   return (
     <MotionConfig reducedMotion="user">
       <h2>
-        <T en="The costly failures look like success" ja="高くつく失敗は、成功に見える" />
+        <T en="The most serious failure passes every check" ja="最も深刻な失敗は、すべてのチェックに合格する" />
       </h2>
       <p>
         <T
@@ -61,7 +61,7 @@ export default function PitfallsLesson() {
               Code that nobody reads is hard to notice early, because each change still passes its tests. HumanLayer
               stopped reading its code in July 2025. After about the third incident, in November, it decided to
               rewrite, and a cofounder spent two weeks on it by hand. HumanLayer sells tools for people and agents working
-              together, so it gains if you agree. OpenAI's team kept its code in shape in another way. It used every
+              together, so it gains if you agree. OpenAI's team kept its code clean in another way. It used every
               Friday, 20% of the week, for cleaning, until recurring agents could do it.
             </>
           }
@@ -159,7 +159,7 @@ export default function PitfallsLesson() {
       </p>
 
       <h2>
-        <T en="Let trust follow the numbers" ja="信頼は数字に合わせて広げる" />
+        <T en="Count the results before you review less" ja="レビューを減らす前に、結果を数える" />
       </h2>
       <p>
         <T

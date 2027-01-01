@@ -115,7 +115,7 @@ export default function PeopleLesson() {
             <>
               The factory in the "Build a small factory" lesson knows only two risks, low and high. It merges low-risk
               changes and hands every high-risk change to a person. The rules above split that second group in two, because
-              a change to the payment code needs a reader who knows payments, and not only a second pair of eyes.
+              a change to the payment code needs a reader who knows payments.
             </>
           }
           ja={

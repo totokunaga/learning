@@ -83,8 +83,8 @@ export const STATIONS: readonly Station[] = [
     by: ["check", "person"],
     comesIn: { en: "A change with all its results", ja: "すべての結果がそろった変更" },
     happens: {
-      en: "Low-risk changes with good results merge. Risky ones go to a person, and so does anything that keeps failing. Factories set this line in different places.",
-      ja: "結果が良く、リスクの低い変更はマージします。一方、リスクの高い変更と、何度も失敗する変更は人に渡します。どこで線を引くかは、ファクトリーによって違います。",
+      en: "Low-risk changes with good results merge. Risky ones go to a person, and so does anything that keeps failing. Factories differ on which changes a person must read.",
+      ja: "結果が良く、リスクの低い変更はマージします。一方、リスクの高い変更と、何度も失敗する変更は人に渡します。どの変更を人が読むかは、ファクトリーによって違います。",
     },
     goesOut: { en: "Running software, or a question for a person", ja: "動くソフトウェア、または人への質問" },
     example: { en: "The risk is low and all results are good, so the change merges.", ja: "リスクが低く、結果もすべて良いので、マージ。" },

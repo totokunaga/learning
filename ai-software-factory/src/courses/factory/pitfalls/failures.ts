@@ -39,7 +39,7 @@ export const FAILURES: readonly Failure[] = [
   {
     id: "pileup",
     name: { en: "Review pile-up", ja: "レビュー待ちの山" },
-    sign: { en: "The line of changes waiting for a person gets longer every day.", ja: "人のレビューを待つ変更が、毎日増えていきます。" },
+    sign: { en: "The queue of changes waiting for a person gets longer every day.", ja: "人のレビューを待つ変更が、毎日増えていきます。" },
     cause: { en: "Agents make changes faster than people can read them.", ja: "エージェントが変更を作る速さに、人の読む速さが追いついていません。" },
     fix: { en: "Limit how many changes may be open at once, keep each one small, and let low-risk ones merge by themselves.", ja: "同時に出しておける変更の数に上限を決め、1つ1つを小さくします。そして、低リスクの変更は自動でマージします。" },
     seen: {

@@ -56,7 +56,7 @@ export const FAILURE_SCENES: Readonly<Record<FailureId, Scene>> = {
     ],
     beats: [
       { caption: { en: "The agent makes changes quickly.", ja: "エージェントは、次々と変更を作ります。" }, move: every(PILE.slice(0, 3), (i) => ({ shown: true, x: 260 - i * 26 })) },
-      { caption: { en: "The reviewer cannot keep up, so the line gets longer.", ja: "しかし、レビュアーが追いつけないので、列は伸びていきます。" }, move: { ...every(PILE.slice(3), (i) => ({ shown: true, x: 182 - i * 26 })), person: { tone: "bad", mark: "fail" } } },
+      { caption: { en: "The reviewer cannot keep up, so the queue gets longer.", ja: "しかし、レビュアーが追いつけないので、待ち行列は伸びていきます。" }, move: { ...every(PILE.slice(3), (i) => ({ shown: true, x: 182 - i * 26 })), person: { tone: "bad", mark: "fail" } } },
       { caption: { en: "With the fix, low-risk changes merge by themselves, and the agent waits while too many are open.", ja: "対策をとると、低リスクの変更は自動でマージされます。また、出ている変更が多すぎるあいだ、エージェントは次を作らずに待ちます。" }, move: { ...every(PILE.slice(1), () => ({ x: 325, shown: false, tone: "good" as const })), person: { tone: "person", mark: undefined } } },
     ],
   },
@@ -89,7 +89,7 @@ export const FAILURE_SCENES: Readonly<Record<FailureId, Scene>> = {
     beats: [
       { caption: { en: "The code fails. Each dot is money spent on one attempt.", ja: "コードが不合格になりました。点1つは、試行1回にかかった料金を表しています。" }, move: { code: { x: 170, tone: "bad", mark: "fail" }, "try-0": { shown: true } } },
       { caption: { en: "The agent tries again.", ja: "エージェントは、もう一度やり直します。" }, move: { code: { x: 50, mark: undefined }, "try-1": { shown: true } } },
-      { caption: { en: "It fails with the same message, again and again. Only the bill grows.", ja: "ところが、何度やっても同じメッセージで不合格になり、料金だけが増えていきます。" }, move: { code: { x: 170, mark: "fail" }, ...every(COINS.slice(2), () => ({ shown: true })) } },
+      { caption: { en: "It fails with the same message, again and again. Every attempt adds to the bill.", ja: "ところが、何度やっても同じメッセージで不合格になり、料金だけが増えていきます。" }, move: { code: { x: 170, mark: "fail" }, ...every(COINS.slice(2), () => ({ shown: true })) } },
       { caption: { en: "With the fix, the line stops at its limit and hands the order to a person.", ja: "対策をとると、上限に達したところでラインが止まり、人に引き継ぎます。" }, move: { person: { shown: true }, code: { x: 305, tone: "warn", mark: "ask" }, ...every(COINS.slice(2), () => ({ shown: false })) } },
     ],
   },
@@ -123,7 +123,7 @@ export const FAILURE_SCENES: Readonly<Record<FailureId, Scene>> = {
       { caption: { en: "Many page layout changes go well.", ja: "ページの見た目の変更が、何件も続けてうまくいきます。" }, move: every(MERGES, (i) => ({ shown: true, x: 335 - i * 26, tone: "good" as const })) },
       { caption: { en: "So the team stops reading changes to payments too, although it has no numbers for them.", ja: "そこでチームは、支払いの変更まで読むのをやめます。しかし、支払いについての数字は何もありません。" }, move: { reader: { shown: false } } },
       { caption: { en: "The first payment change is wrong, and it goes straight in.", ja: "すると、最初の支払いの変更に間違いがあり、そのまま入ってしまいます。" }, move: { payment: { shown: true, x: 315 }, ...every(MERGES, () => ({ shown: false })), software: { tone: "bad", mark: "fail" } } },
-      { caption: { en: "With the fix, each kind of work earns trust by its own numbers. A person still reads payments.", ja: "対策をとると、仕事の種類ごとに、数字を見て任せるかどうかを決めます。そのため、支払いの変更は、人が読み続けます。" }, move: { reader: { shown: true }, payment: { x: 180, mark: "fail" }, software: { tone: "good", mark: undefined } } },
+      { caption: { en: "With the fix, the team counts mistakes for each kind of work. A person still reads changes to payments.", ja: "対策をとると、仕事の種類ごとに、数字を見て任せるかどうかを決めます。そのため、支払いの変更は、人が読み続けます。" }, move: { reader: { shown: true }, payment: { x: 180, mark: "fail" }, software: { tone: "good", mark: undefined } } },
     ],
   },
 };

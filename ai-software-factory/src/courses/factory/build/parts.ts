@@ -31,9 +31,9 @@ export const PARTS: readonly Part[] = [
     stops: { en: "Code that only looks right to the tests gets merged.", ja: "テストに通るだけのコードがマージされる。" },
   },
   {
-    name: { en: "A closed room for every run", ja: "実行ごとに閉じた部屋" },
+    name: { en: "A sandbox for every run", ja: "実行ごとのサンドボックス" },
     example: { en: "Temporary folders, no shell, and node --permission", ja: "一時フォルダ、シェルなし、node --permission" },
-    team: { en: "A fresh container or virtual machine with no access to live systems. Stripe's are ready in 10 seconds.", ja: "本番環境に触れない、新しいコンテナか仮想マシン。Stripeでは10秒で用意できます。" },
+    team: { en: "A fresh container or virtual machine with no access to live systems. Stripe aims to have one ready in 10 seconds.", ja: "本番環境に触れない、新しいコンテナか仮想マシン。Stripeは10秒以内に用意することを目標にしています。" },
     stops: { en: "Code that nobody has read finds your keys or deletes your files.", ja: "だれも読んでいないコードが、鍵を見つけたりファイルを消したりする。" },
   },
   {

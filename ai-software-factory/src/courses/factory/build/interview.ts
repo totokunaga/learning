@@ -129,7 +129,7 @@ export const interview: Interview = [
         ja: "まず、エージェントを、用意したバージョンを順に出す台本に置き換えます。そうすれば、ループ、上限、フィードバック、引き継ぎを、毎回同じように、しかもミリ秒単位の時間で試せます。",
       },
       {
-        en: "Test each gate with code that must fail, such as a gamed version, an endless loop, and a syntax error. Test it with correct code too, because a gate that rejects everything is just as useless.",
+        en: "Test each gate with code that must fail, such as a gamed version, an endless loop, and a syntax error. Test it with correct code too, because a gate that rejects everything is useless too.",
         ja: "次に、それぞれのゲートに、必ず不合格になるべきコードを入れます。たとえば、ごまかしのコード、無限ループ、文法の間違いなどです。さらに、正しいコードも入れて試します。何でも不合格にするゲートも、同じくらい役に立たないからです。",
       },
       {

@@ -143,7 +143,7 @@ export default function LineLesson() {
             en={
               <>
                 A car line makes the same car thousands of times. A software line never makes the same change twice,
-                because a merged change is done for good. What repeats is the path, not the product. So the stations
+                because a merged change is done for good. Only the path repeats. So the stations
                 have to work for changes that nobody has seen before.
               </>
             }
@@ -205,13 +205,13 @@ export default function LineLesson() {
       </p>
 
       <h2>
-        <T en="The end of the line feeds the start" ja="ラインの終わりは始まりにつながる" />
+        <T en="What monitoring finds becomes a new request" ja="監視で見つかったことは、新しい依頼になる" />
       </h2>
       <p>
         <T
           en={
             <>
-              Monitoring sends new requests back to intake, so the line is really a loop. An alarm or a complaint goes
+              Monitoring sends new requests back to intake, so the line is a loop. An alarm or a complaint goes
               around like any other request. Larson's factory, from the lesson "What is an AI software factory?", takes
               this furthest. His agent compares the product with its goal and picks the next task.
             </>

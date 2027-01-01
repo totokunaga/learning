@@ -9,7 +9,7 @@ const done: Partial<Pose> = { tone: "good", mark: "pass" };
 
 /** Each session forgets everything. The file is what carries the work forward. */
 export const SESSIONS: Scene = {
-  title: { en: "The file remembers, the agent does not", ja: "覚えているのは、ファイルのほう" },
+  title: { en: "Each session starts by reading the file", ja: "どのセッションも、ファイルを読んで始まる" },
   height: 208,
   zones: X.map((x, i): Zone => ({ x: x - 54, y: 6, w: 108, h: 112, label: { en: `Session ${i + 1}`, ja: `セッション${i + 1}` } })),
   props: [

@@ -232,8 +232,8 @@ export default function AdoptLesson() {
             en={
               <>
                 Start this week without a factory. Take one small task, write its spec with a way to check it, and give it to
-                a coding agent. Then read the result against the spec. That is one trip along the line, with you as every
-                station except the builder.
+                a coding agent. Then read the result against the spec. That takes one task through
+                the line, and you do the work of every station except Build.
               </>
             }
             ja={

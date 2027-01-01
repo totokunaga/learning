@@ -31,8 +31,8 @@ export const EVIDENCE: readonly Evidence[] = [
     who: { en: "Harvard working paper, December 2026", ja: "ハーバード大学の研究者の論文、2026年12月" },
     kind: "observational",
     finding: {
-      en: "The paper follows 720,542 workers at 655 firms. After a firm adopted agents, more code was written, but less of the gain reached the end. Reviews took much longer. \"Code review becomes the bottleneck.\"",
-      ja: "655社で働く720,542人を追った論文です。エージェントの導入後、書かれるコードは増えましたが、最後まで届いた分の伸びは、それより小さくなりました。また、レビューにかかる時間は大きく延びています。論文は「コードレビューがボトルネックになる」と書いています。",
+      en: "The paper follows 720,542 workers at 655 firms. After a firm adopted agents, more code was written, but the number of finished tasks rose less. Reviews took much longer. \"Code review becomes the bottleneck.\"",
+      ja: "655社で働く720,542人を追った論文です。エージェントの導入後、書かれるコードは増えましたが、完了したタスクの伸びは、それより小さくなりました。また、レビューにかかる時間は大きく延びています。論文は「コードレビューがボトルネックになる」と書いています。",
     },
     cannot: {
       en: "Firms chose when to adopt, so other changes at the same time may explain part of it. It has no sign of peer review yet, and the rise in issues resolved is borderline.",
@@ -144,7 +144,7 @@ export const EVIDENCE: readonly Evidence[] = [
       ja: "エージェントが10か月で878件のプルリクエストを出しました。そのうちマージされた割合は、Microsoftのエンジニアの場合より低くなりました。しかし、マージ後に取り消されたのは0.6%で、ほかのプルリクエスト全体の0.8%と同じくらいまれです。",
     },
     cannot: {
-      en: "The agent got different tasks from the people, so the two rates are not a fair race. It is one project, and its maintainers decided what to merge, so it says nothing about merging unread code.",
+      en: "The agent got different tasks from the people, so the two rates cannot be compared directly. It is one project, and its maintainers decided what to merge, so it says nothing about merging unread code.",
       ja: "エージェントと人では任された作業が違うので、2つの割合を公平に比べることはできません。また、これは1つのプロジェクトの話で、何をマージするかは開発の責任者が決めています。そのため、読まずにマージしてよいかどうかについては、何もわかりません。",
     },
     chart: {
